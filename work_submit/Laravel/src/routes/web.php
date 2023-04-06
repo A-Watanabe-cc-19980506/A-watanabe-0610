@@ -20,3 +20,6 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+Route::get('/', 'TestController@index')->name('index');
+Route::post('/', 'TestController@index')->name('sample_to');
