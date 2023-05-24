@@ -53,13 +53,10 @@
                 <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
                 <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
                 <form>
-                    <p><label>お名前：<input type="text" name="namae" placeholder="田中 太郎"></label></p>
-                    <p>
+                    <p><label>お名前：<input type="text" name="namae" placeholder="田中 太郎"></label><br>
                         性別：
                         <label><input type="radio" name="seibetu" value="male">男性</label>
-                        <label><input type="radio" name="seibetu" value="female">女性</label>
-                    </p>
-                    <p>
+                        <label><input type="radio" name="seibetu" value="female">女性</label><br>
                         <label>年齢：
                             <select name="nendai">
                                 <option value="20代未満">20歳未満</option>
@@ -68,11 +65,11 @@
                                 <option value="40代">40~49歳</option>
                                 <option value="50代">50~59歳</option>
                                 <option value="50代以上">60歳以上</option>
-                            </select>
+                            </select><br>
                         </label>
+                        <label>抱負： <textarea name="comment"></textarea></label><br>
+                        <input type="submit" value="送信">
                     </p>
-                    <p><label>抱負： <textarea name="comment"></textarea></label></p>
-                    <p><input type="submit" value="送信"></p>
                 </form>
             </section>
             <section>
