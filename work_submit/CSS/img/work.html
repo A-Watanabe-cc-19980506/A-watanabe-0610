@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <!--title-->
+        <title>HTMLをCSSで装飾してみよう！</title>
+        <meta charset="utf-8">
+        <meta name="description" content="「HTMLをCSSで装飾してみよう!」は、LESSONで学んだCSSを実際に使ってみるwork用サイトです。">
+        <link rel="stylesheet" href="work.css" >
+
+        <!--viewport-->
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    </head>
+    <body>
+        <header>
+            <!--table-->
+            <h2>tableを装飾してみよう</h2>
+            <table>
+                <tr>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th>出身</th>
+                </tr>
+                <tr>
+                    <td>田中</td>
+                    <td>20</td>
+                    <td>東京</td>
+                </tr>
+                <tr>
+                   <td>山田</td>
+                   <td>30</td>
+                   <td>大阪</td>
+                </tr>
+            </table>
+        </header>
+        <div>
+            <br>
+
+                <!--img-->
+                <h2>imgを装飾してみよう</h2>
+            <section class="imgtext">
+                <p>画像が表示されない場合の<span id="alt">alt</span>も設定してください。</p>
+                <img class="image" src="code.jpg" alt="サンプル画像">
+            </section>
+            <section class="ultext">
+                <!--ul-->
+                <h2>ulを装飾してみよう</h2>
+                <p>
+                    li要素にカーソルを合わせると色が変わるように実装しましょう。
+                </p>
+                <ul class="ul">
+                    <li><span class="li">HTML</span></li>
+                    <li><span class="li">CSS</span></li>
+                    <li><span class="li">Javascript</span></li>
+                    <br>
+                    
+                </ul>
+            </section>
+            <br>
+
+                <!--要素の配置-->
+                <h2>要素を配置してみよう</h2>
+                <div class="container"> 
+                    <div class="circle1"></div>
+                    <div class="square1"></div>
+                    <div class="circle2"></div>
+                    <div class="square2"></div>
+                    <div class="circle3"></div>
+                    <div class="square3"></div>
+                    <div class="circle4"></div>
+                    <div class="square4"></div>
+                    <section class="container_text">
+                        <p class="text">各要素のpxは自由に指定してください。</p>
+                        <p class="text">一番大きいdivの横幅と円の直径は10:1です。</p>
+                    </section>
+                </div>
+            <p>
+                他に使ってみたいCSSがあったらこの下に書いてみてください！
+            </p>
+        </div>
+    </body>
+</html>
