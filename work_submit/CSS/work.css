@@ -47,8 +47,8 @@ table td{
 .diamond-right-top,
 .diamond-left-bottom,
 .diamond-right-bottom{
-    height: 70px;
-    width: 70px;
+    height: 71.5px;
+    width: 71.5px;
     background-color:#D3D3D3;
     transform: rotate(45deg);
 }
@@ -57,8 +57,8 @@ table td{
 }
 .diamond-left-top{
     position: absolute;
-    top: 16.5px;
-    left: 114px;
+    top: 14.25px;
+    left: 114.7px;
 
 }
 .circle-right-top{
@@ -68,8 +68,8 @@ table td{
 }
 .diamond-right-top{
     position: absolute;
-    top:114px;
-    right: 16.5px;
+    top:114.7px;
+    right: 14.25px;
 }
 .circle-left-bottom{
     position: absolute;
@@ -77,8 +77,8 @@ table td{
 }
 .diamond-left-bottom{
     position: absolute;
-    bottom: 114px;
-    left: 16.5px;
+    bottom: 114.7px;
+    left: 14.25px;
 }
 .circle-right-bottom{
     position: absolute;
@@ -87,8 +87,8 @@ table td{
 }
 .diamond-right-bottom{
     position: absolute;
-    bottom: 16.5px;
-    right: 114px;
+    bottom: 14.25px;
+    right: 114.7px;
 }
 .text-blocks{
     position: absolute;
