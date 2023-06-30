@@ -1,0 +1,153 @@
+@charset "utf-8";
+
+.area-gray{
+    width: 100%;
+    background-color:#D3D3D3;
+}
+table,
+table th,
+table td{
+    border: solid 1px #000;
+    border-collapse: collapse;
+}
+.section-img{
+    text-align: center;
+}
+.text-color{
+    color: #ff0000;
+    font-weight: bold;
+}
+.main-img{
+    border-radius: 15%;
+}
+.content-ul{
+    list-style: none;
+    padding-left: 0;
+}
+.content-li:hover{
+    color: #ff0000;
+}
+.section-blocks{
+    height: 500px;
+    width: 1000px;
+    margin: 0 auto;
+    background-color:#808080;
+    position: relative;
+}
+.circle-left-top,
+.circle-right-top,
+.circle-left-bottom,
+.circle-right-bottom{
+    height: 100px;
+    width: 100px;
+    background-color:#D3D3D3;
+    border-radius: 50%;
+}
+.diamond-left-top,
+.diamond-right-top,
+.diamond-left-bottom,
+.diamond-right-bottom{
+    height: 71.5px;
+    width: 71.5px;
+    background-color:#D3D3D3;
+    transform: rotate(45deg);
+}
+.circle-left-top{
+    position: absolute;
+}
+.diamond-left-top{
+    position: absolute;
+    top: 14.25px;
+    left: 114.7px;
+
+}
+.circle-right-top{
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+.diamond-right-top{
+    position: absolute;
+    top:114.7px;
+    right: 14.25px;
+}
+.circle-left-bottom{
+    position: absolute;
+    bottom: 0;
+}
+.diamond-left-bottom{
+    position: absolute;
+    bottom: 114.7px;
+    left: 14.25px;
+}
+.circle-right-bottom{
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
+.diamond-right-bottom{
+    position: absolute;
+    bottom: 14.25px;
+    right: 114.7px;
+}
+.text-blocks{
+    position: absolute;
+    top: 40%;
+    left: 34%;
+    color: white;
+}
+.text-shadow{
+    text-shadow: 3px 3px #000000; 
+}
+.section-animetion{
+    height: 500px;
+}
+.animetion-box{
+    height: 100px;
+    width: 100%;
+    background-color:#3bffc7;
+    animation: animetionRun 5s infinite;
+}
+@keyframes animetionRun {
+    0%{
+        width: 0;
+    }
+    100%{
+        width: 100%;
+    }
+}
+.animetion-box2{
+    height: 100px;
+    width: 100px;
+    margin-top: 10px;
+    background-color:#3bffc7;
+    position: relative;
+    animation: animetionMove 10s infinite;
+}
+@keyframes animetionMove {
+    0%{
+    top: 0px;
+    left: 0px;
+
+    }
+    20%{
+    top: 0px;
+    left: 100px;
+    }
+    40%{
+    top: 100px;
+    left: 100px;   
+    }
+    60%{
+    top: 100px;
+    left: 200px;   
+    }
+    80%{
+    top: 200px;
+    left: 200px;  
+    }
+    100%{
+    top: 200px;
+    left: 300px;    
+    }
+}
