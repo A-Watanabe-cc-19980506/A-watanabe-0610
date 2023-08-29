@@ -115,9 +115,7 @@ html {
     display: flex;
     justify-content: center;
   }
-  
-  /* ----- クリック後背景が黒くなる ----- */
-  #input_nav:checked ~ #close_nav {
+    #input_nav:checked ~ #close_nav {
     display: block;
     opacity: 0.5;
   }
