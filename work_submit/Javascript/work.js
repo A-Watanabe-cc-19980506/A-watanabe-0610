@@ -5,6 +5,16 @@ const btnOrange = document.getElementById('orange');
 const btnGrape = document.getElementById('grape');
 const btnStrawberry = document.getElementById('strawberry');
 
+// ハンバーガーメニュー クローズ
+const navCheckbox = document.getElementById('input_nav');
+const navLinks = document.querySelectorAll('.grobal_anchor');
+
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navCheckbox.checked = false;
+    });
+});
+
 // 説明テキストフェードイン
     window.addEventListener('scroll', function() {
         const items = document.querySelectorAll('.indication_area');
