@@ -1,0 +1,81 @@
+<html>
+    <head>
+        <title>よく使うタグをいくつか使ってみましょう</title>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <header>
+            <h1>よく使うタグをいくつか使ってみましょう</h1>
+            <h2>はじめはtableタグ</h2>
+            <h3>次にimgタグ</h3>
+            <h4>その次にulタグ</h4>
+            <h5>最後にformタグを使いましょう
+        </header>
+            <section>
+            <ol>
+                <li><u><h4>tableタグ</h4></u></li>
+                <p>CSSを使えばtableの枠線をつけることができます。</p>
+            <table>
+                <tr>
+                    <th>名前</th><th>年齢</th><th>出身</th>
+                </tr>
+                <tr>
+                    <td>田中</td><td>20</td><td>東京</td>
+                </tr>
+                <tr>
+                    <td>山田</td><td>30</td><td>大阪</td>
+                </tr>
+            </table>
+                <li><u><h4>imgタグ</h4></u></li>
+                <p>画像が表示されない場合のaltも設定してください。</p>
+                <img src="work_submit/HTML/code.jpg"alt=work_submit/HTML/code.jpg>
+                <li><u><h4>ulタグ</h4></u></li>
+                <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>Javascript</li>
+                </ul>
+                    <li><u><h4>fromタグ</h4></u></li>
+            </ol>
+            <p>会員登録やお問い合わせなどでよく見る入力欄は、fromで実装します。</p>
+            <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
+            <form>
+                <section>
+                    <label for="name">お名前：</label>
+                    <input type="text" id="name" required>
+                  <p class="get-sex">
+                    <label>性別:</label>
+                    <label for="man">男性</label>
+                    <input type="radio" id="man"
+                    name="sex">
+                    <label for="woman">女性</label>
+                    <input type="radio" id="woman"
+                    name="sex">
+                  </p>
+                  <p><label>年齢:</label>
+                    <select>
+                        <option value="">20歳未満</option>
+                        <option value="">20~29歳</option>
+                        <option value="">30~39歳</option>
+                        <option value="">40~49歳</option>
+                        <option value="">50~59歳</option>
+                        <option value="">60歳以上</option>
+                    </select>
+                   </p>
+                        <label for="taxtarea">抱負:</label>
+                        <textarea id="taxtarea" cols="40"
+                        rows="6"></textarea>
+                        <p class="button">
+                            <button type="submit">送信
+                            </button>
+                        </p>
+                </section>
+            </form>
+            <section>
+                <p>最後に↓の「トップへ戻る」を押すとページのトップページへ移動する実装をしてください。</p>
+                <div><a href="#" id="page-top"><u>トップへ戻る</u></a></div>
+                <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+            </section>
+    </body>
+</html>
