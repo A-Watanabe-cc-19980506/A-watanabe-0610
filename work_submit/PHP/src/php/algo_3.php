@@ -1,6 +1,6 @@
- <!-- 
- 配列infoを使って、以下の表示を実現してください。
- 
+<!-- 
+配列infoを使って、以下の表示を実現してください。
+
 $info = [
   [
     'name' => '米田',
@@ -75,3 +75,70 @@ $info = [
 
 
 -->
+
+
+<?php
+$info = [
+  // 生徒の情報と成績を含む多次元配列
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+
+// 生徒ごとの成績を表示する
+foreach($info as $student){
+  echo $student['name']."さんの試験結果は以下になります。<br>";
+  $totalPoints = 0; // 合計点数を初期化
+  $failedSubjects = 0; // 不合格科目の数を初期化
+  foreach($student['point'] as $subject => $score){
+    // 科目ごとの成績を表示する
+    echo $subject."は".$score."点で、成績は";
+    if($score >= 80){
+      echo "優です。<br>";
+    }elseif($score >= 60){
+      echo "良です。<br>";
+    }elseif($score >= 30){
+      echo "可です。<br>";
+    }else{
+      echo "不可です。<br>";
+      $failedSubjects++; // 不合格科目の数をインクリメント
+    }
+    $totalPoints += $score; // 合計点数に得点を加算する
+  }
+
+  // 落第条件を判定して表示する
+  if ($failedSubjects >= 2) {
+    echo "不可が{$failedSubjects}つあるので、落第です。<br>";
+  } elseif ($totalPoints < 200) {
+    echo "合計点数が{$totalPoints}点なので、落第です。<br>";
+  }
+  echo "<br>";
+}
+?>
