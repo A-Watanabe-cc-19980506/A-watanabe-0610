@@ -1,13 +1,7 @@
 <?php
 // セッションの利用を開始
 session_start();
-
-// セッションのflashメッセージをクリア
-$flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
-unset($_SESSION['flash']);
-
 ?>
-
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -214,55 +208,74 @@ unset($_SESSION['flash']);
       <div class="form_contents">
         <!----- 名前 ----->
         <div class="form_h">
-          <div class="form_item"> <strong class="form_item_text">お名前</strong> </div>
-          <div class="form_content"> <input class="form_input" type="text" name="name" maxlength="30">
+          <div class="form_item">
+            <strong class="form_item_text">お名前</strong> 
+          </div>
+          <div class="form_content">
+            <input class="form_input" type="text" name="name" maxlength="30">
             <?php 
-                        if (!empty($_SESSION['errors']['name'])) {
-                            echo '<div class="error_message">' . $_SESSION['errors']['name'] . '</div>';
-                            unset($_SESSION['errors']['name']);
-                        }
-                    ?> </div>
+            if (!empty($_SESSION['errors']['name'])) {
+                echo '<div class="error_message">' . $_SESSION['errors']['name'] . '</div>';
+                unset($_SESSION['errors']['name']);
+            }
+            ?>
+          </div>
         </div>
         <!----- 年齢 ----->
         <div class="form_h">
-          <div class="form_item"> <strong class="form_item_text">ご年齢</strong> </div>
-          <div class="form_content"> <select class="form_select" name="age">
-                        <option value="20歳未満">20歳未満</option>
-                        <option value="20~29歳">20~29歳</option>
-                        <option value="30~39歳">30~39歳</option>
-                        <option value="40~49歳">40~49歳</option>
-                        <option value="50~59歳">50~59歳</option>
-                        <option value="60~69歳">60~69歳</option>
-                        <option value="70歳以上">70歳以上</option>
-                    </select>
+          <div class="form_item">
+            <strong class="form_item_text">ご年齢</strong> 
+          </div>
+          <div class="form_content"> 
+            <select class="form_select" name="age">
+              <option value="20歳未満">20歳未満</option>
+              <option value="20~29歳">20~29歳</option>
+              <option value="30~39歳">30~39歳</option>
+              <option value="40~49歳">40~49歳</option>
+              <option value="50~59歳">50~59歳</option>
+              <option value="60~69歳">60~69歳</option>
+              <option value="70歳以上">70歳以上</option>
+            </select>
             <?php 
-                        if (!empty($_SESSION['errors']['age'])) {
-                            echo '<div class="error_message">' . $_SESSION['errors']['age'] . '</div>';
-                            unset($_SESSION['errors']['age']);
-                        }
-                    ?> </div>
+            if (!empty($_SESSION['errors']['age'])) {
+                echo '<div class="error_message">' . $_SESSION['errors']['age'] . '</div>';
+                unset($_SESSION['errors']['age']);
+            }
+            ?> 
+          </div>
         </div>
         <!----- 性別 ----->
         <div class="form_h">
-          <div class="form_item"> <strong class="form_item_text">性別</strong> </div>
-          <div class="form_content"> <input type="radio" id="select_radio1" name="gender" value="男性" checked> <label for="select_radio1">男性</label> <br> <input type="radio" id="select_radio2" name="gender" value="女性"> <label for="select_radio2">女性</label>
+          <div class="form_item"> 
+            <strong class="form_item_text">性別</strong> 
+          </div>
+          <div class="form_content"> 
+            <input type="radio" id="select_radio1" name="gender" value="男性" checked> 
+            <label for="select_radio1">男性</label> <br> 
+            <input type="radio" id="select_radio2" name="gender" value="女性"> 
+            <label for="select_radio2">女性</label>
             <?php 
-                        if (!empty($_SESSION['errors']['gender'])) {
-                            echo '<div class="error_message">' . $_SESSION['errors']['gender'] . '</div>';
-                            unset($_SESSION['errors']['gender']);
-                        }
-                    ?> </div>
+            if (!empty($_SESSION['errors']['gender'])) {
+                echo '<div class="error_message">' . $_SESSION['errors']['gender'] . '</div>';
+                unset($_SESSION['errors']['gender']);
+            }
+            ?> 
+          </div>
         </div>
         <!----- 問い合わせ ----->
         <div class="form_h">
-          <div class="form_item"> <strong class="form_item_text">お問い合わせ内容</strong> </div>
-          <div class="form_content"> <textarea class="form_textarea" name="content" maxlength="1000"></textarea>
+          <div class="form_item"> 
+            <strong class="form_item_text">お問い合わせ内容</strong> 
+          </div>
+          <div class="form_content"> 
+            <textarea class="form_textarea" name="content" maxlength="1000"></textarea>
             <?php 
-                        if (!empty($_SESSION['errors']['content'])) {
-                            echo '<div class="error_message">' . $_SESSION['errors']['content'] . '</div>';
-                            unset($_SESSION['errors']['content']);
-                        }
-                    ?> </div>
+            if (!empty($_SESSION['errors']['content'])) {
+                echo '<div class="error_message">' . $_SESSION['errors']['content'] . '</div>';
+                unset($_SESSION['errors']['content']);
+            }
+            ?> 
+          </div>
         </div>
       </div>
       <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
