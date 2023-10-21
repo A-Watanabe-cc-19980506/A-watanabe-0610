@@ -8,12 +8,12 @@ $errors = [];
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // 必須項目と文字数制限のバリデーション
     if(empty($_POST['name'])) {
-        $errors['name'] = 'お名前は必須項目です。';
+        $errors['name'] = 'この項目は必須です。';
     } elseif (strlen($_POST['name']) > 30) {
         $errors['name'] = 'お名前は30文字以内で入力してください。';
     }
     if(empty($_POST['content'])){
-        $errors['content'] = 'お問い合わせ内容は必須項目です。';
+        $errors['content'] = 'この項目は必須です。';
     } elseif (strlen($_POST['content']) > 1000) {
         $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
     }
@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // エラーがある場合、セッションにエラー情報を格納
     if (!empty($errors)) {
         $_SESSION['errors'] = $errors;
-        header('Location: work.php');
+        header('Location: work.php#form');
         exit;
     }
     // ここでフォームの処理を行う

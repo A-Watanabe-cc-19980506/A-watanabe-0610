@@ -34,7 +34,7 @@ function questionTwo($list){
     return $sum;
 }
 $list2 = array(1,100,101,301);
-$result = questionOne($list2);
+$result = questionTwo($list2);
 echo $result."<br>";
 ?>
 

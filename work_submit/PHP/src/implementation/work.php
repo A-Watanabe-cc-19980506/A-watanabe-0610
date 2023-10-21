@@ -212,7 +212,7 @@ session_start();
             <strong class="form_item_text">お名前</strong> 
           </div>
           <div class="form_content">
-            <input class="form_input" type="text" name="name" maxlength="30">
+            <input class="form_input" type="text" name="name" required maxlength="30">
             <?php 
             if (!empty($_SESSION['errors']['name'])) {
                 echo '<div class="error_message">' . $_SESSION['errors']['name'] . '</div>';
@@ -227,7 +227,7 @@ session_start();
             <strong class="form_item_text">ご年齢</strong> 
           </div>
           <div class="form_content"> 
-            <select class="form_select" name="age">
+            <select class="form_select" name="age" required>
               <option value="20歳未満">20歳未満</option>
               <option value="20~29歳">20~29歳</option>
               <option value="30~39歳">30~39歳</option>
@@ -250,9 +250,9 @@ session_start();
             <strong class="form_item_text">性別</strong> 
           </div>
           <div class="form_content"> 
-            <input type="radio" id="select_radio1" name="gender" value="男性" checked> 
+            <input type="radio" id="select_radio1" name="gender" value="男性" checked required> 
             <label for="select_radio1">男性</label> <br> 
-            <input type="radio" id="select_radio2" name="gender" value="女性"> 
+            <input type="radio" id="select_radio2" name="gender" value="女性" required> 
             <label for="select_radio2">女性</label>
             <?php 
             if (!empty($_SESSION['errors']['gender'])) {
@@ -268,7 +268,7 @@ session_start();
             <strong class="form_item_text">お問い合わせ内容</strong> 
           </div>
           <div class="form_content"> 
-            <textarea class="form_textarea" name="content" maxlength="1000"></textarea>
+            <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
             <?php 
             if (!empty($_SESSION['errors']['content'])) {
                 echo '<div class="error_message">' . $_SESSION['errors']['content'] . '</div>';
