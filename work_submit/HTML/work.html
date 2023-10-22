@@ -32,8 +32,8 @@
                       <td>30</td>
                       <td>大阪</td>
                     </tr>
-                  </table>
-                  <br>
+                </table>
+                <br>
             </section>
             <section>
                 <p>2.<b><u>imgタグ</u></b></p>
@@ -54,19 +54,29 @@
                 <p>4.<b><u>formタグ</u></b></p>
                 <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
                 <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
-                <p>お名前：<input type="text" name="name" value="" placeholder="田中 太郎"><br>
-                    性別： 男性<input type="radio" name="gender" value="男性" /> 女性<input type="radio" name="性別" value="女性" /><br>
-                    年齢： <select name="age">
+                <form action="obayoshifumi@gmail.com">
+                    お名前：<input type="text" name="name" value="" placeholder="田中 太郎">
+                    <br>
+                    性別：
+                    男性<input type="radio" name="gender" value="男性" />
+                    女性<input type="radio" name="性別" value="女性" />
+                    <br>
+                    年齢：
+                    <select name="age">
                         <option>20歳未満</option>
                         <option>20~29歳</option>
                         <option>30~39歳</option>
                         <option>40~49歳</option>
                         <option>50~59歳</option>
                         <option>60歳以上</option>
-                      </select><br>
-                    抱負： <textarea name="freewords" rows="2" cols="20"></textarea><br>
+                    </select>
+                    <br>
+                    抱負：
+                    <textarea name="freewords" rows="2" cols="20"></textarea>
+                    <br>
                     <input type="submit" value="送信" />
-                </p><br>
+                </form>
+                <br>
             </section>
             <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
             <p><a href="#top">トップへ戻る</a></p>
