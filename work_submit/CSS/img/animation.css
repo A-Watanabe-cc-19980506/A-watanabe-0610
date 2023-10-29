@@ -1,0 +1,11 @@
+
+.sample{
+      animation: fadein-anim 10s ease;
+      opacity: 0;
+}
+
+@keyframes fadein-anim {
+    100% {
+        opacity:1;
+    }
+}

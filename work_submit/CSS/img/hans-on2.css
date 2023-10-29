@@ -1,0 +1,13 @@
+#sample {
+      background-color: red;
+    }
+    @media screen and (max-width:1000px) {
+      #sample {
+        background-color: black;
+      }
+    }
+    @media screen and (max-width:600px) {
+        #sample {
+          background-color: blue;
+        }
+    }

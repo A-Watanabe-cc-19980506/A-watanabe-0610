@@ -1,0 +1,29 @@
+.table-bg {
+    background-color: gray;
+}
+
+.bold {
+    font-weight: bold;
+    font-size: 21px;
+}
+
+.table {
+    border-collapse: collapse;
+    text-align: center;
+}
+
+table,th,td {
+    border: solid 1px; 
+}
+
+.center {
+    text-align: center;
+}
+
+.img {
+    border-radius: 30px;
+}
+
+.red {
+    color: red;
+}
