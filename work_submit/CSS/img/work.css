@@ -27,3 +27,8 @@ table,th,td {
 .red {
     color: red;
 }
+
+.ul-bg {
+    background-color: rgb(226, 216, 216);
+}
+
