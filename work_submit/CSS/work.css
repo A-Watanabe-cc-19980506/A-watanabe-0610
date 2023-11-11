@@ -8,7 +8,7 @@
     border-collapse: collapse;
     text-align: center;
 }
-.title3{
+.title2{
     margin-top: 40px;
 }
 .gazou{
@@ -17,15 +17,15 @@
 .box img{
     border-radius: 55px;
 }
-.select{
+.Discrimination{
     background-color: silver;
     padding-bottom: 50px;
     list-style: none;
 }
-.select1{
+.Discrimination1{
     padding: 0%;
 }
-.li:hover{
+.Distinguish:hover{
     color: red;
 }
 .box1{
@@ -35,73 +35,48 @@
     margin: 0 auto;
     position: relative;
 }
-.ball_left1{
+.ball{
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background-color: lightgray;
+    position: absolute;    
+}
+.rhombus{
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background-color: lightgray;
     position: absolute;
 }
-.rhombus_left1{
+.left1{
+    left: 0px;
+}
+.right1{
+    right: 0px;
+}
+.left2{
+    top: 400px;
+}
+.right2{
+    top: 400px;
+    right: 0px;
+}
+.left3{
     top: 14px;
     left: 114px;
-    width: 70px;
-    height: 70px;
-    transform: rotate(45deg);
-    background-color: lightgray;
-    position: absolute;
 }
-.ball_right1{
-    position: absolute;
-    right: 0px;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: lightgray;
-}
-.rhombus_right1{
-    position: absolute;
+.right3{
     top: 114px;
     right: 14px;
-    width: 70px;
-    height: 70px;
-    transform: rotate(45deg);
-    background-color: lightgray;
 }
-.ball_left2{
-    position: absolute;
-    top: 400px;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: lightgray;
-}
-.rhombus_left2{
-    position: absolute;
+.left4{
     top: 317px;
     left: 14px;
-    width: 70px;
-    height: 70px;
-    transform: rotate(45deg);
-    background-color: lightgray;
 }
-.ball_right2{
-    position: absolute;
-    top: 400px;
-    right: 0px;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: lightgray;
-}
-.rhombus_right2{
-    position: absolute;
+.right4{
     top: 415px;
     right: 113px;
-    width: 70px;
-    height: 70px;
-    transform: rotate(45deg);
-    background-color: lightgray;
 }
 .text1{
     text-shadow: 2px 2px 1px black ;
