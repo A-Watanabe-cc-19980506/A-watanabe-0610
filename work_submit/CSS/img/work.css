@@ -1,13 +1,15 @@
 .table-bg {
-    background-color: gray;
+    background-color: rgb(164, 164, 164);
 }
 
 .bold {
     font-weight: bold;
     font-size: 21px;
+    font-family: serif;
 }
 
 .table {
+    font-family: serif;
     border-collapse: collapse;
     text-align: center;
 }
@@ -18,12 +20,132 @@ table,th,td {
 
 .center {
     text-align: center;
+    font-family: serif;
 }
 
 .img {
     border-radius: 30px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto
 }
 
 .red {
     color: red;
+}
+
+.ul-bg {
+    background-color: rgb(224, 224, 224);
+}
+
+p {
+    font-family: serif;
+}
+
+li {
+    list-style: none;
+    font-family: serif;
+}
+
+.hover:hover {
+    color: red;
+}
+
+.box {
+    width: 800px;
+    height: 500px;
+    background-color: rgb(131, 131, 131);
+    display: table;
+    margin: auto;
+    padding: auto;
+    position: relative;
+}
+
+.item {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    font-family: serif;
+    text-shadow: 3px 3px 0px rgb(0, 0, 0);
+    color: white;
+}
+
+.circle:nth-of-type(1) {
+    width: 80px;
+    height: 80px;
+    background-color: rgb(220, 220, 220);
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.circle:nth-of-type(2) {
+    width: 80px;
+    height: 80px;
+    background-color: rgb(220, 220, 220);
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.circle:nth-of-type(3) {
+    width: 80px;
+    height: 80px;
+    background-color: rgb(220, 220, 220);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.circle:nth-of-type(4) {
+    width: 80px;
+    height: 80px;
+    background-color: rgb(220, 220, 220);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.diamond1 {
+    width: 56px;
+    height: 56px;
+    background-color: rgb(220, 220, 220);
+    transform: rotate(45deg);
+    position: absolute;
+    top: 10px;
+    left: 90px;
+}
+
+.diamond2 {
+    width: 56px;
+    height: 56px;
+    background-color: rgb(220, 220, 220);
+    transform: rotate(45deg);
+    position: absolute;
+    top: 10px;
+    right: 90px;
+}
+
+.diamond3 {
+    width: 56px;
+    height: 56px;
+    background-color: rgb(220, 220, 220);
+    transform: rotate(45deg);
+    position: absolute;
+    bottom: 10px;
+    right: 90px;
+}
+
+.diamond4 {
+    width: 56px;
+    height: 56px;
+    background-color: rgb(220, 220, 220);
+    transform: rotate(45deg);
+    position: absolute;
+    bottom: 90px;
+    left: 10px;
 }
