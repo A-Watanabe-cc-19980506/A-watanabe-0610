@@ -32,31 +32,28 @@
     width: 1000px;
     height: 500px;
     background: gray;
-    margin: auto;
+    margin: 0 auto;
     position: relative;
 }
 .ball_left1{
-    position: absolute;
-    top: 1018px;
-    left: 132px;
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background-color: lightgray;
+    position: absolute;
 }
 .rhombus_left1{
-    position: absolute;
-    top: 1032px;
-    left: 245px;
+    top: 14px;
+    left: 114px;
     width: 70px;
     height: 70px;
     transform: rotate(45deg);
     background-color: lightgray;
+    position: absolute;
 }
 .ball_right1{
     position: absolute;
-    top: 1018px;
-    right: 131px;
+    right: 0px;
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -64,8 +61,8 @@
 }
 .rhombus_right1{
     position: absolute;
-    top: 1132px;
-    right: 146px;
+    top: 114px;
+    right: 14px;
     width: 70px;
     height: 70px;
     transform: rotate(45deg);
@@ -73,8 +70,7 @@
 }
 .ball_left2{
     position: absolute;
-    top: 1418px;
-    left: 132px;
+    top: 400px;
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -82,8 +78,8 @@
 }
 .rhombus_left2{
     position: absolute;
-    top: 1334px;
-    left: 145px;
+    top: 317px;
+    left: 14px;
     width: 70px;
     height: 70px;
     transform: rotate(45deg);
@@ -91,8 +87,8 @@
 }
 .ball_right2{
     position: absolute;
-    top: 1418px;
-    right: 131px;
+    top: 400px;
+    right: 0px;
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -100,26 +96,26 @@
 }
 .rhombus_right2{
     position: absolute;
-    top: 1434px;
-    right: 245px;
+    top: 415px;
+    right: 113px;
     width: 70px;
     height: 70px;
     transform: rotate(45deg);
     background-color: lightgray;
 }
 .text1{
-    text-shadow: 1px 2px 1px black ;
+    text-shadow: 2px 2px 1px black ;
     color: white;
     position: absolute;
-    top: 1230px;
-    left: 480px;
+    top: 220px;
+    left: 340px;
 }
 .text2{
-    text-shadow: 1px 2px 1px black;
+    text-shadow: 2px 2px 1px black;
     color: white;
     position: absolute;
-    top: 1270px;
-    left: 480px;
+    top: 250px;
+    left: 340px;
 }
 .text3{
     padding-top: 20px;
