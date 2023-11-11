@@ -1,0 +1,97 @@
+.title1{
+    margin-bottom: 20px;
+}
+.graph1{
+    background-color: silver;
+}
+.graph{
+    border-collapse: collapse;
+    text-align: center;
+}
+.title2{
+    margin-top: 40px;
+}
+.gazou{
+    text-align: center;
+}
+.box img{
+    border-radius: 55px;
+}
+.Discrimination{
+    background-color: silver;
+    padding-bottom: 50px;
+    list-style: none;
+}
+.Discrimination1{
+    padding: 0%;
+}
+.Distinguish:hover{
+    color: red;
+}
+.box1{
+    width: 1000px;
+    height: 500px;
+    background: gray;
+    margin: 0 auto;
+    position: relative;
+}
+.ball{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    position: absolute;    
+}
+.rhombus{
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+    position: absolute;
+}
+.left1{
+    left: 0px;
+}
+.right1{
+    right: 0px;
+}
+.left2{
+    top: 400px;
+}
+.right2{
+    top: 400px;
+    right: 0px;
+}
+.left3{
+    top: 14px;
+    left: 114px;
+}
+.right3{
+    top: 114px;
+    right: 14px;
+}
+.left4{
+    top: 317px;
+    left: 14px;
+}
+.right4{
+    top: 415px;
+    right: 113px;
+}
+.text1{
+    text-shadow: 2px 2px 1px black ;
+    color: white;
+    position: absolute;
+    top: 220px;
+    left: 340px;
+}
+.text2{
+    text-shadow: 2px 2px 1px black;
+    color: white;
+    position: absolute;
+    top: 250px;
+    left: 340px;
+}
+.text3{
+    padding-top: 20px;
+}
