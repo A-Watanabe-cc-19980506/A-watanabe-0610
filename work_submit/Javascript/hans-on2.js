@@ -1,0 +1,1 @@
+alert('alertを表示');
