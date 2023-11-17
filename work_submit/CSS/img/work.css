@@ -9,7 +9,6 @@
 }
 
 .table {
-    font-family: serif;
     border-collapse: collapse;
     text-align: center;
 }
@@ -20,7 +19,6 @@ table,th,td {
 
 .center {
     text-align: center;
-    font-family: serif;
 }
 
 .img {
@@ -38,13 +36,8 @@ table,th,td {
     background-color: rgb(224, 224, 224);
 }
 
-p {
-    font-family: serif;
-}
-
 li {
     list-style: none;
-    font-family: serif;
 }
 
 .hover:hover {
@@ -65,7 +58,6 @@ li {
     display: table-cell;
     vertical-align: middle;
     text-align: center;
-    font-family: serif;
     text-shadow: 3px 3px 0px rgb(0, 0, 0);
     color: white;
 }
