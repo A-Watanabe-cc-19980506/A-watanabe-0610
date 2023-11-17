@@ -1,11 +1,12 @@
 .table-bg {
-    background-color: rgb(164, 164, 164);
+    background-color: lightgray;
 }
 
 .bold {
     font-weight: bold;
     font-size: 21px;
     margin-top: 1rem;
+    margin-bottom: 1rem;
 }
 
 .table {
@@ -14,7 +15,7 @@
 }
 
 table,th,td {
-    border: solid 1px; 
+    border: solid 1px gray; 
 }
 
 .center {
@@ -30,6 +31,7 @@ table,th,td {
 
 .red {
     color: red;
+    font-weight: bold;
 }
 
 .ul-bg {
@@ -43,6 +45,7 @@ table,th,td {
 }
 .hover {
     text-align: left;
+    width: fit-content;
 }
 
 .hover:hover {
