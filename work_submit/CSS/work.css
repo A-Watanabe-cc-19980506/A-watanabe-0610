@@ -1,0 +1,133 @@
+.header {
+    font-size: 24px;
+}
+table,th,td {
+    text-align: center;
+    border: 1px solid;
+    border-collapse: collapse;
+}
+.one {
+    background-color: rgba(177, 175, 175, 0.648);
+}
+.two {
+    padding-top: 25px;
+}
+#img {
+    text-align: center;
+}
+img {
+    border-radius: 70px;
+    padding-bottom: 20px;
+}
+span {
+    color: red;
+    font-weight: bold;
+}
+.three {
+    background-color: rgba(177, 175, 175, 0.648);
+    padding-bottom: 20px;
+}
+ul {
+    list-style: none;
+    padding-left: 0px;
+}
+.hover:hover {
+    color: red;
+}
+.box {
+    position: relative;
+    background-color: rgb(112, 110, 110);
+    width: 1000px;
+    height: 500px;
+    margin: 0 auto;
+    padding-bottom: 10px;
+    .circle1 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        top: 0;
+        left: 0;
+    }
+    .diamond1 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 70px;
+        height: 70px;
+        transform: rotate(45deg);
+        top: 14px;
+        left: 114px;
+    }
+    .circle2 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        top: 0;
+        right: 0;
+    }
+    .diamond2 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 70px;
+        height: 70px;
+        transform: rotate(45deg);
+        top: 114px;
+        right: 14px;
+    }
+    .circle3 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        bottom: 0;
+        right: 0;
+    }
+    .diamond3 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 70px;
+        height: 70px;
+        transform: rotate(45deg);
+        bottom: 14px;
+        right: 114px;
+    }
+    .circle4 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        bottom: 0;
+        left: 0;
+    }
+    .diamond4 {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 70px;
+        height: 70px;
+        transform: rotate(45deg);
+        bottom: 114px;
+        left: 14px;
+    }
+    .message1 {
+        position: absolute;
+        top: 40%;
+        left: 35%;
+        color: white;
+        text-shadow: 2px 2px 0 black;
+    }
+    .message2 {
+        position: absolute;
+        top: 48%;
+        left: 35%;
+        color: white;
+        text-shadow: 2px 2px 0 black;
+    }
+}
+#sonota {
+    padding-top: 23px;
+}

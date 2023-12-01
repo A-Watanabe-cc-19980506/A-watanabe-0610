@@ -1,0 +1,39 @@
+#this {
+  font-size: 50px;
+  font-family: "游ゴシック";
+  color: rgb(0, 255, 153);
+}
+.block {
+  display: none;
+}
+
+.color {
+  color: green;
+}
+@media screen and (max-width:2000px) {
+  .color {
+    display: none;
+  }
+}
+@media screen and (max-width:1024px) {
+  .color {
+    color: red;
+  }
+}
+.anime {
+  animation-name: sampleanime;
+  animation-duration: 6s;
+  animation-timing-function: ease;
+  animation-iteration-count: infinite;
+}
+@keyframes sampleanime{
+  0%{
+    color: red;
+  }
+  50%{
+    color: blue;
+  }
+  100%{
+    color: green;
+  }
+}
