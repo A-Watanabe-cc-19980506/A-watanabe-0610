@@ -6,24 +6,24 @@ table,th,td {
     border: 1px solid;
     border-collapse: collapse;
 }
-#tableAreaSetting {
+.tableAreaSetting {
     background-color: rgba(177, 175, 175, 0.648);
 }
-#imgAreaSetting {
+.imgAreaSetting {
     padding-top: 25px;
 }
-#img {
+.img {
     text-align: center;
 }
 img {
     border-radius: 70px;
     padding-bottom: 20px;
 }
-#LanguageSetting {
+.LanguageSetting {
     color: red;
     font-weight: bold;
 }
-#ulAreaSetting {
+.ulAreaSetting {
     background-color: rgba(177, 175, 175, 0.648);
     padding-bottom: 20px;
 }
@@ -56,52 +56,52 @@ ul {
         height: 70px;
         transform: rotate(45deg);
     }
-    #CirclePosition1 {
-        top: 0px;
-        left: 0px;
-    }
-    #DiamondPosition1 {
-        top: 14px;
-        left: 114px;
-    }
-    #CirclePosition2 {
-        top: 0;
-        right: 0;
-    }
-    #DiamondPosition2 {
-        top: 114px;
-        right: 14px;
-    }
-    #CirclePosition3 {
-        bottom: 0;
-        right: 0;
-    }
-    #DiamondPosition3 {
-        bottom: 14px;
-        right: 114px;
-    }
-    #CirclePosition4 {
-        bottom: 0;
-        left: 0;
-    }
-    #DiamondPosition4 {
-        bottom: 114px;
-        left: 14px;
-    }
-    .Message {
-        position: absolute;
-        color: white;
-        text-shadow: 2px 2px 0 black;
-    }
-    #MessagePosition1 {
-        top: 40%;
-        left: 35%;
-    }
-    #MessagePosition2 {
-        top: 48%;
-        left: 35%;
-    }
 }
-#sonota {
+.CirclePosition1 {
+    top: 0px;
+    left: 0px;
+}
+.DiamondPosition1 {
+    top: 14px;
+    left: 114px;
+}
+.CirclePosition2 {
+    top: 0;
+    right: 0;
+}
+.DiamondPosition2 {
+    top: 114px;
+    right: 14px;
+}
+.CirclePosition3 {
+    bottom: 0;
+    right: 0;
+}
+.DiamondPosition3 {
+    bottom: 14px;
+    right: 114px;
+}
+.CirclePosition4 {
+    bottom: 0;
+    left: 0;
+}
+.DiamondPosition4 {
+    bottom: 114px;
+    left: 14px;
+}
+.Message {
+    position: absolute;
+    color: white;
+    text-shadow: 2px 2px 0 black;
+}
+    .MessagePosition1 {
+    top: 40%;
+    left: 35%;
+}
+.MessagePosition2 {
+    top: 48%;
+    left: 35%;
+}
+.sonota {
     padding-top: 23px;
 }
