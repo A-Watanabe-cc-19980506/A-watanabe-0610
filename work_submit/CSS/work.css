@@ -56,6 +56,11 @@ ul {
         height: 70px;
         transform: rotate(45deg);
     }
+    .Message {
+        position: absolute;
+        color: white;
+        text-shadow: 2px 2px 0 black;
+    }
 }
 .CirclePosition1 {
     top: 0px;
@@ -89,12 +94,7 @@ ul {
     bottom: 114px;
     left: 14px;
 }
-.Message {
-    position: absolute;
-    color: white;
-    text-shadow: 2px 2px 0 black;
-}
-    .MessagePosition1 {
+.MessagePosition1 {
     top: 40%;
     left: 35%;
 }
