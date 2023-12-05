@@ -1,4 +1,4 @@
-.header {
+.Header {
     font-size: 24px;
 }
 table,th,td {
@@ -6,13 +6,13 @@ table,th,td {
     border: 1px solid;
     border-collapse: collapse;
 }
-.tableAreaSetting {
+.TableAreaSetting {
     background-color: rgba(177, 175, 175, 0.648);
 }
-.imgAreaSetting {
+.ImgAreaSetting {
     padding-top: 25px;
 }
-.img {
+.CenterArrangement {
     text-align: center;
 }
 img {
@@ -23,7 +23,7 @@ img {
     color: red;
     font-weight: bold;
 }
-.ulAreaSetting {
+.UlAreaSetting {
     background-color: rgba(177, 175, 175, 0.648);
     padding-bottom: 20px;
 }
@@ -35,7 +35,7 @@ ul {
 .ListSetting:hover {
     color: red;
 }
-.box {
+.Box {
     position: relative;
     background-color: rgb(112, 110, 110);
     width: 1000px;
@@ -102,6 +102,6 @@ ul {
     top: 48%;
     left: 35%;
 }
-.sonota {
+.Others {
     padding-top: 23px;
 }
