@@ -1,0 +1,107 @@
+.Header {
+    font-size: 24px;
+}
+table,th,td {
+    text-align: center;
+    border: 1px solid;
+    border-collapse: collapse;
+}
+.TableAreaSetting {
+    background-color: rgba(177, 175, 175, 0.648);
+}
+.ImgAreaSetting {
+    padding-top: 25px;
+}
+.CenterArrangement {
+    text-align: center;
+}
+img {
+    border-radius: 70px;
+    padding-bottom: 20px;
+}
+.LanguageSetting {
+    color: red;
+    font-weight: bold;
+}
+.UlAreaSetting {
+    background-color: rgba(177, 175, 175, 0.648);
+    padding-bottom: 20px;
+}
+ul {
+    list-style-type: none;
+    margin: 0px;
+    padding-left: 0px;
+}
+.ListSetting:hover {
+    color: red;
+}
+.Box {
+    position: relative;
+    background-color: rgb(112, 110, 110);
+    width: 1000px;
+    height: 500px;
+    margin: 0 auto;
+    padding-bottom: 10px;
+    .Circle {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+    }
+    .Diamond {
+        position: absolute;
+        background-color: rgb(233, 233, 233);
+        width: 70px;
+        height: 70px;
+        transform: rotate(45deg);
+    }
+    .Message {
+        position: absolute;
+        color: white;
+        text-shadow: 2px 2px 0 black;
+    }
+}
+.CirclePosition1 {
+    top: 0px;
+    left: 0px;
+}
+.DiamondPosition1 {
+    top: 14px;
+    left: 114px;
+}
+.CirclePosition2 {
+    top: 0;
+    right: 0;
+}
+.DiamondPosition2 {
+    top: 114px;
+    right: 14px;
+}
+.CirclePosition3 {
+    bottom: 0;
+    right: 0;
+}
+.DiamondPosition3 {
+    bottom: 14px;
+    right: 114px;
+}
+.CirclePosition4 {
+    bottom: 0;
+    left: 0;
+}
+.DiamondPosition4 {
+    bottom: 114px;
+    left: 14px;
+}
+.MessagePosition1 {
+    top: 40%;
+    left: 35%;
+}
+.MessagePosition2 {
+    top: 48%;
+    left: 35%;
+}
+.Others {
+    padding-top: 23px;
+}
