@@ -42,7 +42,6 @@ if(!(count($errors) === 0)){
     header("Location:work.php#inquiry_link"); // エラーがある場合は元のフォームにリダイレクト
     exit;
 }
-// ここでフォームの処理を行う
 
 // POSTデータをセッションに保存
 $_SESSION["form_data"] = $_POST;
@@ -151,14 +150,14 @@ $gender_array=[
             </div>
         </div>
         <div class="confirm_check_text">
-                    <p>
+                    <p class="private_text">
                         <?php
                             if(($_POST["display_flg"]) == "0"){
                                 echo "問い合わせ内容を公開しない";
                             }
                         ?>
                     </p>
-                    <p class="checktext">
+                    <p class="public_text">
                         <?php
                             if(($_POST["display_flg"]) == "1"){
                                 echo "問い合わせ内容を公開する";

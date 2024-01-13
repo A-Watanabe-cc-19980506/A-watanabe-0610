@@ -73,10 +73,12 @@ html{
   height: 50px; 
   text-align: center;
 }
+
 .checkbox_item{
   width: 500px; 
   margin: 20px auto;
 }
+
 .checkbox_text{
   font-family: Serif; 
   display:inline;
@@ -85,14 +87,18 @@ html{
 /* ----- confirmチェックボックス 始まり ----- */
 .confirm_check_text{
   font-family: Serif; 
-  color: red; 
   text-align: center;
+}
+
+.public_text{
+  color: red;
 }
 /* ----- お問い合わせ一覧 始まり ----- */
 .form_row{
   display: flex;
   width: 100%;
 }
+
 .form_item{
   padding: 10px;
   width: 30%;
@@ -550,6 +556,7 @@ footer{
 .completed_text{
   margin-top: 50px;
 }
+
 /* ----- バリデーション エラーメッセージ ----- */
 
 .error_message{
@@ -634,7 +641,6 @@ footer{
   }
 }
 /* ----- 400px以下 終わり ----- */
-
 .back_link{
   width: 150px;
   margin: 50px auto;
