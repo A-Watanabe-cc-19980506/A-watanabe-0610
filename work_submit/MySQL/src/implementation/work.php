@@ -300,7 +300,7 @@ $age_array = [
             <strong class="form_item_text">ご要望</strong> 
           </div>
           <div class="form_content"> 
-            <textarea class="form_textarea" name="request" required max_length="1000"></textarea>
+            <textarea class="form_textarea" name="request" max_length="1000"></textarea>
             <div class="error_message">
               <?php 
                 echo isset($errors["request_length"]) ? $errors["request_length"] : null; 

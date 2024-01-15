@@ -15,7 +15,7 @@ $errors = array();
 if(empty($_POST["name"])){
     $errors["name"] = "お名前は必須です。";
 }
-if(mb_strlen($_POST["name"]) >= 30){
+if(mb_strlen($_POST["name"]) > 30){
     $errors["name_length"] = "お名前は30文字以内で入力してください。";
 }
 if(empty($_POST["age"])){
@@ -27,13 +27,10 @@ if(empty($_POST["gender"])){
 if(empty($_POST["question"])){
     $errors["question"] = "お問い合わせ内容は必須です。";
 }
-if(mb_strlen($_POST["question"]) >= 1000){
+if(mb_strlen($_POST["question"]) > 1000){
     $errors["question_length"] = "お問い合わせ内容は1000文字以内で入力してください。";
 }
-if(empty($_POST["request"])){
-    $errors["request"] = "ご要望は必須です。";
-}
-if(mb_strlen($_POST["request"]) >= 1000){
+if(mb_strlen($_POST["request"]) > 1000){
     $errors["request_length"] = "ご要望は1000文字以内で入力してください。";
 }
 // エラーがある場合、セッションにエラー情報を格納
@@ -43,23 +40,16 @@ if(!(count($errors) === 0)){
     exit;
 }
 
-// POSTデータをセッションに保存
+// セッションにフォームデータを保存
 $_SESSION["form_data"] = $_POST;
 
-// セッションからデータを取得
-$name = $_SESSION["form_data"]["name"];
-$age = $_SESSION["form_data"]["age"];
-$gender = $_SESSION["form_data"]["gender"];
-$question = $_SESSION["form_data"]["question"];
-$request = $_SESSION["form_data"]["request"];
-$display_flg = $_SESSION["form_data"]["display_flg"];
-
-$_SESSION["name"] = $name;
-$_SESSION["age"] = $age;
-$_SESSION["gender"] = $gender;
-$_SESSION["question"] = $question;
-$_SESSION["request"] = $request;
-$_SESSION["display_flg"] = $display_flg;
+// セッションからデータを取得して同じデータを再設定
+$_SESSION["name"] = $_SESSION["form_data"]["name"] ?? '';
+$_SESSION["age"] = $_SESSION["form_data"]["age"] ?? '';
+$_SESSION["gender"] = $_SESSION["form_data"]["gender"] ?? '';
+$_SESSION["question"] = $_SESSION["form_data"]["question"] ?? '';
+$_SESSION["request"] = $_SESSION["form_data"]["request"] ?? '';
+$_SESSION["display_flg"] = $_SESSION["form_data"]["display_flg"] ?? '';
 
 unset($_SESSION["inserted"]); // 不要なセッション変数を削除
 
