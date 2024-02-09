@@ -38,6 +38,12 @@ header {
 .drawer_open {
     display: none;
 }
+.drawer_close {
+    display: none;
+}
+.nav_content {
+    display: none;
+}
 
 /*タイトル*/
 .main {
@@ -424,6 +430,7 @@ header {
     } 
     /* メニューのデザイン*/
     .nav_content {
+        display: block;
         width: 100%;
         height: 10%;
         top: 0;
