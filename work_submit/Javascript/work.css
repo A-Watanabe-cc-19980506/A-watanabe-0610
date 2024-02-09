@@ -1,0 +1,527 @@
+/*ヘッダー*/
+header {
+    width: 100%;
+    height: 10%;
+    background-color: aliceblue;
+    position: fixed;
+    top: 0%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 999;
+    font-family: serif;
+}
+.logo {
+    font-size: 1.5vw;
+    font-weight: bold;
+}
+.gnav {
+    margin-right: 15px;
+}
+.gnav_menu {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+.g_link {
+    padding: 0 15px;
+}
+.gnav_item {
+    font-size: 1.1vw;
+    text-decoration: none;
+    color: black;
+}
+
+/*ハンバーガーメニュー*/
+/* チェックボックスを非表示にする */
+.drawer_open {
+    display: none;
+}
+
+/*タイトル*/
+.main {
+    position: relative;
+}
+.main img {
+    width: 100%;
+    height: auto;
+    opacity: 80%;
+}
+.main-text {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    color: white;
+    font-size: 6vw;
+    font-family: serif;
+    font-weight: bold;
+    z-index: 100;
+    animation-name: main-text;
+    animation-duration: 3s;
+}
+@keyframes main-text {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+/*果物のある生活*/
+
+.section1 {
+    width: 100%;
+    margin: 50px auto;
+    position: relative;
+    font-family: serif;
+}
+.inner1 {
+    margin-top: -1rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+.Intro-item {
+    display: flex;
+    width: 100%;
+}
+@media screen and (max-width: 768px) {
+    .Intro-item {
+        display: block;
+    }
+}
+#text-area1 {
+    opacity: 0;
+}
+#text-area2 {
+    opacity: 0;
+}
+#text-area3 {
+    opacity: 0;
+}
+#text-area1.active,
+#text-area2.active,
+#text-area3.active {
+    width: 85%;
+    margin: auto;
+    opacity: 1;
+    animation-name: text-area;
+    animation-duration: 3s;
+}
+@keyframes text-area {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+.health {
+    display: block;
+    margin: auto;
+    margin-bottom: 3rem;
+    box-sizing: border-box;
+    width: 85%;
+    border: 3px solid silver;
+    border-radius: 10%;
+    flex: 1;
+}
+.beauty {
+    display: block;
+    margin: auto;
+    margin-bottom: 3rem;
+    box-sizing: border-box;
+    width: 85%;
+    border: 3px solid silver;
+    border-radius: 10%;
+    flex: 1;
+}
+.present {
+    display: block;
+    margin: auto;
+    margin-bottom: 3rem;
+    box-sizing: border-box;
+    width: 85%;
+    border: 3px solid silver;
+    border-radius: 10%;
+    flex: 1;
+}
+.health p {
+    text-align: left;
+}
+.beauty p {
+    text-align: left;
+}
+.present p {
+    text-align: left;
+}
+.health-design {
+    text-align: center;
+    margin: 1rem;
+}
+.beauty-design {
+    text-align: center;
+    margin: 1rem;
+}
+.present-design {
+    text-align: center;
+    margin: 1rem;
+}
+.healthlogo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    line-height: 100px;
+    margin-left:50%;
+    transform: translate(-50%,0%);
+    background-color: #ff7f50;
+    font-weight: bold;
+    opacity: 1;
+    animation-name: healthlogo;
+    animation-duration: 1s;
+}
+.beautylogo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    line-height: 100px;
+    margin-left:50%;
+    transform: translate(-50%,0%);
+    background-color: #e0c0c0;
+    font-weight: bold;
+    opacity: 1;
+    animation-name: beautylogo;
+    animation-duration: 1s;
+}
+.presentlogo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    line-height: 100px;
+    margin-left:50%;
+    transform: translate(-50%,0%);
+    background-color: #D5EAD8;
+    font-weight: bold;
+    opacity: 1;
+    animation-name: presentlogo;
+    animation-duration: 1s;
+}
+@keyframes healthlogo {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+@keyframes beautylogo {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+@keyframes presentlogo {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+.health-subtitle {
+    text-align: center;
+}
+.beauty-subtitle {
+    text-align: center;
+}
+.present-subtitle {
+    text-align: center;
+}
+
+/*果物紹介*/
+
+.section2 {
+    height: auto;
+    margin: auto;
+    font-family: serif;
+}
+.inner2 {
+    text-align: center;
+}
+.img-area {
+    width: 100%;
+    max-width: 50%;
+    height: 75vh;
+    object-fit:cover
+}
+.explain-area {
+    width: 85%;
+    margin: auto;
+}
+.explain-title {
+    text-align: center;
+    font-size: 2.6vw;
+}
+.explain-subtitle {
+    font-size: 1.6vw;
+}
+.explain-area ul {
+    list-style: none;
+    padding: 0;
+}
+.explain-text {
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+    overflow-wrap: normal;
+}
+.orange-text {
+    flex: 1;
+    background-color: orange;
+    color: white;
+}
+.grape-text {
+    flex: 1;
+    background-color: #ba55d3;
+    color: white;
+}
+.strawberry-text {
+    flex: 1;
+    background-color: #dc143c;
+    color: white;
+}
+#orange-content,
+#grape-content, 
+#strawberry-content {
+    display: none;
+}
+#orange-content.active,
+#grape-content.active,
+#strawberry-content.active {
+    display: flex;
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+}
+.change-area {
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+}
+.button-area {
+    width: 90px;
+}
+.select_button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    border: none;
+}
+.select_button:hover {
+    position: relative;
+    top: -10px;
+    width: 40px;
+    height: 40px;
+}
+.select1 {
+    background-color: #ff7f50;
+}
+.select2 {
+    background-color: #ba55d3;
+}
+.select3 {
+    background-color: #dc143c;
+}
+
+@media screen and (max-width:400px) {
+    /*ヘッダー*/
+    header {
+        display: none;
+    }
+    /*果物紹介*/
+    .img-area {
+        width: 0%;
+        max-width: 0%;
+        height: 0vh;
+        object-fit:cover
+    }
+    .explain-area {
+        width: 85%;
+        margin: auto;
+        text-shadow:  1px 1px 2px black;
+    }
+    .explain-title {
+        text-align: center;
+        font-size: 8vw;
+    }
+    .explain-subtitle {
+        font-size: 4.9vw;
+    }
+    .explain-area ul {
+        list-style: none;
+        padding: 0;
+    }
+    .explain-text {
+        font-size: 4vw;
+        padding-bottom: 10px;
+        overflow-wrap: normal;
+    }
+    .orange-text {
+        background-image: url(img/orange.jpg);
+        color: white;
+    }
+    .grape-text {
+        background-image: url(img/grape.jpg);
+        color: white;
+    }
+    .strawberry-text {
+        background-image: url(img/strawberry.jpg);
+        color: white;
+    }
+
+    /*グローバルナビ*/
+    .gnav_item {
+        font-size: 3vw;
+    }
+
+    /*アイコン表示*/
+    #drawer_open {
+        display: flex;
+        height: 30px;
+        width: 22px;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        z-index: 100;/* 重なり順を一番上にする */
+        cursor: pointer;
+    }
+    /* ハンバーガーメニューのアイコン */
+    #drawer_open span,
+    #drawer_open span:before,
+    #drawer_open span:after {
+        content: '';
+        display: block;
+        height: 3px;
+        width: 25px;
+        border-radius: 3px;
+        background: #555;
+        transition: 0.5s;
+        position: absolute;
+        cursor: pointer;
+    }
+    /* 三本線の一番上の棒の位置調整 */
+    #drawer_open span:before {
+        bottom: 8px;
+    }
+    /* 三本線の一番下の棒の位置調整 */
+    #drawer_open span:after {
+        top: 8px;
+    } 
+    /* メニューのデザイン*/
+    .nav_content {
+        width: 100%;
+        height: 10%;
+        top: 0;
+        left: 100%; /* メニューを画面の外に飛ばす */
+        z-index: 1000;
+        position: fixed;
+        background: #fff;
+        transition: .3s ease-in-out;
+    }
+    .drawer_close {
+        display: none;
+        position: fixed;
+        z-index: 999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        opacity: 0;
+        transition: .3s ease-in-out;
+    }
+    /* アイコンがクリックされたらメニューを表示 */
+    #drawer_input:checked ~ .nav_content {
+        left: 0;/* メニューを画面に入れる */
+    }
+    #drawer_input:checked ~ .drawer_close {
+        display: block;
+        opacity: 0.5;
+    }
+}
+
+/*お問合せ*/
+.contact h2 {
+    text-align: center;
+}
+.form * {
+    box-sizing: border-box;
+}
+.contact-table {
+    width: 90%;
+    margin: auto;
+    margin-bottom: 3rem;
+    border-collapse: collapse;
+}
+.contact-item,
+.contact-body {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+.contact-item {
+    text-align: left;
+    vertical-align: top;
+    width: 30%;
+    background-color: #D5EAD8;
+}
+.box1 {
+    height: 80px;
+}
+.contact-sex + .contact-sex {
+    margin-left: 10px;
+}
+.contact-body {
+  width: 70%;
+}
+.form-text {
+    font-size: 8px
+}
+.form-name {
+    width: 100%;
+    border: 1px solid silver;
+    max-width: 400px;
+}
+.form-select {
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+.form-textarea {
+    width: 100%;
+    padding: 0px;
+    height: 50px;
+    border: 1px solid silver;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+.contact-check,
+.trans-button {
+    text-align: center;
+}
+
+/*コピーライト*/
+#footer {
+    margin-top: 30px;
+    border-top: 1px solid #745850;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.copyright {
+    text-align: center;
+}
