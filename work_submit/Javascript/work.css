@@ -89,12 +89,25 @@ header {
     text-align: center;
 }
 .Intro-item {
-    display: flex;
+    display: block;
     width: 100%;
 }
-@media screen and (max-width: 768px) {
+@media screen and (min-width: 1024px) {
     .Intro-item {
-        display: block;
+        display: flex;
+        width: 100%;
+    }
+    .health {
+        height: 80vh;
+        max-width: 30%;
+    }
+    .beauty {
+        height: 80vh;
+        max-width: 30%;
+    }
+    .present {
+        height: 80vh;
+        max-width: 30%;
     }
 }
 #text-area1 {
