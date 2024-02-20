@@ -21,7 +21,7 @@ th,td{
     font-weight: bold;
 }
 
-.img01{
+.main_img{
     border-radius: 10%;
     margin: auto;
 }
@@ -47,7 +47,7 @@ ul{
     position: relative;
 }
 
-.l_top_circle_div{
+.left_top_circle_div{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -55,7 +55,7 @@ ul{
     background-color: lightgray;        
 }
 
-.l_top_diamond_div{
+.left_top_diamond_div{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -65,7 +65,7 @@ ul{
     background-color: lightgray;
 }
 
-.r_top_circle_div{
+.right_top_circle_div{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -74,7 +74,7 @@ ul{
     background-color: lightgray;
 }
 
-.r_top_diamond_div{
+.right_top_diamond_div{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -84,7 +84,7 @@ ul{
     background-color: lightgray;
 }
 
-.l_bottom_diamond_div{
+.left_bottom_diamond_div{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -95,7 +95,7 @@ ul{
 
 }
 
-.l_bottom_circle_div{
+.left_bottom_circle_div{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -105,7 +105,7 @@ ul{
 
 }
 
-.r_bottom_diamond_div{
+.right_bottom_diamond_div{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -115,7 +115,7 @@ ul{
     background-color: lightgray;
 }
 
-.r_bottom_circle_div{
+.right_bottom_circle_div{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -125,7 +125,7 @@ ul{
     background-color: lightgray;
 }
 
-.text_div{
+.position_text_div{
     position: absolute;
     top: 200px;
     left: 350px;
