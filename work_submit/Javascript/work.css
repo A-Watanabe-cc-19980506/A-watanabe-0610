@@ -55,7 +55,7 @@ header {
     margin-top: 15px;
 }
 .main img {
-    width: 100%;
+    max-width: 100%;
     height: auto;
     opacity: 80%;
 }
@@ -106,18 +106,17 @@ header {
     }
     .Intro-item {
         display: flex;
-        width: 100%;
+        width: 85%;
+        height: 525px;
+        margin: auto;
     }
     .health {
-        height: 80vh;
         max-width: 30%;
     }
     .beauty {
-        height: 80vh;
         max-width: 30%;
     }
     .present {
-        height: 80vh;
         max-width: 30%;
     }
 }
@@ -148,34 +147,28 @@ header {
     }
 }
 .health {
-    display: block;
     margin: auto;
     margin-bottom: 3rem;
     box-sizing: border-box;
     width: 85%;
     border: 3px solid silver;
     border-radius: 10%;
-    flex: 1;
 }
 .beauty {
-    display: block;
     margin: auto;
     margin-bottom: 3rem;
     box-sizing: border-box;
     width: 85%;
     border: 3px solid silver;
     border-radius: 10%;
-    flex: 1;
 }
 .present {
-    display: block;
     margin: auto;
     margin-bottom: 3rem;
     box-sizing: border-box;
     width: 85%;
     border: 3px solid silver;
     border-radius: 10%;
-    flex: 1;
 }
 .health p {
     text-align: left;
@@ -288,7 +281,7 @@ header {
     object-fit:cover
 }
 .explain-area {
-    width: 85%;
+    width: 90%;
     margin: auto;
 }
 .explain-title {
@@ -297,6 +290,7 @@ header {
 }
 .explain-subtitle {
     font-size: 1.6vw;
+    margin-top: -2.6vh;
 }
 .explain-area ul {
     list-style: none;
@@ -525,7 +519,6 @@ header {
 .form-name {
     width: 100%;
     border: 1px solid silver;
-    max-width: 400px;
 }
 .form-select {
     width: 100%;
