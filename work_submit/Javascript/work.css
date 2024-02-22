@@ -107,16 +107,18 @@ header {
     .Intro-item {
         display: flex;
         width: 85%;
-        height: 525px;
         margin: auto;
     }
     .health {
+        height: 600px;
         max-width: 30%;
     }
     .beauty {
+        height: 600px;
         max-width: 30%;
     }
     .present {
+        height: 600px;
         max-width: 30%;
     }
 }
