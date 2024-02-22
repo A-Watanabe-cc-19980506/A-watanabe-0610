@@ -99,6 +99,11 @@ header {
     margin-bottom: -20px;
 }
 @media screen and (min-width: 1024px) {
+    .inner1 {
+        margin-top: 5%;
+        margin-bottom: 5%;
+        text-align: center;
+    }
     .Intro-item {
         display: flex;
         width: 100%;
