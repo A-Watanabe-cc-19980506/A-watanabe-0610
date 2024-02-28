@@ -1,0 +1,109 @@
+.table_section{
+    width: 100%;
+    background-color: lightgray;
+}
+
+table{
+    border-collapse: collapse;
+}
+
+th,td{
+    text-align: center;
+    border: solid 1px gray;
+}
+
+.img_class{
+    text-align: center;
+}
+
+.alt_red{
+    color: red;
+    font-weight: bold;
+}
+
+.main_img{
+    border-radius: 10%;
+    margin: auto;
+}
+
+.ul_section{
+    background-color: lightgray;
+}
+
+ul{
+    padding-left: 0;
+    list-style: none
+}
+
+.li_language:hover{
+    color: red;
+}
+
+.top_div{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+
+.circle{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+
+.diamond{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.left_top_diamond{
+    left: 114.3px;
+    top: 14.3px;
+}
+
+.right_top_circle{
+    right: 0px;
+}
+
+.right_top_diamond{
+    right: 14.3px;
+    top: 114.3px;
+
+}
+
+.left_bottom_diamond{
+    bottom: 114.3px;
+    left: 14.3px;
+}
+
+.left_bottom_circle{
+    bottom: 0px;
+}
+
+.right_bottom_diamond{
+    bottom: 14.3px;
+    right: 114.3px;
+}
+
+.right_bottom_circle{
+    bottom: 0px;
+    right: 0px;
+}
+
+.position_text_div{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.div_text{
+    color: white;
+    text-shadow: 2px 2px black;    
+}
