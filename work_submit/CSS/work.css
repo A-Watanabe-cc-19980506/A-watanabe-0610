@@ -1,0 +1,143 @@
+/*テーブル*/
+.aaa {
+    width: 100%;
+    background-color: lightgray;
+}
+
+h1 {
+    font-weight: bold;
+    font-size: 24px;
+}
+
+table,
+thead,
+tbody,
+tr,
+td,
+th {
+    border: 1px solid #333;
+    border-collapse: collapse;
+}
+
+/*画像*/
+.photo {
+    text-align: center;
+}
+
+.alt {
+    color: red;
+    font-weight: bold;
+}
+
+img {
+    border-radius: 50px;
+    margin: auto;
+}
+
+/*ul*/
+.ccc {
+    width: 100%;
+    background-color: lightgrey;
+}
+
+div {
+    display: block;
+}
+
+ul {
+    padding-left: 0;
+}
+
+li {
+    list-style: none;
+}
+
+/*要素*/
+.ddd {
+    width: 1000px;
+    height: 500px;
+    background-color: grey;
+    position: relative;
+    margin: auto;
+}
+
+.circle,
+.circle3,
+.circle5,
+.circle7 {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: lightgray;
+}
+
+.circle2,
+.circle4,
+.circle6,
+.circle8 {
+    width: 80px;
+    height: 80px;
+    transform: rotate(45deg);
+    background: lightgray;
+}
+
+.circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.circle2 {
+    position: absolute;
+    top: 15px;
+    left: 115px;
+}
+
+.circle3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.circle4 {
+    position: absolute;
+    bottom: 115px;
+    left: 15px;
+}
+
+.circle5 {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.circle6 {
+    position: absolute;
+    top: 115px;
+    right: 15px;
+}
+
+.circle7 {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.circle8 {
+    position: absolute;
+    bottom: 15px;
+    right: 115px;
+}
+
+.youso {
+    color: aliceblue;
+    position: absolute;
+    left: 350px;
+    top: 200px;
+}
+
+.youso2 {
+    color: white;
+    font-size: 18px;
+    text-shadow: 3px 3px 50px black;
+}
