@@ -28,6 +28,7 @@ ul{
 }
 li{
     list-style: none;
+    display: inline;
 }
 .hover_red:hover{
     color: red;
@@ -47,75 +48,49 @@ li{
     text-shadow: 3px 3px 2px black;
     text-align: left;  
 }
-.circle1{
+.circle1,.circle2,.circle3,.circle4{
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background-color: rgb(209, 209, 209);
     position: absolute;
+}
+.circle1{
     top:0;
     left:0;
 }
 .circle2{
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: rgb(209, 209, 209);
-    position: absolute;
     top:0;
     right:0;
 }
 .circle3{
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: rgb(209, 209, 209);
-    position: absolute;
     bottom:0;
     left:0;
 }
 .circle4{
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: rgb(209, 209, 209);
-    position: absolute;
     bottom:0;
     right:0;
 }
-.diamond1{
+.diamond1,.diamond2,.diamond3,.diamond4{
     width: 70px;
     height: 70px;
     transform: rotate(45deg);
     background-color: rgb(209, 209, 209);
     position: absolute;
+}
+.diamond1{
     top:15px;
     left: 115px;
 }
 .diamond2{
-    width: 70px;
-    height: 70px;
-    transform: rotate(45deg);
-    background-color: rgb(209, 209, 209);
-    position: absolute;
     top:115px;
     right: 15px;
 }
 .diamond3{
-    width: 70px;
-    height: 70px;
-    transform: rotate(45deg);
-    background-color: rgb(209, 209, 209);
-    position: absolute;
     bottom:115px;
     left: 15px;
 }
 .diamond4{
-    width: 70px;
-    height: 70px;
-    transform: rotate(45deg);
-    background-color: rgb(209, 209, 209);
-    position: absolute;
     bottom:15px;
     right: 115px;
 }
