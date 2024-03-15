@@ -1,0 +1,74 @@
+<html>
+    <head>
+        <title>HTMLをCSSで装飾してみよう!</title>
+        <meta charset="utf-8">
+        <meta name="description" content="このLESSONではHTMLにCSSで装飾をする方法を学びます">
+        <meta name="viewport" contet="width=device-width,initial-scale=1.0"> 
+        <link rel="stylesheet" href="./work.css">
+    </head>
+    <body>
+        <div class="gray_background">
+            <h2>tableを装飾してみよう</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>名前</th>
+                        <th>年齢</th>
+                        <th>出身</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>田中</td>
+                        <td class="table_age">20</td>
+                        <td>東京</td>
+                    </tr>
+                    <tr>
+                        <td>山田</td>
+                        <td class="table_age">30</td>
+                        <td>大阪</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <br>
+        <div>
+            <h2>imgを装飾してみよう</h2>
+            <p class="content_center">画像が表示されない場合の<span class="red">alt</span>も設定してください。</p>
+            <div class="img_center">
+                <img src="./img/code.jpg" alt="プログラミング画面">
+            </div>
+        </div>
+        <br>
+        <div class="gray_background">
+            <h2>ulを装飾してみよう</h2>
+            <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+            <ul>
+                <li class="hover_red">HTML</li><br>
+                <li class="hover_red">CSS</li><br>
+                <li class="hover_red">Javascript</li>
+                <br>
+                <br>
+            </ul>
+        </div>
+        <h2>要素を配置してみよう</h2>
+        <div class="graphic_rendition">
+            <div class="circle1"></div>
+            <div class="circle2"></div>
+            <div class="circle3"></div>
+            <div class="circle4"></div>
+            <dim class="diamond1"></dim>
+            <dim class="diamond2"></dim>
+            <dim class="diamond3"></dim>
+            <dim class="diamond4"></dim>
+            <div>
+                <p class="content_white">各要素のpxは自由に指定してください。</p>
+                <p class="content_white">一番大きいdivの横幅と円の直径は10:1です。</p>
+            </div>
+        </div>
+        <br>
+        <div>
+            <p>他に使ってみたいCSSがあったらこの下に書いてみてください！</p>
+        </div>
+    </body>
+</html>
