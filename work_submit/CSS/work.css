@@ -4,9 +4,13 @@
     background-color: lightgray;
 }
 
-h1 {
+h1,h2,h3,h4{
     font-weight: bold;
     font-size: 24px;
+}
+
+h2{
+    margin-top: 40px;
 }
 
 table,
@@ -17,6 +21,10 @@ td,
 th {
     border: 1px solid #333;
     border-collapse: collapse;
+}
+
+tr{
+    text-align: center;
 }
 
 /*画像*/
@@ -37,6 +45,7 @@ img {
 /*ul*/
 .ccc {
     width: 100%;
+    height: 200px;
     background-color: lightgrey;
 }
 
@@ -59,6 +68,7 @@ li {
     background-color: grey;
     position: relative;
     margin: auto;
+    margin-bottom: 40px;
 }
 
 .circle,
@@ -75,8 +85,8 @@ li {
 .circle4,
 .circle6,
 .circle8 {
-    width: 80px;
-    height: 80px;
+    width: 72px;
+    height: 72px;
     transform: rotate(45deg);
     background: lightgray;
 }
@@ -138,6 +148,6 @@ li {
 
 .youso2 {
     color: white;
-    font-size: 18px;
+    font-size: 16px;
     text-shadow: 3px 3px 50px black;
 }
