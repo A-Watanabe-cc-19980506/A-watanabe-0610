@@ -1,5 +1,5 @@
 /*テーブル*/
-.aaa {
+.table-decoration{
     width: 100%;
     background-color: lightgray;
 }
@@ -13,13 +13,8 @@ h2{
     margin-top: 40px;
 }
 
-table,
-thead,
-tbody,
-tr,
-td,
-th {
-    border: 1px solid #333;
+table,tr,td,th {
+    border: 1px solid rgb(134, 125, 125);
     border-collapse: collapse;
 }
 
@@ -43,7 +38,7 @@ img {
 }
 
 /*ul*/
-.ccc {
+.ul-decoration {
     width: 100%;
     height: 200px;
     background-color: lightgrey;
@@ -61,8 +56,12 @@ li {
     list-style: none;
 }
 
+li:hover{
+    color: red;
+}
+
 /*要素*/
-.ddd {
+.element-decoration {
     width: 1000px;
     height: 500px;
     background-color: grey;
@@ -71,33 +70,27 @@ li {
     margin-bottom: 40px;
 }
 
-.circle,
-.circle3,
-.circle5,
-.circle7 {
+.circle {
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background: lightgray;
 }
 
-.circle2,
-.circle4,
-.circle6,
-.circle8 {
+.diamond{
     width: 72px;
     height: 72px;
     transform: rotate(45deg);
     background: lightgray;
 }
 
-.circle {
+.circle1 {
     position: absolute;
     top: 0;
     left: 0;
 }
 
-.circle2 {
+.diamond2 {
     position: absolute;
     top: 15px;
     left: 115px;
@@ -109,7 +102,7 @@ li {
     left: 0;
 }
 
-.circle4 {
+.diamond4 {
     position: absolute;
     bottom: 115px;
     left: 15px;
@@ -121,7 +114,7 @@ li {
     right: 0;
 }
 
-.circle6 {
+.diamond6 {
     position: absolute;
     top: 115px;
     right: 15px;
@@ -133,7 +126,7 @@ li {
     right: 0;
 }
 
-.circle8 {
+.diamond8 {
     position: absolute;
     bottom: 15px;
     right: 115px;
