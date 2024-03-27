@@ -4,13 +4,8 @@
     background-color: lightgray;
 }
 
-h1,h2,h3,h4{
-    font-weight: bold;
-    font-size: 24px;
-}
-
-h2{
-    margin-top: 40px;
+.table-decoration,.photo, .ul-decoration, .element-decoration{
+    margin-bottom: 40px;
 }
 
 table,tr,td,th {
@@ -56,7 +51,7 @@ li {
     list-style: none;
 }
 
-li:hover{
+.pointer:hover{
     color: red;
 }
 
@@ -75,6 +70,7 @@ li:hover{
     height: 100px;
     border-radius: 50%;
     background: lightgray;
+    position: absolute;
 }
 
 .diamond{
@@ -82,52 +78,45 @@ li:hover{
     height: 72px;
     transform: rotate(45deg);
     background: lightgray;
+    position: absolute;
 }
 
 .circle1 {
-    position: absolute;
     top: 0;
     left: 0;
 }
 
 .diamond2 {
-    position: absolute;
     top: 15px;
     left: 115px;
 }
 
 .circle3 {
-    position: absolute;
     bottom: 0;
     left: 0;
 }
 
 .diamond4 {
-    position: absolute;
     bottom: 115px;
     left: 15px;
 }
 
 .circle5 {
-    position: absolute;
     top: 0;
     right: 0;
 }
 
 .diamond6 {
-    position: absolute;
     top: 115px;
     right: 15px;
 }
 
 .circle7 {
-    position: absolute;
     bottom: 0;
     right: 0;
 }
 
 .diamond8 {
-    position: absolute;
     bottom: 15px;
     right: 115px;
 }
