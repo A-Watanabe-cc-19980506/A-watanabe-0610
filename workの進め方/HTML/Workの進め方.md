@@ -5,7 +5,7 @@
 https://work.code-strategy.app/work/html
 
 ■提出ファイル  
-「work_submit」フォルダの「HTML」フォルダに「work.html」と命名したファイルを作成して提出してください。
+「work_submit」フォルダの「HTML」フォルダに「r」と命名したファイルを作成して提出してください。
 
 ■課題用のファイル  
 画像ファイル：work_submit/HTML/code.jpg
