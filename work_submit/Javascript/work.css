@@ -1,9 +1,20 @@
+#main_menu{
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    top: 0;
+    
+}
 #company{
-    width: auto 0;
     height: 80px;
-    background-color:rgb(221, 237, 255);
+    background-color:aliceblue;
     display: flex;
     position: relative;
+}
+@media screen and (max-width:399px) {
+    #company{
+        background:rgba(0, 0, 0, 0);
+    }
 }
 #company h1{
     font-size: 1.8vw;
@@ -16,13 +27,6 @@
 }
 body{
     font-family:serif;
-}
-#main_menu{
-    position: fixed;
-    width: 100%;
-    z-index: 100;
-    top: 0;
-    
 }
 #p-nav_list{
     position: absolute;
@@ -45,24 +49,33 @@ li{
     margin-right: 20px;
     font-size: 1.05vw;
 }
+@media screen and (max-width:399px) {
+    li{
+        font-size: 3.5vw;
+    }
+}
 a,a:visited{
     color: inherit;
     text-decoration: none;
 }
 #main{
     position: relative;
+    margin: 4% auto auto;
+    max-width:1280px;
 }
 #main_img{
     display: block;
     margin: 0 auto;
-    opacity: 0.75;
-    max-width: 100%;
+    opacity: 0.8;
+    width: 100%;
     height: auto;
 }
 #contents_in_img{
     position: absolute;
     top: 33%;
     left: 50%;
+    width: 100%;
+    text-align: center;
     transform: translate(-50%,-50%);
     color: white;
     font-size: 5.2vw;
@@ -81,8 +94,6 @@ a,a:visited{
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 120px;
-    margin-top: -80px;
 }
 
 #lwf_flex{
@@ -90,11 +101,13 @@ a,a:visited{
     flex-direction: row;
     justify-content: space-between;
     margin:40px;
+    padding: 0 5%;
 }
-@media screen and (max-width:399px) {
+@media screen and (max-width:1024px) {
     #lwf_flex{
         display: block;
-        margin: 40px;
+        margin:0 1%;
+        padding: auto;
     }
 }
 #health,#beauty,#present{
@@ -118,18 +131,21 @@ a,a:visited{
     animation-duration: 3s;
 }
 #orange_circle{
-    background-color: orange;
+    background-color: #ff7f50;
 }
 #pink_circle{
-    background-color: pink;
+    background-color: #e0c0c0;
     animation-delay: 0.1s;
 }
 #green_circle{
-    background-color: aquamarine;
+    background-color: #D5EAD8;
     animation-delay: 0.2s;
 }
 h3{
     text-align: center;
+}
+.content_bold{
+    font-weight: bold;
 }
 #content_fadein_1,#content_fadein_2,#content_fadein_3{
     opacity: 0;
@@ -153,8 +169,6 @@ h3{
 #orange_div,#grape_div,#strawberry_div{
     display: flex;
     position: relative;
-    margin-right: 5%;
-    margin-left: 5%;
     width: auto;
     height: 640px;
 }
@@ -257,12 +271,16 @@ h3{
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin: 3%;
+    margin: 20px;
 }
 #orange_button:hover,#grape_button:hover,#strawberry_button:hover{
     width: 30px;
     height: 30px;
     border-radius: 50%;
+    margin: 15px;
+}
+#orange_button:hover{
+    
 }
 .float{
     z-index: 1;
@@ -283,12 +301,12 @@ th,td{
 th{
     text-align: left;
     width: 30%;
-    background-color: rgb(152, 184, 169);
+    background-color: #D5EAD8;
 }
 td{
     width: 70%;
 }
-#name_text,#age_input,textarea{
+#name_text,#age_input,#age_select,textarea{
     width: 100%;
 }
 #name_example{
@@ -316,13 +334,13 @@ footer{
 }
 #hanburger_button{
     position: relative;
-    top:50%;
+    top:30%;
     transform: translate(0,-50%);
     width: inherit;
     height: inherit;
     margin: 0;
     cursor: pointer;
-    background-color: rgb(221, 237, 255);
+    background:rgba(0, 0, 0, 0);
     border:rgb(221, 237, 255);
 }
 #hanburger_button span{
