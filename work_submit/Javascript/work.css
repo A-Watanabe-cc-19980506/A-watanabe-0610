@@ -299,8 +299,10 @@ th,td{
     border: 1px solid #ccc;
 }
 th{
-    text-align: left;
+    text-align:left;
+    vertical-align: top;
     width: 30%;
+    height: 80px;
     background-color: #D5EAD8;
 }
 td{
