@@ -6,7 +6,7 @@
     
 }
 #company{
-    height: 80px;
+    height: 90px;
     background-color:aliceblue;
     display: flex;
     position: relative;
@@ -17,7 +17,7 @@
     }
 }
 #company h1{
-    font-size: 1.8vw;
+    font-size: 1.5vw;
     margin: auto 0;
 }
 @media screen and (max-width:399px) {
@@ -45,6 +45,7 @@ body{
 }
 li{
     list-style: none;
+    font-weight: lighter;
     margin-left: 20px;
     margin-right: 20px;
     font-size: 1.05vw;
@@ -55,12 +56,12 @@ li{
     }
 }
 a,a:visited{
-    color: inherit;
+    color: black;
     text-decoration: none;
 }
 #main{
     position: relative;
-    margin: 4% auto auto;
+    margin: 6% auto 90px auto;
     max-width:1280px;
 }
 #main_img{
@@ -72,13 +73,13 @@ a,a:visited{
 }
 #contents_in_img{
     position: absolute;
-    top: 33%;
+    top: 30%;
     left: 50%;
     width: 100%;
     text-align: center;
     transform: translate(-50%,-50%);
     color: white;
-    font-size: 5.2vw;
+    font-size: 6.1vw;
     animation-name: fade;
     animation-duration: 3s;
 }
@@ -100,7 +101,7 @@ a,a:visited{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin:40px;
+    margin:80px;
     padding: 0 5%;
 }
 @media screen and (max-width:1024px) {
@@ -213,7 +214,7 @@ h3{
 #orange_div h1,#grape_div h1,#strawberry_div h1{
     font-size: 2.08vw;
 }
-#orange_div h2,#grape_div h2,#strawberry_div{
+#orange_div h2,#grape_div h2,#strawberry_div h2{
     font-size: 1.56vw;
 }
 #orange_div p,#grape_div p,#strawberry_div p{
@@ -271,16 +272,13 @@ h3{
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin: 20px;
+    margin: 35px;
 }
 #orange_button:hover,#grape_button:hover,#strawberry_button:hover{
     width: 30px;
     height: 30px;
     border-radius: 50%;
     margin: 15px;
-}
-#orange_button:hover{
-    
 }
 .float{
     z-index: 1;
@@ -307,20 +305,35 @@ th{
 }
 td{
     width: 70%;
+    font-family:'メイリオ', 'Meiryo', sans-serif;
 }
-#name_text,#age_input,#age_select,textarea{
+#name_text,#age_input,#age_select{
     width: 100%;
+    height: 30px;
+    border: 1px solid #ccc;
+    vertical-align: top;
+}
+textarea{
+    width: 100%; 
+    height: 60px;   
+    border: 1px solid #ccc;
+    
+    resize: none;
 }
 #name_example{
     font-size: 8px;
 }
 #contacts_content{
     text-align: center;
+    margin: 40px;
 }
 #submit_div{
     display: flex;
     align-items: center;
     justify-content: center;
+}
+#contacts_submit{
+    border: 1px solid #ccc;
 }
 footer{
     border-top: 1px solid #ccc;
