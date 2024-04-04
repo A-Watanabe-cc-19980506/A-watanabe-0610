@@ -1,97 +1,79 @@
 <html>
     <head>
         <meta charaset="utf-8">
-        <title>HTMLを書いてみよう！</title>
+        <title>HTMLをCSSで装飾してみよう！</title> 
+        <link rel="stylesheet" href="../CSS/work.css">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
-        <h1 id="top">
-            よく使うタグをいくつか使ってみましょう
-        </h1>
-        <h2>
-            はじめはtableタグ
-        </h2>
-        <h3>
-            次にimgタグ
-        </h3>
-        <h4>
-            その次にulタグ
-        </h4>
-        <h5>
-            最後にformタグを使いましょう
-        </h5>
-        <p><u>1.<strong>tableタグ</strong></u></p>
-        <p>CSSを使えばtableの枠線をつけることが出来ます。</p>
-<!---------------テーブル--------------->
-        <table>
-            <tr>
-                <th>名前</th>
-                <th>年齢</th>
-                <th>出身</th>
-            </tr>
-            <tr>
-                <td>田中</td>
-                <td>20</td>
-                <td>東京</td>
-            </tr>
-            <tr>
-                <td>山田</td>
-                <td>30</td>
-                <td>大阪</td>
-            </tr>
-        </table>
+        <div class="table_bg">
+        <h2>tableを装飾してみよう</h2>
+<!---------------テーブル---------------> 
+            <table>
+                <tr>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th>出身</th>
+                </tr>
+                <tr>
+                    <td>田中</td>
+                    <td>20</td>
+                    <td>東京</td>
+                </tr>
+                <tr>
+                    <td>山田</td>
+                    <td>30</td>
+                    <td>大阪</td>
+                </tr>
+            </table>
+        </div><!--img-->
 <!---------------テーブル--------------->
         <br>
-        <p><u>2.<strong>imgタグ</strong></u></p>
-        <p>画像が表示されない場合のaltも設定してください。</p>
-        <img src="code.jpg" alt="パソコン画像">
-
-        <p><u>3.<strong>ulタグ</strong></u></p>
-        <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>Javascript</li>
-        </ul>
+        <h2 class="img_title">imgを装飾してみよう</h2>
+        <div class="img_container">
+            <p>
+                画像が表示されない場合の<span class="text_color_red">alt</span>も設定してください。
+            </p>
+            <img class="main_photo" src="code.jpg" alt="imgを装飾してみよう">
+        </div>
         <br>
-        <p><u>4.<strong>formタグ</strong></u></p> 
-        <p>
-            会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。
-        </p>
-        <p>
-            HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。
-        </p>
-<!---------------フォーム--------------->
-        <form action="" method="">
-            <div>
-                <label for="name">お名前：
-                <input type="text"  placeholder="田中　太郎">
-                </label>
-            </div>
+        <div class="ul_container"><!--ul-->
+            <h2>ulを装飾してみよう</h2>
+            <p>
+                li要素にカーソルを合わせると色が変わるように実装しましょう。
+            </p>
+            <ul>
+                <li class="hover_red">HTML</li>
+                <li class="hover_red">CSS</li>
+                <li class="hover_red">Javascript</li>
+            </ul>
+            <br>
+        </div>
 
-            <div>
-                性別：男性<input type="radio">女性<input type="radio">
-            </div>
-
-            <div>
-                年齢：<select name="example">
-                    <option>20歳未満</option>
-                    <option>20~29歳</option>
-                    <option>30~39歳</option>
-                    <option>40~49歳</option>
-                    <option>50~59歳</option>
-                    <option>60歳以上</option>
-                    </select>
-            </div>
-
-            <div>
-                抱負：<textarea rows="2" cols="18"></textarea>
-            </div>
-            <button type="submit">送信</button>
-        </form>  
-<!---------------フォーム--------------->
+        <div><!--要素-->
+            <h2>要素を配置してみよう</h2>
+            <div class="main_box">
+                <div class="circle circle_left_top"></div>
+                <div class="square square_left_top"></div>
+                <div class="circle circle_right_top"></div>
+                <div class="square square_right_top"></div>
+                <div class="circle circle_left_bottom"></div>
+                <div class="square square_left_bottom"></div>
+                <div class="circle circle_right_bottom"></div>
+                <div class="square square_right_bottom"></div>
+                <div class="youso_text_wrap">
+                    <p class="youso_text">
+                        各要素のpxは自由に指定してください。
+                    </p>
+                    <p class="youso_text">
+                        一番大きいdivの横幅と円の直径は10：1です。
+                    </p>
+                </div><!--youso_text-->
+            </div><!--main_box-->
+        </div>
         <br>
-        <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
-        <a href="#top">トップへ戻る</a>
-        <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+        <p>
+            他に使ってみたいCSSがあったらこの下で書いてみてください！
+        </p>
     </body>
 </html>
