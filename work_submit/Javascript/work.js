@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
         hamburger.classList.remove('_active');
         headNav.classList.remove('_active');
         overlay.classList.remove('overlay_active');
-    })
+    });
     overlay.addEventListener('click', () => {
         hamburger.classList.remove('_active');
         headNav.classList.remove('_active');
