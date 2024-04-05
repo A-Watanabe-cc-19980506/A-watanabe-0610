@@ -14,19 +14,9 @@ html, body {
     display: flex;
     position: relative;
 }
-@media screen and (max-width:400px) {
-    #company{
-        background:rgba(0, 0, 0, 0);
-    }
-}
 #company h1{
     font-size: 1.5vw;
     margin: auto 0;
-}
-@media screen and (max-width:400px) {
-    #company h1{
-        display: none;
-    }
 }
 body{
     font-family:serif;
@@ -37,26 +27,12 @@ body{
     right: 15px;
     padding: 0;
 }
-@media screen and (max-width:400px) {
-    #p-nav_list{
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        right:auto;
-    }
-}
 li{
     list-style: none;
     font-weight: lighter;
     margin-left: 20px;
     margin-right: 20px;
     font-size: 1.05vw;
-}
-@media screen and (max-width:400px) {
-    li{
-        font-size: 3.5vw;
-    }
 }
 a,a:visited{
     color: black;
@@ -66,12 +42,6 @@ a,a:visited{
     position: relative;
     margin: 6% auto 90px auto;
     max-width:1280px;
-}
-@media screen and (max-width:400px) {
-    #main{
-        top: -35px;
-        margin-bottom: 0;
-    }
 }
 #main_img{
     display: block;
@@ -113,23 +83,16 @@ a,a:visited{
     margin:35px;
     padding: 0 5%;
 }
-@media screen and (max-width:1024px) {
-    #lwf_flex{
-        display: block;
-        margin:0 1%;
-        padding: 5% 0;
-    }
-}
-#health,#beauty,#present{
+.lwf_border{
     border: 3px solid rgb(163, 163, 163);
     border-radius: 10%;
     flex: 1;
     margin: 20px;
 }
-#health_div,#beauty_div,#present_div{
+.lwf_block{
     margin: 20px;
 }
-#orange_circle,#pink_circle,#green_circle{
+.circle{
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -140,14 +103,14 @@ a,a:visited{
     animation-name: fade;
     animation-duration: 3s;
 }
-#orange_circle{
+.orange{
     background-color: #ff7f50;
 }
-#pink_circle{
+.pink{
     background-color: #e0c0c0;
     animation-delay: 0.1s;
 }
-#green_circle{
+.green{
     background-color: #D5EAD8;
     animation-delay: 0.2s;
 }
@@ -157,14 +120,14 @@ h3{
 .content_bold{
     font-weight: bold;
 }
-#content_fadein_1,#content_fadein_2,#content_fadein_3{
+.lwf_content{
     opacity: 0;
 }
 ._after{
     animation-name: fade;
     animation-duration: 3s;
 }
-#introduction_div{
+#introduction_master{
     display: flex;
     position: relative;
     margin-right: 5%;
@@ -172,7 +135,7 @@ h3{
     width: auto;
     height: 75%;
 }
-#orange_master,#grape_master,#strawberry_master{
+.introduction_div{
     position: absolute;
     width: 100%;
     height: 100%;
@@ -192,7 +155,7 @@ h3{
 #strawberry_div,#strawberry_button{
     background-color: rgb(202, 34, 34);
 }
-#orange_img,#grape_img,#strawberry_img{
+.introduction_img{
     position: absolute;
     width:50%;
     height: 100%;
@@ -205,7 +168,7 @@ h3{
     flex-grow: 1;
     flex-basis: 50%;
 }
-#orange_text_div,#grape_text_div,#strawberry_text_div{
+.introduction_content{
     display: flex;
     right: 0;
     width: 50%;
@@ -215,61 +178,22 @@ h3{
     flex-grow: 1;
     flex-basis: 50%;
 }
-#orange_div h1,#orange_div h2,#orange_div p,#grape_div h1,#grape_div h2,#grape_div p,#strawberry_div h1,#strawberry_div h2,#strawberry_div p{
+.introduction_content h1,.introduction_content h2,.introduction_content p{
     color: white;
     margin-left: 5%;
     margin-right: 5%;
     margin-top: 0;
 }
-#orange_div h1,#grape_div h1,#strawberry_div h1{
+.introduction_content h1{
     font-size: 2.08vw;
-}
-#orange_div h2,#grape_div h2,#strawberry_div h2{
-    font-size: 1.56vw;
-}
-#orange_div p,#grape_div p,#strawberry_div p{
-    font-size: 1.01vw;
-}
-#orange_div h1,#grape_div h1,#strawberry_div h1{
     margin-top: 20px;
     text-align: center;
 }
-@media screen and (max-width:400px) {
-    #orange_text_div,#grape_text_div,#strawberry_text_div{
-        display: block;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        position: absolute;
-    }
-    #orange_img,#grape_img,#strawberry_img{
-        position: absolute;
-        width: 100%;
-        height:100%;
-        object-fit: cover;
-        margin: 0;
-        padding: 0;
-        top: 0;
-        left: 0;
-        object-position: 0 50%;
-    }
-    #orange_div h1,#orange_div h2,#orange_div p,#grape_div h1,#grape_div h2,#grape_div p,#strawberry_div h1,#strawberry_div h2,#strawberry_div p{
-        color: white;
-        margin:5%;
-        text-shadow: 2px 2px 1px rgb(71, 71, 71);
-    }
-    #orange_div p,#grape_div p,#strawberry_div p{
-        margin: 0 5%;
-    } 
-    #orange_div h1,#grape_div h1,#strawberry_div h1{
-        font-size: 7.5vw;
-    }
-    #orange_div h2,#grape_div h2,#strawberry_div h2{
-        font-size: 5vw;
-    }
-    #orange_div p,#grape_div p,#strawberry_div p{
-        font-size: 4vw;
-    }
+.introduction_content h2{
+    font-size: 1.56vw;
+}
+.introduction_content p{
+    font-size: 1.01vw;
 }
 #button_div{
     display: flex;
@@ -322,7 +246,7 @@ td{
     width: 70%;
     font-family:'メイリオ', 'Meiryo', sans-serif;
 }
-#name_text,#age_input,#age_select{
+.contacts_input{
     width: 100%;
     height: 30px;
     border: 1px solid #ccc;
@@ -418,7 +342,6 @@ footer{
         align-items: flex;
     }
 }
-
 .p-header_nav._active{
     position: fixed;
     top: 0;
@@ -444,4 +367,70 @@ footer{
 .overlay_active{
     opacity: 0.8;
     visibility: visible;
+}
+
+/*タブレット幅時*/
+@media screen and (max-width:1024px) {
+    #lwf_flex{
+        display: block;
+        margin:0 1%;
+        padding: 5% 0;
+    }
+}
+
+/*スマホ幅時*/
+@media screen and (max-width:400px) {
+    #company{
+        background:rgba(0, 0, 0, 0);
+    }
+    #company h1{
+        display: none;
+    }
+    #p-nav_list{
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        right:auto;
+    }
+    li{
+        font-size: 3.5vw;
+    }
+    #main{
+        top: -35px;
+        margin-bottom: 0;
+    }
+    .introduction_content{
+        display: block;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+    }
+    .introduction_img{
+        position: absolute;
+        width: 100%;
+        height:100%;
+        object-fit: cover;
+        margin: 0;
+        padding: 0;
+        top: 0;
+        left: 0;
+        object-position: 0 50%;
+    }
+    .introduction_content h1,.introduction_content h2,.introduction_content p{
+        color: white;
+        margin:5%;
+        text-shadow: 2px 2px 1px rgb(71, 71, 71);
+    }
+    .introduction_content h1{
+        font-size: 7.5vw;
+    }
+    .introduction_content h2{
+        font-size: 5vw;
+    }
+    .introduction_content p{
+        font-size: 4vw;
+        margin: 0 5%;
+    }
 }
