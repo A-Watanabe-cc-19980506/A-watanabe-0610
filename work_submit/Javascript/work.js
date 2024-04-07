@@ -1,4 +1,4 @@
-// ウィンドウのスクロールイベントをリスニングし、.explain_inner要素の表示を制御する
+// ウィンドウのスクロールイベントをリスニングし、.explain_inner要素の表示を制限する
 window.addEventListener("scroll", () => {
     // .explain_inner要素の位置を取得
     const triggerPosition = document.querySelector('.explain_inner').getBoundingClientRect().top;
@@ -14,11 +14,11 @@ window.addEventListener("scroll", () => {
     }
 })
 
-// 各要素を取得する
+// ボタン要素を取得
 const select1 = document.querySelector('.select_1')
 const select2 = document.querySelector('.select_2')
 const select3 = document.querySelector('.select_3')
-
+//各フルーツ要素を取得
 const orange = document.querySelector('#orange')
 const grape = document.querySelector('#grape')
 const strawberry = document.querySelector('#strawberry')
