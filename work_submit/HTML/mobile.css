@@ -1,0 +1,67 @@
+p {
+  font-size: 10px;  
+}
+
+ul {
+  width: 100px;
+}
+li {
+  color: blue;
+}
+/*↓id*/
+#title{
+  color: red;
+  font-family: "Times";
+}
+
+.sample_text{
+  font-size: 12px;
+  text-align: center;
+}
+
+/*hands-on1*/
+.color {
+  color: blueviolet;
+  font-size: 50px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/*hands-on2*/
+.HTML_title {display: none;
+}
+
+.CSS_title {visibility: hidden;
+}
+
+/*hands-on3*/
+#No_Google{
+  pointer-events: none;
+}
+
+/*hands-on4*/
+@media screen and (min-width:420px) {
+  div {
+    background-color: rgb(255, 174, 0);
+  }
+  p {
+    font-size: 30px;  
+  }
+}
+
+@media screen and (min-width:600px) {
+  div{
+    background-color: rgb(0, 255, 128);
+  }
+  p {
+    font-size: 20px;  
+  }
+}
+
+@media screen and (min-width:1024px) {
+  div{
+    background-color: rgb(255, 255, 255);
+  }
+  p {
+    font-size: 10px;  
+  }
+}

@@ -1,0 +1,38 @@
+p {
+    font-size: 10px;
+}
+ul {
+    width: 100px;
+}
+li {
+    color: blue;
+}
+/*↓id*/
+#title{
+    color: red;
+    font-family: "Times";
+  }
+
+.sample_text{
+    font-size: 12px;
+    text-align: center;
+}
+/*hands-on1*/
+
+.color {
+    color: blueviolet;
+    font-size: 50px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/*hands-on2*/
+.HTML_title {display: none;
+}
+
+.CSS_title {visibility: hidden;
+}
+
+/*hands-on3*/
+#No_Google{
+    pointer-events: none;
+}
