@@ -1,0 +1,96 @@
+/*hands-on5-1*/
+.hands-on5-1 {
+    animation-name: graduallydisappear;
+    animation-duration: 2s;
+    animation-fill-mode:forwards;
+    animation-timing-function:ease-out;
+    animation-direction:normal;
+}
+
+@keyframes graduallydisappear{
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/*hands-on5-2*/
+.hands-on5-2 {
+    animation-name: red-blue-green;
+    animation-duration: 6s;
+    animation-fill-mode:forwards;
+    animation-timing-function:ease;
+    animation-direction:normal;
+}
+
+@keyframes red-blue-green{
+    0% {
+        color: red;
+    }
+    50%{
+        color: blue;
+    }
+    100% {
+        color: green;
+    }
+}
+
+p {
+    font-size: 10px;
+}
+ul {
+    width: 100px;
+}
+li {
+    color: blue;
+}
+/*↓id*/
+#title{
+    color: red;
+    font-family: "Times";
+  }
+
+.sample_text{
+    font-size: 12px;
+    text-align: center;
+}
+/*hands-on1*/
+
+.color {
+    color: blueviolet;
+    font-size: 50px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/*hands-on2*/
+.HTML_title {
+    display: none;
+}
+
+.CSS_title {visibility: hidden;
+}
+
+/*hands-on3*/
+#No_Google{
+    pointer-events: none;
+}
+
+.sample {
+    animation-name: sampleAnimation;
+    animation-duration: 2s;
+    animation-fill-mode:forwards;
+    animation-iteration-count: 1;
+    animation-timing-function:ease;
+    animation-direction:normal;
+  }
+@keyframes sampleAnimation{
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
