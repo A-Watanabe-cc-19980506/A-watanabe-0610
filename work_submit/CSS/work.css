@@ -11,7 +11,8 @@ table ,td ,th {
 .img-text {
     text-align: center;
 }
-span {
+
+.img-span {
     color: red;
     font-weight: bold;
 }
@@ -21,17 +22,17 @@ span {
     border-radius: 50px;
 }
 
-#ul {
+#ul-box {
     background-color: rgb(218, 218, 218);
 
 }
 
-li{
-    list-style: none;
-    text-align: left;
+ul {
+    list-style-type: none;
+    padding-left: 0px;
 }
 
-li:hover{
+.list-span:hover{
     color: red;
 }
 
@@ -41,7 +42,7 @@ li:hover{
     height: 500px;
     background-color: rgb(131, 131, 131);
     margin: auto;
-  }
+}
 
 .circle_left_top {
     position: absolute;
@@ -90,7 +91,6 @@ li:hover{
     height: 70px;
     background: #cecdcd;
     transform: rotate(45deg);
-    -webkit-transform: rotate(45deg);
 }
 .diamond_right_top {
     position: absolute;
@@ -100,7 +100,6 @@ li:hover{
     height: 70px;
     background: #cecdcd;
     transform: rotate(45deg);
-    -webkit-transform: rotate(45deg);
 }
 
 .diamond_left_bottom {
@@ -111,7 +110,6 @@ li:hover{
     height: 70px;
     background: #cecdcd;
     transform: rotate(45deg);
-    -webkit-transform: rotate(45deg);
 }
 
 .diamond_right_bottom {
@@ -122,14 +120,13 @@ li:hover{
     height: 70px;
     background: #cecdcd;
     transform: rotate(45deg);
-    -webkit-transform: rotate(45deg);
 }
 
 .text-box-child{
     position: absolute;
     color: white;
     text-shadow: 2px 2px 1px black;
-    top: 50%; 
-    left: 50%; 
-    transform: translate(-50%,-50%);
+    top: 40%; 
+    left: 35%;
+
   }
