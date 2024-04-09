@@ -1,0 +1,95 @@
+header {
+    background-color: rgb(218, 218, 218);
+}
+table ,td ,th {
+    text-align: center;
+    border-collapse: collapse;
+    border: 1px solid #8b8b8b;
+}
+.img-text {
+    text-align: center;
+}
+.img-span {
+    color: red;
+    font-weight: bold;
+}
+.img-box {
+    text-align: center;
+    border-radius: 50px;
+}
+#ul-box {
+    background-color: rgb(218, 218, 218);
+}
+ul {
+    list-style-type: none;
+    padding-left: 0px;
+}
+.list-span:hover{
+    color: red;
+}
+.text-box{
+    position: relative;
+    width: 1000px;
+    height: 500px;
+    background-color: rgb(131, 131, 131);
+    margin: auto;
+}
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background: #cecdcd;
+}
+.circle_left_top {
+    position: absolute;
+    top: 0px;
+    left: 0px; 
+}
+.circle_right_top {
+    position: absolute;
+    top: 0px;
+    right: 0px; 
+}
+.circle_left_bottom {
+    position: absolute;
+    bottom: 0px;
+    left: 0px; 
+}
+.circle_right_bottom {
+    position: absolute;
+    bottom: 0px;
+    right: 0px; 
+}
+.diamond {
+    width: 70px;
+    height: 70px;
+    background: #cecdcd;
+    transform: rotate(45deg);
+}
+.diamond_left_top {
+    position: absolute;
+    top: 15px;
+    left: 115px;
+}
+.diamond_right_top {
+    position: absolute;
+    top: 115px;
+    right: 15px;
+}
+.diamond_left_bottom {
+    position: absolute;
+    bottom: 115px;
+    left: 15px;
+}
+.diamond_right_bottom {
+    position: absolute;
+    bottom: 15px;
+    right: 115px;
+}
+.text-box-child{
+    position: absolute;
+    color: white;
+    text-shadow: 2px 2px 1px black;
+    top: 40%; 
+    left: 35%;
+}

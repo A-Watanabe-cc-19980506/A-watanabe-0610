@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HTMLをCSSで装飾してみよう！</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="work.css">
+    </head>
+    <body>
+        <header>
+            <h2>tableを装飾してみよう</h2>
+            <table>
+                <tr>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th>出身</th>
+                </tr>
+                <tr>
+                    <td>田中</td>
+                    <td>20</td>
+                    <td>東京</td>
+                </tr>
+                <tr>
+                    <td>山田</td>
+                    <td>30</td>
+                    <td>大阪</td>
+                </tr>
+            </table>
+        </header>
+        <br>
+        <main>
+            <section>
+                <h2>imgを装飾してみよう</h2>
+                <p class="img-text">画像が表示されない場合の<span class="img-span">alt</span>も設定してください。</p>
+                <div class="img-box">
+                    <img src="img/code.jpg" alt="画像が読み込めません" class="img-box">
+                </div>
+            </section>
+            <br>
+            <section id="ul-box">
+                <h2>ulを装飾してみよう</h2>
+                <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+                <ul>
+                    <li><span class="list-span">HTML</span></li>
+                    <li><span class="list-span">CSS</span></li>
+                    <li><span class="list-span">Javascript</span></li>
+                </ul>
+                <br>
+            </section>
+            <section>
+                <h2>要素を配置してみよう</h2>
+                <div class="text-box">
+                    <div class="circle circle_left_top"></div>
+                    <div class="circle circle_right_top"></div>
+                    <div class="circle circle_left_bottom"></div>
+                    <div class="circle circle_right_bottom"></div>
+                    <div class="diamond diamond_left_top"></div>
+                    <div class="diamond diamond_right_top"></div>
+                    <div class="diamond diamond_left_bottom"></div>
+                    <div class="diamond diamond_right_bottom"></div>
+                    <div class="text-box-child">
+                        <p>各要素のpxは自由に指定してください。</p>
+                        <p>一番大きいdivの横幅と円の直径は10:1です。</p>
+                    </div>
+                </div>
+            </section>
+            <footer>
+                <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+            </footer>
+
+        </main>
+    </body>
+</html>
