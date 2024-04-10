@@ -231,7 +231,6 @@ nav {
   opacity: 0;
 }
 
-.explain_inner,
 .show {
   opacity: 1;
   animation-name: fadeInAnime;
@@ -481,6 +480,8 @@ footer {
     background-size: 100%;
   }
 
+
+
   .content1 {
     display: block;
   }
@@ -506,6 +507,10 @@ footer {
 
   .top_text {
     font-size: 5.5vw;
+  }
+
+  .topset{
+    background-size: 100%;
   }
 
   .photo_div {
