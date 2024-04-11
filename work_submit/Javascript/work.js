@@ -11,7 +11,7 @@ window.addEventListener('scroll', () => {
     const windowHeight = window.innerHeight;
     // ブラウザのY座標の最上を取得
     const screenY = window.screenTop;
-    //要素の上端がブラウザの表示領域の上端に来た時に０となる
+    //要素の上端がブラウザの表示領域の上端に来た時に０とする
     const objectRect = objectKenko.getBoundingClientRect().top;
     //条件　ブラウザの高さから要素上端が上から近づいた時、下から近づいた時はY座標を過ぎた時
     if ((windowHeight >= objectRect) && (screenY <= objectRect)) {
