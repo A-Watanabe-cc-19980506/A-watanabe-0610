@@ -64,6 +64,6 @@ const navContents = document.querySelectorAll('.link_contact');
 for (let i = 0; i < navContents.length; i++) {
     navContents[i].addEventListener('click', () => {
         // チェックボックスの状態を変更する
-        checkbox.checked = false
+        checkbox.checked = false;
     });
 };
