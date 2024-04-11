@@ -14,13 +14,12 @@ window.addEventListener('scroll', () => {
     //要素の上端がブラウザの表示領域の上端に来た時に０になります
     const objectRect = objectKenko.getBoundingClientRect().top;
     //条件　ブラウザの高さから要素上端が上から近づいた時、下から近づいた時はY座標を過ぎた時
-    if ((windowHeight >= objectRect) && (screenY <= objectRect)) {
+    if ((windowHeight >= objectRect) && (screenY <= objectRect)); {
         //表示クラス追加
         targetKenko.classList.add('show');
         targetBiyo.classList.add('show');
         targetZohin.classList.add('show');
-    } else {
-    }
+    };
 });
 
 
@@ -37,26 +36,26 @@ const classNameHide = 'slider_div_hide'
 // select1がクリックされたときの処理
 select1.addEventListener('click', () => {
     // orangeを表示し、他の要素を非表示にする
-    orange.classList.remove(classNameHide)
+    orange.classList.remove(classNameHide);
 
-    grape.classList.add(classNameHide)
-    strawberry.classList.add(classNameHide)
+    grape.classList.add(classNameHide);
+    strawberry.classList.add(classNameHide);
 });
 // select2がクリックされたときの処理
 select2.addEventListener('click', () => {
     // grapeを表示し、他の要素を非表示にする
-    grape.classList.remove(classNameHide)
+    grape.classList.remove(classNameHide);
 
-    orange.classList.add(classNameHide)
-    strawberry.classList.add(classNameHide)
+    orange.classList.add(classNameHide);
+    strawberry.classList.add(classNameHide);
 });
 // select3がクリックされたときの処理
 select3.addEventListener('click', () => {
     // strawberryを表示し、他の要素を非表示にする
-    strawberry.classList.remove(classNameHide)
+    strawberry.classList.remove(classNameHide);
 
-    orange.classList.add(classNameHide)
-    grape.classList.add(classNameHide)
+    orange.classList.add(classNameHide);
+    grape.classList.add(classNameHide);
 });
 
 const checkbox = document.querySelector('#nav-input');
@@ -66,5 +65,5 @@ for (let i = 0; i < navContents.length; i++) {
     navContents[i].addEventListener('click', () => {
         // チェックボックスの状態を変更する
         checkbox.checked = false
-    })
+    });
 };
