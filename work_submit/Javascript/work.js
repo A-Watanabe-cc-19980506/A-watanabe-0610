@@ -1,13 +1,16 @@
-for (var i = 1; i <= 3; i++) {
-    const targetDiv = document.getElementById('content_fadein_' + i);
-    const fadeAnime = (text) => {
-        targetDiv.classList.add(text);
-    };
-    window.addEventListener('scroll', () => {
-        fadeAnime('_after');
-        targetDiv.style.opacity = 1;
-    }, false);
-};
+const targetDivs = document.getElementsByClassName('lwf_content');
+window.addEventListener('scroll', () => {
+    const targetDivPos = targetDivs[0].offsetTop;
+    const scroll = window.scrollY;
+    const windowHeight = window.innerHeight;
+    if (scroll > targetDivPos - windowHeight + windowHeight / 10 && scroll<800) {
+        for (let i = 0; i < targetDivs.length; i++) {
+            targetDivs[i].classList.add('_after');
+            targetDivs[i].style.opacity = 1;
+        }
+    }
+}, false);
+
 
 const targetCircleOrange = document.getElementById('orange_button');
 const targetCircleGrape = document.getElementById('grape_button');
