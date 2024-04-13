@@ -1,0 +1,13 @@
+.backcolor{
+    width: 100%;
+    background: lightgray;
+}
+table{
+    display: table;
+    border-color: gray;
+    border-spacing: 2px;
+
+}
+#main_tabel{
+    border-collapse: collapse;
+}
