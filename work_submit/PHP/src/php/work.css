@@ -1,0 +1,456 @@
+
+html, body {
+    scroll-padding-top: 90px;
+  }
+#main_menu{
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    top: 0;
+    
+}
+#company{
+    height: 90px;
+    background-color:aliceblue;
+    display: flex;
+    position: relative;
+}
+#company h1{
+    font-size: 1.5vw;
+    margin: auto 0;
+}
+body{
+    font-family:serif;
+}
+#p-nav_list{
+    position: absolute;
+    display: flex;
+    right: 15px;
+    padding: 0;
+}
+li{
+    list-style: none;
+    font-weight: lighter;
+    margin-left: 20px;
+    margin-right: 20px;
+    font-size: 1.05vw;
+}
+.title_link,.title_link:visited{
+    color: black;
+    text-decoration: none;
+}
+#main{
+    position: relative;
+    margin: 6% auto 90px auto;
+    max-width:1280px;
+}
+#main_img{
+    display: block;
+    margin: 0 auto;
+    opacity: 0.8;
+    width: 100%;
+    height: auto;
+}
+#contents_in_img{
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    width: 100%;
+    text-align: center;
+    transform: translate(-50%,-50%);
+    color: white;
+    font-size: 6.1vw;
+    animation-name: fade;
+    animation-duration: 3s;
+}
+@keyframes fade {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+.title{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#lwf_flex{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin:35px;
+    padding: 0 5%;
+}
+.lwf_border{
+    border: 3px solid rgb(163, 163, 163);
+    border-radius: 10%;
+    flex: 1;
+    margin: 20px;
+}
+.lwf_block{
+    margin: 20px;
+}
+.circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    animation-name: fade;
+    animation-duration: 3s;
+}
+.orange{
+    background-color: #ff7f50;
+}
+.pink{
+    background-color: #e0c0c0;
+    animation-delay: 0.1s;
+}
+.green{
+    background-color: #D5EAD8;
+    animation-delay: 0.2s;
+}
+h3{
+    text-align: center;
+}
+.content_bold{
+    font-weight: bold;
+}
+.lwf_content{
+    opacity: 0;
+}
+._after{
+    animation-name: fade;
+    animation-duration: 3s;
+}
+#introduction_master{
+    display: flex;
+    position: relative;
+    margin-right: 5%;
+    margin-left: 5%;
+    width: auto;
+    height: 75%;
+}
+.introduction_div{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+#orange_div,#grape_div,#strawberry_div{
+    display: flex;
+    position: relative;
+    width: auto;
+    height: 100%;
+}
+#orange_div,#orange_button{
+    background-color: orange;
+}
+#grape_div,#grape_button{
+    background-color: blueviolet;
+}
+#strawberry_div,#strawberry_button{
+    background-color: rgb(202, 34, 34);
+}
+.introduction_img{
+    position: absolute;
+    width:50%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+    padding: 0;
+    top: 0;
+    left: 0;
+    object-position: 0 50%;
+    flex-grow: 1;
+    flex-basis: 50%;
+}
+.introduction_content{
+    display: flex;
+    right: 0;
+    width: 50%;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    flex-grow: 1;
+    flex-basis: 50%;
+}
+.introduction_content h1,.introduction_content h2,.introduction_content p{
+    color: white;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-top: 0;
+}
+.introduction_content h1{
+    font-size: 2.08vw;
+    margin-top: 20px;
+    text-align: center;
+}
+.introduction_content h2{
+    font-size: 1.56vw;
+}
+.introduction_content p{
+    font-size: 1.01vw;
+}
+#button_div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    width: 50%;
+    height: 15%;
+}
+.button_space{
+    width: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#orange_button,#grape_button,#strawberry_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+#orange_button:hover,#grape_button:hover,#strawberry_button:hover{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+.float{
+    z-index: 1;
+}
+.contacts_form{
+    width: 100%;
+    margin-bottom: 20px;
+}
+table{
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+th,td{
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+th{
+    text-align:left;
+    vertical-align: top;
+    width: 30%;
+    height: 80px;
+    background-color: #D5EAD8;
+}
+td{
+    width: 70%;
+    font-family:'メイリオ', 'Meiryo', sans-serif;
+}
+#name_input,#age_input{
+    vertical-align: top;
+}
+#name_text,#age_select,textarea{
+    width: 100%;
+}
+#name_text,#age_select{
+    height: 25px;
+}
+textarea{
+    height: 60px;   
+    border: 1px solid #ccc;
+    
+    resize: none;
+}
+#name_example{
+    font-size: 8px;
+}
+#contacts_content{
+    text-align: center;
+    margin: 40px;
+}
+#contacts_content_after{
+    text-align: center;
+    margin: 40px;
+    font-size: 25px;
+}
+#submit_div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#contacts_submit{
+    border: 1px solid #ccc;
+    margin: 0 5px;
+}
+#back{
+    border: 1px solid #ccc;
+}
+footer{
+    border-top: 1px solid #ccc;
+}
+#carecon{
+    text-align: center;
+}
+.complete_text{
+    text-align: center;
+    margin-top: 80px;
+}
+.back_top{
+    font-family: Meiryo;
+    text-decoration:underline;
+}
+/*ハンバーガーメニュー*/
+@media screen and (min-width:401px) {
+    #hamburger_menu{
+        display: none;
+    }
+}
+#hamburger_button{
+    position: relative;
+    top:30%;
+    transform: translate(0,-50%);
+    width: inherit;
+    height: inherit;
+    margin: 0;
+    cursor: pointer;
+    background:rgba(0, 0, 0, 0);
+    border:rgb(221, 237, 255);
+}
+#hamburger_button span{
+    display: block;
+    position: relative;
+    left: 50%;
+    width: 25px;
+    height: 2px;
+    transform: translateX(-50%);
+    background-color: #000000;
+    transition: all 0.4s;
+}
+#hamburger_button span:nth-of-type(1){
+    top: 0;
+}
+#hamburger_button span:nth-of-type(2){
+    margin: 6px 0;
+}
+#hamburger_button span:nth-of-type(3){
+    top: 0;
+}
+.p-header_nav{
+    display: flex;
+    z-index: 10;
+    position: absolute;
+    top: 0;
+    left: -100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 80px;
+    background: transparent;
+    font-weight: 700;
+    opacity: 0;
+    transition: 0.6s;
+}
+
+@media screen and (min-width:401px) {
+    .p-header_nav{
+        position: static;
+        height: 100%;
+        width: 50%;
+        opacity: initial;
+        align-items: flex;
+    }
+}
+.p-header_nav._active{
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: white;
+    opacity: 1;
+    transition: 0.6s;
+    z-index: 3;
+}
+.overlay{
+    background-color: #000;
+    cursor: pointer;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    position: fixed;
+    transition:all 0.6s;
+    visibility: hidden;
+    z-index: 2;
+}
+.overlay_active{
+    opacity: 0.8;
+    visibility: visible;
+}
+
+/*タブレット幅時*/
+@media screen and (max-width:1024px) {
+    #lwf_flex{
+        display: block;
+        margin:0 1%;
+        padding: 5% 0;
+    }
+}
+
+/*スマホ幅時*/
+@media screen and (max-width:400px) {
+    #company{
+        background:rgba(0, 0, 0, 0);
+    }
+    #company h1{
+        display: none;
+    }
+    #p-nav_list{
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        right:auto;
+    }
+    li{
+        font-size: 3.5vw;
+    }
+    #main{
+        top: -35px;
+        margin-bottom: 0;
+    }
+    .introduction_content{
+        display: block;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+    }
+    .introduction_img{
+        position: absolute;
+        width: 100%;
+        height:100%;
+        object-fit: cover;
+        margin: 0;
+        padding: 0;
+        top: 0;
+        left: 0;
+        object-position: 0 50%;
+    }
+    .introduction_content h1,.introduction_content h2,.introduction_content p{
+        color: white;
+        margin:5%;
+        text-shadow: 2px 2px 1px rgb(71, 71, 71);
+    }
+    .introduction_content h1{
+        font-size: 7.5vw;
+    }
+    .introduction_content h2{
+        font-size: 5vw;
+    }
+    .introduction_content p{
+        font-size: 4vw;
+        margin: 0 5%;
+    }
+}
