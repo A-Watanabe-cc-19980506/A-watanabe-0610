@@ -52,7 +52,6 @@ header {
 /*タイトル*/
 .main {
     position: relative;
-    margin-top: 15px;
 }
 .main img {
     max-width: 100%;
@@ -61,7 +60,7 @@ header {
 }
 .main-text {
     position: absolute;
-    top: 40%;
+    top: 35%;
     left: 50%;
     transform: translate(-50%,-50%);
     color: white;
@@ -81,6 +80,28 @@ header {
     }
 }
 /*果物のある生活*/
+.inner1 {
+    margin-top: -2rem;
+    margin-bottom: 6rem;
+    text-align: center;
+}
+.Intro-item {
+    display: flex;
+    width: 90%;
+    margin: auto;
+    justify-content: space-between;
+}
+.health,
+.beauty,
+.present {
+    box-sizing: border-box;
+    max-width: 30%;
+    border: 3px solid silver;
+    border-radius: 8%;
+}
+.text-area {
+    width: 85%;
+}
 
 .section1 {
     width: 100%;
@@ -88,54 +109,34 @@ header {
     position: relative;
     font-family: serif;
 }
-.inner1 {
-    margin-top: -1rem;
-    margin-bottom: 40px;
-    text-align: center;
-}
-.Intro-item {
-    display: block;
-    width: 100%;
-    margin-bottom: -20px;
-}
-@media screen and (min-width: 1024px) {
+
+
+@media screen and (max-width: 1024px) {
     .inner1 {
-        margin-top: 5%;
-        margin-bottom: 5%;
+        margin-top: -1rem;
+        margin-bottom: 47px;
         text-align: center;
     }
     .Intro-item {
-        display: flex;
-        width: 85%;
-        margin: auto;
+        display: block;
+        width: 100%;
+        margin-bottom: -20px;
     }
-    .health {
-        height: 600px;
-        max-width: 30%;
-    }
-    .beauty {
-        height: 600px;
-        max-width: 30%;
-    }
+    .health,
+    .beauty,
     .present {
-        height: 600px;
-        max-width: 30%;
+        margin: auto;
+        max-width: 87%;
+        margin-bottom: 3rem;
     }
 }
-#text-area1 {
+.text-area {
     opacity: 0;
 }
-#text-area2 {
-    opacity: 0;
-}
-#text-area3 {
-    opacity: 0;
-}
-#text-area1.active,
-#text-area2.active,
-#text-area3.active {
+.text-area.active {
     width: 85%;
     margin: auto;
+    text-align: left;
     opacity: 1;
     animation-name: text-area;
     animation-duration: 3s;
@@ -148,51 +149,6 @@ header {
         opacity: 1;
     }
 }
-.health {
-    margin: auto;
-    margin-bottom: 3rem;
-    box-sizing: border-box;
-    width: 85%;
-    border: 3px solid silver;
-    border-radius: 10%;
-}
-.beauty {
-    margin: auto;
-    margin-bottom: 3rem;
-    box-sizing: border-box;
-    width: 85%;
-    border: 3px solid silver;
-    border-radius: 10%;
-}
-.present {
-    margin: auto;
-    margin-bottom: 3rem;
-    box-sizing: border-box;
-    width: 85%;
-    border: 3px solid silver;
-    border-radius: 10%;
-}
-.health p {
-    text-align: left;
-}
-.beauty p {
-    text-align: left;
-}
-.present p {
-    text-align: left;
-}
-.health-design {
-    text-align: center;
-    margin: 1rem;
-}
-.beauty-design {
-    text-align: center;
-    margin: 1rem;
-}
-.present-design {
-    text-align: center;
-    margin: 1rem;
-}
 .healthlogo {
     width: 100px;
     height: 100px;
@@ -202,6 +158,7 @@ header {
     transform: translate(-50%,0%);
     background-color: #ff7f50;
     font-weight: bold;
+    text-align: center;
     opacity: 1;
     animation-name: healthlogo;
     animation-duration: 1s;
@@ -215,6 +172,7 @@ header {
     transform: translate(-50%,0%);
     background-color: #e0c0c0;
     font-weight: bold;
+    text-align: center;
     opacity: 1;
     animation-name: beautylogo;
     animation-duration: 1s;
@@ -228,6 +186,7 @@ header {
     transform: translate(-50%,0%);
     background-color: #D5EAD8;
     font-weight: bold;
+    text-align: center;
     opacity: 1;
     animation-name: presentlogo;
     animation-duration: 1s;
@@ -256,12 +215,8 @@ header {
         opacity: 1;
     }
 }
-.health-subtitle {
-    text-align: center;
-}
-.beauty-subtitle {
-    text-align: center;
-}
+.health-subtitle,
+.beauty-subtitle,
 .present-subtitle {
     text-align: center;
 }
@@ -293,6 +248,10 @@ header {
 .explain-subtitle {
     font-size: 1.6vw;
     margin-top: -2.6vh;
+}
+.subtitle {
+    font-size: 1.6vw;
+    margin-top: 10px;
 }
 .explain-area ul {
     list-style: none;
@@ -486,6 +445,9 @@ header {
 .contact h2 {
     text-align: center;
 }
+.inner3 {
+    font-family: serif;
+}
 .form * {
     box-sizing: border-box;
 }
@@ -507,6 +469,7 @@ header {
     background-color: #D5EAD8;
 }
 .box1 {
+    vertical-align: top;
     height: 80px;
 }
 .contact-sex + .contact-sex {
@@ -516,25 +479,25 @@ header {
   width: 70%;
 }
 .form-text {
+    height: 30px;
     font-size: 8px
 }
 .form-name {
     width: 100%;
+    height: 30px;
     border: 1px solid silver;
 }
 .form-select {
     width: 100%;
-    height: 50%;
+    height:30px;
     border: 1px solid silver;
 }
 .form-textarea {
     width: 100%;
-    padding: 0px;
-    height: 50px;
+    height: 60px;
     border: 1px solid silver;
     appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
+    resize: none;
 }
 .contact-check,
 .trans-button {
@@ -551,6 +514,8 @@ header {
     height: 58px;
     border-top: 1px solid silver;
 }
+.contact-check,
 .copyright {
+    font-family: serif;
     text-align: center;
 }

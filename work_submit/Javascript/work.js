@@ -1,16 +1,14 @@
 //スクロールして表示を切り替える部分
 
 const getWindowHeight = window.scrollY;
-const text_area1 = document.getElementById('text-area1')
-const text_area2 = document.getElementById('text-area2')
-const text_area3 = document.getElementById('text-area3')
+const text_area = document.getElementsByClassName('text-area')
 
 window.addEventListener('scroll',() => {
     const getWindowHeight = window.scrollY;
     if(250 <= getWindowHeight && getWindowHeight < 290) {
-            text_area1.classList.add('active');
-            text_area2.classList.add('active');
-            text_area3.classList.add('active');
+            Array.prototype.forEach.call(text_area,function (text_area) {
+                text_area.classList.add("active");
+            });
     }
     else {;}
 });
