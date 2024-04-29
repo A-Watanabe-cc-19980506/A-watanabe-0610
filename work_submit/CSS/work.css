@@ -1,0 +1,48 @@
+/* table */
+.table_work {
+    background-color: lightgrey;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+tr,th,td {
+    border: 1px gray solid;
+}
+
+.table_td {
+    text-align: center;
+}
+
+/* img */
+.alt_style {
+    color: red;
+    font-weight: bold;
+}
+
+.img_center {
+    text-align: center;
+}
+
+.main_img {
+    border-radius: 40px;
+}
+
+/* ul */
+.ul_work {
+    background-color: lightgray;
+}
+
+ul {
+    padding-left: 0;
+}
+
+.ul_list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.ul_list:hover {
+    color: red;
+}
