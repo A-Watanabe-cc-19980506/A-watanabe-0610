@@ -40,7 +40,6 @@
                 </nav>
             </div>
         </div>
-        <br>
         <div id="main">
             <img src="./img/main.jpg" id="main_img">
             <h2 id="contents_in_img">果物のある生活を</h2>        
@@ -184,7 +183,7 @@
                                 $age[4] = '50～59歳';
                                 $age[5] = '60～69歳';
                                 $age[6] = '70歳以上';
-                                foreach($age as $value){
+                                foreach ($age as $value) {
                                     echo '<option value=',$value,'>',$value,'</option>';
                                 }
                                 ?>
@@ -197,9 +196,9 @@
                     <tr>
                         <th id="sex">性別</th>
                         <td id="sex_input">
-                            男性<input type="radio" name="gender" value="男性" checked required>
+                            <input type="radio" name="gender" value="男性" checked required>男性
                             <br>
-                            女性<input type="radio" name="gender" value="女性">
+                            <input type="radio" name="gender" value="女性">女性
                             <?php
                                 echo isset($flash['gender']) ? '<br><font color="red">'.$flash['gender'].'</font>' : null;
                             ?>
