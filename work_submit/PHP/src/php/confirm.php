@@ -16,7 +16,7 @@
     if (empty($_POST['name']) || !empty($_POST['name']) || empty($_POST['age']) || !empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['contents_of_inquiry'])) {
         if (empty($_POST['name'])) {
             $_SESSION['flash']['name'] = 'この項目は必須です。';
-        } else if (count($_POST['name']) <30) {
+        } else if (mb_strlen($_POST['name']) > 30) {
             $_SESSION['flash']['name'] = '30文字以内で入力してください。';
         }
         if (empty($_POST['age'])) {
@@ -29,7 +29,7 @@
         }
         if (empty($_POST['contents_of_inquiry'])) {
             $_SESSION['flash']['contents_of_inquiry'] = 'この項目は必須です。';
-        } else if (count($_POST['contents_of_inquiry'])<1000) {
+        } else if (mb_strlen($_POST['contents_of_inquiry']) > 1000) {
             $_SESSION['flash']['contents_of_inquiry'] = '1000文字以内で入力してください。';
         }
 
