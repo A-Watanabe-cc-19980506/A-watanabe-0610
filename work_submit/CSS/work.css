@@ -53,13 +53,36 @@ ul {
     background-color: gray;
     width: 1000px;
     height: 500px;
+    margin: auto;
+    position: relative;
 }
 
 .div_text {
-
+    position: absolute;
+    top: 200px;
+    left: 350px;
 }
 
 .text_shadow {
     color: white;
     text-shadow: 2px 2px black;
+}
+
+/* 図形 */
+.circle_top_left {
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 100px;
+    position: absolute;
+}
+
+.rhombus_top_left {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    left: 115px;
+    top: 17px;
 }
