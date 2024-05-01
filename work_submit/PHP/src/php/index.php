@@ -166,7 +166,7 @@
                         <td id="name_input">
                             <input type="text" id="name_text" name="name" maxlength="30" required>
                             <?php
-                                echo isset($flash['name']) ? '<font color="red">'.$flash['name'].'</font>' : null;
+                                echo isset($flash['name']) ? '<p class="error_text">'.$flash['name'].'</p>' : null;
                             ?>
                         </td>
                     </tr>
@@ -189,7 +189,7 @@
                                 ?>
                             </select>
                         <?php
-                            echo isset($flash['age']) ? '<font color="red">'.$flash['age'].'</font>' : null;
+                            echo isset($flash['age']) ? '<p class="error_text">'.$flash['age'].'</p>' : null;
                         ?>
                         </td>
                     </tr>
@@ -200,7 +200,7 @@
                             <br>
                             <input type="radio" name="gender" value="女性">女性
                             <?php
-                                echo isset($flash['gender']) ? '<br><font color="red">'.$flash['gender'].'</font>' : null;
+                                echo isset($flash['gender']) ? '<br><p class="error_text">'.$flash['gender'].'</p>' : null;
                             ?>
                         </td>
                     </tr>
@@ -209,7 +209,7 @@
                         <td id="cof_input">
                             <textarea name="contents_of_inquiry" id="cof_textarea" cols="50" rows="3" maxlength="1000" required></textarea>
                             <?php
-                                echo isset($flash['contents_of_inquiry']) ? '<font color="red">'.$flash['contents_of_inquiry'].'</font>' : null;
+                                echo isset($flash['contents_of_inquiry']) ? '<p class="error_text">'.$flash['contents_of_inquiry'].'</p>' : null;
                             ?>
                         </td>
                     </tr>

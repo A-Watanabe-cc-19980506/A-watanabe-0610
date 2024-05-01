@@ -33,7 +33,7 @@
             $_SESSION['flash']['contents_of_inquiry'] = '1000文字以内で入力してください。';
         }
 
-        if (isset($_SESSION['flash']['name']) || isset($_SESSION['flash']['age']) || isset($_SESSION['flash']['gender']) || $_SESSION['flash']['contents_of_inquiry']) {
+        if (isset($_SESSION['flash'])){
             header('Location:/php/index.php#contacts');
             exit();
         }        

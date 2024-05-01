@@ -300,6 +300,9 @@ footer{
     font-family: Meiryo;
     text-decoration:underline;
 }
+.error_text{
+    color: red;
+}
 /*ハンバーガーメニュー*/
 @media screen and (min-width:401px) {
     #hamburger_menu{
