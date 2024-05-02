@@ -1,0 +1,123 @@
+/* table */
+.table_work {
+    background-color: lightgrey;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+tr,
+th,
+td {
+    border: 1px gray solid;
+}
+
+.table_td {
+    text-align: center;
+}
+
+/* img */
+.alt_style {
+    color: red;
+    font-weight: bold;
+}
+
+.img_center {
+    text-align: center;
+}
+
+.main_img {
+    /* ↓角を丸める */
+    border-radius: 10%;
+}
+
+/* ul */
+.ul_work {
+    background-color: lightgray;
+}
+
+ul {
+    padding-left: 0;
+}
+
+.ul_list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.ul_list:hover {
+    color: red;
+}
+
+/* div */
+
+.div_work {
+    background-color: gray;
+    width: 1000px;
+    height: 500px;
+    margin: auto;
+    position: relative;
+}
+
+.div_text {
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.text_shadow {
+    color: white;
+    text-shadow: 2px 2px black;
+}
+
+/* 図形 */
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 100px;
+    background-color: lightgray;
+    position: absolute;
+}
+
+.rhombus {
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+    position: absolute;
+}
+
+
+.rhombus_top_left {
+    top: 15px;
+    left: 115px;
+}
+
+.circle_top_right {
+    right: 0px;
+}
+
+.rhombus_top_right {
+    top: 115px;
+    right: 14px;
+}
+
+.circle_bottom_left {
+    bottom: 0px;
+}
+
+.rhombus_botom_left {
+    bottom: 115px;
+    left: 14px;
+}
+
+.circle_bottom_right {
+    bottom: 0px;
+    right: 0px;
+}
+
+.rhombus_botom_right {
+    bottom: 14px;
+    right: 115px;
+}
