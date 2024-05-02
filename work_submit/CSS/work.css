@@ -7,7 +7,9 @@ table {
     border-collapse: collapse;
 }
 
-tr,th,td {
+tr,
+th,
+td {
     border: 1px gray solid;
 }
 
@@ -70,78 +72,59 @@ ul {
 }
 
 /* 図形 */
-.circle_top_left {
+.circle {
     width: 100px;
     height: 100px;
-    background-color: lightgray;
     border-radius: 100px;
+    background-color: lightgray;
+}
+
+.rhombus {
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.circle_top_left {
     position: absolute;
 }
 
 .rhombus_top_left {
-    width: 70px;
-    height: 70px;
-    background-color: lightgray;
-    /* ↓ひし形 */
-    transform: rotate(45deg);
     position: absolute;
     top: 15px;
     left: 115px;
 }
 
 .circle_top_right {
-    width: 100px;
-    height: 100px;
-    background-color: lightgray;
-    border-radius: 100px;
     position: absolute;
     right: 0px;
 }
 
 .rhombus_top_right {
-    width: 70px;
-    height: 70px;
-    background-color: lightgray;
-    transform: rotate(45deg);
     position: absolute;
     top: 115px;
     right: 14px;
 }
 
 .circle_bottom_left {
-    width: 100px;
-    height: 100px;
-    background-color: lightgray;
-    border-radius: 100px;
     position: absolute;
     bottom: 0px;
 }
 
 .rhombus_botom_left {
-    width: 70px;
-    height: 70px;
-    background-color: lightgray;
-    transform: rotate(45deg);
     position: absolute;
     bottom: 115px;
     left: 14px;
 }
 
 .circle_bottom_right {
-    width: 100px;
-    height: 100px;
-    background-color: lightgray;
-    border-radius: 100px;
     position: absolute;
     bottom: 0px;
     right: 0px;
 }
 
 .rhombus_botom_right {
-    width: 70px;
-    height: 70px;
-    background-color: lightgray;
-    transform: rotate(45deg);
     position: absolute;
     bottom: 14px;
     right: 115px;
