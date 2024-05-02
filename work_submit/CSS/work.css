@@ -26,7 +26,8 @@ tr,th,td {
 }
 
 .main_img {
-    border-radius: 40px;
+    /* ↓角を丸める */
+    border-radius: 50px;
 }
 
 /* ul */
@@ -81,8 +82,67 @@ ul {
     width: 70px;
     height: 70px;
     background-color: lightgray;
+    /* ↓ひし形 */
     transform: rotate(45deg);
     position: absolute;
+    top: 15px;
     left: 115px;
-    top: 17px;
+}
+
+.circle_top_right {
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 100px;
+    position: absolute;
+    right: 0px;
+}
+
+.rhombus_top_right {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 115px;
+    right: 14px;
+}
+
+.circle_bottom_left {
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 100px;
+    position: absolute;
+    bottom: 0px;
+}
+
+.rhombus_botom_left {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    bottom: 115px;
+    left: 14px;
+}
+
+.circle_bottom_right {
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 100px;
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
+
+.rhombus_botom_right {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    bottom: 14px;
+    right: 115px;
 }
