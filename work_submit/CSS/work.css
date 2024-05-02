@@ -1,0 +1,125 @@
+.table_backcolor{
+    background-color: lightgrey;
+}
+table,th,tr,td{
+    border-collapse: collapse;
+    border: 1px solid gray;
+}
+.table_tr{
+    text-align: center;
+}
+.table_th{
+    text-align: center;
+}
+.table_td{
+    text-align: center;
+}
+
+.div_center{
+    text-align: center;
+}
+.text_deco_red{
+    color: red;
+    font-weight: bold;
+}
+.main_img{
+    border-radius: 10%;
+    margin: auto;
+}
+
+.ul_backcolor{
+    background-color: lightgray;
+}
+.language_ul{
+    list-style: none;
+    padding-left: 0;
+}
+.language_li:hover{
+    color: red;
+}
+
+.top_div{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+.circle_left_top{
+    background: lightgrey;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    top: 0px;
+}
+.circle_right_top{
+    position: absolute;
+    background: lightgrey;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    right: 0px;
+    top:0px
+}
+.circle_left_bottom{
+    position: absolute;
+    background: lightgrey;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    bottom: 0px;
+}
+.circle_right_bottom{
+    position: absolute;
+    background: lightgrey;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    right: 0px;
+    bottom: 0px;
+}
+.diamond_left_top{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 114.3px;
+    top: 14.3px;
+    transform: rotate(45deg);
+    background: lightgray;
+}
+.diamond_right_top{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    top: 114.3px;
+    right: 14.3px;
+    transform: rotate(45deg);
+    background: lightgray;
+}
+.diamond_left_bottom{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    bottom: 114.3px;
+    left: 14.3px;
+    transform: rotate(45deg);
+    background: lightgray;
+}
+.diamond_right_bottom{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 114.3px;
+    bottom: 14.3px;
+    transform: rotate(45deg);
+    background: lightgray;
+}
+.position_text_div{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+.position_text{
+    color: white;
+    text-shadow: 2px 2px black;
+}
