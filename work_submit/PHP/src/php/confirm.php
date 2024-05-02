@@ -13,31 +13,33 @@
     $age[5] = '60～69歳';
     $age[6] = '70歳以上';
 
-    if (empty($_POST['name']) || !empty($_POST['name']) || empty($_POST['age']) || !empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['contents_of_inquiry'])) {
-        if (empty($_POST['name'])) {
-            $_SESSION['flash']['name'] = 'この項目は必須です。';
-        } else if (mb_strlen($_POST['name']) > 30) {
-            $_SESSION['flash']['name'] = '30文字以内で入力してください。';
-        }
-        if (empty($_POST['age'])) {
-            $_SESSION['flash']['age'] = 'この項目は必須です。';
-        } else if (!in_array($_POST['age'],$age)) {
-            $_SESSION['flash']['age'] = '値が不正です。';
-        }
-        if (empty($_POST['gender'])) {
-            $_SESSION['flash']['gender'] = 'この項目は必須です。';
-        }
-        if (empty($_POST['contents_of_inquiry'])) {
-            $_SESSION['flash']['contents_of_inquiry'] = 'この項目は必須です。';
-        } else if (mb_strlen($_POST['contents_of_inquiry']) > 1000) {
-            $_SESSION['flash']['contents_of_inquiry'] = '1000文字以内で入力してください。';
-        }
-
-        if (isset($_SESSION['flash'])){
-            header('Location:/php/index.php#contacts');
-            exit();
-        }        
+    if (empty($_POST['name'])) {
+        $_SESSION['flash']['name'] = 'この項目は必須です。';
+    } else if (mb_strlen($_POST['name']) > 30) {
+        $_SESSION['flash']['name'] = '30文字以内で入力してください。';
     }
+        
+    if (empty($_POST['age'])) {
+        $_SESSION['flash']['age'] = 'この項目は必須です。';
+    } else if (!in_array($_POST['age'],$age)) {
+        $_SESSION['flash']['age'] = '値が不正です。';
+    }
+    
+    if (empty($_POST['gender'])) {
+        $_SESSION['flash']['gender'] = 'この項目は必須です。';
+    }
+    
+    if (empty($_POST['contents_of_inquiry'])) {
+        $_SESSION['flash']['contents_of_inquiry'] = 'この項目は必須です。';
+    } else if (mb_strlen($_POST['contents_of_inquiry']) > 1000) {
+        $_SESSION['flash']['contents_of_inquiry'] = '1000文字以内で入力してください。';
+    }
+
+    if (isset($_SESSION['flash'])){
+        header('Location:/php/index.php#contacts');
+        exit();
+    }        
+    
 ?>
 
 <html>
