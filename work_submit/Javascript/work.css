@@ -1,0 +1,435 @@
+/*フォントは、全てserif*/
+html {
+    font-family: serif;
+}
+body {
+    margin-left: 60px;
+    margin-right: 60px;
+}
+#headerMenu {
+    margin-left: -60px;
+    position: fixed; /*上部に固定*/
+    top :0px;
+    width: 100%; /*拡大縮小しても横に伸びる*/
+    height: 70px;
+    display: flex; 
+    z-index: 10; /*スクロールしても被らないように*/
+    justify-content: space-between; /*両端に文字を配置*/
+    align-items: center; /*上下中央に配置*/
+    font-size: 1vw;
+    background-color: rgb(240,248,255);
+}
+#hamburgerMenu{
+    position: fixed; /*上部に固定*/
+    top :0px;
+    left:-100%;
+    width: 100%; /*拡大縮小しても横に伸びる*/
+    height: 70px;
+    display: flex; 
+    align-items: center; /*上下中央に配置*/
+    z-index: 11; /*スクロールしても被らないように*/
+    font-size: 3vw;
+    background-color: rgb(240,248,255);
+    justify-content: center;
+    transition: left 0.5s;
+}
+#headerMenu ul,
+#hamburgerMenu ul {
+    list-style: none; /*点削除*/
+    display: flex;/*横並び*/
+    padding: 0;
+}
+#headerMenu ul li,
+#hamburgerMenu ul li {
+    margin-right: 15px;
+    margin-left: 15px;
+}
+#headerMenu a,
+#hamburgerMenu a {
+    color: black; /*リンクが青色になるため黒に変更*/
+    text-decoration: none; /*リンクの下線削除*/
+}
+#hamburgerButton {
+    position: fixed;
+    display: none;
+    width: 25px;
+    height: 25px;
+    z-index: 15;
+}
+#hamburgerButton span,         
+#hamburgerButton span:before, 
+#hamburgerButton span:after {
+    content: "";
+    position: absolute;
+    margin-top: 8px;
+    width: 25px;
+    height: 4px;
+    border-radius: 5px;
+    background-color: #000000;
+}
+#hamburgerButton span:before {
+    bottom: 8px;
+}
+main {
+    margin-top: 70px;
+}
+#fruitImg {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+#fruitImg img {
+    max-width: 100%;
+    opacity: 0.8;
+    height: auto;
+}
+#fruitImg h1 {
+    position: absolute;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5.5vw;
+    color: white;
+    opacity: 0;
+    animation:fadeIn 3s forwards;
+}
+#subTitle1 {
+    text-align: center;
+    margin: 5% auto;
+}
+.container {
+    display: flex;
+    justify-content: center;
+}
+.textBox {
+    width: 26%; 
+    border-radius: 10%;
+    border: 3px solid rgb(192,192,192);
+    margin: 30px;
+}
+.circleHealth,
+.circleBeauty,
+.circleGift {
+    background-color:rgb(255,127,80);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto; 
+    opacity: 0;
+    animation:fadeIn 3s forwards;
+}
+@keyframes fadeIn {
+    form{
+        opacity: 0%;
+    }
+    to{
+        opacity: 1;
+    }
+}
+.circleBeauty {
+    background-color:rgb(224,192,192);
+}
+.circleGift {
+    background-color: rgb(213,234,216);
+}
+.circleHealth h2,
+.circleBeauty h2,
+.circleGift h2 {
+    text-align: center;
+    padding-top:30px;
+}
+.textBox h3 {
+    text-align: center;
+}
+.textBox p {
+    text-align: left;
+    margin-left: 25px;
+    margin-right: 25px;
+}
+.scrollIn {
+    opacity: 0;
+}
+span {
+    font-weight: bold;
+}
+#subTitle2 {
+    text-align: center;
+    margin-top: 5%;
+}
+#fruitProfile{
+    width: 100%;
+    height: 50%;
+    margin: auto;
+    position: relative;
+}
+.profileContainer {
+    width: 100%;
+    height: 80vh;
+}
+#orangeImg,
+#grapeImg,
+#strawberrImg {
+    position: absolute;
+    width: 50%;
+}
+#orangeImg {
+    z-index: 0;
+}
+#grapeImg {
+    z-index: -1;
+}
+#strawberrImg {
+    z-index: -2;
+}
+#orangeImg img,
+#grapeImg img,
+#strawberrImg img {
+    width: 100%;
+    height: 80vh;
+    object-fit: cover;
+}
+#orangeText,
+#grapeText,
+#strawberryText {
+    position: absolute;
+    width: 50%;
+    height: 80vh;
+    left: 50%;
+    color: white;
+}
+#orangeText {
+    z-index: 0;
+    background-color: orange;
+}
+#grapeText {
+    z-index: -1;
+    background-color: rgb(186,85,211);
+}
+#strawberryText {
+    z-index: -2;
+    background-color:rgb(220,20,60) ;
+}
+#orangeText h2,
+#grapeText h2,
+#strawberryText h2 {
+    text-align: center;
+    margin-bottom: 0;
+    font-size: 2.5vw;
+}
+#orangeText h3,
+#grapeText h3,
+#strawberryText h3 {
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 1.5vw;
+}
+#orangeText p, 
+#grapeText p,
+#strawberryText p {
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-size: 1.3vw;
+}
+#button {
+    text-align: center;
+    width: 100%;
+    height: 50px;
+    margin-top: 45px;
+    margin-bottom: 80px;
+}
+#orangeButton,
+#grapeButton,
+#strawberryButton {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: rgb(255,165,0);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 33px;
+    margin-right: 33px;
+    border: none;
+}
+#grapeButton {
+    background-color: rgb(186,85,211);
+}
+#strawberryButton {
+    background-color: rgb(220,20,60);
+}
+#orangeButton:hover,
+#grapeButton:hover,
+#strawberryButton:hover {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0px 23px;
+    border: none;
+}
+#subTitle3 {
+    text-align: center;
+    margin-top: 5%;
+}
+#info {
+    width: 100%;
+    margin: auto;
+    border-collapse: collapse;
+}
+#info th {
+    background-color:rgb(213,234,216) ;
+    width: 30%; 
+    border: 1px solid rgb(192,192,192);
+}
+#info td {
+    width: 70%;
+    border: 1px solid rgb(192,192,192);
+}
+tr td{
+    padding:10px 10px;
+}
+th p {
+    text-align: left;
+    margin-top: 0;
+    margin-left: 10px;
+    margin-bottom: 30px;
+}
+input[type="text"]  {
+    width: 99%;
+    height: 30px;
+    border: 1px solid rgb(192,192,192);
+}
+td p {
+    font-weight: bold;
+    font-size: 8px;
+}
+select {
+    width: 100%;
+    height: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgb(192,192,192);
+}
+td textarea {
+    width: 99%;
+    height: 55px;
+    resize: none;
+    border: 1px solid rgb(192,192,192);
+}
+.checkText {
+    margin-top: 50px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.submit {
+    margin-bottom: 30px;
+    text-align: center;
+}
+.submit input {
+    border: 1px solid rgb(192,192,192);
+}
+hr {
+    margin: 0 -50px;
+}
+.carecon{
+    text-align: center;
+}
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+@media (max-width: 800px){
+    #headerMenu {
+        margin-left: -60px;
+    }
+    .container {
+        display: contents;
+    }
+    .textBox {
+        width: 85%; 
+    }
+    #orangeText h2,
+    #grapeText h2,
+    #strawberryText h2 {
+        font-size: 4vw;
+    }
+    #orangeText h3,
+    #grapeText h3,
+    #strawberryText h3 {
+        font-size: 3vw;
+    }
+    #orangeText p, 
+    #grapeText p,
+    #strawberryText p {
+        font-size: 2vw;
+    }
+}
+@media (max-width: 400px){
+    body {
+        margin: 8px;
+    }
+    #headerMenu {
+        display: none; 
+    }
+    #hamburgerButton {
+        position: fixed;
+        display: flex;
+    }
+    main {
+        margin-top: 0;
+    }
+    #fruitImg h1 {
+        font-size: 5vw;
+    }
+    .container {
+        display: contents;
+    }
+    .textBox {
+        width: 85%; 
+    }
+    #orangeImg,
+    #grapeImg,
+    #strawberrImg {
+        width: 100%;
+    }
+    #orangeText,
+    #grapeText,
+    #strawberryText{
+        width: 90%;
+        top: 0px;
+        left: 0px;
+        padding-left: 20px;
+        background-color: unset;
+        text-shadow:  1px 1px 2px black;
+    }
+    #orangeText h2,
+    #grapeText h2,
+    #strawberryText h2 {
+        margin-bottom: 0;
+        font-size: 8vw;
+    }
+    #orangeText h3,
+    #grapeText h3,
+    #strawberryText h3 {
+        font-size: 5vw;
+    }
+    #orangeText p, 
+    #grapeText p,
+    #strawberryText p {
+        margin: 0px;
+        font-size: 4vw;
+    }
+    #orangeButton,
+    #grapeButton,
+    #strawberryButton {
+    margin-left: 8%;
+    margin-right: 8%;
+    }
+}
