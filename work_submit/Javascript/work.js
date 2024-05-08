@@ -8,7 +8,7 @@ window.addEventListener('scroll', () => {
     const scrollTop = document.documentElement.scrollTop;
     for (let i = 0; i < scrollTargets.length; i++) {
         const target = scrollTargets[i];
-        if (scrollTop > 1) {
+        if (scrollTop > 120) {
             pageScroll(target, "1"); 
         } 
     }
@@ -32,6 +32,14 @@ document.addEventListener('click', (event) => {
         overlay.style.display = "none";
     }
 },false);
+// リンクをクリックしたら左にスライド
+const menuLink = document.querySelectorAll('#hamburgerMenu ul li a');
+menuLink.forEach(link => {
+    link.addEventListener('click', () => {
+        hamburgerMenu.style.left = "-100%";
+        overlay.style.display = "none";
+    });
+});
 //表示切替ボタン
 const orangeButton = document.getElementById('orangeButton');
 orangeButton.addEventListener('click',() => {

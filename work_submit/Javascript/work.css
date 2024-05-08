@@ -19,7 +19,7 @@ body {
     font-size: 1vw;
     background-color: rgb(240,248,255);
 }
-#hamburgerMenu{
+#hamburgerMenu {
     position: fixed; /*上部に固定*/
     top :0px;
     left:-100%;
@@ -27,11 +27,11 @@ body {
     height: 70px;
     display: flex; 
     align-items: center; /*上下中央に配置*/
-    z-index: 11; /*スクロールしても被らないように*/
+    z-index: 26; /*スクロールしても被らないように*/
     font-size: 3vw;
     background-color: rgb(240,248,255);
     justify-content: center;
-    transition: left 0.5s;
+    transition: left 0.3s;
 }
 #headerMenu ul,
 #hamburgerMenu ul {
@@ -52,9 +52,7 @@ body {
 #hamburgerButton {
     position: fixed;
     display: none;
-    width: 25px;
-    height: 25px;
-    z-index: 15;
+    z-index: 25;
 }
 #hamburgerButton span,         
 #hamburgerButton span:before, 
@@ -96,7 +94,8 @@ main {
 }
 #subTitle1 {
     text-align: center;
-    margin: 5% auto;
+    padding-top: 50px;
+    margin: 0 auto 5% auto;
 }
 .container {
     display: flex;
@@ -117,7 +116,15 @@ main {
     border-radius: 50%;
     margin: auto; 
     opacity: 0;
-    animation:fadeIn 3s forwards;
+}
+.circleHealth{
+    animation:fadeIn 2s forwards;
+}
+.circleBeauty{
+    animation:fadeIn 4s forwards;
+}
+.circleGift {
+    animation:fadeIn 6s forwards;
 }
 @keyframes fadeIn {
     form{
@@ -155,7 +162,8 @@ span {
 }
 #subTitle2 {
     text-align: center;
-    margin-top: 5%;
+    padding-top: 50px;
+    margin-top: 0 auto;
 }
 #fruitProfile{
     width: 100%;
@@ -272,7 +280,8 @@ span {
 }
 #subTitle3 {
     text-align: center;
-    margin-top: 5%;
+    padding-top: 50px;
+    margin-top: 0 auto;
 }
 #info {
     width: 100%;
@@ -376,10 +385,9 @@ hr {
         margin: 8px;
     }
     #headerMenu {
-        display: none; 
+        display: none;
     }
     #hamburgerButton {
-        position: fixed;
         display: flex;
     }
     main {
