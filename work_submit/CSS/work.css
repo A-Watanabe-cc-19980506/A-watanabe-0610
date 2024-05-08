@@ -36,10 +36,7 @@ table,th,tr,td{
     margin: auto;
     position: relative;
 }
-.circle_left_top,
-.circle_left_bottom,
-.circle_right_top,
-.circle_right_bottom{
+.circle{
     background: lightgray;
     border-radius: 50%;
     position: absolute;
@@ -66,10 +63,7 @@ table,th,tr,td{
     right: 0px;
     bottom: 0px;
 }
-.diamond_left_top,
-.diamond_left_bottom,
-.diamond_right_top,
-.diamond_right_bottom{
+.diamond{
     background: lightgray;
     transform: rotate(45deg);
     position: absolute;
