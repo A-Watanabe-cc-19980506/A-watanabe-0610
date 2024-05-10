@@ -160,7 +160,9 @@ main {
     margin-left: 25px;
     margin-right: 25px;
 }
-.scrollIn {
+#scrollIn1,
+#scrollIn2,
+#scrollIn3 {
     opacity: 0;
 }
 span {
