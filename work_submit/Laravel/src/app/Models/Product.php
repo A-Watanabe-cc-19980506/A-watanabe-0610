@@ -17,7 +17,6 @@ class Product extends Model
         'price',
         'image_path',
         'category_id',
-        'description',
     ];
 
     protected $appends = [
@@ -36,5 +35,15 @@ class Product extends Model
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
-    
+
+
+    // お気に入り
+    public function favorites()
+    {
+        return $this->hasMany('App\Models\Favorite');
+    }
+    //後でViewで使う、いいねされているかを判定する
+    public function isPreferredBy($user): bool {
+        return Favorite::where('user_id', $user->id)->where('product_id', $this->id)->first() !==null;
+    }
 }

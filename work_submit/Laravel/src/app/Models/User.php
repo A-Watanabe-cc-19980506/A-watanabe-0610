@@ -41,4 +41,11 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+
+    // お気に入り
+    public function favorites()
+    {
+        return $this->hasMany('App\Models\Favorite');
+    }
 }

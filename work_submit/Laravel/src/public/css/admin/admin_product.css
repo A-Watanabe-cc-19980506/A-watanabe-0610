@@ -63,3 +63,33 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.error_msg{
+    color:red;
+}
+.test{
+    margin: 0 auto;
+}
+
+.product_table th{
+    text-align: left;
+    padding-right: 40px;
+}
+
+.delete_btn{
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    text-decoration: underline;
+    color: #0000EE;
+    padding: 0;
+}
+
+.delete_btn:hover{
+    cursor:hand;
+}
+
+.error{
+    color: red;
+}
