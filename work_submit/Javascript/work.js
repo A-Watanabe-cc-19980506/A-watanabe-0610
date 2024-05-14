@@ -1,30 +1,22 @@
 //ページスクロール時表示
-const pageScroll = (target, opacity) => {
-    target.style.transition = "opacity 3s ease"; 
-    target.style.opacity = opacity;
-};
-const targetElement1 = document.getElementById('scrollIn1');
-const targetElement2 = document.getElementById('scrollIn2');
-const targetElement3 = document.getElementById('scrollIn3');
-window.addEventListener('scroll', () => {
-    const scrollPosition = window.scrollY || window.pageYOffset;
-    const showOffsetPercentage1 = 90;
-    const showOffsetPercentage2 = 90;
-    const showOffsetPercentage3 = 90; 
-    const windowHeight = window.innerHeight;
-    const elementOffset1 = targetElement1.getBoundingClientRect().top + scrollPosition;
-    const elementOffset2 = targetElement2.getBoundingClientRect().top + scrollPosition;
-    const elementOffset3 = targetElement3.getBoundingClientRect().top + scrollPosition;
-    if (scrollPosition >= elementOffset1 - (windowHeight * showOffsetPercentage1 / 100)) {
-        pageScroll(targetElement1, 1);
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    const targets = document.querySelectorAll('.scrollIn1, .scrollIn2, .scrollIn3');
+    const showOffsetPercentage = 90;
+    const pageScroll = (target, opacity) => {
+        target.style.transition = "opacity 3s ease"; 
+        target.style.opacity = opacity;
+    };
+    window.addEventListener('scroll', () => {
+        const windowHeight = window.innerHeight;
+        const offset = windowHeight * (showOffsetPercentage / 100);
 
-    if (scrollPosition >= elementOffset2 - (windowHeight * showOffsetPercentage2 / 100)) {
-        pageScroll(targetElement2, 1);
-    }
-    if (scrollPosition >= elementOffset3 - (windowHeight * showOffsetPercentage3 / 100)) {
-        pageScroll(targetElement3, 1);
-    }
+        targets.forEach(target => {
+            const rect = target.getBoundingClientRect();
+            if (rect.top <= offset) {
+                pageScroll(target, 1);
+            }
+        });
+    });
 });
 // ハンバーガーメニュー
 const hamburgerButton = document.getElementById('hamburgerButton');
