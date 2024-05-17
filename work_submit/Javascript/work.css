@@ -81,7 +81,6 @@ header {
 }
 /*果物のある生活*/
 .inner1 {
-    margin-top: -2rem;
     margin-bottom: 6rem;
     text-align: center;
 }
@@ -243,15 +242,12 @@ header {
 }
 .explain-title {
     text-align: center;
+    margin: 20px 0 0 0;
     font-size: 2.6vw;
 }
-.explain-subtitle {
+.explain-sub {
     font-size: 1.6vw;
-    margin-top: -2.6vh;
-}
-.subtitle {
-    font-size: 1.6vw;
-    margin-top: 10px;
+    margin: 0;
 }
 .explain-area ul {
     list-style: none;
@@ -314,7 +310,7 @@ header {
     height: 40px;
 }
 .select1 {
-    background-color: #ff7f50;
+    background-color: orange;
 }
 .select2 {
     background-color: #ba55d3;
@@ -333,21 +329,23 @@ header {
         width: 0%;
         max-width: 0%;
         height: 0vh;
-        object-fit:cover
+        display: none;
     }
     .explain-area {
-        width: 85%;
+        width: 70%;
         margin: auto;
         text-shadow:  1px 1px 2px black;
     }
     .explain-title {
         text-align: center;
         font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
     }
-    .explain-subtitle {
+    .explain-sub {
         font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
     }
-    .explain-area ul {
+    .setumei {
         list-style: none;
         padding: 0;
     }
@@ -355,18 +353,25 @@ header {
         font-size: 4vw;
         padding-bottom: 10px;
         overflow-wrap: normal;
+        padding-bottom: 0;
     }
     .orange-text {
         background-image: url(img/orange.jpg);
+        background-size: cover;
         color: white;
+        width: 100%;
     }
     .grape-text {
         background-image: url(img/grape.jpg);
+        background-size: cover;
         color: white;
+        width: 100%;
     }
     .strawberry-text {
         background-image: url(img/strawberry.jpg);
+        background-size: cover;
         color: white;
+        width: 100%;
     }
 
     /*グローバルナビ*/
@@ -463,6 +468,7 @@ header {
     border: 1px solid #ccc;
 }
 .contact-item {
+    font-family: serif;
     text-align: left;
     vertical-align: top;
     width: 30%;
@@ -507,7 +513,9 @@ header {
     margin-top: 7px;
     margin-bottom: 30px;
 }
-
+.sousin {
+    border: solid 1px silver;
+}
 /*コピーライト*/
 .footer {
     width: 100%;
