@@ -1,6 +1,6 @@
-//ページスクロール時表示
+//ページスクロール時の表示
 document.addEventListener('DOMContentLoaded', () => {
-    const targets = document.querySelectorAll('.scrollIn1, .scrollIn2, .scrollIn3');
+    const targets = document.querySelectorAll('.scrollInHealth, .scrollInBeauty, .scrollInGift');
     const showOffsetPercentage = 90;
     const pageScroll = (target, opacity) => {
         target.style.transition = "opacity 3s ease"; 
@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         const windowHeight = window.innerHeight;
         const offset = windowHeight * (showOffsetPercentage / 100);
-
         targets.forEach(target => {
             const rect = target.getBoundingClientRect();
             if (rect.top <= offset) {
@@ -19,57 +18,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 // ハンバーガーメニュー
-const hamburgerButton = document.getElementById('hamburgerButton');
-const hamburgerMenu = document.getElementById('hamburgerMenu');
+const hamburgerButton = document.querySelector('.hamburgerButton');
+const hamburgerMenu = document.querySelector('.hamburgerMenu');
+const overlay = document.querySelector('.overlay');
+// ハンバーガーボタンをクリックしたらメニューが表示され、メニュー以外はマスクされる。
 hamburgerButton.addEventListener('click', (event) => {
     event.stopPropagation();
     hamburgerMenu.style.left = "0%";
-    overlay.style.display = "block"; 
+    overlay.style.display = "block";
 }, false);
-const hamburgerMenuButton = document.getElementById('hamburgerMenuButton');
+// メニューバーのリンク以外をクリックしたら左にスライドし、マスクは解除される。
+const hamburgerMenuButton = document.querySelector('.hamburgerMenuButton');
 hamburgerMenuButton.addEventListener('click', () => {
     hamburgerMenu.style.left = "-100%";
     overlay.style.display = "none";
-},false);
+}, false);
+// メニューバー以外をクリックしたら左にスライドし、マスクは解除される。
 document.addEventListener('click', (event) => {
     if (!hamburgerMenu.contains(event.target) && event.target !== hamburgerButton) {
         hamburgerMenu.style.left = "-100%";
         overlay.style.display = "none";
     }
-},false);
-// リンクをクリックしたら左にスライド
-const menuLink = document.querySelectorAll('#hamburgerMenu ul li a');
-menuLink.forEach(link => {
+}, false);
+// // リンクをクリックしたら左にスライドし、マスクは解除される。
+const menuLinks = document.querySelectorAll('.hamburgerMenu ul li a');
+menuLinks.forEach(link => {
     link.addEventListener('click', () => {
         hamburgerMenu.style.left = "-100%";
         overlay.style.display = "none";
     });
 });
-//表示切替ボタン
-const orangeButton = document.getElementById('orangeButton');
-orangeButton.addEventListener('click',() => {
-    const orangeImg = document.getElementById('orangeImg').style.zIndex="1";
-    const orangeText = document.getElementById('orangeText').style.zIndex="1";
-    const grapeImg = document.getElementById('grapeImg').style.zIndex="0";
-    const grapeText = document.getElementById('grapeText').style.zIndex="0";
-    const strawberryImg =document.getElementById('strawberrImg').style.zIndex="0";
-    const strawberryText =document.getElementById('strawberryText').style.zIndex="0";
-},false);
-const grapeButton = document.getElementById('grapeButton');
-grapeButton.addEventListener('click',() => {
-    const orangeImg = document.getElementById('orangeImg').style.zIndex="0";
-    const orangeText = document.getElementById('orangeText').style.zIndex="0";
-    const rapeImg = document.getElementById('grapeImg').style.zIndex="1";
-    const grapeText = document.getElementById('grapeText').style.zIndex="1";
-    const strawberryImg =document.getElementById('strawberrImg').style.zIndex="0";
-    const strawberryText =document.getElementById('strawberryText').style.zIndex="0";
-},false);
-const strawberryButton = document.getElementById('strawberryButton');
-strawberryButton.addEventListener('click',() => {  
-    const orangeImg = document.getElementById('orangeImg').style.zIndex="0";
-    const orangeText = document.getElementById('orangeText').style.zIndex="0";
-    const grapeImg = document.getElementById('grapeImg').style.zIndex="0";
-    const grapeText = document.getElementById('grapeText').style.zIndex="0";
-    const strawberryImg =document.getElementById('strawberrImg').style.zIndex="1";
-    const strawberryText =document.getElementById('strawberryText').style.zIndex="1";
-},false);
+//果物紹介表示切替ボタン
+document.querySelectorAll('.orangeButton').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.profileOrange').forEach(el => el.style.zIndex = "1");
+        document.querySelectorAll('.profileGrape').forEach(el => el.style.zIndex = "0");
+        document.querySelectorAll('.profileStrawberry').forEach(el => el.style.zIndex = "0");
+    }, false);
+});
+document.querySelectorAll('.grapeButton').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.profileOrange').forEach(el => el.style.zIndex = "0");
+        document.querySelectorAll('.profileGrape').forEach(el => el.style.zIndex = "1");
+        document.querySelectorAll('.profileStrawberry').forEach(el => el.style.zIndex = "0");
+    }, false);
+});
+document.querySelectorAll('.strawberryButton').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.profileOrange').forEach(el => el.style.zIndex = "0");
+        document.querySelectorAll('.profileGrape').forEach(el => el.style.zIndex = "0");
+        document.querySelectorAll('.profileStrawberry').forEach(el => el.style.zIndex = "1");
+    }, false);
+});
