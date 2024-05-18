@@ -90,7 +90,6 @@
             @endforeach
           </div>
         @endif
-        <p style="margin-top:0px; margin-bottom: 0px;">お気に入り登録されている商品はありません。</p>
       @endguest
     </div>
   </div>
