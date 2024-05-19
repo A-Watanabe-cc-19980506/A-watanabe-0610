@@ -1,0 +1,116 @@
+<html>
+    <head>
+        <title>HTMLについて学ぼう</title>
+        <meta charset="utf-8">
+        <meta name="description" content="このLESSONではHTMLについて学べます。">
+        <link rel="stylesheet" href="training.css">
+    </head>
+    <body>
+        <header>
+            <h1>HTMLについて学ぼう</h1>
+            <img src="../HTML/code.jpg">
+            <ul>
+                <li><a href="#html_description">HTML</a></li>
+                <li><a href="#css_description">CSS</a></li>
+                <li><a href="#Javascript_description">Javascript</a></li>
+            </ul>
+        </header>
+        <div>
+            <section>
+                    検索したいことがあったら<a href="https://google.com" target="_blank">Google</a>で調べてみましょう。
+            </section>
+            <section id="html_description">
+                <h1>HTML</h1>
+                <h2>
+                    Webページに表示されるテキストや画像を書くことができます。
+                </h2>
+                <p>以下はHTMLタグの例です。</p>
+                <ul>
+                    <li>table</li>
+                    <li>a</li>
+                    <li>form</li>
+                </ul>
+            </section>
+            <section>
+                <h1>CSS</h1>
+                <h2>
+                    文字の色や大きさを変えることができます。
+                </h2>
+                <p>以下はCSSのプロパティの例です。</p>
+                <ul>
+                    <li>color</li>
+                    <li>width</li>
+                    <li>margin</li>
+                </ul>
+            </section>
+            <section>
+                <h1>Javascript</h1>
+                <h2>
+                    クリックするとメニューを開く、ボタンを押すと色が変わるといった動きを表現することができます。
+
+                </h2>
+                <p>以下はJavascriptのイベントの例です。</p>
+                <ul>
+                    <li>onclick</li>
+                    <li>onload</li>
+                    <li>onfocus</li>
+                </ul>
+            </section>
+        </div>
+        <br>
+        <br>
+        <div>
+            <section>
+                <h1 id="title">CSS</h1>
+                <p class="sample_text">CSSを読み込んでみましょう</p>
+                <p class="sample_text">文字の色や大きさを変えてみましょう</p>
+            </section>
+            <sevtion>
+                <h1 id="hands-on">Hands on</h1>
+                <p id="sample_1">文字の色を変える</p>
+                <p id="sample_2">文字の大きさを変える</p>
+                <p id="sample_3">文字のフォントを変える</p>
+            </sevtion>
+            <br>
+            <br>
+            <section>
+                <h1>display/position/z-indexを使う</h1>
+                <h3>・blockを使う</h3>
+                <p class="block_1">ブロック1です。(width300, height30)</p>
+                <P class="block_2">ブロック2です。(width500, height100, padding100, margin50)</P> 
+                <br>
+                <h3>・positionを使う</h3>
+                <p><b>～relative～</b></p>
+                <p>普通の文</p>
+                <p class="relative_1">relative(top10, left10)</p>
+                <br>
+                <p><b>～fixed～</b></p>
+                <p id="fixed">position fixedで固定されたよ</p>
+                <br>
+                <h3>・z-indexを使う</h3>
+                <div id="example_z-index">
+                    <p>absoluteでただ順番に並べる</p>
+                    <p class="one">1番目</p>
+                    <p class="two">2番目</p>
+                    <p class="three">3番目</p>
+                </div>
+                <div id="example_z-index_2">
+                    <p>z-indexでレイヤーを入れ替えてみる</p>
+                    <p class="one_1">1番目</p>
+                    <p class="two_2">2番目</p>
+                    <p class="three_3">3番目</p>
+                </div>
+                <br>
+                <div>
+                    <p id="hands-on_2">Hands on</p>
+                    <p>以下の文章を消します。(display: none)</p>
+                    <p class="none">消えてるかな？</p>
+                    <br>
+                    <p>押せるリンクと押せないリンクを作ります。</p>
+                    <p><a class="abled" href="https://google.com" target="_blank">押せるLINK</a></p>
+                    <P><a class="disabled" href="https://google.com" target="_blank">押せないLINK</a></P>
+                </div>
+            </section>
+        </div>
+    </body>
+</html>
