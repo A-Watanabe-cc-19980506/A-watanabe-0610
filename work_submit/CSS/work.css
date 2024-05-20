@@ -99,3 +99,9 @@ table, th, td{
         right: 115px;
     }
 }
+
+.gradation{
+    background: linear-gradient(blue, pink);
+    width: 100px;
+    height: 100px;
+}
