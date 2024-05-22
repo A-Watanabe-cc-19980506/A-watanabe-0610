@@ -6,9 +6,9 @@ table, th, td{
     border-collapse: collapse;
     border: 1px solid gray;
 }
-.p1{
+.p-img{
     text-align: center;
-    .b1{
+    .b-img{
         color: red;
     }
 }
@@ -21,16 +21,16 @@ table, th, td{
     border-bottom-right-radius: 63px 43px;
     }
 }
-#div-ul{
+#div-hover{
     background: #D3D3D3;
-    .ul1{
+    .ul-hover{
         list-style: none;
         padding-left: 0px;
-        .li-text{
+        .li-hover{
             color: inherit; /*親要素の設定を継承=黒字に戻す*/
             text-decoration: none; /*下線を消す*/
         }
-        .li-text:hover{ /*カーソルを合わせると色が変わる*/
+        .li-hover:hover{ /*カーソルを合わせると色が変わる*/
             color: red;
         }
     }
