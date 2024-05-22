@@ -3,7 +3,7 @@ html {
     font-family: serif;
     /* ■デザイン指定・
     フォント:全てSerif
-    ※太文字の部分は太文字にすること※ */
+    ※太文字の部分は太文字にすること */
 }
 /* ヘッダー */
 .header {
@@ -59,8 +59,8 @@ html {
 .hamburgerMenu {
     position: fixed; /*上部に固定*/
     display: flex; 
-    top :0px;
-    left:-100%;
+    top : 0px;
+    left: -100%;
     width: 100%; /*拡大縮小しても横に伸びる*/
     height: 10%;
     z-index: 20; /*スクロールしても被らないように*/
@@ -76,7 +76,7 @@ html {
 }
 .hamburgerMenu ul li {
     list-style: none;
-    margin:0 15px;
+    margin: 0 15px;
 }
 .hamburgerMenu a {
     color: black; /*リンクが青色になるため黒に変更*/
@@ -137,13 +137,13 @@ html {
     border: 3px solid rgb(192,192,192);
 }
 .textBoxBeauty {
-    margin-left:  50px;
+    margin-left: 50px;
     margin-right: 50px;
 }
 .circleHealth,
 .circleBeauty,
 .circleGift {
-    background-color:rgb(255,127,80);
+    background-color: rgb(255,127,80);
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -151,21 +151,21 @@ html {
     opacity: 0;
 }
 .circleHealth {
-    animation:fadeIn 1s forwards;
+    animation: fadeIn 1s forwards;
 }
 .circleBeauty {
-    background-color:rgb(224,192,192);
-    animation:fadeIn 2s forwards;
+    background-color: rgb(224,192,192);
+    animation: fadeIn 2s forwards;
 }
 .circleGift {
     background-color: rgb(213,234,216);
-    animation:fadeIn 3s forwards;
+    animation: fadeIn 3s forwards;
 }
 .circleHealth h2,
 .circleBeauty h2,
 .circleGift h2 {
     text-align: center;
-    padding-top:30px;
+    padding-top: 30px;
 }
 .scrollInHealth,
 .scrollInBeauty,
@@ -239,7 +239,7 @@ html {
     background-color: rgb(186,85,211);
 }
 .strawberryTextSP {
-    background-color:rgb(220,20,60) ;
+    background-color: rgb(220,20,60) ;
 }
 .orangeText h2,
 .grapeText h2,

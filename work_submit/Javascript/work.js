@@ -48,7 +48,7 @@ menuLinks.forEach(link => {
         overlay.style.display = "none";
     });
 });
-//果物紹介表示切替ボタン
+//果物紹介の表示切替ボタン
 document.querySelectorAll('.orangeButton').forEach(button => {
     button.addEventListener('click', () => {
         document.querySelectorAll('.profileOrange').forEach(el => el.style.zIndex = "1");
