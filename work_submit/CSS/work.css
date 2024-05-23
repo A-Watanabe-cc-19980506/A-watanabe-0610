@@ -58,19 +58,19 @@ table, th, td{
         border-radius: 50%; /*角を50％削る=円を作る*/
         position: absolute;
     }
-    .circle_top-left{
+    .circle-top-left{
         top: 0px;
         left: 0px;
     }
-    .circle_top-right{
+    .circle-top-right{
         top: 0px;
         right: 0px;
     }
-    .circle_bottom-left{
+    .circle-bottom-left{
         bottom: 0px;
         left: 0px;
     }
-    .circle_bottom-right{
+    .circle-bottom-right{
         bottom: 0px;
         right: 0px;
     }
@@ -82,19 +82,19 @@ table, th, td{
         transform: rotateZ(45deg); /*45度回転=ひし形を作る*/
         position: absolute;
     }
-    .square_top-left{
+    .square-top-left{
         top: 14px;
         left: 114px;
     }
-    .square_top-right{
+    .square-top-right{
         top: 114px;
         right: 15px;
     }
-    .square_bottom-left{
+    .square-bottom-left{
         bottom: 115px;
         left: 14px;
     }
-    .square_bottom-right{
+    .square-bottom-right{
         bottom: 15px;
         right: 115px;
     }
