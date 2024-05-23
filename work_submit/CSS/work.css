@@ -6,9 +6,9 @@ table, th, td{
     border-collapse: collapse;
     border: 1px solid gray;
 }
-.p-img{
+.text-nomal{
     text-align: center;
-    .b-img{
+    .text-bold{
         color: red;
     }
 }
