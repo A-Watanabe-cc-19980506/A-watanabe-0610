@@ -5,6 +5,7 @@ html {
     フォント:全てSerif
     ※太文字の部分は太文字にすること */
 }
+
 /* ヘッダー */
 .header {
     position: fixed;
@@ -33,6 +34,7 @@ html {
     color: black;
     font-size: 1.1vw;
 }
+
 /* ハンバーガーボタン */
 .hamburgerButton {
     position: fixed;
@@ -55,6 +57,7 @@ html {
 .hamburgerButton span:before {
     bottom: 8px;
 }
+
 /* ハンバーガーメニュー */
 .hamburgerMenu {
     position: fixed; /*上部に固定*/
@@ -82,6 +85,7 @@ html {
     color: black; /*リンクが青色になるため黒に変更*/
     text-decoration: none; /*リンクの下線削除*/
 }
+
 /* ハンバーガーメニュー開いたときの薄暗い */
 .overlay {
     position: fixed;
@@ -93,6 +97,7 @@ html {
     z-index: 5;
     background-color: rgba(0, 0, 0, 0.5); 
 }
+
 /* 画像とテキスト */
 .fruitImg {
     position: relative;
@@ -114,12 +119,14 @@ html {
     font-size: 6vw;
     animation:fadeIn 3s forwards;
 }
+
 /* タイトル：果物にある生活 */
 #subTitleFruitLife {
     text-align: center;
     padding-top: 90px;
     margin-top: -90px;
 }
+
 /* ３つのテキストボックス */
 .container {
     width: 85%;
@@ -183,12 +190,14 @@ html {
         opacity: 1;
     }   
 }
+
 /* タイトル：果物紹介 */
 #subTitleFruitProfile {
     text-align: center;
     padding-top: 90px;
     margin-top: -90px;
 }
+
 /* 果物紹介 */
 .fruitProfile {
     width: 90%;
@@ -267,6 +276,7 @@ html {
     font-size: 1.3vw;
     padding-bottom: 10px;
 }
+
 /* ボタン */
 .buttonArea {
     width: 50%;
@@ -305,13 +315,15 @@ html {
     margin: -10px auto 0 auto;
     border: none;
 }
+
 /* タイトル：お問い合わせ */
 #subTitleInfo {
     text-align: center;
     padding-top: 85px;
     margin-top: -85px;
 }
-/* お問い合わせ */
+
+/* お問い合わせ項目 */
 .info {
     width: 90%;
     margin: auto;
@@ -356,11 +368,15 @@ td textarea {
     resize: none;
     border: 1px solid rgb(192,192,192);
 }
+
+/* 確認事項 */
 .checkText {
     text-align: center;
     width: 90%;
-    margin: 50px auto 0 auto;
+    margin: 45px auto 0 auto;
 }
+
+/* 送信ボタン */
 .submit {
     text-align: center;
     margin: 30px 0;
@@ -368,17 +384,23 @@ td textarea {
 .submit input {
     border: 1px solid rgb(192,192,192);
 }
+
+/* 2022 ©Carecon */
 .carecon {
     text-align: center;
 }
+
+/* 画面の幅が1024px以下の場合 */
 @media (max-width: 1024px) {
     .fruitImg {
         background-size: 100%;
     }
+    
     /* ３つのテキストボックスの並びを縦に変更 */
     .container {
         display: contents;
     }
+    
     /* ３つのテキストボックスが縦に並んだ時のサイズ変更 */
     .textBoxHealth,
     .textBoxBeauty,
@@ -391,6 +413,8 @@ td textarea {
         margin-top: -40px;
     }
 }
+
+/* 画面の幅が400px以下の場合 */
 @media (max-width: 400px) {
     /* ヘッダー消去 */
     .header {
@@ -399,10 +423,12 @@ td textarea {
     .imgText p {
         font-size: 5.5vw;
     }
+
     /* ハンバーガーボタン表示 */
     .hamburgerButton {
         display: flex;
     }
+
     /* 果物紹介表示方法変更 */
     .orangeImg,
     .grapeImg,
