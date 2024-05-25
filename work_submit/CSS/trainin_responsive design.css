@@ -1,0 +1,151 @@
+font-size: 10px;
+width: 100px;
+color: blue;
+p {
+    font-size: 10px;
+}
+ul {
+    width: 100px;
+}
+li {
+    color: blue;
+}
+#title{
+    color: red;
+    font-family: "Times";
+}
+.sample_text{
+    font-size: 12px;
+    text-align: center;
+}
+#hands-on{
+    font-size: 40px;
+    color: #1e90ff;
+    text-align: center;
+}
+#sample_1{
+    color: #fa8072;
+}
+#sample_2{
+    font-size: 25px;
+}
+#sample_3{
+    font-family: "HGP明朝B";
+}
+.block_1{
+    display: block;
+    background: #ffc0cb;
+    width: 300px;
+    height: 30px;
+}
+.block_2{
+    display: block;
+    background: #f4a460;
+    width: 500px;
+    height: 100px;
+    padding: 100px;
+    margin: 50px;
+}
+.relative_1{
+    position: relative;
+    top: 10px;
+    left: 30px;
+}
+#fixed{
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 10px;
+    width: 100%;
+    background: #d8bfd8;
+    color: white;
+}
+#example_z-index{
+    position: relative;
+}
+.one, .two, .three{
+    position: absolute;
+}
+.one{
+    top: 0;
+    left: 0;
+    background: #ffa500;
+    width: 50px;
+}
+.two{
+    top: 20px;
+    left: 20px;
+    background: #ce3a37;
+    width: 50px;
+}
+.three{
+    top: 40px;
+    left: 40px;
+    background: #1e90ff;
+    width: 50px;
+}
+#example_z-index_2{
+    position: relative;
+}
+.one_1, .two_2, .three_3{
+    position: absolute;
+}
+.one_1{
+    z-index: 30;
+    top: 0;
+    left: 0;
+    background: #ffa500;
+    width: 50px;
+}
+.two_2{
+    z-index: 20;
+    top: 20px;
+    left: 20px;
+    background: #ce3a37;
+    width: 50px;
+}
+.three_3{
+    z-index: 10;
+    top: 40px;
+    left: 40px;
+    background: #1e90ff;
+    width: 50px;
+}
+#hands-on_2{
+    font-size: 30px;
+    font-weight: bold;
+    color: #1e90ff;
+    text-align: center;
+}
+.none{
+    display: none;
+}
+.abled{
+    font-weight: bolder;
+    color: white;
+    background: #d35b50;
+    width: 800px;
+    height: 10px;
+}
+.disabled{
+    pointer-events: none;
+    font-weight: bolder;
+    color: white;
+    background: #d35b50;
+    width: 800px;
+    height: 10px;
+}
+#sample{
+    background-color: red;
+}
+@media screen and (max-width:1000px){
+    #sample{
+        background-color: blue;
+    }
+}
+@media screen amd (max-width:600px){
+    #sample{
+        background-color: black;
+    }
+}

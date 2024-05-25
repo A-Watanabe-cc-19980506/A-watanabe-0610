@@ -1,0 +1,107 @@
+#div-table{
+    background-color: #D3D3D3;
+}
+table, th, td{
+    text-align: center;
+    border-collapse: collapse;
+    border: 1px solid gray;
+}
+.text-nomal{
+    text-align: center;
+    .text-bold{
+        color: red;
+    }
+}
+#div-img{
+    text-align: center;
+    .img{
+    border-top-left-radius: 63px 43px;
+    border-top-right-radius: 63px 43px;
+    border-bottom-left-radius: 63px 43px;
+    border-bottom-right-radius: 63px 43px;
+    }
+}
+#div-hover{
+    background: #D3D3D3;
+    .ul-hover{
+        list-style: none;
+        padding-left: 0px;
+        .li-hover{
+            color: inherit; /*親要素の設定を継承=黒字に戻す*/
+            text-decoration: none; /*下線を消す*/
+        }
+        .li-hover:hover{ /*カーソルを合わせると色が変わる*/
+            color: red;
+        }
+    }
+}
+#div-box{
+    background-color: #808080;
+    width: 1000px;
+    height: 500px;
+    margin: 0 auto;
+    position: relative; /*親要素 相対的な値(絶対的にするとズレの原因になる)*/
+
+    .div-text{
+        color: white;
+        text-shadow: 2px 2px black;
+        position: absolute; /*親要素に対して絶対的な位置決め(親要素が動いてもずれない)*/
+        text-align: left;
+        top: 40%;
+        left: 35%;
+    }
+
+    .circle{ /*円の共通設定*/
+        background-color: #D3D3D3;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%; /*角を50％削る=円を作る*/
+        position: absolute;
+    }
+    .circle-top-left{
+        top: 0px;
+        left: 0px;
+    }
+    .circle-top-right{
+        top: 0px;
+        right: 0px;
+    }
+    .circle-bottom-left{
+        bottom: 0px;
+        left: 0px;
+    }
+    .circle-bottom-right{
+        bottom: 0px;
+        right: 0px;
+    }
+
+    .square{ /*ひし形の共通設定*/
+        background-color: #D3D3D3;
+        width: 71px;
+        height: 71px;
+        transform: rotateZ(45deg); /*45度回転=ひし形を作る*/
+        position: absolute;
+    }
+    .square-top-left{
+        top: 14px;
+        left: 114px;
+    }
+    .square-top-right{
+        top: 114px;
+        right: 15px;
+    }
+    .square-bottom-left{
+        bottom: 115px;
+        left: 14px;
+    }
+    .square-bottom-right{
+        bottom: 15px;
+        right: 115px;
+    }
+}
+
+.gradation{
+    background: linear-gradient(blue, pink);
+    width: 100px;
+    height: 100px;
+}
