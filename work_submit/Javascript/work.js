@@ -1,18 +1,17 @@
 //ページスクロール時の表示
 document.addEventListener('DOMContentLoaded', () => {
     const targets = document.querySelectorAll('.scrollInHealth, .scrollInBeauty, .scrollInGift');
-    const showOffsetPercentage = 90;
-    const pageScroll = (target, opacity) => {
+    const pageScroll = (target) => {
         target.style.transition = "opacity 3s ease"; 
-        target.style.opacity = opacity;
+        target.style.opacity = 1;
     };
     window.addEventListener('scroll', () => {
         const windowHeight = window.innerHeight;
-        const offset = windowHeight * (showOffsetPercentage / 100);
+        const offset = windowHeight * (90 / 100);
         targets.forEach(target => {
             const rect = target.getBoundingClientRect();
             if (rect.top <= offset) {
-                pageScroll(target, 1);
+                pageScroll(target);
             }
         });
     });

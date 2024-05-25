@@ -54,9 +54,6 @@ html {
     border-radius: 5px;
     background-color: rgb(87, 87, 87);
 }
-.hamburgerButton span:before {
-    bottom: 8px;
-}
 
 /* ハンバーガーメニュー */
 .hamburgerMenu {
@@ -150,7 +147,6 @@ html {
 .circleHealth,
 .circleBeauty,
 .circleGift {
-    background-color: rgb(255,127,80);
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -158,6 +154,7 @@ html {
     opacity: 0;
 }
 .circleHealth {
+    background-color: rgb(255,127,80);
     animation: fadeIn 1s forwards;
 }
 .circleBeauty {
@@ -406,8 +403,7 @@ td textarea {
     .textBoxBeauty,
     .textBoxGift {
         width: 85%;
-        margin: 50px auto;
-        margin-bottom: 0;
+        margin: 50px auto 0 auto;
     }
     #subTitleFruitProfile {
         margin-top: -40px;
@@ -457,8 +453,6 @@ td textarea {
     .strawberryText h2 {
         text-align: center;
         font-size: 8vw;
-        margin-top: 20px;
-        margin-bottom: 0;
     }
     .orangeText h3,
     .grapeText h3,

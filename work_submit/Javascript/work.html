@@ -178,13 +178,13 @@
             <!-- ボタン -->
             <section class="buttonArea">
                 <div class="button">
-                    <input class="orangeButton" type="button">
+                    <button class="orangeButton"></button>
                 </div>
                 <div class="button">
-                    <input class="grapeButton" type="button">
+                    <button class="grapeButton"></button>
                 </div>
                 <div class="button">
-                    <input class="strawberryButton" type="button">
+                    <button class="strawberryButton"></button>
                 </div>
             </section>  
         </main>
@@ -193,63 +193,64 @@
         <div id="subTitleInfo">
             <h2>お問い合わせ</h2>
         </div>
-
-        <!-- お問い合わせ項目 -->
         <footer>
-            <table class="info">
-                <!-- お名前 -->
-                <tr>
-                    <th><p>お名前</p></th>
-                    <td>
-                        <input type="text">
-                        <p>例)山田 太郎</p>
-                    </td>
-                </tr>
+            <!-- お問い合わせ項目 -->
+            <form>
+                <table class="info">
+                    <!-- お名前 -->
+                    <tr>
+                        <th><p>お名前</p></th>
+                        <td>
+                            <input type="text">
+                            <p>例)山田 太郎</p>
+                        </td>
+                    </tr>
 
-                <!-- ご年齢 -->
-                <tr>
-                    <th><p>ご年齢</p></th>
-                    <td>
-                        <select>
-                            <option value="age">20歳未満</option>
-                            <option value="age">20~29歳</option>
-                            <option value="age">30~39歳</option>
-                            <option value="age">40~49歳</option>
-                            <option value="age">50~59歳</option>
-                            <option value="age">60~69歳</option>
-                            <option value="age">70歳以上</option>
-                        </select>
-                    </td>
-                </tr>
+                    <!-- ご年齢 -->
+                    <tr>
+                        <th><p>ご年齢</p></th>
+                        <td>
+                            <select>
+                                <option value="age">20歳未満</option>
+                                <option value="age">20~29歳</option>
+                                <option value="age">30~39歳</option>
+                                <option value="age">40~49歳</option>
+                                <option value="age">50~59歳</option>
+                                <option value="age">60~69歳</option>
+                                <option value="age">70歳以上</option>
+                            </select>
+                        </td>
+                    </tr>
 
-                <!-- 性別 -->
-                <tr>
-                    <th><p>性別</p></th>
-                    <td>
-                        <label><input type="radio" name="seibetsu">男性</label>
-                        <br>
-                        <label><input type="radio" name="seibetsu">女性</label>
-                    </td> 
-                </tr>
+                    <!-- 性別 -->
+                    <tr>
+                        <th><p>性別</p></th>
+                        <td>
+                            <label><input type="radio" name="seibetsu">男性</label>
+                            <br>
+                            <label><input type="radio" name="seibetsu">女性</label>
+                        </td> 
+                    </tr>
 
-                <!-- お問い合わせ内容 -->
-                <tr>
-                    <th><p>お問い合わせ内容</p></th>
-                    <td>
-                        <textarea></textarea>
-                    </td>
-                </tr>
-            </table>
+                    <!-- お問い合わせ内容 -->
+                    <tr>
+                        <th><p>お問い合わせ内容</p></th>
+                        <td>
+                            <textarea></textarea>
+                        </td>
+                    </tr>
+                </table>
 
-            <!-- 確認事項 -->
-            <div class="checkText">
-                <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-            </div>
+                <!-- 確認事項 -->
+                <div class="checkText">
+                    <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                </div>
 
-            <!-- 送信ボタン -->
-            <div class="submit">
-                <input type="submit" value="送信">
-            </div>
+                <!-- 送信ボタン -->
+                <div class="submit">
+                    <input type="submit" value="送信">
+                </div>
+            </form>
             <hr>
 
             <!-- コピーライト -->
@@ -257,6 +258,7 @@
                 <p>2022 ©Carecon</p>
             </div>
         </footer>
+        
         <!-- ハンバーガーボタンを押したときのマスク -->
         <div class="overlay"></div>
         <script src="work.js"></script>
