@@ -1,0 +1,105 @@
+// ページの読み込みが完了した後に実行される
+window.addEventListener('load', function () {
+    // HTML要素を取得
+    const element = document.querySelector('.top_text');
+
+    // クラスを追加
+    element.classList.add('visible');
+});
+
+function scrollHandler() {
+    //文章のアニメーション
+    var textContents = document.querySelectorAll('.text_contents');
+    textContents.forEach(function (element) {
+        //.text_contents_afterクラスを追加して、全文を表示
+        element.classList.add('text_contents_after');
+    });
+
+    //タイトルにクラスを追加
+    var titleCircle = document.querySelector('.title_circle');
+    titleCircle.classList.add('log_after1');
+
+    //アニメーション
+    var contents = document.querySelectorAll('.title_log');
+    contents.forEach(function (content, index) {
+        var className = '';
+        switch (index) {
+            case 0:
+                className = 'log_health';
+                break;
+            case 1:
+                className = 'log_beauty';
+                break;
+            case 2:
+                className = 'log_present';
+                break;
+        }
+        content.classList.add(className);
+    });
+
+    // 2番目と3番目のタイトルにクラスを追加
+    var titleCircle2 = document.querySelectorAll('.title_circle')[1];
+    var titleCircle3 = document.querySelectorAll('.title_circle')[2];
+    titleCircle2.classList.add('log_after2');
+    titleCircle3.classList.add('log_after3');
+
+    window.removeEventListener('scroll', scrollHandler);
+}
+
+window.addEventListener('scroll', scrollHandler);
+
+
+document.querySelector('.select_1').addEventListener('click', function() {
+    // 全てのスライドを非表示にする
+    document.querySelectorAll('.slide_gallery').forEach(slide => {
+        slide.classList.remove('active');
+    });
+    // クリックされたボタンに対応するスライドを表示する
+    document.querySelector('.slide_gallery:nth-child(1)').classList.add('active');
+});
+
+document.querySelector('.select_2').addEventListener('click', function() {
+    document.querySelectorAll('.slide_gallery').forEach(slide => {
+        slide.classList.remove('active');
+    });
+    document.querySelector('.slide_gallery:nth-child(2)').classList.add('active');
+});
+
+document.querySelector('.select_3').addEventListener('click', function() {
+    document.querySelectorAll('.slide_gallery').forEach(slide => {
+        slide.classList.remove('active');
+    });
+    document.querySelector('.slide_gallery:nth-child(3)').classList.add('active');
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    var navInput = document.getElementById("nav_input");
+    var navOpen = document.getElementById("nav_open");
+    var navClose = document.getElementById("nav_close");
+    var navContents = document.getElementById("nav_contents");
+
+    navOpen.addEventListener("click", function() {
+        navInput.checked = true;
+        navContents.style.transform = "translateX(0%)";
+        navClose.style.display = "block";
+        navClose.style.opacity = "0.5";
+    });
+
+    navClose.addEventListener("click", function() {
+        navInput.checked = false;
+        navContents.style.transform = "translateX(-105%)";
+        navClose.style.display = "none";
+        navClose.style.opacity = "0";
+    });
+});
+
+
+
+
+
+
+
+
+
+
+

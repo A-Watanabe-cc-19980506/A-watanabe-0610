@@ -1,0 +1,563 @@
+html {
+    scroll-padding-top: 72px;
+}
+
+body {
+    font-family: serif;
+    display: block;
+    margin: 8px;
+}
+
+/* ヘッダー */
+#header_contents {
+    position: fixed;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    background-color: aliceblue;
+    z-index: 10000;
+}
+
+.header_left {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.name_LWS {
+    font-size: 1.5vw;
+    /* ↓文字を太字に */
+    font-weight: bold;
+    display: inline;
+}
+
+.header_right {
+    margin: 10px 20px 0 0;
+}
+
+.div_link {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.header_link {
+    padding: 0 15px;
+
+}
+
+.nav_link {
+    text-decoration: none;
+    color: black;
+    font-size: 1.1vw;
+}
+
+/* ハンバーガー */
+#nav_barger {
+    position: fixed;
+}
+
+.nav_unshow {
+    display: none;
+}
+
+#nav_open span,
+#nav_open span:before,
+#nav_open span:after {
+    position: absolute;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background: #555;
+    display: block;
+    content: '';
+    cursor: pointer;
+}
+
+#nav_open span:before {
+    bottom: -8px;
+}
+
+#nav_open span:after {
+    bottom: -16px;
+}
+
+#nav_close {
+    display: none;
+    position: fixed;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    transition: .3s ease-in-out;
+}
+
+#nav_contents {
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background: #fff;
+    transition: .3s ease-in-out;
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+}
+
+#nav_input:checked~#nav-close {
+    display: block;
+    opacity: .5;
+}
+
+#nav_input:checked~#nav-content {
+    -webkit-transform: translateX(0%);
+    transform: translateX(0%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+}
+
+/* 果物のある生活を */
+.top_img {
+    opacity: 0.8;
+    width: 100%;
+    height: 38vw;
+    background-image: url(../img/main.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.top_text {
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 3s;
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+}
+
+/* .top_text_content {
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+} */
+
+.top_text.visible {
+    opacity: 1;
+}
+
+/* 果物のある生活 */
+.sub_title {
+    text-align: center;
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+}
+
+.life_with_fruits {
+    width: 85%;
+    display: flex;
+    margin: 50px auto;
+    justify-content: space-between;
+}
+
+.title_log {
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+    margin: auto;
+    border-radius: 50%;
+}
+
+.title_circle {
+    opacity: 0;
+}
+
+.log_health {
+    background-color: #ff7f50;
+    transition: background-color 1s;
+}
+
+.log_beauty {
+    background-color: #e0c0c0;
+    transition: background-color 2s;
+}
+
+.log_present {
+    background-color: #D5EAD8;
+    transition: background-color 3s;
+}
+
+
+.log_after1 {
+    opacity: 1;
+    transition: opacity 1s;
+}
+
+.log_after2 {
+    opacity: 1;
+    transition: opacity 3s;
+}
+
+.log_after3 {
+    opacity: 1;
+    transition: opacity 5s;
+}
+
+.contents_fruits {
+    width: 33%;
+    margin-top: 50px;
+    border: solid 3px silver;
+    border-radius: 8%;
+}
+
+.contents_fruits:nth-child(2) {
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
+.textarea_sub {
+    text-align: center;
+}
+
+.textarea_life_with_fruits {
+    width: 85%;
+    margin: auto;
+}
+
+.text_contents {
+    opacity: 0;
+}
+
+.text_contents_after {
+    opacity: 1;
+    transition: opacity 3s;
+}
+
+.text_bold {
+    font-weight: bold;
+}
+
+/* 果物紹介 */
+.gallery {
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+
+.fi_top_text {
+    text-align: center;
+}
+
+.slide_gallery {
+    display: flex;
+    width: 100%;
+    position: absolute;
+}
+
+.gallery_div {
+    width: 50%;
+}
+
+.photo {
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+
+.gallery_slide {
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+}
+
+.slide_gallery_hidden {
+    display: none;
+}
+
+.gallery_slide_1 {
+    background-color: #ffa500;
+}
+
+.gallery_slide_2 {
+    background-color: #ba55d3;
+}
+
+.gallery_slide_3 {
+    background-color: #dc143c;
+}
+
+.fi_top {
+    color: white;
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+
+.fi_sub {
+    color: white;
+    font-size: 1.6vw;
+    margin: 0;
+}
+
+.gallery_text {
+    color: white;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+    overflow-wrap: normal;
+}
+
+.gallery_slide_ul {
+    list-style: none;
+    padding: 0;
+}
+
+.slide_gallery_hidden {
+    display: none;
+}
+
+.gallery .slide_gallery {
+    /* 初期状態で非表示 */
+    display: none;
+}
+
+.gallery .slide_gallery.active {
+    /* .activeクラスが付いているスライドを表示 */
+    display: flex;
+}
+
+
+
+/* 選択 */
+
+.select_gallery {
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.button {
+    width: 90px;
+}
+
+.select_button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    border: none;
+}
+
+.select_button:hover {
+    position: relative;
+    top: -10px;
+    width: 40px;
+    height: 40px;
+}
+
+.select_1 {
+    background-color: orange;
+}
+
+.select_2 {
+    background-color: #ba55d3;
+}
+
+.select_3 {
+    background-color: #dc143c;
+}
+
+
+.footer_text {
+    text-align: center;
+    line-height: 25px;
+}
+
+/* お問い合わせ */
+.contact {
+    width: 100%;
+    margin: auto;
+}
+
+#main_contact {
+    width: 90%;
+    margin: auto;
+}
+
+.form_row {
+    display: flex;
+    height: 80px;
+}
+
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.form_contents {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.form_text {
+    font-size: 8px;
+    font-family: "MS Pゴシック", sans-serif;
+    box-sizing: border-box;
+}
+
+
+.form_name {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+    box-sizing: border-box;
+}
+
+.form_select {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.form_radio {
+    font-family: "MS Pゴシック", sans-serif;
+}
+
+.form_textarea {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: solid 1px silver;
+    box-sizing: border-box;
+    /* パディングとボーダーを含むようにする */
+}
+
+.cofirm_text {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.contact_button {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button {
+    border: solid 1px silver;
+}
+
+footer {
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+/* レスポンシブ対応させる */
+@media screen and (max-width: 1024px) {
+    .top_img {
+        background-size: 100%;
+    }
+
+    .life_with_fruits {
+        display: block;
+    }
+
+    .contents_fruits {
+        width: 100%;
+    }
+
+    .contents_fruits:nth-child(2) {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+}
+
+
+@media screen and (max-width: 400px) {
+
+    #nav_barger {
+        z-index: 10002;
+    }
+    
+    .nav_link {
+        font-size: 3vw;
+    }
+
+    #header_contents {
+        display: none;
+    }
+
+    .top_text {
+        font-size: 5.5vw;
+    }
+
+    .gallery_div {
+        display: none;
+    }
+
+    .gallery_slide {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .gallery_slide_1 {
+        background-image: url('../img/orange.jpg');
+    }
+
+    .gallery_slide_2 {
+        background-image: url('../img/grape.jpg');
+    }
+
+    .gallery_slide_3 {
+        background-image: url('../img/strawberry.jpg');
+    }
+
+    .fi_top {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .fi_sub {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .gallery_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+
+    .gallery_slide_ul {
+        list-style: none;
+        padding: 0;
+    }
+}
