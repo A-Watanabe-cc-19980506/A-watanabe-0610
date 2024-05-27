@@ -7,7 +7,7 @@
     }
 
     $token = isset($_POST['token']) ? $_POST['token'] : "";
-    $session_token = isset($_SESSION['token']) ? $_SESSION['token'] : "";
+    $session_token = isset ($_SESSION['token']) ? $_SESSION['token'] : "";
     unset($_SESSION['token']);
 
     $name = $_POST['name'];
@@ -19,7 +19,7 @@
 
     require_once ('dbConnect.php');
 
-    if($token != "" && $token == $session_token) {
+    if ($token != "" && $token == $session_token) {
         try {
             $dbh = db_connect();
 

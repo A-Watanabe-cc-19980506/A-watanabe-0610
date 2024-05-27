@@ -44,7 +44,7 @@
     </head>
     <body>
         <?php
-                foreach($stmt as $record){
+                foreach ($stmt as $record) {
                     echo '<p class="font_Meiryo">No.'.$record['id'].'</p>';
                     echo '<div class="list">
                             <div class="list_item">

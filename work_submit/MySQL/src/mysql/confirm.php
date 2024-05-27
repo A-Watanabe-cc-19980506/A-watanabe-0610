@@ -119,7 +119,7 @@
                 <div class="public_div">
                 <input type="hidden" name="display_fig" value=<?php echo $_POST['display_fig'] ?>>
                     <?php
-                        if($_POST['display_fig'] == '1'){
+                        if ($_POST['display_fig'] == '1') {
                             echo '<p class="text_red public_text">問い合わせを公開する</p>';
                         } else {
                             echo '<p class="public_text">問い合わせを公開しない</p>';
