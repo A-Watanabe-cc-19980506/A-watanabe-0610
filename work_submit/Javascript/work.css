@@ -10,7 +10,7 @@ html {
 .header {
     position: fixed;
     display: flex; 
-    top :0;
+    top : 0;
     width: 100%;
     height: 10%;
     z-index: 10;
@@ -48,11 +48,16 @@ html {
 .hamburgerButton span:after {
     content: "";
     position: absolute;
-    margin-top: 8px;
     width: 25px;
     height: 3px;
     border-radius: 5px;
     background-color: rgb(87, 87, 87);
+}
+.hamburgerButton span:before {
+    bottom: -8px;
+}
+.hamburgerButton span:after {
+    bottom: -16px;
 }
 
 /* ハンバーガーメニュー */
@@ -114,7 +119,7 @@ html {
     font-weight: bold;
     opacity: 0;
     font-size: 6vw;
-    animation:fadeIn 3s forwards;
+    animation: fadeIn 3s forwards;
 }
 
 /* タイトル：果物にある生活 */
@@ -152,8 +157,6 @@ html {
     border-radius: 50%;
     margin: auto; 
     opacity: 0;
-}
-.circleHealth {
     background-color: rgb(255,127,80);
     animation: fadeIn 1s forwards;
 }
@@ -180,10 +183,10 @@ html {
     text-align: left;
 }
 @keyframes fadeIn {
-    form{
+    form {
         opacity: 0%;
     }
-    to{
+    to {
         opacity: 1;
     }   
 }
@@ -208,8 +211,6 @@ html {
     width: 100%;
     position: absolute;
     display: flex;
-}
-.profileOrange {
     z-index: 0;
 }
 .profileGrape {
@@ -293,8 +294,6 @@ html {
     height: 20px;
     border-radius: 50%;
     border: none;
-}
-.orangeButton {
     background-color: rgb(255,165,0);
 }
 .grapeButton {
@@ -321,37 +320,43 @@ html {
 }
 
 /* お問い合わせ項目 */
+form {
+    width: 100%;
+    margin: auto;
+}
 .info {
     width: 90%;
     margin: auto;
-    border-collapse: collapse;
 }
-.info th {
-    background-color:rgb(213,234,216) ;
-    width: 30%; 
-    border: 1px solid rgb(192,192,192);
+.infomation {
+    display: flex;
+    height: 80px;
 }
-.info td {
+.infoBoxLeft {
+    padding: 10px;
+    width: 30%;
+    background-color: rgb(213,234,216);
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+}
+.infomation:last-child {
+    border-bottom: 1px solid silver;
+    }
+.infoBoxRight {
+    padding: 10px;
     width: 70%;
-    border: 1px solid rgb(192,192,192);
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
 }
-tr td {
-    padding:10px 10px;
-}
-th p {
-    text-align: left;
-    margin-top: 0;
-    margin-left: 10px;
-    margin-bottom: 30px;
-}
-input[type="text"]  {
-    width: 99%;
-    height: 30px;
-    border: 1px solid rgb(192,192,192);
-}
-td p {
-    font-weight: bold;
+.infoBoxRight p {
     font-size: 8px;
+}
+.inputText {
+    width: 100%;
+    height: 50%;
+    border: 1px solid rgb(192,192,192);
+    box-sizing: border-box;
 }
 select {
     width: 100%;
@@ -359,11 +364,12 @@ select {
     margin-bottom: 30px;
     border: 1px solid rgb(192,192,192);
 }
-td textarea {
-    width: 99%;
-    height: 55px;
+textarea {
+    width: 100%;
+    height: 90%;
     resize: none;
     border: 1px solid rgb(192,192,192);
+    box-sizing: border-box;
 }
 
 /* 確認事項 */

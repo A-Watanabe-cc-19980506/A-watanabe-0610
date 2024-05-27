@@ -193,23 +193,28 @@
         <div id="subTitleInfo">
             <h2>お問い合わせ</h2>
         </div>
+
         <footer>
             <!-- お問い合わせ項目 -->
             <form>
-                <table class="info">
+                <div class="info">
                     <!-- お名前 -->
-                    <tr>
-                        <th><p>お名前</p></th>
-                        <td>
-                            <input type="text">
-                            <p>例)山田 太郎</p>
-                        </td>
-                    </tr>
+                    <div class="infomation">
+                        <div class="infoBoxLeft">
+                            <strong>お名前</strong>
+                        </div>
+                        <div class="infoBoxRight">
+                            <input class="inputText" type="text">
+                            <p>例）山田 太郎</p>
+                        </div>
+                    </div>
 
                     <!-- ご年齢 -->
-                    <tr>
-                        <th><p>ご年齢</p></th>
-                        <td>
+                    <div class="infomation">
+                        <div class="infoBoxLeft">
+                            <strong>ご年齢</strong>
+                        </div>
+                        <div class="infoBoxRight">
                             <select>
                                 <option value="age">20歳未満</option>
                                 <option value="age">20~29歳</option>
@@ -219,27 +224,31 @@
                                 <option value="age">60~69歳</option>
                                 <option value="age">70歳以上</option>
                             </select>
-                        </td>
-                    </tr>
+                        </div>
+                    </div>
 
                     <!-- 性別 -->
-                    <tr>
-                        <th><p>性別</p></th>
-                        <td>
+                    <div class="infomation">
+                        <div class="infoBoxLeft">
+                            <strong>性別</strong>
+                        </div>
+                        <div class="infoBoxRight">
                             <label><input type="radio" name="seibetsu">男性</label>
                             <br>
                             <label><input type="radio" name="seibetsu">女性</label>
-                        </td> 
-                    </tr>
+                        </div>
+                    </div>
 
                     <!-- お問い合わせ内容 -->
-                    <tr>
-                        <th><p>お問い合わせ内容</p></th>
-                        <td>
+                    <div class="infomation">
+                        <div class="infoBoxLeft">
+                            <strong>お問い合わせ内容</strong>
+                        </div>
+                        <div class="infoBoxRight">
                             <textarea></textarea>
-                        </td>
-                    </tr>
-                </table>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- 確認事項 -->
                 <div class="checkText">
@@ -252,7 +261,6 @@
                 </div>
             </form>
             <hr>
-
             <!-- コピーライト -->
             <div class="carecon">
                 <p>2022 ©Carecon</p>
