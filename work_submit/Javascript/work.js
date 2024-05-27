@@ -1,3 +1,4 @@
+
 //ここから果物のある生活のコード
 //スクロールのイベントがあった時コードを実施
 window.addEventListener("scroll", function () {
@@ -71,10 +72,4 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   });
 });
-
-
-
-
-
-
 
