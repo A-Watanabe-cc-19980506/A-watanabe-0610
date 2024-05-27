@@ -1,0 +1,57 @@
+p{
+    font-size: 10px;
+}
+ul{
+    width: 100px;
+}
+li{
+    color: blue;
+    font-family: "Times";
+}
+
+@media screen and (max-width: 1024px) {
+    .test{
+        display: none;
+    }
+}
+.osenai{
+    pointer-events: none;
+}
+.sample{
+    background-color: red;
+}
+@media screen and (min-width: 768px) {
+    .sample{
+        background-color: blue;
+    }
+}
+@media screen and (min-width: 1024px) {
+    .sample{
+        background-color: green;
+    }
+}
+@keyframes fadeout {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+.anime {
+    animation: fadeout 5s ease forwards;
+}
+@keyframes changeColor {
+    0% {
+        color: red;
+    }
+    50% {
+        color: blue;
+    }
+    100% {
+        color: green;
+    }
+}
+.anime2 {
+    animation: changeColor 5s linear forwards;
+}
