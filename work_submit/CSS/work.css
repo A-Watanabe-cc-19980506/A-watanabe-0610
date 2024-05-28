@@ -53,21 +53,21 @@ th {
     z-index: 1;
 }
 .diamond1{
-    top: 1055px;
-    left: 325px;
+    top: 15px;
+    left: 115px;
 }
 .diamond2{
-    top: 1156px;
-    left: 1127px;
+    top: 115px;
+    left: 915px;
     
 }
 .diamond3{
-    top: 1356px;
-    left: 227px;
+    top: 314px;
+    left: 14.5px;
 }
 .diamond4{
-    top: 1456px;
-    left: 1026px;
+    top: 414px;
+    left: 814.5px;
 }
 .circular{
     width: 100;
@@ -78,20 +78,20 @@ th {
     z-index: 1;
 }
 .circular1{
-    top: 1040.5px;
-    left: 211px;
+    top: 0px;
+    left: 0px;
 }
 .circular2{
-    top: 1043px;
-    left: 1112px;
+    top: 0px;
+    left: 900px;
 }
 .circular3{
-    top: 1442px;
-    left: 1112px;
+    top: 400px;
+    left: 0px;
 }
 .circular4{
-    top: 1442px;
-    left: 212px;
+    top: 400px;
+    left: 900px;
 }
 .sample{
     text-align: center;
@@ -105,7 +105,7 @@ th {
     background-color: gray;
     z-index: 1;
     position: absolute;
-    top: 1245px;
-    left: 560px;
+    top: 200px;
+    left: 350px;
 }
 
