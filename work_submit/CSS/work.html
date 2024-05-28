@@ -4,61 +4,62 @@
         <title>HTMLをCSSで装飾してみよう</title>
     </head> 
     <body>
-        <div id="light_gray">
+        <div class="light_gray">
             <h2><b>tableを装飾してみよう</b></h2>
-            <table class="table">
+            <table id="table">
                 <tr>
-                    <th><b>名前</b></th>
-                    <th><b>年齢</b></th>
-                    <th><b>出身</b></th>
+                    <th class="th"><b>名前</b></th>
+                    <th class="th"><b>年齢</b></th>
+                    <th class="th"><b>出身</b></th>
                 </tr>
                 <tr>
-                    <td>田中</td>
-                    <td>20</td>
-                    <td>東京</td>
+                    <td class="td">田中</td>
+                    <td class="td">20</td>
+                    <td class="td">東京</td>
                 </tr>
                 <tr>
-                    <td>山田</td>
-                    <td>30</td>
-                    <td>大阪</td>
+                    <td class="td">山田</td>
+                    <td class="td">30</td>
+                    <td class="td">大阪</td>
                 </tr>
             </table>
         </div>
         <br>
         <div class="color">
-            <h2 id="left">imgを装飾してみよう</h2>
+            <h2 class="left">imgを装飾してみよう</h2>
             <p>画像が表示されない場合の<b><span class="red">alt</span></b>も設定してください。</p>
             <img src="img\code.jpg" alt="alternate_text" class="rounded-image">
         </div>
         <br>    
-        <div id="light_gray">
+        <div class="light_gray">
             <h2>ulを装飾してみよう</h2>
             <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
-            <ul id="point">
+            <ul class="point">
                 <li>
-                    <span id="change">HTML</span>
+                    <span class="change">HTML</span>
                 </li>
                 <li>
-                    <span id="change">CSS</span>
+                    <span class="change">CSS</span>
                 </li>
                 <li>
-                    <span id="change">Javascript</span>
+                    <span class="change">Javascript</span>
                 </li>
             </ul>
             <br>
         </div>
-        <h2 id="left">要素を配置してみよう</h2>
+        <h2 class="left">要素を配置してみよう</h2>
         <div class="base">
-            <div class="diamond diamond1"></div>
-            <div class="diamond diamond2"></div>
-            <div class="diamond diamond3"></div>
-            <div class="diamond diamond4"></div>
-            <div class="circular circular1"></div>
-            <div class="circular circular2"></div>
-            <div class="circular circular3"></div>
-            <div class="circular circular4"></div>
-            <div class="sample">
-                <p class="text-with-shadow">各要素のpxは自由に指定してください。<br><br>一番大きいdivの横幅と円の直径は10:1です。</p>
+            <div class="diamond diamond_left_top"></div>
+            <div class="diamond diamond_right_top"></div>
+            <div class="diamond diamond_left_bottom"></div>
+            <div class="diamond diamond_right_bottom"></div>
+            <div class="circular circular_left_top"></div>
+            <div class="circular circular_right_top"></div>
+            <div class="circular circular_left_bottom"></div>
+            <div class="circular circular_right_bottom"></div>
+            <div class="">
+                <p class="text-with-shadow_top">各要素のpxは自由に指定してください。</p>
+                <p class="text-with-shadow_bottom">一番大きいdivの横幅と円の直径は10:1です。</p>
             </div>
         </div>
         <br>
@@ -66,5 +67,4 @@
             <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
         </div>
     </body>
-    
 </html>
