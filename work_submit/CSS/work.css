@@ -38,11 +38,10 @@ th {
 .base{
     width: 1000px;
     height: 500px;
-    top: 0;
-    left: 203;
     background-color:gray;
     position: relative;
     z-index: 0;
+    margin: auto;
 }
 .diamond{
     transform: rotate(45deg);
