@@ -22,17 +22,11 @@ html {
     font-size: 1.5vw;
     font-weight: bold;
 }
-.headerMenu ul {
-    display: flex;
-}
-.headerMenu li {
-    list-style: none;
-    padding: 0 15px;
-}
 .headerMenu a {
     text-decoration: none;
     color: black;
     font-size: 1.1vw;
+    padding: 0 15px;
 }
 
 /* ハンバーガーボタン */
@@ -62,33 +56,26 @@ html {
 
 /* ハンバーガーメニュー */
 .hamburgerMenu {
-    position: fixed; /*上部に固定*/
+    position: fixed;
     display: flex; 
     top : 0px;
     left: -100%;
-    width: 100%; /*拡大縮小しても横に伸びる*/
+    width: 100%;
     height: 10%;
-    z-index: 20; /*スクロールしても被らないように*/
-    justify-content: center;
-    align-items: center; /*上下中央に配置*/
+    z-index: 20;
     font-size: 3vw;
+    justify-content: center;
+    align-items: center;
     background-color: rgb(255, 255, 255);
     transition: left 0.4s;
 }
-.hamburgerMenu ul {
-    display: flex;
-    padding: 0;
-}
-.hamburgerMenu ul li {
-    list-style: none;
+.hamburgerMenu a {
+    color: black;
+    text-decoration: none;
     margin: 0 15px;
 }
-.hamburgerMenu a {
-    color: black; /*リンクが青色になるため黒に変更*/
-    text-decoration: none; /*リンクの下線削除*/
-}
 
-/* ハンバーガーメニュー開いたときの薄暗い */
+/* ハンバーガーメニュー開いたときの薄暗いマスク */
 .overlay {
     position: fixed;
     display: none;
@@ -110,7 +97,7 @@ html {
     background-position: center;
     background-repeat: no-repeat;
 }
-.imgText {
+.fruitImgText {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -136,27 +123,25 @@ html {
     display: flex;
     justify-content: space-between;
 }
-.textBoxHealth,
-.textBoxBeauty,
-.textBoxGift {
+.textBox {
     width: 33%; 
     text-align: center;
     margin-top: 50px;
-    border-radius: 10%;
+    border-radius: 8%;
     border: 3px solid rgb(192,192,192);
 }
-.textBoxBeauty {
+.textBeauty {
     margin-left: 50px;
     margin-right: 50px;
 }
-.circleHealth,
-.circleBeauty,
-.circleGift {
+.circle {
     width: 100px;
     height: 100px;
     border-radius: 50%;
     margin: auto; 
     opacity: 0;
+}
+.circleHealth {
     background-color: rgb(255,127,80);
     animation: fadeIn 1s forwards;
 }
@@ -168,15 +153,11 @@ html {
     background-color: rgb(213,234,216);
     animation: fadeIn 3s forwards;
 }
-.circleHealth h2,
-.circleBeauty h2,
-.circleGift h2 {
+.circle h2 {
     text-align: center;
     padding-top: 30px;
 }
-.scrollInHealth,
-.scrollInBeauty,
-.scrollInGift {
+.scrollIn {
     width: 85%;
     margin: auto;
     opacity: 0;
@@ -184,7 +165,7 @@ html {
 }
 @keyframes fadeIn {
     form {
-        opacity: 0%;
+        opacity: 0;
     }
     to {
         opacity: 1;
@@ -205,12 +186,12 @@ html {
     position: relative;
     margin: auto;
 }
-.profileOrange,
-.profileGrape,
-.profileStrawberry {
+.profile {
     width: 100%;
     position: absolute;
     display: flex;
+}
+.profileOrange {
     z-index: 0;
 }
 .profileGrape {
@@ -219,57 +200,43 @@ html {
 .profileStrawberry {
     z-index: -2;
 }
-.orangeImg,
-.grapeImg,
-.strawberryImg {
+.profileImg {
     width: 50%;
 }
-.orangeImg img,
-.grapeImg img,
-.strawberryImg img {
+.profileImg img {
     width: 100%;
     height: 75vh;
     object-fit: cover;
 }
-.orangeText,
-.grapeText,
-.strawberryText {
+.profileText {
     width: 50%;
     height: 75vh;
     padding: 0 20px;
     color: white;
 }
-.orengeTextSP {
+.profileOrangeText {
     background-color: orange;
 }
-.grapeTextSP {
+.profileGrapeText {
     background-color: rgb(186,85,211);
 }
-.strawberryTextSP {
+.profileStrawberryText {
     background-color: rgb(220,20,60) ;
 }
-.orangeText h2,
-.grapeText h2,
-.strawberryText h2 {
+.profileText h2 {
     text-align: center;
     font-size: 2.6vw;
     margin-top: 20px;
     margin-bottom: 0;
 }
-.orangeText h3,
-.grapeText h3,
-.strawberryText h3 {
+.profileText h3 {
     font-size: 1.6vw;
     margin: 0;
 }
-.orangeText ul, 
-.grapeText ul,
-.strawberryText ul {
+.profileText ul {
     padding-left: 0;
 }
-.orangeText li, 
-.grapeText li,
-.strawberryText li {
+.profileText li {
     list-style: none;
     font-size: 1.3vw;
     padding-bottom: 10px;
@@ -287,13 +254,13 @@ html {
     text-align: center;
     width: 90px;
 }
-.orangeButton,
-.grapeButton,
-.strawberryButton {
+.selectButton {
     width: 20px;
     height: 20px;
     border-radius: 50%;
     border: none;
+}
+.orangeButton {
     background-color: rgb(255,165,0);
 }
 .grapeButton {
@@ -302,9 +269,7 @@ html {
 .strawberryButton {
     background-color: rgb(220,20,60);
 }
-.orangeButton:hover,
-.grapeButton:hover,
-.strawberryButton:hover {
+.selectButton:hover {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -328,7 +293,7 @@ form {
     width: 90%;
     margin: auto;
 }
-.infomation {
+.information {
     display: flex;
     height: 80px;
 }
@@ -339,9 +304,9 @@ form {
     border-top: 1px solid silver;
     border-left: 1px solid silver;
 }
-.infomation:last-child {
+.information:last-child {
     border-bottom: 1px solid silver;
-    }
+}
 .infoBoxRight {
     padding: 10px;
     width: 70%;
@@ -405,9 +370,7 @@ textarea {
     }
     
     /* ３つのテキストボックスが縦に並んだ時のサイズ変更 */
-    .textBoxHealth,
-    .textBoxBeauty,
-    .textBoxGift {
+    .textBox {
         width: 85%;
         margin: 50px auto 0 auto;
     }
@@ -432,42 +395,32 @@ textarea {
     }
 
     /* 果物紹介表示方法変更 */
-    .orangeImg,
-    .grapeImg,
-    .strawberryImg {
+    .profileImg {
         display: none;
     }
-    .orengeTextSP {
+    .profileOrangeText {
         background-image: url(img/orange.jpg);
     }
-    .grapeTextSP {
+    .profileGrapeText {
         background-image: url(img/grape.jpg);
     }
-    .strawberryTextSP {
+    .profileStrawberryText {
         background-image: url(img/strawberry.jpg);
     }
-    .orangeText,
-    .grapeText,
-    .strawberryText {
+    .profileText {
         width: 100%;
         background-repeat: no-repeat;
         background-size: cover;
         text-shadow:  1px 1px 2px black;
     }
-    .orangeText h2,
-    .grapeText h2,
-    .strawberryText h2 {
+    .profileText h2 {
         text-align: center;
         font-size: 8vw;
     }
-    .orangeText h3,
-    .grapeText h3,
-    .strawberryText h3 {
+    .profileText h3 {
         font-size: 5vw;
     }
-    .orangeText li, 
-    .grapeText li,
-    .strawberryText li {
+    .profileText li {
         font-size: 4vw;
         padding: 0;
     }

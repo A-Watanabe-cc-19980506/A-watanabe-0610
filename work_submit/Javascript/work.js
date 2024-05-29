@@ -1,6 +1,6 @@
-//ページスクロール時の表示
+// ページスクロール時の表示
 document.addEventListener('DOMContentLoaded', () => {
-    const targets = document.querySelectorAll('.scrollInHealth, .scrollInBeauty, .scrollInGift');
+    const targets = document.querySelectorAll('.scrollIn');
     const pageScroll = (target) => {
         target.style.transition = "opacity 3s ease"; 
         target.style.opacity = 1;
@@ -44,14 +44,14 @@ document.addEventListener('click', (event) => {
     }
 }, false);
 
-// // リンクをクリックしたら左にスライドし、マスクは解除される。
-const menuLinks = document.querySelector('.hamburgerMenu ul li a');
+// リンクをクリックしたら左にスライドし、マスクは解除される。
+const menuLinks = document.querySelector('.hamburgerMenu a');
 menuLinks.addEventListener('click', () => {
     hamburgerMenu.style.left = "-100%";
     overlay.style.display = "none";
 });
 
-//果物紹介表示切替ボタン
+// 果物紹介表示切替ボタン
 const orangeButton =document.querySelector('.orangeButton');
 orangeButton.addEventListener('click', () => {
     document.querySelector('.profileOrange').style.zIndex = "1";
