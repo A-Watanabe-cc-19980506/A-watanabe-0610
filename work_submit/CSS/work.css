@@ -3,7 +3,7 @@
     background-color: lightgray;
 
 }
-.table {
+.main_table {
     border-collapse: collapse;
     width: 106px;
 }
@@ -16,31 +16,26 @@
 }
 .table_date_header {
     background-color: lightgray;
-    border-top: 1px solid gray;
-    border-left: 1px solid gray;
-    border-right: 1px solid gray;
-    border-bottom: 1px solid gray;
-    text-align: center;
   }
-.left {
+.text_left {
     text-align: left;
 }
-.color{
+.text_color{
     text-align: center;
     margin: auto;
-    .red {
+    .text_red {
         color: red;
     }
 }
-.rounded-image{
+.rounded_image{
     border-radius: 10%;
     margin: auto;
 }
-.point{
+.none_point{
     list-style-type: none;
     padding-left: 0;
 }
-.change:hover {
+.change_text_color:hover {
     color: red;
 }
 .base{
@@ -99,7 +94,7 @@
     top: 400px;
     left: 900px;
 }
-.text-with-shadow{
+.text_with_shadow{
     text-align: left;
     display:inline-block;
     color: white;
@@ -108,11 +103,11 @@
     z-index: 1;
     position: absolute;
 }
-.text-with-shadow_top{
+.text_with_shadow_top{
     top: 200px;
     left: 350px;
 }
-.text-with-shadow_bottom{
+.text_with_shadow_bottom{
     top: 240px;
     left: 350px;
 }
