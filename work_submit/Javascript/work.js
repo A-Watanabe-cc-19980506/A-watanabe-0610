@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('scroll', () => {
         const windowHeight = window.innerHeight;
-        const offset = windowHeight * (90 / 100);
+        const offset = windowHeight * 0.9;
         targets.forEach(target => {
             const rect = target.getBoundingClientRect();
             if (rect.top <= offset) {
@@ -17,38 +17,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// ハンバーガーメニュー
 const hamburgerButton = document.querySelector('.hamburgerButton');
 const hamburgerMenu = document.querySelector('.hamburgerMenu');
 const overlay = document.querySelector('.overlay');
+const hamburgerMenuButton = document.querySelector('.hamburgerMenuButton');
+const menuLinks = document.querySelectorAll('.hamburgerMenu a');
 
-// ハンバーガーボタンをクリックしたらメニューが表示され、メニュー以外はマスクされる。
-hamburgerButton.addEventListener('click', (event) => {
-    event.stopPropagation();
+// メニューを開く処理
+const openMenu = () => {
     hamburgerMenu.style.left = "0%";
     overlay.style.display = "block";
-}, false);
+};
 
-// メニューバーのリンク以外をクリックしたら左にスライドし、マスクは解除される。
-const hamburgerMenuButton = document.querySelector('.hamburgerMenuButton');
-hamburgerMenuButton.addEventListener('click', () => {
+// メニューを閉じる処理
+const closeMenu = () => {
     hamburgerMenu.style.left = "-100%";
     overlay.style.display = "none";
-}, false);
+};
 
-// メニューバー以外をクリックしたら左にスライドし、マスクは解除される。
+// ハンバーガーボタンをクリックした時メニューを開く
+hamburgerButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    openMenu();
+});
+
+// メニューバーのリンク以外をクリックした時メニューを閉じる
+hamburgerMenuButton.addEventListener('click', closeMenu, false);
+
+// ドキュメント全体をクリックした時メニューを閉じる
 document.addEventListener('click', (event) => {
     if (!hamburgerMenu.contains(event.target) && event.target !== hamburgerButton) {
-        hamburgerMenu.style.left = "-100%";
-        overlay.style.display = "none";
+        closeMenu();
     }
-}, false);
+});
 
-// リンクをクリックしたら左にスライドし、マスクは解除される。
-const menuLinks = document.querySelector('.hamburgerMenu a');
-menuLinks.addEventListener('click', () => {
-    hamburgerMenu.style.left = "-100%";
-    overlay.style.display = "none";
+// メニューのリンクをクリックした時メニューを閉じる
+menuLinks.forEach(link => {
+    link.addEventListener('click', closeMenu, false);
 });
 
 // 果物紹介表示切替ボタン
@@ -57,16 +62,16 @@ orangeButton.addEventListener('click', () => {
     document.querySelector('.profileOrange').style.zIndex = "1";
     document.querySelector('.profileGrape').style.zIndex = "0";
     document.querySelector('.profileStrawberry').style.zIndex = "0";
-}, false);
+});
 const grapeButton = document.querySelector('.grapeButton');
 grapeButton.addEventListener('click', () => {
     document.querySelector('.profileOrange').style.zIndex = "0";
     document.querySelector('.profileGrape').style.zIndex = "1";
     document.querySelector('.profileStrawberry').style.zIndex = "0";
-}, false);
+});
 const strawberryButton = document.querySelector('.strawberryButton');
 strawberryButton.addEventListener('click', () => {
     document.querySelector('.profileOrange').style.zIndex = "0";
     document.querySelector('.profileGrape').style.zIndex = "0";
     document.querySelector('.profileStrawberry').style.zIndex = "1";
-}, false);
+});
