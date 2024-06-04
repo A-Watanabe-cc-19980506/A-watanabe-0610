@@ -12,7 +12,7 @@
         <title>株式会社LWF</title>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1.0" >
-        <link rel="stylesheet" href="work.css">
+        <link rel="stylesheet" href="lwf.css">
     </head>
     <body>
         <div id="main_menu">
@@ -244,6 +244,6 @@
         <footer>
             <p id="carecon">2022 ©Carecon</p>
         </footer>
-        <script src="./work.js"></script>   
+        <script src="./index.js"></script>   
     </body>
 </html>

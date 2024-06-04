@@ -64,7 +64,7 @@
     <head>
         <title>お問い合わせ-確認</title>
         <meta name="viewport" content="width=device-width,initial-scale=1.0" >
-        <link rel="stylesheet" href="work.css">
+        <link rel="stylesheet" href="lwf.css">
     </head>
     <body>
     <form action="complete.php" method="post" id="contacts_form">

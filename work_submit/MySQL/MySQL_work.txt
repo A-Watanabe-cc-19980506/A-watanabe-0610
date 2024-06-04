@@ -3,17 +3,17 @@ SELECT COUNT(*) AS amount FROM students;
 2問目
 SELECT COUNT(DISTINCT name) AS name_list FROM students;
 3問目
-SELECT DISTINCT grade, COUNT(*) AS amount FROM students GROUP BY grade;
+SELECT grade, COUNT(*) AS amount FROM students GROUP BY grade;
 4問目
 SELECT CASE gender WHEN 0 THEN '男性' WHEN 1 THEN '女性' END AS gend, COUNT(*) AS amount FROM students GROUP BY gender;
 5問目
-SELECT CONCAT(CASE grade WHEN 1 THEN '1年生' WHEN 2 THEN '2年生' WHEN 3 THEN '3年生' END,
+SELECT CONCAT(CONCAT(grade , '年生') ,
  CASE gender WHEN 0 THEN '男性' WHEN 1 THEN '女性' END) AS grade_gend,
  COUNT(*) AS amount FROM students GROUP BY grade, gender;
 6問目
 SELECT students.id AS student_id, students.name, SUM(scores.score) AS sum_all FROM students
- INNER JOIN scores on students.id = scores.student_id GROUP BY student_id;
+ INNER JOIN scores ON students.id = scores.student_id GROUP BY student_id;
 7問目
 SELECT students.id AS student_id, students.name, SUM(CASE WHEN category = 1 THEN scores.score ELSE 0 END) AS bun,
  SUM(CASE WHEN category = 2 THEN scores.score ELSE 0 END) AS ri, SUM(scores.score) AS sum_all FROM students
- JOIN scores on students.id = scores.student_id JOIN subjects on scores.subject_id = subjects.id GROUP BY student_id ;
+ JOIN scores ON students.id = scores.student_id JOIN subjects ON scores.subject_id = subjects.id GROUP BY student_id ;
