@@ -151,25 +151,24 @@
 }
 .text{
     text-align: center;
-    padding-top: 90px;
-    margin-top: -90px;
-    padding-bottom: 4px;
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    font-family: Serif;
+    font-size: 24px;
 }
 .text_color{
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     color: white;
-    font-size: 6vw;
+    font-size: 5.5vw;
     position: absolute;
     font-family: Serif;
     z-index: 1;
 }
 
-.text_center{
-    font-family: Serif;
-    font-size: 24px;
-}
 .lwf{
     width: 85%;
     margin: 50px auto;
@@ -178,16 +177,16 @@
     
 }
 .box_design{
-    border: 3px solid silver;
     border-radius: 8%;
-    display: flex;
+    margin-top: 50px;
+    border: 3px solid silver;
     flex-direction: column;
     text-align: center;
     font-family: Serif;
     overflow-wrap: break-word;
     word-wrap: break-word;
     width: 33%;
-    margin-top: 20px;
+    
 }
 
 .box_design_center{
@@ -207,21 +206,24 @@
     }
 }
 .box_title{
+    font-family: Serif;
+    z-index: 1;
+    line-height: 100px;
+    text-align: center;
+}
+.title_bg{
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    margin: 15 auto;
-    font-family: Serif;
-    line-height: 100px;
-    z-index: 1;
+    margin: auto;
 }
-.box_title_health{
+.bg_color_health{
     background-color: #ff7f50;
 }
-.box_title_beauty{
+.bg_color_beauty{
     background-color: #e0c0c0;
 }
-.box_title_gift{
+.bg_color_gift{
     background-color: #D5EAD8;
 }
 .box_text{
@@ -357,15 +359,14 @@
     }
 }
 .button{
-    display: inline-block;
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
     display: flex;
     justify-content: center;
-    align-items: center;
-    text-align: center;
-    margin: 40;
 }
 .button_position{
-    margin: 0 37 0 37;
+    width: 90px;
 }
 
 .button_design{
@@ -374,12 +375,12 @@
     width: 20px;
     height: 20px;
     cursor: pointer;
+    margin: 50%;
     transition-duration: .0s;
     
 }
 .button_efect {
     display: none;
-    text-align: center;
 }
 .button_efect.active{
     display: block;
@@ -412,12 +413,12 @@
     width: 90%;
     text-align: left;
     margin: auto;
-    font-family: Serif;
     border-collapse: collapse;
 }
 .inquiry_head{
     width: 30%;
     padding: 10px;
+    font-family: serif;
     vertical-align: top;
     background-color: #D5EAD8;
     border-top: 1px solid silver;
@@ -450,6 +451,8 @@
 }
 .inquiry_text{
     margin-top: 50px;
+    font-family: serif;
+    text-align: center;
 }
 .submit{
     margin: 30px auto;
@@ -460,4 +463,5 @@
 .footer{
     text-align: center;
     font-family: Serif;
+    line-height: 25px;
 }
