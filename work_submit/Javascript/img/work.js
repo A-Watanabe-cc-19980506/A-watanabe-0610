@@ -7,14 +7,28 @@ window.addEventListener('load', function () {
     element.classList.add('visible');
 });
 
-function scrollHandler() {
-    //文章のアニメーション
-    var textContents = document.querySelectorAll('.text_contents');
-    textContents.forEach(function (element) {
-        //.text_contents_afterクラスを追加して、全文を表示
-        element.classList.add('text_contents_after');
+// IntersectionObserver の設定
+var observer = new IntersectionObserver(function (entries, observer) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            var textContents = document.querySelectorAll('.text_contents');
+            textContents.forEach(function (element) {
+                element.classList.add('text_contents_after');
+            });
+            observer.disconnect();
+        }
     });
+}, {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+});
 
+// 監視対象の要素を指定して、観察を開始する
+observer.observe(document.querySelector('.text_contents'));
+
+
+window.addEventListener('load', function () {
     //タイトルにクラスを追加
     var titleCircle = document.querySelector('.title_circle');
     titleCircle.classList.add('log_after1');
@@ -43,13 +57,12 @@ function scrollHandler() {
     titleCircle2.classList.add('log_after2');
     titleCircle3.classList.add('log_after3');
 
-    window.removeEventListener('scroll', scrollHandler);
-}
+});
 
 window.addEventListener('scroll', scrollHandler);
 
 
-document.querySelector('.select_1').addEventListener('click', function() {
+document.querySelector('.select_1').addEventListener('click', function () {
     // 全てのスライドを非表示にする
     document.querySelectorAll('.slide_gallery').forEach(slide => {
         slide.classList.remove('active');
@@ -58,34 +71,34 @@ document.querySelector('.select_1').addEventListener('click', function() {
     document.querySelector('.slide_gallery:nth-child(1)').classList.add('active');
 });
 
-document.querySelector('.select_2').addEventListener('click', function() {
+document.querySelector('.select_2').addEventListener('click', function () {
     document.querySelectorAll('.slide_gallery').forEach(slide => {
         slide.classList.remove('active');
     });
     document.querySelector('.slide_gallery:nth-child(2)').classList.add('active');
 });
 
-document.querySelector('.select_3').addEventListener('click', function() {
+document.querySelector('.select_3').addEventListener('click', function () {
     document.querySelectorAll('.slide_gallery').forEach(slide => {
         slide.classList.remove('active');
     });
     document.querySelector('.slide_gallery:nth-child(3)').classList.add('active');
 });
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
     var navInput = document.getElementById("nav_input");
     var navOpen = document.getElementById("nav_open");
     var navClose = document.getElementById("nav_close");
     var navContents = document.getElementById("nav_contents");
 
-    navOpen.addEventListener("click", function() {
+    navOpen.addEventListener("click", function () {
         navInput.checked = true;
         navContents.style.transform = "translateX(0%)";
         navClose.style.display = "block";
         navClose.style.opacity = "0.5";
     });
 
-    navClose.addEventListener("click", function() {
+    navClose.addEventListener("click", function () {
         navInput.checked = false;
         navContents.style.transform = "translateX(-105%)";
         navClose.style.display = "none";
