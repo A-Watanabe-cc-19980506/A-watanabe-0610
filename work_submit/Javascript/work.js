@@ -1,3 +1,18 @@
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.mobile_nav');
+    const overlay = document.querySelector('.overlay');
+
+    function toggleMenu() {
+        navLinks.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    navLinks.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+});
+
 document.querySelector(`.text_color`).animate(
 	[
 		{ opacity: 0 },
@@ -41,57 +56,47 @@ document.querySelector(`.box_title_gift`).animate(
 		fill: 'forwards'
 	}
 );
-const triggerScrollPosition = 100;
-        const animatedElements = new Set();
-        function handleScrollAnimation() {
-            const scrollY = window.scrollY || window.pageYOffset;
-            if (scrollY >= triggerScrollPosition) {
-                if (!animatedElements.has('.box_text_health')) {
-                    document.querySelector('.box_text_health').animate(
-                        [
-                            { opacity: 0 },
-                            { opacity: 1 }
-                        ],
-                        {
-                            duration: 3000,
-                            fill: 'forwards'
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const triggerScrollPosition = 100;
+            const animatedElements = new Set();
+        
+            function handleScrollAnimation() {
+                const scrollY = window.scrollY || window.pageYOffset;
+                if (scrollY >= triggerScrollPosition) {
+                    const elements = [
+                        { selector: '.box_text_health', added: false },
+                        { selector: '.box_text_beauty', added: false },
+                        { selector: '.box_text_gift', added: false }
+                    ];
+        
+                    elements.forEach(element => {
+                        const el = document.querySelector(element.selector);
+                        if (el && !animatedElements.has(element.selector)) {
+                            el.animate(
+                                [
+                                    { opacity: 0 },
+                                    { opacity: 1 }
+                                ],
+                                {
+                                    duration: 3000,
+                                    fill: 'forwards'
+                                }
+                            );
+                            animatedElements.add(element.selector);
                         }
-                    );
-                    animatedElements.add('.box_text_health');
-                }
-                if (!animatedElements.has('.box_text_beauty')) {
-                    document.querySelector('.box_text_beauty').animate(
-                        [
-                            { opacity: 0 },
-                            { opacity: 1 }
-                        ],
-                        {
-                            duration: 3000,
-                            fill: 'forwards'
-                        }
-                    );
-                    animatedElements.add('.box_text_beauty');
-                }
-                if (!animatedElements.has('.box_text_gift')) {
-                    document.querySelector('.box_text_gift').animate(
-                        [
-                            { opacity: 0 },
-                            { opacity: 1 }
-                        ],
-                        {
-                            duration: 3000,
-                            fill: 'forwards'
-                        }
-                    );
-                    animatedElements.add('.box_text_gift');
-                }
-                if (animatedElements.size === 3) {
-                    window.removeEventListener('scroll', handleScrollAnimation);
+                    });
+        
+                    if (animatedElements.size === 3) {
+                        window.removeEventListener('scroll', handleScrollAnimation);
+                    }
                 }
             }
-        }
-
-        window.addEventListener('scroll', handleScrollAnimation);
+        
+            window.addEventListener('scroll', handleScrollAnimation);
+        });
+        
 
 
 
