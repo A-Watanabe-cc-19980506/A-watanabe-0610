@@ -64,9 +64,10 @@
 .hamburger_line{
     display: block;
     width: 25px;
-    height: 4px;
+    height: 3px;
     background-color: #555;
-    margin: 2px 0;
+    margin: 5px 0;
+    margin-top: 0;
     border-radius: 3px;
 }
 .overlay {
