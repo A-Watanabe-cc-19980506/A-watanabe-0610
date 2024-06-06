@@ -1,3 +1,4 @@
+
 .body{
     overflow-y: scroll;
 }
@@ -55,7 +56,6 @@
 .hamburger{
     display: none;
     flex-direction: column;
-    cursor: pointer;
     width: 25px;
     height: 25px;
     position:fixed;
@@ -96,9 +96,6 @@
     }
 
     .hamburger {
-        display: flex;
-    }
-    .hamburger_line{
         display: flex;
     }
 
@@ -158,15 +155,17 @@
     font-family: Serif;
     font-size: 24px;
 }
-.text_color{
+.text_box{
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: white;
-    font-size: 5.5vw;
     position: absolute;
-    font-family: Serif;
     z-index: 1;
+}
+.text_design{
+    color: white;
+    font-size: 6vw;
+    font-family: Serif;
 }
 
 .lwf{
@@ -375,7 +374,7 @@
     width: 20px;
     height: 20px;
     cursor: pointer;
-    margin: 50%;
+    margin: auto;
     transition-duration: .0s;
     
 }
@@ -405,7 +404,6 @@
     transform: scale(2);
 }
 .inquiry{
-    text-align: center;
     width: 100%;
     margin: auto;
 }
@@ -457,10 +455,12 @@
 .submit{
     margin: 30px auto;
 }
-.hr{
-    color: silver;
-}
 .footer{
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+.footer_text{
     text-align: center;
     font-family: Serif;
     line-height: 25px;
