@@ -43,7 +43,7 @@ document.querySelector(`.text_box`).animate(
 	}
 );
 
-document.querySelector(`.box_title_health`).animate(
+document.querySelector(`.bg_color_health`).animate(
 	[
 		{ opacity: 0 },
 		{ opacity: 1 }
@@ -54,7 +54,7 @@ document.querySelector(`.box_title_health`).animate(
 	}
 );
 
-    document.querySelector(`.box_title_beauty`).animate(
+    document.querySelector(`.bg_color_beauty`).animate(
 	[
 		{ opacity: 0 },
 		{ opacity: 1 }
@@ -65,7 +65,7 @@ document.querySelector(`.box_title_health`).animate(
 	}
 );
 
-document.querySelector(`.box_title_gift`).animate(
+document.querySelector(`.bg_color_gift`).animate(
 	[
 		{ opacity: 0 },
 		{ opacity: 1 }

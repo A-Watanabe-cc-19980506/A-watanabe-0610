@@ -211,6 +211,9 @@
     line-height: 100px;
     text-align: center;
 }
+.box_title_text{
+    text-align: center;
+}
 .title_bg{
     width: 100px;
     height: 100px;
@@ -230,9 +233,18 @@
     text-align: left;
     padding: 20;
 }
-.box_text_health{}
-.box_text_beauty{}
-.box_text_gift{}
+.box_text_health{
+    margin: auto;
+    opacity: 0;
+}
+.box_text_beauty{
+    margin: auto;
+    opacity: 0;
+}
+.box_text_gift{
+    margin: auto;
+    opacity: 0;
+}
 
 .introduction{
     width: 90%;
@@ -413,6 +425,7 @@
     margin: auto;
 }
 .inquiry_table{
+    width: 100%;
     margin: auto;
     border-collapse: collapse;
 }
@@ -420,6 +433,7 @@
     width: 30%;
     padding: 10px;
     font-family: serif;
+    text-align: left;
     vertical-align: top;
     background-color: #D5EAD8;
     border-top: 1px solid silver;
