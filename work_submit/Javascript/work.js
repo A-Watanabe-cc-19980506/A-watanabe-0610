@@ -42,7 +42,7 @@ hamburgerButton.addEventListener('click', (event) => {
 });
 
 // メニューバーのリンク以外をクリックした時メニューを閉じる
-hamburgerMenuButton.addEventListener('click', closeMenu, false);
+hamburgerMenuButton.addEventListener('click', closeMenu);
 
 // ドキュメント全体をクリックした時メニューを閉じる
 document.addEventListener('click', (event) => {
@@ -53,7 +53,7 @@ document.addEventListener('click', (event) => {
 
 // メニューのリンクをクリックした時メニューを閉じる
 menuLinks.forEach(link => {
-    link.addEventListener('click', closeMenu, false);
+    link.addEventListener('click', closeMenu);
 });
 
 // 果物紹介表示切替ボタン
