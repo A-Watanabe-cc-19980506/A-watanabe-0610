@@ -32,9 +32,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 //果物のある生活,サブタイトル,アニメーション
-document.querySelector(`.text_box`).animate(
+document.querySelector(`.text_design`).animate(
 	[
-		{ opacity: 0 },
+	    { opacity: 0 },
 		{ opacity: 1 }
 	],
 	{
@@ -42,7 +42,6 @@ document.querySelector(`.text_box`).animate(
 		fill: 'forwards'
 	}
 );
-
 document.querySelector(`.bg_color_health`).animate(
 	[
 		{ opacity: 0 },
@@ -53,8 +52,7 @@ document.querySelector(`.bg_color_health`).animate(
 		fill: 'forwards'
 	}
 );
-
-    document.querySelector(`.bg_color_beauty`).animate(
+document.querySelector(`.bg_color_beauty`).animate(
 	[
 		{ opacity: 0 },
 		{ opacity: 1 }
@@ -64,7 +62,6 @@ document.querySelector(`.bg_color_health`).animate(
 		fill: 'forwards'
 	}
 );
-
 document.querySelector(`.bg_color_gift`).animate(
 	[
 		{ opacity: 0 },
@@ -75,10 +72,11 @@ document.querySelector(`.bg_color_gift`).animate(
 		fill: 'forwards'
 	}
 );
-
 //果物のある生活,テキスト,スクロール,アニメーション
 document.addEventListener('DOMContentLoaded', () => {
-    const triggerScrollPosition = 100;
+    const targetElement = document.getElementById('lwf_link');
+    const offset = 40;
+    const triggerScrollPosition = targetElement.offsetTop - offset;
     const animatedElements = new Set();
 
     function handleScrollAnimation() {
@@ -112,22 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-
-    window.addEventListener('scroll', handleScrollAnimation);
-});
-        
-
-
+window.addEventListener('scroll', handleScrollAnimation);
+});   
 //果物紹介,ボタン対応設定
 function adjustImageHeight() {
 	const textElement = document.getElementsByClassName(".introduction_text");
 	const imageElement = document.querySelector(".photo_img");
 }
-
 window.onload = adjustImageHeight;
 window.onresize = adjustImageHeight;
-
-
 
 document.addEventListener('DOMContentLoaded', function() {
     const buttons = document.querySelectorAll('.button_design');
@@ -136,8 +127,7 @@ document.addEventListener('DOMContentLoaded', function() {
     buttons.forEach(function(button) {
         button.addEventListener('click', function() {
             const target = button.getAttribute('data_target');
-
-            
+         
             contents.forEach(function(content) {
                 content.classList.remove('active');
             });
