@@ -1,4 +1,3 @@
-
 //ここから果物のある生活のコード
 //スクロールのイベントがあった時コードを実施
 window.addEventListener("scroll", function () {
@@ -46,7 +45,9 @@ document.addEventListener('DOMContentLoaded', function() {
   const bars = document.querySelectorAll('.hamburger-menu .bar');
   const spMenu = document.querySelector('.sp_navi_wrap');
   const mask = document.querySelector('.mask');
+  const menuItems = document.querySelectorAll('.sp_navi li');
 
+  // ハンバーガーメニューがクリックされたときの処理
   hamburger.addEventListener('click', function() {
       // activeというクラス名が変数の中の要素にあれば削除しなければ追加
       spMenu.classList.toggle('active');
@@ -60,16 +61,36 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   });
 
+  // メニュー項目がクリックされたときの処理
+  menuItems.forEach(item => {
+      item.addEventListener('click', function() {
+          // メニュー部分とマスクを非表示にする
+          spMenu.classList.remove('active');
+          mask.style.display = 'none';
+          bars.forEach(bar => {
+              bar.style.display = 'block';
+          });
+      });
+  });
+
+  // マスクがクリックされたときの処理
   mask.addEventListener('click', function() {
     //マスクの部分がクリックされた際にactiveというクラスを削除する
     //要するにマスクの部分を消す
       spMenu.classList.remove('active');
-      //thisはmuskを指す
+    //thisはmuskを指す
       this.style.display = 'none';
-      //下のコードでnoneにしたbarをblockにして再表示
+    //下のコードでnoneにしたbarをblockにして再表示
       bars.forEach(bar => {
           bar.style.display = 'block';
       });
   });
 });
+
+
+
+
+
+
+
 

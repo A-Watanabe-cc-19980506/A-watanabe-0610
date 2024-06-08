@@ -190,8 +190,8 @@ tr{
 
 .fruit_life_content_title{
     height: 1px;
-    padding: 40px 0 35px 0;
-    margin-top: -20px;
+    padding: 140px 0 35px 0;
+    margin-top: -120px;
     text-align: center;
     font-family: Serif;
 }
@@ -308,8 +308,8 @@ tr{
 /*ここからメインコンテンツ　果物紹介*/
 .fruit_introduction_mein_title{
     height: 1px;
-    padding-top: 40px;
-    margin-top: -20px;
+    padding-top: 140px;
+    margin-top: -120px;
     padding-bottom: 35px;
     text-align: center;
 }
@@ -340,13 +340,14 @@ tr{
 .fruit_introduction_subtitle{
     color: white;
     font-size: 1.6vw;
-    margin: 0;
+    margin: 10px 0 10px 0;
 }
 
 .fruit_introduction_text_area{
     width: 50%;
     height: 75vh;
     padding: 0 20px 0 20px;
+    box-sizing: border-box;
 }
 
 .fruit_introduction_text_bg_orange{
@@ -370,6 +371,7 @@ tr{
     color: white;
     font-size: 1.3vw;
     padding-bottom: 10px;
+    margin: 0 0 0 0;
 }
 
 .fruit_introduction_content_none{
@@ -463,6 +465,7 @@ tr{
 
 .font_text_example{
     font-size: 8px;
+    color: #000;
 }
 
 .form-select{
