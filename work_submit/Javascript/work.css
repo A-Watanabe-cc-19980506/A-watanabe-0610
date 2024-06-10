@@ -32,6 +32,7 @@ header {
     padding: 0 15px;
 }
 .gnav_item {
+    display: flex;
     font-size: 1.1vw;
     text-decoration: none;
     color: black;
@@ -375,8 +376,15 @@ header {
     }
 
     /*グローバルナビ*/
+    .gnav_menu {
+        justify-content: center;
+        align-items: center;
+        padding: auto;
+    }
     .gnav_item {
         font-size: 3vw;
+        font-family: serif;
+        margin-top: 3vw;
     }
 
     /*アイコン表示*/
