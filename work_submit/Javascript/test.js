@@ -29,9 +29,19 @@ links.forEach(function(target){
 const getWindowHeight = window.scrollY;
 const text_area = document.getElementsByClassName('text-area')
 
+window.addEventListener('load',() => {
+    const getWindowHeight = window.scrollY;
+    if(110 <= getWindowHeight && getWindowHeight < 600) {
+            Array.prototype.forEach.call(text_area,function (text_area) {
+                text_area.classList.add("active");
+            });
+    }
+    else {;}
+});
+
 window.addEventListener('scroll',() => {
     const getWindowHeight = window.scrollY;
-    if(250 <= getWindowHeight && getWindowHeight < 290) {
+    if(110 <= getWindowHeight && getWindowHeight < 600) {
             Array.prototype.forEach.call(text_area,function (text_area) {
                 text_area.classList.add("active");
             });

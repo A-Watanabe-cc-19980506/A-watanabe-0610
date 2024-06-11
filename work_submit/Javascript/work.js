@@ -1,3 +1,29 @@
+//グローバルメニューのリンクをクリックした後の処理
+let nav = document.querySelector('#navArea');
+let icon = document.querySelector('.icon');
+let mask = document.querySelector('#mask');
+
+const link =document.getElementsByClassName('gnav_item');
+const links =Array.from(link);
+
+icon.onclick = () => {
+    nav.classList.toggle('active');
+    mask.classList.toggle('active');
+};
+
+mask.onclick = () => {
+    nav.classList.toggle('active');
+    mask.classList.toggle('active');
+}
+
+function remove (){
+    nav.classList.remove('active');
+    mask.classList.remove('active');
+}
+links.forEach(function(target){
+    target.addEventListener('click',remove,false)
+});
+
 //スクロールして表示を切り替える部分
 
 const getWindowHeight = window.scrollY;

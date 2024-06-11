@@ -1,5 +1,6 @@
 html {
     height: 100%;
+    scroll-padding-top: 18%;
 }
 
 /*ヘッダー*/
@@ -43,6 +44,8 @@ header {
 .nav_content {
     display: none;
 }
+/*リンクの座標*/
+
 /*タイトル*/
 .main {
     position: relative;
@@ -168,7 +171,7 @@ header {
     text-align: center;
     opacity: 1;
     animation-name: beautylogo;
-    animation-duration: 1s;
+    animation-duration: 3s;
 }
 .presentlogo {
     width: 100px;
@@ -182,7 +185,7 @@ header {
     text-align: center;
     opacity: 1;
     animation-name: presentlogo;
-    animation-duration: 1s;
+    animation-duration: 5s;
 }
 @keyframes healthlogo {
     0%{
@@ -218,7 +221,7 @@ header {
 
 .section2 {
     height: auto;
-    margin: auto;
+    margin: auto auto 29px auto;
     font-family: serif;
 }
 .inner2 {
@@ -494,9 +497,12 @@ header {
     appearance: none;
     resize: none;
 }
-.contact-check,
 .trans-button {
     text-align: center;
+}
+.contact-check {
+    width: 90%;
+    margin: auto;
 }
 .trans-button {
     margin-top: 7px;
