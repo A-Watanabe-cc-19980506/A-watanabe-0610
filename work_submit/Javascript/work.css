@@ -1,5 +1,6 @@
 html {
     height: 100%;
+    scroll-padding-top: 18%;
 }
 
 /*ヘッダー*/
@@ -37,18 +38,13 @@ header {
     text-decoration: none;
     color: black;
 }
-
-/*ハンバーガーメニュー*/
-/* チェックボックスを非表示にする */
-.drawer_open {
-    display: none;
-}
-.drawer_close {
+.icon {
     display: none;
 }
 .nav_content {
     display: none;
 }
+/*リンクの座標*/
 
 /*タイトル*/
 .main {
@@ -175,7 +171,7 @@ header {
     text-align: center;
     opacity: 1;
     animation-name: beautylogo;
-    animation-duration: 1s;
+    animation-duration: 3s;
 }
 .presentlogo {
     width: 100px;
@@ -189,7 +185,7 @@ header {
     text-align: center;
     opacity: 1;
     animation-name: presentlogo;
-    animation-duration: 1s;
+    animation-duration: 5s;
 }
 @keyframes healthlogo {
     0%{
@@ -225,7 +221,7 @@ header {
 
 .section2 {
     height: auto;
-    margin: auto;
+    margin: auto auto 29px auto;
     font-family: serif;
 }
 .inner2 {
@@ -320,6 +316,92 @@ header {
     background-color: #dc143c;
 }
 
+/*お問合せ*/
+.contact h2 {
+    text-align: center;
+}
+.inner3 {
+    font-family: serif;
+}
+.form * {
+    box-sizing: border-box;
+}
+.contact-table {
+    width: 90%;
+    margin: auto;
+    margin-bottom: 3rem;
+    border-collapse: collapse;
+}
+.contact-item,
+.contact-body {
+    padding: 10px;
+    border: 1px solid silver;
+}
+.contact-item {
+    font-family: serif;
+    text-align: left;
+    vertical-align: top;
+    width: 30.5%;
+    background-color: #D5EAD8;
+}
+.box1 {
+    vertical-align: top;
+    height: 13vh;
+}
+.contact-body {
+  width: 70%;
+}
+.form-text {
+    height: 30px;
+    font-size: 8px;
+    margin: 0.5rem auto -0.5rem auto;
+}
+.form-name {
+    width: 100%;
+    height: 30px;
+    border: 1px solid silver;
+}
+.form-select {
+    width: 100%;
+    height:30px;
+    border: 1px solid silver;
+}
+.contact-sex span {
+    margin-left: -5px;
+}
+.form-textarea {
+    width: 100%;
+    height: 60px;
+    border: 1px solid silver;
+    appearance: none;
+    resize: none;
+}
+.trans-button {
+    text-align: center;
+}
+.contact-check {
+    width: 90%;
+    margin: auto;
+}
+.trans-button {
+    margin-top: 7px;
+    margin-bottom: 30px;
+}
+.sousin {
+    border: solid 1px silver;
+}
+/*コピーライト*/
+.footer {
+    width: 100%;
+    height: 58px;
+    border-top: 1px solid silver;
+}
+.contact-check,
+.copyright {
+    font-family: serif;
+    text-align: center;
+}
+
 @media screen and (max-width:400px) {
     /*ヘッダー*/
     header {
@@ -376,162 +458,71 @@ header {
     }
 
     /*グローバルナビ*/
-    .gnav_menu {
-        justify-content: center;
-        align-items: center;
-        padding: auto;
-    }
     .gnav_item {
         font-size: 3vw;
         font-family: serif;
-        margin-top: 3vw;
+        margin-top: 1vh;
     }
 
     /*アイコン表示*/
-    #drawer_open {
-        display: flex;
-        height: 30px;
-        width: 22px;
-        justify-content: center;
-        align-items: center;
+    nav {
+        display: block;
         position: fixed;
-        z-index: 100;/* 重なり順を一番上にする */
-        cursor: pointer;
-    }
-    /* ハンバーガーメニューのアイコン */
-    #drawer_open span,
-    #drawer_open span:before,
-    #drawer_open span:after {
-        content: '';
-        display: block;
-        height: 3px;
-        width: 25px;
-        border-radius: 3px;
-        background: #555;
-        transition: 0.5s;
-        position: absolute;
-        cursor: pointer;
-    }
-    /* 三本線の一番上の棒の位置調整 */
-    #drawer_open span:before {
-        bottom: 8px;
-    }
-    /* 三本線の一番下の棒の位置調整 */
-    #drawer_open span:after {
-        top: 8px;
-    } 
-    /* メニューのデザイン*/
-    .nav_content {
-        display: block;
         width: 100%;
         height: 10%;
-        top: 0;
-        left: 100%; /* メニューを画面の外に飛ばす */
-        z-index: 1000;
+        top: 0%;
+        left: -100%;
         position: fixed;
         background: #fff;
-        transition: .3s ease-in-out;
+        z-index: 200;
+        transition: ease-in-out 0.3s;
     }
-    .drawer_close {
+    .active nav {
+        left: 0%;
+    }
+    .nav_content {
+        display: flex;
+        justify-content: center;
+    }
+    #mask {
         display: none;
-        position: fixed;
-        z-index: 999;
-        top: 0;
-        left: 0;
+    }
+    .active #mask {
+        display: block;
+        background-color: black;
+        top: 0%;
+        left: 0%;
         width: 100%;
         height: 100%;
-        background: black;
-        opacity: 0;
-        transition: .3s ease-in-out;
-    }
-    /* アイコンがクリックされたらメニューを表示 */
-    #drawer_input:checked ~ .nav_content {
-        left: 0;/* メニューを画面に入れる */
-    }
-    #drawer_input:checked ~ .drawer_close {
-        display: block;
         opacity: 0.5;
+        position: fixed;
+        z-index: 100;
     }
-}
-
-/*お問合せ*/
-.contact h2 {
-    text-align: center;
-}
-.inner3 {
-    font-family: serif;
-}
-.form * {
-    box-sizing: border-box;
-}
-.contact-table {
-    width: 90%;
-    margin: auto;
-    margin-bottom: 3rem;
-    border-collapse: collapse;
-}
-.contact-item,
-.contact-body {
-    padding: 10px;
-    border: 1px solid #ccc;
-}
-.contact-item {
-    font-family: serif;
-    text-align: left;
-    vertical-align: top;
-    width: 30%;
-    background-color: #D5EAD8;
-}
-.box1 {
-    vertical-align: top;
-    height: 80px;
-}
-.contact-sex + .contact-sex {
-    margin-left: 10px;
-}
-.contact-body {
-  width: 70%;
-}
-.form-text {
-    height: 30px;
-    font-size: 8px
-}
-.form-name {
-    width: 100%;
-    height: 30px;
-    border: 1px solid silver;
-}
-.form-select {
-    width: 100%;
-    height:30px;
-    border: 1px solid silver;
-}
-.form-textarea {
-    width: 100%;
-    height: 60px;
-    border: 1px solid silver;
-    appearance: none;
-    resize: none;
-}
-.contact-check,
-.trans-button {
-    text-align: center;
-}
-.trans-button {
-    margin-top: 7px;
-    margin-bottom: 30px;
-}
-.sousin {
-    border: solid 1px silver;
-}
-/*コピーライト*/
-.footer {
-    width: 100%;
-    height: 58px;
-    border-top: 1px solid silver;
-}
-.contact-check,
-.copyright {
-    font-family: serif;
-    text-align: center;
+    /* ハンバーガーメニューのアイコン */
+    .icon {
+        display: block;
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        width: 30px;
+        height: 22px;
+        z-index: 100;
+    }
+    .icon span {
+        position: absolute;
+        display: block;
+        width: 25px;
+        height: 3px;
+        background-color: #555;
+        border-radius: 3px;
+    }
+    .icon span:nth-child(1){
+        top: 8px;
+    }
+    .icon span:nth-child(3){
+        top: 16px;
+    }
+    .box1 {
+        height: 11vh;
+    }
 }
