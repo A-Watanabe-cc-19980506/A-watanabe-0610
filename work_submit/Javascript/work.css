@@ -1,0 +1,427 @@
+/*フォントは、全てserif*/
+html {
+    font-family: serif;
+    /* ■デザイン指定・
+    フォント:全てSerif
+    ※太文字の部分は太文字にすること */
+}
+
+/* ヘッダー */
+.header {
+    position: fixed;
+    display: flex; 
+    top : 0;
+    width: 100%;
+    height: 10%;
+    z-index: 10;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(240,248,255);
+}
+.headerLogo p {
+    font-size: 1.5vw;
+    font-weight: bold;
+}
+.headerMenu a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.1vw;
+    padding: 0 15px;
+}
+
+/* ハンバーガーボタン */
+.hamburgerButton {
+    position: fixed;
+    display: none;
+    width: 25px;
+    height: 25px;
+    z-index: 15;
+}
+.hamburgerButton span,         
+.hamburgerButton span:before, 
+.hamburgerButton span:after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 3px;
+    border-radius: 5px;
+    background-color: rgb(87, 87, 87);
+}
+.hamburgerButton span:before {
+    bottom: -8px;
+}
+.hamburgerButton span:after {
+    bottom: -16px;
+}
+
+/* ハンバーガーメニュー */
+.hamburgerMenu {
+    position: fixed;
+    display: flex; 
+    top : 0px;
+    left: -100%;
+    width: 100%;
+    height: 10%;
+    z-index: 20;
+    font-size: 3vw;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    transition: left 0.4s;
+}
+.hamburgerMenu a {
+    color: black;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+/* ハンバーガーメニュー開いたときのマスク */
+.overlay {
+    position: fixed;
+    display: none;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+
+/* 画像とテキスト */
+.fruitImg {
+    position: relative;
+    opacity: 0.8;
+    width: 100%;
+    height: 38vw;
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.fruitImgText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    opacity: 0;
+    font-size: 6vw;
+    animation: fadeIn 3s forwards;
+}
+
+/* タイトル：果物にある生活 */
+#subTitleFruitLife {
+    text-align: center;
+    padding-top: 90px;
+    margin-top: -90px;
+}
+
+/* ３つのテキストボックス */
+.container {
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+.textBox {
+    width: 33%; 
+    text-align: center;
+    margin-top: 50px;
+    border-radius: 8%;
+    border: 3px solid rgb(192,192,192);
+}
+.textBeauty {
+    margin-left: 50px;
+    margin-right: 50px;
+}
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto; 
+    opacity: 0;
+}
+.circleHealth {
+    background-color: rgb(255,127,80);
+    animation: fadeIn 1s forwards;
+}
+.circleBeauty {
+    background-color: rgb(224,192,192);
+    animation: fadeIn 2s forwards;
+}
+.circleGift {
+    background-color: rgb(213,234,216);
+    animation: fadeIn 3s forwards;
+}
+.circle h2 {
+    text-align: center;
+    padding-top: 30px;
+}
+.scrollIn {
+    width: 85%;
+    margin: auto;
+    opacity: 0;
+    text-align: left;
+}
+@keyframes fadeIn {
+    form {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }   
+}
+
+/* タイトル：果物紹介 */
+#subTitleFruitProfile {
+    text-align: center;
+    padding-top: 90px;
+    margin-top: -90px;
+}
+
+/* 果物紹介 */
+.fruitProfile {
+    width: 90%;
+    height: 75vh;
+    position: relative;
+    margin: auto;
+}
+.profile {
+    width: 100%;
+    position: absolute;
+    display: flex;
+}
+.profileOrange {
+    z-index: 0;
+}
+.profileGrape {
+    z-index: -1;
+}
+.profileStrawberry {
+    z-index: -2;
+}
+.profileImg {
+    width: 50%;
+}
+.profileImg img {
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+.profileText {
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    color: white;
+}
+.profileOrangeText {
+    background-color: orange;
+}
+.profileGrapeText {
+    background-color: rgb(186,85,211);
+}
+.profileStrawberryText {
+    background-color: rgb(220,20,60) ;
+}
+.profileText h2 {
+    text-align: center;
+    font-size: 2.6vw;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+.profileText h3 {
+    font-size: 1.6vw;
+    margin: 0;
+}
+.profileText ul {
+    padding-left: 0;
+}
+.profileText li {
+    list-style: none;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+}
+
+/* ボタン */
+.buttonArea {
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+}
+.button {
+    text-align: center;
+    width: 90px;
+}
+.selectButton {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+}
+.orangeButton {
+    background-color: rgb(255,165,0);
+}
+.grapeButton {
+    background-color: rgb(186,85,211);
+}
+.strawberryButton {
+    background-color: rgb(220,20,60);
+}
+.selectButton:hover {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: -10px auto 0 auto;
+    border: none;
+}
+
+/* タイトル：お問い合わせ */
+#subTitleInfo {
+    text-align: center;
+    padding-top: 85px;
+    margin-top: -85px;
+}
+
+/* お問い合わせ項目 */
+form {
+    width: 100%;
+    margin: auto;
+}
+.info {
+    width: 90%;
+    margin: auto;
+}
+.inquiry {
+    display: flex;
+    height: 80px;
+}
+.infoBoxLeft {
+    padding: 10px;
+    width: 30%;
+    background-color: rgb(213,234,216);
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+}
+.inquiry:last-child {
+    border-bottom: 1px solid silver;
+}
+.infoBoxRight {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+.infoBoxRight p {
+    font-size: 8px;
+}
+.inputText {
+    width: 100%;
+    height: 50%;
+    border: 1px solid rgb(192,192,192);
+    box-sizing: border-box;
+}
+select {
+    width: 100%;
+    height: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgb(192,192,192);
+}
+textarea {
+    width: 100%;
+    height: 90%;
+    resize: none;
+    border: 1px solid rgb(192,192,192);
+    box-sizing: border-box;
+}
+
+/* 確認事項 */
+.checkText {
+    text-align: center;
+    width: 90%;
+    margin: 45px auto 0 auto;
+}
+
+/* 送信ボタン */
+.submit {
+    text-align: center;
+    margin: 30px 0;
+}
+.submit input {
+    border: 1px solid rgb(192,192,192);
+}
+
+/* 2022 ©Carecon */
+.copyright {
+    text-align: center;
+}
+
+/* 画面の幅が1024px以下の場合 */
+@media (max-width: 1024px) {
+    .fruitImg {
+        background-size: 100%;
+    }
+    
+    /* ３つのテキストボックスの並びを縦に変更 */
+    .container {
+        display: contents;
+    }
+    
+    /* ３つのテキストボックスが縦に並んだ時のサイズ変更 */
+    .textBox {
+        width: 85%;
+        margin: 50px auto 0 auto;
+    }
+    #subTitleFruitProfile {
+        margin-top: -40px;
+    }
+}
+
+/* 画面の幅が400px以下の場合 */
+@media (max-width: 400px) {
+    /* ヘッダー消去 */
+    .header {
+        display: none; 
+    }
+    .imgText p {
+        font-size: 5.5vw;
+    }
+
+    /* ハンバーガーボタン表示 */
+    .hamburgerButton {
+        display: flex;
+    }
+
+    /* 果物紹介表示方法変更 */
+    .profileImg {
+        display: none;
+    }
+    .profileOrangeText {
+        background-image: url(img/orange.jpg);
+    }
+    .profileGrapeText {
+        background-image: url(img/grape.jpg);
+    }
+    .profileStrawberryText {
+        background-image: url(img/strawberry.jpg);
+    }
+    .profileText {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+        text-shadow:  1px 1px 2px black;
+    }
+    .profileText h2 {
+        text-align: center;
+        font-size: 8vw;
+    }
+    .profileText h3 {
+        font-size: 5vw;
+    }
+    .profileText li {
+        font-size: 4vw;
+        padding: 0;
+    }
+}
