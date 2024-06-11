@@ -41,10 +41,10 @@ hamburgerButton.addEventListener('click', (event) => {
     openMenu();
 });
 
-// メニューバーのリンク文字以外をクリックした時メニューを閉じる
+// メニューバー内のリンク文字以外をクリックした時、メニューを閉じる
 hamburgerMenu.addEventListener('click', closeMenu);
 
-// マスク全体をクリックした時メニューを閉じる
+// マスクをクリックした時メニューを閉じる
 document.addEventListener('click', (event) => {
     if (!hamburgerMenu.contains(event.target) && event.target !== hamburgerButton) {
         closeMenu();

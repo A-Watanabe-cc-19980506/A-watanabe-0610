@@ -75,7 +75,7 @@ html {
     margin: 0 15px;
 }
 
-/* ハンバーガーメニュー開いたときの薄暗いマスク */
+/* ハンバーガーメニュー開いたときのマスク */
 .overlay {
     position: fixed;
     display: none;
