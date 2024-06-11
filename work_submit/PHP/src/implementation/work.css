@@ -1,0 +1,602 @@
+html{
+  scroll-padding-top: 72px;
+}
+
+#global_nav{
+  position: fixed;
+  width: 100%;
+  height: 10%;
+  top: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: space-between;
+  background-color: aliceblue;
+}
+
+.logo{
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.company_text{
+  font-size: 1.5vw;
+  font-weight: bold;
+  display: inline;
+  font-family: Serif;
+}
+
+.grobal_nav{
+  margin: 10px 20px 0 0;
+}
+
+.link_list{
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  padding: 0;
+}
+
+.grobal_link{
+  padding: 0 15px;
+}
+
+.grobal_anchor{
+  text-decoration: none;
+  color: black;
+  font-family: Serif;
+  font-size: 1.1vw;
+}
+
+/* ----- ハンバーガーメニュー 始まり ----- */
+#nav-drawer{
+  position: fixed;
+}
+
+/* -----チェックボックスを非表示にする ----- */
+.none_nav{
+  display: none;
+}
+
+/* -----アイコン -----*/
+#open_nav{
+  display: inline-block;
+  width: 30px;
+  height: 22px;
+  vertical-align: middle;
+}
+
+/* ----- ハンバーガーメニュー作成 ----- */
+#open_nav span,
+#open_nav span:before,
+#open_nav span:after{
+  position: absolute;
+  height: 3px;
+  width: 25px;
+  border-radius: 3px;
+  background: #555;
+  display: block;
+  content: '';
+  cursor: pointer;
+}
+
+#open_nav span:before{
+  bottom: -8px;
+}
+
+#open_nav span:after{
+  bottom: -16px;
+}
+
+/* ----- close専用 ----- */
+#close_nav{
+  display: none;
+  position: fixed;
+  z-index: 99;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  opacity: 0;
+  transition: .3s ease-in-out;
+}
+
+/* ----- メニュー中身 ----- */
+#nav-content{
+  overflow: auto;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 10%;
+  background: #fff;
+  transition: .3s ease-in-out;
+  transform: translateX(-105%);
+  display: flex;
+  justify-content: center;
+}
+
+#input_nav:checked~#close_nav{
+  display: block;
+  opacity: 0.5;
+}
+
+#input_nav:checked~#nav-content{
+  -webkit-transform: translateX(0%);
+  transform: translateX(0%);
+  box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+}
+
+/* ----- ハンバーガーメニュー 終わり ----- */
+.top_area{
+  filter: opacity(80%);
+  width: 100%;
+  height: 38vw;
+  background-image: url('./img/main.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.text_box{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.top_text{
+  color: white;
+  font-size: 6vw;
+  font-weight: bold;
+  font-family: Serif;
+}
+
+/* ----- トップテキストフェード ----- */
+.top_text_fade{
+  animation-name: fadeInAnime;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInAnime{
+  from{
+    opacity: 0;
+  }
+
+  to{
+    opacity: 1;
+  }
+}
+
+.content_first{
+  width: 85%;
+  margin: 50px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.content_child:nth-child(2){
+  margin-right: 50px;
+  margin-left: 50px;
+}
+
+.content_child{
+  width: 33%;
+  border-radius: 8%;
+  margin-top: 50px;
+  border: solid 3px silver;
+}
+
+.title_bg{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: auto;
+  text-align: center;
+  line-height: 100px;
+}
+
+/* ----- サークルテキストフェード ----- */
+.circle_text{
+  font-family: Serif;
+}
+
+.bg_color_first{
+  background-color: #ff7f50;
+  animation-name: testFade;
+  animation-duration: 1s;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes testFade{
+  from{
+    opacity: 0;
+  }
+
+  to{
+    opacity: 1;
+  }
+}
+
+.bg_color_second{
+  background-color: #e0c0c0;
+  animation-name: testFade;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes testFade{
+  from{
+    opacity: 0;
+  }
+
+  to{
+    opacity: 1;
+  }
+}
+
+.bg_color_third{
+  background-color: #D5EAD8;
+  animation-name: testFade;
+  animation-duration: 5s;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes testFade{
+  from{
+    opacity: 0;
+  }
+
+  to{
+    opacity: 1;
+  }
+}
+
+.indication_area{
+  width: 85%;
+  margin: auto;
+  opacity: 0;
+  transition: 2s;
+}
+
+.indication_area.show{
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.content_h3{
+  text-align: center;
+  font-family: Serif;
+}
+
+.content_text_br{
+  overflow-wrap: normal;
+  font-family: Serif;
+}
+
+.side_box{
+  position: fixed;
+  width: 150px;
+  height: 80px;
+  right: -80px;
+  background-color: brown;
+  z-index: 10;
+  transition: right 1s;
+  top: 550px;
+}
+
+.side_box:hover{
+  right: 0px;
+  transition: right 0.3s;
+}
+
+.introduction_area{
+  width: 90%;
+  height: 75vh;
+  margin: auto;
+  position: relative;
+}
+
+.slider_div{
+  width: 100%;
+  position: absolute;
+  display: flex;
+}
+
+.slider_div_hide{
+  display: none;
+}
+
+.img_div{
+  width: 50%;
+}
+
+.img{
+  width: 100%;
+  height: 75Vh;
+  object-fit: cover;
+}
+
+.slider_content{
+  width: 50%;
+  height: 75vh;
+  padding: 0 20px;
+}
+
+.slider_content_first{
+  background-color: orange;
+}
+
+.slider_content_second{
+  background-color: #ba55d3;
+}
+
+.slider_content_third{
+  background-color: #dc143c;
+}
+
+.content_title{
+  color: white;
+  font-family: Serif;
+  text-align: center;
+  font-size: 2.6vw;
+  margin: 20px 0 0 0;
+}
+
+.content_sub-title{
+  color: white;
+  font-family: Serif;
+  font-size: 1.6vw;
+  margin: 0;
+}
+
+.content_ul{
+  list-style: none;
+  padding: 0;
+}
+
+.text_br{
+  color: white;
+  font-family: Serif;
+  overflow-wrap: normal;
+  font-size: 1.3vw;
+  padding-bottom: 10px;
+}
+
+.select_area{
+  width: 50%;
+  height: 50px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.change_button{
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: auto;
+  border: none;
+}
+
+.change_button:hover{
+  transform: scale(2.0);
+}
+
+.button_box{
+  width: 90px;
+}
+
+.select_orange{
+  background-color: orange;
+}
+
+.select_grape{
+  background-color: #ba55d3;
+}
+
+.select_strawberry{
+  background-color: #dc143c;
+}
+
+.sub_title{
+  text-align: center;
+  font-family: Serif;
+}
+
+.inquiry{
+  width: 100%;
+  margin: auto;
+}
+
+#form{
+  margin: auto;
+  width: 90%;
+}
+
+.form_h{
+  display: flex;
+  height: 80px;
+}
+
+.form_item{
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.form_h:last-child{
+  border-bottom: 1px solid silver;
+}
+
+.form_item_text{
+  font-family: Serif;
+}
+
+.form_content{
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.form_input{
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+
+.form_select{
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+
+.form_text{
+  font-size: 8px;
+}
+
+.form_textarea{
+  vertical-align:bottom;  
+  width: 100%;
+  height: 70%;
+  resize: none;
+  border: solid 1px silver;
+}
+
+.form_button{
+  margin: auto;
+}
+
+.confirm_text{
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+}
+
+.button_div{
+  width: 50%;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.form_button{
+  border: solid 1px silver;
+}
+
+footer{
+  border-top: solid 1px silver;
+  height: 50px;
+}
+
+.footer_copyright{
+  font-family: Serif;
+  text-align: center;
+  line-height: 25px;
+}
+
+.confirm_text_php{
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+  font-size: 25px;
+}
+
+.completed_text{
+  margin-top: 50px;
+}
+/* ----- バリデーション エラーメッセージ ----- */
+
+.error_message{
+  color: red;
+}
+/* ----- 401~1024px 始まり ----- */
+@media screen and (max-width: 1024px){
+  .top_area{
+    background-size: 100%;
+  }
+
+  .content_first{
+    display: block;
+  }
+
+  .content_child{
+    width: 100%;
+  }
+
+  .content_child:nth-child(2){
+    margin-right: 0px;
+    margin-left: 0px;
+  }
+}
+/* ----- 401~1024px 終わり ----- */
+
+/* ----- 400px以下 始まり ----- */
+@media screen and (max-width: 400px){
+  #nav-drawer{
+    z-index: 10002;
+  }
+
+  .top_text{
+    font-size: 5.5vw;
+  }
+
+  #global_nav{
+    display: none;
+  }
+
+  .img_div{
+    display: none;
+  }
+
+  .slider_content{
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .slider_content_first{
+    background-image: url('./img/orange.jpg');
+  }
+
+  .slider_content_second{
+    background-image: url('./img/grape.jpg');
+  }
+
+  .slider_content_third{
+    background-image: url('./img/strawberry.jpg');
+  }
+
+  .content_title{
+    font-size: 8vw;
+    text-shadow: 1px 1px 2px black;
+  }
+
+  .content_sub-title{
+    font-size: 4.9vw;
+    text-shadow: 1px 1px 2px black;
+  }
+
+  .text_br{
+    font-size: 4vw;
+    text-shadow: 1px 1px 2px black;
+    padding-bottom: 0px;
+  }
+
+  .content_ul{
+    list-style: none;
+    padding: 0;
+  }
+}
+/* ----- 400px以下 終わり ----- */
