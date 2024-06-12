@@ -98,6 +98,7 @@ window.addEventListener('load', () => {
 //アニメーションを適用する要素のリスト
             elements.forEach(element => {
 //リスト内の要素に対してループ処理
+                const el = document.querySelector(element.selector);
 //指定されたセレクタと一致する要素を取得
                 if (el && !animatedElements.has(element.selector)) {
 //要素が存在し、まだアニメーションが適用されていない要素の処理を実行
