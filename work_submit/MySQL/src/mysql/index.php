@@ -12,7 +12,7 @@
         <title>株式会社LWF</title>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1.0" >
-        <link rel="stylesheet" href="lwf.css">
+        <link rel="stylesheet" href="index.css">
     </head>
     <body>
         <div id="main_menu">
@@ -102,50 +102,50 @@
             <h2 class="title">果物紹介</h2>
             <div id="introduction_master">
                 <div class="introduction_div">
-                    <div id="orange_div" class="float">
+                    <div id="orange_div" class="fruits_div orange2 float">
                         <img src="./img/orange.jpg" class="introduction_img">
                         <div class="introduction_content">
-                            <h1>オレンジ</h1>
-                            <h2>効能</h2>
-                            <p>豊富なビタミンCには美容効果がある</p>
-                            <p>ビタミンの一種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝をよくする</p>
-                            <p>抗酸化作用のあるβカロチンを多く含み、がん予防効果がある</p>
-                            <h2>良いオレンジの選び方</h2>
-                            <p>濃いオレンジでツヤがある</p>
-                            <p>持つと重量感がある</p>
-                            <p>皮が薄めでなめらか</p>
+                            <h1 class="content_white_magirn">オレンジ</h1>
+                            <h2 class="content_white_magirn">効能</h2>
+                            <p class="content_white_magirn">豊富なビタミンCには美容効果がある</p>
+                            <p class="content_white_magirn">ビタミンの一種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝をよくする</p>
+                            <p class="content_white_magirn">抗酸化作用のあるβカロチンを多く含み、がん予防効果がある</p>
+                            <h2 class="content_white_magirn">良いオレンジの選び方</h2>
+                            <p class="content_white_magirn">濃いオレンジでツヤがある</p>
+                            <p class="content_white_magirn">持つと重量感がある</p>
+                            <p class="content_white_magirn">皮が薄めでなめらか</p>
                         </div>
                     </div>
                 </div>
                 <div class="introduction_div">
-                    <div id="grape_div">
+                    <div id="grape_div" class="fruits_div purple">
                         <img src="./img/grape.jpg" class="introduction_img">
                         <div class="introduction_content">
-                            <h1>ブドウ</h1>
-                            <h2>効能</h2>
-                            <p>眼精疲労に効果があるアントシアンを多く含む</p>
-                            <p>赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
-                            <p>果実に多く含まれるブドウ糖には疲労回復効果がある</p>
-                            <h2>良いブドウの選び方</h2>
-                            <p>軸がきれいな緑色をしている</p>
-                            <p>皮にブルーム(白い粉)がついている</p>
-                            <p>ハリがある</p>
+                            <h1 class="content_white_magirn">ブドウ</h1>
+                            <h2 class="content_white_magirn">効能</h2>
+                            <p class="content_white_magirn">眼精疲労に効果があるアントシアンを多く含む</p>
+                            <p class="content_white_magirn">赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
+                            <p class="content_white_magirn">果実に多く含まれるブドウ糖には疲労回復効果がある</p>
+                            <h2 class="content_white_magirn">良いブドウの選び方</h2>
+                            <p class="content_white_magirn">軸がきれいな緑色をしている</p>
+                            <p class="content_white_magirn">皮にブルーム(白い粉)がついている</p>
+                            <p class="content_white_magirn">ハリがある</p>
                         </div>
                     </div>
                 </div>
                 <div class="introduction_div">
-                    <div id="strawberry_div">
+                    <div id="strawberry_div" class="fruits_div red">
                         <img src="./img/strawberry.jpg" class="introduction_img">
                         <div class="introduction_content">
-                            <h1>イチゴ</h1>
-                            <h2>効能</h2>
-                            <p>豊富なビタミンCには美容効果がある</p>
-                            <p>貧血予防になる葉酸を含む</p>
-                            <p>血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</p>
-                            <h2>良いイチゴの選び方</h2>
-                            <p>ヘタがピンとしている</p>
-                            <p>果実の先端まで赤い</p>
-                            <p>甘い香りがする</p>
+                            <h1 class="content_white_magirn">イチゴ</h1>
+                            <h2 class="content_white_magirn">効能</h2>
+                            <p class="content_white_magirn">豊富なビタミンCには美容効果がある</p>
+                            <p class="content_white_magirn">貧血予防になる葉酸を含む</p>
+                            <p class="content_white_magirn">血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</p>
+                            <h2 class="content_white_magirn">良いイチゴの選び方</h2>
+                            <p class="content_white_magirn">ヘタがピンとしている</p>
+                            <p class="content_white_magirn">果実の先端まで赤い</p>
+                            <p class="content_white_magirn">甘い香りがする</p>
                         </div>
                     </div>
                 </div>
@@ -153,13 +153,13 @@
         </div>
         <div id="button_div">
             <div class="button_space">
-                <div id="orange_button"></div>
+                <div id="orange_button" class="orange2"></div>
             </div>
             <div class="button_space">
-                <div id="grape_button"></div>
+                <div id="grape_button" class="purple"></div>
             </div>
             <div class="button_space">
-                <div id="strawberry_button"></div>
+                <div id="strawberry_button" class="red"></div>
             </div>
         </div>
         <div id="contacts">
@@ -169,7 +169,7 @@
                     <tr>
                         <th class="contact_th">お名前</th>
                         <td class="contact_td">
-                            <input type="text" id="name_text" name="name" maxlength="30" required>
+                            <input type="text" id="name_text" class="width_full small_area" name="name" maxlength="30" required>
                             <?php
                                 echo isset($flash['name']) ? '<p class="text_red">'.$flash['name'].'</p>' : null;
                             ?>
@@ -178,7 +178,7 @@
                     <tr>
                         <th class="contact_th">ご年齢</th>
                         <td class="contact_td">
-                            <select name="age" id="age_select" name="age" required>
+                            <select name="age" id="age_select" class="width_full small_area" name="age" required>
                                 <?php
                                 $age = [
                                     0 => '20歳未満',
@@ -202,7 +202,7 @@
                     <tr>
                         <th class="contact_th">性別</th>
                         <td class="contact_td">
-                            <input type="radio" name="gender" value="0" checked required>男性
+                            <input type="radio" name="gender" value="0" required>男性
                             <br>
                             <input type="radio" name="gender" value="1">女性
                             <?php
@@ -213,7 +213,7 @@
                     <tr>
                         <th class="contact_th">お問い合わせ内容</th>
                         <td class="contact_td">
-                            <textarea name="question" id="cof_textarea" cols="50" rows="3" maxlength="1000" required></textarea>
+                            <textarea name="question" id="cof_textarea" class="width_full" cols="50" rows="3" maxlength="1000" required></textarea>
                             <?php
                                 echo isset($flash['question']) ? '<p class="text_red">'.$flash['question'].'</p>' : null;
                             ?>
@@ -222,7 +222,7 @@
                     <tr>
                         <th class="contact_th request">ご要望</th>
                         <td class="contact_td eq_input">
-                            <textarea name="request" class="req_textarea" cols="50" rows="3" maxlength="1000" required></textarea>
+                            <textarea name="request" class="width_full" cols="50" rows="3" maxlength="1000"></textarea>
                             <?php
                                 echo isset($flash['request']) ? '<p class="text_red">'.$flash['request'].'</p>' : null;
                             ?>

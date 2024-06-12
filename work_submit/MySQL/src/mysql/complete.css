@@ -1,0 +1,16 @@
+html,
+body {
+    scroll-padding-top: 90px;
+}
+body {
+    font-family: serif;
+}
+.complete_text {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.back_top {
+    font-family: Meiryo;
+    text-decoration: underline;
+}

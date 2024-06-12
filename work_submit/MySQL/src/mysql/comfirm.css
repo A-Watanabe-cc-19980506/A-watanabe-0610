@@ -1,0 +1,72 @@
+body {
+    font-family: serif;
+}
+.contacts_form {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+th {
+    text-align: left;
+    vertical-align: top;
+    height: 80px;
+    background-color: #D5EAD8;
+    width: 30%;
+}
+
+td {
+    font-family: 'メイリオ', 'Meiryo', sans-serif;
+    width: 70%;
+    overflow-wrap : break-word;
+}
+#contacts_content {
+    text-align: center;
+    margin: 40px;
+}
+
+.public_div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.public_text {
+    display: inline;
+}
+
+#contacts_content_after {
+    text-align: center;
+    margin: 40px;
+    font-size: 25px;
+}
+
+#submit_div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#contacts_submit {
+    border: 1px solid #ccc;
+    margin: 0 5px;
+}
+
+#back {
+    border: 1px solid #ccc;
+}
+.text_red {
+    color: red;
+}

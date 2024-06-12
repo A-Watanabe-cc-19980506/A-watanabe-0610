@@ -43,12 +43,6 @@
         $_SESSION['flash']['question'] = '1000文字以内で入力してください。';
     }
 
-    if (empty($_POST['request'])) {
-        $_SESSION['flash']['request'] = 'この項目は必須です。';
-    } else if (mb_strlen($_POST['request']) > 1000) {
-        $_SESSION['flash']['request'] = '1000文字以内で入力してください。';
-    }
-
     if (isset($_SESSION['flash'])){
         header('Location:/mysql/index.php#contacts');
         exit();
@@ -64,7 +58,7 @@
     <head>
         <title>お問い合わせ-確認</title>
         <meta name="viewport" content="width=device-width,initial-scale=1.0" >
-        <link rel="stylesheet" href="lwf.css">
+        <link rel="stylesheet" href="comfirm.css">
     </head>
     <body>
     <form action="complete.php" method="post" id="contacts_form">
