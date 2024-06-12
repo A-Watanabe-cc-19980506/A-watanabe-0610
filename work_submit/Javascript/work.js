@@ -117,7 +117,7 @@ const handleScrollAnimation = () => {
                 animatedElements.add(element.selector);
             }
         });
-        if (animatedElements.added === 3) {
+        if (animatedElements.add === 3) {
 //アニメーションが3つの要素にすべて適用されたかの確認
             window.removeEventListener('scroll', handleScrollAnimation);
         }
