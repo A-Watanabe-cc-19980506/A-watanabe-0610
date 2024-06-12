@@ -1,5 +1,5 @@
 <?php
-    require_once ('dbConnect.php');
+    require_once ('db_connect.php');
 
     try {
         $dbh = db_connect();
@@ -40,7 +40,7 @@
         <title>お問い合わせ 一覧画面</title>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1.0" >
-        <link rel="stylesheet" href="lwf.css">
+        <link rel="stylesheet" href="question_list.css">
     </head>
     <body>
         <?php

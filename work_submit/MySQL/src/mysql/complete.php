@@ -17,7 +17,7 @@
     $display_fig = $_POST['display_fig'];
     $request = $_POST['request'];
 
-    require_once ('dbConnect.php');
+    require_once ('db_connect.php');
 
     if ($token != "" && $token == $session_token) {
         try {
@@ -47,7 +47,7 @@
     <head>
         <title>お問い合わせ-完了</title>
         <meta name="viewport" content="width=device-width,initial-scale=1.0" >
-        <link rel="stylesheet" href="lwf.css">
+        <link rel="stylesheet" href="complete.css">
     </head>
     <body>
         <h2 class="complete_text">お問い合わせいただき、誠にありがとうございました。</h2>

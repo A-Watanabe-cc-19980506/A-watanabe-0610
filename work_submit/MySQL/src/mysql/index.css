@@ -95,7 +95,7 @@ li {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin: 35px;
+    margin: 60px 35px;
     padding: 0 5%;
 }
 
@@ -122,7 +122,7 @@ li {
     animation-duration: 3s;
 }
 
-.orange {
+.orange1 {
     background-color: #ff7f50;
 }
 
@@ -168,27 +168,22 @@ h3 {
     height: 100%;
 }
 
-#orange_div,
-#grape_div,
-#strawberry_div {
+.fruits_div {
     display: flex;
     position: relative;
     width: auto;
     height: 100%;
 }
 
-#orange_div,
-#orange_button {
+.orange2 {
     background-color: orange;
 }
 
-#grape_div,
-#grape_button {
+.purple {
     background-color: blueviolet;
 }
 
-#strawberry_div,
-#strawberry_button {
+.red {
     background-color: rgb(202, 34, 34);
 }
 
@@ -217,17 +212,13 @@ h3 {
     flex-basis: 50%;
 }
 
-.introduction_content h1,
-.introduction_content h2,
-.introduction_content p {
+.content_white_magirn {
     color: white;
-    margin-left: 5%;
-    margin-right: 5%;
-    margin-top: 0;
+    margin: 1% 3%;
 }
 
 .introduction_content h1 {
-    font-size: 2.08vw;
+    font-size: 2.2vw;
     margin-top: 20px;
     text-align: center;
 }
@@ -237,7 +228,7 @@ h3 {
 }
 
 .introduction_content p {
-    font-size: 1.01vw;
+    font-size: 1.2vw;
 }
 
 #button_div {
@@ -312,26 +303,19 @@ td {
     width: 70%;
 }
 
-#name_input,
-#age_input {
-    vertical-align: top;
-}
-
-#name_text,
-#age_select,
-textarea {
+.width_full{
     width: 100%;
 }
 
-#name_text,
-#age_select {
+.small_area {
     height: 25px;
+    border: 1px solid #ccc;
+    margin-bottom: 30px;
 }
 
 textarea {
     height: 60px;
     border: 1px solid #ccc;
-
     resize: none;
 }
 
@@ -381,89 +365,6 @@ footer {
 
 #carecon {
     text-align: center;
-}
-
-.complete_text {
-    text-align: center;
-    margin-top: 80px;
-}
-
-.back_top {
-    font-family: Meiryo;
-    text-decoration: underline;
-}
-
-.text_red {
-    color: red;
-}
-
-.list {
-    width: 100%;
-    display: flex;
-    border-right: 1px solid silver;
-}
-
-.list_item {
-    width: 10%;
-    display: flex;
-    border-top: 1px solid silver;
-    border-left: 1px solid silver;
-    border-bottom: 1px solid silver;
-    height: auto;
-    min-height: 80px;
-}
-
-.list_head {
-    width: 30%;
-    border-right: 1px solid silver;
-    background-color: #D5EAD8;
-    padding: 10px;
-}
-
-.list_body {
-    width: 70%;
-    margin: auto;
-    padding: 10px;
-}
-
-.list_que {
-    width: 80%;
-    display: flex;
-    border-top: 1px solid silver;
-    border-left: 1px solid silver;
-    border-bottom: 1px solid silver;
-    height: auto;
-    min-height: 80px;
-}
-
-.list_que_head {
-    background-color: #D5EAD8;
-    width: 3%;
-    padding: 10px;
-    border-right: 1px solid silver;
-}
-
-.list_que_body {
-    width: 97%;
-    margin: auto;
-    vertical-align: middle;
-    padding: 10px;
-}
-
-.small_text {
-    font-size: 12px;
-}
-
-.back_main_div {
-    display: flex;
-}
-
-.back_main {
-    margin: 50px auto;
-}
-
-.font_Meiryo {
-    font-family: 'メイリオ', 'Meiryo', sans-serif;
 }
 
 /*ハンバーガーメニュー*/
@@ -620,9 +521,7 @@ footer {
         object-position: 0 50%;
     }
 
-    .introduction_content h1,
-    .introduction_content h2,
-    .introduction_content p {
+    .content_white_magirn {
         color: white;
         margin: 5%;
         text-shadow: 2px 2px 1px rgb(71, 71, 71);
