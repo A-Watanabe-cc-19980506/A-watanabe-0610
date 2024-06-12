@@ -4,8 +4,8 @@ window.addEventListener("scroll", function () {
   const elements = document.querySelectorAll(".fruit_life_scroll");
 
   if (elements.length === 0) return;
-//elm要素の一とサイズを取得　getBoundingClientRect
-//elmはelementsのなかの要素1つ1つを指している。
+  //elm要素の一とサイズを取得　getBoundingClientRect
+  //elmはelementsのなかの要素1つ1つを指している。
   elements.forEach(elm => {
     const rect = elm.getBoundingClientRect();
 
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
           // [index]これによって押されたボタンに対応した順番の要素を表示
           contents[index].style.display = 'flex';
-      });
+    });
   });
 });
 
@@ -50,40 +50,40 @@ document.addEventListener('DOMContentLoaded', function() {
   // ハンバーガーメニューがクリックされたときの処理
   hamburger.addEventListener('click', function() {
       // activeというクラス名が変数の中の要素にあれば削除しなければ追加
-      spMenu.classList.toggle('active');
+    spMenu.classList.toggle('active');
       // mask要素がdisplay:blockと厳密に等しければdisplay:none;に
       //要するにハンバーガーメニューをクリックしたらnone状態のマスクをblockにして表示させる
-      mask.style.display = (mask.style.display === 'block' ? 'none' : 'block');
+    mask.style.display = (mask.style.display === 'block' ? 'none' : 'block');
       //for Eachループ構文、ハンバーガーメニューがクリックされた時に
       //全てのbarにdisplay:blockか問い（表示されているか）表示されていれば消し、消されていれば表示する
-      bars.forEach(bar => {
-          bar.style.display = (bar.style.display === 'none' ? 'block' : 'none');
-      });
+    bars.forEach(bar => {
+        bar.style.display = (bar.style.display === 'none' ? 'block' : 'none');
+    });
   });
 
   // メニュー項目がクリックされたときの処理
   menuItems.forEach(item => {
-      item.addEventListener('click', function() {
-          // メニュー部分とマスクを非表示にする
-          spMenu.classList.remove('active');
-          mask.style.display = 'none';
-          bars.forEach(bar => {
-              bar.style.display = 'block';
-          });
+    item.addEventListener('click', function() {
+      // メニュー部分とマスクを非表示にする
+      spMenu.classList.remove('active');
+      mask.style.display = 'none';
+      bars.forEach(bar => {
+        bar.style.display = 'block';
       });
+    });
   });
 
   // マスクがクリックされたときの処理
   mask.addEventListener('click', function() {
     //マスクの部分がクリックされた際にactiveというクラスを削除する
     //要するにマスクの部分を消す
-      spMenu.classList.remove('active');
+    spMenu.classList.remove('active');
     //thisはmuskを指す
-      this.style.display = 'none';
+    this.style.display = 'none';
     //下のコードでnoneにしたbarをblockにして再表示
-      bars.forEach(bar => {
-          bar.style.display = 'block';
-      });
+    bars.forEach(bar => {
+      bar.style.display = 'block';
+    });
   });
 });
 
