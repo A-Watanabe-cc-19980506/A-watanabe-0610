@@ -301,6 +301,12 @@ td {
 
 .contact_td {
     width: 70%;
+    vertical-align: top;
+}
+
+.text_red{
+    color: red;
+    margin: 0;
 }
 
 .width_full{
@@ -310,7 +316,6 @@ td {
 .small_area {
     height: 25px;
     border: 1px solid #ccc;
-    margin-bottom: 30px;
 }
 
 textarea {

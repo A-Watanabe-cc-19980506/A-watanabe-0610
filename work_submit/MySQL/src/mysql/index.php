@@ -169,34 +169,39 @@
                     <tr>
                         <th class="contact_th">お名前</th>
                         <td class="contact_td">
-                            <input type="text" id="name_text" class="width_full small_area" name="name" maxlength="30" required>
-                            <?php
-                                echo isset($flash['name']) ? '<p class="text_red">'.$flash['name'].'</p>' : null;
-                            ?>
+                            <input type="text" class="width_full small_area" name="name" maxlength="30" required>
+                            <?php if(isset($flash['name'])) :?>
+                                <p class="text_red">
+                                    <?php echo $flash['name'] ?>
+                                </p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr>
                         <th class="contact_th">ご年齢</th>
                         <td class="contact_td">
-                            <select name="age" id="age_select" class="width_full small_area" name="age" required>
+                            <select name="age" class="width_full small_area" name="age" required>
                                 <?php
                                 $age = [
-                                    0 => '20歳未満',
-                                    1 => '20～29歳',
-                                    2 => '30～39歳',
-                                    3 => '40～49歳',
-                                    4 => '50～59歳',
-                                    5 => '60～69歳',
-                                    6 => '70歳以上',
+                                    1 => '20歳未満',
+                                    2 => '20～29歳',
+                                    3 => '30～39歳',
+                                    4 => '40～49歳',
+                                    5 => '50～59歳',
+                                    6 => '60～69歳',
+                                    7 => '70歳以上'
                                 ];
-                                foreach ($age as $key => $value) {
-                                    echo '<option value=',$key,'>',$value,'</option>';
-                                }
-                                ?>
+                                foreach ($age as $key => $value) : ?>
+                                <option value=<?php echo "$key" ?>>
+                                    <?php echo $value ?>
+                                </option>
+                                <?php endforeach; ?>
                             </select>
-                        <?php
-                            echo isset($flash['age']) ? '<p class="text_red">'.$flash['age'].'</p>' : null;
-                        ?>
+                            <?php if(isset($flash['age'])) :?>
+                                <p class="text_red">
+                                    <?php echo $flash['age'] ?>
+                                </p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr>
@@ -205,31 +210,38 @@
                             <input type="radio" name="gender" value="0" required>男性
                             <br>
                             <input type="radio" name="gender" value="1">女性
-                            <?php
-                                echo isset($flash['gender']) ? '<br><p class="text_red">'.$flash['gender'].'</p>' : null;
-                            ?>
+                            <?php if(isset($flash['gender'])) :?>
+                                <p class="text_red">
+                                    <?php echo $flash['gender'] ?>
+                                </p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr>
                         <th class="contact_th">お問い合わせ内容</th>
                         <td class="contact_td">
-                            <textarea name="question" id="cof_textarea" class="width_full" cols="50" rows="3" maxlength="1000" required></textarea>
-                            <?php
-                                echo isset($flash['question']) ? '<p class="text_red">'.$flash['question'].'</p>' : null;
-                            ?>
+                            <textarea name="question" class="width_full" maxlength="1000" required></textarea>
+                            <?php if(isset($flash['question'])) :?>
+                                <p class="text_red">
+                                    <?php echo $flash['question'] ?>
+                                </p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr>
                         <th class="contact_th request">ご要望</th>
                         <td class="contact_td eq_input">
-                            <textarea name="request" class="width_full" cols="50" rows="3" maxlength="1000"></textarea>
-                            <?php
-                                echo isset($flash['request']) ? '<p class="text_red">'.$flash['request'].'</p>' : null;
-                            ?>
+                            <textarea name="request" class="width_full" maxlength="1000"></textarea>
+                            <?php if(isset($flash['request'])) :?>
+                                <p class="text_red">
+                                    <?php echo $flash['request'] ?>
+                                </p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 </table>
                 <div class="public_div">
+                    <input type="hidden" name="checkbox" value="0">
                     <input class="checkbox" type="checkbox" name="display_fig" value="1">
                     <p class="public_text">問い合わせ内容を公開する</p>
                 </div>                                

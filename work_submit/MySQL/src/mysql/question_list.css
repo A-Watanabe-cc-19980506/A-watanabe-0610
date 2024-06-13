@@ -33,6 +33,7 @@ body {
     width: 70%;
     margin: auto;
     padding: 10px;
+    text-align: center;
 }
 
 .list_que {
@@ -58,10 +59,6 @@ body {
     vertical-align: middle;
     padding: 10px;
     word-break: break-all;
-}
-
-.small_text {
-    font-size: 12px;
 }
 
 .back_main_div {

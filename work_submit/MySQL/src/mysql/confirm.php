@@ -5,13 +5,13 @@
     }
 
     $age = [
-        0 => '20歳未満',
-        1 => '20～29歳',
-        2 => '30～39歳',
-        3 => '40～49歳',
-        4 => '50～59歳',
-        5 => '60～69歳',
-        6 => '70歳以上'
+        1 => '20歳未満',
+        2 => '20～29歳',
+        3 => '30～39歳',
+        4 => '40～49歳',
+        5 => '50～59歳',
+        6 => '60～69歳',
+        7 => '70歳以上'
     ];
     $age_sent = $age[$_POST['age']];
 
@@ -22,34 +22,34 @@
     $gender_sent = $gender[$_POST['gender']];
 
     if (empty($_POST['name'])) {
-        $_SESSION['flash']['name'] = 'この項目は必須です。';
+        $_SESSION['flash']['name'] = 'お名前は必ず入力してください。';
     } else if (mb_strlen($_POST['name']) > 30) {
-        $_SESSION['flash']['name'] = '30文字以内で入力してください。';
+        $_SESSION['flash']['name'] = 'お名前は30文字以内で入力してください。';
     }
         
     if (is_null($_POST['age'])) {
-        $_SESSION['flash']['age'] = 'この項目は必須です。';
+        $_SESSION['flash']['age'] = 'ご年齢は必ず入力してください。';
     } else if (!in_array($age_sent,$age)) {
-        $_SESSION['flash']['age'] = '値が不正です。';
+        $_SESSION['flash']['age'] = '正しいご年齢を選択してください。';
     }
     
     if (is_null($_POST['gender'])) {
-        $_SESSION['flash']['gender'] = 'この項目は必須です。';
+        $_SESSION['flash']['gender'] = '性別は必ず入力してください。';
     }
     
     if (empty($_POST['question'])) {
-        $_SESSION['flash']['question'] = 'この項目は必須です。';
+        $_SESSION['flash']['question'] = 'お問い合わせ内容は必ず入力してください。';
     } else if (mb_strlen($_POST['question']) > 1000) {
-        $_SESSION['flash']['question'] = '1000文字以内で入力してください。';
+        $_SESSION['flash']['question'] = 'お問い合わせ内容は1000文字以内で入力してください。';
+    }
+
+    if (mb_strlen($_POST['request']) > 1000) {
+        $_SESSION['flash']['request'] = 'ご要望は1000文字以内で入力してください。';
     }
 
     if (isset($_SESSION['flash'])){
         header('Location:/mysql/index.php#contacts');
         exit();
-    }
-    
-    if (!isset($_POST['display_fig'])){
-        $_POST['display_fig'] = '0';
     }
 
 ?>
@@ -112,13 +112,11 @@
                 </table>
                 <div class="public_div">
                 <input type="hidden" name="display_fig" value=<?php echo $_POST['display_fig'] ?>>
-                    <?php
-                        if ($_POST['display_fig'] == '1') {
-                            echo '<p class="text_red public_text">問い合わせを公開する</p>';
-                        } else {
-                            echo '<p class="public_text">問い合わせを公開しない</p>';
-                        }
-                    ?>
+                    <?php if ($_POST['display_fig'] == '1') : ?>
+                        <p class="text_red public_text">問い合わせを公開する</p>
+                        <?php else: ?>
+                        <p class="public_text">問い合わせを公開しない</p>    
+                    <?php endif ?>
                 </div>
                 <p id="contacts_content_after">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <input type="hidden" name="token" value=<?php echo $_POST['token'] ?>>

@@ -6,7 +6,7 @@
 
         $dbh->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 
-        $sql = "SELECT id, age, gender, question  from contact_info WHERE display_fig = 1;";
+        $sql = "SELECT id, age, gender, question  FROM contact_info WHERE display_fig = 1 ORDER BY id DESC;";
 
         $stmt = $dbh->prepare($sql);
         
@@ -43,27 +43,31 @@
         <link rel="stylesheet" href="question_list.css">
     </head>
     <body>
-        <?php
-                foreach ($stmt as $record) {
-                    echo '<p class="font_Meiryo">No.'.$record['id'].'</p>';
-                    echo '<div class="list">
-                            <div class="list_item">
-                                <div class="list_head">
-                                    <div class="list_content "><strong>年齢</strong></div>
-                                </div>
-                                <div class="list_body small_text font_Meiryo">'.$age[$record['age']].'</div>
-                            </div>
-                            <div class="list_item">
-                                <div class="list_head"><strong>性別</strong></div>
-                                <div class="list_body font_Meiryo">'.$gender[$record['gender']].'</div>
-                            </div>
-                            <div class="list_que">
-                                <div class="list_que_head"><strong>質問</strong></div>
-                                <div class="font_Meiryo list_que_body">'.$record['question'].'</div>
-                            </div>
-                        </div>';
-                  }
-        ?>
+        <?php foreach ($stmt as $record) : ?>
+            <p class="font_Meiryo">No.<?php echo $record['id'] ?></p>
+            <div class="list">
+                <div class="list_item">
+                    <div class="list_head">
+                        <div class="list_content "><strong>年齢</strong></div>
+                    </div>
+                    <div class="list_body font_Meiryo">
+                        <?php  echo $age[$record['age']] ?>
+                    </div>
+                </div>
+                <div class="list_item">
+                    <div class="list_head"><strong>性別</strong></div>
+                    <div class="list_body font_Meiryo">
+                        <?php echo $gender[$record['gender']] ?>
+                    </div>
+                </div>
+                <div class="list_que">
+                    <div class="list_que_head"><strong>質問</strong></div>
+                    <div class="font_Meiryo list_que_body">
+                        <?php echo $record['question'] ?>
+                    </div>
+                </div>
+            </div>';
+        <?php endforeach; ?>
         <div class="back_main_div">
             <a class="back_main font_Meiryo" href="index.php">メインページに戻る</a>
         </div>
