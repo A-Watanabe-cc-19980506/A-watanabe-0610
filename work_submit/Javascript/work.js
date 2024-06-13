@@ -90,17 +90,10 @@ const handleScrollAnimation = () => {
 //現在のスクロール位置の取得
     if (scrollY >= triggerScrollPosition) {
 //現在のスクロール位置が、トリガーの位置に達したかの確認
-        const elements = [
-            { selector: '.box_text_health', added: false },
-            { selector: '.box_text_beauty', added: false },
-            { selector: '.box_text_gift', added: false }
-        ];
-//アニメーションを適用する要素のリスト
-        elements.forEach(element => {
-//リスト内の要素に対してループ処理
-            const el = document.querySelector(element.selector);
+        ['.box_text_health', '.box_text_beauty', '.box_text_gift'].forEach(selector => {
+            const el = document.querySelector(selector);
 //指定されたセレクタと一致する要素を取得
-            if (el && !animatedElements.has(element.selector)) {
+            if (el && !animatedElements.has(selector)) {
 //要素が存在し、まだアニメーションが適用されていない要素の処理を実行
                 el.animate(
 //要素に対してのアニメーションの適用
@@ -114,10 +107,10 @@ const handleScrollAnimation = () => {
                     }
                 );
 //0~1に3000ミリ秒かけて現れる
-                animatedElements.add(element.selector);
+                animatedElements.add(selector);
             }
         });
-        if (animatedElements.add === 3) {
+        if (animatedElements.size === 3) {
 //アニメーションが3つの要素にすべて適用されたかの確認
             window.removeEventListener('scroll', handleScrollAnimation);
         }
