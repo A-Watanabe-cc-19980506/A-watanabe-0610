@@ -1,17 +1,17 @@
 //グローバルメニューのリンクをクリックした後の処理
-let nav = document.querySelector('#navArea');
-let icon = document.querySelector('.icon');
-let mask = document.querySelector('#mask');
+const nav = document.querySelector('#nav-area');
+const icon = document.querySelector('.icon');
+const mask = document.querySelector('#mask');
 
-const link =document.getElementsByClassName('gnav_item');
-const links =Array.from(link);
+const link = document.getElementsByClassName('gnav-item');
+const links = Array.from(link);
 
-icon.onclick = () => {
+icon.onclick = function() {
     nav.classList.toggle('active');
     mask.classList.toggle('active');
 };
 
-mask.onclick = () => {
+mask.onclick = function() {
     nav.classList.toggle('active');
     mask.classList.toggle('active');
 }
@@ -29,9 +29,19 @@ links.forEach(function(target){
 const getWindowHeight = window.scrollY;
 const text_area = document.getElementsByClassName('text-area')
 
-window.addEventListener('scroll',() => {
+window.addEventListener('load',function() {
     const getWindowHeight = window.scrollY;
-    if(250 <= getWindowHeight && getWindowHeight < 290) {
+    if(110 <= getWindowHeight && getWindowHeight < 600) {
+            Array.prototype.forEach.call(text_area,function (text_area) {
+                text_area.classList.add("active");
+            });
+    }
+    else {;}
+});
+
+window.addEventListener('scroll',function() {
+    const getWindowHeight = window.scrollY;
+    if(110 <= getWindowHeight && getWindowHeight < 600) {
             Array.prototype.forEach.call(text_area,function (text_area) {
                 text_area.classList.add("active");
             });
