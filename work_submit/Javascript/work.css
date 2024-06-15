@@ -120,6 +120,9 @@ header {
         margin-bottom: 3rem;
     }
 }
+.text-area {
+    opacity: 0;
+}
 .text-area.active {
     width: 85%;
     margin: auto;
