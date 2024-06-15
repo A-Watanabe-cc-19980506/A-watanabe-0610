@@ -3,31 +3,28 @@ const nav = document.querySelector('#nav-area');
 const icon = document.querySelector('.icon');
 const mask = document.querySelector('#mask');
 
-const link = document.getElementsByClassName('gnav-item');
-const links = Array.from(link);
-
-icon.onclick = function() {
+function active_nav (){
     nav.classList.toggle('active');
     mask.classList.toggle('active');
 };
-
-mask.onclick = function() {
-    nav.classList.toggle('active');
-    mask.classList.toggle('active');
-}
-
 function remove (){
     nav.classList.remove('active');
     mask.classList.remove('active');
-}
+};
+icon.addEventListener('click',active_nav,false)
+mask.addEventListener('click',active_nav,false)
+
+const link = document.getElementsByClassName('gnav-item');
+const links = Array.from(link);
+
 links.forEach(function(target){
     target.addEventListener('click',remove,false)
 });
 
 //スクロールして表示を切り替える部分
 
-const getWindowHeight = window.scrollY;
-const text_area = document.getElementsByClassName('text-area')
+const getWindowHeight = window.scrollY; //スクロールする度にウィンドウの高さを取得し、その高さの応じて”果物のある生活”の説明文の表示を切り替える//
+const text_area = document.getElementsByClassName('text-area');
 
 window.addEventListener('load',function() {
     const getWindowHeight = window.scrollY;
@@ -36,7 +33,6 @@ window.addEventListener('load',function() {
                 text_area.classList.add("active");
             });
     }
-    else {;}
 });
 
 window.addEventListener('scroll',function() {
@@ -46,7 +42,6 @@ window.addEventListener('scroll',function() {
                 text_area.classList.add("active");
             });
     }
-    else {;}
 });
 
 //ボタンで切り替える部分
@@ -63,19 +58,19 @@ function reset() {
 orange_content.classList.remove("active");
 grape_content.classList.remove("active");
 strawberry_content.classList.remove("active");
-}
+};
 
 function orange (){
-    orange_content.classList.add('active')
-}
+    orange_content.classList.add('active');
+};
 
 function grape (){
-    grape_content.classList.add('active')
-}
+    grape_content.classList.add('active');
+};
 
 function strawberry (){
-    strawberry_content.classList.add('active')
-}
+    strawberry_content.classList.add('active');
+};
 
 orange_button.addEventListener("click",reset,false); 
 orange_button.addEventListener("click",orange,false);

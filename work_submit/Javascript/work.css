@@ -1,6 +1,6 @@
 html {
-    height: 100%;
     scroll-padding-top: 18%;
+    padding-top: 1%;
 }
 
 /*ヘッダー*/
@@ -52,7 +52,7 @@ header {
 }
 .main img {
     max-width: 100%;
-    height: auto;
+    height: 36vw;
     opacity: 80%;
 }
 .main-text {
@@ -77,6 +77,12 @@ header {
     }
 }
 /*果物のある生活*/
+.life {
+    width: 100%;
+    margin: 50px auto;
+    position: relative;
+    font-family: serif;
+}
 .life-inner {
     margin-bottom: 6rem;
     text-align: center;
@@ -95,18 +101,6 @@ header {
     border: 3px solid silver;
     border-radius: 8%;
 }
-.text-area {
-    width: 85%;
-}
-
-.life {
-    width: 100%;
-    margin: 50px auto;
-    position: relative;
-    font-family: serif;
-}
-
-
 @media screen and (max-width: 1024px) {
     .life-inner {
         margin-top: -1rem;
@@ -126,9 +120,6 @@ header {
         margin-bottom: 3rem;
     }
 }
-.text-area {
-    opacity: 0;
-}
 .text-area.active {
     width: 85%;
     margin: auto;
@@ -145,34 +136,11 @@ header {
         opacity: 1;
     }
 }
-.health-logo {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    line-height: 100px;
-    margin-left:50%;
-    transform: translate(-50%,0%);
-    background-color: #ff7f50;
-    font-weight: bold;
+.subtitle {
     text-align: center;
-    opacity: 1;
-    animation-name: health-logo;
-    animation-duration: 1s;
 }
-.beauty-logo {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    line-height: 100px;
-    margin-left:50%;
-    transform: translate(-50%,0%);
-    background-color: #e0c0c0;
-    font-weight: bold;
-    text-align: center;
-    opacity: 1;
-    animation-name: beauty-logo;
-    animation-duration: 3s;
-}
+.health-logo,
+.beauty-logo,
 .present-logo {
     width: 100px;
     height: 100px;
@@ -180,10 +148,22 @@ header {
     line-height: 100px;
     margin-left:50%;
     transform: translate(-50%,0%);
-    background-color: #D5EAD8;
     font-weight: bold;
     text-align: center;
     opacity: 1;
+}
+.health-logo {
+    background-color: #ff7f50;
+    animation-name: health-logo;
+    animation-duration: 1s;
+}
+.beauty-logo {
+    background-color: #e0c0c0;
+    animation-name: beauty-logo;
+    animation-duration: 3s;
+}
+.present-logo {
+    background-color: #D5EAD8;
     animation-name: present-logo;
     animation-duration: 5s;
 }
@@ -210,11 +190,6 @@ header {
     100%{
         opacity: 1;
     }
-}
-.health-subtitle,
-.beauty-subtitle,
-.present-subtitle {
-    text-align: center;
 }
 
 /*果物紹介*/
@@ -255,20 +230,20 @@ header {
     padding-bottom: 10px;
     overflow-wrap: normal;
 }
-.orange-text {
-    flex: 1;
-    background-color: orange;
-    color: white;
-}
-.grape-text {
-    flex: 1;
-    background-color: #ba55d3;
-    color: white;
-}
+.orange-text,
+.grape-text,
 .strawberry-text {
     flex: 1;
-    background-color: #dc143c;
     color: white;
+}
+.orange-text {
+    background-color: orange;
+}
+.grape-text {
+    background-color: #ba55d3;
+}
+.strawberry-text {
+    background-color: #dc143c;
 }
 #orange-content,
 #grape-content, 
@@ -306,13 +281,13 @@ header {
     width: 40px;
     height: 40px;
 }
-.orange {
+.change-orange {
     background-color: orange;
 }
-.grape {
+.change-grape {
     background-color: #ba55d3;
 }
-.strawberry {
+.change-strawberry {
     background-color: #dc143c;
 }
 
@@ -346,10 +321,7 @@ header {
 }
 .box {
     vertical-align: top;
-    height: 13vh;
-}
-.contact-body {
-  width: 70%;
+    height: 11.5vh;
 }
 .form-text {
     height: 30px;
@@ -380,8 +352,10 @@ header {
     text-align: center;
 }
 .contact-check {
-    width: 90%;
+    width:85%;
     margin: auto;
+    font-family: serif;
+    text-align: center;
 }
 .trans-button {
     margin-top: 7px;
@@ -396,7 +370,6 @@ header {
     height: 58px;
     border-top: 1px solid silver;
 }
-.contact-check,
 .copyright {
     font-family: serif;
     text-align: center;
