@@ -3,7 +3,8 @@
 
 
     if (count($_POST) === 0) {
-        header('Location:/mysql/index.php#contacts');
+        header('Location:/mysql/index.php');
+        exit();
     }
 
     $token = isset($_POST['token']) ? $_POST['token'] : "";

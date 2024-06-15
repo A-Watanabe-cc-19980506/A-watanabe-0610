@@ -1,7 +1,8 @@
 <?php
     session_start();
     if (count($_POST) === 0) {
-        header('Location:/mysql/index.php#contacts');
+        header('Location:/mysql/index.php');
+        exit();
     }
 
     $age = [

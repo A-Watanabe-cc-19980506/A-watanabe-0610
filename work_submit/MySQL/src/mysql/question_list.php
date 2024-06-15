@@ -66,7 +66,7 @@
                         <?php echo $record['question'] ?>
                     </div>
                 </div>
-            </div>';
+            </div>
         <?php endforeach; ?>
         <div class="back_main_div">
             <a class="back_main font_Meiryo" href="index.php">メインページに戻る</a>
