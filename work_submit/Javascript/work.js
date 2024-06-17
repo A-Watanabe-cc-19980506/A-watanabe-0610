@@ -12,7 +12,6 @@ window.addEventListener("scroll", function () {
     // 要素が画面内に完全に表示されているか
     if (rect.top >= 0 && rect.bottom <= window.innerHeight || elm.dataset.displayed === "true") {
       elm.style.opacity = "1";
-      elm.style.zIndex = "1";
       // 要素が表示されたことをマーク
       //htmlのdata-displayed="false"をtrueに
       elm.dataset.displayed = "true";
@@ -37,10 +36,9 @@ document.addEventListener('DOMContentLoaded', function() {
           contents[index].style.display = 'flex';
     });
   });
-});
 
 //ここからハンバーガーメニューのコード
-document.addEventListener('DOMContentLoaded', function() {
+
   const hamburger = document.querySelector('.hamburger-menu');
   const bars = document.querySelectorAll('.hamburger-menu .bar');
   const spMenu = document.querySelector('.sp_navi_wrap');
@@ -59,8 +57,7 @@ document.addEventListener('DOMContentLoaded', function() {
     bars.forEach(bar => {
         bar.style.display = (bar.style.display === 'none' ? 'block' : 'none');
     });
-  });
-
+ 
   // メニュー項目がクリックされたときの処理
   menuItems.forEach(item => {
     item.addEventListener('click', function() {
@@ -83,9 +80,11 @@ document.addEventListener('DOMContentLoaded', function() {
     //下のコードでnoneにしたbarをblockにして再表示
     bars.forEach(bar => {
       bar.style.display = 'block';
+      });
     });
   });
 });
+
 
 
 
