@@ -1,0 +1,8 @@
+.red_text{
+    color:red;
+}
+#target_div{
+    height: 50px;
+    width: 50%;
+    background-color: lightblue;
+}

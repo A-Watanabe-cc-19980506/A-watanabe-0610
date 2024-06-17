@@ -1,0 +1,73 @@
+body{
+    font-family: serif;
+}
+
+/*Header*/
+#header{
+    width: 100%;
+    height: 10%;
+    top: 0;
+    position: fixed; /*常にトップに固定*/
+    background-color: #F0F8FF;
+    z-index: 500; /*要素の重なりの優先順位*/
+}
+.header_name{
+    height: 100%; /*親要素(#haeder)の100％の高さ*/
+    display: flex; /*直下の要素を横並びにする*/
+    float: left; /*要素を左側に固定（要素同士を横並びにできる）*/
+    align-items: center; /*上下中央(justify-content: center; 左右中央)*/
+    p{
+        font-weight: bold;
+        font-size: 1.5vw; /*ウィンドウサイズの横幅に合わせて可動(vw:ViewportWidth)*/
+    }
+}
+
+.menu{
+    ul{
+        list-style: none;
+        display: flex; /*直下の要素を横並びにする（メニュー項目を横並び）*/
+        float: right;
+        height: 73px;
+        line-height: 81px;
+        margin: 0;
+    }
+    li{
+        display: inline; /*要素が平べったく横に並んでいく*/
+        margin-right: 35px; /*右側にマージンを追加*/
+    }
+    a{ /*アンカー要素の装飾を消す操作*/
+        text-decoration: none; /*下線と押下後の赤字設定を消す*/
+        color: black; /*親要素の設定を継承=黒字に戻す*/
+        font-family: serif;
+        font-size: 1.1vw;
+    }
+}
+
+/*TOP*/
+.top{
+    width: 100%;
+    height: 38vw;
+    opacity: 80%; /*不透明度を設定する*/
+    background-image: url(https://work.code-strategy.app/img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative; /*相対配置*/
+    background-color: pink;
+}
+@media screen and (max-width: 1024px){ /*1024px(デスクトップサイズ)までのスタイル設定*/
+    .top{
+        background-size: 100%;
+    }
+}
+
+.top_text{
+    position: absolute; /*絶対配置*/
+    top: 50%;
+    left: 50%; /*親要素のrelativeに対して上から半分、左から半分*/
+    transform: translate(-50%, -50%); /*top,leftのみだと中心からズレるから50%戻す*/
+    p{
+        font-weight: bold;
+        font-size: 6vw;
+        color: #ffff;
+    }
+}
