@@ -10,7 +10,7 @@
                 <div>
                     <p class="company_name"><b>株式会社LWF</b></p>
                 </div>
-                <nav class="pc_header_position">
+                <nav class="pc_nav_position">
                     <ul class="pc_link_collection">
                         <li class="pc_link"><a href="#life_link" class="pc_link_design">果物のある生活</a></li>
                         <li class="pc_link"><a href="#introduction_link" class="pc_link_design">果物紹介</a></li>
@@ -23,7 +23,7 @@
                 <span class="hamburger_line"></span>
                 <span class="hamburger_line"></span>
             </div>
-            <nav class="mobile_header_position">
+            <nav class="mobile_nav_position">
                 <ul class="mobile_link_collection">
                     <li class="mobile_link"><a href="#life_link" class="mobile_link_design">果物のある生活</a></li>
                     <li class="mobile_link"><a href="#introduction_link" class="mobile_link_design">果物紹介</a></li>
@@ -40,7 +40,7 @@
             <h2 id="life_link" class="subtitle">果物のある生活</h2>
             <div class="life">
                 <div class="box_design">
-                    <div class="title_bg bg_color_health">
+                    <div class="box_title_circle circle_color_health">
                         <h2 class="box_title box_title_health">健康</h2>
                     </div>
                     <h3>健康的な生活の助けに</h3>
@@ -51,8 +51,8 @@
                         <p>認知機能を向上させる<b>プラム、</b>がんを抑える<b>柑橘類、</b>胃腸の不快感を和らげる<b>キウイ</b>など挙げればきりがないほどです。</p>
                     </div>
                 </div>
-                <div class="box_design box_design_center">
-                    <div class="title_bg bg_color_beauty">
+                <div class="box_design box_margin_center">
+                    <div class="box_title_circle circle_color_beauty">
                         <h2 class="box_title box_title_beauty">美容</h2>
                     </div>
                     <h3>内側からキレイに</h3>
@@ -65,7 +65,7 @@
                     </div>
                 </div>
                 <div class="box_design">
-                    <div class="title_bg bg_color_gift">
+                    <div class="box_title_circle circle_color_gift">
                         <h2 class="box_title box_title_gift">贈品</h2>
                     </div>
                     <h3>友達から大切な人まで</h3>
@@ -80,11 +80,11 @@
             </div>
             <h2 id="introduction_link" class="subtitle">果物紹介</h2>
             <div class="introduction">
-                <div id="introduction_orange" class="introduction_orange introduction_fruit select_button_effect active">
+                <div id="button_orange" class="introduction_orange introduction_fruit select_button_effect active">
                     <div class="introduction_photo">
                         <img src="img\orange.jpg" class="introduction_photo_size">
                     </div>
-                    <div class="introduction_bg_design introduction_bg_orange">
+                    <div class="introduction_bg_design introduction_font_design introduction_bg_orange">
                         <h3 class="introduction_title">オレンジ</h3>
                         <h4 class="introduction_subtitle">効能</h4>
                         <ul class="introduction_text">
@@ -100,11 +100,11 @@
                         </ul>
                     </div>
                 </div>
-                <div id="introduction_grape" class="introduction_grape introduction_fruit select_button_effect">
+                <div id="button_grape" class="introduction_grape introduction_fruit select_button_effect">
                     <div class="introduction_photo">
                         <img src="img\grape.jpg" class="introduction_photo_size">
                     </div>
-                    <div class="introduction_bg_design introduction_bg_grape">
+                    <div class="introduction_bg_design introduction_font_design introduction_bg_grape">
                         <h3 class="introduction_title">ブドウ</h3>
                         <h4 class="introduction_subtitle">効能</h4>
                         <ul class="introduction_text">
@@ -120,11 +120,11 @@
                         </ul>
                     </div>
                 </div>
-                <div id="introduction_strawberry" class="introduction_strawberry introduction_fruit select_button_effect">
+                <div id="button_strawberry" class="introduction_strawberry introduction_fruit select_button_effect">
                     <div class="introduction_photo">
                         <img src="img\strawberry.jpg" class="introduction_photo_size">
                     </div>
-                    <div class="introduction_bg_design introduction_bg_strawberry">
+                    <div class="introduction_bg_design introduction_font_design introduction_bg_strawberry">
                         <h3 class="introduction_title">イチゴ</h3>
                         <h4 class="introduction_subtitle">効能</h4>
                         <ul class="introduction_text">
@@ -142,14 +142,14 @@
                 </div>
             </div>
             <div class="select_area">
-                <div class="select_button_position">
-                    <div class="select_button_design select_button_design_orange" data_target="introduction_orange"></div>
+                <div class="select_button_cover">
+                    <div class="select_button_design select_button_design_orange" data_target="button_orange"></div>
                 </div>
-                <div class="select_button_position">
-                    <div class="select_button_design select_button_design_grape" data_target="introduction_grape"></div>
+                <div class="select_button_cover">
+                    <div class="select_button_design select_button_design_grape" data_target="button_grape"></div>
                 </div>
-                <div class="select_button_position">
-                    <div class="select_button_design select_button_design_strawberry" data_target="introduction_strawberry"></div>
+                <div class="select_button_cover">
+                    <div class="select_button_design select_button_design_strawberry" data_target="button_strawberry"></div>
                 </div>
             </div>
             <h2 id="inquiry_link" class="subtitle">お問い合わせ</h2>
@@ -157,15 +157,15 @@
                 <div class="inquiry_box">
                     <table class="inquiry_table">
                         <tr>
-                            <th class="inquiry_head inquiry_body"><label>お名前</label></th>
-                            <td class="inquiry_body"><input type="text" class="text_range">
+                            <th class="inquiry_head inquiry_table_design"><label>お名前</label></th>
+                            <td class="inquiry_table_design"><input type="text" class="text_range">
                                 <br>
                                 <p class="inquiry_name">例)山田 太郎</p>
                             </td>
                         </tr>
                         <tr>
-                            <th class="inquiry_head inquiry_body"><label>ご年齢</label></th>
-                            <td class="inquiry_body">
+                            <th class="inquiry_head inquiry_table_design"><label>ご年齢</label></th>
+                            <td class="inquiry_table_design">
                                 <select class="text_range">
                                     <option>20歳未満</option>
                                     <option>20~29歳</option>
@@ -178,22 +178,22 @@
                             </td>
                         </tr>
                         <tr>
-                            <th class="inquiry_head inquiry_body"><label>性別</label></th>
-                            <td class="inquiry_body">
-                                <input type="radio" id="man" name="sex">
+                            <th class="inquiry_head inquiry_table_design"><label>性別</label></th>
+                            <td class="inquiry_table_design">
+                                <input type="radio" name="sex">
                                 <label>男性</label><br>
-                                <input type="radio" id="woman" name="sex">
+                                <input type="radio" name="sex">
                                 <label>女性</label>
                             </td>
                         </tr>
                         <tr>
-                            <th class="inquiry_head inquiry_body"><label>お問い合わせ内容</label></th>
-                            <td class="inquiry_body text_range"><textarea rows="4" class="text_range text_range_textarea"></textarea></td>
+                            <th class="inquiry_head inquiry_table_design"><label>お問い合わせ内容</label></th>
+                            <td class="inquiry_table_design text_range"><textarea rows="4" class="text_range text_range_textarea"></textarea></td>
                         </tr>
                     </table>
                     <p class="inquiry_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                     <div class="inquiry_button">
-                        <button type="submit" class="inquiry_button_design">送信</button> 
+                        <button type="submit" class="inquiry_button_line">送信</button> 
                     </div>
                 </div>
             </div>       

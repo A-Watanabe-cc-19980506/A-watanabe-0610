@@ -1,30 +1,15 @@
 // ハンバーガーメニュー
-document.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('load', () => {
     const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.mobile_header_position');
+    const navLinks = document.querySelector('.mobile_nav_position');
     const overlay = document.querySelector('.overlay');
     const toggleMenu = () => {
         navLinks.classList.toggle('active');
         overlay.classList.toggle('active');
     };
     hamburger.addEventListener('click', toggleMenu);
-    navLinks.addEventListener('click', toggleMenu);
+    navLinks.addEventListener('click', toggleMenu)
     overlay.addEventListener('click', toggleMenu);
-});
-// リンク先調整
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', e => {
-        e.preventDefault();
-        const targetId = anchor.getAttribute('href').substring(1);
-        const targetElement = document.getElementById(targetId);
-        const offset = 40; 
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - offset;
-        window.scrollTo({
-            top: offsetPosition,
-            behavior: 'auto'
-        });
-    });
 });
 // 果物のある生活, サブタイトル, アニメーション
 window.addEventListener('load', () => {
@@ -38,9 +23,7 @@ window.addEventListener('load', () => {
             fill: 'forwards'
         }
     );
-});
-window.addEventListener('load', () => {
-    document.querySelector('.bg_color_health').animate(
+    document.querySelector('.circle_color_health').animate(
         [
             { opacity: 0 },
             { opacity: 1 }
@@ -50,9 +33,7 @@ window.addEventListener('load', () => {
             fill: 'forwards'
         }
     );
-});
-window.addEventListener('load', () => {
-    document.querySelector('.bg_color_beauty').animate(
+    document.querySelector('.circle_color_beauty').animate(
         [
             { opacity: 0 },
             { opacity: 1 }
@@ -62,9 +43,7 @@ window.addEventListener('load', () => {
             fill: 'forwards'
         }
     );
-});
-window.addEventListener('load', () => {
-    document.querySelector('.bg_color_gift').animate(
+    document.querySelector('.circle_color_gift').animate(
         [
             { opacity: 0 },
             { opacity: 1 }
@@ -75,28 +54,31 @@ window.addEventListener('load', () => {
         }
     );
 });
-// 果物のある生活, テキスト, スクロール, アニメーション
-const targetElement = document.getElementById('life_link');
-//アニメーションのトリガーをlife_linkに指定して取得
+//リンク先調整,果物のある生活, テキスト, スクロール, アニメーション
 const offset = 40;
-//スクロール位置のオフセットを40下に設定
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = anchor.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        const elementPosition = targetElement.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - offset;
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'auto'
+        });
+    });
+});
+const targetElement = document.getElementById('life_link');
 const triggerScrollPosition = targetElement.offsetTop - offset;
-//トリガー位置の計算　40下に行くように調整
 const animatedElements = new Set();
-//アニメーションが適用された要素を追跡するセットの作成
 const handleScrollAnimation = () => {
-//関数の設定 handleScrollAnimation を定義
     const scrollY = window.scrollY || window.pageYOffset;
-//現在のスクロール位置の取得
     if (scrollY >= triggerScrollPosition) {
-//現在のスクロール位置が、トリガーの位置に達したかの確認
         ['.box_text_health', '.box_text_beauty', '.box_text_gift'].forEach(selector => {
             const el = document.querySelector(selector);
-//指定されたセレクタと一致する要素を取得
             if (el && !animatedElements.has(selector)) {
-//要素が存在し、まだアニメーションが適用されていない要素の処理を実行
                 el.animate(
-//要素に対してのアニメーションの適用
                     [
                         { opacity: 0 },
                         { opacity: 1 }
@@ -106,19 +88,15 @@ const handleScrollAnimation = () => {
                         fill: 'forwards'
                     }
                 );
-//0~1に3000ミリ秒かけて現れる
                 animatedElements.add(selector);
             }
         });
         if (animatedElements.size === 3) {
-//アニメーションが3つの要素にすべて適用されたかの確認
             window.removeEventListener('scroll', handleScrollAnimation);
         }
-//アニメーションがすべての要素に適用された場合、スクロールイベントのリスナーの削除
     }
 };
 window.addEventListener('scroll', handleScrollAnimation);
-//スクロールイベントリスナーの追加
 // 果物紹介, ボタン対応設定
 const buttons = document.querySelectorAll('.select_button_design');
 const contents = document.querySelectorAll('.select_button_effect');
