@@ -1,16 +1,15 @@
 // ハンバーガーメニュー
-window.addEventListener('load', () => {
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.mobile_nav_position');
-    const overlay = document.querySelector('.overlay');
-    const toggleMenu = () => {
-        navLinks.classList.toggle('active');
-        overlay.classList.toggle('active');
-    };
-    hamburger.addEventListener('click', toggleMenu);
-    navLinks.addEventListener('click', toggleMenu)
-    overlay.addEventListener('click', toggleMenu);
-});
+
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.mobile_nav_position');
+const overlay = document.querySelector('.overlay');
+const toggleMenu = () => {
+    navLinks.classList.toggle('active');
+    overlay.classList.toggle('active');
+};
+hamburger.addEventListener('click', toggleMenu);
+navLinks.addEventListener('click', toggleMenu);
+overlay.addEventListener('click', toggleMenu);
 // 果物のある生活, サブタイトル, アニメーション
 window.addEventListener('load', () => {
     document.querySelector('.top_text_design').animate(
