@@ -6,11 +6,19 @@
 
         $dbh->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 
-        $sql = "SELECT id, age, gender, question  FROM contact_info WHERE display_fig = 1 ORDER BY id DESC;";
+        $sql = "SELECT age, gender, question  FROM contact_info WHERE display_fig = 1 ORDER BY id DESC;";
+
+        $sql_count ="SELECT COUNT(id) FROM contact_info WHERE display_fig = 1;";
 
         $stmt = $dbh->prepare($sql);
+
+        $stmt_count = $dbh->prepare($sql_count);
         
         $stmt -> execute();
+
+        $stmt_count -> execute();
+
+        $count = $stmt_count ->fetchColumn();
 
         $dbh = null;
 
@@ -43,8 +51,10 @@
         <link rel="stylesheet" href="question_list.css">
     </head>
     <body>
-        <?php foreach ($stmt as $record) : ?>
-            <p class="font_Meiryo">No.<?php echo $record['id'] ?></p>
+        <?php 
+            foreach ($stmt as $record) : 
+        ?>
+        <p class="font_Meiryo">No.<?php echo $count; ?></p>
             <div class="list">
                 <div class="list_item">
                     <div class="list_head">
@@ -67,7 +77,10 @@
                     </div>
                 </div>
             </div>
-        <?php endforeach; ?>
+        <?php 
+            $count = $count - 1;
+            endforeach; 
+        ?>
         <div class="back_main_div">
             <a class="back_main font_Meiryo" href="index.php">メインページに戻る</a>
         </div>

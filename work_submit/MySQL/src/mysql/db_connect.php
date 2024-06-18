@@ -1,6 +1,6 @@
 <?php
 
-define('DSN', 'mysql:host=mysql-db-1; dbname=database; charset=utf8');
+define('DSN', 'mysql:host=db; dbname=database; charset=utf8');
 define('DB_USERNAME', 'user');
 define('DB_PASSWORD', 'password');
 

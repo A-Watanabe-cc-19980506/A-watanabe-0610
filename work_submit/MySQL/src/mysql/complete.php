@@ -26,7 +26,7 @@
 
             $dbh->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 
-            $sql = "INSERT INTO contact_info (name, age, gender, question,display_fig, request) VALUES (:name, :age, :gender, :question,:display_fig, :request)";
+            $sql = "INSERT INTO contact_info (name, age, gender, question, display_fig, request) VALUES (:name, :age, :gender, :question, :display_fig, :request)";
 
             $stmt = $dbh->prepare($sql);
 
