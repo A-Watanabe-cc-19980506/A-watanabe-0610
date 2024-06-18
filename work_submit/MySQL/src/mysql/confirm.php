@@ -52,6 +52,10 @@
         $_SESSION['flash']['request'] = 'ご要望は1000文字以内で入力してください。';
     }
 
+    if (!$_POST['display_fig'] == 1){
+        $_POST['display_fig'] = 0;
+    }
+
     if (isset($_SESSION['flash'])){
         header('Location:/mysql/index.php#contacts');
         exit();

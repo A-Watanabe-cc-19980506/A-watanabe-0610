@@ -8,17 +8,9 @@
 
         $sql = "SELECT age, gender, question  FROM contact_info WHERE display_fig = 1 ORDER BY id DESC;";
 
-        $sql_count ="SELECT COUNT(id) FROM contact_info WHERE display_fig = 1;";
-
         $stmt = $dbh->prepare($sql);
-
-        $stmt_count = $dbh->prepare($sql_count);
         
         $stmt -> execute();
-
-        $stmt_count -> execute();
-
-        $count = $stmt_count ->fetchColumn();
 
         $dbh = null;
 
@@ -41,6 +33,8 @@
         0 => '男性',
         1 => '女性'
     ];
+
+    $id = $stmt->rowCount();;
 ?>
 
 <html>
@@ -54,7 +48,7 @@
         <?php 
             foreach ($stmt as $record) : 
         ?>
-        <p class="font_Meiryo">No.<?php echo $count; ?></p>
+        <p class="font_Meiryo">No.<?php echo $id; ?></p>
             <div class="list">
                 <div class="list_item">
                     <div class="list_head">
@@ -78,7 +72,7 @@
                 </div>
             </div>
         <?php 
-            $count = $count - 1;
+            $id = $id - 1;
             endforeach; 
         ?>
         <div class="back_main_div">
