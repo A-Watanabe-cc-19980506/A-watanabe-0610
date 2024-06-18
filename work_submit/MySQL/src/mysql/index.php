@@ -241,7 +241,7 @@
                     </tr>
                 </table>
                 <div class="public_div">
-                    <input type="hidden" name="checkbox" value="0">
+                    <input type="hidden" name="display_fig" value="0">
                     <input class="checkbox" type="checkbox" name="display_fig" value="1">
                     <p class="public_text">問い合わせ内容を公開する</p>
                 </div>                                
