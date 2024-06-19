@@ -52,9 +52,12 @@
         $_SESSION['flash']['request'] = 'ご要望は1000文字以内で入力してください。';
     }
 
-    if (!$_POST['display_fig'] == 1){
-        $_POST['display_fig'] = 0;
+    if ($_POST['display_fig'] == 1){
+        $display_fig = 1;
+    } else {
+        $display_fig = 0;  
     }
+    
 
     if (isset($_SESSION['flash'])){
         header('Location:/mysql/index.php#contacts');
@@ -120,11 +123,11 @@
                 </tr>
             </table>
             <div class="public_div">
-            <input type="hidden" name="display_fig" value=<?php echo $_POST['display_fig'] ?>>
-                <?php if ($_POST['display_fig'] == '1') : ?>
+            <input type="hidden" name="display_fig" value=<?php echo $display_fig ?>>
+                <?php if ($display_fig == '1') : ?>
                     <p class="text_red public_text">問い合わせを公開する</p>
-                    <?php else: ?>
-                    <p class="public_text">問い合わせを公開しない</p>    
+                    <?php else : ?>
+                    <p class="public_text">問い合わせを公開しない</p>  
                 <?php endif ?>
             </div>
             <p id="contacts_content_after">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
