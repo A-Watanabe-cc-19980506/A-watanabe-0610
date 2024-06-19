@@ -26,14 +26,14 @@ document.addEventListener('DOMContentLoaded', function() {
   const contents = document.querySelectorAll('.fruit_introduction_content');
 
   buttons.forEach((button, index) => {
-      button.addEventListener('click', function() {
-          // すべてのコンテンツを非表示にする
-          contents.forEach(content => {
-              content.style.display = 'none';
-          });
+    button.addEventListener('click', function() {
+      // すべてのコンテンツを非表示にする
+      contents.forEach(content => {
+        content.style.display = 'none';
+      });
 
-          // [index]これによって押されたボタンに対応した順番の要素を表示
-          contents[index].style.display = 'flex';
+    // [index]これによって押されたボタンに対応した順番の要素を表示
+    contents[index].style.display = 'flex';
     });
   });
 
