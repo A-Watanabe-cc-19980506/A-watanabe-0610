@@ -8,8 +8,8 @@ function active_nav (){
     mask.classList.toggle('active');
 };
 
-icon.addEventListener('click',active_nav,false)
-mask.addEventListener('click',active_nav,false)
+icon.addEventListener('click',active_nav,false);
+mask.addEventListener('click',active_nav,false);
 
 const link = document.getElementsByClassName('gnav-item');
 const links = Array.from(link);
@@ -20,28 +20,21 @@ function remove (){
 };
 
 links.forEach(function(target){
-    target.addEventListener('click',remove,false)
+    target.addEventListener('click',remove,false);
 });
 
 //スクロールして表示を切り替える部分
 
 const text_area = document.getElementsByClassName('text-area');
 
-window.addEventListener('load',function() {
+window.addEventListener('scroll',function() {
     if(110 <= this.window.scrollY && this.window.scrollY < 600) {
-            Array.prototype.forEach.call(text_area,function (text_area) {
-                text_area.classList.add("active");
-            });
+        Array.prototype.forEach.call(text_area,function (text_area) {
+            text_area.classList.add("active");
+        });
     }
 });
 
-window.addEventListener('scroll',function() {
-    if(110 <= this.window.scrollY && this.window.scrollY < 600) {
-            Array.prototype.forEach.call(text_area,function (text_area) {
-                text_area.classList.add("active");
-            });
-    }
-});
 
 //ボタンで切り替える部分
 
@@ -53,7 +46,7 @@ const orange_content = document.getElementById('orange-content');
 const grape_content = document.getElementById('grape-content');
 const strawberry_content = document.getElementById('strawberry-content');
 
-function orange (){
+function change_orange_area (){
     orange_content.classList.remove("active");
     grape_content.classList.remove("active");
     strawberry_content.classList.remove("active");
@@ -61,7 +54,7 @@ function orange (){
     orange_content.classList.add('active');
 };
 
-function grape (){
+function change_grape_area (){
     orange_content.classList.remove("active");
     grape_content.classList.remove("active");
     strawberry_content.classList.remove("active");
@@ -69,7 +62,7 @@ function grape (){
     grape_content.classList.add('active');
 };
 
-function strawberry (){
+function change_strawberry_area (){
     orange_content.classList.remove("active");
     grape_content.classList.remove("active");
     strawberry_content.classList.remove("active");
@@ -77,8 +70,8 @@ function strawberry (){
     strawberry_content.classList.add('active');
 };
 
-orange_button.addEventListener("click",orange,false);
-grape_button.addEventListener("click",grape,false);
-strawberry_button.addEventListener("click",strawberry,false);
+orange_button.addEventListener("click",change_orange_area,false);
+grape_button.addEventListener("click",change_grape_area,false);
+strawberry_button.addEventListener("click",change_strawberry_area,false);
 
 orange_content.classList.add("active");
