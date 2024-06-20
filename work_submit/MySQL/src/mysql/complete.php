@@ -16,6 +16,11 @@
     $gender = $_POST['gender'];
     $question = $_POST['question'];
     $display_fig = $_POST['display_fig'];
+    if ($_POST['display_fig'] == 1){
+        $display_fig = 1;
+    } else {
+        $display_fig = 0;  
+    }
     $request = $_POST['request'];
 
     require_once ('db_connect.php');
