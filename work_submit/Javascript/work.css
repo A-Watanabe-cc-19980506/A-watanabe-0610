@@ -50,9 +50,10 @@ header {
     position: relative;
     background-image: url(img/main.jpg);
     background-size: 103%;
-    background-position: 50% 50%;
+    margin: auto;
     max-width: 100%;
     height: 36vw;
+    object-fit: cover;
     opacity: 80%;
 }
 .main-text {
@@ -62,6 +63,7 @@ header {
     transform: translate(-50%,-50%);
     color: white;
     font-size: 6vw;
+    white-space: nowrap;
     font-family: serif;
     font-weight: bold;
     z-index: 100;
@@ -78,10 +80,11 @@ header {
 }
 /*果物のある生活*/
 .life {
-    width: 100%;
+    max-width: 100%;
     margin: 50px auto;
     position: relative;
     font-family: serif;
+    justify-content: space-between;
 }
 .life-inner {
     margin-top: -1rem;
@@ -322,7 +325,7 @@ header {
 }
 .box {
     vertical-align: top;
-    height: 11.5vh;
+    height: 78px;
 }
 .form-text {
     height: 30px;
@@ -498,5 +501,26 @@ header {
     }
     .box {
         height: 11vh;
+    }
+}
+@media screen and (min-width: 1281px) {
+    html {
+        padding-top: 10%;
+    }
+    .main {
+        width: 1281px;
+        height: 461px;
+        margin-bottom: 20vh;
+    }
+    .main-text {
+        top: 17%;
+    }
+    .intro-item {
+        margin: auto;
+    }
+    .health,
+    .beauty,
+    .present {
+        width: 30%;
     }
 }
