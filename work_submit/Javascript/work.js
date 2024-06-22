@@ -10,11 +10,10 @@ window.addEventListener("scroll", function () {
     const rect = elm.getBoundingClientRect();
 
     // 要素が画面内に完全に表示されているか
-    if (rect.top >= 0 && rect.bottom <= window.innerHeight || elm.dataset.displayed === "true") {
+    if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
       elm.style.opacity = "1";
       // 要素が表示されたことをマーク
       //htmlのdata-displayed="false"をtrueに
-      elm.dataset.displayed = "true";
     } 
   });
 });
