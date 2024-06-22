@@ -11,34 +11,46 @@
       @csrf
       <div class="input-row">
         <div class="name-input-container">
-          <label class="text-label" for="last_name_kana">セイ</label><br>
-          <input class="text-area" type="text" value="{{ old('last_name_kana') }}" id="last_name_kana" name="last_name_kana" required>
-          @error('last_name_kana')
-            <li class="error">{{ $message }}</li>
-          @enderror
+          <div class="div_w_95">
+            <label class="text-label" for="last_name_kana">セイ</label><br>
+            <input class="text-area" type="text" value="{{ old('last_name_kana') }}" id="last_name_kana" name="last_name_kana" maxlength="30" required>
+            @error('last_name_kana')
+              <li class="error">{{ $message }}</li>
+            @enderror            
+          </div>
+          <div class="div_w_5"></div>
         </div>
         <div class="name-input-container">
-          <label class="text-label" for="first_name_kana">メイ</label><br>
-          <input class="text-area" type="text" value="{{ old('first_name_kana') }}" id="first_name_kana" name="first_name_kana" required>
-          @error('first_name_kana')
-            <li class="error">{{ $message }}</li>
-          @enderror   
+          <div class="div_w_5"></div>
+          <div class="div_w_95">
+            <label class="text-label" for="first_name_kana">メイ</label><br>
+            <input class="text-area" type="text" value="{{ old('first_name_kana') }}" id="first_name_kana" name="first_name_kana" maxlength="30" required>
+            @error('first_name_kana')
+              <li class="error">{{ $message }}</li>
+            @enderror 
+          </div>
         </div>   
       </div>
       <div class="input-row">
         <div class="name-input-container">
-          <label class="text-label" for="last_name_kanji">姓</label><br>
-          <input class="text-area" type="text" value="{{ old('last_name_kanji') }}" id="last_name_kanji" name="last_name_kanji" required>
-          @error('last_name_kanji')
-            <li class="error">{{ $message }}</li>
-          @enderror
+          <div class="div_w_95">
+            <label class="text-label" for="last_name_kanji">姓</label><br>
+            <input class="text-area" type="text" value="{{ old('last_name_kanji') }}" id="last_name_kanji" name="last_name_kanji" maxlength="30" required>
+            @error('last_name_kanji')
+              <li class="error">{{ $message }}</li>
+            @enderror
+          </div>
+          <div class="div_w_5"></div>
         </div>
         <div class="name-input-container">
-          <label class="text-label" for="first_name_kanji">名</label><br>
-          <input class="text-area" type="text" value="{{ old('first_name_kanji') }}" id="first_name_kanji" name="first_name_kanji" required>
-          @error('first_name_kanji')
-            <li class="error">{{ $message }}</li>
-          @enderror  
+          <div class="div_w_5"></div>
+          <div class="div_w_95">
+            <label class="text-label" for="first_name_kanji">名</label><br>
+            <input class="text-area" type="text" value="{{ old('first_name_kanji') }}" id="first_name_kanji" name="first_name_kanji" maxlength="30" required>
+            @error('first_name_kanji')
+              <li class="error">{{ $message }}</li>
+            @enderror
+          </div>
         </div>   
       </div>
       <label class="text-label" for="email">メールアドレス</label><br>
@@ -46,13 +58,11 @@
       @error('email')
         <li class="error">{{ $message }}</li>
       @enderror
-      <br>
       <label class="text-label" for="password">パスワード</label><br>
-      <input class="full-width-input" type="password" value="{{ old('password') }}" name="password" required>
+      <input class="full-width-input" type="password" value="{{ old('password') }}" name="password" minlength="7" maxlength="50" required>
       @error('password')
         <li class="error">{{ $message }}</li>
       @enderror  
-      <br>
       <input class="submit-button" type="submit">
     </form>
   </div>

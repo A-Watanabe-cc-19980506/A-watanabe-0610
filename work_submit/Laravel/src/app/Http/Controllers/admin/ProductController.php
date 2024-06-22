@@ -30,7 +30,7 @@ class ProductController extends Controller
 
 
 
-  // ここから
+  // 商品一覧
   public function list()
   {
     $products = Product::all();
@@ -42,32 +42,31 @@ class ProductController extends Controller
   
   public function showDetail($id)
   {
-      $product = Product::find($id);
-      if(is_null(($product))){
-        return redirect(route('admin.product.list'));
-      }
-      return view('admin.product.detail', ['product' => $product]);
+    $product = Product::find($id);
+    if(is_null(($product))){
+      return redirect(route('admin.product.list'));
+    }
+    return view('admin.product.detail', ['product' => $product]);
   }
   // 商品データ更新
   public function update(RegistProductRequest $request)
   {
-      $product = Product::find($request->id);
-      if ($product) {
-          $product->update([
-              "name" => $request->name,
-              "price" => $request->price,
-          ]);
-      }
-      return redirect()->route('admin.product.list');
+    $product = Product::find($request->id);
+    if ($product) {
+      $product->update([
+        "name" => $request->name,
+        "price" => $request->price,
+      ]);
+    }
+    return redirect()->route('admin.product.list');
   }
   // 商品登録データ削除
   public function delete($id)
   {
     Product::destroy($id);
     return redirect(route('admin.product.list'));
-
-      if(empty(($id))){
-        return redirect(route('admin.product.list'));
-      }
+    if(empty(($id))){
+      return redirect(route('admin.product.list'));
+    }
   }
 }

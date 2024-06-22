@@ -10,7 +10,7 @@
         {{ csrf_field() }}
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
-        <select class="text_input_w100" name="category_id">
+        <select class="text_input_w100" name="category_id" required>
         @foreach (\App\Models\Category::all() as $category)
         <option value="{{ $category->id }}">{{ $category->category }}</option>
         @endforeach

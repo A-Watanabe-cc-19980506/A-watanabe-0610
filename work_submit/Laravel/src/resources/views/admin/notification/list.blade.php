@@ -25,7 +25,7 @@
           <a href="{{ route('admin.notification.detail', ['id'=>$notification->id]) }}">詳細</a>
         </td>
         <td>
-          <a href="{{ route('admin.notification.delete', $notification->id) }}" class="delete_btn" onclick="event.preventDefault(); if(confirm('削除してよろしいですか？')) { document.getElementById('delete-form-{{ $notification->id }}').submit(); }">削除</a>
+          <a href="{{ route('admin.notification.delete', $notification->id) }}" class="delete_btn" onclick="event.preventDefault(); if(confirm('削除しますか?')) { document.getElementById('delete-form-{{ $notification->id }}').submit(); }">削除</a>
           <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notification.delete', $notification->id) }}" method="POST" style="display: none;">
             @csrf
           </form>
@@ -35,14 +35,5 @@
     </table>
   </div>
   <a href="{{ route('admin.index') }}">戻る</a>
-  <script>
-    function checkDelete() {
-      if (window.confirm('削除してよろしいですか？')) {
-        return true;
-      } else {
-        return false;
-      }
-    }
-  </script>
 </body>
 </html>

@@ -37,7 +37,7 @@ class RegistNotificationRequest extends FormRequest
             'title.max' => 'タイトルは255文字以内で入力してください。',
 
             'text.required' => 'お知らせ内容は必ず入力してください。',
-            'text.max' => 'お知らせは255文字以内で入力してください。',
+            'text.max' => 'お知らせ内容は255文字以内で入力してください。',
 
             'start_at.required' => 'お知らせ開始日は必ず入力してください。',
             'start_at.date' => 'お知らせ開始日は日付形式で入力してください。',

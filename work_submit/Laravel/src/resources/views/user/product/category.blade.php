@@ -40,19 +40,22 @@
     </div>
   </header>
   <div class="content">
-    <h1 class="category_center">{{ $products[0]->category }}</h1>
+    <h1 class="category_center">{{ $categoryName }}</h1>
     <div class="list_area">
-      @foreach($products as $product)
-        <div class="product_item">
-          <a class="product_link" href="{{ route('user.product.detail',[$product->id]) }}">
-            <div class="product_detail">
-              <img class="product_img" src="{{ asset('/storage/product_image/'. $product->image_path)}}">
-            </div>
-            <span>{{ mb_strimwidth($product->name, 0 , 10 , '…') }}</span>&nbsp;
-            <span>&yen;{{ number_format($product->taxed_price) }}</span>
-          </a>
-        </div>
-      @endforeach
+      @if(empty($products))
+      @else
+        @foreach($products as $product)
+          <div class="product_item">
+            <a class="product_link" href="{{ route('user.product.detail',[$product->id]) }}">
+              <div class="product_detail">
+                <img class="product_img" src="{{ asset('/storage/product_image/'. $product->image_path) }}">
+              </div>
+              <span>{{ mb_strimwidth($product->name, 0, 10, '…') }}</span>&nbsp;
+              <span>&yen;{{ number_format($product->taxed_price) }}</span>
+            </a>
+          </div>
+        @endforeach
+      @endif
     </div>
   </div>
 </body>

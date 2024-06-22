@@ -8,11 +8,10 @@
   <div>
     <h1>お知らせ一覧</h1>
     @foreach($notifications as $notification)
-    <p>
-      {{ date('Y/m/d', strtotime($notification->created_at)) }}
-      <a href="{{ route('user.notification.detail', [$notification->id]) }}">{{ $notification->title }}</a>
-    </p>
-    @endforeach
+      <p>
+        {{ date('Y/m/d', strtotime($notification->created_at)) }}&nbsp;&nbsp;<a href="{{ route('user.notification.detail', [$notification->id]) }}">{{ $notification->title }}</a>
+      </p>
+      @endforeach      
   </div>
   <a href="{{ route('user.top') }}">トップへ戻る</a>
 </body>

@@ -10,14 +10,14 @@
         {{ csrf_field() }}
         <label class="input_label" for="title">タイトル</label>
         <br>
-        <input class="text_input_w100" type="text" name="title" required>
+        <input class="text_input_w100" type="text" name="title" maxlength="255" required>
         @error('title')
         <li class="error">{{ $message }}</li>
         @enderror
         <br>
         <label class="input_label" for="notice">お知らせ内容</label>
         <br>
-        <textarea style="height: 11.2%;" class="text_input_w100" name="text" cols="30" rows="10" required></textarea>
+        <textarea style="height: 11.2%;" class="text_input_w100" name="text" cols="30" rows="10" maxlength="255" required></textarea>
         @error('text')
         <li class="error">{{ $message }}</li>
         @enderror

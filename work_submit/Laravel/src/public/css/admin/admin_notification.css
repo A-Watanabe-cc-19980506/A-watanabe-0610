@@ -118,4 +118,6 @@ p{
 
 .error{
     color: red;
+    list-style: none;
+    font-size: 12px;
 }

@@ -7,7 +7,7 @@
 <body class="vsc-initialized" cz-shortcut-listen="true">
     <h1>{{ $notification->title }}</h1>
     <div class="">
-        <p>{{ $notification->text }}</p>
+        <p>{!! nl2br($notification->text) !!}</p>
     </div>
     <a href="{{ route('user.notification.list') }}">お知らせ一覧へ戻る</a>
 </body>

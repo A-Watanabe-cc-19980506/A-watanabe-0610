@@ -25,7 +25,7 @@
           <a class="product_link" href="{{ route('admin.product.detail', [$product->id]) }}">詳細</a>
         </td>
         <td>
-          <a href="{{ route('admin.product.delete', $product->id) }}" class="delete_btn" onclick="event.preventDefault(); if(confirm('削除してよろしいですか？')) { document.getElementById('delete-form-{{ $product->id }}').submit(); }">削除</a>
+          <a href="{{ route('admin.product.delete', $product->id) }}" class="delete_btn" onclick="event.preventDefault(); if(confirm('削除しますか?')) { document.getElementById('delete-form-{{ $product->id }}').submit(); }">削除</a>
           <form id="delete-form-{{ $product->id }}" action="{{ route('admin.product.delete', $product->id) }}" method="POST" style="display: none;">
             @csrf
           </form>
@@ -35,14 +35,5 @@
     </table>
   </div>
   <a href="{{ url(route('admin.index')) }}">戻る</a>
-  <script>
-    function checkDelete(){
-      if(window.confirm('削除してよろしいですか？')){
-          return true;
-      } else {
-          return false;
-      }
-    }
-  </script>
 </body>
 </html>

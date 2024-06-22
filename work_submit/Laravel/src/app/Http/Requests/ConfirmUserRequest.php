@@ -37,8 +37,8 @@ class ConfirmUserRequest extends FormRequest
             'first_name_kana' => 'required|max:30|regex:/\A[ァ-ヴー]+\z/u',
             'last_name_kanji' => 'required|max:30',
             'first_name_kanji' => 'required|max:30',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:7|max:50'
+            'email' => 'required|email:strict,dns,spoof|unique:users,email',
+            'password' => 'required|between:7,50',
         ];
     }
 
@@ -64,9 +64,7 @@ class ConfirmUserRequest extends FormRequest
             'email.unique' => 'このメールアドレスはすでに使用されています。',
 
             'password.required' => 'パスワードは必ず入力してください。',
-            'password.min' => 'パスワードは7~50文字で入力してください。',
-            'password.max' => 'パスワードは7~50文字で入力してください。',
-
+            'password.between' => 'パスワードは7~50文字以内で入力して下さい。',
         ];
     }
 }

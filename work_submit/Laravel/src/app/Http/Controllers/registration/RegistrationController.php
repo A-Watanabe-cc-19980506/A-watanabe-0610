@@ -37,7 +37,6 @@ class RegistrationController extends Controller
       'first_name_kanji' => $first_name_kanji,
       'email' => $email,
   ]);
-      
     return view('registration.confirm', compact('last_name_kana', 'first_name_kana', 'last_name_kanji', 'first_name_kanji', 'email', 'password'));
   }
 
