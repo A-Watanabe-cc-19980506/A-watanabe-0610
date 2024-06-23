@@ -28,11 +28,16 @@ body{
         display: flex; /*直下の要素を横並びにする（メニュー項目を横並び）*/
         float: right;
         height: 73px;
-        line-height: 81px;
+        line-height: 79px;
         margin: 0;
     }
     li{
         display: inline; /*要素が平べったく横に並んでいく*/
+    }
+    li:nth-of-type(2){ /*:nth-of-type(n)でn番目を指定*/
+        margin: 0 30px; /*左右にマージンを追加*/
+    }
+    li:nth-of-type(3){
         margin-right: 35px; /*右側にマージンを追加*/
     }
     a{ /*アンカー要素の装飾を消す操作*/
@@ -48,7 +53,7 @@ body{
     width: 100%;
     height: 38vw;
     opacity: 80%; /*不透明度を設定する*/
-    background-image: url(https://work.code-strategy.app/img/main.jpg);
+    background-image: url(img/main.jpg);
     background-position: center;
     background-repeat: no-repeat;
     position: relative; /*相対配置*/
@@ -65,9 +70,88 @@ body{
     top: 50%;
     left: 50%; /*親要素のrelativeに対して上から半分、左から半分*/
     transform: translate(-50%, -50%); /*top,leftのみだと中心からズレるから50%戻す*/
+
+    animation-name: fade-in; /*アニメーション名の定義*/
+    animation-duration: 3s; /*アニメーションの効果時間指定*/
+    animation-fill-mode: forwards; /*アニメーション再生中・再生後のスタイル指定(forwards:元の状態に戻らずアニメーション最後の状態を維持*/
+
     p{
         font-weight: bold;
         font-size: 6vw;
         color: #ffff;
+    }
+}
+@keyframes fade-in{ /*アニメーションの開始から終了までの変化を指定*/
+    from{ /*0%でも可*/
+       opacity: 0;
+    }
+
+    to{ /*100%でも可*/
+       opacity: 1;
+    }
+   } /*開始時は完全に透明で終了時は完全に不透明である*/
+
+/*MAIN*/
+.title{
+    margin-top: 20px;
+    background-color: pink;
+
+    h2{
+        font-size: 24px;
+        text-align: center;
+    }
+}
+
+.contents{
+    width: 85%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    display: flex;
+    justify-content: space-between; /*flex内の要素を等間隔に並べる*/
+    margin: 100px auto 80px auto; /*上,右,下,左*/
+}
+.contents_health, .contents_beauty, .contents_gift{ /*ボックス*/
+    position: relative;
+    width: 30%;
+    border: 3px solid #c0c0c0;
+    border-radius: 8%;
+    display: flex;
+    flex-direction: column; /*子要素を縦に並べる*/
+}
+.contents_beauty{
+    margin: 0 50px; /*両隣との間を空けたい*/
+}
+.health_title, .beauty_title, .gift_title{
+    /*円の設定*/
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 20px auto 18.4px auto;
+
+    /*文字の設定*/
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 100px; /*円の高さと合わせる*/
+}
+.health_title{
+    background-color: #ff7f50;
+}
+.beauty_title{
+    background-color: #e0c0c0;
+}
+.gift_title{
+    background-color: #d5ead8;
+}
+
+.health_subtitle, .beauty_subtitle, .gift_subtitle{
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 3px;
+}
+.health_textbox, .beauty_textbox, .gift_textbox{
+    width: 85%;
+    margin: 0 auto;
+
+    span{
+        font-weight: bold;
     }
 }
