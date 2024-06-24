@@ -14,23 +14,21 @@
             </div>
             <nav class="menu">
                 <ul>
-                    <li><a href="#">果物のある生活</a></li> <!-- 飛ばすときは<a name="○○"></a>にしてここを"#name"にする -->
-                    <li><a href="#">果物紹介</a></li>
-                    <li><a href="#">お問い合わせ</a></li>
+                    <li><a href="#jump_contents1">果物のある生活</a></li>
+                    <li><a href="#jump_contents2">果物紹介</a></li>
+                    <li><a href="#jump_form">お問い合わせ</a></li>
                 </ul>
             </nav>
         </header>
         <!-- TOP -->
         <div class="top">
-            <div class="top_text">
-                <p>果物のある生活を</p>
-            </div>
+            <p>果物のある生活を</p>
         </div>
         <!-- MAIN -->
-        <div class="title">
+        <div id="jump_contents1" class="title"> <!-- idで付けた名前にアンカータグで飛ぶ -->
             <h2>果物のある生活</h2>
         </div>
-        <div class="contents">
+        <div class="contents_1">
             <div class="contents_health">
                 <div class="health_title">健康</div>
                 <h3 class="health_subtitle">健康的な生活の助けに</h3>
@@ -64,64 +62,66 @@
                 </div>
             </div>
         </div>
-        <div class="title">
+        <div id="jump_contents2" class="title">
             <h2>果物紹介</h2>
         </div>
-        <div class="fruits">
-            <div class="furits_orange">
-                <p>オレンジ</p>
-                <div class="orange_benefit">
-                    <p>効能</p>
-                    <div class="benefit_textbox">
-                        <p>豊富なビタミンCには美容効果がある</p>
-                        <p>ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</p>
-                        <p>抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</p>
-                    </div>
-                    <p>良いオレンジの選び方</p>
-                    <div class="choosing_textbox">
-                        <p>濃いオレンジ色でツヤがある</p>
-                        <p>持つと重量感がある</p>
-                        <p>皮が薄めでなめらか</p>
-                    </div>
-                </div>
-            </div>
-            <div class="furits_grape">
-                <p>ブドウ</p>
-                <div class="grape_benefit">
-                    <p>効能</p>
-                    <div class="benefit_textbox">
-                        <p>眼精疲労に効果があるアントシアンを多く含む</p>
-                        <p>赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
-                        <p>果実に多く含まれるブドウ糖には疲労回復効果がある</p>
-                    </div>
-                    <p>良いブドウの選び方</p>
-                    <div class="choosing_textbox">
-                        <p>軸がきれいな緑色をしている</p>
-                        <p>皮にブルーム(白い粉)がついている</p>
-                        <p>ハリがある</p>
+        <div class="contents_2">
+            <div class="fruits">
+                <div class="furits_orange">
+                    <p>オレンジ</p>
+                    <div class="orange_benefit">
+                        <p>効能</p>
+                        <div class="benefit_textbox">
+                            <p>豊富なビタミンCには美容効果がある</p>
+                            <p>ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</p>
+                            <p>抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</p>
+                        </div>
+                        <p>良いオレンジの選び方</p>
+                        <div class="choosing_textbox">
+                            <p>濃いオレンジ色でツヤがある</p>
+                            <p>持つと重量感がある</p>
+                            <p>皮が薄めでなめらか</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="furits_strawberry">
-                <p>イチゴ</p>
-                <div class="strawberry_benefit">
-                    <p>効能</p>
-                    <div class="benefit_textbox">
-                        <p>豊富なビタミンCには美容効果がある</p>
-                        <p>貧血予防になる葉酸を含む</p>
-                        <p>血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</p>
+                <div class="furits_grape">
+                    <p>ブドウ</p>
+                    <div class="grape_benefit">
+                        <p>効能</p>
+                        <div class="benefit_textbox">
+                            <p>眼精疲労に効果があるアントシアンを多く含む</p>
+                            <p>赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
+                            <p>果実に多く含まれるブドウ糖には疲労回復効果がある</p>
+                        </div>
+                        <p>良いブドウの選び方</p>
+                        <div class="choosing_textbox">
+                            <p>軸がきれいな緑色をしている</p>
+                            <p>皮にブルーム(白い粉)がついている</p>
+                            <p>ハリがある</p>
+                        </div>
                     </div>
-                    <p>良いイチゴの選び方</p>
-                    <div class="choosing_textbox">
-                        <p>ヘタがピンとしている</p>
-                        <p>果実の先端まで赤い</p>
-                        <p>甘い香りがする</p>
+                </div>
+                <div class="furits_strawberry">
+                    <p>イチゴ</p>
+                    <div class="strawberry_benefit">
+                        <p>効能</p>
+                        <div class="benefit_textbox">
+                            <p>豊富なビタミンCには美容効果がある</p>
+                            <p>貧血予防になる葉酸を含む</p>
+                            <p>血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</p>
+                        </div>
+                        <p>良いイチゴの選び方</p>
+                        <div class="choosing_textbox">
+                            <p>ヘタがピンとしている</p>
+                            <p>果実の先端まで赤い</p>
+                            <p>甘い香りがする</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- FORM -->
-        <div class="form">
+         <!-- FORM -->
+         <div id="jump_form" class="form">
             <form>
             </form>
             <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
@@ -131,5 +131,6 @@
         <div class="footer">
             <p>2022 ©Carecon</p>
         </div>
+        <script src="work.js"></script>
     </body>
 </html>
