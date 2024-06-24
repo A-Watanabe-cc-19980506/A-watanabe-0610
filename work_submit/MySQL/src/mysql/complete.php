@@ -13,7 +13,18 @@
 
     $name = $_POST['name'];
     $age = $_POST['age'];
+    $age_array = [1,2,3,4,5,6,7];
+    if (in_array($age,$age_array)) {
+        $age = $_POST['age'];
+    } else {
+        $age = 1;
+    }
     $gender = $_POST['gender'];
+    if ($_POST['gender'] == 0 || $_POST['gender'] == 1 ){
+        $gender = $_POST['gender'];
+    } else {
+        $gender = 0;
+    }
     $question = $_POST['question'];
     $display_fig = $_POST['display_fig'];
     if ($_POST['display_fig'] == 1){
