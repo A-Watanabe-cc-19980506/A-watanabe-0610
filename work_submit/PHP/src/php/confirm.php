@@ -31,20 +31,20 @@ if(empty($_POST['username']) || empty($_POST['age']) || empty($_POST['sex']) || 
             <div class="inquiry">
                 <table class="inquiry_table">
                     <tr>
-                        <th class="inquiry_head inquiry_body">
+                        <th class="inquiry_head inquiry_table_design">
                             <p>お名前</p>
                             <br>
                         </th>
-                        <td class="inquiry_body">
+                        <td class="inquiry_table_design">
                             <p><?php echo $_POST['username'] ?></p>
                         </td>
                     </tr>
                     <tr>
-                        <th class="inquiry_head inquiry_body">
+                        <th class="inquiry_head inquiry_table_design">
                             <p>ご年齢</p>
                             <br>
                         </th>
-                        <td class="inquiry_body">
+                        <td class="inquiry_table_design">
                             <p>
                                 <?php
                                 $age_ranges = array(
@@ -64,20 +64,20 @@ if(empty($_POST['username']) || empty($_POST['age']) || empty($_POST['sex']) || 
                         </td>
                     </tr>
                     <tr>
-                        <th class="inquiry_head inquiry_body">
+                        <th class="inquiry_head inquiry_table_design">
                             <p>性別</p>
                             <br>
                         </th>
-                        <td class="inquiry_body">
+                        <td class="inquiry_table_design">
                             <p><?php if($_POST['sex'] === "1" ){ echo '男性'; } else {echo '女性' ; }?></p>
                         </td>
                     </tr>
                     <tr>
-                        <th class="inquiry_head inquiry_body">
+                        <th class="inquiry_head inquiry_table_design">
                             <p>お問い合わせ内容</p>
                             <br>
                         </th>
-                        <td class="inquiry_body text_range">
+                        <td class="inquiry_table_design text_range">
                             <p><?php echo $_POST['message'] ?></p>
                         </td>
                     </tr>

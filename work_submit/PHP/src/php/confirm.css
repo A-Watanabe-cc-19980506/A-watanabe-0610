@@ -12,13 +12,13 @@
 .inquiry_head{
     width: 30%;
     background-color: #D5EAD8;
+    font-family: serif;
+    vertical-align: top;
 }
 .inquiry_table_design{
     height: 80px;
     padding: 10px;
-    font-family: serif;
     text-align: left;
-    vertical-align: top;
     border: 1px solid silver;
 }
 .inquiry_text{

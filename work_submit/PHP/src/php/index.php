@@ -175,7 +175,7 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
                         <table class="inquiry_table">
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>お名前</label></th>
-                                <td class="inquiry_table_design"><input type="text" class="text_range">
+                                <td class="inquiry_table_design"><input type="text" class="text_range" name="username" value="<?php echo isset($original['username']) ? $original['username'] : null;?>" maxlength="30" required>
                                     <br>
                                     <?php echo isset($flash['username']) ?  '<span style="color: red;">' . $flash['username']  . '</span>' : null ?>
                                 </td>
