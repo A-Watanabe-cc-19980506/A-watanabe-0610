@@ -1,5 +1,9 @@
 <?php
 session_start();
+if($_SERVER["REQUEST_METHOD"] != "POST"){
+    header("Location: index.php");
+    exit();
+}
 if(empty($_POST['username'])) {
     $_SESSION['flash']['username'] = 'この項目は必須です。';
 }
