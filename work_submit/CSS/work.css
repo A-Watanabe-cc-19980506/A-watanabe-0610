@@ -1,48 +1,50 @@
-#light_gray {
+.light_gray {
+    width: 100%;
     background-color: lightgray;
+
 }
-.table {
+.main_table {
     border-collapse: collapse;
     width: 106px;
 }
-th, td {
+.table_data{
     border-top: 1px solid gray;
     border-left: 1px solid gray;
     border-right: 1px solid gray;
     border-bottom: 1px solid gray;
     text-align: center;
-    
 }
-th {
+.table_data_header {
     background-color: lightgray;
   }
-#left {
+.text_left {
     text-align: left;
 }
-.color{
+.text_color{
     text-align: center;
-    .red {
+    margin: auto;
+    .text_red {
         color: red;
     }
 }
-.rounded-image{
+.rounded_image{
     border-radius: 10%;
+    margin: auto;
 }
-#point{
+.none_point{
     list-style-type: none;
     padding-left: 0;
 }
-#change:hover {
+.change_text_color:hover {
     color: red;
 }
 .base{
     width: 1000px;
     height: 500px;
-    top: 0;
-    left: 203;
     background-color:gray;
     position: relative;
     z-index: 0;
+    margin: auto;
 }
 .diamond{
     transform: rotate(45deg);
@@ -52,22 +54,21 @@ th {
     position: absolute;
     z-index: 1;
 }
-.diamond1{
-    top: 1055px;
-    left: 325px;
+.diamond_left_top{  
+    top: 15px;
+    left: 115px;
 }
-.diamond2{
-    top: 1156px;
-    left: 1127px;
-    
+.diamond_right_top{
+    top: 115px;
+    left: 915px;
 }
-.diamond3{
-    top: 1356px;
-    left: 227px;
+.diamond_left_bottom{
+    top: 314px;
+    left: 14.5px;
 }
-.diamond4{
-    top: 1456px;
-    left: 1026px;
+.diamond_right_bottom{
+    top: 414px;
+    left: 814.5px;
 }
 .circular{
     width: 100;
@@ -77,27 +78,23 @@ th {
     position: absolute;
     z-index: 1;
 }
-.circular1{
-    top: 1040.5px;
-    left: 211px;
+.circular_left_top{
+    top: 0px;
+    left: 0px;
 }
-.circular2{
-    top: 1043px;
-    left: 1112px;
+.circular_right_top{
+    top: 0px;
+    left: 900px;
 }
-.circular3{
-    top: 1442px;
-    left: 1112px;
+.circular_left_bottom{
+    top: 400px;
+    left: 0px;
 }
-.circular4{
-    top: 1442px;
-    left: 212px;
+.circular_right_bottom{
+    top: 400px;
+    left: 900px;
 }
-.sample{
-    text-align: center;
-}
-
-.text-with-shadow{
+.text_with_shadow{
     text-align: left;
     display:inline-block;
     color: white;
@@ -105,7 +102,12 @@ th {
     background-color: gray;
     z-index: 1;
     position: absolute;
-    top: 1245px;
-    left: 560px;
 }
-
+.text_with_shadow_top{
+    top: 200px;
+    left: 350px;
+}
+.text_with_shadow_bottom{
+    top: 240px;
+    left: 350px;
+}
