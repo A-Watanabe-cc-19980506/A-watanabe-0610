@@ -1,6 +1,6 @@
 html {
     scroll-padding-top: 18%;
-    padding-top: 1%;
+    padding-top: 3%;
 }
 
 /*ヘッダー*/
@@ -50,6 +50,7 @@ header {
     position: relative;
     background-image: url(img/main.jpg);
     background-size: 103%;
+    background-position: 50% 50%;
     margin: auto;
     max-width: 100%;
     height: 36vw;
@@ -60,7 +61,7 @@ header {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%,-100%);
+    transform: translate(-50%,-115%);
     color: white;
     font-size: 6vw;
     white-space: nowrap;
@@ -504,13 +505,12 @@ header {
     }
 }
 @media screen and (min-width: 1281px) {
-    html {
-        padding-top: 10%;
-    }
     .main {
         width: 1281px;
         height: 461px;
-        margin-bottom: 20vh;
+        margin-top: 0%;
+        padding-top: 0%;
+        margin-bottom: 10vh;
     }
     .intro-item {
         margin: auto;
