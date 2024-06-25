@@ -40,26 +40,20 @@ table,th,tr,td{
     background: lightgray;
     border-radius: 50%;
     position: absolute;
-}
-.circle_left_top{
     width: 100px;
     height: 100px;
+}
+.circle_left_top{
     top: 0px;
 }
 .circle_right_top{
-    width: 100px;
-    height: 100px;
     right: 0px;
     top:0px
 }
 .circle_left_bottom{
-    width: 100px;
-    height: 100px;
     bottom: 0px;
 }
 .circle_right_bottom{
-    width: 100px;
-    height: 100px;
     right: 0px;
     bottom: 0px;
 }
@@ -67,28 +61,22 @@ table,th,tr,td{
     background: lightgray;
     transform: rotate(45deg);
     position: absolute;
-}
-.diamond_left_top{
     width: 71.4px;
     height: 71.4px;
+}
+.diamond_left_top{
     left: 114.3px;
     top: 14.3px;
 }
 .diamond_right_top{
-    width: 71.4px;
-    height: 71.4px;
     top: 114.3px;
     right: 14.3px;
 }
 .diamond_left_bottom{
-    width: 71.4px;
-    height: 71.4px;
     bottom: 114.3px;
     left: 14.3px;
 }
 .diamond_right_bottom{
-    width: 71.4px;
-    height: 71.4px;
     right: 114.3px;
     bottom: 14.3px;
 }
