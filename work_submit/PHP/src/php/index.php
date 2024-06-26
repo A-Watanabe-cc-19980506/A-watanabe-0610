@@ -185,16 +185,16 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
                                 <th class="inquiry_head inquiry_table_design"><label>ご年齢</label></th>
                                 <td class="inquiry_table_design">
                                 <select class="text_range" name="age" required>
-                                        <?php foreach ($age_ranges as $index => $age_range): ?>
-                                        <?php
-                                        $value = $index + 1;
-                                        $selected = in_array($value, $original) ? 'selected' : '';
-                                        ?>
-                                        <option value="<?php echo $value; ?>" <?php echo $selected; ?>><?php echo $age_range; ?></option>
-                                        <?php endforeach; ?>
-                                    <br>
-                                    <?php echo isset($flash['age']) ?  '<span style="color: red;">' . $flash['age']  . '</span>' : null ?>
-                                    </select>
+                                    <?php foreach ($age_ranges as $index => $age_range): ?>
+                                    <?php
+                                    $value = $index + 1;
+                                    $selected = in_array($value, $original) ? 'selected' : '';
+                                    ?>
+                                    <option value="<?php echo $value; ?>" <?php echo $selected; ?>><?php echo $age_range; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                    <?php echo isset($flash['age']) ?  '<br><span style="color: red;">' . $flash['age']  . '</span>' : null ?>
+                                
                                 </td>
                             </tr>
                             <tr>
