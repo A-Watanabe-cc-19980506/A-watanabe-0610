@@ -2,6 +2,7 @@
 session_start();
 $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
 unset($_SESSION['flash']);
+unset($_SESSION['original']);
 $original = isset($_SESSION['original']) ? $_SESSION['original'] : [];
 unset($_SESSION['original']);
 $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上");
@@ -183,7 +184,7 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>ご年齢</label></th>
                                 <td class="inquiry_table_design">
-                                <select class="text_range" name="age">
+                                <select class="text_range" name="age" required>
                                         <?php foreach ($age_ranges as $index => $age_range): ?>
                                         <?php
                                         $value = $index + 1;
