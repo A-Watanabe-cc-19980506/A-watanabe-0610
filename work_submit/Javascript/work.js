@@ -1,6 +1,6 @@
 //スクロールイベント
 let targets = document.querySelectorAll('.guide'); //アニメーションさせたい要素
-window.addEventListener('scroll', function () {
+window.addEventListener('scroll', ()=> {
   var scroll = window.scrollY; //スクロール量を取得
   var windowHeight = window.innerHeight; //画面の高さを取得
   for (let target of targets) { //ターゲット要素がある分、アニメーション用のクラスをつける処理を繰り返す
@@ -21,25 +21,28 @@ let strawberry=document.getElementById('strawberry');
 //オレンジ以外の要素を非表示
 
 orange.classList.remove('hidden')
-strawberry.classList.add("hidden")//strawberryを消す
-grape.classList.add("hidden")//grapeを消す
+strawberry.classList.add('hidden')//strawberryを消す
+grape.classList.add('hidden')//grapeを消す
 
 //box1をクリックするとオレンジ以外非表示
 box1.addEventListener('click',()=>{
   orange.classList.remove('hidden')
-  grape.classList.add("hidden")
-  strawberry.classList.add("hidden")
+  grape.classList.add('hidden')
+  strawberry.classList.add('hidden')
 })
 //box2をクリックするとグレープ以外非表示
 box2.addEventListener('click',()=>{
   orange.classList.add('hidden')
-  grape.classList.remove("hidden")
-  strawberry.classList.add("hidden")
+  grape.classList.remove('hidden')
+  strawberry.classList.add('hidden')
 })
 //box3をクリックするとストロベリー以外非表示
 box3.addEventListener('click',()=>{
   orange.classList.add('hidden')
-  grape.classList.add("hidden")
-  strawberry.classList.remove("hidden")
+  grape.classList.add('hidden')
+  strawberry.classList.remove('hidden')
 });
 
+//ハンバーガーメニューリンクを選択後閉じる
+
+document.querySelectorAll('.inner_grobal').forEach(e=>e.addEventListener('click', ()=>document.getElementById('humclose').click()))
