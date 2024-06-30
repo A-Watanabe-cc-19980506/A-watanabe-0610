@@ -71,7 +71,7 @@ body{
     left: 50%; /*親要素のrelativeに対して上から半分、左から半分*/
     transform: translate(-50%, -50%); /*top,leftのみだと中心からズレるから50%戻す*/
 
-    animation-name: fade-in; /*アニメーション名の定義*/
+    animation-name: fade-in-top; /*アニメーション名の定義*/
     animation-duration: 3s; /*アニメーションの効果時間指定*/
     animation-fill-mode: forwards; /*アニメーション再生中・再生後のスタイル指定(forwards:元の状態に戻らずアニメーション最後の状態を維持*/
 
@@ -81,7 +81,7 @@ body{
         color: #ffff;
     }
 }
-@keyframes fade-in{ /*アニメーションの開始から終了までの変化を指定*/
+@keyframes fade-in-top{ /*アニメーションの開始から終了までの変化を指定*/
     from{ /*0%でも可*/
        opacity: 0;
     }
@@ -131,15 +131,26 @@ body{
     font-weight: bold;
     text-align: center;
     line-height: 100px; /*円の高さと合わせる*/
+
+    /*Animation*/
+    animation-name: fade-in-contents;
+    animation-fill-mode: forwards;
+}
+@keyframes fade-in-contents{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
 }
 .health_title{
     background-color: #ff7f50;
+    animation-duration: 1.5s;
 }
 .beauty_title{
     background-color: #e0c0c0;
+    animation-duration: 3s;
 }
 .gift_title{
     background-color: #d5ead8;
+    animation-duration: 4.5s;
 }
 
 .health_subtitle, .beauty_subtitle, .gift_subtitle{
@@ -154,4 +165,13 @@ body{
     span{
         font-weight: bold;
     }
+}
+.desplay{
+    animation-name: fade-in-textbox;
+    animation-duration: 3.5s;
+
+}
+@keyframes fade-in-textbox{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
 }
