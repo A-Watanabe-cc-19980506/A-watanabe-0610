@@ -7,7 +7,7 @@ window.addEventListener('scroll', function(){
     const scrollFadeIn = document.getElementsByClassName('health_textbox, beauty_textbox, gift_textbox');
     
     scrollFadeIn.forEach(function(fadeIn){
-        const distanceToContents = 
+        const distanceToContents = /*何か書く*/
         if(scroll + windowHeight > distanceToContents){
             distanceToContents.classList.add('display');
         }
