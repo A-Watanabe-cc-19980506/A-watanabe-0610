@@ -1,3 +1,4 @@
+/*Contents 1*/
 /*スクロールしてきたら要素が動くようにする*/
 //クラス名を取得
 
@@ -13,3 +14,10 @@ window.addEventListener('scroll', function(){
         }
     });
 });
+
+
+/*Contents 2*/
+/*ボタンを押すと表示要素が変わるようにする*/
+
+document.getElementsByClassName('fruits_grape') = 'hidden';
+document.getElementsByClassName('fruits_strawberry') = 'hidden';

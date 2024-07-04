@@ -184,11 +184,19 @@ body{
     margin: -1.5 auto;
     background-color: pink;
 }
-.furits_orange, .furits_grape, .furits_strawberry{
-    width: 100%;
-    height: 75vh;    
-    display: flex;
+.contents_fruits{
+    width: 100%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    height: 75vh;
+    margin: -1.5 auto;
+    position: relative;
 }
+.fruits_orange, .fruits_grape, .fruits_strawberry{
+    width: 100%;
+    height: 100%;    
+    display: flex;
+    position: absolute;
+}
+
 .orange_img, .grape_img, .strawberry_img{
     width: 50%;
     height: 100%;
@@ -242,4 +250,32 @@ body{
 }
 .strawberry_box{
     background-color: #dc143c;
+}
+
+.buttons{
+    margin: 51.5px auto;
+    height: 20px;
+    text-align: center;
+    align-items: center;
+    background-color: lightblue;
+
+    .btn{
+        width: 20px;
+        height: 20px;
+        border-radius: 50%; /*円形にする*/
+        border: none; /*枠線を消す*/
+        margin: 0 2.45%;
+    }
+    .btn:hover{
+        transform: scale(2.0); /*ホバーしたらｎ倍拡大する*/
+    }
+    .button_1{
+        background-color: #ffa500;
+    }
+    .button_2{
+        background-color: #ba55d3;
+    }
+    .button_3{
+        background-color: #dc143c;
+    }
 }
