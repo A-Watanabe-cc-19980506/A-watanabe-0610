@@ -1,0 +1,31 @@
+問1
+全生徒の生徒数を表示してください。
+表示されるカラム名は「amount」とします。
+answer
+SELECT COUNT(*) AS amount FROM students;
+
+問2
+全生徒の中から同じnameを除いた総数を表示してください。
+表示されるカラム名は「name_list」とします。
+answer
+SELECT COUNT(DISTINCT name) AS name_list FROM name;
+
+問3
+学年ごとの生徒数を表示してください。
+表示されるカラム名は「grade」、「amount」とします。
+answer
+SELECT grade, COUNT(*) AS  FROM amount GROUP BY grade;
+
+問4
+全生徒のうち、女性と男性が何人ずつかを表示してください。
+表示されるカラム名は「gend」、「amount」とします。
+answer
+SELECT
+count( CASE WHEN gender = 0 THEN 1 ELSE null END ) as '女性',
+count( CASE WHEN gender = 1 THEN 1 ELSE null END ) as '男性'
+FROM students
+
+問5
+全生徒のうち、学年ごとに女性と男性が何人ずつかを表示してください。
+表示されるカラム名は「grade_gend」、「amount」とします。
+answer

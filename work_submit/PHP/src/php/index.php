@@ -3,9 +3,15 @@ session_start();
 $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
 unset($_SESSION['flash']);
 unset($_SESSION['original']);
-$original = isset($_SESSION['original']) ? $_SESSION['original'] : [];
-unset($_SESSION['original']);
-$age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上");
+$age_ranges = array(
+    "1" => "20歳未満",
+    "2" => "20歳〜29歳",
+    "3" => "30歳〜39歳",
+    "4" => "40歳〜49歳",
+    "5" => "50歳〜59歳",
+    "6" => "60歳〜69歳",
+    "7" => "70歳以上"
+);
 ?>
 <html>
     <head>
@@ -70,7 +76,7 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
                         <p>酸化はシミ・シワ・たるみの原因になりますが<b>、ぶどう</b>に含まれるアントシアンは体の酸化を防ぎます。</p>
                         <p>ビタミンCたっぷりの<b>柿</b>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
                         <p>知る人ぞ知る<b>カムカム</b>には、美白効果があるエラグ酸が含まれています。</p>
-                        <P>色々な果物を調べてみるのも楽しめるかもしれません。</P>
+                        <p>色々な果物を調べてみるのも楽しめるかもしれません。</p>
                     </div>
                 </div>
                 <div class="box_design">
@@ -91,7 +97,7 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
             <div class="introduction">
                 <div id="button_orange" class="introduction_orange introduction_fruit select_button_effect active">
                     <div class="introduction_photo">
-                        <img src="img\orange.jpg" class="introduction_photo_size">
+                        <img src="img/orange.jpg" class="introduction_photo_size">
                     </div>
                     <div class="introduction_bg_design introduction_font_design introduction_bg_orange">
                         <h3 class="introduction_title">オレンジ</h3>
@@ -111,7 +117,7 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
                 </div>
                 <div id="button_grape" class="introduction_grape introduction_fruit select_button_effect">
                     <div class="introduction_photo">
-                        <img src="img\grape.jpg" class="introduction_photo_size">
+                        <img src="img/grape.jpg" class="introduction_photo_size">
                     </div>
                     <div class="introduction_bg_design introduction_font_design introduction_bg_grape">
                         <h3 class="introduction_title">ブドウ</h3>
@@ -131,7 +137,7 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
                 </div>
                 <div id="button_strawberry" class="introduction_strawberry introduction_fruit select_button_effect">
                     <div class="introduction_photo">
-                        <img src="img\strawberry.jpg" class="introduction_photo_size">
+                        <img src="img/strawberry.jpg" class="introduction_photo_size">
                     </div>
                     <div class="introduction_bg_design introduction_font_design introduction_bg_strawberry">
                         <h3 class="introduction_title">イチゴ</h3>
@@ -162,59 +168,51 @@ $age_ranges = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳
                 </div>
             </div>
             <h2 id="inquiry_link" class="subtitle">お問い合わせ</h2>
-            <?php
-            $esc = array();
-            if(!empty($_POST)) {
-                foreach($_POST as $key => $value) {
-                    $esc[$key] = htmlspecialchars($value, ENT_QUOTES);
-                }
-            }
-            ?>
             <form action="confirm.php" method="post">
                 <div class="inquiry">
                     <div class="inquiry_box">
                         <table class="inquiry_table">
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>お名前</label></th>
-                                <td class="inquiry_table_design"><input type="text" class="text_range" name="username" value="<?php echo isset($original['username']) ? $original['username'] : null;?>" maxlength="30" required>
+                                <td class="inquiry_table_design">
+                                    <input type="text" class="text_range" name="username" value="<?php echo isset($original['username']) ? $original['username'] : ''; ?>" maxlength="30" required>
                                     <br>
-                                    <?php echo isset($flash['username']) ?  '<span style="color: red;">' . $flash['username']  . '</span>' : null ?>
+                                    <?php echo isset($flash['username']) ? '<span style="color: red;">' . $flash['username'] . '</span>' : ''; ?>
                                 </td>
                             </tr>
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>ご年齢</label></th>
                                 <td class="inquiry_table_design">
-                                <select class="text_range" name="age" required>
-                                    <?php foreach ($age_ranges as $index => $age_range): ?>
-                                    <?php
-                                    $value = $index + 1;
-                                    $selected = in_array($value, $original) ? 'selected' : '';
-                                    ?>
-                                    <option value="<?php echo $value; ?>" <?php echo $selected; ?>><?php echo $age_range; ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                                    <?php echo isset($flash['age']) ?  '<br><span style="color: red;">' . $flash['age']  . '</span>' : null ?>
-                                
+                                    <select class="text_range" name="age" required>
+                                        <?php foreach ($age_ranges as $index => $age_range): ?>
+                                        <?php
+                                        $value = $index + 1;
+                                        $selected = isset($original['age']) && $original['age'] == $value ? 'selected' : '';
+                                        ?>
+                                        <option value="<?php echo $value; ?>" <?php echo $selected; ?>><?php echo $age_range; ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <?php echo isset($flash['age']) ? '<br><span style="color: red;">' . $flash['age'] . '</span>' : ''; ?>
                                 </td>
                             </tr>
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>性別</label></th>
                                 <td class="inquiry_table_design">
-                                <input type="radio" name="sex" id="man" value="1" <?php if ($original['sex'] == '1') echo 'checked'; ?> required>
+                                    <input type="radio" name="sex" id="man" value="1" <?php if (isset($original['sex']) && $original['sex'] == '1') echo 'checked'; ?> required>
                                     <label for="man">男性</label><br>
-                                    <input type="radio" name="sex" id="woman" value="2" <?php if ($original['sex'] == '2') echo 'checked'; ?> required>
+                                    <input type="radio" name="sex" id="woman" value="2" <?php if (isset($original['sex']) && $original['sex'] == '2') echo 'checked'; ?> required>
                                     <label for="woman">女性</label>
                                     <br>
-                                    <?php echo isset($flash['sex']) ? '<span style="color: red;">' . $flash['sex']  . '</span>' : null ?>
+                                    <?php echo isset($flash['sex']) ? '<span style="color: red;">' . $flash['sex'] . '</span>' : ''; ?>
                                 </td>
                             </tr>
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>お問い合わせ内容</label></th>
                                 <td class="inquiry_table_design text_range">
-                                    <textarea rows="4" class="text_range text_range_textarea" name="message"  maxlength="1000" required><?php echo isset($original['message']) ? $original['message'] : null;?></textarea>
+                                    <textarea rows="4" class="text_range text_range_textarea" name="message" maxlength="1000" required><?php echo isset($original['message']) ? $original['message'] : ''; ?></textarea>
                                     <br>
                                     <div class="flash_message_color">
-                                    <?php echo isset($flash['message']) ? '<span style="color: red;">' . $flash['message'] . '</span>' : null;?>
+                                        <?php echo isset($flash['message']) ? '<span style="color: red;">' . $flash['message'] . '</span>' : ''; ?>
                                     </div>
                                 </td>
                             </tr>

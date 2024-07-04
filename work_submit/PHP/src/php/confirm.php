@@ -1,33 +1,38 @@
 <?php
 session_start();
-if($_SERVER["REQUEST_METHOD"] != "POST"){
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: index.php");
     exit();
 }
-if(empty($_POST['username'])) {
+
+if (empty($_POST['username'])) {
     $_SESSION['flash']['username'] = 'この項目は必須です。';
-}else {
-    if( 30 < mb_strlen($_POST['username'])) {
-        $_SESSION['flash']['username']  = '30文字以内で入力してください。';
-    }
+} elseif (30 < mb_strlen($_POST['username'])) {
+    $_SESSION['flash']['username'] = '30文字以内で入力してください。';
 }
-if(empty($_POST['age'])) {
+
+if (empty($_POST['age'])) {
     $_SESSION['flash']['age'] = 'この項目は必須です。';
 }
-if(empty($_POST['sex'])) {
+
+if (empty($_POST['sex'])) {
     $_SESSION['flash']['sex'] = 'この項目は必須です。';
+} elseif ($_POST['sex'] !== '1' && $_POST['sex'] !== '2') {
+    $_SESSION['flash']['sex'] = '値が不正です。';
 }
-if(empty($_POST['message'])) {
+
+
+if (empty($_POST['message'])) {
     $_SESSION['flash']['message'] = 'この項目は必須です。';
-}else {
-    if( 1000 < mb_strlen($_POST['message'])) {
-        $_SESSION['flash']['message']  = '1000文字以内で入力してください。';
-    }
+} elseif (1000 < mb_strlen($_POST['message'])) {
+    $_SESSION['flash']['message'] = '1000文字以内で入力してください。';
 }
+
 $_SESSION['original']['username'] = $_POST['username'];
 $_SESSION['original']['age'] = $_POST['age'];
-$_SESSION['original']['sex'] = $_POST['sex']; 
+$_SESSION['original']['sex'] = $_POST['sex'];
 $_SESSION['original']['message'] = $_POST['message'];
+
 if (!empty($_SESSION['flash'])) {
     header('Location: /php/index.php#inquiry_link');
     exit();
@@ -49,7 +54,7 @@ if (!empty($_SESSION['flash'])) {
                             <br>
                         </th>
                         <td class="inquiry_table_design">
-                            <p><?php echo $_POST['username'] ?></p>
+                            <p><?php echo htmlspecialchars($_POST['username'], ENT_QUOTES); ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -70,7 +75,7 @@ if (!empty($_SESSION['flash'])) {
                                     "7" => "70歳以上"
                                 );
                                 if (isset($_POST['age']) && array_key_exists($_POST['age'], $age_ranges)) {
-                                    echo $age_ranges[$_POST['age']];
+                                    echo htmlspecialchars($age_ranges[$_POST['age']], ENT_QUOTES);
                                 }
                                 ?>
                             </p>
@@ -82,7 +87,7 @@ if (!empty($_SESSION['flash'])) {
                             <br>
                         </th>
                         <td class="inquiry_table_design">
-                            <p><?php if($_POST['sex'] === "1" ){ echo '男性'; } else {echo '女性' ; }?></p>
+                            <p><?php echo $_POST['sex'] === "1" ? '男性' : '女性'; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -91,7 +96,7 @@ if (!empty($_SESSION['flash'])) {
                             <br>
                         </th>
                         <td class="inquiry_table_design text_range">
-                            <p><?php echo $_POST['message'] ?></p>
+                            <p><?php echo htmlspecialchars($_POST['message'], ENT_QUOTES); ?></p>
                         </td>
                     </tr>
                 </table>
@@ -100,10 +105,12 @@ if (!empty($_SESSION['flash'])) {
             <div class="input_area">
                 <input type="submit" name="submit" value="送信" class="btn-border">
                 <input type='button' onclick='history.back()' value='戻る' class="btn-border">
-                <input type="hidden" name="username" value="<?php echo $esc['username'] ?>">
-                <input type="hidden" name="age" value="<?php echo $esc['age'] ?>">
-                <input type="hidden" name="sex" value="<?php echo $esc['sex'] ?>">
-                <input type="hidden" name="message" value="<?php echo $esc['message'] ?>">
+            </div>
+            <div>
+                <input type="hidden" name="username" value="<?php echo htmlspecialchars($_POST['username'], ENT_QUOTES); ?>">
+                <input type="hidden" name="age" value="<?php echo htmlspecialchars($_POST['age'], ENT_QUOTES); ?>">
+                <input type="hidden" name="sex" value="<?php echo htmlspecialchars($_POST['sex'], ENT_QUOTES); ?>">
+                <input type="hidden" name="message" value="<?php echo htmlspecialchars($_POST['message'], ENT_QUOTES); ?>">
             </div>
         </form>
     </body>

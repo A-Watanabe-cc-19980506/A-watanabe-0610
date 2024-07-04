@@ -12,14 +12,13 @@ function fibonacci($n){
     }
     $a = 0;
     $b = 1;
-    $c = 1;
-    for($i = 1; $i < $n; $i++){
-        $c = $a + $b;
+    $sum = $a + $b;
+    for($i = 0; $i < $n; $i++){
+        $sum = $a + $b;
         $a = $b;
-        $b = $c;
+        $b = $sum;
     }
-    echo $c;
+    return $sum;
 }
-
-fibonacci(101);
-?>
+$sum = fibonacci(100);
+echo $sum;

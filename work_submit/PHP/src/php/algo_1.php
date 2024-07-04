@@ -32,4 +32,3 @@ function sumUsingForeach($list) {
     return $sum;
 }
 echo sumUsingForeach($list3);
-?>
