@@ -4,8 +4,6 @@
 table,th,tr,td{
     border-collapse: collapse;
     border: 1px solid gray;
-}
-.table_tr,.table_th,.table_td,.div_center{
     text-align: center;
 }
 
