@@ -8,7 +8,7 @@ table,th,tr,td{
     text-align: center;
 }
 
-span{
+.color_change{
     color: red;
 }
 
@@ -30,7 +30,7 @@ ul{
     list-style: none;
 }
 
-.color_change:hover{
+.mouse_over:hover{
     color: red;
 }
 
@@ -77,8 +77,8 @@ ul{
 
 .square_left_top{
     position: absolute;
-    top: 15px;
-    left: 125px;
+    top: 16px;
+    left: 127px;
 }
 
 .circle_left_bottom{
@@ -89,8 +89,8 @@ ul{
 
 .square_left_bottom{
     position: absolute;
-    bottom: 125px;
-    left: 16px;
+    bottom: 128px;
+    left: 17px;
 }
 
 .circle_right_top{
@@ -101,8 +101,8 @@ ul{
 
 .square_right_top{
     position: absolute;
-    top: 125px;
-    right: 15px;
+    top: 127px;
+    right: 18px;
 }
 
 .circle_right_bottom{
@@ -113,8 +113,8 @@ ul{
 
 .square_right_bottom{
     position: absolute;
-    bottom: 16px;
-    right: 125px;
+    bottom: 17px;
+    right: 128px;
 }
 
 .last_text{
