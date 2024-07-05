@@ -9,7 +9,7 @@ body{
     top: 0;
     position: fixed; /*常にトップに固定*/
     background-color: #F0F8FF;
-    z-index: 500; /*要素の重なりの優先順位*/
+    z-index: 10000; /*要素の重なりの優先順位*/
 }
 .header_name{
     height: 100%; /*親要素(#haeder)の100％の高さ*/
@@ -196,6 +196,9 @@ body{
     display: flex;
     position: absolute;
 }
+.fruits_orange{ /*オレンジを最前面に*/
+    z-index: 500;
+}
 
 .orange_img, .grape_img, .strawberry_img{
     width: 50%;
@@ -278,4 +281,73 @@ body{
     .button_3{
         background-color: #dc143c;
     }
+}
+
+/*INQUIRY*/
+.title_inquiry{
+    margin-top: 101.5px;
+    background-color: pink;
+
+    h2{
+        font-size: 24px;
+        text-align: center;
+    }
+}
+
+.inquiry_box{
+    width: 90%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    height: auto;
+    margin: -1.5px auto;
+    background-color: pink;
+}
+form{
+    width: 100%;
+    height: auto;
+
+    background-color: white;
+}
+table{
+    width: 100%;
+    height: auto;
+    table-layout: fixed; /*列幅の固定(ここでは309列でwidth:100%を指定しているのでその値で固定)*/
+}
+tr{
+    width: 100%;
+    height: auto;
+}
+table, td{
+    border: 1.5px solid #c0c0c0; /*枠線の設定*/
+    border-collapse: collapse; /*枠線を1本にする*/
+}
+
+.tableheader{
+    width: 30%;
+    height: 80px;
+
+    /*文字の設定*/
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left; /*align:水平方向*/
+    vertical-align: top; /*vertical:垂直方向*/
+    font-weight: bold;
+
+    background-color: #d5ead8;
+}
+
+.data{
+    width: 70%;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left; /*align:水平方向*/
+    vertical-align: top; /*vertical:垂直方向*/
+    font-family: Arial;
+}
+.name, .age, .textarea{
+    width: 100%;
+    border-color: #c0c0c0;
+}
+
+.textarea{
+    line-height: 2em;
+    resize: none; /*右下の伸縮ボタンを消す*/
 }

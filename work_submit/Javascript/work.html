@@ -69,6 +69,7 @@
         </div>
         <div class="contents_2">
             <div class="contents_fruits">
+                <!-- ORANGE -->
                 <div class="fruits_orange">
                     <div class="orange_img"></div>
                     <div class="orange_box">
@@ -87,6 +88,7 @@
                         </div>
                     </div>
                 </div>
+                <!-- GRAPE -->
                 <div class="fruits_grape">
                     <div class="grape_img"></div>
                     <div class="grape_box">
@@ -105,6 +107,7 @@
                         </div>
                     </div>
                 </div>
+                <!-- STRAWBERRY -->
                 <div class="fruits_strawberry">
                     <div class="strawberry_img"></div>
                     <div class="strawberry_box">
@@ -130,24 +133,25 @@
                 <button class="btn button_3"></button>
             </div>
         </div>
-         <!-- FORM -->
-        <div id="jump_form" class="title">
+         <!-- INQUIRY -->
+        <div id="jump_form" class="title_inquiry">
             <h2>お問い合わせ</h2>
         </div>
         <div class="inquiry_box">
             <form>
                 <table>
                     <tr>
-                        <td>お名前</td>
-                        <td><input type="text" name="name">
+                        <td class="tableheader">お名前</td>
+                        <td class="data">
+                            <input class="name" type="text" name="name">
                             <p>例）山田 太郎</p>
                         </td>
                     </tr>
 
                     <tr>
-                        <td>ご年齢</td>
-                        <td>
-                            <select name="bloodtype">
+                        <td class="tableheader">ご年齢</td>
+                        <td class="data">
+                            <select class="age" name="bloodtype">
                                 <option value="20歳未満">20歳未満</option>
                                 <option value="20~29歳">20~29歳</option>
                                 <option value="30~39歳">30~39歳</option>
@@ -160,16 +164,17 @@
                     </tr>
 
                     <tr>
-                        <td>性別</td>
-                        <td>
-                            <label><input type="radio" name="sex" value="men">男性</label>
-                            <label><input type="radio" name="sex" value="women">女性</label>
+                        <td class="tableheader">性別</td>
+                        <td class="data">
+                            <label><input class="sex" type="radio" name="sex" value="men">男性</label>
+                            <br>
+                            <label><input class="sex" type="radio" name="sex" value="women">女性</label>
                         </td>
                     </tr>
 
                     <tr>
-                        <td>お問い合わせ内容</td>
-                        <td><input type="text" name="inquirytext"></td>
+                        <td class="tableheader">お問い合わせ内容</td>
+                        <td class="data"><textarea class="textarea" type="text" name="inquirytext"></textarea></td>
                     </tr>
                 </table>
             </form>
