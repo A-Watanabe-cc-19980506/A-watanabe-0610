@@ -11,12 +11,13 @@
     $session_token = isset ($_SESSION['token']) ? $_SESSION['token'] : "";
     unset($_SESSION['token']);
 
-    $name = $_POST['name'];
-    $age = $_POST['age'];
-    $gender = $_POST['gender'];
-    $question = $_POST['question'];
-    $display_fig = $_POST['display_fig'];
-    $request = $_POST['request'];
+    $name = $_SESSION['flash']['name_complete'];
+    $age = $_SESSION['flash']['age_complete'];
+    $gender = $_SESSION['flash']['gender_complete'];
+    $question = $_SESSION['flash']['question_complete'];
+    $display_fig = $_SESSION['flash']['display_fig_complete'];
+    $request = $_SESSION['flash']['request_complete'];
+    unset($_SESSION['flash']);
 
     require_once ('db_connect.php');
 

@@ -64,6 +64,13 @@
         exit();
     }
 
+    $_SESSION['flash']['name_complete'] = $_POST['name'];
+    $_SESSION['flash']['age_complete'] = $_POST['age'];
+    $_SESSION['flash']['gender_complete'] = $_POST['gender'];
+    $_SESSION['flash']['question_complete'] = $_POST['question'];
+    $_SESSION['flash']['display_fig_complete'] = $_POST['display_fig'];
+    $_SESSION['flash']['request_complete'] = $_POST['request'];
+
 ?>
 
 <html>
@@ -78,7 +85,6 @@
                 <tr>
                     <th id="name">お名前</th>
                     <td id="name_after">
-                        <input type="hidden" name="name" value="<?php echo $_POST['name'] ?>">
                         <?php 
                             echo $_POST['name']; 
                         ?>    
@@ -87,7 +93,6 @@
                 <tr>
                     <th id="age">ご年齢</th>
                     <td id="age_after">
-                        <input type="hidden" name="age" value="<?php echo $_POST['age'] ?>">
                         <?php
                             echo $age_sent;
                         ?>
@@ -97,7 +102,6 @@
                 <tr>
                     <th id="sex">性別</th>
                     <td id="sex_after">
-                        <input type="hidden" name="gender" value="<?php echo $_POST['gender'] ?>">
                         <?php
                             echo $gender_sent;
                         ?>
@@ -106,7 +110,6 @@
                 <tr>
                     <th id="contents_of_inquiry">お問い合わせ内容</th>
                     <td id="cof_after">
-                        <input type="hidden" name="question" value="<?php echo $_POST['question'] ?>">
                         <?php
                             echo $_POST['question'];
                         ?>
@@ -115,7 +118,6 @@
                 <tr>
                     <th id="reqest">ご要望</th>
                     <td id="req_after">
-                        <input type="hidden" name="request" value="<?php echo $_POST['request'] ?>">
                         <?php
                             echo $_POST['request'];
                         ?>
@@ -123,7 +125,6 @@
                 </tr>
             </table>
             <div class="public_div">
-            <input type="hidden" name="display_fig" value=<?php echo $display_fig ?>>
                 <?php if ($display_fig == '1') : ?>
                     <p class="text_red public_text">問い合わせを公開する</p>
                     <?php else : ?>
