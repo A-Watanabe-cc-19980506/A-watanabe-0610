@@ -18,7 +18,6 @@ table,th,tr,td{
 
 .smp_img{
     border-radius: 10%;
-    margin-left: 30px;
 }
 
 .ul_part{
@@ -56,16 +55,16 @@ ul{
 }
 
 .circle{
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     background-color: lightgray;
 }
 
 .square{
     transform: rotate(45deg);
-    width: 80px;
-    height: 80px;
+    width: 71.4px;
+    height: 71.4px;
     background-color: lightgray;
 }
 
@@ -77,8 +76,8 @@ ul{
 
 .square_left_top{
     position: absolute;
-    top: 16px;
-    left: 127px;
+    top: 14.3px;
+    left: 114.3px;
 }
 
 .circle_left_bottom{
@@ -89,8 +88,8 @@ ul{
 
 .square_left_bottom{
     position: absolute;
-    bottom: 128px;
-    left: 17px;
+    bottom: 114px;
+    left: 14.3px;
 }
 
 .circle_right_top{
@@ -101,8 +100,8 @@ ul{
 
 .square_right_top{
     position: absolute;
-    top: 127px;
-    right: 18px;
+    top: 114px;
+    right: 14.3px;
 }
 
 .circle_right_bottom{
@@ -113,8 +112,8 @@ ul{
 
 .square_right_bottom{
     position: absolute;
-    bottom: 17px;
-    right: 128px;
+    bottom: 14.3px;
+    right: 114px;
 }
 
 .last_text{
