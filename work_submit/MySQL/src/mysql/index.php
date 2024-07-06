@@ -182,16 +182,17 @@
                         <td class="contact_td">
                             <select name="age" class="width_full small_area" name="age" required>
                                 <?php
-                                $age = [
-                                    1 => '20歳未満',
-                                    2 => '20～29歳',
-                                    3 => '30～39歳',
-                                    4 => '40～49歳',
-                                    5 => '50～59歳',
-                                    6 => '60～69歳',
-                                    7 => '70歳以上'
-                                ];
-                                foreach ($age as $key => $value) : ?>
+                                    $age = [
+                                        1 => '20歳未満',
+                                        2 => '20～29歳',
+                                        3 => '30～39歳',
+                                        4 => '40～49歳',
+                                        5 => '50～59歳',
+                                        6 => '60～69歳',
+                                        7 => '70歳以上'
+                                    ];
+                                    foreach ($age as $key => $value) : 
+                                ?>
                                 <option value=<?php echo "$key" ?>>
                                     <?php echo $value ?>
                                 </option>

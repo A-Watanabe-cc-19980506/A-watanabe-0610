@@ -22,11 +22,7 @@
     ];
     $gender_sent = $gender[$_POST['gender']];
 
-    if (!$_POST['display_fig'] == 1){
-        $_POST['display_fig'] = 0;
-    }
-
-    if (empty($_POST['name'])) {
+      if (empty($_POST['name'])) {
         $_SESSION['flash']['name'] = 'お名前は必ず入力してください。';
     } else if (mb_strlen($_POST['name']) > 30) {
         $_SESSION['flash']['name'] = 'お名前は30文字以内で入力してください。';
@@ -64,12 +60,10 @@
         exit();
     }
 
-    $_SESSION['flash']['name_complete'] = $_POST['name'];
-    $_SESSION['flash']['age_complete'] = $_POST['age'];
-    $_SESSION['flash']['gender_complete'] = $_POST['gender'];
-    $_SESSION['flash']['question_complete'] = $_POST['question'];
-    $_SESSION['flash']['display_fig_complete'] = $_POST['display_fig'];
-    $_SESSION['flash']['request_complete'] = $_POST['request'];
+    $fields = ['name', 'age', 'gender', 'question', 'display_fig', 'request'];
+    foreach ($fields as $field) {
+        $_SESSION['flash'][$field . '_complete'] = $_POST[$field];
+    }
 
 ?>
 
@@ -127,7 +121,7 @@
             <div class="public_div">
                 <?php if ($display_fig == '1') : ?>
                     <p class="text_red public_text">問い合わせを公開する</p>
-                    <?php else : ?>
+                <?php else : ?>
                     <p class="public_text">問い合わせを公開しない</p>  
                 <?php endif ?>
             </div>
