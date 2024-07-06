@@ -1,0 +1,39 @@
+p{
+    font-size: 10px;
+    display: none;
+}
+ul{
+    width: 100px;
+}
+li{
+    color: blue;
+}
+.google{
+    pointer-events: none;
+}
+#title{
+    color: blueviolet;
+    font-size: 40px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    animation: fadeOut 2s;
+    animation-fill-mode: both;
+}
+@keyframes fadeOut{
+    0%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+    } 
+}
+.sample{
+    animation: colorchange 3s ease;
+}
+@keyframes colorchange{
+    from{
+        color: red;
+    }
+    to{
+        color: blue;
+    }
+}

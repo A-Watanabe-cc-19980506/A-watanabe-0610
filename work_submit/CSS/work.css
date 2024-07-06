@@ -1,0 +1,121 @@
+.table_part{
+    background-color: lightgray;
+}
+
+table,th,tr,td{
+    border-collapse: collapse;
+    border: 1px solid gray;
+    text-align: center;
+}
+
+.color_change{
+    color: red;
+}
+
+.img_part{
+    text-align: center;
+}
+
+.smp_img{
+    border-radius: 10%;
+}
+
+.ul_part{
+    background-color: lightgray;
+}
+
+ul{
+    padding-left: 0%;
+    list-style: none;
+}
+
+.mouse_over:hover{
+    color: red;
+}
+
+.free_space{
+    position: relative;
+    width: 1000px;
+    height: 500px;
+    margin: auto;
+    background-color: gray;
+}
+
+.free_text{
+    color: white;
+    font-size: 20px;
+    text-shadow: 2px 2px  black;
+}
+
+.text_part{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+
+.square{
+    transform: rotate(45deg);
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+}
+
+.circle_left_top{
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.square_left_top{
+    position: absolute;
+    top: 14.3px;
+    left: 114.3px;
+}
+
+.circle_left_bottom{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.square_left_bottom{
+    position: absolute;
+    bottom: 114px;
+    left: 14.3px;
+}
+
+.circle_right_top{
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.square_right_top{
+    position: absolute;
+    top: 114px;
+    right: 14.3px;
+}
+
+.circle_right_bottom{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.square_right_bottom{
+    position: absolute;
+    bottom: 14.3px;
+    right: 114px;
+}
+
+.last_text{
+    font-size: 20px;
+}
