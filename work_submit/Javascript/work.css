@@ -44,8 +44,8 @@ html {
     }
     /*ハンバーガー*/
     #hummenu {
-    position: fixed;
-    z-index: 99;
+        position: fixed;
+        z-index: 99;
     }
     #hummenu input{
         display: none;
@@ -382,13 +382,13 @@ html {
     }
 
     .contact-item {
-    text-align: left; 
-    width: 50%; 
-    background-color: #D5EAD8;
+        text-align: left; 
+        width: 50%; 
+        background-color: #D5EAD8;
     }
 
     .contact-body {
-    width: 70%; 
+        width: 70%; 
     }
     .form-textarea{
         width: 100%;
