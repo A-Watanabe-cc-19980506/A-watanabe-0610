@@ -10,39 +10,41 @@ window.addEventListener('scroll', ()=> {
     }
   }
 });
-//画像切り替え
-//切り替えたい要素
-let box1=document.getElementById('box1');
-let box2=document.getElementById('box2');
-let box3=document.getElementById('box3');
-let orange=document.getElementById('orange');
-let grape=document.getElementById('grape');
-let strawberry=document.getElementById('strawberry');
-//オレンジ以外の要素を非表示
 
-orange.classList.remove('hidden')
-strawberry.classList.add('hidden')//strawberryを消す
-grape.classList.add('hidden')//grapeを消す
+//画像切り替え
+//オレンジ以外の要素を非表示
+orange.classList.remove('hidden');
+strawberry.classList.add('hidden');//strawberryを消す
+grape.classList.add('hidden');//grapeを消す
 
 //box1をクリックするとオレンジ以外非表示
-box1.addEventListener('click',()=>{
-  orange.classList.remove('hidden')
-  grape.classList.add('hidden')
-  strawberry.classList.add('hidden')
-})
+box_or.addEventListener('click',()=>{
+  orange.classList.remove('hidden');
+  grape.classList.add('hidden');
+  strawberry.classList.add('hidden');
+});
 //box2をクリックするとグレープ以外非表示
-box2.addEventListener('click',()=>{
-  orange.classList.add('hidden')
-  grape.classList.remove('hidden')
-  strawberry.classList.add('hidden')
-})
+box_gr.addEventListener('click',()=>{
+  orange.classList.add('hidden');
+  grape.classList.remove('hidden');
+  strawberry.classList.add('hidden');
+});
 //box3をクリックするとストロベリー以外非表示
-box3.addEventListener('click',()=>{
-  orange.classList.add('hidden')
-  grape.classList.add('hidden')
-  strawberry.classList.remove('hidden')
+box_st.addEventListener('click',()=>{
+  orange.classList.add('hidden');
+  grape.classList.add('hidden');
+  strawberry.classList.remove('hidden');
 });
 
-//ハンバーガーメニューリンクを選択後閉じる
+//リンクを押したとき.ハンバーガーチェックボタンをONからOFFに切り替え
+const humcheck = document.getElementById('humcheck');
+const inner_grobal = document.querySelectorAll('.inner_grobal');
 
-document.querySelectorAll('.inner_grobal').forEach(e=>e.addEventListener('click', ()=>document.getElementById('humclose').click()))
+//nodelistで取得しているため、forEach使用可
+//配列データに特化した繰り返し処理を簡単に実行できるメソッドforEach使用
+inner_grobal.forEach((e)=>{
+e.addEventListener('click',()=>{
+  // ハンバーガーメニューのcheckedを外す
+  humcheck.checked = false;
+});
+});
