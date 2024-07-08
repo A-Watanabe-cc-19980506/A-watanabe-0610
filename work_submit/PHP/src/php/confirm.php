@@ -106,12 +106,6 @@ if (!empty($_SESSION['flash'])) {
                 <input type="submit" name="submit" value="送信" class="btn-border">
                 <input type='button' onclick='history.back()' value='戻る' class="btn-border">
             </div>
-            <div>
-                <input type="hidden" name="username" value="<?php echo htmlspecialchars($_POST['username'], ENT_QUOTES); ?>">
-                <input type="hidden" name="age" value="<?php echo htmlspecialchars($_POST['age'], ENT_QUOTES); ?>">
-                <input type="hidden" name="sex" value="<?php echo htmlspecialchars($_POST['sex'], ENT_QUOTES); ?>">
-                <input type="hidden" name="message" value="<?php echo htmlspecialchars($_POST['message'], ENT_QUOTES); ?>">
-            </div>
         </form>
     </body>
 </html>

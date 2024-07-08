@@ -184,13 +184,11 @@ $age_ranges = array(
                                 <th class="inquiry_head inquiry_table_design"><label>ご年齢</label></th>
                                 <td class="inquiry_table_design">
                                     <select class="text_range" name="age" required>
-                                        <?php foreach ($age_ranges as $index => $age_range): ?>
                                         <?php
-                                        $value = $index + 1;
-                                        $selected = isset($original['age']) && $original['age'] == $value ? 'selected' : '';
+                                        foreach ($age_ranges as $key => $label) {
+                                            echo "<option value=\"$key\">$label</option>";
+                                        }
                                         ?>
-                                        <option value="<?php echo $value; ?>" <?php echo $selected; ?>><?php echo $age_range; ?></option>
-                                        <?php endforeach; ?>
                                     </select>
                                     <?php echo isset($flash['age']) ? '<br><span style="color: red;">' . $flash['age'] . '</span>' : ''; ?>
                                 </td>
