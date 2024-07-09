@@ -30,7 +30,7 @@
 
             $stmt = $dbh->prepare($sql);
 
-            $param = array(':name' => $name, ':age' => $age, ':gender' => $gender, ':question' => $question,'display_fig' => $display_fig, ':request' => $request);
+            $param = [':name' => $name, ':age' => $age, ':gender' => $gender, ':question' => $question,'display_fig' => $display_fig, ':request' => $request];
 
             $stmt->execute($param);
 
