@@ -4,35 +4,28 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: index.php");
     exit();
 }
-
 if (empty($_POST['username'])) {
     $_SESSION['flash']['username'] = 'この項目は必須です。';
 } elseif (30 < mb_strlen($_POST['username'])) {
     $_SESSION['flash']['username'] = '30文字以内で入力してください。';
 }
-
 if (empty($_POST['age'])) {
     $_SESSION['flash']['age'] = 'この項目は必須です。';
 }
-
 if (empty($_POST['sex'])) {
     $_SESSION['flash']['sex'] = 'この項目は必須です。';
 } elseif ($_POST['sex'] !== '1' && $_POST['sex'] !== '2') {
     $_SESSION['flash']['sex'] = '値が不正です。';
 }
-
-
 if (empty($_POST['message'])) {
     $_SESSION['flash']['message'] = 'この項目は必須です。';
 } elseif (1000 < mb_strlen($_POST['message'])) {
     $_SESSION['flash']['message'] = '1000文字以内で入力してください。';
 }
-
 $_SESSION['original']['username'] = $_POST['username'];
 $_SESSION['original']['age'] = $_POST['age'];
 $_SESSION['original']['sex'] = $_POST['sex'];
 $_SESSION['original']['message'] = $_POST['message'];
-
 if (!empty($_SESSION['flash'])) {
     header('Location: /php/index.php#inquiry_link');
     exit();
