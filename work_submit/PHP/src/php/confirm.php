@@ -22,10 +22,6 @@ if (empty($_POST['message'])) {
 } elseif (1000 < mb_strlen($_POST['message'])) {
     $_SESSION['flash']['message'] = '1000文字以内で入力してください。';
 }
-$_SESSION['original']['username'] = $_POST['username'];
-$_SESSION['original']['age'] = $_POST['age'];
-$_SESSION['original']['sex'] = $_POST['sex'];
-$_SESSION['original']['message'] = $_POST['message'];
 if (!empty($_SESSION['flash'])) {
     header('Location: /php/index.php#inquiry_link');
     exit();

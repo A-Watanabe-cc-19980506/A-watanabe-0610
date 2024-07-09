@@ -2,7 +2,6 @@
 session_start();
 $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
 unset($_SESSION['flash']);
-unset($_SESSION['original']);
 $age_ranges = array(
     "1" => "20歳未満",
     "2" => "20歳〜29歳",
