@@ -175,7 +175,7 @@ $age_ranges = array(
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>お名前</label></th>
                                 <td class="inquiry_table_design">
-                                    <input type="text" class="text_range" name="username" value="<?php echo isset($original['username']) ? $original['username'] : ''; ?>" maxlength="30" required>
+                                    <input type="text" class="text_range" name="username" maxlength="30" required>
                                     <br>
                                     <?php echo isset($flash['username']) ? '<span style="color: red;">' . $flash['username'] . '</span>' : ''; ?>
                                 </td>
@@ -196,9 +196,9 @@ $age_ranges = array(
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>性別</label></th>
                                 <td class="inquiry_table_design">
-                                    <input type="radio" name="sex" id="man" value="1" <?php if (isset($original['sex']) && $original['sex'] == '1') echo 'checked'; ?> required>
+                                    <input type="radio" name="sex" id="man" value="1" required>
                                     <label for="man">男性</label><br>
-                                    <input type="radio" name="sex" id="woman" value="2" <?php if (isset($original['sex']) && $original['sex'] == '2') echo 'checked'; ?> required>
+                                    <input type="radio" name="sex" id="woman" value="2" required>
                                     <label for="woman">女性</label>
                                     <br>
                                     <?php echo isset($flash['sex']) ? '<span style="color: red;">' . $flash['sex'] . '</span>' : ''; ?>
@@ -207,7 +207,7 @@ $age_ranges = array(
                             <tr>
                                 <th class="inquiry_head inquiry_table_design"><label>お問い合わせ内容</label></th>
                                 <td class="inquiry_table_design text_range">
-                                    <textarea rows="4" class="text_range text_range_textarea" name="message" maxlength="1000" required><?php echo isset($original['message']) ? $original['message'] : ''; ?></textarea>
+                                    <textarea rows="4" class="text_range text_range_textarea" name="message" maxlength="1000" required></textarea>
                                     <br>
                                     <div class="flash_message_color">
                                         <?php echo isset($flash['message']) ? '<span style="color: red;">' . $flash['message'] . '</span>' : ''; ?>
