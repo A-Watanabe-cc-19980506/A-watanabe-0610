@@ -1,0 +1,74 @@
+body {
+    font-family: serif;
+}
+
+.back_top {
+    font-family: Meiryo;
+    text-decoration: underline;
+}
+.list {
+    width: 100%;
+    display: flex;
+    border-right: 1px solid silver;
+}
+
+.list_item {
+    width: 10%;
+    display: flex;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    height: auto;
+    min-height: 80px;
+}
+
+.list_head {
+    width: 30%;
+    border-right: 1px solid silver;
+    background-color: #D5EAD8;
+    padding: 10px;
+}
+
+.list_body {
+    width: 70%;
+    margin: auto;
+    padding: 10px;
+    text-align: center;
+}
+
+.list_que {
+    width: 80%;
+    display: flex;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    height: auto;
+    min-height: 80px;
+}
+
+.list_que_head {
+    background-color: #D5EAD8;
+    width: 3%;
+    padding: 10px;
+    border-right: 1px solid silver;
+}
+
+.list_que_body {
+    width: 97%;
+    margin: auto;
+    vertical-align: middle;
+    padding: 10px;
+    word-break: break-all;
+}
+
+.back_main_div {
+    display: flex;
+}
+
+.back_main {
+    margin: 50px auto;
+}
+
+.font_Meiryo {
+    font-family: 'メイリオ', 'Meiryo', sans-serif;
+}
