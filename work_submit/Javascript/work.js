@@ -1,5 +1,4 @@
 // ハンバーガーメニュー
-
 const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.mobile_nav_position');
 const overlay = document.querySelector('.overlay');

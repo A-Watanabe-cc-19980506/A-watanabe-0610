@@ -1,38 +1,6 @@
  <!-- 
  配列infoを使って、以下の表示を実現してください。
  
-$info = [
-  [
-    'name' => '米田',
-    'point' => [
-      '国語' => 40,
-      '数学' => 30,
-      '英語' => 30,
-      '理科' => 20,
-      '社会' => 30,
-    ]
-  ],
-  [
-    'name' => '麦田',
-    'point' => [
-      '国語' => 40,
-      '数学' => 20,
-      '英語' => 10,
-      '理科' => 100,
-      '社会' => 70,
-    ]
-  ],
-  [
-    'name' => '肉倉',
-    'point' => [
-      '国語' => 80,
-      '数学' => 90,
-      '英語' => 70,
-      '理科' => 100,
-      '社会' => 70,
-    ]
-  ]
-];
 
 米田さんの試験結果は以下になります。
 国語は40点で、成績は可です。
@@ -72,6 +40,65 @@ $info = [
 
 ・不可が1個以下かつ合計点数が200点未満の場合は、最後の一文に以下を追加してください。
 「合計点数がZZ点なので、落第です。」
-
-
 -->
+<?php
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+foreach ($info as $student) {
+  $name = $student['name'];
+  $points = $student['point'];
+  $total_points = 0;
+  $failure_subjects = 0;  
+  echo "{$name}さんの試験結果は以下になります。"."<br>";
+  foreach ($points as $subject => $score) {
+      $total_points += $score;
+      if ($score >= 80) {
+          $grade = '優';
+      } elseif ($score >= 60) {
+          $grade = '良';
+      } elseif ($score >= 30) {
+          $grade = '可';
+      } else {
+          $grade = '不可';
+          $failure_subjects++;
+      }
+      echo "{$subject}は{$score}点で、成績は{$grade}です。"."<br>";
+  }
+  if ($failure_subjects >= 2) {
+      echo "不可が{$failure_subjects}つあるので、落第です。"."<br>";
+  echo "<br>";
+  } elseif ($failure_subjects < 2 && $total_points < 200) {
+      echo "合計点数が{$total_points}点なので、落第です。"."<br>"; 
+  echo "<br>";
+  }
+}
