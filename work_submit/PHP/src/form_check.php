@@ -1,0 +1,122 @@
+<?php
+session_start();
+// バリデーション
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $errors = [];
+    if (empty($_POST['name'])) {
+        // 名前のバリデーション
+        $errors['name'] = 'この項目は必須です。';
+    } else if (mb_strlen($_POST['name']) > 30) {
+        $errors['name'] = 'お名前は30文字以内で入力してください。';
+    }
+    if ($_POST['age'] === '') {
+        // 年齢のバリデーション
+        $errors['age'] = 'この項目は必須です。';
+    }
+    if (empty($_POST['gender'])) {
+        // 性別のバリデーション
+        $errors['gender'] = 'この項目は必須です。';
+    }
+    if (empty($_POST['contact'])) {
+        // 問い合わせ内容のバリデーション
+        $errors['contact'] = 'この項目は必須です。';
+    } else if (mb_strlen($_POST['contact']) > 1000) {
+        $errors['contact'] = '1000文字以内で入力してください。';
+    }
+    if (count($errors) > 0) {
+        // エラーがあれば入力画面の「お問い合わせ」にリダイレクト
+        $_SESSION['errors'] = $errors;
+        header('Location: ./work.php#section3');
+        exit();
+    }
+} else {
+    // $_SERVER['REQUEST_METHODがpostでない場合にリダイレクト
+    //session_destroy();
+    header('Location: ./work.php');
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <link rel="stylesheet" href="./form_check.css">
+    <title>確認画面</title>
+</head>
+
+<body>
+    <!--果物のある生活-->
+    <main>
+        <!--お問い合わせフォーム-->
+        <div class="form_box">
+            <form id="form_contents">
+                <div class="table_line">
+                    <div class="form_info">
+                        <div class="form_title"><strong>お名前</strong></div>
+                    </div>
+                    <div class="form_entry">
+                        <?php
+                        // 名前の表示
+                        echo $_POST['name'];
+                        ?>
+                    </div>
+                </div>
+                <div class="table_line">
+                    <div class="form_info">
+                        <div class="form_title"><strong>ご年齢</strong></div>
+                    </div>
+                    <div class="form_entry">
+                        <?php
+                        // 年齢の表示
+                        $age = $_POST['age'];
+                        $agePost = [
+                            0 => '20歳未満',
+                            1 => '20~29歳',
+                            2 => '30~39歳',
+                            3 => '40~49歳',
+                            4 => '50~59歳',
+                            5 => '60~69歳',
+                            6 => '70歳以上'
+                        ];
+                        echo $agePost[$age];
+                        ?>
+                    </div>
+                </div>
+                <div class="table_line">
+                    <div class="form_info">
+                        <div class="form_title"><strong>性別</strong></div>
+                    </div>
+                    <div class="form_entry">
+                        <?php
+                        // 性別の表示
+                        echo $_POST['gender'];
+                        ?>
+                    </div>
+                </div>
+                <div class="table_line table_underline">
+                    <div class="form_info">
+                        <div class="form_title"><strong>お問い合わせ内容</strong></div>
+                    </div>
+                    <div class="form_entry long_form">
+                        <?php
+                        // 問い合わせ内容の表示
+                        echo $_POST['contact'];
+                        ?>
+                    </div>
+                </div>
+                <p class="guide_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+            </form>
+            <div class="send_button">
+                <!-- 送信ボタン -->
+                <form action="finish.php" method="post">
+                    <input class="form_sendbutton" type="submit" value="送信">
+                </form>
+                <!-- 戻るボタン -->
+                <form action="work.php" method="get">
+                    <input class="form_sendbutton" type="button" onclick="history.back()" value="戻る">
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
