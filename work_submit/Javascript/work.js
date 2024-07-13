@@ -14,9 +14,6 @@ window.addEventListener('scroll' , function(){
       }
       //PC(1025px以上)処理
     }
-    // if(this.window.scrollY + 0000> targetTop){
-    //   text[i].classList.add('text_aft');
-    // }
   }
 });
 
@@ -75,18 +72,6 @@ window.addEventListener("load", function(){
     });
   });
 });
-
-// ハンバーガーメニュー
-// window.onload = function () {
-//   //  読み込みが完了したら実行したい処理を記述
-//   const btn = document.querySelector('#drawer_open')
-//   const menu = document.getElementById('#hamburger_menu')
-//   btn.addEventListener('click',function(){
-//     console.log('ok!');
-//     btn.classList.toggle('active');
-//     menu.classList.toggle('active');
-//   });
-// };
 
 // ハンバーガーメニューを開閉する<input id="nav-input" type="checkbox" class="nav-unshown">を取得（ここがcheckedになるとハンバーガーメニューが開く）
 const navInput = document.getElementById('drawer_input')

@@ -37,12 +37,6 @@ body {
 .menu-div {
     margin: 10px 20px 0 0;
 }
-/* .area-nav {
-    margin: 10px 20px 0 0;
-    padding-top: 15;
-    list-style: none;
-    display: flex;
-} */
 
 .area-nav {
     padding: 0;
@@ -61,12 +55,6 @@ body {
     font-size: 1.1vw;
     font-family: serif;
 }
-
-/* #main {
-    margin: auto;
-    width: 100%;
-} */
-
 
 #top {
     filter: opacity(80%);
@@ -149,20 +137,7 @@ body {
     margin: auto;
     text-align: center;
     line-height: 100px;
-    /* animation-name: fadein;
-    animation-duration: 1.5s;
-    animation-fill-mode: forwards;
-    opacity: 0; */
 }
-
-/* @keyframes fadein {
-    form {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-} */
 
 .background-color1 {
     background-color: coral;
@@ -220,11 +195,6 @@ body {
 }
 
 .circle1 {
-    /* width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    line-height: 100px;
-    margin: auto;  */
     text-align: center;
     font-family: serif;
     
@@ -237,13 +207,6 @@ body {
 .circle2 {
     text-align: center;
     font-family: serif;
-    /* background-color: #e0c0c0;
-    width: 100px;
-    height: 100px;
-    border-radius: 100%;
-    line-height: 100px;
-    text-align: center;
-    margin: auto; */
 }
 .circle2-2 {
     opacity: 1;
@@ -253,13 +216,6 @@ body {
 .circle3 {
     text-align: center;
     font-family: serif;
-    /* background-color: #d5ead8;
-    width: 100px;
-    height: 100px;
-    border-radius: 100%;
-    line-height: 100px;
-    text-align: center;
-    margin: auto; */
 }
 .circle3-2 {
     opacity: 1;
@@ -278,13 +234,6 @@ body {
 .text {
     font-family: serif;
     overflow-wrap: normal;
-    /* text-align: center; */
-    /* transform: translateY(0px);
-    opacity: 0;
-    transition: 2s; */
-    /* opacity: 0;
-    text-align: center;
-    overflow-wrap: normal; */
 }
 
 .text_contents {
@@ -516,9 +465,6 @@ footer {
     height: 22px;
     width: 30px;
     vertical-align: middle;
-   /*  justify-content: center;
-    align-items: center;
-    position: relative; */
 }
 
 #drawer_close {
@@ -599,12 +545,6 @@ footer {
 /* #area1_contentが縦並び */
     #area1_content {
         display: block;
-        /* display: flex;
-        flex-flow: column;
-        align-items: center;
-        justify-content: center;
-        width: 100vw;
-        height: auto; */
     }
     .square {
         /* padding: 1em;
