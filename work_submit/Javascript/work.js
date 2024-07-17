@@ -26,14 +26,9 @@ let orange=document.getElementById('orange');
 let grape=document.getElementById('grape');
 let strawberry=document.getElementById('strawberry');
 
-//オレンジ以外の要素を非表示
-orange.classList.remove('hidden');
-strawberry.classList.add('hidden');
-grape.classList.add('hidden');
-
 //box_orをクリックするとオレンジ以外非表示
 box_or.addEventListener('click',() => {
-  orange.classList.remove('hidden');
+  orange.classList.toggle('hidden');
   grape.classList.add('hidden');
   strawberry.classList.add('hidden');
 });
@@ -41,7 +36,7 @@ box_or.addEventListener('click',() => {
 //box_grをクリックするとグレープ以外非表示
 box_gr.addEventListener('click',() => {
   orange.classList.add('hidden');
-  grape.classList.remove('hidden');
+  grape.classList.toggle('hidden');
   strawberry.classList.add('hidden');
 });
 
@@ -49,18 +44,15 @@ box_gr.addEventListener('click',() => {
 box_st.addEventListener('click',() => {
   orange.classList.add('hidden');
   grape.classList.add('hidden');
-  strawberry.classList.remove('hidden');
+  strawberry.classList.toggle('hidden');
 });
 
 //リンクを押したとき.ハンバーガーチェックボタンをONからOFFに切り替え
 const humcheck = document.getElementById('humcheck');
 const inner_grobal = document.querySelectorAll('.inner_grobal');
 
-//nodelistで取得しているため、forEach使用可
-//配列データに特化した繰り返し処理を簡単に実行できるメソッドforEach使用
 inner_grobal.forEach((e) => {
-e.addEventListener('click',() => {
-  // ハンバーガーメニューのcheckedを外す
-  humcheck.checked = false;
-});
+  e.addEventListener('click',() => {
+    humcheck.checked = false;
+  });
 });
