@@ -7,6 +7,8 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
+DROP TABLE IF EXISTS `contact_info`;
+
 CREATE TABLE `contact_info` (
     `id` int NOT NULL AUTO_INCREMENT,
     `name` varchar(30) NOT NULL,
@@ -17,7 +19,6 @@ CREATE TABLE `contact_info` (
     `request` text,
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 
 INSERT INTO `contact_info`(`id`, `name`, `age`, `gender`, `question`, `display_flg`, `request`) VALUES
 
