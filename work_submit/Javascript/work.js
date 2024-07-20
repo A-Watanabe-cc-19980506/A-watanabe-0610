@@ -22,29 +22,27 @@ window.addEventListener('scroll', () => {
 let box_or=document.getElementById('box_or');
 let box_gr=document.getElementById('box_gr');
 let box_st=document.getElementById('box_st');
-let orange=document.getElementById('orange');
-let grape=document.getElementById('grape');
-let strawberry=document.getElementById('strawberry');
+let elements = document.getElementsByClassName("contents");
 
 //box_orをクリックするとオレンジ以外非表示
 box_or.addEventListener('click',() => {
-  orange.classList.toggle('hidden');
-  grape.classList.add('hidden');
-  strawberry.classList.add('hidden');
+  elements[0].classList.remove('hidden');
+  elements[1].classList.add('hidden');
+  elements[2].classList.add('hidden');
 });
 
 //box_grをクリックするとグレープ以外非表示
 box_gr.addEventListener('click',() => {
-  orange.classList.add('hidden');
-  grape.classList.toggle('hidden');
-  strawberry.classList.add('hidden');
+  elements[0].classList.add('hidden');
+  elements[1].classList.remove('hidden');
+  elements[2].classList.add('hidden');
 });
 
 //box_stをクリックするとストロベリー以外非表示
 box_st.addEventListener('click',() => {
-  orange.classList.add('hidden');
-  grape.classList.add('hidden');
-  strawberry.classList.toggle('hidden');
+  elements[0].classList.add('hidden');
+  elements[1].classList.add('hidden');
+  elements[2].classList.remove('hidden');
 });
 
 //リンクを押したとき.ハンバーガーチェックボタンをONからOFFに切り替え
