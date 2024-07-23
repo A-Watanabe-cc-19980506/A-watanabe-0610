@@ -12,7 +12,7 @@ FROM students;
 answer
 SELECT 
 COUNT(DISTINCT name) AS name_list 
-FROM name;
+FROM students;
 
 問3
 学年ごとの生徒数を表示してください。
@@ -61,16 +61,18 @@ GROUP BY students.id, students.name;
 生徒ごとに理系教科、文系教科、全教科それぞれの合計点数を分けて表示してください。
 表示されるカラム名は「student_id」、「name」、「bun」、「ri」、「sum_all」とします。
 answer
-SELECT
-students.id AS student_id, 
-students.name, 
+SELECT 
+students.id AS student_id,
+students.name,
 SUM(CASE WHEN subjects.category = 1 THEN scores.score ELSE 0 END) AS bun,
 SUM(CASE WHEN subjects.category = 2 THEN scores.score ELSE 0 END) AS ri,
-SUM(scores.score) AS sum_all,
+SUM(scores.score) AS sum_all
 FROM students
 JOIN scores ON students.id = scores.student_id
-JOIN subjects.id = scores.subject_id
-GROUP BY students.id, students.name;
+JOIN subjects ON scores.subject_id = subjects.id
+GROUP BY students.id, students.name
+ORDER BY students.id;
+
 
 
 

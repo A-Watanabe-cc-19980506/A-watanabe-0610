@@ -21,6 +21,9 @@ CREATE TABLE `contact_info` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `contact_info`(`id`, `name`, `age`, `gender`, `question`, `display_flg`, `request`) VALUES
+(1, 'a', 1, 1, 'aaa', 1, 'aaaa'),
+(2, 'b', 2, 1, 'bbb', 0, 'bbbb'),
+(3, 'c', 3, 2, 'ccc', 1, 'cccc');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
