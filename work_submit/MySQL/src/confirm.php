@@ -11,6 +11,8 @@ if (empty($_POST['username'])) {
 }
 if (empty($_POST['age'])) {
     $_SESSION['flash']['age'] = 'この項目は必須です。';
+} elseif (!is_numeric($_POST['age']) || $_POST['age'] < 1 || $_POST['age'] > 7) {
+    $_SESSION['flash']['age'] = '値が不正です。';
 }
 if (empty($_POST['sex'])) {
     $_SESSION['flash']['sex'] = 'この項目は必須です。';
@@ -26,7 +28,7 @@ if (1000 < mb_strlen($_POST['request'])) {
     $_SESSION['flash']['request'] = '1000文字以内で入力してください。';
 }
 if (!empty($_SESSION['flash'])) {
-    header('Location: /php/index.php#inquiry_link');
+    header('Location: /index.php#inquiry_link');
     exit();
 }
 $_SESSION['name'] = $_POST['username'];
