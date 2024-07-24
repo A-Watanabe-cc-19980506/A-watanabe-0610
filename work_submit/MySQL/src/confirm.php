@@ -35,7 +35,7 @@ $_SESSION['name'] = $_POST['username'];
 $_SESSION['age'] = $_POST['age'];
 $_SESSION['gender'] = $_POST['sex'];
 $_SESSION['message'] = $_POST['message'];
-$_SESSION['display_flg'] = isset($_POST['display_flg']) ? 1 : 0;
+$_SESSION['display_flg'] = $_POST['display_flg'];
 $_SESSION['request'] = $_POST['request'];
 ?>
 <html>

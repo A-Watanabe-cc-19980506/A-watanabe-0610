@@ -11,7 +11,7 @@ $stmt->bindValue(':name', $_SESSION['name'], PDO::PARAM_STR);
 $stmt->bindValue(':age', $_SESSION['age'], PDO::PARAM_INT);
 $stmt->bindValue(':gender', $_SESSION['gender'], PDO::PARAM_INT);
 $stmt->bindValue(':question', $_SESSION['message'], PDO::PARAM_STR);
-$stmt->bindValue(':display_flg', $_SESSION['display_flg'] ? 1 : 0, PDO::PARAM_INT);
+$stmt->bindValue(':display_flg', $_SESSION['display_flg'], PDO::PARAM_INT);
 $stmt->bindValue(':request', $_SESSION['request'], PDO::PARAM_STR);
 $stmt->execute(); 
 session_unset();
