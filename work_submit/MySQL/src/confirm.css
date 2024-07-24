@@ -1,0 +1,43 @@
+.inquiry{
+    width: 90%;
+    margin: auto;
+}
+.inquiry_table{
+    width: 100%;
+    height: auto;
+    min-height: 80px;
+    margin: auto;
+    border-collapse: collapse;
+}
+.inquiry_head{
+    width: 30%;
+    background-color: #D5EAD8;
+    font-family: serif;
+    vertical-align: top;
+}
+.inquiry_table_design{
+    height: 80px;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid silver;
+}
+.inquiry_text{
+    margin-top: 50px;
+    font-size: 25px;
+    font-family: serif;
+    text-align: center;
+}
+.input_area{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.inquiry_check_box{
+    margin: 20px auto;
+    text-align: center;
+    font-family: serif;
+}
+.btn-border{
+    margin: auto;
+    border: solid 1px silver;
+}

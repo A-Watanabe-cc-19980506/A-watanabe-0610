@@ -1,0 +1,59 @@
+.form{
+    display: flex;
+    width: 100%;
+}
+.form_row{
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+.form_age{
+    border-bottom: 1px solid silver;
+    width: 10%;
+
+}
+.form_gender{
+    border-bottom: 1px solid silver;
+    width: 10%;
+}
+.form_question{
+    border-bottom: 1px solid silver;
+    width: 80%;
+}
+.form_item{
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #d5EADB;
+}
+.form_item_text{
+    font-family: serif;
+    text-align: center;
+    writing-mode: vertical-rl;
+}
+
+.form_content{
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    padding: 10px;
+}
+.form_content_age{
+    display: flex;
+    flex: 1 1 70%;
+    align-items: center;
+    justify-content: center;
+}
+.form_content_gender{
+    display: flex;
+    flex: 1 1 70%;
+    align-items: center;
+    justify-content: center;
+}
+.form_content_question{
+    border-right: 1px solid silver;
+    width: 100%;
+}
+.main_page_link{
+    text-align: center;
+    margin: 50px auto;
+}
