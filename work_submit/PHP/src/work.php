@@ -252,7 +252,7 @@ session_destroy();
               <strong class="form_item_text">お問い合わせ内容</strong>
             </div>
             <div class="form_content">
-              <textarea class="form_textarea" name="contact" value="<?php echo htmlspecialchars($_POST['contact']) ?>" required maxlength="1000"></textarea>  
+              <textarea class="form_textarea" name="contact" required maxlength="1000"></textarea>
               <p class="error_message">
                 <?php
                 //contactのエラーメッセージ表示
@@ -276,4 +276,5 @@ session_destroy();
 
   <script src="work.js"></script>
 </body>
+
 </html>

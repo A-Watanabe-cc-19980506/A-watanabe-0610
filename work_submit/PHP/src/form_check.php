@@ -68,8 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="form_entry">
                         <?php
                         // 年齢の表示
-                        $age = $_POST['age'];
-                        $agePost = [
+                        $ageOption = [
                             0 => '20歳未満',
                             1 => '20~29歳',
                             2 => '30~39歳',
@@ -78,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             5 => '60~69歳',
                             6 => '70歳以上'
                         ];
-                        echo $agePost[$age];
+                        echo $ageOption[$_POST['age']];
                         ?>
                     </div>
                 </div>

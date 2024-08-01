@@ -85,9 +85,10 @@ option {
 
 .send_button {
     width: 50%;
-    margin: 30px 42%;
     text-align: center;
+    margin: 30px auto;
     display: flex;
+    justify-content: center;
 }
 .form_sendbutton {
     border: solid 1px silver;

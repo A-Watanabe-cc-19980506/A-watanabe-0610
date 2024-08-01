@@ -1,5 +1,5 @@
 <?php
-// post形式でアクセスされた時は入力画面にリダイレクト
+// post形式でない場合は入力画面にリダイレクト
 session_start();
 if ($_SERVER['REQUEST_METHOD'] != 'POST') {
     header('Location: ./work.php');
