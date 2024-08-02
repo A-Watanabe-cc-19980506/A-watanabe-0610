@@ -75,3 +75,67 @@ $info = [
 
 
 -->
+
+ <?php
+  $info = [
+    [
+      'name' => '米田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 30,
+        '英語' => 30,
+        '理科' => 20,
+        '社会' => 30,
+      ]
+    ],
+    [
+      'name' => '麦田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 20,
+        '英語' => 10,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ],
+    [
+      'name' => '肉倉',
+      'point' => [
+        '国語' => 80,
+        '数学' => 90,
+        '英語' => 70,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ]
+  ];
+  foreach ($info as $profile) {
+    echo $profile['name'] . 'さんの試験結果は以下になります。<br>';
+    $count = 0;
+    $total = 0;
+    foreach ($profile['point'] as $subject => $result) {
+      if ($result >= 80) {
+        $judge = '優';
+      } elseif ($result >= 60) {
+        $judge = '良';
+      } elseif ($result >= 30) {
+        $judge = '可';
+      } else {
+        $judge = '不可';
+      }
+      if ($judge === '不可') {
+        $count++;
+      }
+      echo $subject . 'は' . $result . '点で、成績は' . $judge . 'です。<br>';
+      $total = $total + $result;
+    }
+    if ($count >= 2) {
+      echo '不可が' . $count . 'つあるので、落第です。<br>';
+      echo '<br>';
+    }
+    if ($count <= 1 && $total < 200) {
+      echo '合計点数が' . $total . '点なので、落第です。<br>';
+      echo '<br>';
+    }
+  }
+  ?>
