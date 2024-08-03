@@ -1,7 +1,6 @@
 html {
     scroll-padding-top: 72px;
     display: block;
-    
 }
 
 body {
@@ -9,7 +8,7 @@ body {
     margin: 8px;
 }
 
-#globalnav {
+.globalnav {
     font-family: serif;
     position: fixed;
     display: flex;
@@ -20,6 +19,7 @@ body {
     top: 0;
     z-index: 10000;
 }
+
 .div {
     height: 100%;
     display: flex;
@@ -56,18 +56,17 @@ body {
     font-family: serif;
 }
 
-#top {
+.top {
     filter: opacity(80%);
     width: 100%;
     height: 38vw;
     background-image: url(img/main.jpg);
     background-position: center;
     background-repeat: no-repeat;
-    position: relative
+    position: relative;
 }
 
-
-#toptitle {
+.toptitle {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -82,25 +81,21 @@ body {
     color: white;
     top: 50%;
     left: 50%;
-    
 }
 
-.ph-title-aft {
-    animation-name: fadein;
-    animation-duration: 3s;
+#ph-title-aft {
     animation-fill-mode: forwards;
     opacity: 0;
-    /* animation: fadein 5s ease-out forwards; */
 }
 
-@keyframes fadein {
+/* @keyframes fadein {
     from {
         opacity: 0;
     }
     to {
         opacity: 1;
     }
-}
+} */
 
 .area_title {
     height: 1px;
@@ -111,7 +106,7 @@ body {
     font-family: serif;
 }
 
-#area1_content {
+.area1_content {
     width: 85%;
     margin: 50px auto;
     display: flex;
@@ -123,6 +118,7 @@ body {
     margin-left: 50px;
     margin-right: 50px;
 }
+
 .square {
     border: 3px solid silver;
     width: 33%;
@@ -139,15 +135,16 @@ body {
     line-height: 100px;
 }
 
-.background-color1 {
+#kenkou {
     background-color: coral;
-    transition: background-color 1s;
+    /* transition: background-color 1s;
     animation-name: fadeIn1s;
     animation-duration: 2s;
-    animation-fill-mode: forwards;
+    animation-fill-mode: forwards; */
     opacity: 0;
 }
-@keyframes fadeIn1s {
+
+/* @keyframes fadeIn1s {
     from {
         opacity: 0;
     }
@@ -155,36 +152,36 @@ body {
         opacity: 1;
     }
     
-}
+} */
 
-.background-color2 {
+#biyou {
     background-color: #e0c0c0;
-    transition: background-color 2s;
+    /* transition: background-color 2s;
     animation-name: fadeIn3s;
     animation-duration: 3s;
-    animation-fill-mode: forwards;
+    animation-fill-mode: forwards; */
     opacity: 0;
 }
 
-@keyframes fadeIn3s {
+/* @keyframes fadeIn3s {
     from {
         opacity: 0;
     }
     to {
         opacity: 1;
     }
-}
+} */
 
-.background-color3 {
+#zouhin {
     background-color: #d5ead8;
-    transition: background-color 1s;
+    /* transition: background-color 1s;
     animation-name: fadeIn5s;
     animation-duration: 4s;
-    animation-fill-mode: forwards;
+    animation-fill-mode: forwards; */
     opacity: 0;
 }
 
-@keyframes fadeIn5s {
+/* @keyframes fadeIn5s {
     from {
         opacity: 0;
     }
@@ -192,14 +189,14 @@ body {
         opacity: 1;
     }
     
-}
+} */
 
 .circle1 {
     text-align: center;
     font-family: serif;
-    
 }
-.circle1-2 {
+
+.animation1 {
     opacity: 1;
     transition: opacity 1s;
 }
@@ -208,7 +205,8 @@ body {
     text-align: center;
     font-family: serif;
 }
-.circle2-2 {
+
+.animation2 {
     opacity: 1;
     transition: opacity 3s;
 }
@@ -217,7 +215,8 @@ body {
     text-align: center;
     font-family: serif;
 }
-.circle3-2 {
+
+.animation3 {
     opacity: 1;
     transition: opacity 5s;
 }
@@ -264,12 +263,11 @@ body {
     display: flex;
 }
 
-
 .photo {
     width: 50%;
 }
 
-#image {
+.image {
     width: 100%;
     height: 75vh;
     object-fit: cover;
@@ -343,22 +341,21 @@ body {
 
 .button {
     width: 90px;
-    
 }
 
 .select_button:hover {
     transform: scale(2,2);
 }
 
-#select1 {
+.orange {
     background-color: orange;
 }
 
-#select2 {
+.grape {
     background-color: #ba55d3;
 }
 
-#select3 {
+.strawberry {
     background-color: #dc143c;
 }
 
@@ -366,8 +363,6 @@ body {
     width: 100%;
     margin: auto;
 }
-
-
 
 .form-main {
     margin: auto;
@@ -454,20 +449,22 @@ footer {
     line-height: 25px;
 }
 
-#hamburger {
+.hamburger {
     position: fixed;
 }
+
 .drawer_hidden {
     display: none;
 }
-#drawer_open {
+
+.drawer_open {
     display: inline-block;
     height: 22px;
     width: 30px;
     vertical-align: middle;
 }
 
-#drawer_close {
+.drawer_close {
     display: none;
     position: fixed;
     z-index: 99;
@@ -480,9 +477,9 @@ footer {
     transition: .3s ease-in-out;
 }
 
-#drawer_open span,
-#drawer_open span:before,
-#drawer_open span:after {
+.drawer_open span,
+.drawer_open span:before,
+.drawer_open span:after {
     content: '';
     display: block;
     height: 3px;
@@ -493,10 +490,11 @@ footer {
     position: absolute;
 }
 
-#drawer_open span:before {
+.drawer_open span:before {
     bottom: 8px;
 }
-#drawer_open span:after {
+
+.drawer_open span:after {
     top: 8px;
 }
 
@@ -516,7 +514,7 @@ footer {
     /* -webkit-transform: translateX(-105%); */
 }
 
-#drawer_input:checked ~ #drawer_close {
+#drawer_input:checked ~ .drawer_close {
     display: block;
     opacity: .5;
 }
@@ -527,23 +525,16 @@ footer {
     box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
 }
 
-
-/* 1024px以上
-#top{
-    background-image: ;の位置と画像トリミングの固定
-    ※ブレイクポイントでも変化がないように
-    全体位置中央
-} */
 /* 1024px以下の時 */
 @media screen and (max-width:1024px) {
-    #top {
+    .top {
         background-size: 100%;
     }
     .photo_title {
         font-size: 5.5vw;
     }
 /* #area1_contentが縦並び */
-    #area1_content {
+    .area1_content {
         display: block;
     }
     .square {
@@ -555,18 +546,18 @@ footer {
         margin-right: auto;
         margin-left: auto;
     }
-
 }
+
 /* 400px以下の時 */
 @media screen and (max-width:400px) {
     /* #grobalnav非表示、#hamburgerヘッダーに固定{display: flex;}で表示 */
-    #globalnav {
+    .globalnav {
         display: none;
     }
     .area {
         font-size: 3vw;
     }
-    #hamburger {
+    .hamburger {
         z-index: 10001;
         top: 16px;
     }

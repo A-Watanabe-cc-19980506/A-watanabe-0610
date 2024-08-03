@@ -8,7 +8,7 @@
     <body>
         <header>
             <!--global navi-->
-            <nav id="globalnav">
+            <nav class="globalnav">
                 <div class="div">
                     <p class="nav-name">株式会社LWF</p>
                 </div>
@@ -20,14 +20,14 @@
                     </ul>
                 </div>
             </nav>
+
             <!--ハンバーガーメニュー-->
-           
-            <div id="hamburger">
+            <div class="hamburger">
                 <input id="drawer_input" type="checkbox" class="drawer_hidden">
-                <label id="drawer_open" for="drawer_input">
+                <label class="drawer_open" for="drawer_input">
                     <span></span></label>
                 <!--メニュー内容-->
-                <label class="drawer_hidden" id="drawer_close" for="drawer_input"></label>
+                <label class="drawer_hidden drawer_close" for="drawer_input"></label>
                 <div id="hamburger_menu">
                     <ul class="area-nav">
                         <li class="area-li"><a class="area" href="#area-1">果物のある生活</a></li>
@@ -38,63 +38,69 @@
             </div>
         </header>
         <!--main-->
-        <div id="main">
+        <div class="main">
             <!--top contents-->
-            <div id="top">
-                <div id="toptitle">
-                    <p class="photo_title ph-title-aft">果物のある生活を</p>
+            <div class="top">
+                <div class="toptitle">
+                    <p class="photo_title" id="ph-title-aft">果物のある生活を</p>
                 </div>
             </div>
             <h2 class="area_title" id="area-1">果物のある生活</h2>
             <!--果物のある生活-->
-            <div id="area1_content">
+            <div class="area1_content">
                 <!--健康-->
                 <div class="square">
-                    <div class="title background-color1">
-                        <h2 class="circle1 circle1-2"><strong>健康</strong></h2>
+                    <div class="title" id="kenkou">
+                        <h2 class="circle1 animation1"><strong>健康</strong></h2>
                     </div>
                     <div class="content">
                         <h3 class="content_title">健康的な生活の助けに</h3>
                         <div class="text_contents">
-                            <p class="text">いつの時代も、健康の悩みは尽きないものです。</p>
-                            <p class="text">食事、運動、睡眠などに気を遣っても、
-                                日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
-                            <p class="text">そんなあなたにおススメしたいのが、食事に果物を一品足す習慣です。</p>
-                            <p class="text">認知機能を向上させる<strong>プラム</strong>、
-                                がんを抑える<strong>柑橘類</strong>、胃腸の不快感を和らげる<strong>キウイ</strong>など挙げればきりがないほどです。</p>
+                            <p class="text">
+                                いつの時代も、健康の悩みは尽きないものです。<p></p>
+                                食事、運動、睡眠などに気を遣っても、
+                                日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。<p></p>
+                                そんなあなたにおススメしたいのが、食事に果物を一品足す習慣です。<p></p>
+                                認知機能を向上させる<strong>プラム</strong>、
+                                がんを抑える<strong>柑橘類</strong>、胃腸の不快感を和らげる<strong>キウイ</strong>など挙げればきりがないほどです。
+                            </p>
                         </div>
                     </div>
                 </div>
                 <!--美容-->
                 <div class="square">
-                    <div class="title background-color2">
-                        <h2 class="circle2 circle2-2">美容</h2>
+                    <div class="title" id="biyou">
+                        <h2 class="circle2 animation2">美容</h2>
                     </div>
                     <div class="content">
                         <h3 class="content_title">内側からキレイに</h3>
                         <div class="text_contents">
-                            <p class="text">果物には美容効果もあります。</p>
-                            <p class="text">酸化はシミ・シワ・たるみの原因になりますが、
-                                <strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。</p>
-                            <p class="text">ビタミンＣたっぷりの<strong>柿</strong>は肌ツヤをよくするコラーゲンを作りやすくします。</p>
-                            <p class="text">知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。</p>
-                            <p class="text">色々な果物を調べてみるのも楽しめるかもしれません。</p>
+                            <p class="text">
+                                果物には美容効果もあります。<p></p>
+                                酸化はシミ・シワ・たるみの原因になりますが、
+                                <strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。<p></p>
+                                ビタミンＣたっぷりの<strong>柿</strong>は肌ツヤをよくするコラーゲンを作りやすくします。<p></p>
+                                知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。<p></p>
+                                色々な果物を調べてみるのも楽しめるかもしれません。
+                            </p>
                         </div>
                     </div>
                 </div>
                 <!--贈品-->
                 <div class="square">
-                    <div class="title background-color3">
-                        <h2 class="circle3 circle3-2">贈品</h2>
+                    <div class="title" id="zouhin">
+                        <h2 class="circle3 animation3">贈品</h2>
                     </div>
                     <div class="content">
                         <h3 class="content_title">友達から大切な人まで</h3>
                         <div class="text_contents">
-                            <p class="text">最近果物を食べましたか？</p>
-                            <p class="text">お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。</p>
-                            <p class="text">日常的に買う人でない限り、果物には少し特別感があるでしょう。</p>
-                            <p class="text">そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。</p>
-                            <p class="text">何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。</p>
+                            <p class="text">
+                                最近果物を食べましたか？<p></p>
+                                お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。<p></p>
+                                日常的に買う人でない限り、果物には少し特別感があるでしょう。<p></p>
+                                そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。<p></p>
+                                何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -106,7 +112,7 @@
                     <!--orange-->
                     <div class="content-fruits show">
                         <div class="photo">
-                            <img id="image" src="img/orange.jpg" alt="オレンジ画像">
+                            <img class="image" src="img/orange.jpg" alt="オレンジ画像">
                         </div>
                         <div class="area_content content1">
                             <h3 class="fruits">オレンジ</h3>
@@ -127,7 +133,7 @@
                     <!--grape-->
                     <div class="content-fruits">
                         <div class="photo">
-                            <img id="image" src="img/grape.jpg" alt="ブドウ画像">
+                            <img class="image" src="img/grape.jpg" alt="ブドウ画像">
                         </div>
                         <div class="area_content content2">
                             <h3 class="fruits">ブドウ</h3>
@@ -148,7 +154,7 @@
                     <!--strawberry-->
                     <div class="content-fruits">
                         <div class="photo">
-                            <img id="image" src="img/strawberry.jpg" alt="イチゴ画像">
+                            <img class="image" src="img/strawberry.jpg" alt="イチゴ画像">
                         </div>
                         <div class="area_content content3">
                             <h3 class="fruits">イチゴ</h3>
@@ -170,13 +176,13 @@
             <!--fruits select-->
             <div class="select">
                 <div class="button">
-                    <div class="select_button" id="select1"></div>
+                    <div class="select_button orange"></div>
                 </div>
                 <div class="button">
-                    <div class="select_button" id="select2"></div>
+                    <div class="select_button grape"></div>
                 </div>
                 <div class="button">
-                    <div class="select_button" id="select3"></div>
+                    <div class="select_button strawberry"></div>
                 </div>
             </div>
             <!--お問い合わせ-->
