@@ -90,8 +90,6 @@ strawberry_btn.addEventListener('click', () => {
 const navInput = document.getElementById('drawer_input')
 // ハンバーガーメニューの中、リンクタグを全部取得
 const hamburger = document.querySelectorAll('#hamburger_menu .area-nav .area-li .area')
-// // 返り値は Array ではなく NodeListなので、配列にする（多分しなくてもいいforEach() メソッドを使うので）
-// const hamburgerA = hamburger;
 // forEachで回す
 hamburger.forEach( function(element) {
   // ハンバーガーメニュー内のリンクタグをクリックしたら
