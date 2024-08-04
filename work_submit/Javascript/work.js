@@ -1,100 +1,82 @@
-//フェードイン発火処理
-window.addEventListener("load", function() {
-// 写真タイトルフェードイン
-  const ph_title = document.getElementById("ph-title-aft")
-  ph_title.style.opacity = "0"
-  ph_title.style.transition = "opacity 3s ease-in-out"
-  ph_title.style.opacity = "1"
-// 健康タイトルフェードイン
-  const kenkou =document.getElementById("kenkou")
-  kenkou.style.opacity = "0"
-  kenkou.style.transition = "opacity 1s ease-in-out"
-  kenkou.style.opacity = "1"
-// 美容タイトルフェードイン
-  const biyou =document.getElementById("biyou")
-  biyou.style.opacity = "0"
-  biyou.style.transition = "opacity 2s ease-in-out"
-  biyou.style.opacity = "1"
-// 贈品タイトルフェードイン
-  const zouhin =document.getElementById("zouhin")
-  zouhin.style.opacity = "0"
-  zouhin.style.transition = "opacity 3s ease-in-out"
-  zouhin.style.opacity = "1"
-})
-//スクロールイベント発火処理
-window.addEventListener('scroll' , function(){
-  const text = this.document.querySelectorAll('.text_contents')
-  for(let i=0; i < text.length; i++ ){
-    var targetTop = text[i].offsetTop;
-    //スマホ(1024px以下)処理
-    if (window.matchMedia('(max-width: 1024px)').matches) {
-      if(this.window.scrollY + 10000 > targetTop){
-        text[i].classList.add('text_aft')
-      }
-    } 
-    //PC(1025px以上)処理
-    else if (window.matchMedia('(min-width:1025px)').matches) {
-      if(this.window.scrollY + 700 > targetTop){
-        text[i].classList.add('text_aft')
+// フェードイン発火処理
+  window.onload = function(){
+  document.getElementById("ph_title").classList.add("fadein")
+  document.getElementById("kenkou").classList.add("fadein")
+  document.getElementById("biyou").classList.add("fadein")
+  document.getElementById("zouhin").classList.add("fadein")
+  }
+/*
+  スクロールイベント発火処理
+  1024px以下の場合（レスポンシブ対応処理）
+  1025px以上の場合（レスポンシブ対応処理）
+*/
+  window.addEventListener('scroll' , function(){
+    const text = this.document.querySelectorAll('.text_contents')
+    for(let i=0; i < text.length; i++ ){
+      var targetTop = text[i].offsetTop;
+      if (window.matchMedia('(max-width: 1024px)').matches) {
+        if(this.window.scrollY + 10000 > targetTop){
+          text[i].classList.add('text_aft')
+        }
+      } 
+      else if (window.matchMedia('(min-width:1025px)').matches) {
+        if(this.window.scrollY + 700 > targetTop){
+          text[i].classList.add('text_aft')
+        }
       }
     }
-  }
-})
-//果物紹介の画像切り替え処理
-const fruits = document.querySelectorAll('.content-fruits')
-const orange = fruits[0]
-const grape = fruits[1]
-const strawberry = fruits[2]
-const select_btns = document.querySelectorAll('.select_button')
-const orange_btn = select_btns[0]
-const grape_btn = select_btns[1]
-const strawberry_btn = select_btns[2]
-orange_btn.addEventListener('click', () => {
-  if(orange.classList.contains('show')){
-// containsメソッドで、showクラスがすでに付与されているか判定
-  grape.classList.remove('show')
-  strawberry.classList.remove('show')
-// showクラスがついている場合、showクラスを削除する
-  }
-  else{
-    orange.classList.add('show')
-//showクラスがついていない場合、showクラスを追加する
-  }
-})
-grape_btn.addEventListener('click', () => {
-  if(grape.classList.contains('show')){
-// containsメソッドで、showクラスがすでに付与されているか判定
-  orange.classList.remove('show')
-  strawberry.classList.remove('show')
-// showクラスがついている場合、showクラスを削除する
-  }
-  else{
-    grape.classList.add('show')
-// showクラスがついていない場合、showクラスを追加する
-  }
-})
-strawberry_btn.addEventListener('click', () => {
-  if(strawberry.classList.contains('show')){
-// containsメソッドで、showクラスがすでに付与されているか判定
-  orange.classList.remove('show')
-  grape.classList.remove('show')
-// showクラスがついている場合、showクラスを削除する
-  }
-  else{
-    strawberry.classList.add('show')
-// showクラスがついていない場合、showクラスを追加する
-  }
-})
-//ハンバーガー処理
-// ハンバーガーメニューを開閉する<input id="nav-input" type="checkbox" class="nav-unshown">を取得（ここがcheckedになるとハンバーガーメニューが開く）
-const navInput = document.getElementById('drawer_input')
-// ハンバーガーメニューの中、リンクタグを全部取得
-const hamburger = document.querySelectorAll('#hamburger_menu .area-nav .area-li .area')
-// forEachで回す
-hamburger.forEach( function(element) {
-  // ハンバーガーメニュー内のリンクタグをクリックしたら
-  element.addEventListener('click',function(){
-    // ハンバーガーメニューのcheckedを外す
-    navInput.checked = false
   })
-})
+// 果物紹介の画像切り替え処理
+  const fruits = document.querySelectorAll('.content-fruits')
+  const orange = fruits[0]
+  const grape = fruits[1]
+  const strawberry = fruits[2]
+  const select_btns = document.querySelectorAll('.select_button')
+  const orange_btn = select_btns[0]
+  const grape_btn = select_btns[1]
+  const strawberry_btn = select_btns[2]
+  /*
+    オレンジ・ブドウ・ストロベリーそれぞれの切り替え処理
+    containsメソッドで、showクラスがすでに付与されているか判定
+    showクラスがついている場合、showクラス削除
+    showクラスがついていない場合、showクラス追加
+  */
+    orange_btn.addEventListener('click', () => {
+      if(orange.classList.contains('show')){
+      grape.classList.remove('show')
+      strawberry.classList.remove('show')
+      }
+      else{
+        orange.classList.add('show')
+      }
+    })
+    grape_btn.addEventListener('click', () => {
+      if(grape.classList.contains('show')){
+      orange.classList.remove('show')
+      strawberry.classList.remove('show')
+      }
+      else{
+        grape.classList.add('show')
+      }
+    })
+    strawberry_btn.addEventListener('click', () => {
+      if(strawberry.classList.contains('show')){
+      orange.classList.remove('show')
+      grape.classList.remove('show')
+      }
+      else{
+        strawberry.classList.add('show')
+      }
+    })
+// 　ハンバーガー処理
+  // ハンバーガーメニュー開閉
+    const navInput = document.getElementById('drawer_input')
+  // ハンバーガーメニュー内のリンクタグを全部取得
+    const hamburger = document.querySelectorAll('#hamburger_menu .area-nav .area-li .area')
+  // forEachで回す
+    hamburger.forEach( function(element) {
+      // ハンバーガーメニュー内のリンクタグをクリックしたらchecked外す
+        element.addEventListener('click',function(){
+          navInput.checked = false
+        })
+    })

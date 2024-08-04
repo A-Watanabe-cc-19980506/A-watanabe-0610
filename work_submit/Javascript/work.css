@@ -81,21 +81,15 @@ body {
     color: white;
     top: 50%;
     left: 50%;
-}
-
-#ph-title-aft {
     animation-fill-mode: forwards;
+    transition-property: opacity;
+    transition-duration: 3s;
     opacity: 0;
 }
 
-/* @keyframes fadein {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-} */
+.photo_title.fadein {
+    opacity: 1;
+}
 
 .area_title {
     height: 1px;
@@ -137,59 +131,36 @@ body {
 
 #kenkou {
     background-color: coral;
-    /* transition: background-color 1s;
-    animation-name: fadeIn1s;
-    animation-duration: 2s;
-    animation-fill-mode: forwards; */
+    transition-property: opacity;
+    transition-duration: 1s;
     opacity: 0;
 }
 
-/* @keyframes fadeIn1s {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-    
-} */
+#kenkou.fadein {
+    opacity: 1;
+}
 
 #biyou {
     background-color: #e0c0c0;
-    /* transition: background-color 2s;
-    animation-name: fadeIn3s;
-    animation-duration: 3s;
-    animation-fill-mode: forwards; */
+    transition-property: opacity;
+    transition-duration: 2s;
     opacity: 0;
 }
 
-/* @keyframes fadeIn3s {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-} */
+#biyou.fadein{
+    opacity: 1;
+}
 
 #zouhin {
     background-color: #d5ead8;
-    /* transition: background-color 1s;
-    animation-name: fadeIn5s;
-    animation-duration: 4s;
-    animation-fill-mode: forwards; */
+    transition-property: opacity;
+    transition-duration: 3s;
     opacity: 0;
 }
 
-/* @keyframes fadeIn5s {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-    
-} */
+#zouhin.fadein {
+    opacity: 1;
+}
 
 .circle1 {
     text-align: center;
@@ -244,7 +215,7 @@ body {
 .text_contents.text_aft{
     transform: translateY(0);
     opacity: 1;
-  }
+}
 
 .area2_content {
     width: 90%;
@@ -526,75 +497,68 @@ footer {
 }
 
 /* 1024px以下の時 */
-@media screen and (max-width:1024px) {
-    .top {
-        background-size: 100%;
+    @media screen and (max-width:1024px) {
+        .top {
+            background-size: 100%;
+        }
+        .area1_content {
+            display: block;
+        }
+        .square {
+            /* padding: 1em;
+            margin: 0.5em; */
+            width: 100%;
+        }
+        .square:nth-child(2) {
+            margin-right: auto;
+            margin-left: auto;
+        }
     }
-    .photo_title {
-        font-size: 5.5vw;
-    }
-/* #area1_contentが縦並び */
-    .area1_content {
-        display: block;
-    }
-    .square {
-        /* padding: 1em;
-        margin: 0.5em; */
-        width: 100%;
-    }
-    .square:nth-child(2) {
-        margin-right: auto;
-        margin-left: auto;
-    }
-}
 
 /* 400px以下の時 */
-@media screen and (max-width:400px) {
-    /* #grobalnav非表示、#hamburgerヘッダーに固定{display: flex;}で表示 */
-    .globalnav {
-        display: none;
-    }
-    .area {
-        font-size: 3vw;
-    }
-    .hamburger {
-        z-index: 10001;
-        top: 16px;
-    }
-    /* .content1 */
-    .content1 {
-        background-image: url(img/orange.jpg);
-    }
-    /*.content2 */
-    .content2 {
-        background-image: url(img/grape.jpg);
-    }
-    /*.content3*/
-    .content3 {
-        background-image: url(img/strawberry.jpg);
-    }
-    /* .imageが中央 */
-    .area_content {
-        width: 100%;
-        background-repeat: no-repeat;
-        background-size: cover;
-    }
-    .photo {
-        display: none;
-    }
-    /* .imageの上.area_content表示、影のフォント加工 */
-    .area_content {
-        text-shadow: 1px 1px 2px black;
-    }
-    .fruits {
-        font-size: 8vw;
-        text-shadow: 1px 1px 2px black;
-    }
-    .subtitle {
-        font-size: 5vw;
-    }
-    .content_li {
-        font-size: 4vw;
-        padding-bottom: 0;
-    }
-} 
+    @media screen and (max-width:400px) {
+        .globalnav {
+            display: none;
+        }
+        .area {
+            font-size: 3vw;
+        }
+        .photo_title {
+            font-size: 5.5vw;
+        }
+        .hamburger {
+            z-index: 10001;
+            top: 16px;
+        }
+        .content1 {
+            background-image: url(img/orange.jpg);
+        }
+        .content2 {
+            background-image: url(img/grape.jpg);
+        }
+        .content3 {
+            background-image: url(img/strawberry.jpg);
+        }
+        .area_content {
+            width: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .photo {
+            display: none;
+        }
+        .area_content {
+            text-shadow: 1px 1px 2px black;
+        }
+        .fruits {
+            font-size: 8vw;
+            text-shadow: 1px 1px 2px black;
+        }
+        .subtitle {
+         font-size: 5vw;
+        }
+        .content_li {
+            font-size: 4vw;
+            padding-bottom: 0;
+        }
+    } 
