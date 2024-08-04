@@ -295,7 +295,6 @@ body{
     height: 20px;
     text-align: center;
     align-items: center;
-    background-color: lightblue;
 
     .btn{
         width: 20px;
@@ -354,7 +353,7 @@ table, td{
 }
 
 .tableheader{
-    width: 30%;
+    width: 30.8%;
     height: 80px;
 
     /*文字の設定*/
