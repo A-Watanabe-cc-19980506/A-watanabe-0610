@@ -46,3 +46,33 @@ btn3.addEventListener('click', function(){
     strawberry.classList.remove('hidden');
     console.log('bnt3をクリックしました');
 });
+
+
+
+/*ハンバーガーメニュー*/
+
+const icon = document.getElementById('hamburger_icon');
+const menu = document.querySelector('.hamburger_menu');
+const mask = document.querySelector('.mask');
+const link = document.querySelector('.link');
+
+/*ハンバーガーを押したら展開する*/
+icon.addEventListener('click', function () {
+    menu.classList.toggle('menu_active');
+    mask.classList.toggle('mask_active');
+    console.log('クリックしました');
+});
+
+/*マスクを押したらメニューとマスクが閉じる*/
+mask.addEventListener('click', function () {
+    menu.classList.toggle('menu_active');
+    mask.classList.toggle('mask_active');
+    console.log('クリックしました');
+});
+
+/*メニューの各項目を押したらメニューとマスクが閉じる*/
+link.addEventListener('click', function () {
+    menu.classList.toggle('menu_active');
+    mask.classList.toggle('mask_active');
+    console.log('クリックしました');
+});
