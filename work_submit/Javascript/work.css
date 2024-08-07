@@ -1,0 +1,156 @@
+body{
+    font-family: serif;
+    margin-top: 0;
+    margin-right: auto;
+}
+
+header{
+    position: relative;
+    z-index: 100;
+    background-color: #eff7ff;
+    width: 100%;
+    margin-top: 0;
+    margin-right: 0;
+    height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+}
+
+.header_logo{
+    float: left;
+    font-size: 21.5px;
+}
+
+.header_list{
+    display: flex;
+    align-items: center;
+    padding: 0 15;
+}
+
+.header_list li{
+    list-style: none;
+    float: left;
+    font-size: 15.7px;
+    padding: 0 15;
+}
+
+.top{
+    position: relative;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.top_img{
+    opacity: 0.8;
+    margin-top: 50px;
+}
+
+.top_text{
+    position: absolute;
+    margin-top: 132px;
+    color: white;
+    font-size: 86px;
+    animation: fadeInAnime 3s forwards;
+    opacity:0;
+}
+
+@keyframes fadeInAnime{
+    from {
+      opacity: 0;
+    }
+  
+    to {
+      opacity: 1;
+    }
+  }
+
+.Foreword{
+    display: flex;
+}
+
+.Foreword_title{
+    text-align: center;
+    margin-top: 60px;
+}
+
+.three_box{
+    width: 85%;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 50px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.box{
+    width: 30%;
+    border-radius: 10%;
+    border: 3px solid silver;
+    margin-top: 80px;
+    position: relative;
+}
+
+.box_text{
+    float: left;
+    margin: 30px;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.box_title{
+    text-align: center;
+}
+
+.circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-top: 20px;
+    margin-right: auto;
+    margin-left: auto;
+    position: relative;
+    animation: circle_fade_In 3s forwards;
+    opacity: 0;
+}
+
+@keyframes circle_fade_In{
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+.circle_1{
+    background: rgb(234, 132, 76);
+}
+
+.circle_2{
+    animation-delay: 0.2s;
+    background: rgb(230, 198, 204);
+}
+
+.circle_3{
+    animation-delay: 0.4s;
+    background: rgb(211, 228, 211);
+}
+
+  .circle_text{
+    font-size: 25px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate( -50%, -50%);
+}
+
+.content{
+    opacity: 0;
+    transition: all 2s;
+}
+
