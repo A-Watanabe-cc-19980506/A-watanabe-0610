@@ -1,11 +1,45 @@
-let target = document.querySelectorAll('.content');
-for (let target of targets){
-    target.classList.add('is-animated');
-}
+//work3 スクロールイベントで表示
+window.addEventListener('scroll' , function(){
+    const scroll = window.scrollY;
+    const windowHeight = window.innerHeight;
+    const content = document.querySelectorAll('.contents');
 
-window.addEventListener('scroll', function(){
+    content.forEach(function(contents){
+        const distanceToContents = contents.offsetTop;
+        if(scroll > distanceToContents){
+            contents.classList.add('is-active');
+        }
+    });
 });
 
-var scroll = window.scrollY;
-var windowHeight = window.innerHeight;
-var targetPos = target.getBoundingClientRect().top + scroll; 
+// work5 ボタンクリックで要素を表示・非表示
+const btn1 = document.getElementsByClassName('button_1')[0];
+const btn2 = document.getElementsByClassName('button_2')[0];
+const btn3 = document.getElementsByClassName('button_3')[0];
+
+const click1 = document.getElementsByClassName('info_div')[0];
+const click2 = document.getElementsByClassName('info_div')[1];
+const click3 = document.getElementsByClassName('info_div')[2];
+
+btn1.addEventListener('click', () => {
+    //オレンジ表示
+    click1.classList.remove('hide');
+    click2.classList.add('hide')
+    click3.classList.add('hide')
+});
+
+btn2.addEventListener('click', () => {
+    //ブドウ表示
+    click2.classList.remove('hide');
+    click3.classList.remove('hide');
+    click1.classList.add('hide');
+    click3.classList.add('hide');
+});
+
+btn3.addEventListener('click', () => {
+    //イチゴ表示
+    click1.classList.remove('hide');
+    click3.classList.remove('hide');
+    click1.classList.add('hide');
+    click2.classList.add('hide');
+});
