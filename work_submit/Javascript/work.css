@@ -129,7 +129,6 @@ a{
 }
 
 #bur_input:checked ~ .bur_content{
-    -webkit-transform: translateX(0%);
     transform: translateX(0%);
 }
 
