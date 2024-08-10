@@ -18,8 +18,8 @@ clickLink3.addEventListener('click', () => {
 });
 
 //work3 スクロールイベントで表示
-window.addEventListener('scroll' , function(){
-    const scroll = window.scrollY;
+window.addEventListener('scroll', function(){
+    const scroll = window.scrollY; 
     const content = document.querySelectorAll('.contents');
 
     content.forEach(function(contents){
@@ -31,31 +31,21 @@ window.addEventListener('scroll' , function(){
 });
 
 // work5 ボタンクリックで要素を表示・非表示
-const btn1 = document.getElementsByClassName('button_1')[0];
-const btn2 = document.getElementsByClassName('button_2')[0];
-const btn3 = document.getElementsByClassName('button_3')[0];
+const buttonList = document.querySelectorAll('.select_button');
 
-const info1 = document.getElementsByClassName('info_div')[0];
-const info2 = document.getElementsByClassName('info_div')[1];
-const info3 = document.getElementsByClassName('info_div')[2];
+const infoList = document.querySelectorAll('.info_div');
 
-btn1.addEventListener('click', () => {
-    //オレンジ表示
-    info1.classList.remove('hide');
-    info2.classList.add('hide');
-    info3.classList.add('hide');
-});
+infoList[0].classList.add('show');
 
-btn2.addEventListener('click', () => {
-    //ブドウ表示
-    info2.classList.remove('hide');
-    info1.classList.add('hide');
-    info3.classList.add('hide');
-});
+function hideDiv(){
+    infoList.forEach(function(info){
+        info.classList.remove('show');
+    })
+};
 
-btn3.addEventListener('click', () => {
-    //イチゴ表示
-    info3.classList.remove('hide');
-    info1.classList.add('hide');
-    info2.classList.add('hide');
+buttonList.forEach(function(button, i){
+    button.addEventListener('click', () => {
+        hideDiv();
+        infoList[i].classList.add('show');
+    })
 });
