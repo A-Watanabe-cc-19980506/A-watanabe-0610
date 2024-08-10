@@ -5,7 +5,6 @@ html{
 body{
     font-family: serif;
     margin: 8px;
-    display: block;
     overflow-x: hidden;
 }
 
@@ -13,9 +12,9 @@ body{
     position: fixed;
     z-index: 10000;
     background-color: #eff7ff;
+    display: flex;
     width: 100%;
     height: 10%;
-    display: flex;
     justify-content: space-between;
     top: 0;
 }
@@ -56,16 +55,15 @@ a{
 }
 
 /* ハンバーガーメニュー */
-.bur_menu{
+.menu{
     position: fixed;
-    
 }
 
-.bur_hidden{
+.menu_hidden{
     display: none;
 }
 
-.bur_open{
+.menu_open{
     display: inline-block;
     margin-top: 8px;
     width: 31px;
@@ -75,9 +73,9 @@ a{
     cursor: pointer;
 }
 
-.bur_open span,
-.bur_open span:before,
-.bur_open span:after{
+.menu_open span,
+.menu_open span:before,
+.menu_open span:after{
     content: '';
     display: block;
     height: 3px;
@@ -87,15 +85,15 @@ a{
     position: absolute;
 }
 
-.bur_open span:before{
+.menu_open span:before{
     bottom: 8px;
 }
 
-.bur_open span:after{
+.menu_open span:after{
     top: 8px;
 }
 
-#bur_close{
+#menu_close{
     display: none;
     position: fixed;
     z-index: 99;
@@ -108,12 +106,12 @@ a{
     transition: .3s ease-in-out;
 }
 
-#bur_input:checked ~ #bur_close{
+#menu_input:checked ~ #menu_close{
     display: block;
     opacity: .5;
 }
 
-.bur_content{
+.menu_content{
     overflow: auto;
     position: fixed;
     top: 0;
@@ -128,7 +126,7 @@ a{
     justify-content: center;
 }
 
-#bur_input:checked ~ .bur_content{
+#menu_input:checked ~ .menu_content{
     transform: translateX(0%);
 }
 
@@ -443,7 +441,7 @@ footer{
     .global_nav{
         display: none;
     }
-    .bur_menu{
+    .menu{
         z-index: 10002;
     }
     .top_text{
@@ -469,7 +467,7 @@ footer{
     }
     .fruit_content{
         width: 100%;
-        height: 159vw;
+        height: 75vh;
         background-repeat: no-repeat;
         background-size: cover;
     }

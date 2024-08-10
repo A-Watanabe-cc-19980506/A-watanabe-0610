@@ -3,7 +3,7 @@ const clickLink1 = document.getElementsByClassName('nav_item')[3];
 const clickLink2 = document.getElementsByClassName('nav_item')[4];
 const clickLink3 = document.getElementsByClassName('nav_item')[5];
 
-const checkbox = document.getElementById('bur_input');
+const checkbox = document.getElementById('menu_input');
 
 clickLink1.addEventListener('click', () => {
     checkbox.checked = false;
