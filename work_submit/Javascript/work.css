@@ -167,10 +167,6 @@ a{
     }
   }
 
-.Foreword{
-    display: flex;
-}
-
 .forward_title{
     text-align: center;
     padding-top: 40px;
@@ -193,7 +189,6 @@ a{
 }
 
 .box_text{
-    float: left;
     margin: 28px;
     margin-top: auto;
     margin-bottom: auto;
@@ -292,15 +287,18 @@ a{
     box-sizing: border-box;
 }
 
-.content_1{
+.content_1,
+.button_1{
     background-color: orange;
 }
 
-.content_2{
+.content_2,
+.button_2{
     background-color: rgb(186, 86, 201);
 }
 
-.content_3{
+.content_3,
+.button_3{
     background-color: rgb(212, 9, 57);
 }
 
@@ -343,18 +341,6 @@ a{
     border-radius: 50%;
     margin: auto;
     border: none;
-}
-
-.button_1{
-    background-color: orange;
-}
-
-.button_2{
-    background-color: rgb(186, 86, 201);
-}
-
-.button_3{
-    background-color: rgb(212, 9, 57);
 }
 
 .select_button:hover{
