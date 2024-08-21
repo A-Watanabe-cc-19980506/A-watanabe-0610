@@ -1,0 +1,131 @@
+p{
+    font-size: 21px;
+}
+ul{
+    font-size: 21px;
+    width: 100px;
+}
+li{
+    font-size: 21px;
+    color: blue;
+}
+
+.top_title{
+    
+}
+
+.ss_1{
+    position: relative;
+    top: 50px;
+}
+
+.title1{
+    color: rgb(255, 0, 0);
+    font-size: 25px;
+    font-family: serif;
+    text-align: left;
+    position: absolute;
+    top: 0px;
+    height: 30px;
+    background: black;
+    z-index: 3;
+}
+.sample_text1{
+    color: #fcba03;
+    font-size: 25px;
+    font-family: serif;
+    text-align: left;
+    display: block;
+    position:absolute;
+    top: 20px;
+    height:40px;
+    left:60px;
+    background: blue;
+    z-index: 4;
+}
+.sample_text2{
+    color: #fcba03;
+    font-size: 25px;
+    font-family: sans-serif;
+    text-align: left;
+    display: block;
+    position:absolute;
+    height:40px;
+    top: 30px;
+    left:100px;
+    background: greenyellow;
+    z-index: 2;
+}
+
+.list1{
+    position:relative;
+    top: 150px;
+}
+
+.list2{
+    position:relative;
+    top: 200px;
+}
+
+.list3{
+    position:relative;
+    top: 250px;
+}
+
+.list4{
+    position:relative;
+    top: 300px;
+}
+
+.list5{
+    position:relative;
+    top: 350px;
+}
+
+.green{
+    font-family: "Bauhaus 93", serif;
+    width: 400px;
+}
+
+.blue{
+    font-family: Impact, sans-serif;
+    width: 400px;
+}
+
+.red{
+    font-family: "Comic Sans MS", "UD デジタル 教科書体 NK-B";
+    width: 400px;
+}
+
+.abc2{
+    visibility: hidden;
+}
+
+.kana2{
+    display: none;
+}
+
+.hover{
+    position:relative;
+    top: 310px;
+}
+
+.hover li{
+    visibility: hidden;
+}
+
+.hover li p{
+    visibility: visible;
+}
+
+.hover li:hover{
+    visibility: visible;
+}
+
+.link1{
+    pointer-events: auto;
+}
+
+.link2{
+    pointer-events: none;
+}
