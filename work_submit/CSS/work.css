@@ -1,16 +1,16 @@
 
 
-.d_table{
+.div_lightgray{
     background-color: lightgray;
 }
 
-.t1{
+.table_1{
     border-collapse: collapse;
     text-align: center;
     vertical-align: middle;
 }
 
-.img1{
+.img_1{
     text-align: center;
 }
 
@@ -20,11 +20,7 @@ img{
 
 
 
-.d_ul{
-    background-color: lightgray;
-}
-
-.ul1{
+.ul_1{
     list-style: none;
     padding-left: 0;
 }
@@ -45,22 +41,28 @@ img{
     position: relative;
 }
 
+.maru{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.hishi{
+    width: 71px;
+    height: 71px;
+    transform: rotate(45deg);
+}
+
 .maru_topL{
     background-color: lightgray;
     position: absolute;
-    width: 100px;
-    height: 100px;
     top: 0px;
     left: 0px;
-    border-radius: 50%;
 }
 
 .hishi_topL{
     background-color: lightgray;
     position: absolute;
-    width: 71px;
-    height: 71px;
-    transform: rotate(45deg);
     transform-origin:left top;
     top: 0px;
     left: 150px;
@@ -69,19 +71,13 @@ img{
 .maru_topR{
     background-color: lightgray;
     position: absolute;
-    width: 100px;
-    height: 100px;
     top: 0px;
     right: 0px;
-    border-radius: 50%;
 }
 
 .hishi_topR{
     background-color: lightgray;
     position: absolute;
-    width: 71px;
-    height: 71px;
-    transform: rotate(45deg);
     transform-origin:right top;
     top: 150px;
     right: 0px;
@@ -90,19 +86,13 @@ img{
 .maru_botL{
     background-color: lightgray;
     position: absolute;
-    width: 100px;
-    height: 100px;
     bottom: 0px;
     left: 0px;
-    border-radius: 50%;
 }
 
 .hishi_botL{
     background-color: lightgray;
     position: absolute;
-    width: 71px;
-    height: 71px;
-    transform: rotate(45deg);
     transform-origin:left bottom;
     bottom: 150px;
     left: 0px;
@@ -111,32 +101,26 @@ img{
 .maru_botR{
     background-color: lightgray;
     position: absolute;
-    width: 100px;
-    height: 100px;
     bottom: 0px;
     right: 0px;
-    border-radius: 50%;
 }
 
 .hishi_botR{
     background-color: lightgray;
     position: absolute;
-    width: 71px;
-    height: 71px;
-    transform: rotate(45deg);
     transform-origin:right bottom;
     bottom: 0px;
     right: 150px;
 }
 
-.textdiv{
+.div_box_text{
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
 }
 
-.textp{
+.p_box_text{
     color: white;
     text-shadow: black 2px 2px;
 }
