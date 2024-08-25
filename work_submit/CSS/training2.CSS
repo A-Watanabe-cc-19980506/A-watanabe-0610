@@ -1,0 +1,35 @@
+.menu li{
+    width:150px;
+    text-align:center;
+    padding:50px 0;
+    margin:5px;
+    color:#fff;
+    font-weight:700;
+    list-style:none;
+    float:left;
+   }
+   div.menu div p{
+    margin-bottom:0;
+   }    
+   .wrapper li:nth-child(1){
+    background:#1abc9c;
+   }
+   .wrapper li:nth-child(2){
+    background:#33ce74;
+   }
+   .wrapper li:nth-child(3){
+    background:#3498db;
+   }
+   .wrapper li:nth-child(4){
+    background:#9b59b6;
+   }
+   .wrapper li:nth-child(5){
+    background:#34495e;
+   }
+   .wrapper li:nth-child(6){
+    background:#e67e22;
+   }
+   input:checked ~ .menu-a .l6{
+    visibility:hidden;
+    position:absolute;
+   }

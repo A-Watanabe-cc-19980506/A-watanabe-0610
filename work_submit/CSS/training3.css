@@ -1,0 +1,49 @@
+.d1{
+  background-color: aqua; 
+}
+
+/*
+@media screen and (min-width:768px) {
+    .d1 {
+      background-color: coral;
+    }
+}
+*/
+
+.d2{
+background-color: coral
+}
+
+/*
+@media screen and (max-width:768px) {
+    .d2 {
+      visibility: hidden;
+    }
+}
+*/  
+
+.d3{
+  color: green;
+  opacity: 0;
+  animation-name: testanimation;
+  animation-duration: 5s;
+  animation-timing-function: ease;
+}
+
+@keyframes testanimation{
+  0% {
+    opacity: 100;
+    color: red;
+  }
+  33% {
+    opacity: 100;
+    color: blue;
+  }
+  66%{
+    opacity: 100;
+    color: green;
+  }
+  100%{
+    opacity: 0;
+  }
+}
