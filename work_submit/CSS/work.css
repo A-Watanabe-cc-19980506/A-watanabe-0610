@@ -53,61 +53,50 @@ img{
     transform: rotate(45deg);
 }
 
-.maru_topL{
+.in_box_shapes{
     background-color: lightgray;
     position: absolute;
+}
+
+.maru_topL{
     top: 0px;
     left: 0px;
 }
 
 .hishi_topL{
-    background-color: lightgray;
-    position: absolute;
     transform-origin:left top;
     top: 0px;
     left: 150px;
 }
 
 .maru_topR{
-    background-color: lightgray;
-    position: absolute;
     top: 0px;
     right: 0px;
 }
 
 .hishi_topR{
-    background-color: lightgray;
-    position: absolute;
     transform-origin:right top;
     top: 150px;
     right: 0px;
 }
 
 .maru_botL{
-    background-color: lightgray;
-    position: absolute;
     bottom: 0px;
     left: 0px;
 }
 
 .hishi_botL{
-    background-color: lightgray;
-    position: absolute;
     transform-origin:left bottom;
     bottom: 150px;
     left: 0px;
 }
 
 .maru_botR{
-    background-color: lightgray;
-    position: absolute;
     bottom: 0px;
     right: 0px;
 }
 
 .hishi_botR{
-    background-color: lightgray;
-    position: absolute;
     transform-origin:right bottom;
     bottom: 0px;
     right: 150px;
