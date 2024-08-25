@@ -204,7 +204,7 @@ unset($_SESSION['flash']);
                             <label for="name">
                                 <th class="contact-item">お名前</th>
                                 <td class="contact-body">
-                                    <input type="text" name="お名前"  id="name" class="form-name" maxlength="30" required/>
+                                    <input type="text" name="お名前" id="name" class="form-name" maxlength="30" required/>
                                     <div style="color:red;">
                                         <?php echo isset($flash['お名前']) ? $flash['お名前'] : null ?>
                                     </div> 
