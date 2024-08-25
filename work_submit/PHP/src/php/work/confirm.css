@@ -1,0 +1,46 @@
+/*お問合せ*/
+.contact h2 {
+    text-align: center;
+}
+.contact-inner {
+    font-family: serif;
+}
+.form * {
+    box-sizing: border-box;
+}
+.contact-table {
+    width: 90%;
+    margin: auto;
+    margin-bottom: 3rem;
+    border-collapse: collapse;
+}
+.contact-body {
+    height:9.3vh;
+    padding: 10px;
+    border: 1px solid silver;
+}
+.contact-item {
+    padding: 10px;
+    font-family: serif;
+    text-align: left;
+    vertical-align: top;
+    width: 30.5%;
+    background-color: #D5EAD8;
+    border: 1px solid silver;
+}
+.trans-button {
+    text-align: center;
+}
+.contact-check {
+    width:85%;
+    margin: auto;
+    font-family: serif;
+    text-align: center;
+}
+.trans-button {
+    margin-top: 7px;
+    margin-bottom: 30px;
+}
+.transport {
+    border: solid 1px silver;
+}
