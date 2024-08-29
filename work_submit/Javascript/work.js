@@ -1,4 +1,4 @@
-/*Contents 1*/
+/*Contents_1*/
 /*スクロールしてきたら要素が動くようにする*/
 
 window.addEventListener('scroll', function(){
@@ -13,7 +13,7 @@ window.addEventListener('scroll', function(){
     });
 });
 
-/*Contents 2*/
+/*Contents_2*/
 /*ボタンを押すと表示要素が変わるようにする = 他のdivを非表示にする*/
 
 const btn1 = document.getElementById('button_1');
