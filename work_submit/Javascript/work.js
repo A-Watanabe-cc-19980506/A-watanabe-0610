@@ -2,18 +2,16 @@
 /*スクロールしてきたら要素が動くようにする*/
 
 window.addEventListener('scroll', function(){
-    const scroll = window.scrollY; /*scrollY:Y軸(縦軸)のスクロール量:今の高さを取得*/
-    const windowHeight = window.innerHeight; /*innerHeight:画面の高さ*/
+    const scroll = window.scrollY;  /*scrollY:Y軸(縦軸)のスクロール量:今の高さを取得*/
     const scrollFadeIn = document.querySelectorAll('.main_textbox'); /*配列に入れる*/
-    
+        
     scrollFadeIn.forEach(function(fadeIn) { /*forEach:中身を展開=取り出した中身をfadeInとする*/
         const distanceToContents = fadeIn.offsetTop; /*offsetTop:画面トップからfadeInまでの距離*/
-        if(scroll + windowHeight > distanceToContents){
-            fadeIn.classList.add('display'); /*スクロール量+画面の高さがdistanceToContentsの値を超えたときにfadeInに.displayを追加する*/
+        if(scroll > distanceToContents){ /*縦軸のscroll量がdistanceToContents(.main_textbox)を超えたらイベント発火*/
+            fadeIn.classList.add('display');
         }
     });
 });
-
 
 /*Contents 2*/
 /*ボタンを押すと表示要素が変わるようにする = 他のdivを非表示にする*/
@@ -76,3 +74,22 @@ link.addEventListener('click', function () {
     mask.classList.toggle('mask_active');
     console.log('クリックしました');
 });
+
+
+
+
+
+
+//memo
+// window.addEventListener('scroll', function(){
+//     const scroll = window.scrollY;  /*scrollY:Y軸(縦軸)のスクロール量:今の高さを取得*/
+//     const windowHeight = window.innerHeight; /*innerHeight:画面の高さ*/
+//     const scrollFadeIn = document.querySelectorAll('.main_textbox'); /*配列に入れる*/
+    
+//     scrollFadeIn.forEach(function(fadeIn) { /*forEach:中身を展開=取り出した中身をfadeInとする*/
+//         const distanceToContents = fadeIn.offsetTop; /*offsetTop:画面トップからfadeInまでの距離*/
+//         if(scroll + windowHeight > distanceToContents){
+//             fadeIn.classList.add('display'); /*スクロール量+画面の高さがdistanceToContentsの値を超えたときにfadeInに.displayを追加する*/
+//         }
+//     });
+// });

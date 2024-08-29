@@ -12,7 +12,7 @@ body{
     z-index: 10000; /*要素の重なりの優先順位*/  
 }
 :root{ /*カスタムプロパティ（css変数）*/
-    scroll-padding-top: 15.2%; /*スクロールしたときに10%ずらす=ページ内リンクの固定ヘッダー分のずれ解消*/
+    scroll-padding-top: 15.2%; /*スクロールしたときにN%ずらす=ページ内リンクの固定ヘッダー分のずれ解消*/
 }
 
 
@@ -123,7 +123,7 @@ body{
 @media screen and (max-width: 1025px) {
     .contents_1{
         flex-direction: column;
-        margin: 49px auto;
+        margin: 49px auto 70px auto;
     }
 }
 
@@ -524,6 +524,10 @@ table, td{
     }
 
     /*Contents_1*/
+    .contents_1{
+        margin: 49px auto 29px auto;
+    }
+
     .contents_beauty{
         margin: 50.5px 0px;
     }
@@ -579,7 +583,7 @@ table, td{
     .orange_box, .grape_box, .strawberry_box{
         width: 100%;
         height: 100%;
-        margin-top: -141.3%; /*画像の上に完全に重ねるためのマイナスマージン*/
+        margin-top: -482px; /*画像の上に完全に重ねるためのマイナスマージン*/
         padding: 0 20px; /*これだけだとwidthまで広がる*/
         box-sizing: border-box; /*widthを広げずにpaddingを設定*/
         position: absolute;
