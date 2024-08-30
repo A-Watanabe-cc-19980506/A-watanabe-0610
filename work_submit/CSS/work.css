@@ -24,7 +24,7 @@ table, th, td{
 #div-hover{
     background: #D3D3D3;
     .ul-hover{
-        list-style: none;
+        list-style: none;　/*先頭の・を消す*/
         padding-left: 0px;
         .li-hover{
             color: inherit; /*親要素の設定を継承=黒字に戻す*/
