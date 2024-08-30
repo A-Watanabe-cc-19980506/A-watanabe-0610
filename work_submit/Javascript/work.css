@@ -104,7 +104,7 @@ body{
 }
 
 /*MAIN*/
-.title{
+.jump_title{
     margin-top: 20px;
 
     h2{
@@ -127,7 +127,7 @@ body{
     }
 }
 
-.contents_health, .contents_beauty, .contents_gift{ /*ボックス*/
+.contents{ /*ボックス*/
     position: relative;
     width: 33%;
     border: 3px solid #c0c0c0;
@@ -139,7 +139,7 @@ body{
     margin: 0 50px; /*両隣との間を空けたい*/
 }
 @media screen and (max-width: 1025px) {
-    .contents_health, .contents_beauty, .contents_gift{
+    .contents{
         width: 100%;
     }
     .contents_beauty{
@@ -148,7 +148,7 @@ body{
 }
 
 
-.health_title, .beauty_title, .gift_title{
+.title{
     /*円の設定*/
     width: 100px;
     height: 100px;
@@ -182,7 +182,7 @@ body{
     animation-duration: 4.5s;
 }
 
-.health_subtitle, .beauty_subtitle, .gift_subtitle{
+.subtitle{
     text-align: center;
     margin-top: 0;
     margin-bottom: 2.5px;
@@ -221,7 +221,7 @@ body{
     margin: -1.5px auto;
     position: relative;
 }
-.fruits_orange, .fruits_grape, .fruits_strawberry{
+.fruits{
     width: 100%;
     height: 100%;    
     display: flex;
@@ -234,7 +234,7 @@ body{
     display: none;
 }
 
-.orange_img, .grape_img, .strawberry_img{
+.img{
     width: 50%;
     height: 100%;
     background-size: cover; /*背景をdiv内いっぱいに(縦横比は固定)*/
@@ -250,7 +250,7 @@ body{
     background-image: url(img/strawberry.jpg);
 }
 
-.orange_box, .grape_box, .strawberry_box{
+.boxes{
     width: 50%;
     height: 100%;
     padding: 0 20px; /*これだけだとwidthまで広がる*/
@@ -304,15 +304,15 @@ body{
         margin: 0 2.45%;
     }
     .btn:hover{
-        transform: scale(2.0); /*ホバーしたらｎ倍拡大する*/
+        transform: scale(2.0); /*ホバーしたら2.0倍拡大する*/
     }
-    #button_1{
+    #button_orange{
         background-color: #ffa500;
     }
-    #button_2{
+    #button_grape{
         background-color: #ba55d3;
     }
-    #button_3{
+    #button_strawberry{
         background-color: #dc143c;
     }
 }
@@ -549,7 +549,7 @@ table, td{
         margin: -1.5px auto;
         position: relative;
     }
-    .fruits_orange, .fruits_grape, .fruits_strawberry{
+    .fruits{
         width: 100%;
         height: 100%;
         display: block; /*デスクトップサイズで指定したflex解除*/
@@ -562,7 +562,7 @@ table, td{
         display: none;
     }
     
-    .orange_img, .grape_img, .strawberry_img{
+    .img{
         width: 100%;
         height: 100%;
         background-repeat: no-repeat;
@@ -580,7 +580,7 @@ table, td{
         background-image: url(img/strawberry.jpg);
     }
     
-    .orange_box, .grape_box, .strawberry_box{
+    .boxes{
         width: 100%;
         height: 100%;
         margin-top: -482px; /*画像の上に完全に重ねるためのマイナスマージン*/
@@ -624,6 +624,4 @@ table, td{
             margin: 0 5.8%;
         }
     }
-
-
 }

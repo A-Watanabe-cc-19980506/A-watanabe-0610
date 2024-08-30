@@ -16,9 +16,9 @@ window.addEventListener('scroll', function(){
 /*Contents_2*/
 /*ボタンを押すと表示要素が変わるようにする = 他のdivを非表示にする*/
 
-const btn1 = document.getElementById('button_1');
-const btn2 = document.getElementById('button_2');
-const btn3 = document.getElementById('button_3');
+const btn1 = document.getElementById('button_orange');
+const btn2 = document.getElementById('button_grape');
+const btn3 = document.getElementById('button_strawberry');
 
 const orange = document.querySelector('.fruits_orange');
 const grape = document.querySelector('.fruits_grape');
@@ -28,21 +28,18 @@ btn1.addEventListener('click', function(){
     orange.classList.remove('hidden');
     grape.classList.add('hidden');
     strawberry.classList.add('hidden');
-    console.log('bnt1をクリックしました');
 });
 
 btn2.addEventListener('click', function(){
     orange.classList.add('hidden');
     grape.classList.remove('hidden');
     strawberry.classList.add('hidden');
-    console.log('bnt2をクリックしました');
 });
 
 btn3.addEventListener('click', function(){
     orange.classList.add('hidden');
     grape.classList.add('hidden');
     strawberry.classList.remove('hidden');
-    console.log('bnt3をクリックしました');
 });
 
 
@@ -58,19 +55,16 @@ const link = document.querySelector('.link');
 icon.addEventListener('click', function () {
     menu.classList.toggle('menu_active');
     mask.classList.toggle('mask_active');
-    console.log('クリックしました');
 });
 
-/*マスクを押したらメニューとマスクが閉じる*/
+/*マスク部分を押したらメニューとマスクが閉じる*/
 mask.addEventListener('click', function () {
     menu.classList.toggle('menu_active');
     mask.classList.toggle('mask_active');
-    console.log('クリックしました');
 });
 
 /*メニューの各項目を押したらメニューとマスクが閉じる*/
 link.addEventListener('click', function () {
     menu.classList.toggle('menu_active');
     mask.classList.toggle('mask_active');
-    console.log('クリックしました');
 });
