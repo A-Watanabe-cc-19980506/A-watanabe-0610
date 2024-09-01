@@ -1,0 +1,615 @@
+
+body{
+    font-family: serif;
+}
+
+.font{
+    font-family: sans-serif;
+}
+
+/*ここからヘッダー*/
+.g_navi_wrap{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 10%;
+    background-color: aliceblue;
+    position: fixed;
+    top: 0 !important;
+    z-index: 9999;
+    align-items: center;
+}
+
+.g_navi_wrap {
+    margin-top: 0;
+}
+
+.header_logo{
+    font-size: 1.5vw;
+    font-family: serif;
+    font-weight: bold;
+}
+
+.g_navi{
+    display: flex;
+    margin: 0 20px 0 0;
+}
+
+.g_navi ul{
+    padding-right: 20px;
+}
+
+.g_navi li{
+    list-style: none;
+    margin: 0 15px;
+    font-size: 1.1vw;
+    font-family: serif;
+}
+
+.g_navi li a{
+    color: black;
+    text-decoration: none;
+}
+
+/* ハンバーガーメニュー */
+.hamburger-menu {
+    display: none; /* デフォルトでは非表示 */
+    cursor: pointer;
+    position: fixed; /* 常に画面の左上に表示 */
+    top: -12;
+    left:-7;
+    z-index: 95000; /* メニューが最前面にくるように */
+    padding: 15px;
+}
+
+.hamburger-menu .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #555;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.sp_navi_wrap {
+    position: fixed;
+    top: 0;
+    left: -100%; /* 初期状態では画面外に */
+    width: 100%; /* 画面全体をカバー */
+    height: 10%; /* ヘッダーの高さ */
+    background-color: white; /* メニューの背景を白に */
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column; /* 項目を縦に並べる */
+    justify-content: center; /* 中央揃え */
+    align-items: center; /* 中央揃え */
+    z-index: 960; /* マスクより上に */
+}
+
+.sp_navi_wrap.active {
+    left: 0; /* アクティブ時に画面内に */
+}
+
+.sp_navi {
+    display: flex;
+    width: 100%; /* 全幅を取る */
+    justify-content: center; /* 水平方向の中央揃え */
+    align-items: center; /* 垂直方向の中央揃え */
+    list-style-type: none; /* リストマーカーを非表示に */
+    padding: 0; /* パディングリセット */
+}
+
+.sp_navi li {
+    margin: 0 15px; /* 項目間のマージン調整 */
+    font-size: 3vw; /* フォントサイズ調整 */
+    font-family: serif; /* フォントスタイル */
+}
+
+.sp_navi li a {
+    text-decoration: none;
+    color: #000;
+}
+
+.mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 900; /* ナビゲーションメニューの背後に位置するように低く設定 */
+}
+
+/*ここからメインビジュアル*/
+.main_visual{
+    text-align: center;
+    display: flex;
+    max-width: 100%;
+    height: 38vw;
+    align-items: center;
+    justify-content: center;
+}
+
+.main_visual_wrap{
+    position: relative;
+}
+
+.main_photo{
+    opacity: 80%;
+}
+
+.mein_photo_cacth{
+    position: absolute;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+    margin: 0!important;
+    padding: 0!important;
+    white-space: nowrap;
+    /*文字がゆっくり現れるcss*/
+    animation-name: textanime;
+    animation-duration:3s;
+    animation-iteration-count:1; 
+}
+
+@keyframes textanime
+{
+ 0%{
+  opacity: 0;
+ }
+
+ 100%{
+  opacity: 1;
+ }
+}
+
+
+
+/*ここからメインコンテンツ　果物のある生活*/
+
+.fruit_life_content_title{
+    height: 1px;
+    padding: 140px 0 35px 0;
+    margin-top: -120px;
+    text-align: center;
+    font-family: Serif;
+}
+
+.fruit_life_container{
+    display: flex;
+    justify-content: space-between;
+    margin: 50px auto;
+    width: 85%;
+}
+
+.fruit_life_content{
+    border: solid 3px silver;
+    border-radius: 8%;
+    width: 33%;
+    margin-top: 50px;
+}
+
+.fruit_life_circle{
+    background-color: #ff7f50;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    text-align: center;
+    margin: auto;
+    line-height: 100px;
+}
+
+.fruit_life_circle_middle_bg{
+    background-color: #e0c0c0;
+}
+
+.fruit_life_circle_right_bg{
+    background-color: #D5EAD8;
+}
+
+.fruit_life_subtitle{
+    text-align: center;
+}
+
+.fruit_life_middle{
+    margin: 50px 50px 0 50px;
+}
+
+.fruit_life_text_area{
+    width: 85%;
+    margin: auto;
+}
+
+.fruit_life_circle_animation1{
+    animation-name: fruit_life_circle1;/*keyname*/
+    animation-duration:3s;/*再生時間*/
+}
+
+@keyframes fruit_life_circle1
+{
+ 0%{
+  opacity: 0;
+ }
+
+ 100%{
+  opacity: 1;
+ }
+}
+
+.fruit_life_circle_animation2{
+    opacity: 0;
+    animation-name: fruit_life_circle2;/*keyname*/
+    animation-duration:3s;/*再生時間*/
+    animation-delay: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes fruit_life_circle2
+{
+ 0%{
+  opacity: 0;
+ }
+
+ 100%{
+  opacity: 1;
+ }
+}
+
+.fruit_life_circle_animation3{
+    opacity: 0;
+    animation-name: fruit_life_circle3;/*keyname*/
+    animation-duration:3s;/*再生時間*/
+    animation-delay: 1s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes fruit_life_circle3
+{
+ 0%{
+  opacity: 0;
+ }
+
+ 100%{
+  opacity: 1;
+ }
+}
+
+.fruit_life_scroll{
+    opacity: 0;
+    transition: opacity 2s ;
+}
+
+.fruit_life_scroll.visible {
+    opacity: 1;
+}
+/*ここまで　果物のある生活*/
+
+/*ここからメインコンテンツ　果物紹介*/
+.fruit_introduction_mein_title{
+    height: 1px;
+    padding-top: 140px;
+    margin-top: -120px;
+    padding-bottom: 35px;
+    text-align: center;
+}
+
+.fruit_introduction_content{
+    display: flex;
+    width: 90%;
+    margin: auto;
+}
+
+.fruit_slider_photo_wrap{
+    width: 50%;
+}
+
+.fruit_slider_photo{
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+
+.fruit_introduction_title{
+    color: white;
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+
+.fruit_introduction_subtitle{
+    color: white;
+    font-size: 1.6vw;
+    margin: 10px 0 10px 0;
+}
+
+.fruit_introduction_text_area{
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px 0 20px;
+    box-sizing: border-box;
+}
+
+.fruit_introduction_text_bg_orange{
+    background-color: orange;
+}
+
+.fruit_introduction_text_bg_greap{
+    background-color: #ba55d3;
+}
+
+.fruit_introduction_text_bg_strawberry{
+    background-color: #dc143c;
+}
+
+.fruit_introduction_list{
+    list-style: none;
+    padding: 0;
+}
+
+.fruit_introduction_text{
+    color: white;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+    margin: 0 0 0 0;
+}
+
+.fruit_introduction_content_none{
+    display: none;
+}
+
+/*ここからセレクタ―ボタン*/
+.select_all{
+    display: flex;
+    margin: 50px auto;
+    justify-content: center;
+    width: 50%;
+    height: 50px;
+}
+
+.select_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+}
+
+.select_button:hover{
+    transform: scale(2);
+}
+
+.button_width{
+    width: 90px;
+}
+
+.button_color1{
+    background-color: orange;
+}
+
+.button_color2{
+    background-color: purple;
+}
+
+.button_color3{
+    background-color: red;
+}
+
+/*ここからメインコンテンツ　お問い合わせ*/
+.contact_title{
+    height: 1px;
+    padding-top: 40px;
+    padding-bottom: 35px;
+    margin-top: -20px;
+    text-align: center;
+}
+.contact-all_container{
+    width: 100%;
+    margin: auto;
+}
+
+
+.contact-all_wraper{
+    margin: auto;
+    width: 90%;
+}
+
+.contact_form{
+    width: 100%;
+    height: 80px;
+    margin: auto;
+    border-collapse:collapse
+}
+
+.contact_item,
+.contact_body {
+    border: 1px solid silver;
+}
+
+.contact_item {
+    width: 30%; 
+    background-color: #D5EAD8;
+    padding: 10px;
+    height: 80px;
+    vertical-align: top;
+}
+
+.contact_body {
+    width: 70%; 
+    padding: 10px;
+    vertical-align: top;
+}
+
+.form-text{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.font_text_example{
+    font-size: 8px;
+    color: #000;
+}
+
+.form-select{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.contact_gendar_txt {
+    font-family: initial;
+}
+
+.contact_text{
+    margin-top: 50px;
+    text-align: center;
+}
+
+.contact_content_text{
+    width: 100%;
+    height: 80%;
+    border: solid 1px silver;
+}
+
+.contact-submit_wrap{
+    margin: 30px auto;
+    width: 50%;
+    text-align: center;
+}
+
+.contact-submit{
+    border: solid 1px silver;
+    margin-left: 3px;
+    margin-right: 3px;
+}
+
+/*お問合せPHPバリデーション*/
+.error{
+    margin: 0;
+    color: red; 
+    font-family: Meiryo !important;
+}
+
+/*ここからお問い合わせの確認用*/
+
+.contact_item_check{
+    vertical-align: top;
+    text-align: left;
+}
+
+.contact_text_check{
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
+}
+
+/*ここからお問い合わせの完了画面*/
+
+.completion_title{
+    margin-top: 50px;
+    padding-top:  40px;
+    text-align: center;
+}
+
+.completion_back{
+    font-family: Meiryo !important;
+}
+
+/*ここからフッター*/
+footer{
+    border-top: 1px solid silver;
+}
+
+.footer_text{
+    text-align: center;
+}
+
+/*ここからレスポンシブ*/
+@media screen and (max-width: 400px){
+    /*ここからヘッダー*/
+    .g_navi_wrap{
+        display: none;
+    }
+    /*ここからハンバーガーメニュー*/
+    .hamburger-menu {
+        display: block;
+    }
+
+    /*ここからメインビジュアル*/
+
+    .main_photo{
+        text-align: center;
+        display: flex;
+        max-width: 100% !important;
+        height: 38vw !important;
+        align-items: center;
+        justify-content: center;
+        object-fit: contain;
+    }
+
+    .mein_photo_cacth{
+        font-size: 5.5vw;
+    }
+
+    /*ここからメインコンテンツ　果物のある生活*/
+
+    .fruit_life_container{
+        display: block;
+    }
+
+    .fruit_life_content{
+        width: 100%;
+    }
+
+    .fruit_life_middle{
+        margin: inherit;
+    }
+
+    /*ここからメインコンテンツ　果物紹介*/
+
+    .fruit_slider_photo_wrap{
+        display: none;
+    }
+
+    .fruit_introduction_text_area{
+        width: 100%;
+        height: 75vh;
+        margin: auto;
+    }
+
+    .fruit_introduction_title{
+    font-size: 8vw;
+    text-shadow: 1px 1px 2px black;
+    }
+
+    .fruit_introduction_subtitle{
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .fruit_introduction_text{
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+
+    .fruit_introduction_text_bg_orange{
+        background: url(img/orange.jpg);
+        background-size: cover;
+    }
+
+    .fruit_introduction_text_bg_greap{
+        background: url(img/grape.jpg);
+        background-size: cover;
+    }
+
+    .fruit_introduction_text_bg_strawberry{
+        background: url(img/strawberry.jpg);
+        background-size: cover;
+    }
+}
+
