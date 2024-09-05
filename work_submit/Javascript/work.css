@@ -1,0 +1,332 @@
+html {
+    scroll-padding-top: 72px;
+    font-family: serif;
+  }
+
+/*グローバルナビ*/
+#grobal_navi{
+    position: fixed;
+    top:0;
+    width: 100%;
+    height: 95px;
+    z-index: calc(infinity);
+    display: flex;
+    justify-content: space-between;
+    background-color: aliceblue;
+}
+
+.company_logo{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.company_name{
+    font-size: 1.5vw;
+    font-weight: bold;
+}
+
+.grobal_navi_link{
+    display: flex;
+    margin-right: 20px;
+}
+
+.link_list{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+}
+
+.page_link{
+    padding: 0 15px;
+}
+
+.grobal_anchor{
+    text-decoration: none;
+    font-size: 1.1vw;
+    color: black;
+}
+
+/*メイントップ画像*/
+.top_page_face{
+    width:100%;
+    height:38vw;
+    background-image: url('./img/main.jpg');
+    background-position: center;
+    background-repeat : no-repeat;
+    position:relative;
+    opacity: 80%;
+}
+
+
+.top_text_box{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    animation: fadeIn 3s;
+}
+
+
+@keyframes fadeIn{
+    0% {opacity: 0;}
+	100% {opacity: 1;}
+}
+
+.top_text{
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+}
+
+.sub_title{
+    padding-top: 90px;
+    margin-top:  -90px;
+    display: flex;
+    justify-content: center;
+}
+
+/*健康美容増品*/
+.content_1{
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.inner_content_1{
+    width: 33%;
+    border-radius: 8%;
+    margin-top: 50px;
+    border: solid 3px silver;
+}
+
+.inner_content_1:nth-child(2){
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
+.contents_title_circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    line-height: 100px;
+}
+
+.circle_color_1{
+    background-color: #ff7f50;
+    animation: fadeIn 1s;
+}
+
+.circle_color_2{
+    background-color: #e0c0c0;
+    animation: fadeIn 2s;
+}
+
+.circle_color_3{
+    background-color: #D5EAD8;
+    animation: fadeIn 3s;
+}
+
+.explain_area{
+    width: 85%;
+    margin: auto;
+}
+
+.content_h3{
+    text-align: center;
+}
+
+.content_text{
+    opacity: 0;
+    transition: all 2s
+}
+
+.content_text_active{
+    opacity: 1;
+}
+
+/*フルーツ紹介*/
+.content_2{
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+
+.slider_div{
+    width: 100%;
+    position: absolute;
+    display: flex;
+}
+
+/*スライダー非表示用*/
+.slider_div_hide{
+    display: none;
+}
+
+
+.slider_img{
+    width: 50%;
+}
+
+.fruit_photo{
+    width: 100%;
+    height: 75Vh;
+    object-fit: cover;
+}
+
+.slider_fruit_explain{
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+  
+.fruit_explain_1{
+    background-color: orange;
+}
+
+.fruit_explain_2{
+    background-color: #ba55d3;
+}
+
+.fruit_explain_3{
+    background-color: #dc143c;
+}
+
+.slider_fruit_explain{
+    color: white;
+}
+
+.fruit_h3{
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+
+.fruit_h4{
+    font-size: 1.6vw;
+    margin: 0;
+}
+
+.fruit_ul{
+    list-style: none;
+    padding: 0;
+}
+
+.slider_text{
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+}
+
+.select_area{
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.button_cover {
+    width: 90px;
+}
+
+.select_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    border: none;
+}
+
+.select_button:hover{
+    scale: 2;
+}
+
+#button_1{
+    background-color: orange;
+}
+
+#button_2{
+    background-color: #ba55d3;
+}
+
+#button_3{
+    background-color: #dc143c;
+}
+
+#main_form {
+    margin: auto;
+    width: 90%;
+}
+
+.form_row{
+    display: flex;
+    height: 80px;
+}
+
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.form_content {
+    padding: 10px;
+    width: 70%;
+    border: 1px solid silver;
+}
+
+.form_input_name{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.form_name_example{
+    font-size: 0.5vw;
+    color: black;
+}
+
+.form_select_age{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.form_textarea_free{
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: solid 1px silver;
+}
+
+.confirm_text{
+    margin-top: 50px;
+    text-align: center;
+}
+
+.button_form_confirm{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button{
+    border: solid 1px silver;
+}
+
+footer {
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+.footer_text{
+    text-align: center;
+    line-height: 25px;
+}
