@@ -1,22 +1,21 @@
 <?php
-// ①配列にデータを設定
-$age_data = ['20歳未満',
-             '20~29歳',
-             '30~39歳',
-             '40~49歳',
-             '50~59歳',
-             '60~69歳',
-             '70歳以上'
-            ];
-// ②配列のデータをoptionタグに整形
-foreach($age_data as $age_data_val){
-    $age_data .= "<option value='$age_data_val";
-    $age_data .= "'>".$age_data_val. "</option>";
-}
-
 session_start();
 $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
 unset($_SESSION['flash']);
+
+// ①配列にデータを設定
+$age = ['20歳未満',
+        '20~29歳',
+        '30~39歳',
+        '40~49歳',
+        '50~59歳',
+        '60~69歳',
+        '70歳以上'
+        ];
+// ②配列のデータをoptionタグに整形
+foreach($age as $age_key){
+    $age .= "<option value=$age_key>".$age_key."</option>";
+}
 ?>
 
 <html>
@@ -198,7 +197,7 @@ unset($_SESSION['flash']);
         <div class="contact">
             <div>
                 <h2 id="contact-link" class="contact-inner">お問い合わせ</h2>
-                <form action="work.php" method="POST">
+                <form action="confirm.php" method="POST">
                     <table class="contact-table" cellpadding="0" cellspacing="0">
                         <tr class="box">
                             <label for="name">
@@ -217,7 +216,7 @@ unset($_SESSION['flash']);
                                 <td class="contact-body">
                                     <select name="年齢" id="age" class="form-select" required>
                                         <?php // ③optionタグを出力
-                                            echo $age_data; ?>
+                                            echo $age; ?>
                                     </select>
                                 </td>
                             </label>

@@ -1,30 +1,3 @@
-配列infoを使って、以下の表示を実現してください。
-
-米田さんの試験結果は以下になります。
-国語は40点で、成績は可です。
-数学は30点で、成績は可です。
-英語は30点で、成績は可です。
-理科は20点で、成績は不可です。
-社会は30点で、成績は可です。
-合計点数が150点なので、落第です。
-
-麦田さんの試験結果は以下になります。
-国語は40点で、成績は可です。
-数学は20点で、成績は不可です。
-英語は10点で、成績は不可です。
-理科は100点で、成績は優です。
-社会は70点で、成績は良です。
-不可が2つあるので、落第です。
-
-肉倉さんの試験結果は以下になります。
-国語は80点で、成績は優です。
-数学は90点で、成績は優です。
-英語は70点で、成績は良です。
-理科は100点で、成績は優です。
-社会は70点で、成績は良です。
-
-かいり
-
 <?php 
 /*評価基準
 80点以上=優
@@ -79,67 +52,70 @@ $i = 0;
 $bad = 0;
 
 foreach($info as $key => $score){
-  echo"<br>";
-  if($info[$i]['point']['国語'] < 30){
-    echo "国語は".$info[$i]['point']['国語']."点で、成績は不可です。";
+  echo "<br>";
+  echo $score['name']."さんの試験結果は以下の通りです。";
+  echo "<br>";
+  if($score['point']['国語'] < 30){
+    echo "国語は".$score['point']['国語']."点で、成績は不可です。";
     $bad++;
-  }elseif(30 <= $info[$i]['point']['国語'] && $info[$i]['point']['国語'] <60){
-    echo "国語は".$info[$i]['point']['国語']."点で、成績は可です。";
-  }elseif(60 <= $info[$i]['point']['国語'] && $info[$i]['point']['国語'] <80){
-    echo "国語は".$info[$i]['point']['国語']."点で、成績は良です。";
-  }elseif(80 <= $info[$i]['point']['国語']){
-    echo "国語は".$info[$i]['point']['国語']."点で、成績は優です。";
+  }elseif(30 <= $score['point']['国語'] && $info[$i]['point']['国語'] <60){
+    echo "国語は".$score['point']['国語']."点で、成績は可です。";
+  }elseif(60 <= $score['point']['国語'] && $info[$i]['point']['国語'] <80){
+    echo "国語は".$score['point']['国語']."点で、成績は良です。";
+  }elseif(80 <= $score['point']['国語']){
+    echo "国語は".$score['point']['国語']."点で、成績は優です。";
   }
   echo"<br>";
-  if($info[$i]['point']['数学'] < 30){
-    echo"数学は".$info[$i]['point']['数学']."点で、成績は不可です。";
+  if($score['point']['数学'] < 30){
+    echo"数学は".$score['point']['数学']."点で、成績は不可です。";
     $bad++;
-  }elseif(30 <= $info[$i]['point']['数学'] && $info[$i]['point']['数学'] <60){
-    echo"数学は".$info[$i]['point']['数学']."点で、成績は可です。";
-  }elseif(60 <= $info[$i]['point']['数学'] && $info[$i]['point']['数学'] <80){
-    echo"数学は".$info[$i]['point']['数学']."点で、成績は良です。";
-  }elseif(80 <= $info[$i]['point']['数学']){
-    echo"数学は".$info[$i]['point']['数学']."点で、成績は優です。";
+  }elseif(30 <= $score['point']['数学'] && $info[$i]['point']['数学'] <60){
+    echo"数学は".$score['point']['数学']."点で、成績は可です。";
+  }elseif(60 <= $score['point']['数学'] && $info[$i]['point']['数学'] <80){
+    echo"数学は".$score['point']['数学']."点で、成績は良です。";
+  }elseif(80 <= $score['point']['数学']){
+    echo"数学は".$score['point']['数学']."点で、成績は優です。";
+  }
+
+  echo"<br>";
+  if($score['point']['英語'] < 30){
+    echo"英語は".$score['point']['英語']."点で、成績は不可です。";
+    $bad++;
+  }elseif(30 <= $score['point']['英語'] && $info[$i]['point']['英語'] <60){
+    echo"英語は".$score['point']['英語']."点で、成績は可です。";
+  }elseif(60 <= $score['point']['英語'] && $info[$i]['point']['英語'] <80){
+    echo"英語は".$score['point']['英語']."点で、成績は良です。";
+  }elseif(80 <= $score['point']['英語']){
+    echo"英語は".$score['point']['英語']."点で、成績は優です。";
   }
   echo"<br>";
-  if($info[$i]['point']['英語'] < 30){
-    echo"英語は".$info[$i]['point']['英語']."点で、成績は不可です。";
+  if($score['point']['理科'] < 30){
+    echo"理科は".$score['point']['理科']."点で、成績は不可です。";
     $bad++;
-  }elseif(30 <= $info[$i]['point']['英語'] && $info[$i]['point']['英語'] <60){
-    echo"英語は".$info[$i]['point']['英語']."点で、成績は可です。";
-  }elseif(60 <= $info[$i]['point']['英語'] && $info[$i]['point']['英語'] <80){
-    echo"英語は".$info[$i]['point']['英語']."点で、成績は良です。";
-  }elseif(80 <= $info[$i]['point']['英語']){
-    echo"英語は".$info[$i]['point']['英語']."点で、成績は優です。";
+  }elseif(30 <= $score['point']['理科'] && $info[$i]['point']['理科'] <60){
+    echo"理科は".$score['point']['理科']."点で、成績は可です。";
+  }elseif(60 <= $score['point']['理科'] && $info[$i]['point']['理科'] <80){
+    echo"理科は".$score['point']['理科']."点で、成績は良です。";
+  }elseif(80 <= $score['point']['理科']){
+    echo"理科は".$score['point']['理科']."点で、成績は優です。";
   }
   echo"<br>";
-  if($info[$i]['point']['理科'] < 30){
-    echo"理科は".$info[$i]['point']['理科']."点で、成績は不可です。";
+  if($score['point']['社会'] < 30){
+    echo"社会は".$score['point']['社会']."点で、成績は不可です。";
     $bad++;
-  }elseif(30 <= $info[$i]['point']['理科'] && $info[$i]['point']['理科'] <60){
-    echo"理科は".$info[$i]['point']['理科']."点で、成績は可です。";
-  }elseif(60 <= $info[$i]['point']['理科'] && $info[$i]['point']['理科'] <80){
-    echo"理科は".$info[$i]['point']['理科']."点で、成績は良です。";
-  }elseif(80 <= $info[$i]['point']['理科']){
-    echo"理科は".$info[$i]['point']['理科']."点で、成績は優です。";
-  }
-  echo"<br>";
-  if($info[$i]['point']['社会'] < 30){
-    echo"社会は".$info[$i]['point']['社会']."点で、成績は不可です。";
-    $bad++;
-  }elseif(30 <= $info[$i]['point']['社会'] && $info[$i]['point']['社会'] <60){
-    echo"社会は".$info[$i]['point']['社会']."点で、成績は可です。";
-  }elseif(60 <= $info[$i]['point']['社会'] && $info[$i]['point']['社会'] <80){
-    echo"社会は".$info[$i]['point']['社会']."点で、成績は良です。";
-  }elseif(80 <= $info[$i]['point']['社会']){
-    echo"社会は".$info[$i]['point']['社会']."点で、成績は優です。";
+  }elseif(30 <= $score['point']['社会'] && $info[$i]['point']['社会'] <60){
+    echo"社会は".$score['point']['社会']."点で、成績は可です。";
+  }elseif(60 <= $score['point']['社会'] && $info[$i]['point']['社会'] <80){
+    echo"社会は".$score['point']['社会']."点で、成績は良です。";
+  }elseif(80 <= $score['point']['社会']){
+    echo"社会は".$score['point']['社会']."点で、成績は優です。";
   }
 
   //２００点以下の時のフィルター
-  switch(array_sum($info[$i]['point'])){
-    case array_sum($info[$i]['point']) < 200:
+  switch(array_sum($score['point'])){
+    case array_sum($score['point']) < 200:
       echo "<br>";
-      echo "合計点数が".array_sum($info[$i]['point'])."点なので、落第です。";
+      echo "合計点数が".array_sum($score['point'])."点なので、落第です。";
       break;
   }
   //不可２つ以上で落第の時のフィルター
@@ -150,6 +126,7 @@ foreach($info as $key => $score){
 
   $bad = 0;
   $i++;
+  echo "<br>";
 }
 //点数によって評価する
 /*if($score < 30){

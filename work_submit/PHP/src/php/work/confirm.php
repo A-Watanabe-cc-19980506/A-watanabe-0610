@@ -7,23 +7,31 @@
   } else {
   header("Location: php.php"); 
   }
-
+  //「お名前」「問い合わせ」が空の時にエラーメッセージを表示する
   session_start();
-  if(isset($_POST['お名前']) && ($_POST['年齢']) && ($_POST['性別']) && ($_POST['問い合わせ'])){
-    session_destroy();
-  }else{
-    header("Location: php.php#contact-link");
-  }
-
   if(empty($_POST['お名前'])) {
     $_SESSION['flash']['お名前'] = 'この項目は必須です。';
   }
   if(empty($_POST['問い合わせ'])) {
     $_SESSION['flash']['問い合わせ'] = 'この項目は必須です。';
   }
+  //「お名前」「問い合わせ」の文字数のバリデーション
+  if( 30 < mb_strlen($_POST['お名前'], 'UTF-8')) {
+    header('Location: php.php#contact-link');
+  }
+  if( 1000 < mb_strlen($_POST['問い合わせ'], 'UTF-8')) {
+    header('Location: php.php#contact-link');
+  }
 
-  if(empty($_POST['お名前']) && ($_POST['年齢']) && ($_POST['性別']) && ($_POST['問い合わせ'])) {
-    header('Location: work.php#contact-link');
+  //「お名前」「年齢」「性別」「問い合わせ」のどれかが空の時に入力画面に戻る
+  if(empty($_POST['お名前'])) {
+    header('Location: php.php#contact-link');
+  }
+  if(empty($_POST['問い合わせ'])) {
+    header('Location: php.php#contact-link');
+  }
+  if(empty ($_POST['年齢']) && ($_POST['性別']) ) {
+    header('Location: php.php#contact-link');
   }
 ?>
 
@@ -34,13 +42,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   </head>
-  <form action="goal.php" method="POST">
+  <form action="complete.php" method="POST">
     <table class="contact-table" cellpadding="0" cellspacing="0">
       <tr class="box">
         <label for="name">
           <th class="contact-item">お名前</th>
           <td class="contact-body">
-            <div class="name">
+            <div>
               <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>
             </div>
           </td>
@@ -50,7 +58,9 @@
         <label for="age">
           <th class="contact-item">ご年齢</th>
           <td class="contact-body">
-            <?php echo htmlspecialchars($age, ENT_QUOTES, 'UTF-8'); ?>
+            <div>
+              <?php echo htmlspecialchars($age, ENT_QUOTES, 'UTF-8'); ?>
+            </div>
           </td>
         </label>
       </tr>
@@ -70,10 +80,9 @@
       </tr>
       </table>
         <div class="contact-check">上記の内容でお間違いなければ、送信ボタンを押してください。</div>
-        <br>
         <div class="trans-button">
           <input type="submit" value="送信" class="transport">
-          <button type="button" onclick="history.back()" class="transport">戻る</button>
+          <input type="button" value="戻る" onclick="history.back()" class="transport">
         </div>
   </form>             
 </html>
