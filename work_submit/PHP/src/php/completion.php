@@ -11,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 ?>
 
 <head>
+    <title>お問い合わせ-完了</title>
     <link rel="stylesheet" href="work.css">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
 <body>

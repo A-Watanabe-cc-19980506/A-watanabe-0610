@@ -3,6 +3,13 @@ session_start();
 $errors = $_SESSION['errors'] ?? [];
 $formData = $_SESSION['formData'] ?? [];
 session_unset(); // 一度読み込んだらセッションをクリア
+
+// ワンタイムトークン生成
+$toke_byte = openssl_random_pseudo_bytes(16);
+$csrf_token = bin2hex($toke_byte);
+
+// トークンをセッションに保存
+$_SESSION['csrf_token'] = $csrf_token;
 ?>
    <head>
         <meta charset="utf-8">
@@ -235,20 +242,20 @@ session_unset(); // 一度読み込んだらセッションをクリア
                     <td class="contact_body">
                         <?php
                         $age_item = [
-                            "20歳未満",
-                            "20~29歳",
-                            "30~39歳",
-                            "40~49歳",
-                            "50~59歳",
-                            "60~69歳",
-                            "70歳以上"
+                            "1" => "20歳未満",
+                            "2" => "20~29歳",
+                            "3" => "30~39歳",
+                            "4" => "40~49歳",
+                            "5" => "50~59歳",
+                            "6" => "60~69歳",
+                            "7" => "70歳以上"
                             ];
                         ?>
 
                         <select name="age" class="form-select" required>
                         <?php 
-                        foreach ($age_item as $option) {
-                            echo "<option>$option</option>";
+                        foreach ($age_item as $key => $option) {
+                            echo "<option value = $key>$option</option>";
                         } 
                         if (!empty($errors['age'])): ?>
                         <p class="error"><?php echo $errors['age']; ?></p>
@@ -261,14 +268,14 @@ session_unset(); // 一度読み込んだらセッションをクリア
                     <td class="contact_item"><strong>性別</strong></td>
                     <td class="contact_body">
                         <label>
-                            <input type="radio" name="gender" value="男性" required>
+                            <input id=gender_radio_men type="radio" name="gender" value="1" required>
                         </label>
-                        <label class="contact_gendar_txt">男性</label>
+                        <label class="contact_gendar_txt" for="gender_radio_men">男性</label>
                         <br>
                         <label>
-                            <input type="radio" name="gender" value="女性">
+                            <input id=gender_radio_women type="radio" name="gender" value="2">
                         </label>
-                        <label class="contact_gendar_txt">女性</label>
+                        <label class="contact_gendar_txt" for="gender_radio_women">女性</label>
                         <?php if (!empty($errors['gender'])): ?>
                         <p class="error"><?php echo $errors['gender']; ?></p>
                         <?php endif; ?>
@@ -278,14 +285,15 @@ session_unset(); // 一度読み込んだらセッションをクリア
                 <tr>
                     <td class="contact_item"><strong>お問い合わせ内容</strong></td>
                     <td class="contact_body">
-                        <input type="text" maxlength="1000"  name="content" class="contact_content_text" required>
+                        <textarea type="text" maxlength="1000"  name="content" class="contact_content_text" required></textarea>
                         <?php if (!empty($errors['content'])): ?>
                         <p class="error"><?php echo $errors['content']; ?></p>
                         <?php endif; ?>
                     </td>
                 </tr>
             </table>
-
+            <!--CSRFトークン↧-->
+            <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>" />
             <p class="contact_text">
                 上記の内容でお間違いなければ、送信ボタンを押してください。
             </p>
