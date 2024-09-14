@@ -3,7 +3,6 @@ session_start();
 $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
 unset($_SESSION['flash']);
 
-// ①配列にデータを設定
 $age = ['20歳未満',
         '20~29歳',
         '30~39歳',
@@ -12,10 +11,6 @@ $age = ['20歳未満',
         '60~69歳',
         '70歳以上'
         ];
-// ②配列のデータをoptionタグに整形
-foreach($age as $age_key){
-    $age .= "<option value=$age_key>".$age_key."</option>";
-}
 ?>
 
 <html>
@@ -203,9 +198,9 @@ foreach($age as $age_key){
                             <label for="name">
                                 <th class="contact-item">お名前</th>
                                 <td class="contact-body">
-                                    <input type="text" name="お名前" id="name" class="form-name" maxlength="30" required/>
+                                    <input type="text" name="name" id="name" class="form-name" maxlength="30" required/>
                                     <div style="color:red;">
-                                        <?php echo isset($flash['お名前']) ? $flash['お名前'] : null ?>
+                                        <?php echo isset($flash['name']) ? $flash['name'] : null ?>
                                     </div> 
                                 </td>
                             </label>
@@ -214,10 +209,14 @@ foreach($age as $age_key){
                             <label for="age">
                                 <th class="contact-item">ご年齢</th>
                                 <td class="contact-body">
-                                    <select name="年齢" id="age" class="form-select" required>
-                                        <?php // ③optionタグを出力
-                                            echo $age; ?>
+                                    <select name="age" id="age" class="form-select" required>
+                                        <?php foreach($age as $value): ?>
+                                            <option value="<?php echo $value?>"><?php echo $value?></option>
+                                        <?php endforeach;?>
                                     </select>
+                                    <div style="color:red;">
+                                        <?php echo isset($flash['age']) ? $flash['age'] : null ?>
+                                    </div> 
                                 </td>
                             </label>
                         </tr>
@@ -225,23 +224,26 @@ foreach($age as $age_key){
                             <th class="contact-item" class="sex">性別</th>
                             <td class="contact-body">
                                 <label for="sex" class="contact-sex">
-                                    <input type="radio" name="性別" id="sex" value="男性" required/>
+                                    <input type="radio" name="sex" id="sex" value="男性" required/>
                                     <span class="contact-sex-txt">男性</span>
                                 </label>
                                 <br>
                                 <label class="contact-sex">
-                                    <input type="radio" name="性別" id="sex" value="女性" required/>
+                                    <input type="radio" name="sex" id="sex" value="女性" required/>
                                     <span class="contact-sex-txt">女性</span>
                                 </label>
+                                <div style="color:red;">
+                                        <?php echo isset($flash['sex']) ? $flash['sex'] : null ?>
+                                </div> 
                             </td>
                         </tr>
                         <tr class="box">
                             <label for="content">
                                 <th class="contact-item">お問い合わせ内容</th>
                                 <td class="contact-body">
-                                    <textarea name="問い合わせ" id="content" class="form-textarea" maxlength="1000" required></textarea>
+                                    <textarea name="content" id="content" class="form-textarea" maxlength="1000" ></textarea>
                                     <div style="color:red;">
-                                        <?php echo isset($flash['問い合わせ']) ? $flash['問い合わせ'] : null ?>
+                                        <?php echo isset($flash['content']) ? $flash['content'] : null ?>
                                     </div> 
                                 </td>
                             </label>
