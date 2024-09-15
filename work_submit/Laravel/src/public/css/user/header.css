@@ -1,11 +1,11 @@
-.main-header {
+.main-header{
     width: 100%;
     height: 6rem;
     max-height: 200px;
     border-bottom: solid 1px lightgray;
 }
 
-.header-container {
+.header-container{
     width: 100%;
     height: 50%;
     display: flex;
@@ -13,32 +13,32 @@
     justify-content: flex-start;
 }
 
-.start-section {
+.start-section{
     display: inline-flex;
     height: 100%;
     width: 15%;
     align-items: center;
 }
 
-.center-section {
+.center-section{
     display: inline-flex;
     height: 100%;
     width: 50%;
     align-items: center;
 }
 
-.center-section form {
+.center-section form{
     margin-bottom: 0;
 }
 
-.end-section {
+.end-section{
     display: inline-flex;
     height: 100%;
     width: 35%;
     align-items: center;
 }
 
-.header-menu {
+.header-menu{
     display: flex;
     height: 100%;
     width: 100%;
@@ -47,44 +47,44 @@
     justify-content: space-evenly;
 }
 
-.menu-item:first-child {
+.menu-item:first-child{
     margin-left: 20px;
 }
 
-.menu-link {
+.menu-link{
     text-decoration: none;
     color: black;
     font-size: 0.8rem;
 }
 
-.products-tab-list {
+.products-tab-list{
     height: 50%;
     width: 35%;
     display: flex;
 }
 
-input[name="tab_item"] {
+input[name="tab_item"]{
     display: none;
 }
 
-.tab-label {
+.tab-label{
     color: gray;
     font-weight: bold;
-    width: calc(100%/3);
+    width: calc(100% / 3);
     height: 100%;
     line-height: 300%;
     text-align: center;
     display: block;
 }
 
-.tab-label:hover {
+.tab-label:hover{
     background-color: lightgray;
 }
 
-.products-tab-list input:checked + .tab-label {
+.products-tab-list input:checked + .tab-label{
     background: linear-gradient(transparent 95%, red 95%);
 }
 
-.logo {
+.logo{
     width: 70%;
 }

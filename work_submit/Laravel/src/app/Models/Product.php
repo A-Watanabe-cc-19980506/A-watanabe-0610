@@ -36,14 +36,11 @@ class Product extends Model
         return $this->price * 1.10;
     }
 
-
-    // お気に入り
     public function favorites()
     {
         return $this->hasMany('App\Models\Favorite');
     }
-    //後でViewで使う、いいねされているかを判定する
-    public function isPreferredBy($user): bool {
+    public function isFavoritedBy($user): bool {
         return Favorite::where('user_id', $user->id)->where('product_id', $this->id)->first() !==null;
     }
 }

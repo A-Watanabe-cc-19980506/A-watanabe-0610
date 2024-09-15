@@ -35,7 +35,6 @@ class RegistProductRequest extends FormRequest
     {
         return [
             'category_id.required' => 'カテゴリIDは必ず入力してください。',
-            'category_id.new CheckCategoryIdRule()' => '存在しないカテゴリです。',
 
             'name.required' => '商品名は必ず入力してください。',
             'name.max' => '商品名は255文字以内で入力してください。',

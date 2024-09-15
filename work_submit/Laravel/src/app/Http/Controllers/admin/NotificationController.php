@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
@@ -7,14 +8,13 @@ use App\Http\Requests\RegistNotificationRequest;
 
 class NotificationController extends Controller
 {
-
   // お知らせ登録画面を表示
   public function add()
   {
     return view('admin.notification.add');
   }
 
-  // お知らせを登録する
+  // 新しいお知らせを登録し、一覧画面にリダイレクト
   public function register(RegistNotificationRequest $request)
   {
     $notification = new Notification();
@@ -26,42 +26,44 @@ class NotificationController extends Controller
     return redirect()->route('admin.notification.list');
   }
 
-  // お知らせ一覧画面を表示
+  // お知らせ一覧を表示
   public function list()
   {
-    $notifications = Notification::orderBy('start_at','desc')->get();
-    return view('admin.notification.list',['notifications' => $notifications]);
+    $notifications = Notification::orderBy('start_at', 'desc')->get();
+    return view('admin.notification.list', compact('notifications'));
   }
 
-  // お知らせを更新する
+  // 指定されたお知らせを更新
   public function update(RegistNotificationRequest $request)
   {
     $notification = Notification::find($request->id);
-    if ($notification) {
-      $notification->update([
-        "title" => $request->title,
-        "text" => $request->text,
-        "start_at" => $request->start_at,
-        "end_at" => $request->end_at,
-      ]);
+    if (is_null($notification)) {
+      return redirect()->route('admin.notification.list');
     }
+
+    $notification->update([
+      "title" => $request->title,
+      "text" => $request->text,
+      "start_at" => $request->start_at,
+      "end_at" => $request->end_at,
+    ]);
     return redirect()->route('admin.notification.list');
   }
 
-  // お知らせ詳細画面を表示
+  // 指定されたお知らせの詳細を表示
   public function showDetail($id)
   {
     $notification = Notification::find($id);
-    if(is_null(($notification))){
-      return redirect(route('admin.notification.list'));
+    if (is_null($notification)) {
+      return redirect()->route('admin.notification.list');
     }
-    return view('admin/notification/detail', ['notification' => $notification]);
+    return view('admin.notification.detail', compact('notification'));
   }
 
-  // お知らせを削除する
+  // 指定されたお知らせを削除し、一覧画面にリダイレクト
   public function delete($id)
   {
     Notification::destroy($id);
-    return redirect(route('admin.notification.list'));
+    return redirect()->route('admin.notification.list');
   }
 }

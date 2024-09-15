@@ -3,7 +3,7 @@
     margin: auto;
 }
 
-.btns a {
+.btns a{
     border-radius: 3%;
     position: relative;
     display: flex;
@@ -19,13 +19,13 @@
 }
 
 .btn_product{
-    background: rgb(200,100,0);
+    background: rgb(200, 100, 0);
 }
 
 .btn_notification{
-    background: rgb(0,100,200);
+    background: rgb(0, 100, 200);
 }
 
 .btn_user_index{
-    background: rgb(0,139,0);
+    background: rgb(0, 139, 0);
 }

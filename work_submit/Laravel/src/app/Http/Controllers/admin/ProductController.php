@@ -9,46 +9,44 @@ use App\Http\Requests\RegistProductRequest;
 
 class ProductController extends Controller
 {
-    //商品登録画面
+  // 商品登録画面を表示
   public function add()
   {
     $categories = Category::all();
     return view('admin.product.add', compact('categories'));
   }
-    public function store(RegistProductRequest $request)
+
+  // 商品を新規登録し、一覧画面にリダイレクト
+  public function store(RegistProductRequest $request)
   {
-    $products = new Product();
-    $products->category_id = $request->category_id;
-    $products->name = $request->name;
-    $products->price = $request->price;
-    //画像をpublic/product_imageに保存
+    $product = new Product();
+    $product->category_id = $request->category_id;
+    $product->name = $request->name;
+    $product->price = $request->price;
     $picture = $request->file('image_path')->store('public/product_image/');
-    $products->image_path = basename($picture);
-    $products->save();
+    $product->image_path = basename($picture);
+    $product->save();
     return redirect()->route('admin.product.list');
   }
 
-
-
-  // 商品一覧
+  // 商品一覧画面を表示
   public function list()
   {
     $products = Product::all();
-    return view('admin.product.list',['products' => $products]);
+    return view('admin.product.list', compact('products'));
   }
 
-  // 商品詳細
-
-  
+  // 指定された商品詳細を表示
   public function showDetail($id)
   {
     $product = Product::find($id);
-    if(is_null(($product))){
-      return redirect(route('admin.product.list'));
+    if (is_null($product)) {
+      return redirect()->route('admin.product.list');
     }
-    return view('admin.product.detail', ['product' => $product]);
+    return view('admin.product.detail', compact('product'));
   }
-  // 商品データ更新
+
+  // 商品データを更新し、一覧画面にリダイレクト
   public function update(RegistProductRequest $request)
   {
     $product = Product::find($request->id);
@@ -60,13 +58,14 @@ class ProductController extends Controller
     }
     return redirect()->route('admin.product.list');
   }
-  // 商品登録データ削除
+
+  // 指定された商品を削除し、一覧画面にリダイレクト
   public function delete($id)
   {
-    Product::destroy($id);
-    return redirect(route('admin.product.list'));
-    if(empty(($id))){
-      return redirect(route('admin.product.list'));
+    if (empty($id)) {
+      return redirect()->route('admin.product.list');
     }
+    Product::destroy($id);
+    return redirect()->route('admin.product.list');
   }
 }

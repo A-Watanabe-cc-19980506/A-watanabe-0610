@@ -14,7 +14,7 @@
     color: black;
 }
 
-.product_link:hover {
+.product_link:hover{
     opacity: 0.8;
 }
 
@@ -28,6 +28,7 @@
     flex-wrap: wrap;
     margin: 0 auto;
 }
+
 .product_item{
     width: 30%;
     height: 300px;
@@ -42,9 +43,7 @@
     background-color: #f5f5f5;
 }
 
-/* ここから表示・非表示エリアです */
-
-.tab {
+.tab{
     display: flex;
     flex-wrap: wrap;
     padding-bottom: 1rem;
@@ -52,15 +51,15 @@
     width: 100%;
 }
 
-.tab-item {
+.tab-item{
     display: none;
 }
 
-.tab-item+label {
+.tab-item + label{
     flex: 1;
     order: -1;
     cursor: pointer;
-    padding: 1rem .5em;
+    padding: 1rem 0.5em;
     margin-bottom: 1rem;
     border-bottom: 3px solid #ddd;
     color: #999;
@@ -68,7 +67,7 @@
     text-align: center;
 }
 
-.tab-content {
+.tab-content{
     padding: 0 1rem;
     display: none;
     overflow: hidden;
@@ -76,12 +75,12 @@
     line-height: 1.5;
 }
 
-.tab-item:checked+label {
+.tab-item:checked + label{
     background: linear-gradient(transparent 95%, red 95%);
-    transition: .5s ease-in-out;
+    transition: 0.5s ease-in-out;
 }
 
-.tab-item:checked+label+.tab-content {
+.tab-item:checked + label + .tab-content{
     display: block;
     padding: 0 1rem;
     color: #333;

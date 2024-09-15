@@ -42,8 +42,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-
-    // お気に入り
     public function favorites()
     {
         return $this->hasMany('App\Models\Favorite');

@@ -1,4 +1,4 @@
-<html>
+<html lang="ja">
   <head>
     <title>お知らせ追加</title>
     <link rel="stylesheet" href="{{ asset('/css/admin/admin_notification.css') }}">

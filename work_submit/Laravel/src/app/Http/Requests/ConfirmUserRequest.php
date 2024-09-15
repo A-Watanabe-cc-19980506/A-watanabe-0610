@@ -11,8 +11,7 @@ class ConfirmUserRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
-    {
+    public function authorize(){
         return true;
     }
 
@@ -21,18 +20,9 @@ class ConfirmUserRequest extends FormRequest
      *
      * @return array
      */
-    public function rules()
-    {
+    public function rules(){
         
         return [
-
-            // セイ:必須、最大30文字、全角カタカナであること
-            // メイ:必須、最大30文字、全角カタカナであること
-            // 姓:必須、最大30文字
-            // 名:必須、最大30文字
-            // メールアドレス:必須、メール形式、重複するメールアドレスが登録されていないこと
-            // パスワード:必須、7文字以上50文字以内であること
-
             'last_name_kana' => 'required|max:30|regex:/\A[ァ-ヴー]+\z/u',
             'first_name_kana' => 'required|max:30|regex:/\A[ァ-ヴー]+\z/u',
             'last_name_kanji' => 'required|max:30',
@@ -42,8 +32,7 @@ class ConfirmUserRequest extends FormRequest
         ];
     }
 
-    public function messages()
-    {
+    public function messages(){
         return [
             'last_name_kana.required' => 'セイは必ず入力してください。',
             'last_name_kana.max' => 'セイは30文字以内で入力してください。',

@@ -23,7 +23,7 @@
 
 .label{
     font-size: 0.9rem;
-    font-weight:bold;
+    font-weight: bold;
 }
 
 p{
@@ -31,29 +31,29 @@ p{
 }
 
 .submit_btn{
-    margin-top:30px;
+    margin-top: 30px;
     width: 100%;
-    border:none;
-    background-color:red;
-    color:white;
+    border: none;
+    background-color: red;
+    color: white;
     font-weight: bold;
-    height:5.6%;
+    height: 5.6%;
     font-size: 0.85rem;
     text-decoration: underline;
 }
 
 .submit_btn:hover{
-    cursor:hand;
+    cursor: hand;
 }
 
-.back_btn a {
+.back_btn a{
     position: relative;
     display: flex;
     justify-content: space-around;
     align-items: center;
     color: #FFF;
-    background: rgb(0,100,255);
-    height:5.6%;
+    background: rgb(0, 100, 255);
+    height: 5.6%;
     width: 100%;
     font-weight: bold;
     font-size: 0.85rem;
@@ -65,15 +65,7 @@ p{
 }
 
 .error_msg{
-    color:red;
-}
-.test{
-    margin: 0 auto;
-}
-
-.product_table th{
-    text-align: left;
-    padding-right: 40px;
+    color: red;
 }
 
 .delete_btn{
@@ -87,7 +79,7 @@ p{
 }
 
 .delete_btn:hover{
-    cursor:hand;
+    cursor: hand;
 }
 
 .error{
