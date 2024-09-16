@@ -1,0 +1,92 @@
+#title {
+  color: darkorange;
+  font-family: "Times";
+}
+section {
+  padding: 32px 0;
+}
+p {
+  font-size: 16px;
+  text-align: center;
+}
+.sans_serif {
+  font-family: serif;
+}
+.large_text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.flex {
+  display: flex;
+  justify-content: center;
+  column-gap: 16px;
+}
+.hidden {
+  display: none;
+}
+
+.responsive > div {
+  height: 100px;
+  color: #fff;
+}
+.sp {
+  background-color: #000;
+}
+@media screen and (min-width: 769px) {
+  .sp {
+    background-color: #ccc;
+  }
+}
+.pc {
+  background-color: #000;
+}
+@media screen and (max-width: 768px) {
+  .pc {
+    background-color: #ccc;
+  }
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+@keyframes fade_out {
+  from {
+    opacity: 100;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.fade_out {
+  color: #fff;
+  height: 50px;
+  background-color: brown;
+  cursor: pointer;
+  transition: all;
+}
+.fade_out:hover {
+  animation: fade_out 2s ease-out infinite;
+}
+
+@keyframes color_transition {
+  0% {
+    background-color: red;
+  }
+  33% {
+    background-color: blue;
+  }
+  67% {
+    background-color: green;
+  }
+}
+.color_transition {
+  color: #fff;
+  height: 50px;
+  background-color: red;
+  cursor: pointer;
+  transition: all;
+}
+.color_transition:hover {
+  animation: color_transition 2s ease-out infinite;
+}

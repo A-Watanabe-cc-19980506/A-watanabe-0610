@@ -1,0 +1,134 @@
+div,
+p,
+a {
+  font-size: 16px;
+}
+div,
+p,
+a,
+span,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+:root {
+  --diagonal-ratio: 0.7071; /* √2/2 の近似値 */
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+p {
+  margin-bottom: 16px;
+}
+
+section.table-section {
+  background-color: lightgray;
+}
+section.table-section table {
+  text-align: center;
+  border-collapse: collapse;
+  border: 1px solid #000;
+}
+section.table-section table td,
+section.table-section table th {
+  text-align: center;
+  border: 1px solid #000;
+}
+
+section.img-section img {
+  border-radius: 10%;
+}
+
+section.ul-section {
+  background-color: lightgray;
+  padding-bottom: 16px;
+}
+section.ul-section span:hover {
+  color: red;
+}
+ul.type-none {
+  list-style-type: none;
+}
+
+.shapes-area {
+  width: 1000px;
+  height: 500px;
+  background-color: gray;
+  margin: 0 auto;
+  position: relative;
+}
+/* 中央寄せはinsetが主流、もしくはtop, leftとtransformの組み合わせ */
+.shapes-area .text-box {
+  width: fit-content;
+  height: fit-content;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: #fff;
+  text-shadow: 2px 2px black;
+}
+
+.shape > div {
+  background-color: #d3d3d3;
+  width: 100px;
+  height: 100px;
+}
+.circle {
+  border-radius: 50%;
+}
+.diamond {
+  transform: rotate(45deg) scale(var(--diagonal-ratio));
+}
+
+.flex {
+  display: flex;
+}
+.flex-row-reverse {
+  flex-direction: row-reverse;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-col-reverse {
+  flex-direction: column-reverse;
+}
+
+.top-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.top-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.bottom-left {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.bottom-right {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.text-center {
+  text-align: center;
+}
+.text-red {
+  color: red;
+}
+.mb-52 {
+  margin-bottom: 52px;
+}
+.p-0 {
+  padding: 0;
+}
