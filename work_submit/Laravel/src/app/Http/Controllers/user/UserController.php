@@ -17,7 +17,7 @@ class UserController extends Controller
   {
     $products = Product::all();
     $categories = Category::all();
-    $favorites = Auth::check() ? Favorite::where('user_id', Auth::user()->id)->get() : collect(); 
+    $favorites = Auth::check() ? Favorite::where('user_id', Auth::user()->id)->get() : null;
     return view('user.top', compact('products', 'categories', 'favorites'));
   }
 

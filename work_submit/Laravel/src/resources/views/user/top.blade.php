@@ -71,24 +71,24 @@
         @guest
         <p style="margin-top:0px; margin-bottom: 0px;">お気に入り機能はログインするとご利用できます。</p>
         @elseif(Auth::check())
-        @if($favorites->isEmpty())
-        <p style="margin-top:0px; margin-bottom: 0px;">お気に入り登録されている商品はありません。</p>
-        @else
+        @if($favorites)
         <div class="list_area">
-          @foreach($favorites as $favorite)
-          @if($favorite->product) <!-- お気に入りの商品が存在する場合のみ処理 -->
+        @foreach($favorites as $favorite)
+        @if($favorite->product) <!-- お気に入りの商品が存在する場合のみ処理 -->
           <div class="product_item">
-            <a class="product_link" href="{{ route('user.product.detail',[$favorite->product->id]) }}">
+            <a class="product_link" href="{{ route('user.product.detail', [$favorite->product->id]) }}">
               <div class="product_detail">
-                <img class="product_img" src="{{ asset('/storage/product_image/'. $favorite->product->image_path) }}" alt="{{ $favorite->product->image_path }}">
+                <img class="product_img" src="{{ asset('/storage/product_image/' . $favorite->product->image_path) }}" alt="{{ $favorite->product->image_path }}">
               </div>
-              <span>{{ mb_strimwidth($favorite->product->name, 0 , 10 , '…') }}</span>
+              <span>{{ mb_strimwidth($favorite->product->name, 0, 10, '...') }}</span>
               <span>&yen;{{ number_format($favorite->product->taxed_price) }}</span>
             </a>
           </div>
-          @endif
-          @endforeach
+        @endif
+        @endforeach
         </div>
+        @else
+        <p style="margin-top:0px; margin-bottom:0px;">お気に入り登録されている商品はありません。</p>
         @endif
         @endguest
       </div>
