@@ -17,8 +17,8 @@ $data = [
     ['name' => '鈴木', 'age' => 31]
 ];
 
-foreach($data as $key){
-    echo '名前は' . $key['name'] . 'です。' . '年齢は' .$key['age'] . '歳です。';
+foreach($data as $value){
+    echo '名前は' . $value['name'] . 'です。' . '年齢は' .$value['age'] . '歳です。';
     echo  '<br>';
 }
 ?>

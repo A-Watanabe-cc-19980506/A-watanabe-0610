@@ -5,20 +5,16 @@
 例えばはじめの10個は0,1,1,2,3,5,8,13,21,34です。
 */
 
-function fibonacci($n){
-    if($n <= 0){
-        return;
-    }
-    $a = 0;
-    $b = 1;
-    $c = 1;
-    for($i = 1; $i < $n; $i++){
-        $c = $a + $b;
-        $a = $b;
-        $b = $c;
-    }
-    echo $c;
+$a = 0;
+$b = 1;
+$sum = $a + $b;
+
+for($i = 2; $i < 100; $i++){
+    $current = $a + $b;
+    $sum += $current;
+    $a = $b;
+    $b = $current;
 }
 
-fibonacci(100);
+echo $sum;
 ?>

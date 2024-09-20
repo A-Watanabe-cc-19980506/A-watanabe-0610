@@ -4,6 +4,16 @@
     $errors = $_SESSION['errors'] ?? [];
 
     session_destroy();
+
+    $list = array(
+        '20歳未満',
+        '20~29歳',
+        '30~39歳',
+        '40~49歳',
+        '50~59歳',
+        '60~69歳',
+        '70~79歳'
+);
 ?>
 
 <HTML>
@@ -201,15 +211,6 @@
                         <td class="contact_body">
                             <select name="age" class="age_box" required>
                                 <?php
-                                $list = array(
-                                        '20歳未満',
-                                        '20~29歳',
-                                        '30~39歳',
-                                        '40~49歳',
-                                        '50~59歳',
-                                        '60~69歳',
-                                        '70~79歳'
-                                );
                                 foreach($list as $list){
                                     echo '<option value="' . $list . '">' . $list . '</option>';
                                 }
