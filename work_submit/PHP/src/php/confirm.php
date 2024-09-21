@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$age_list = array(
+$age_list = [
     '20歳未満',
     '20~29歳',
     '30~39歳',
@@ -9,12 +9,12 @@ $age_list = array(
     '50~59歳',
     '60~69歳',
     '70~79歳'
-);
+];
 
-$gender_list = array(
+$gender_list = [
     '男性',
     '女性'
-);
+];
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $errors = [];
