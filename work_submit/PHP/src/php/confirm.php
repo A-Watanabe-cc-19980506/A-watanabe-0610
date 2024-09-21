@@ -1,6 +1,32 @@
 <?php
 session_start();
 
+// $age_list = [
+//     '1' => '20歳未満',
+//     '2' => '20~29歳',
+//     '3' => '30~39歳',
+//     '4' => '40~49歳',
+//     '5' => '50~59歳',
+//     '6' => '60~69歳',
+//     '7' => '70~79歳'
+// ];
+
+$age_list = array(
+    '20歳未満',
+    '20~29歳',
+    '30~39歳',
+    '40~49歳',
+    '50~59歳',
+    '60~69歳',
+    '70~79歳'
+);
+
+
+$gender_list = array(
+    '男性',
+    '女性'
+);
+
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $errors = [];
     if(empty($_POST['name'])){
@@ -11,8 +37,14 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     if($_POST['age'] === ''){
         $errors['age'] = 'この項目は必須です。';
     }
+    if(!(in_array($_POST['age'],$age_list))){
+        $errors['age'] = '値が不正です。';
+    }
     if(empty($_POST['gender'])){
         $errors['gender'] = 'この項目は必須です。';
+    }
+    if(!(in_array($_POST['gender'],$gender_list))){
+        $errors['gender'] = '値が不正です。';
     }
     if(empty($_POST['text'])){
         $errors['text'] = 'この項目は必須です。';
