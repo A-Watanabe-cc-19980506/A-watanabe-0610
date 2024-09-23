@@ -1,9 +1,18 @@
 // ハンバーガーメニュー制御
 const drawer = document.getElementById("drawer");
 const drawerMenu = document.getElementById("drawer-menu");
+const drawerLinks = document.querySelectorAll(".drawer-content li");
 const drawerOverlay = document.getElementById("overlay");
 drawerMenu.addEventListener("click", () => {
   drawer.classList.add("active");
+});
+drawerOverlay.addEventListener("click", () => {
+  drawer.classList.remove("active");
+});
+drawerLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    drawer.classList.remove("active");
+  });
 });
 drawerOverlay.addEventListener("click", () => {
   drawer.classList.remove("active");
