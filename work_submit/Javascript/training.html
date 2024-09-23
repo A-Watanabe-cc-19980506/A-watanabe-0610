@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>JS試すンゴ</h1>
+    <div>
+      <div>
+        <label for="a">aの数字</label>
+        <input type="number" id="a" />
+      </div>
+      <div>
+        <label for="b">bの数字</label>
+        <input type="number" id="b" />
+      </div>
+      <div>
+        <label for="c">cの数字</label>
+        <input type="number" id="c" />
+      </div>
+      <button onclick="getProduct()">積を計算</button>
+    </div>
+    <div>
+      <h2>外部ファイル読み込みテスト</h2>
+      <button onclick="showAlert()">アラート出力</button>
+    </div>
+    <div>
+      <h2>DOM操作テスト</h2>
+      <p>pタグその1</p>
+      <p>pタグその2</p>
+      <p>pタグその3</p>
+      <button onclick="clearSecondP()">2番目のpタグを削除</button>
+    </div>
+    <div>
+      <h2>イベントリスナーテスト</h2>
+      <div id="target_div" style="height: 100px; background-color: #ccc"></div>
+    </div>
+    <script src="./js/alert.js"></script>
+    <script>
+      const product = (a, b, c) => {
+        return a * b * c;
+      };
+      const getProduct = () => {
+        const a = parseFloat(document.getElementById("a").value);
+        const b = parseFloat(document.getElementById("b").value);
+        const c = parseFloat(document.getElementById("c").value);
+
+        // 値が正しく入力されているか確認
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+          alert("すべての欄に有効な数字を入力してください。");
+          return;
+        }
+
+        // 積を計算
+        console.log(product(a, b, c));
+
+        // 結果を表示
+        alert(`計算結果をlogに出力しました。`);
+      };
+
+      const clearSecondP = () => {
+        const target = document.getElementsByTagName("p").item(1);
+        if (!target) {
+          alert("存在するpタグは2つ未満です");
+          return;
+        }
+        alert(`2番目のpタグ「${target.textContent}」を削除します`);
+        target.remove();
+      };
+
+      const changeColor = (dom) => {
+        dom.style.backgroundColor = "#000";
+      };
+      const targetDiv = document.getElementById("target_div");
+      targetDiv.addEventListener("click", () => {
+        changeColor(targetDiv);
+      });
+    </script>
+  </body>
+</html>
