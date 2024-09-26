@@ -45,3 +45,17 @@ button3.addEventListener("click",function(){
     srider2.classList.add("slider_div_hide")
     srider3.classList.remove("slider_div_hide")
 });
+
+/* ハンバーガーメニューのページ内リンクでメニューを閉じる*/
+const navInput = document.getElementById('drawer_input')
+undefined
+const hamburger = document.querySelectorAll('.link_list li a')
+undefined
+const hamburgerA = Array.from(hamburger)
+undefined
+hamburgerA.forEach( function(element) {
+    element.addEventListener('click',function(){
+    // ハンバーガーメニューのcheckedを外す
+    navInput.checked = false
+  })
+})
