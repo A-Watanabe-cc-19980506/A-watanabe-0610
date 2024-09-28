@@ -1,12 +1,21 @@
 <?php
-  if($_SERVER["REQUEST_METHOD"] == "POST"){
-    $name = $_POST['name'];
-    $age = $_POST['age'];
-    $value = $_POST['sex'];
-    $content = $_POST['content'];
-    } else {
+  if($_SERVER["REQUEST_METHOD"] !== "POST"){
     header("Location: index.php"); 
+    } else {
+      $name = $_POST['name'];
+      $age = $_POST['age'];
+      $value = $_POST['sex'];
+      $content = $_POST['content'];
   }
+  $age_data = ['20歳未満',
+               '20~29歳',
+               '30~39歳',
+               '40~49歳',
+               '50~59歳',
+               '60~69歳',
+               '70歳以上'
+              ];
+  $_SESSION['flash'] = [];
   //「お名前」「性別」「問い合わせ」が空の時にエラーメッセージを表示する
   session_start();
   if(empty($_POST['name'])) {
@@ -19,14 +28,6 @@
     $_SESSION['flash']['content'] = 'この項目は必須です。';
   }
   //「年齢」の選択肢にない値が送られた場合にエラーメッセージを表示する
-  $age_data = ['20歳未満',
-               '20~29歳',
-               '30~39歳',
-               '40~49歳',
-               '50~59歳',
-               '60~69歳',
-               '70歳以上'
-              ];
   if(empty(in_array($age,$age_data))){
     $_SESSION['flash']['age'] = '値が不正です。';
     header('Location: index.php#contact-link');
@@ -43,30 +44,6 @@
   //「お名前」「年齢」「性別」「問い合わせ」のどれかが空の時に入力画面に戻る
   if(isset($_SESSION['flash'])) {
     header('Location: index.php#contact-link');
-  }
-  //ゲットメソッドで開いた時の処理
-  if($_SERVER["REQUEST_METHOD"] == "GET"){
-    if(empty($_POST['name'])) {
-      $_SESSION['flash']['name'] = '';
-    }
-    if(empty($_POST['sex'])) {
-      $_SESSION['flash']['sex'] = '';
-    }
-    if(empty($_POST['content'])) {
-      $_SESSION['flash']['content'] = '';
-    }
-    $age_data = ['20歳未満',
-                 '20~29歳',
-                 '30~39歳',
-                 '40~49歳',
-                 '50~59歳',
-                 '60~69歳',
-                 '70歳以上'
-                ];
-    if(empty(in_array($age,$age_data))){
-      $_SESSION['flash']['age'] = '';
-    }
-    header("Location: index.php"); 
   }
 ?>
 
