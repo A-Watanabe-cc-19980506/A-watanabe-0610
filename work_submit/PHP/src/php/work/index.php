@@ -9,14 +9,14 @@ $age = ['20歳未満',
         '40~49歳',
         '50~59歳',
         '60~69歳',
-        '70歳以上'
+        '70歳以上',
         ];
 ?>
 
 <html>
     <head>
         <title>株式会社LWF</title>
-        <link rel="stylesheet" href="php.css">
+        <link rel="stylesheet" href="index.css">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
@@ -192,7 +192,7 @@ $age = ['20歳未満',
         <div class="contact">
             <div>
                 <h2 id="contact-link" class="contact-inner">お問い合わせ</h2>
-                <form action="confirm.php" method="POST">
+                <form action="confirm.php" method="POST" method="GET">
                     <table class="contact-table" cellpadding="0" cellspacing="0">
                         <tr class="box">
                             <label for="name">
@@ -209,7 +209,7 @@ $age = ['20歳未満',
                             <label for="age">
                                 <th class="contact-item">ご年齢</th>
                                 <td class="contact-body">
-                                    <select name="age" id="age" class="form-select" required>
+                                    <select name="age" id="age" class="form-select" >
                                         <?php foreach($age as $value): ?>
                                             <option value="<?php echo $value?>"><?php echo $value?></option>
                                         <?php endforeach;?>

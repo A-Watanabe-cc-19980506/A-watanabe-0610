@@ -1,3 +1,7 @@
+body {
+    margin: 0%;
+    padding: 0%;
+}
 .complete {
     max-width: 980px;
     font-family: serif;
@@ -23,8 +27,10 @@
 @media screen and (max-width: 250px) {
     .complete {
         font-size: 6px;
-        margin-top: 25px;
+        margin-top: 18px;
         overflow-wrap: break-word;
+        overflow: auto;
+        white-space: nowrap;
     }
     .start {
         font-size: 4px;

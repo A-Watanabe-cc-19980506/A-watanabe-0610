@@ -68,11 +68,9 @@ foreach($info as $key => $score){
     echo "<br>";
   }
   //２００点以下の時のフィルター
-  switch(array_sum($score['point'])){
-    case array_sum($score['point']) < 200:
+  if(array_sum($score['point']) < 200){
       echo "合計点数が".array_sum($score['point'])."点なので、落第です。";
       echo "<br>";
-      break;
   }
   //不可２つ以上で落第の時のフィルター
   if(1 < $bad){
