@@ -48,25 +48,6 @@ html {
     color: black;
 }
 
-/*ハンバーガーメニュー01
-#nav_drawer{
-    position: fixed;
-}
-
-/* チェックボックスを非表示にする
-.drawer_hidden{
-    display: none;
-}
-
-/* ハンバーガーアイコンの設置スペース
-.drawer_open{
-    display: inline-block;
-    width: 30px;
-    height: 22px;
-    vertical-align: middle;
-    cursor: pointer;
-}
-
 /*ハンバーガーメニュー*/
 .nav_drawer{
     position: fixed;
@@ -288,6 +269,7 @@ html {
     height: 75vh;
     padding: 0 20px;
     box-sizing: border-box;
+    color: white;
 }
   
 .fruit_explain_1{
@@ -300,10 +282,6 @@ html {
 
 .fruit_explain_3{
     background-color: #dc143c;
-}
-
-.slider_fruit_explain{
-    color: white;
 }
 
 .fruit_h3{
@@ -393,7 +371,7 @@ html {
 }
 
 .form_name_example{
-    font-size: 0.5vw;
+    font-size: 8px;
     color: black;
 }
 
@@ -460,6 +438,57 @@ footer {
     
     .grobal_anchor{
         font-size: 3vw;
+    }
+
+    .content_1{
+        display: block;
+    }
+
+    .inner_content_1{
+        width: 100%;
+    }
+
+    .inner_content_1:nth-child(2){
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+
+    .slider_img{
+        display: none;
+    }
+
+    .slider_fruit_explain{
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .fruit_explain_1{
+        background-image: url('./img/orange.jpg');
+    }
+
+    .fruit_explain_2{
+        background-image: url('./img/grape.jpg');
+    }
+
+    .fruit_explain_3{
+        background-image: url('./img/strawberry.jpg');
+    }
+
+    .fruit_h3{
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    
+    .fruit_h4{
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+      
+    .slider_text{
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
     }
 
 }
