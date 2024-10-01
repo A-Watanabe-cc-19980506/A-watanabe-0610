@@ -1,16 +1,16 @@
 <?php
-session_start();
-$flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
-unset($_SESSION['flash']);
+  session_start();
+    $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
+    unset($_SESSION['flash']);
 
-$age = ['20歳未満',
-        '20~29歳',
-        '30~39歳',
-        '40~49歳',
-        '50~59歳',
-        '60~69歳',
-        '70歳以上',
-        ];
+  $age_data = ['20歳未満',
+               '20~29歳',
+               '30~39歳',
+               '40~49歳',
+               '50~59歳',
+               '60~69歳',
+               '70歳以上',
+              ];
 ?>
 
 <html>
@@ -210,7 +210,7 @@ $age = ['20歳未満',
                                 <th class="contact-item">ご年齢</th>
                                 <td class="contact-body">
                                     <select name="age" id="age" class="form-select" >
-                                        <?php foreach($age as $value): ?>
+                                        <?php foreach($age_data as $value): ?>
                                             <option value="<?php echo $value?>"><?php echo $value?></option>
                                         <?php endforeach;?>
                                     </select>
