@@ -1,11 +1,12 @@
 <?php
   if($_SERVER["REQUEST_METHOD"] !== "POST"){
     header("Location: index.php"); 
+    session_destroy();
     } else {
-      $name = $_POST['name'];
-      $age = $_POST['age'];
-      $value = $_POST['sex'];
-      $content = $_POST['content'];
+    $name = $_POST['name'];
+    $age = $_POST['age'];
+    $value = $_POST['sex'];
+    $content = $_POST['content'];
   }
   $age_data = ['20歳未満',
                '20~29歳',

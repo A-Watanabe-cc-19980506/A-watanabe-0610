@@ -2,6 +2,7 @@
 //ゲットメソッドで開いた時の処理
   if($_SERVER["REQUEST_METHOD"] !== "POST"){
     header("Location: index.php"); 
+    session_destroy();
   }
 ?>
 <html>

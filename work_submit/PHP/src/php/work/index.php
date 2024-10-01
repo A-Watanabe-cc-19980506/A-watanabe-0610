@@ -192,7 +192,7 @@ $age = ['20歳未満',
         <div class="contact">
             <div>
                 <h2 id="contact-link" class="contact-inner">お問い合わせ</h2>
-                <form action="confirm.php" method="POST" method="GET">
+                <form action="confirm.php" method="POST">
                     <table class="contact-table" cellpadding="0" cellspacing="0">
                         <tr class="box">
                             <label for="name">
