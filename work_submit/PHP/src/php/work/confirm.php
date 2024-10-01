@@ -32,19 +32,23 @@
     if(empty(in_array($age,$age_data))){
       $_SESSION['flash']['age'] = '値が不正です。';
       header('Location: index.php#contact-link');
+      exit();
     }
   //「お名前」「問い合わせ」の内容が文字数制限より多い場合にエラーメッセージを表示する
     if( 30 < mb_strlen($_POST['name'], 'UTF-8')) {
       $_SESSION['flash']['name'] = '30文字以内で入力して下さい。';
       header('Location: index.php#contact-link');
+      exit();
     }
     if( 1000 < mb_strlen($_POST['content'], 'UTF-8')) {
       $_SESSION['flash']['content'] = '1000文字以内で入力して下さい。';
       header('Location: index.php#contact-link');
+      exit();
     }
   //「お名前」「年齢」「性別」「問い合わせ」のどれかが空の時に入力画面に戻る
     if(isset($_SESSION['flash'])) {
       header('Location: index.php#contact-link');
+      exit();
     }
 ?>
 
