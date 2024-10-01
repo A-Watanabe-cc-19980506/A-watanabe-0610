@@ -1,9 +1,9 @@
 <html>
     <head>
         <meta charst="utf-8">
-        <title>作成中：株式会社LWF</title>
+        <title>株式会社LWF</title>
         <link rel="stylesheet" href=".\work.css">
-        <meta name="viewport" content="wwidth=device-width,initial-scale=1.0,minimum-scale=1.0">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
     <!--グローバルナビ-->
@@ -39,7 +39,7 @@
         <label class="drawer_hidden" id="drawer_close" for="drawer_input"></label>
 
         <!-- メニュー -->
-        <nav class="nav_content">
+        <div class="nav_content">
             <ul class="link_list">
                 <li class="page_link">
                     <a href="#page_link_1" class="grobal_anchor">果実のある生活</a>
@@ -51,7 +51,7 @@
                     <a href="#page_link_3" class="grobal_anchor">お問い合わせ</a>
                 </li>
             </ul>
-        </nav>
+        </div>
     
       </div>
 
@@ -201,59 +201,63 @@
                 <h2 id="page_link_3" class="sub_title">お問い合わせ</h2>
                 <div class="inquery">
                     <form id="main_form">
-                    <!--お名前-->
-                        <div class="form_row">
-                            <div class="form_item">
-                                <strong class="form_item_text">お名前</strong>
-                            </div>
-                            <div class="form_content">
-                                <input class="form_input_name" type="text" name="name">
-                                <p class="form_name_example">例)山田 太郎</p>
-                            </div>
-                        </div>
-                    <!--ご年齢-->
-                        <div class="form_row">
-                            <div class="form_item">
-                                <strong class="form_item_text">ご年齢</strong>
-                            </div>
-                            <div class="form_content">
-                                <select class="form_select_age" type="select" name="age">
-                                    <option value=1>20歳未満</option>
-                                    <option value=2>20~29歳</option>
-                                    <option value=3>30~39歳</option>
-                                    <option value=4>40~49歳</option>
-                                    <option value=5>50~59歳</option>
-                                    <option value=6>60~69歳</option>
-                                    <option value=7>70歳以上</option>
-                                </select>
-                            </div>
-                        </div>
-                    <!--性別-->
-                        <div class="form_row">
-                            <div class="form_item">
-                            <strong class="form_item_text">性別</strong>
-                            </div>
-                            <div class="form_content">
-                                <div>
-                                    <input class="form_radio_gender" id="radio1" type="radio" name="gender" value="1">
-                                    <label for="radio1">男性</label></radio>
-                                </div>
-                                <div>
-                                    <input class="form_radio_gender" id="radio2" type="radio" name="gender" value="2">
-                                    <label for="radio2">女性</label></radio>
-                                </div>
-                            </div>
-                        </div>
-                    <!-- 問い合わせ -->
-                        <div class="form_row">
-                            <div class="form_item">
-                                <strong class="form_item_text">お問い合わせ内容</strong>
-                            </div>
-                            <div class="form_content">
-                                <textarea class="form_textarea_free" name="content"></textarea>
-                            </div>
-                        </div>
 
+                    <!--問い合わせフォーム-->
+                        <div class="form_contents">
+                        <!--お名前-->
+                            <div class="form_row">
+                                <div class="form_item">
+                                    <strong class="form_item_text">お名前</strong>
+                                </div>
+                                <div class="form_content">
+                                    <input class="form_input_name" type="text" name="name">
+                                    <p class="form_name_example">例)山田 太郎</p>
+                                </div>
+                            </div>
+                        <!--ご年齢-->
+                            <div class="form_row">
+                                <div class="form_item">
+                                    <strong class="form_item_text">ご年齢</strong>
+                                </div>
+                                <div class="form_content">
+                                    <select class="form_select_age" type="select" name="age">
+                                        <option value=1>20歳未満</option>
+                                        <option value=2>20~29歳</option>
+                                        <option value=3>30~39歳</option>
+                                        <option value=4>40~49歳</option>
+                                        <option value=5>50~59歳</option>
+                                        <option value=6>60~69歳</option>
+                                        <option value=7>70歳以上</option>
+                                    </select>
+                                </div>
+                            </div>
+                        <!--性別-->
+                            <div class="form_row">
+                                <div class="form_item">
+                                <strong class="form_item_text">性別</strong>
+                                </div>
+                                <div class="form_content">
+                                    <div>
+                                        <input class="form_radio_gender" id="radio1" type="radio" name="gender" value="1">
+                                        <label for="radio1">男性</label></radio>
+                                    </div>
+                                    <div>
+                                        <input class="form_radio_gender" id="radio2" type="radio" name="gender" value="2">
+                                        <label for="radio2">女性</label></radio>
+                                    </div>
+                                </div>
+                            </div>
+                        <!-- 問い合わせ -->
+                            <div class="form_row">
+                                <div class="form_item">
+                                    <strong class="form_item_text">お問い合わせ内容</strong>
+                                </div>
+                                <div class="form_content">
+                                    <textarea class="form_textarea_free" name="content"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    <!--送信ボタン-->
                         <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                         <div class="button_form_confirm">
                             <input class="form_button" type="button" value="送信"> 

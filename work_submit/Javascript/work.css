@@ -36,6 +36,7 @@ html {
     display: flex;
     align-items: center;
     list-style-type: none;
+    padding: 0;
 }
 
 .page_link{
@@ -102,6 +103,7 @@ html {
     z-index: 101;
     background: #fff;
     transition: .5s;
+    display: flex;
     justify-content: center;
 }
 
@@ -351,17 +353,24 @@ html {
     height: 80px;
 }
 
+.form_row:last-of-type{
+    border-bottom: 1px solid silver;
+}
+
 .form_item {
     padding: 10px;
     width: 30%;
-    border: 1px solid silver;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
     background-color: #D5EAD8;
 }
 
 .form_content {
     padding: 10px;
     width: 70%;
-    border: 1px solid silver;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
 }
 
 .form_input_name{
