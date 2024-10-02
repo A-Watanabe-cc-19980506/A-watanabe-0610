@@ -10,21 +10,21 @@ window.addEventListener("scroll", function(){
 
         if(scroll + windowHeight > distanceToText) {
         content_text.classList.add('content_text_active');
-        };
+        }
     });
 });
 
 
 /* スライダーの切り替えボタン動作 */
 /* ボタン要素の取得*/
-const button1 =  document.getElementById("button_1");
-const button2 =  document.getElementById("button_2");
-const button3 =  document.getElementById("button_3");
+const button1 = document.getElementById("button_1");
+const button2 = document.getElementById("button_2");
+const button3 = document.getElementById("button_3");
 
 /*スライダー要素の定義*/
-const srider1 =  document.getElementById("slider_orange");
-const srider2 =  document.getElementById("slider_grape");
-const srider3 =  document.getElementById("slider_strawberry");
+const srider1 = document.getElementById("slider_orange");
+const srider2 = document.getElementById("slider_grape");
+const srider3 = document.getElementById("slider_strawberry");
 
 
 /* ボタンの動作指定 */
@@ -53,6 +53,6 @@ const hamburgerA = Array.from(hamburger);
 hamburgerA.forEach( function(element) {
     element.addEventListener('click',function(){
     // ハンバーガーメニューのcheckedを外す
-    navInput.checked = false
+    navInput.checked = false;
   });
 });
