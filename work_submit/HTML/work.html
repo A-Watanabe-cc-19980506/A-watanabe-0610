@@ -2,7 +2,7 @@
   <head>
     <title>HTMLについて学ぼう</title>
     <meta charset="uft-8" />
-    <meta name="description" content="このLESSONではHTMLについて学べます。"/>
+    <meta name="description" content="このLESSONではHTMLについて学べます。" />
   </head>
   <body>
     <header>
@@ -54,32 +54,42 @@
     <p>
       HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。
     </p>
-    <form action="" method="post">
+    <form>
       <div>
-        <label for="name">お名前：</label
-        ><input type="text" id="name" name="name" placeholder="田中 太郎"/>
+        <label>
+          お名前 :
+          <input type="text" placeholder="田中 太郎" />
+        </label>
       </div>
       <div>
-        <label>性別：</label>
-        <label for="male">男性</label><input type="radio" id="male" name="gender" value="male"/>
-        <label for="female">女性</label><input type="radio" id="female" name="gender" value="female"/>
+        <label>性別： </label>
+        <label>
+          男性<input type="radio" id="male" name="gender" value="male" />
+        </label>
+        <label>
+          女性<input type="radio" id="female" name="gender" value="female" />
+        </label>
       </div>
       <div>
-        <label for="age">年齢：</label>
-        <select name="age">
-          <option value="20歳未満">20歳未満</option>
-          <option value="20〜29歳">20〜29歳</option>
-          <option value="30歳〜39歳">30〜39歳</option>
-          <option value="40歳〜49歳">40〜49歳</option>
-          <option value="50歳〜59歳">50〜59歳</option>
-          <option value="60歳以上">60歳以上</option>
-        </select>
+        <label>
+          年齢：
+          <select name="age">
+            <option value="20歳未満">20歳未満</option>
+            <option value="20〜29歳">20〜29歳</option>
+            <option value="30歳〜39歳">30〜39歳</option>
+            <option value="40歳〜49歳">40〜49歳</option>
+            <option value="50歳〜59歳">50〜59歳</option>
+            <option value="60歳以上">60歳以上</option>
+          </select>
+        </label>
       </div>
       <div>
-        <label for="resolution">抱負：</label>
-        <textarea id="resolution" name="resolution"></textarea>
+        <label>
+          抱負：
+          <textarea id="resolution" name="resolution"></textarea>
+        </label>
       </div>
-      <input type="submit" value="送信"/>
+      <input type="submit" value="送信" />
     </form>
     <p>
       最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。
