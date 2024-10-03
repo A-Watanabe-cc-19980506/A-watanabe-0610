@@ -41,7 +41,8 @@
     exit();
   }
   if( 1000 < mb_strlen($_POST['content'], 'UTF-8')) {
-    $_SESSION['flash']['content'] = '1000文字以内で入力して下さい。';      header('Location: index.php#contact-link');
+    $_SESSION['flash']['content'] = '1000文字以内で入力して下さい。';      
+    header('Location: index.php#contact-link');
     exit();
   }
   //「お名前」「年齢」「性別」「問い合わせ」のどれかが空の時に入力画面に戻る
