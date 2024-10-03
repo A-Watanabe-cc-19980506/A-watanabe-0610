@@ -2,7 +2,7 @@
   if($_SERVER["REQUEST_METHOD"] !== "POST"){
     header("Location: index.php"); 
     exit();
-    } else {
+  } else {
     $name = $_POST['name'];
     $age = $_POST['age'];
     $sex = $_POST['sex'];
@@ -19,37 +19,36 @@
   $_SESSION['flash'] = [];
   //「お名前」「性別」「問い合わせ」が空の時にエラーメッセージを表示する
   session_start();
-    if(empty($_POST['name'])) {
-      $_SESSION['flash']['name'] = 'この項目は必須です。';
-    }
-    if(empty($_POST['sex'])) {
-      $_SESSION['flash']['sex'] = 'この項目は必須です。';
-    }
-    if(empty($_POST['content'])) {
-      $_SESSION['flash']['content'] = 'この項目は必須です。';
-    }
+  if(empty($_POST['name'])) {
+    $_SESSION['flash']['name'] = 'この項目は必須です。';
+  }
+  if(empty($_POST['sex'])) {
+    $_SESSION['flash']['sex'] = 'この項目は必須です。';
+  }
+  if(empty($_POST['content'])) {
+    $_SESSION['flash']['content'] = 'この項目は必須です。';
+  }
   //「年齢」の選択肢にない値が送られた場合にエラーメッセージを表示する
-    if(empty(in_array($age,$age_data))){
-      $_SESSION['flash']['age'] = '値が不正です。';
-      header('Location: index.php#contact-link');
-      exit();
-    }
+  if(empty(in_array($age,$age_data))){
+    $_SESSION['flash']['age'] = '値が不正です。';
+    header('Location: index.php#contact-link');
+    exit();
+  }
   //「お名前」「問い合わせ」の内容が文字数制限より多い場合にエラーメッセージを表示する
-    if( 30 < mb_strlen($_POST['name'], 'UTF-8')) {
-      $_SESSION['flash']['name'] = '30文字以内で入力して下さい。';
-      header('Location: index.php#contact-link');
-      exit();
-    }
-    if( 1000 < mb_strlen($_POST['content'], 'UTF-8')) {
-      $_SESSION['flash']['content'] = '1000文字以内で入力して下さい。';
-      header('Location: index.php#contact-link');
-      exit();
-    }
+  if( 30 < mb_strlen($_POST['name'], 'UTF-8')) {
+    $_SESSION['flash']['name'] = '30文字以内で入力して下さい。';
+    header('Location: index.php#contact-link');
+    exit();
+  }
+  if( 1000 < mb_strlen($_POST['content'], 'UTF-8')) {
+    $_SESSION['flash']['content'] = '1000文字以内で入力して下さい。';      header('Location: index.php#contact-link');
+    exit();
+  }
   //「お名前」「年齢」「性別」「問い合わせ」のどれかが空の時に入力画面に戻る
-    if(isset($_SESSION['flash'])) {
-      header('Location: index.php#contact-link');
-      exit();
-    }
+  if(isset($_SESSION['flash'])) {
+    header('Location: index.php#contact-link');
+    exit();
+  }
 ?>
 
 <html>

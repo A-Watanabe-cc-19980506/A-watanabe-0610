@@ -1,7 +1,7 @@
 <?php
   session_start();
-    $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
-    unset($_SESSION['flash']);
+  $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
+  unset($_SESSION['flash']);
 
   $age_data = ['20歳未満',
                '20~29歳',
