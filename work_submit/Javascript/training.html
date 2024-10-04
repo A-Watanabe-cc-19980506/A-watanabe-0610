@@ -1,14 +1,65 @@
 <html>
     <head>
-        <title>HTMLをCSSで装飾してみよう！</title>
+        <title>training;HTMLをCSSで装飾してみよう！</title>
         <meta charst="utf-8">
         <meta name="description" content="課題提出">
-        <link rel="stylesheet" href=".\work.css">
+        <link rel="stylesheet" href=".\training.css">
     </head>
     <body>
-        <div class="d_table">
+        <header class="header">
+            <!-- ヘッダーロゴ -->
+            <div class="logo">LOGO</div>
+          
+            <!-- ハンバーガーメニュー部分 -->
+            <div class="nav">
+          
+              <!-- ハンバーガーメニューの表示・非表示を切り替えるチェックボックス -->
+              <input id="drawer_input" class="drawer_hidden" type="checkbox">
+          
+              <!-- ハンバーガーアイコン -->
+              <label for="drawer_input" class="drawer_open"><span></span></label>
+          
+              <!-- メニュー -->
+              <nav class="nav_content">
+                <ul class="nav_list">
+                  <li class="nav_item"><a href="">TOP</a></li>
+                  <li class="nav_item"><a href="">ABOUT</a></li>
+                  <li class="nav_item"><a href="">SERVICE</a></li>
+                </ul>
+              </nav>
+          
+            </div>
+          </header>
+        <div id="sample_div">
+            <p>DOM要素を取得する</p>
+        </div>
+        <div class="work_a">
+            <p>workをやってみましょう。</p>
+        </div>
+        <div>
+            <p id="sample_text">classを追加する</p>
+        </div>
+        <div>
+            <p>workをやってみましょう。</p>
+            <p id="invisible">Javascriptでこのテキストを消してください。</p>
+            <p>使うメソッドは自由です。</p>
+        </div>
+        <div>
+            <button id="showAlert">ボタン</button>
+        </div>
+        <div>
+            <p id="target_text">before</p>
+        </div>
+<!-- イベントを指定する-実践編 hands-on -->
+        <div id="target_div">
+            <p>ここをクリックして背景色が変わったら成功</p>
+            <p>いろはにほへと</p>
+        </div>
+
+            <!--
+        <div class="div_lightgray">
             <h2>tableを装飾してみよう</h2>
-            <table border="1" class="t1">
+            <table border="1" class="table_1">
                 <thead>
                     <tr>
                         <th>名前</th>
@@ -33,16 +84,16 @@
         <br>
         <div class="d_img">
             <h2>imgを装飾してみよう</h2>
-            <div class="img1">
+            <div class="img_1">
                 <p>画像が表示されない場合の<b class="b_red">alt</b>も設定してください。</p>
                 <img src="./img/code.jpg" alt="画像を表示">
             </div>
         </div>
         <br>
-        <div class="d_ul">
+        <div class="div_lightgray">
             <h2>ulを装飾してみよう</h2>
             <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
-            <ul class="ul1">
+            <ul class="ul_1">
                 <li>
                     <span class="lang_li">HTML</span>
                 </li>
@@ -58,17 +109,17 @@
         <div class="d_position">
             <h2>要素を配置してみよう</h2>
             <div class="top_box">
-                <div class="maru_topL"></div>   
-                <div class="hishi_topL"></div>
-                <div class="maru_topR"></div>
-                <div class="hishi_topR"></div>
-                <div class="maru_botL"></div>
-                <div class="hishi_botL"></div>
-                <div class="maru_botR"></div>
-                <div class="hishi_botR"></div>
-                <div class="textdiv">
-                    <p class="textp">各要素のpxは自由に指定してください。</p>
-                    <p class="textp">一番大きいdivの横幅と円の直径は10:1です。</p>
+                <div class="maru maru_topL"></div>   
+                <div class="hishi hishi_topL"></div>
+                <div class="maru maru_topR"></div>
+                <div class="hishi hishi_topR"></div>
+                <div class="maru maru_botL"></div>
+                <div class="hishi hishi_botL"></div>
+                <div class="maru maru_botR"></div>
+                <div class="hishi hishi_botR"></div>
+                <div class="div_box_text">
+                    <p class="p_box_text">各要素のpxは自由に指定してください。</p>
+                    <p class="p_box_text">一番大きいdivの横幅と円の直径は10:1です。</p>
                 </div>
             </div>
         </div>
@@ -76,6 +127,7 @@
         <div>
             <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
         </div>
-        <script src="./training.js"></script>
+-->
+<script src=".\training.js"></script>
     </body>
 </html>
