@@ -22,28 +22,28 @@ const button2 = document.getElementById("button_2");
 const button3 = document.getElementById("button_3");
 
 /*スライダー要素の定義*/
-const srider1 = document.getElementById("slider_orange");
-const srider2 = document.getElementById("slider_grape");
-const srider3 = document.getElementById("slider_strawberry");
+const slider1 = document.getElementById("slider_orange");
+const slider2 = document.getElementById("slider_grape");
+const slider3 = document.getElementById("slider_strawberry");
 
 
 /* ボタンの動作指定 */
 button1.addEventListener("click",function(){
-    srider1.classList.remove("slider_div_hide");
-    srider2.classList.add("slider_div_hide");
-    srider3.classList.add("slider_div_hide");
+    slider1.classList.remove("slider_div_hide");
+    slider2.classList.add("slider_div_hide");
+    slider3.classList.add("slider_div_hide");
 });
 
 button2.addEventListener("click",function(){
-    srider1.classList.add("slider_div_hide");
-    srider2.classList.remove("slider_div_hide");
-    srider3.classList.add("slider_div_hide");
+    slider1.classList.add("slider_div_hide");
+    slider2.classList.remove("slider_div_hide");
+    slider3.classList.add("slider_div_hide");
 });
 
 button3.addEventListener("click",function(){
-    srider1.classList.add("slider_div_hide");
-    srider2.classList.add("slider_div_hide");
-    srider3.classList.remove("slider_div_hide");
+    slider1.classList.add("slider_div_hide");
+    slider2.classList.add("slider_div_hide");
+    slider3.classList.remove("slider_div_hide");
 });
 
 /* ハンバーガーメニューのページ内リンクでメニューを閉じる*/
