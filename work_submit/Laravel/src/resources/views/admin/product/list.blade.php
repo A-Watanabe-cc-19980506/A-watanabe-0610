@@ -27,10 +27,12 @@
           <td>
             <a href="{{ route('admin.product.delete', $product->id) }}"
               class="delete_btn"
-              onclick="event.preventDefault();
+              onclick="(function(e) { 
+                e.preventDefault();
                 if (confirm('削除しますか?')) {
-                  document.getElementById('delete-form-{{ $product->id }}').submit();
-                }">
+                  document.getElementById('delete-form-{{ $product->id }}').submit(); 
+                }
+              })(event);">
               削除
             </a>
             <form id="delete-form-{{ $product->id }}" action="{{ route('admin.product.delete', $product->id) }}" method="POST" style="display: none;">

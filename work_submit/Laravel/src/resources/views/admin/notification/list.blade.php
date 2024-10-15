@@ -27,12 +27,12 @@
           <td>
             <a href="{{ route('admin.notification.delete', $notification->id) }}"
               class="delete_btn"
-              onclick="(event) => {
-                  event.preventDefault();
-                  if (confirm('削除しますか?')) {
-                      document.getElementById('delete-form-{{ $notification->id }}').submit();
-                  }
-              }">
+              onclick="(function(e) { 
+                e.preventDefault();
+                if (confirm('削除しますか?')) {
+                  document.getElementById('delete-form-{{ $notification->id }}').submit(); 
+                }
+              })(event);">
               削除
             </a>
             <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notification.delete', $notification->id) }}" method="POST" style="display: none;">
