@@ -1,4 +1,4 @@
-.first {
+.background{
     background-color: rgb(227, 224, 224);
 }
 
@@ -6,7 +6,7 @@ b{
     color: red;
 }
 
-.center2{
+.align{
     text-align: center;
 }
 
@@ -14,21 +14,21 @@ img{
     border-radius: 10%;
 }
 
-.hover-sample{
+.hover{
     display: inline-block;
     text-decoration: none;
 }
 
-.hover-sample:hover{
+.hover:hover{
     color: red;
 }
 
-ul {
+ul{
     list-style: none;
     padding: 0;
 }
 
-.white {
+.text-shadow{
     color: white;
     text-shadow: 2px 2px 0px #000000;
 }
