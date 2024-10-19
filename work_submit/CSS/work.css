@@ -1,0 +1,108 @@
+.background{
+    background-color: rgb(227, 224, 224);
+}
+
+b{
+    color: red;
+}
+
+.align{
+    text-align: center;
+}
+
+img{
+    border-radius: 10%;
+}
+
+.hover{
+    display: inline-block;
+    text-decoration: none;
+}
+
+.hover:hover{
+    color: red;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+.text-shadow{
+    color: white;
+    text-shadow: 2px 2px 0px #000000;
+}
+
+.rectangle{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    position: relative;
+    margin: auto;
+}
+
+.center{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: rgb(183, 183, 183);
+    position: absolute;
+}
+
+.left-1{
+    top: 0;
+    left: 0;
+}
+
+.right-1{
+    top: 0;
+    right: 0;
+}
+
+.left-2{
+    bottom: 0;
+    left: 0;
+}
+
+.right-2{
+    bottom: 0;
+    right: 0;
+}
+
+.square{
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background-color: rgb(183, 183, 183);
+    position: absolute;
+}
+
+.left-3{
+    top: 15px;
+    left: 115px;
+}
+
+.right-3{
+    top: 115px;
+    right: 15px;
+}
+
+.left-4{
+    left: 15px;
+    bottom: 115px;
+}
+
+.right-4{
+    right: 115px;
+    bottom: 15px;
+}
+
+table{
+    border-collapse: collapse;
+}
