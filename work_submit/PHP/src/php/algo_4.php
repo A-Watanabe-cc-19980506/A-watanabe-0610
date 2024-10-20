@@ -20,7 +20,7 @@ function fibonacciSum($n){
     $b = 1; //2つめ
     $sum = 0;
 
-    for($i = 2; $i <$n; $i++){
+    for($i = 2; $i <$n; $i++){ //最初の2個は定義済み
         $next = $a + $b;
         $sum += $next;
         $a = $b;
