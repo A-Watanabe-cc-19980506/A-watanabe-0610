@@ -17,8 +17,8 @@ $data = [
 
  -->
 
- <?php
- $title = 'PHP Work2';  
+<?php
+ $title = 'PHP algo2';  
 ?>
 
 <html>
