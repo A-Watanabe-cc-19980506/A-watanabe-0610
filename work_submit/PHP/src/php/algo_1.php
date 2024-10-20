@@ -6,7 +6,7 @@ $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); -->
 
 <?php
- $title = 'PHP LESSON';  
+ $title = 'PHP Work1';  
 ?>
 
 <html>
