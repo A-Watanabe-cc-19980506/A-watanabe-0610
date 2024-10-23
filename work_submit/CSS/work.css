@@ -1,0 +1,162 @@
+.gray{
+    background-color: lightgrey;
+}
+table,tr,th,td{
+    border: 0.5px gray solid;
+    border-collapse: collapse;
+}
+table{
+    text-align: center;
+}
+
+
+.margin_img{
+    margin-top: 44px;
+}
+.center{
+    text-align: center;
+}
+.red{
+    color: red;
+    font-weight: bold;
+}
+img{
+    border-radius: 10%;
+}
+
+
+.margin_ul{
+    margin-top: 44px;
+    padding-bottom: 25px;
+    margin-bottom: 5px;
+}
+ul{
+    margin-left: 0;
+    padding-left: 0;    /* 左側の余白がなくなる */
+}
+ul,li{
+    list-style: none;
+}
+
+
+.box{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    /* justify-content: center; */
+    /* align-items: center; */
+    margin: auto;
+    /* text-align: center; */
+    padding: 0;
+    position: relative;
+}
+.top-left-container{
+    display: flex; /* フレックスボックスで横並びに */
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.circle_top_left{
+    background-color: lightgray;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    margin: 0;
+    padding: 0;
+}
+.diamond_top_left{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    margin-top: 15px;
+    margin-left: 14.5px;
+}
+
+.top-right-container{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+.circle_top_right{
+    background-color: lightgray;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    margin: 0;
+    padding: 0;
+
+}
+.diamond_top_right{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    margin: 15px 0 0 14.5px;
+}
+
+
+.bottom-left-container{
+    display: flex;
+    flex-direction: column-reverse;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+.circle_bottom_left{
+    background-color: lightgray;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    margin: 0;
+    padding: 0;
+}
+.diamond_bottom_left{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    margin:0 0 14px 14.5px;
+}
+
+
+.bottom-right-container{
+    display: flex;
+    flex-direction: row-reverse;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+.circle_bottom_right{
+    background-color: lightgray;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    margin: 0;
+}
+.diamond_bottom_right{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    margin: 15px 15px 0 0;
+}
+
+
+.box_text{
+    color: whitesmoke;
+    text-shadow: black 2px 2px 1px;
+    margin: 0%;
+    position: absolute;
+    top: 49.6%;
+    left: 51.5%;
+    transform: translate(-50%, -50%);
+}
+
+
+.margin_p{
+    padding-bottom: 1.5px;
+    padding-top: 22.5px;
+}
