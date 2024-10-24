@@ -39,7 +39,9 @@ ul,
 li {
   list-style: none;
 }
-
+li:hover {
+  color: red;
+}
 .box {
   width: 1000px;
   height: 500px;
