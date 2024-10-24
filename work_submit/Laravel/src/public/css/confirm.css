@@ -1,0 +1,71 @@
+.container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.confirm_text {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.input_row {
+    width: 100%;
+    display: flex;
+    height: 7%;
+    margin-bottom: 30px;
+}
+
+.input_part {
+    width: 50%;
+    height: 100%;
+    display: flex;
+}
+
+.div_width_95 {
+    width: 95%;
+}
+
+.div_width_5 {
+    width: 5%;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.input_text {
+    width: 100%;
+    border: solid 1px lightgray;
+    height: 80%;
+}
+
+.input_text_full {
+    width: 100%;
+    border: solid 1px lightgray;
+    margin-bottom: 30px;
+    height: 5.6%;
+}
+
+.submit_button {
+    width: 100%;
+    color: white;
+    background-color: red;
+    border: none;
+    height: 5.6%;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.back_button {
+    width: 100%;
+    color: white;
+    background-color: blue;
+    border: none;
+    height: 5.6%;
+    font-weight: bold;
+    font-size: 0.85rem;
+}

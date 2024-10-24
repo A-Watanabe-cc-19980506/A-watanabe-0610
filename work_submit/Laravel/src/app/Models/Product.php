@@ -25,16 +25,22 @@ class Product extends Model
         'taxed_price'
     ];
 
-    public function category(){
-        return $this->belongsTo('App\Models\Category');
+    public function category() {
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
-    public function getCategoryAttribute(){
+    public function getCategoryAttribute() {
         return Category::find($this->category_id)->category;
     }
+    
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
+    }
+
+    public function detail($id) {
+        $product = Product::with('category')->findOrFail($id);
+        return view('admin.product.detail', compact('product'));
     }
     
 }

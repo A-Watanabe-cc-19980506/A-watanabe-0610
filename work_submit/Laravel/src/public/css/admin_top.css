@@ -1,4 +1,4 @@
-#container{
+#container {
     width: 90%;
     margin: auto;
 }
@@ -18,14 +18,14 @@
     width: 50%;
 }
 
-.btn_product{
-    background: rgb(200,100,0);
+.btn_product {
+    background: rgb(200, 100, 0);
 }
 
-.btn_notification{
-    background: rgb(0,100,200);
+.btn_notification {
+    background: rgb(0, 100, 200);
 }
 
-.btn_user_index{
-    background: rgb(0,139,0);
+.btn_user_top {
+    background: rgb(0, 139, 0);
 }
