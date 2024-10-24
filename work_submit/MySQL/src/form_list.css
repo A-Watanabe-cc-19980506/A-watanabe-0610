@@ -1,0 +1,71 @@
+/* 全体 */
+html {
+    font-family: "";
+}
+
+body {
+    display: block;
+    margin: 8px;
+}
+
+
+/*　年齢、性別、質問の一覧表 */
+#form_contents {
+    display: flex;
+    border-right: 1px solid silver;
+    border-top: 1px solid silver;
+    border-bottom: 1px solid silver;
+    width: 100%;
+    font-family: "";
+}
+
+.list_topic {
+    display: flex;
+    width: 10%;
+
+}
+
+.category_list {
+    border-left: 1px solid silver;
+    padding: 10px;
+    width: 30%;
+    font-family: serif;
+    background-color: #D5EAD8;
+}
+
+.answer {
+    width: 70%;
+    display: flex;
+    border-left: 1px solid silver;
+    padding: 10px;
+    align-items: center;
+}
+
+.list_data {
+    justify-content: center;
+}
+
+.question {
+    width: 80%;
+}
+
+.topic_question {
+    width: 2.4%;
+}
+
+.list_question {
+    width: 100%;
+}
+
+.question_text {
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+
+/* メインページに戻る */
+.back {
+    text-align: center;
+    font-family: "";
+    width: 150px;
+    margin: 50px auto;
+}
