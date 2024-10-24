@@ -39,6 +39,10 @@ ul,
 li {
   list-style: none;
 }
+li {
+  display: block; /* 縦並びになる */
+  width: fit-content; /* 要素の幅を文字の幅に限定 */
+}
 li:hover {
   color: red;
 }
