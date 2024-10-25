@@ -9,12 +9,10 @@ use App\Http\Controllers\Controller;
 
 class LoginController extends Controller
 {
-    // ログイン画面
     public function showLoginForm() {
         return view('auth.login');
     }
 
-    // ログイン
     public function login(LoginRequest $request) {
         $user_data = $request->only(['email', 'password']);
 

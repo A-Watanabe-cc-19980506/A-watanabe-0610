@@ -16,7 +16,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
     // 商品登録画面
     Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
     // 商品一覧
-    Route::get('/admin/products', [ProductController::class, 'list'])->name('product.list');
+    Route::get('/products', [ProductController::class, 'list'])->name('product.list');
     // 商品保存
     Route::post('/product/store', [ProductController::class, 'store'])->name('product.store');
     // 商品詳細
