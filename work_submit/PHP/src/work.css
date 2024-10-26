@@ -506,3 +506,8 @@ footer {
 .to_confirm{
     font-size: 25px;
 }
+
+.error_message{
+    margin: 0;
+    color: red;
+}

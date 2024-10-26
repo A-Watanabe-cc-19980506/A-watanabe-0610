@@ -1,6 +1,8 @@
+<?php session_start(); ?>
+
 <html>
     <head>
-        <meta charst="utf-8">
+        <meta charset="utf-8">
         <title>株式会社LWF</title>
         <link rel="stylesheet" href=".\work.css">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
@@ -200,7 +202,8 @@
             <div class="sub_section">
                 <h2 id="page_link_3" class="sub_title">お問い合わせ</h2>
                 <div class="inquery">
-                    <form id="main_form" method="POST" action=".\confirm.php"> <!--フォーム確認送信-->
+
+                    <form id="main_form" method="POST" action=".\validate.php"> <!--フォーム確認送信-->
 
                     <!--問い合わせフォーム-->
                         <div class="form_contents">
@@ -211,7 +214,10 @@
                                 </div>
                                 <div class="form_content">
                                     <input class="form_input_name" type="text" name="name" required maxlength="30">
-                                    <p class="form_name_example">例)山田 太郎</p>
+                                    <!--<p class="form_name_example">例)山田 太郎</p>   PHP実装時にコメントアウト-->
+                                    <?php if (!empty($_SESSION['nameerror'])): ?>
+                                        <p class="error_message"><?php echo $_SESSION['nameerror']; ?></p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         <!--ご年齢-->
@@ -245,6 +251,9 @@
                                         <option value="60~69歳">60~69歳</option>
                                         <option value="70歳以上">70歳以上</option>-->
                                     </select>
+                                    <?php if (!empty($_SESSION['ageerror'])): ?>
+                                         <p class="error_message"><?php echo $_SESSION['ageerror']; ?></p>
+                                     <?php endif; ?>
                                 </div>
                             </div>
                         <!--性別-->
@@ -260,6 +269,9 @@
                                     <div>
                                         <input class="form_radio_gender" id="radio2" type="radio" name="gender" value="女性" required>
                                         <label for="radio2">女性</label></radio>
+                                        <?php if (!empty($_SESSION['gendererror'])): ?>
+                                            <p class="error_message"><?php echo $_SESSION['gendererror']; ?></p>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                             </div>
@@ -270,6 +282,9 @@
                                 </div>
                                 <div class="form_content">
                                     <textarea class="form_textarea_free" name="content" required maxlength="1000"></textarea>
+                                    <?php if (!empty($_SESSION['contenterror'])): ?>
+                                        <p class="error_message"><?php echo $_SESSION['contenterror']; ?></p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>
@@ -278,6 +293,11 @@
                         <div class="button_form_confirm">
                             <input class="form_button" type="submit" value="送信"> 
                         </div>
+                        <?php
+                            if (!empty($_SESSION['nameerror']) || !empty($_SESSION['ageerror']) || !empty($_SESSION['gendererror']) || !empty($_SESSION['contenterror'])) {
+                              session_unset(); // 再送信時にエラーメッセージをクリア
+                            }
+                        ?>
                     </form>
                 </div>
                 
