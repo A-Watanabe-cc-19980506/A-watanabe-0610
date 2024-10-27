@@ -9,9 +9,9 @@ $title = 'PHP algo4';
 ?>
 
 <html>
-  <header>
+  <head>
     <title><?php echo $title ?></title>
-  </header>
+  </head>
 </html>
 
 <?php

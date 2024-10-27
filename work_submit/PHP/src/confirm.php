@@ -5,9 +5,28 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+//age,genderの番号を項目内容へ変換する
+$ageLabel = array (
+    "20歳未満" => 1,
+    "20~29歳" => 2,
+    "30~39歳" => 3,
+    "40~49歳" => 4,
+    "50~59歳" => 5,
+    "60~69歳" => 6,
+    "70歳以上" => 7
+);
+$selectedLabelAge = array_search($_SESSION['age'], $ageLabel);
+
+$genderLabel = array (
+    "男性" => 1,
+    "女性" => 2
+);
+$selectedLabelGender = array_search($_SESSION['gender'], $genderLabel);
+
+//各フォーム入力内容の取得
 $name = htmlspecialchars($_SESSION['name'] ?? '');
-$age = htmlspecialchars($_SESSION['age'] ?? '');
-$gender = htmlspecialchars($_SESSION['gender'] ?? '');
+$age = $selectedLabelAge;
+$gender = $selectedLabelGender;
 $content = htmlspecialchars($_SESSION['content'] ?? '');
 ?>
 
@@ -15,12 +34,12 @@ $content = htmlspecialchars($_SESSION['content'] ?? '');
     <head>
         <meta charset="utf-8">
         <title>株式会社LWF</title>
-        <link rel="stylesheet" href=".\work.css">
+        <link rel="stylesheet" href="./work.css">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
         <div class="inquery">
-            <form id="main_form" method="POST" action=".\complete.php"> <!--フォーム確定-->
+            <form id="main_form" method="POST" action="./complete.php"> <!--フォーム確定-->
                 <div class="form_contents">
                     <!--お名前-->
                         <div class="form_row">

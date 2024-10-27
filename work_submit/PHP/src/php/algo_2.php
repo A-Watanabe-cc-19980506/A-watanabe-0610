@@ -22,9 +22,9 @@ $data = [
 ?>
 
 <html>
-  <header>
+  <head>
     <title><?php echo $title ?></title>
-  </header>
+  </head>
     <body>
         <?php
           $data = [

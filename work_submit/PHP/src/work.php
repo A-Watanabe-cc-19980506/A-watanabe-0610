@@ -4,7 +4,7 @@
     <head>
         <meta charset="utf-8">
         <title>株式会社LWF</title>
-        <link rel="stylesheet" href=".\work.css">
+        <link rel="stylesheet" href="./work.css">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
@@ -201,9 +201,9 @@
     <!--メニュー：お問い合わせ-->   
             <div class="sub_section">
                 <h2 id="page_link_3" class="sub_title">お問い合わせ</h2>
-                <div class="inquery">
+                <div class="inquiry">
 
-                    <form id="main_form" method="POST" action=".\validate.php"> <!--フォーム確認送信-->
+                    <form id="main_form" method="POST" action="./validate.php"> <!--フォーム確認送信-->
 
                     <!--問い合わせフォーム-->
                         <div class="form_contents">
@@ -229,27 +229,27 @@
                                     <select class="form_select_age" type="select" name="age" required>
                                         <!--繰り返し処理で実装-->
                                         <?php
-                                            $age = array (
-                                                    "20歳未満",
-                                                    "20~29歳",
-                                                    "30~39歳",
-                                                    "40~49歳",
-                                                    "50~59歳",
-                                                    "60~69歳",
-                                                    "70歳以上"
+                                            $ageLabel = array (
+                                                    "20歳未満" => 1,
+                                                    "20~29歳" => 2,
+                                                    "30~39歳" => 3,
+                                                    "40~49歳" => 4,
+                                                    "50~59歳" => 5,
+                                                    "60~69歳" => 6,
+                                                    "70歳以上" => 7
                                             );
-                                            foreach ( $age as $value ) {
-                                                echo '<option value="', $value, '">', $value, '</option>';
+                                            foreach ( $ageLabel as  $label => $value ) {
+                                                echo '<option value="', $value, '">', $label, '</option>';
                                             }
                                         ?>
                                         <!--
-                                        <option value="20歳未満">20歳未満</option>
-                                        <option value="20~29歳">20~29歳</option>
-                                        <option value="30~39歳">30~39歳</option>
-                                        <option value="40~49歳">40~49歳</option>
-                                        <option value="50~59歳">50~59歳</option>
-                                        <option value="60~69歳">60~69歳</option>
-                                        <option value="70歳以上">70歳以上</option>-->
+                                        <option value="1">20歳未満</option>
+                                        <option value="2">20~29歳</option>
+                                        <option value="3">30~39歳</option>
+                                        <option value="4">40~49歳</option>
+                                        <option value="5">50~59歳</option>
+                                        <option value="6">60~69歳</option>
+                                        <option value="7">70歳以上</option>-->
                                     </select>
                                     <?php if (!empty($_SESSION['ageerror'])): ?>
                                          <p class="error_message"><?php echo $_SESSION['ageerror']; ?></p>
@@ -263,11 +263,11 @@
                                 </div>
                                 <div class="form_content">
                                     <div>
-                                        <input class="form_radio_gender" id="radio1" type="radio" name="gender" value="男性" required>
+                                        <input class="form_radio_gender" id="radio1" type="radio" name="gender" value="1" required>
                                         <label for="radio1">男性</label></radio>
                                     </div>
                                     <div>
-                                        <input class="form_radio_gender" id="radio2" type="radio" name="gender" value="女性" required>
+                                        <input class="form_radio_gender" id="radio2" type="radio" name="gender" value="2" required>
                                         <label for="radio2">女性</label></radio>
                                         <?php if (!empty($_SESSION['gendererror'])): ?>
                                             <p class="error_message"><?php echo $_SESSION['gendererror']; ?></p>
@@ -308,6 +308,6 @@
                 <p class="footer_text">2022 ©Carecon</p>
             </footer>
 
-        <script src=".\work.js"></script>
+        <script src="./work.js"></script>
     </body>
 </html>

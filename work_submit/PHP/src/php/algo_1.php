@@ -10,9 +10,9 @@ $list3 = array(2000,2010,2030,2040); -->
 ?>
 
 <html>
-  <header>
+  <head>
     <title><?php echo $title ?></title>
-  </header>
+  </head>
     <body>
         <?php
           $list1 = array(1, 91, 111, 201);
@@ -62,3 +62,4 @@ $list3 = array(2000,2010,2030,2040); -->
 
     </body>
   </html>
+  
