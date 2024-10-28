@@ -7,7 +7,7 @@
         @foreach($notification_list as $notification)
             <div>
                 <p>
-                    {{ $notification->created_at->format('Y/m/d') }}&nbsp;&nbsp;<a href="{{ route('user.notification.detail',['id'=>$notification->id]) }}">{{ $notification->title }}</a>
+                    {{ $notification->created_at->format('Y/m/d') }}&nbsp;&nbsp;<a href="{{ route('user.notification.detail',['id'=>$notification->id]) }}">{{ Str::limit($notification->title, 20) }}</a>
                 </p>
             </div>
         @endforeach

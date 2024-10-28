@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class TopController extends Controller
 {
@@ -32,10 +33,12 @@ class TopController extends Controller
     }
 
     public function notificationList()
-    {
-        $notification_list = Notification::all();
-        return view('user.notification.list', compact('notification_list')); 
-    } 
+{
+    $notification_list = Notification::where('start_at', '<=', Carbon::today())
+                                      ->where('end_at', '>=', Carbon::today())
+                                      ->get();
+    return view('user.notification.list', compact('notification_list')); 
+}
 
     public function notificationDetail($id)
     {
