@@ -33,14 +33,12 @@ $_SESSION['contentError'] = "";
 }
 
 // エラーがなければ次の処理へ
-//if (empty($_SESSION['nameError']) && empty($_SESSION['ageError']) && empty($_SESSION['genderError']) && empty($_SESSION['contentError'])) { =>成功時の条件分岐削除
 //SESSIONへPOST内容を保存
     $_SESSION['name'] = htmlspecialchars($_POST['name']);
     $_SESSION['age'] = htmlspecialchars($_POST['age']);
     $_SESSION['gender'] = htmlspecialchars($_POST['gender']);
     $_SESSION['content'] = htmlspecialchars($_POST['content']);
 
-    //header("Location: ./confirm.php"); // 成功ページへリダイレクト=>POST意外のアクセスを認めない設計のため変更
     echo '<form id="redirectForm" method="POST" action="confirm.php">';
     echo '<input type="hidden" name="name" value="' . htmlspecialchars($_SESSION['name']) . '">';
     echo '<input type="hidden" name="age" value="' . htmlspecialchars($_SESSION['age']) . '">';
@@ -49,7 +47,6 @@ $_SESSION['contentError'] = "";
     echo '</form>';
     echo '<script>document.getElementById("redirectForm").submit();</script>';
     exit;
-//} =>成功時の条件分岐削除
 
 
 ?>

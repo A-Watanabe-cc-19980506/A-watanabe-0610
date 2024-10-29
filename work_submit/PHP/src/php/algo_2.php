@@ -41,4 +41,3 @@ $data = [
          ?>
     </body>
   </html>
- 

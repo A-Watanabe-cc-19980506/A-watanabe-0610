@@ -264,11 +264,11 @@
                                 <div class="form_content">
                                     <div>
                                         <input class="form_radio_gender" id="radio1" type="radio" name="gender" value="1" required>
-                                        <label for="radio1">男性</label></radio>
+                                        <label for="radio1">男性</label>
                                     </div>
                                     <div>
                                         <input class="form_radio_gender" id="radio2" type="radio" name="gender" value="2" required>
-                                        <label for="radio2">女性</label></radio>
+                                        <label for="radio2">女性</label>
                                         <?php if (!empty($_SESSION['gendererror'])): ?>
                                             <p class="error_message"><?php echo $_SESSION['gendererror']; ?></p>
                                         <?php endif; ?>
