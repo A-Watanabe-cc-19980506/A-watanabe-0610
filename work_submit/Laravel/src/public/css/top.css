@@ -225,7 +225,6 @@
     white-space: normal; 
 }
 
-/* テキストのスタイル */
 .notification-text {
     max-width: 100%; 
     overflow-wrap: break-word; 
