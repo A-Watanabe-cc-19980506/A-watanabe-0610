@@ -215,8 +215,8 @@
                                 <div class="form_content">
                                     <input class="form_input_name" type="text" name="name" required maxlength="30">
                                     <!--<p class="form_name_example">例)山田 太郎</p>   PHP実装時にコメントアウト-->
-                                    <?php if (!empty($_SESSION['nameerror'])): ?>
-                                        <p class="error_message"><?php echo $_SESSION['nameerror']; ?></p>
+                                    <?php if (!empty($_SESSION['nameError'])): ?>
+                                        <p class="error_message"><?php echo $_SESSION['nameError']; ?></p>
                                     <?php endif; ?>
                                 </div>
                             </div>
@@ -242,17 +242,9 @@
                                                 echo '<option value="', $value, '">', $label, '</option>';
                                             }
                                         ?>
-                                        <!--
-                                        <option value="1">20歳未満</option>
-                                        <option value="2">20~29歳</option>
-                                        <option value="3">30~39歳</option>
-                                        <option value="4">40~49歳</option>
-                                        <option value="5">50~59歳</option>
-                                        <option value="6">60~69歳</option>
-                                        <option value="7">70歳以上</option>-->
                                     </select>
-                                    <?php if (!empty($_SESSION['ageerror'])): ?>
-                                         <p class="error_message"><?php echo $_SESSION['ageerror']; ?></p>
+                                    <?php if (!empty($_SESSION['ageError'])): ?>
+                                         <p class="error_message"><?php echo $_SESSION['ageError']; ?></p>
                                      <?php endif; ?>
                                 </div>
                             </div>
@@ -269,10 +261,10 @@
                                     <div>
                                         <input class="form_radio_gender" id="radio2" type="radio" name="gender" value="2" required>
                                         <label for="radio2">女性</label>
-                                        <?php if (!empty($_SESSION['gendererror'])): ?>
-                                            <p class="error_message"><?php echo $_SESSION['gendererror']; ?></p>
-                                        <?php endif; ?>
                                     </div>
+                                    <?php if (!empty($_SESSION['genderError'])): ?>
+                                        <p class="error_message"><?php echo $_SESSION['genderError']; ?></p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         <!-- 問い合わせ -->
@@ -282,8 +274,8 @@
                                 </div>
                                 <div class="form_content">
                                     <textarea class="form_textarea_free" name="content" required maxlength="1000"></textarea>
-                                    <?php if (!empty($_SESSION['contenterror'])): ?>
-                                        <p class="error_message"><?php echo $_SESSION['contenterror']; ?></p>
+                                    <?php if (!empty($_SESSION['contentError'])): ?>
+                                        <p class="error_message"><?php echo $_SESSION['contentError']; ?></p>
                                     <?php endif; ?>
                                 </div>
                             </div>
@@ -294,7 +286,7 @@
                             <input class="form_button" type="submit" value="送信"> 
                         </div>
                         <?php
-                            if (!empty($_SESSION['nameerror']) || !empty($_SESSION['ageerror']) || !empty($_SESSION['gendererror']) || !empty($_SESSION['contenterror'])) {
+                            if (!empty($_SESSION['nameError']) || !empty($_SESSION['ageError']) || !empty($_SESSION['genderError']) || !empty($_SESSION['contentError'])) {
                               session_unset(); // 再送信時にエラーメッセージをクリア
                             }
                         ?>

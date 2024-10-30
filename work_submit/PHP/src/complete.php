@@ -8,12 +8,12 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 ?>
 
 <html>
-    <head>
+  <head>
         <meta charset="utf-8">
         <title>株式会社LWF</title>
         <link rel="stylesheet" href="./work.css">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-    </head>
+  </head>
   <body>
     <div>
         <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>

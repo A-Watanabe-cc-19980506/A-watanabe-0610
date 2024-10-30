@@ -101,4 +101,4 @@ $content = htmlspecialchars($_SESSION['content'] ?? '');
                     
         </div>
     </body>
-
+</html>
