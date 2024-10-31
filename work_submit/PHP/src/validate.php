@@ -9,7 +9,7 @@ $_SESSION['contentError'] = "";
 // エラーチェックとメッセージの格納
 if (empty($_POST['name'])) {
     $_SESSION['nameError'] = 'この項目は必須です。';
-}elseif (mb_strlen($_POST['content']) > 30) {
+}elseif (mb_strlen($_POST['name']) > 30) {
     $_SESSION['nameError'] = '30文字以内で入力してください。';
 }
 if (empty($_POST['age'])) {

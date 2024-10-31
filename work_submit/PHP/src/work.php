@@ -238,9 +238,10 @@
                                                     "60~69歳" => 6,
                                                     "70歳以上" => 7
                                             );
-                                            foreach ( $ageLabel as  $label => $value ) {
-                                                echo '<option value="', $value, '">', $label, '</option>';
-                                            }
+                                            foreach ( $ageLabel as  $label => $value ) :
+                                         ?>
+                                        <?php echo '<option value="', $value, '">', $label, '</option>'; ?>
+                                        <?  endforeach; ?>
                                         ?>
                                     </select>
                                     <?php if (!empty($_SESSION['ageError'])): ?>
