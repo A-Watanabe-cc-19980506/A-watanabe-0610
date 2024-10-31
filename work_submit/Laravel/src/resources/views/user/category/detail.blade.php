@@ -72,7 +72,7 @@
                                     <div></div>
                                 </div>
                                 <div class="product_bottom">
-                                        <span class="product_name">{{ $product->name }}</span>
+                                        <span class="product_name">{{ Str::limit($product->name, 9,'…')}}</span>
                                         <span class="product_price">￥{{ number_format($product->taxed_price) }}</span>
                                 </div>
                             </div>

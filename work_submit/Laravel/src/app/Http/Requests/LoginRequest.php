@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class RegistNotificationRequest extends FormRequest
+class LoginRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,18 +24,17 @@ class RegistNotificationRequest extends FormRequest
     public function rules()
     {
         return [
-            'title' => 'required|max:255',
-            'text' => 'required|max:255',
-            'start_at' => 'required|date',
-            'end_at' => 'required|date|after:start_at',
+            'email' => 'required|email',
+            'password' => 'required',
         ];
     }
 
     public function messages()
     {
         return [
-            'end_at.after' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
+            'email.required'            => 'メールアドレスは必ず入力してください。',
+            'email.email'               => 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
+            'password.required'         => 'パスワードは必ず入力してください。',
         ];
     }
-
 }

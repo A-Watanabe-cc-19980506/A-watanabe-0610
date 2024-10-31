@@ -10,7 +10,7 @@ use App\Http\Controllers\User\FavoriteController;
 
 
 // 管理画面のルート
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', 'admin']], function () {
     // 管理画面トップ
     Route::get('/top', [AdminController::class, 'showAdminTop'])->name('top');
     // 商品登録画面
@@ -21,7 +21,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
     Route::post('/product/store', [ProductController::class, 'store'])->name('product.store');
     // 商品詳細
     Route::get('/product/{id}', [ProductController::class, 'detail'])->name('product.detail');
-    //商品更新
+    // 商品更新
     Route::post('/product/{id}/update', [ProductController::class, 'update'])->name('product.update');
     // 商品削除
     Route::delete('/product/{id}', [ProductController::class, 'delete'])->name('product.delete');
@@ -33,11 +33,12 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
     Route::post('/notifications/store', [NotificationController::class, 'store'])->name('notification.store');
     // お知らせ詳細
     Route::get('/notifications/{id}', [NotificationController::class, 'detail'])->name('notification.detail');
-    //お知らせ更新
+    // お知らせ更新
     Route::post('/notifications/{id}/update', [NotificationController::class, 'update'])->name('notification.update');
     // お知らせ削除
     Route::delete('/notifications/{id}', [NotificationController::class, 'delete'])->name('notification.delete');
 });
+
 
 // 認証関連のルート
 Route::group(['prefix' => '/auth', 'as' => 'auth.'], function () {

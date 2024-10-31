@@ -8,22 +8,29 @@
         <div class="container">
             <p class="title">ログイン</p>
             @if ($errors->any())
-            <div style="color: red;">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
+                <div style="color: red;">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
             @endif
             <form method="post" action="{{ route('auth.login.submit') }}">
                 @csrf
                 <label class="input_label">メールアドレス</label>
                 <br>
-                <input class="input_text" type="email" name="email" value="{{ old('email') }}" required>
+                <input class="input_text" style="margin-bottom: 20px;" type="email" name="email" value="{{ old('email') }}" required>
+                @error('email')
+                    <p class="error_message">{{ $message }}</p>
+                @enderror
                 <br>
                 <label class="input_label">パスワード</label>
                 <br>
                 <input class="input_text" type="password" name="password" required>
                 <br>
+                @error('password')
+                    <p class="error_message">{{ $message }}</p>
+                    <br>
+                @enderror
                 <button class="submit_button" type="submit">ログイン</button>
             </form>
             <a class="register_url" href="{{ route('auth.register') }}">会員登録がまだの方はコチラ</a>

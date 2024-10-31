@@ -79,8 +79,8 @@
                                         <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img" alt="{{ $product->name }}">
                                     </div>
                                     <div class="product_bottom">
-                                            <span class="product_name">{{ $product->name }}</span>
-                                            <span class="product_price">&nbsp;&nbsp;¥{{ number_format($product->taxed_price)}}</span>
+                                        <span class="product_name">{{ Str::limit($product->name, 9,'…') }}</span>
+                                        <span class="product_price">&nbsp;&nbsp;¥{{ number_format($product->taxed_price)}}</span>
                                     </div>
                                 </div>
                             </a>
@@ -100,7 +100,7 @@
                                     <img src="{{ asset('storage/' . $favorite->product->image_path) }}" class="product_img" alt="{{ $favorite->product->name }}">
                                 </div>
                                 <div class="product_bottom">
-                                    <span class="product_name">{{ $favorite->product->name }}</span>
+                                    <span class="product_name">{{ Str::limit($favorite->product->name, 9,'…') }}</span>
                                     <span class="product_price">&nbsp;&nbsp;¥{{ number_format($favorite->product->taxed_price) }}</span>
                                 </div>
                             </div>
@@ -113,7 +113,6 @@
             @endforeach
         </div>
     @endauth
-
     @guest
         お気に入り機能はログインするとご利用できます。
     @endguest

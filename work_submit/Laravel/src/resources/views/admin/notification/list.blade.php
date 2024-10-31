@@ -7,17 +7,17 @@
     <body>
         <table class="notification_table">
             <tr>
-                <th>お知らせid</th>
-                <th>タイトル</th>
-                <th>開始日</th>
-                <th>終了日</th>
-                <th>詳細</th>
-                <th>削除</th> 
+                <th class="notification_table_th">お知らせid</th>
+                <th class="notification_table_th">タイトル</th>
+                <th class="notification_table_th">開始日</th>
+                <th class="notification_table_th">終了日</th>
+                <th class="notification_table_th">詳細</th>
+                <th class="notification_table_th">削除</th> 
             </tr>
             @foreach($notification_list as $notification)
                 <tr>
                     <td>{{ $notification->id }}</td>
-                    <td>{{ Str::limit($notification->title,20) }}</td>
+                    <td>{{ Str::limit($notification->title,19) }}</td>
                     <td>{{ $notification->start_at->format('Y/m/d') }}</td>
                     <td>{{ $notification->end_at->format('Y/m/d') }}</td>
                     <td>

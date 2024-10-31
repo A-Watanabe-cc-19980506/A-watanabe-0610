@@ -63,3 +63,7 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.error_message {
+    color: red;
+}

@@ -58,3 +58,9 @@
     height: 5.6%;
     font-weight: bold;
 }
+
+.error_message {
+    color: red;
+    list-style: none;
+    font-size: 12px;
+}

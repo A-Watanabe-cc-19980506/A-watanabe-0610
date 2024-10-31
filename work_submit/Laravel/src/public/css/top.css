@@ -221,13 +221,10 @@
 
 .notification-title {
     max-width: 100%; 
-    overflow-wrap: break-word; 
-    white-space: normal; 
+    overflow-wrap: anywhere; 
 }
 
 .notification-text {
     max-width: 100%; 
-    overflow-wrap: break-word; 
-    white-space: pre-wrap; 
-    line-height: 1.5;
+    overflow-wrap: anywhere; 
 }

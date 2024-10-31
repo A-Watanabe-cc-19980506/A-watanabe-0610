@@ -35,7 +35,7 @@ class RegisterRequest extends FormRequest
     public function messages()
     {
         return [
-            'first_name_kana.required'  => 'メイは必ず入力してください。。',
+            'first_name_kana.required'  => 'メイは必ず入力してください。',
             'first_name_kana.max'       => 'メイは30文字以内で入力してください。',
             'first_name_kana.regex'     => '全角カタカナで入力してください。',
             'last_name_kana.required'   => 'セイは必ず入力してください。',

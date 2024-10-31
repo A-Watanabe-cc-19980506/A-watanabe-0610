@@ -11,28 +11,28 @@
         <label class="input_label" for="title">タイトル</label>
         <input id="title" class="text_input_w100" type="text" name="title" required maxlength="255" value="{{ $notification->title }}">
                 @error('title')
-                    <li class="validate_message">{{$message}}</li>
+                    <li class="error_message">{{$message}}</li>
                 @enderror
         <br>
         <label class="input_label" for="text">お知らせ内容</label>
         <br>
         <textarea id="price" class="notification_detail_text_area" type="text" name="text" required maxlength="255">{{ $notification->text }}</textarea>
                 @error('text')
-                    <li class="validate_message">{{$message}}</li>
+                    <li class="error_message">{{$message}}</li>
                 @enderror
         <br>
         <label class="input_label" for="start_at">お知らせ開始日</label>
         <br>
         <input id="start_at" type="date" name="start_at" class="text_input_w100" required value="{{ $notification->start_at->format('Y-m-d') }}">
                 @error('start_at')
-                    <li class="validate_message">{{$message}}</li>
+                    <li class="error_message">{{$message}}</li>
                 @enderror
         <br>
         <label class="input_label" for="end_at">お知らせ終了日</label>
         <br>
         <input id="end_at" type="date" name="end_at" class="text_input_w100" required value="{{ $notification->end_at->format('Y-m-d') }}">
                 @error('end_at')
-                    <li>{{$message}}</li>
+                    <li class="error_message">{{$message}}</li>
                 @enderror
         <br>
         <input class="submit_btn" type="submit" value="更新">
