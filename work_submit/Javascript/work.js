@@ -55,7 +55,17 @@ document.getElementById("hamClick").addEventListener("click", function () {
   console.log("ok");
   const menu = document.querySelector(".hamburgerListContainer");
   menu.classList.toggle("open");
+  const mask = document.querySelector(".hamMask");
+  mask.classList.toggle("open");
 });
+document.getElementById("maskSpace").addEventListener("click", function () {
+  console.log("ok");
+  const menuClose = document.querySelector(".hamburgerListContainer");
+  menuClose.classList.remove("open");
+  const maskClose = document.querySelector(".hamMask");
+  maskClose.classList.remove("open");
+});
+
 // {
 //   const hBtn = document.querySelector(".hamJs");
 //   console.log(hBtn);

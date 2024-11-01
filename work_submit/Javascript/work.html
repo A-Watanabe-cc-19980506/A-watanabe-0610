@@ -15,22 +15,20 @@
       <div class="header">
         <h1>株式会社LWF</h1>
         <ul class="menuList">
-          <li>果物のある生活</li>
-          <li>果物紹介</li>
-          <li>お問い合わせ</li>
+          <li><a href="#fruitsLife">果物のある生活</a></li>
+          <li><a href="#fruitsIntroduce">果物紹介</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
         </ul>
       </div>
     </header>
     <!-- ハンバーガーメニュー -->
-    <div class="hamJs">
-      <button class="hamburger" id="hamClick">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
+    <button class="hamburger" id="hamClick">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
     <!-- <div class="hamburgerListContainer hamListJs"> -->
-    <div class="hamburgerListContainer hamListJs open">
+    <div class="hamburgerListContainer">
       <nav>
         <ul class="hamburgerList" id="hamLink">
           <li>果物のある生活</li>
@@ -39,6 +37,7 @@
         </ul>
       </nav>
     </div>
+    <div class="hamMask" id="maskSpace"></div>
 
     <section>
       <div class="main">
@@ -50,7 +49,7 @@
     </section>
 
     <!-- 果物のある生活 -->
-    <section class="fruitsLife">
+    <section class="fruitsLife" id="fruitsLife">
       <h2 class="centerText">果物のある生活</h2>
       <div class="flexContainer">
         <div class="flexBox">
@@ -113,7 +112,7 @@
       </div>
     </section>
     <!-- 果物紹介 -->
-    <section>
+    <section class="fruitsIntroduce" id="fruitsIntroduce">
       <h2 class="centerText">果物紹介</h2>
       <div class="fruitsContainer orange" id="box1">
         <div class="fruitsBox fruitsBoxImg">
@@ -167,55 +166,52 @@
           <h2>甘い香りがする</h2>
         </div>
       </div>
-
-      <!-- ボタン -->
       <div class="btnContainer">
         <div onclick="showBox(1)" class="btnOrange"></div>
         <div onclick="showBox(2)" class="btnGrape"></div>
         <div onclick="showBox(3)" class="btnStrawberry"></div>
       </div>
     </section>
+    <!-- ボタン -->
 
     <!-- お問い合わせ -->
-    <section>
+    <section class="contact" id="contact">
       <h2 class="centerText">お問い合わせ</h2>
-      <div class="contact">
-        <table>
-          <tr>
-            <th>お名前</th>
-            <td>
-              <input type="name" class="name" />
-              <p>例)山田 太郎</p>
-            </td>
-          </tr>
-          <tr>
-            <th>ご年齢</th>
-            <td>
-              <select class="age">
-                <option>20歳未満</option>
-                <option>20〜29歳</option>
-                <option>30〜39歳</option>
-                <option>40〜49歳</option>
-                <option>50〜59歳</option>
-                <option>60〜69歳</option>
-                <option>70歳以上</option>
-              </select>
-            </td>
-          </tr>
-          <tr>
-            <th>性別</th>
-            <td><input type="radio" />男性<br /><input type="radio" />女性</td>
-          </tr>
-          <tr>
-            <th>お問い合わせ内容</th>
-            <td><input type="textarea" class="content" /></td>
-          </tr>
-        </table>
+      <table>
+        <tr>
+          <th>お名前</th>
+          <td>
+            <input type="name" class="name" />
+            <p>例)山田 太郎</p>
+          </td>
+        </tr>
+        <tr>
+          <th>ご年齢</th>
+          <td>
+            <select class="age">
+              <option>20歳未満</option>
+              <option>20〜29歳</option>
+              <option>30〜39歳</option>
+              <option>40〜49歳</option>
+              <option>50〜59歳</option>
+              <option>60〜69歳</option>
+              <option>70歳以上</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <th>性別</th>
+          <td><input type="radio" />男性<br /><input type="radio" />女性</td>
+        </tr>
+        <tr>
+          <th>お問い合わせ内容</th>
+          <td><input type="textarea" class="content" /></td>
+        </tr>
+      </table>
 
-        <div class="center">
-          <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-          <input type="submit" />
-        </div>
+      <div class="center">
+        <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <input type="submit" />
       </div>
     </section>
 

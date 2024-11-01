@@ -28,6 +28,10 @@ li {
   width: 100%;
   z-index: 1000;
 }
+.header a {
+  text-decoration: none;
+  color: #333;
+}
 .menuList {
   display: flex; /* ul内のli要素が横並びになる */
   list-style: none;
@@ -66,14 +70,39 @@ li {
   transition: all 0.3s;
   /* display: none; */
 }
-
 .hamburgerList {
   width: 100%;
   height: 100vh;
+  position: absolute;
   display: flex;
   list-style: none;
   justify-content: center;
+  z-index: 10000;
+}
+.hamburgerList {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  z-index: 10000;
   gap: 40px;
+}
+.hamburgerList li {
+  width: auto;
+  height: 100%;
+}
+.hamMask {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  background: #333;
+  opacity: 0.5;
+  display: none;
 }
 
 /* メイン画像 */
@@ -83,9 +112,11 @@ li {
   position: relative;
   justify-content: center;
   padding-top: 91px;
+  width: 100%;
 }
-.mainImage {
-  height: auto;
+.main img {
+  width: 90%;
+  height: 100%;
   filter: opacity(80%);
 }
 .mainText {
@@ -103,6 +134,7 @@ li {
 /* セクション２ */
 .fruitsLife {
   margin-top: 100px;
+  scroll-margin-top: 120px;
 }
 
 .flexContainer {
@@ -123,19 +155,19 @@ li {
   /* text-align: center; */
 }
 .circleOrange {
-  background-color: orangered;
+  background-color: rgb(255, 123, 74);
   width: 100px;
   height: 100px;
   border-radius: 100%;
 }
 .circlePink {
-  background-color: lightpink;
+  background-color: rgb(210, 149, 158);
   width: 100px;
   height: 100px;
   border-radius: 100%;
 }
 .circleGreen {
-  background-color: lightgreen;
+  background-color: rgb(218, 247, 218);
   width: 100px;
   height: 100px;
   border-radius: 100%;
@@ -170,6 +202,9 @@ li {
 }
 
 /* 果物紹介 */
+.fruitsIntroduce {
+  scroll-margin-top: 120px;
+}
 .fruitsContainer {
   display: flex;
   width: 90%;
@@ -247,8 +282,7 @@ li {
 
 /* お問い合わせ */
 .contact {
-  /* width: 90%;
-  margin: auto; */
+  scroll-margin-top: 120px;
 }
 table,
 th,
@@ -262,7 +296,7 @@ table {
   width: 90%;
 }
 th {
-  background-color: lightgreen;
+  background-color: rgb(218, 247, 218);
   width: 30%;
   height: 50px;
   text-align: left;
@@ -272,7 +306,8 @@ th {
 td {
   width: 70%;
   height: 100%;
-  padding: 0 10px 0 10px;
+  padding: 10px 10px 10px 10px;
+  vertical-align: top;
 }
 td p {
   font-size: 10px;
@@ -286,14 +321,19 @@ input {
 }
 .content {
   width: 100%;
-  height: 100%;
-  resize: none;
+  height: 59px;
+  /* resize: none; */
 }
 .center {
+  width: 90%;
   text-align: center;
   justify-content: center;
   margin: auto;
   align-items: center;
+  padding-top: 40px;
+}
+.center p {
+  padding-bottom: 20px;
 }
 
 /* フッター */
@@ -305,18 +345,21 @@ input {
   font-size: 20px;
   font-family: serif;
   font-weight: bold;
+  margin-top: 30px;
 }
 
 /* レスポンシブ対応 */
 @media screen and (max-width: 400px) {
   .main {
-    padding-top: 20px;
+    width: 100%;
+    padding-top: 5px;
     justify-content: center;
     margin: auto;
     position: relative;
   }
-  .mainImage {
-    width: 100%;
+  .main img {
+    width: 95%;
+    margin: 10px;
   }
   .mainText {
     font-size: 25px;
@@ -325,24 +368,38 @@ input {
     display: none;
   }
   /* ハンバーガーメニュー */
-  .menuList {
-    flex-direction: column;
-    width: 100%;
-    text-align: center;
-  }
   .hamburgerList {
-    font-size: 13px;
+    font-size: 11px;
+    padding: 0;
+    margin-top: 5%;
   }
   .hamburger {
     display: flex;
     top: 1.5%;
-    z-index: 1000;
+    z-index: 10000;
+  }
+  .hamburger.open {
+    position: relative;
   }
   .hamburgerListContainer.open {
     left: 0%;
+    z-index: 10001;
+  }
+  .hamburgerListContainer.close {
+    left: -100%;
+  }
+  .hamMask.open {
+    display: block;
+    z-index: 2;
+  }
+  .hamMask.close {
+    left: -100%;
   }
 
   /* セクション部分 */
+  .fruitsLife {
+    margin: 0;
+  }
   .flexContainer {
     flex-direction: column;
   }
@@ -354,11 +411,12 @@ input {
     background-color: transparent;
   }
   .fruitsBox {
-    height: 100%;
+    height: 450px;
   }
-  .fruitsBoxImg {
+  .fruitsBox img {
     width: 100%;
-    position: relative;
+    height: 100%;
+    object-fit: cover;
   }
   .fruitsBoxTxt {
     color: white;
@@ -378,5 +436,18 @@ input {
   .fruitsBoxTxt h2 {
     font-size: 15px;
     margin: 0;
+  }
+  .btnContainer {
+    z-index: 10000;
+    position: relative;
+  }
+  .btnOrange {
+    margin: 50px 25px 80px 25px;
+  }
+  .btnGrape {
+    margin: 50px 25px 80px 25px;
+  }
+  .btnStrawberry {
+    margin: 50px 25px 80px 25px;
   }
 }
