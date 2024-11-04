@@ -127,16 +127,15 @@ li {
   position: relative;
   filter: opacity(80%);
   text-align: center;
-  justify-content: center;
+  align-items: center;
 }
 .mainText {
   color: white;
   position: absolute;
   transform: translate(-50%, -50%);
-  top: 40%;
+  top: 50%;
   left: 50%;
   font-size: 110px;
-  text-align: center;
 }
 .appearText {
   opacity: 0; /* 初期状態で非表示 */
