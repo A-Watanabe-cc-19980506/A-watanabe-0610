@@ -1,0 +1,507 @@
+html {
+  font-family: sans-serif;
+}
+body {
+  margin: 0;
+  width: 100%;
+}
+h2 {
+  font-family: serif;
+}
+h1,
+h3,
+p,
+li {
+  font-family: serif;
+}
+.centerText {
+  text-align: center;
+}
+
+/* ヘッダー */
+.header {
+  position: fixed;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: aliceblue;
+  width: 100%;
+  z-index: 1000;
+  height: 95px;
+}
+.header h1 {
+  margin-left: 10px;
+  font-size: 30px;
+}
+.header a,
+.hamburgerList a {
+  text-decoration: none;
+  color: #333;
+}
+.menuList {
+  display: flex; /* ul内のli要素が横並びになる */
+  list-style: none;
+  margin-right: 30px;
+  font-size: 21px;
+  font-weight: 550;
+}
+.menuList li {
+  padding-left: 30px;
+}
+
+/* ハンバーガーメニュー */
+.hamburger {
+  display: none;
+  position: fixed;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  float: left;
+}
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: gray;
+}
+.hamburgerListContainer {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 8%;
+  background-color: #ffffff;
+  z-index: 9998;
+  transition: all 0.3s;
+}
+.hamburgerList {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  z-index: 10000;
+}
+.hamburgerList {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  z-index: 10000;
+  gap: 40px;
+}
+.hamburgerList li {
+  width: auto;
+  height: 100%;
+}
+.hamMask {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  background: #333;
+  opacity: 0.5;
+  display: none;
+}
+
+/* メイン画像 */
+.main {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding-top: 135px;
+}
+.mainImage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  filter: opacity(80%);
+  text-align: center;
+  align-items: center;
+}
+.mainText {
+  color: white;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  font-size: 110px;
+  font-weight: bold;
+  width: 100%;
+}
+.appearText {
+  opacity: 0; /* 初期状態で非表示 */
+  transition: opacity 2s ease-in-out; /* アニメーションの持続時間とタイミング */
+}
+/* セクション２ */
+.fruitsLife {
+  margin-top: 150px;
+  scroll-margin-top: 120px;
+}
+
+.flexContainer {
+  display: flex;
+  column-gap: 50px;
+  margin: 50px 8%;
+  padding-top: 50px;
+  justify-content: space-between;
+  width: 85%;
+}
+.flexContainer h3 {
+  margin: 20px 0 0 0;
+}
+.flexBox {
+  width: 70%;
+  border: 3px lightgray solid;
+  border-radius: 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 25px;
+}
+.circleOrange {
+  background-color: #ff7f50;
+  width: 100px;
+  height: 100px;
+  border-radius: 100%;
+}
+.circlePink {
+  background-color: #e0c0c0;
+  width: 100px;
+  height: 100px;
+  border-radius: 100%;
+}
+.circleGreen {
+  background-color: #d5ead8;
+  width: 100px;
+  height: 100px;
+  border-radius: 100%;
+}
+.circleParent {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+.ciecleText {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+}
+.flexBox h1 {
+  font-size: 25px;
+  font-weight: bold;
+}
+.flexBox p {
+  margin: 15px 0;
+  font-size: 16px;
+}
+.textBox {
+  margin: 0px 10px;
+}
+.textBoxAppear {
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+.circleAppear {
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+/* 果物紹介 */
+.fruitsIntroduce {
+  scroll-margin-top: 120px;
+  width: 100%;
+}
+.fruitsContainer {
+  display: flex;
+  width: 90%;
+  margin: auto;
+  overflow: hidden;
+}
+.imageSize {
+  width: 100%;
+  background-position: 0 50%;
+  height: 100%;
+  object-fit: cover;
+}
+.imageSizebig {
+  width: 155%;
+}
+.fruitsBox {
+  flex: 1;
+  height: 670px;
+  width: 50%;
+  text-align: left;
+  color: white;
+  overflow: hidden; /* あとで画像の位置を調整する */
+  margin: auto;
+}
+.fruitsBoxTxt {
+  margin: 0 30px 0 20px;
+}
+.fruitsBox p {
+  font-size: 55px;
+  text-align: center;
+  padding: 0;
+  margin: 15px 0 0 0;
+}
+.fruitsBox h1 {
+  font-size: 30px;
+  margin: 0 0 15px 0;
+}
+.fruitsBox h2 {
+  margin: 0 0 10px 0;
+  font-weight: lighter;
+  font-size: 25px;
+}
+.lineHeight {
+  padding: 10px 0px;
+}
+.orange {
+  background-color: orange;
+}
+.purple {
+  background-color: #ba55d3;
+  display: none;
+}
+.red {
+  background-color: #dc143c;
+  display: none;
+}
+
+/* ボタン */
+.btnContainer {
+  display: flex;
+  justify-content: center;
+}
+.btnOrange {
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  background-color: orange;
+  margin: 40px;
+}
+.btnOrange:hover {
+  transform: scale(1.5, 1.5); /* ボタン拡大のアニメーション */
+}
+.btnGrape {
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  background-color: #ba55d3;
+  margin: 40px;
+}
+.btnGrape:hover {
+  transform: scale(1.5, 1.5);
+}
+.btnStrawberry {
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  background-color: #dc143c;
+  margin: 40px;
+}
+.btnStrawberry:hover {
+  transform: scale(1.5, 1.5);
+}
+
+/* お問い合わせ */
+.contact {
+  scroll-margin-top: 120px;
+  margin: auto;
+  width: 100%;
+}
+.contact input {
+  border: 1px lightgray solid;
+}
+.contact select {
+  border: 1px lightgray solid;
+}
+table,
+th,
+td {
+  border: 1px lightgray solid;
+  border-collapse: collapse;
+}
+table {
+  font-family: serif;
+  margin: auto;
+  width: 90%;
+}
+th {
+  background-color: #d5ead8;
+  width: 30%;
+  height: 50px;
+  text-align: left;
+  vertical-align: top;
+  padding: 10px;
+}
+td {
+  width: 70%;
+  height: 100%;
+  padding: 10px;
+  vertical-align: top;
+}
+td p {
+  font-size: 8px;
+}
+input {
+  box-sizing: border-box;
+}
+.name,
+.age {
+  width: 100%;
+}
+.name {
+  height: 29px;
+}
+.content {
+  width: 100%;
+  height: 59px;
+}
+.center {
+  width: 90%;
+  text-align: center;
+  justify-content: center;
+  margin: auto;
+  align-items: center;
+  padding-top: 40px;
+}
+.center p {
+  padding-bottom: 20px;
+}
+
+/* フッター */
+.footerSpace {
+  margin: auto;
+  text-align: center;
+  border-top: 1px lightgray solid;
+  padding: 20px 0;
+  font-size: 20px;
+  font-family: serif;
+  margin-top: 30px;
+}
+
+/* レスポンシブ対応 */
+@media screen and (max-width: 400px) {
+  .main {
+    width: 100%;
+    padding-top: 5px;
+    justify-content: center;
+    margin: auto;
+    position: relative;
+  }
+  .main img {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .mainImage {
+    width: 96%;
+  }
+  .mainText {
+    font-size: 22px;
+  }
+  .header {
+    display: none;
+  }
+  /* ハンバーガーメニュー */
+  .hamburgerList {
+    font-size: 11px;
+    padding: 0;
+    margin-top: 5%;
+  }
+  .hamburger {
+    display: flex;
+    top: 1.5%;
+    z-index: 10000;
+  }
+  .hamburger.open {
+    position: relative;
+  }
+  .hamburgerListContainer {
+    height: 55px;
+  }
+  .hamburgerListContainer.open {
+    left: 0%;
+    z-index: 11000;
+  }
+  .hamMask.open {
+    display: block;
+    z-index: 10001;
+  }
+
+  /* セクション部分 */
+  .fruitsLife {
+    margin: 0;
+    width: 100%;
+  }
+  .flexContainer {
+    flex-direction: column;
+    width: 70%;
+    margin-top: 0;
+    padding-top: 20px;
+  }
+  .flexBox {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .textBox {
+    margin: auto;
+  }
+  .fruitsContainer {
+    background-color: transparent;
+  }
+  .fruitsBox {
+    height: 650px;
+    margin: 0 5px 0 5px;
+  }
+  .fruitsBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fruitsBoxTxt {
+    color: white;
+    position: absolute;
+    text-shadow: 1px 2px #333;
+    width: 80%;
+    margin: 0 20px;
+  }
+  .fruitsBoxTxt p {
+    font-size: 35px;
+    margin-top: 15px;
+  }
+  .fruitsBoxTxt h1 {
+    font-size: 20px;
+  }
+  .fruitsBoxTxt h2 {
+    font-size: 15px;
+    margin: 0;
+  }
+  .btnContainer {
+    z-index: 10000;
+    position: relative;
+  }
+  .btnOrange {
+    margin: 50px 25px 80px 25px;
+  }
+  .btnGrape {
+    margin: 50px 25px 80px 25px;
+  }
+  .btnStrawberry {
+    margin: 50px 25px 80px 25px;
+  }
+}
