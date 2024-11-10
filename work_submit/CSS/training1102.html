@@ -1,0 +1,105 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="Code Strategy.css" />
+    <title>HTMLについて学ぼう</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="このLESSONではHTMLについて学べます。" />
+  </head>
+  <body>
+    <header>
+      <h1>HTMLについて学ぼう</h1>
+      <img src="img/sampleImg.jpg" />
+      <ul>
+        <li><a href="#html_description">HTML</a></li>
+        <li><a href="#css_description">CSS</a></li>
+        <li><a href="#javascript_description">Javascript</a></li>
+      </ul>
+    </header>
+    <div>
+      <section>
+        検索したいことがあったら<a href="https://google.com" target="_blank"
+          >Google</a
+        >で調べてみましょう。
+      </section>
+      <section id="html_description">
+        <h1>HTML</h1>
+        <h2>Webページに表示されるテキストや画像を書くことができます。</h2>
+        <p>以下はHTMLタグの例です。</p>
+        <ul>
+          <li>table</li>
+          <li>a</li>
+          <li>form</li>
+        </ul>
+      </section>
+      <section id="css_description">
+        <h1 id="title">CSS</h1>
+        <p class="sample_text">CSSを読み込んでみましょう</p>
+        <p class="sample_text">文字の色や大きさを変えてみましょう</p>
+        <p>hands-on</p>
+        <p class="sample_text2">
+          ・文字の色を変える実装をしてください（文字色は任意）。
+        </p>
+        <p class="sample_text2">
+          ・文字の大きさを変える実装をしてください（文字サイズは任意）。
+        </p>
+        <p class="sample_text2">・文字のフォントを変える実装をしてください。</p>
+        <p>hands-on</p>
+        <p>・任意のHTML要素を非表示にする実装をしてください。</p>
+        <div class="block1">
+          <p>この要素をdisplay: none;で隠します！</p>
+        </div>
+        <p>
+          ・リンクを2つ作ってクリックできるリンクとクリックできないリンクを実装してください。
+        </p>
+        <a href="https://www.yahoo.co.jp"
+          >クリックできるリンク（Yahoo!サイト）</a
+        >
+        <a href="https://www.yahoo.co.jp" style="pointer-events: none"
+          >クリックできないリンク（Yahoo!サイト）</a
+        >
+        <p>hands-on</p>
+        <p>
+          ・モバイルファーストの書き方で、画面幅によってdiv要素の色が変わる実装をしてください。
+        </p>
+        <p>
+          ・デスクトップファーストの書き方で、画面幅によって任意の要素を非表示にする実装をしてください。
+        </p>
+        <main id="id--hidden">
+          <!-- 両端隠す -->
+          <div class="target__wrapper">
+            <div class="target">
+              <div class="target__title">ここが中心</div>
+            </div>
+          </div>
+        </main>
+        <p>hands-on</p>
+        <div class="fade-out">
+          ・徐々に要素が見えなくなるアニメーションを実装してください。
+        </div>
+        <div class="underline">
+          ・要素が赤色から青色になった後に、青色から緑色になるアニメーションを実装してください。
+        </div>
+        <h2>文字の色や大きさを変えることができます。</h2>
+        <p>以下はCSSのプロパティの例です。</p>
+        <ul>
+          <li>color</li>
+          <li>width</li>
+          <li>margin</li>
+        </ul>
+      </section>
+      <section id="javascript_description">
+        <h1>Javascript</h1>
+        <h2>
+          クリックするとメニューを開く、ボタンを押すと色が変わるといった動きを表現することができます。
+        </h2>
+        <p>以下はJavascriptのイベントの例です。</p>
+        <ul>
+          <li>onclick</li>
+          <li>onload</li>
+          <li>onfocus</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
