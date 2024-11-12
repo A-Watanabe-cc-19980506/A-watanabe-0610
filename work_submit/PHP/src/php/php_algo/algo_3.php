@@ -3,7 +3,7 @@
 
  -->
 
-<?php
+ <?php
 
 $info = [
   [
@@ -38,10 +38,12 @@ $info = [
   ]
 ];
 
-foreach($info as $value) {
+foreach ($info as $value) {
   echo $value['name'] . 'さんの試験結果は以下になります。<br>';
-  //初期値を変数定義　2つ目のforeachですると結果の処理後に定義することになるため、０になってしまう。
+  
   $count = 0;
+  $totalPoint = 0; // 合計点数の初期化
+
   foreach ($value['point'] as $subject => $score) {
     if ($score >= 80) {
       $result = '優';
@@ -52,31 +54,24 @@ foreach($info as $value) {
     } else {
       $result = '不可';
     }
+    
     echo $subject . 'は' . $score . '点で、成績は' . $result . 'です。<br>';
+    $totalPoint += $score;
 
-    //$totalpointにそれぞれの$scoreを足していく。
-    $totalPoint = $totalpoint + $score;
-
-    //変数$countに不可があっただけ＋
     if ($result === '不可') {
-      $count++ ;
+      $count++;
     }
   }
-  //不可が2個以上ある場合表示
+  
   if ($count >= 2) {
-    echo '不可が' . $count . 'つあるので、落第です<br>' ;
-    echo '<br>';
-  }
-  //不可が１以下　かつ　合計点数が200点以下の場合表示
-  if ($count <= 1 && $totalpoint <= 200) {
-    echo "合計点数が" . $totalpoint . "点なので、落第です。<br>";
-    echo '<br>';
+    echo '不可が' . $count . 'つあるので、落第です。<br><br>';
+  } 
+  
+  if ($totalPoint <= 200) {
+    echo "合計点数が" . $totalPoint . "点なので、落第です。<br><br>";
   }
 }
 ?>
-
-<!-- 
--->
 
 
 <!--

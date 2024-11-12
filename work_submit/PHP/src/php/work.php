@@ -175,7 +175,7 @@
         <div class="form_main">
             <h2 id="form_link" class="title4">お問い合わせ</h2>
     <div class="main">
-        <form id="form_all" action="Confirm.php" method="POST">
+        <form id="form_all" action="confirm.php" method="POST">
             <div class="form_c">
                 <!-- 名前 -->
                 <div class="form_row">
@@ -185,7 +185,6 @@
                     <div class="contact_body">
                         <input class="from_input" type="text" name="name"<?php echo ($name); ?> required maxlength="30" >
                         <span style="color: red;"><?php echo $errors['name_err'] ; ?>
-                        
                     </div>
                 </div>
                 <!-- ご年齢 -->
@@ -195,7 +194,7 @@
                     </div>
                     <div class="contact_body">
                         <select class="form_select" name="age" <?php echo ($age); ?> required>
-                        <?php
+                            <?php
                                 $age = [
                                         '20歳未満',
                                         '20~29歳',
@@ -208,8 +207,8 @@
                                 foreach($age as $key => $value){
                                     $age_deta.='<option value="' . $key . '">' . $value . '</option>';
                                 }
-                                ?>
-                                <?php echo $age_deta; ?>
+                            ?>
+                            <?php echo $age_deta; ?>
                         </select>
                         <span style="color: red;"><?php echo $errors['age_err'] ; ?>
                     </div>
@@ -221,7 +220,7 @@
                     </div>
                     <div class="contact_body">
                         <div>
-                            <label class="contact_sex"><input type="radio" value="男性" name="gender" <?php echo ($gender); ?> >男性</label>
+                            <label class="contact_sex"><input type="radio" value="男性" name="gender" <?php echo ($gender); ?> required>男性</label>
                         </div>
                         <div>
                             <label class="contact_sex"><input type="radio" value="女性" name="gender">女性</label>
@@ -236,7 +235,6 @@
                     </div>
                     <div class="contact_body">
                         <textarea name="inquery" class="form_textarea" <?php echo ($inquery); ?>required maxlength="1000" ></textarea>
-                        <!--  -->
                         <span style="color: red;"><?php echo $errors['inquery_err'] ; ?>
                     </div>
                     
@@ -248,8 +246,6 @@
             </div>
         </form>
     </div>
-
-
             <footer>
                 <p class="company">2022 ©Carecon</p>
             </footer>

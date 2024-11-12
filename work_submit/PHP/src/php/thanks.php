@@ -18,6 +18,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     </head>
     <body>
         <h2 class="thanks_coment" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
-        <a href="http://localhost:8080/php/work.php">トップに戻る</a>
+        <a href="http://localhost:8080/php/work.php">トップへ戻る</a>
     </body>
 </html>
