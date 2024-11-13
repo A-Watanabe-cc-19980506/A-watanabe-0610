@@ -2,13 +2,15 @@
 require './validation.php';
 $errors = validation($_POST);
 
-// if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-//      header('Location: work.php');
-//      exit;
-//   }
+if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    // var_dump(1);
+     header('Location: ./work.php');
+     exit;
+  }
 
 //バリデーションチェック
 if(!empty($errors)){
+  var_dump(2);
   header('Location: work.php');
   exit();
 }
@@ -20,10 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
 }
 
 
-// if (empty($_SESSION['form_data'])) {
-//     header('Location: ./work.php');
-//     exit;
-// }
 
 $formData = $_SESSION['form_data'];
 echo $_SERVER['REQUEST_METHOD'];
@@ -39,7 +37,7 @@ echo $_SERVER['REQUEST_METHOD'];
     <link rel="stylesheet" href="work.css" />
 </head>
 <body>
-<form action="./confirmation.php" method="post">
+<form action="./complete.php" method="post">
 <section class="confSpace">
 
         <table>
