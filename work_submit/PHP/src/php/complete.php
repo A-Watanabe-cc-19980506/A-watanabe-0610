@@ -3,8 +3,9 @@
 
     if($_SERVER['REQUEST_METHOD'] !== 'POST'){
         var_dump(3);
-        header('Location: work.php');
         exit;
+        header('Location: work.php');
+        
      }
 
     unset($_SESSION['form_data']);

@@ -2,26 +2,27 @@
 require './validation.php';
 $errors = validation($_POST);
 
+//POSTじゃない形式の時の処理
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-    // var_dump(1);
-     header('Location: ./work.php');
-     exit;
+       var_dump(1);
+      exit;
+     header('Location: work.php');
+
   }
 
 //バリデーションチェック
 if(!empty($errors)){
   var_dump(2);
-  header('Location: work.php');
   exit();
+  header('Location: work.php');
+
 }
 
 session_start();
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
-    header('Location: ./complete.php');
-    exit;
-}
-
-
+// if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
+//     header('Location: ./complete.php');
+//     exit;
+// }
 
 $formData = $_SESSION['form_data'];
 echo $_SERVER['REQUEST_METHOD'];

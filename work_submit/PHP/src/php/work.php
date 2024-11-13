@@ -8,6 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($errors)) {
         $_SESSION['form_data'] = $_POST;
         $_SESSION['from_confirmation'] = true;  //フラグ
+      //   var_dump(4);
+      // exit;
         header('Location: ./confirmation.php');
         exit;
         
@@ -206,7 +208,7 @@ var_dump($_SESSION['form_data']);
 <!-- お問い合わせ -->
 
 <section class="contact" id="contact">
-<form action="./confirmation.php" method="post" class="form">
+<form action="./confirmation.php" method="POST" class="form">
     <h2 class="centerText">お問い合わせ</h2>
         <table>
             <tr>
