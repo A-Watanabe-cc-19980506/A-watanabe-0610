@@ -4,18 +4,18 @@ $errors = validation($_POST);
 
 //POSTじゃない形式の時の処理
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-       var_dump(1);
-      exit;
+      //  var_dump(1);
+      // exit;
      header('Location: work.php');
-
+    exit;
   }
 
 //バリデーションチェック
 if(!empty($errors)){
-  var_dump(2);
-  exit();
+  // var_dump(2);
+  // exit();
   header('Location: work.php');
-
+  exit;
 }
 
 session_start();
