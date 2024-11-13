@@ -1,17 +1,33 @@
 <?php
+require './validation.php';
+$errors = validation($_POST);
+
+// if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+//      header('Location: work.php');
+//      exit;
+//   }
+
+//バリデーションチェック
+if(!empty($errors)){
+  header('Location: work.php');
+  exit();
+}
 
 session_start();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
-    header('Location: complete.php');
+    header('Location: ./complete.php');
     exit;
 }
 
-if (empty($_SESSION['form_data'])) {
-    header('Location: work.php');
-    exit;
-}
+
+// if (empty($_SESSION['form_data'])) {
+//     header('Location: ./work.php');
+//     exit;
+// }
 
 $formData = $_SESSION['form_data'];
+echo $_SERVER['REQUEST_METHOD'];
+
 ?>
 
 <!DOCTYPE html>
@@ -23,8 +39,9 @@ $formData = $_SESSION['form_data'];
     <link rel="stylesheet" href="work.css" />
 </head>
 <body>
-<section class="formSpace">
-    <form action="confirmation.php" method="post">
+<form action="./confirmation.php" method="post">
+<section class="confSpace">
+
         <table>
             <tr>
                 <th>お名前</th>
@@ -45,13 +62,12 @@ $formData = $_SESSION['form_data'];
         </table>
 
         <div class="center">
-            <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+            <p class="confTxt">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <input type="submit" name="submit" value="送信" />
             <button type="button" onclick="history.back();">戻る</button>
         </div>
     </form>
 </section>
-
   </body>
 </html>
 </body>

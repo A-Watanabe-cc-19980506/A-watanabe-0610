@@ -1,26 +1,32 @@
 <?php
 session_start();
-require 'validation.php';
 
 $errors = [];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $errors = validation($_POST);
+    $errors = validation($_POST);   
     if (empty($errors)) {
         $_SESSION['form_data'] = $_POST;
-        $_SESSION['from_confirmation'] = true;
-        header('Location: confirmation.php');
+        $_SESSION['from_confirmation'] = true;  //フラグ
+        header('Location: ./confirmation.php');
         exit;
+        
     } else {
         $_SESSION['errors'] = $errors;
         $_SESSION['form_data'] = $_POST;
-        header('Location: work.php#contact');
+        header('Location: ./work.php#contact');   //id="contact"の位置に移動
         exit;
-    }
+     }
 }
 
-$formData = $_SESSION['form_data'] ?? [];
+$formData = $_SESSION['form_data'] ?? [];   
 $errorMessages = $_SESSION['errors'] ?? [];
-unset($_SESSION['errors'], $_SESSION['form_data']);
+unset($_SESSION['errors'], $_SESSION['form_data']);   //リロード時にデータが残らないようにする
+
+var_dump($_SERVER['REQUEST_METHOD']);
+var_dump($_SESSION['form_data']);
+// echo $_SERVER['REQUEST_METHOD'];
+// exit;
 ?>
 
 <!DOCTYPE html>
@@ -29,7 +35,7 @@ unset($_SESSION['errors'], $_SESSION['form_data']);
     <title>株式会社LWF</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
-    <link rel="stylesheet" href="work.css" />
+    <link rel="stylesheet" href="./work.css" />
 </head>
 <body>
   <!-- ヘッダー〜メイン画像 -->
@@ -198,9 +204,10 @@ unset($_SESSION['errors'], $_SESSION['form_data']);
       </div>
     </section>
 <!-- お問い合わせ -->
+
 <section class="contact" id="contact">
+<form action="./confirmation.php" method="post" class="form">
     <h2 class="centerText">お問い合わせ</h2>
-    <form action="work.php" method="post">
         <table>
             <tr>
                 <th>お名前</th>
