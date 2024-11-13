@@ -32,6 +32,7 @@ class RegisterRequest extends FormRequest
             'password' => 'required|min:7|max:50|regex:/^[a-zA-Z0-9]+$/',
         ];
     }
+    
     public function messages()
     {
         return [

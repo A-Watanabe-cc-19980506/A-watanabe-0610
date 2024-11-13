@@ -16,9 +16,7 @@
                             <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
                             <li class="header_link"><a class="link_text" href="{{ route('admin.top') }}">管理画面</a></li>
                             <li class="header_link">
-                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    ログアウト
-                                </a>
+                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
                                 <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
                                     @csrf
                                 </form>
@@ -34,9 +32,7 @@
                         <ul class="header_ul">
                             <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
                             <li class="header_link">
-                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    ログアウト
-                                </a>
+                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
                                 <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
                                     @csrf
                                 </form>

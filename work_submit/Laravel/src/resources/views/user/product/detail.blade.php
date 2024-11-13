@@ -4,31 +4,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ $product->name }}</title>
-        <script>
-            function favorite(productId) {
-                const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-
-                fetch(`/favorite/${productId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': csrfToken,
-                    },
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    console.log(data);
-                })
-                .catch(error => {
-                    console.error('There was a problem with the fetch operation:', error);
-                });
-            }
-        </script>
     </head>
     <body>
     <header class="top_area" style="height: 3rem;">
@@ -42,9 +17,7 @@
                             <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
                             <li class="header_link"><a class="link_text" href="{{ route('admin.top') }}">管理画面</a></li>
                             <li class="header_link">
-                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    ログアウト
-                                </a>
+                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
                                 <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
                                     @csrf
                                 </form>
@@ -60,9 +33,7 @@
                         <ul class="header_ul">
                             <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
                             <li class="header_link">
-                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    ログアウト
-                                </a>
+                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
                                 <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
                                     @csrf
                                 </form>
@@ -98,10 +69,7 @@
                         <span onclick="favorite({{ $product->id }})">♡</span>
                     </span>
                     @endauth
-                    <p>
-                    <span class="price">¥{{ number_format($product->taxed_price)}}</span>
-                    (税込)
-                    </p>
+                    <p><span class="price">¥{{ number_format($product->taxed_price)}}</span>(税込)</p>
                     <div class="note">
                         <p><strong>注意事項</strong></p>
                         <p>発送にはご注文から最長で1週間かかります。</p>

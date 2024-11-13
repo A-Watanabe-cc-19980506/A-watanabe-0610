@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Auth;
-
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
@@ -10,7 +8,7 @@ use Illuminate\Support\Facades\Hash;
 
 class RegisterController extends Controller
 {
-    public function showRegistrationForm()
+    public function register()
     {
         return view('auth.register');
     }
@@ -18,19 +16,16 @@ class RegisterController extends Controller
     public function confirm(RegisterRequest $request) 
     {
         $request->session()->put('form_data', $request->all());
-
         return view('auth.confirm', ['validated' => $request->validated()]);
     }
+    
     public function complete(Request $request) 
     {
         $formData = $request->session()->get('form_data');
-
         if (!$formData) {
             return redirect()->route('auth.register')->withErrors('データが見つかりません。');
         }
-
         $role = 0;
-
         User::create([
             'last_name_kana'   => $formData['last_name_kana'],
             'first_name_kana'  => $formData['first_name_kana'],
@@ -40,9 +35,7 @@ class RegisterController extends Controller
             'password'         => Hash::make($formData['password']),
             'role'             => $role,
         ]);
-
         $request->session()->forget('form_data');
-
         return view('auth.complete', [
             'last_name_kana'   => $formData['last_name_kana'],
             'first_name_kana'  => $formData['first_name_kana'],
@@ -52,4 +45,3 @@ class RegisterController extends Controller
         ]);
     }
 }
-

@@ -21,13 +21,7 @@
                 <td>{{ $product->price }}</td>
                 <td><a href="{{ route('admin.product.detail',['id'=>$product->id]) }}">詳細</a></td>
                 <td>
-                    <a href="#"
-                    onclick="event.preventDefault(); 
-                    if(confirm('本当に削除しますか？')) { 
-                        document.getElementById('delete_form_{{ $product->id }}').submit();
-                    }">
-                    削除
-                    </a>
+                    <a href="#"onclick="event.preventDefault(); if(confirm('本当に削除しますか？')) { document.getElementById('delete_form_{{ $product->id }}').submit();}">削除</a>
                     <form id="delete_form_{{ $product->id }}" action="{{ route('admin.product.delete', ['id' => $product->id]) }}" method="POST" style="display: none;">
                         @csrf
                         @method('DELETE')

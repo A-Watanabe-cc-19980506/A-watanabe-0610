@@ -8,47 +8,49 @@
         <header class="top_area">
             @auth
                 @if(Auth::user()->role === 1)
-                <div class="header_list">
-                    <div class="start_section"><a href="{{ route('user.top') }}"><img src="{{ asset('img/logo/logo.jpg') }}" class="logo"></a></div>
-                    <div class="center_section"></div>
-                    <div class="end_section">
-                        <ul class="header_ul">
-                            <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
-                            <li class="header_link"><a class="link_text" href="{{ route('admin.top') }}">管理画面</a></li>
-                            <li class="header_link">
-                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    ログアウト
-                                </a>
-                                <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
-                                    @csrf
-                                </form>
-                            </li>
-                        </ul>
+                    <div class="header_list">
+                        <div class="start_section">
+                            <a href="{{ route('user.top') }}"><img src="{{ asset('img/logo/logo.jpg') }}" class="logo"></a>
+                        </div>
+                        <div class="center_section"></div>
+                        <div class="end_section">
+                            <ul class="header_ul">
+                                <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
+                                <li class="header_link"><a class="link_text" href="{{ route('admin.top') }}">管理画面</a></li>
+                                <li class="header_link">
+                                    <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
+                                    <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
+                                        @csrf
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
                 @else
-                <div class="header_list">
-                    <div class="start_section"><a href="{{ route('user.top') }}"><img src="{{ asset('img/logo/logo.jpg') }}" class="logo"></a></div>
-                    <div class="center_section"></div>
-                    <div class="end_section">
-                        <ul class="header_ul">
-                            <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
-                            <li class="header_link">
-                                <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    ログアウト
-                                </a>
-                                <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
-                                    @csrf
-                                </form>
-                            </li>
-                        </ul>
+                    <div class="header_list">
+                        <div class="start_section">
+                            <a href="{{ route('user.top') }}"><img src="{{ asset('img/logo/logo.jpg') }}" class="logo"></a>
+                        </div>
+                        <div class="center_section"></div>
+                        <div class="end_section">
+                            <ul class="header_ul">
+                                <li class="header_link"><a class="link_text" href="{{ route('user.notification.list') }}">お知らせ</a></li>
+                                <li class="header_link">
+                                    <a class="link_text_logout" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
+                                    <form id="logout-form" action="{{ route('auth.logout') }}" method="POST" style="display: none;">
+                                        @csrf
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
                 @endif
             @endauth
             @guest
                 <div class="header_list">
-                    <div class="start_section"><a href="{{ route('user.top') }}"><img src="{{ asset('img/logo/logo.jpg') }}" class="logo"></a></div>
+                    <div class="start_section">
+                        <a href="{{ route('user.top') }}"><img src="{{ asset('img/logo/logo.jpg') }}" class="logo"></a>
+                    </div>
                     <div class="center_section"></div>
                     <div class="end_section">
                         <ul class="header_ul">
@@ -89,35 +91,33 @@
                 </div>
             </div>
             <div id="favorite_content" class="content">
-    @auth
-        <div class="triple_div_parent">
-            @foreach ($favorite_list as $favorite)
-                @if ($favorite->product)
-                    <div class="triple_div_child">
-                        <a href="{{ route('user.product.detail', ['id' => $favorite->product_id]) }}" class="product_link">
-                            <div class="category_list_div">
-                                <div class="product_upper">
-                                    <img src="{{ asset('storage/' . $favorite->product->image_path) }}" class="product_img" alt="{{ $favorite->product->name }}">
+                @auth
+                    <div class="triple_div_parent">
+                        @foreach ($favorite_list as $favorite)
+                            @if ($favorite->product)
+                                <div class="triple_div_child">
+                                    <a href="{{ route('user.product.detail', ['id' => $favorite->product_id]) }}" class="product_link">
+                                        <div class="category_list_div">
+                                            <div class="product_upper">
+                                                <img src="{{ asset('storage/' . $favorite->product->image_path) }}" class="product_img" alt="{{ $favorite->product->name }}">
+                                            </div>
+                                            <div class="product_bottom">
+                                                <span class="product_name">{{ Str::limit($favorite->product->name, 9,'…') }}</span>
+                                                <span class="product_price">&nbsp;&nbsp;¥{{ number_format($favorite->product->taxed_price) }}</span>
+                                            </div>
+                                        </div>
+                                    </a>
                                 </div>
-                                <div class="product_bottom">
-                                    <span class="product_name">{{ Str::limit($favorite->product->name, 9,'…') }}</span>
-                                    <span class="product_price">&nbsp;&nbsp;¥{{ number_format($favorite->product->taxed_price) }}</span>
-                                </div>
-                            </div>
-                        </a>
+                            @else
+                                <div class="triple_div_child"></div>
+                            @endif
+                        @endforeach
                     </div>
-                @else
-                    <div class="triple_div_child">
-                    </div>
-                @endif
-            @endforeach
-        </div>
-    @endauth
-    @guest
-        お気に入り機能はログインするとご利用できます。
-    @endguest
-</div>
-
+                @endauth
+                @guest
+                    お気に入り機能はログインするとご利用できます。
+                @endguest
+            </div>
             <div id="category_content" class="content">
                 <div class="triple_div_parent">
                     @foreach ($category_list as $category)
@@ -129,7 +129,7 @@
                                         <div></div>
                                     </div>
                                     <div class="product_bottom">
-                                            <span class="product_name">{{ $category->category }}</span>
+                                        <span class="product_name">{{ $category->category }}</span>
                                     </div>
                                 </div>
                             </a>

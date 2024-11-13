@@ -61,10 +61,13 @@
 }
 
 .back_button {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
     width: 100%;
     color: white;
+    align-items: center;
     background-color: blue;
-    border: none;
     height: 5.6%;
     font-weight: bold;
     font-size: 0.85rem;

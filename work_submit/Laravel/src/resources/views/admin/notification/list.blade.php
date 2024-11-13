@@ -24,9 +24,7 @@
                         <a href="{{ route('admin.notification.detail',['id'=>$notification->id]) }}">詳細</a>
                     </td>
                     <td>
-                        <a href="#" onclick="event.preventDefault(); document.getElementById('delete_form_{{ $notification->id }}').submit();">
-                            削除
-                        </a>
+                        <a href="#" onclick="event.preventDefault(); document.getElementById('delete_form_{{ $notification->id }}').submit();">削除</a>
                         <form id="delete_form_{{ $notification->id }}" action="{{ route('admin.notification.delete',['id'=>$notification->id] )}}" method="POST" style="display: none;">
                             @csrf
                             @method('DELETE')

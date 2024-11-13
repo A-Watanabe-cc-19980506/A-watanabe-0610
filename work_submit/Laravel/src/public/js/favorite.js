@@ -1,11 +1,12 @@
 function favorite(productId) {
+
     const csrfMeta = document.querySelector('meta[name="csrf-token"]');
     if (!csrfMeta) {
         console.error('CSRF token meta tag not found');
         return;
     }
+    
     const csrfToken = csrfMeta.getAttribute('content');
-
     fetch(`/user/favorite/${productId}`, {
         method: 'POST',
         headers: {
@@ -21,9 +22,7 @@ function favorite(productId) {
     })
     .then(data => {
         console.log(data);
-
         const favoriteBtn = document.querySelector(`.favorite-btn[data-product-id="${productId}"]`);
-
         if (data.status === 'added') {
             favoriteBtn.classList.add('favorited');
         } else {
@@ -34,5 +33,3 @@ function favorite(productId) {
         console.error('Error:', error);
     });
 }
-
-
