@@ -1,32 +1,33 @@
 <?php
+
+session_start();
 require './validation.php';
 $errors = validation($_POST);
 
 //POSTじゃない形式の時の処理
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-      //  var_dump(1);
-      // exit;
      header('Location: work.php');
     exit;
   }
 
 //バリデーションチェック
 if(!empty($errors)){
-  // var_dump(2);
-  // exit();
-  header('Location: work.php');
+  header('Location: work.php#contact');
   exit;
 }
-
-session_start();
-// if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
-//     header('Location: ./complete.php');
-//     exit;
-// }
 
 $formData = $_SESSION['form_data'];
 echo $_SERVER['REQUEST_METHOD'];
 
+$user =htmlspecialchars($_POST['user']);
+$age =htmlspecialchars($_POST['age']);
+$gender =htmlspecialchars($_POST['gender']);
+$contact =htmlspecialchars($_POST['contact']);
+
+if(empty($_POST['user'])){
+    header('Location: work.php#contact');
+  exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -44,19 +45,19 @@ echo $_SERVER['REQUEST_METHOD'];
         <table>
             <tr>
                 <th>お名前</th>
-                <td><?= htmlspecialchars($formData['user'], ENT_QUOTES) ?></td>
+                <td><?= htmlspecialchars($user) ?></td>
             </tr>
             <tr>
                 <th>ご年齢</th>
-                <td><?= htmlspecialchars($formData['age'], ENT_QUOTES) ?></td>
+                <td><?= htmlspecialchars($age) ?></td>
             </tr>
             <tr>
                 <th>性別</th>
-                <td><?= htmlspecialchars($formData['gender'], ENT_QUOTES) ?></td>
+                <td><?= htmlspecialchars($gender) ?></td>
             </tr>
             <tr>
                 <th>お問い合わせ内容</th>
-                <td><?= htmlspecialchars($formData['contact'], ENT_QUOTES) ?></td>
+                <td><?= htmlspecialchars($contact) ?></td>
             </tr>
         </table>
 

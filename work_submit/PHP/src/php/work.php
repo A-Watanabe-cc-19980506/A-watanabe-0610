@@ -1,34 +1,36 @@
 <?php
 session_start();
+require 'validation.php';
 
 $errors = [];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $errors = validation($_POST);   
-    if (empty($errors)) {
+
+
+    if (empty($formData)) {
         $_SESSION['form_data'] = $_POST;
         $_SESSION['from_confirmation'] = true;  //フラグ
-      //   var_dump(4);
-      // exit;
-        header('Location: ./confirmation.php');
-        exit;
-        
+        // header('Location: ./confirmation.php');
+        exit;  
     } else {
         $_SESSION['errors'] = $errors;
         $_SESSION['form_data'] = $_POST;
+        $errors = validation($_POST);   
         header('Location: ./work.php#contact');   //id="contact"の位置に移動
         exit;
      }
 }
 
-$formData = $_SESSION['form_data'] ?? [];   
-$errorMessages = $_SESSION['errors'] ?? [];
+$formData = $_SESSION['form_data'];   
+$errorMessages = $_SESSION['errors'];
 unset($_SESSION['errors'], $_SESSION['form_data']);   //リロード時にデータが残らないようにする
 
-var_dump($_SERVER['REQUEST_METHOD']);
-var_dump($_SESSION['form_data']);
+// var_dump($_SERVER['REQUEST_METHOD']);
+// var_dump($_SESSION['form_data']);
 // echo $_SERVER['REQUEST_METHOD'];
 // exit;
+$errors = validation($_POST);
+
+var_dump($errors);
 ?>
 
 <!DOCTYPE html>
@@ -208,13 +210,13 @@ var_dump($_SESSION['form_data']);
 <!-- お問い合わせ -->
 
 <section class="contact" id="contact">
-<form action="./confirmation.php" method="POST" class="form">
     <h2 class="centerText">お問い合わせ</h2>
+    <form action="./confirmation.php" method="post">
         <table>
             <tr>
                 <th>お名前</th>
                 <td>
-                    <input type="text" class="name" name="user" maxlength="30" required value="<?= htmlspecialchars($formData['user'] ?? '', ENT_QUOTES) ?>" />
+                    <input type="text" class="name" name="user" maxlength="30" value="<?= htmlspecialchars($formData['user'] ?? '', ENT_QUOTES) ?>" />
                     <?php if (isset($errorMessages['user'])): ?>
                         <p class="error"><?= htmlspecialchars($errorMessages['user'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
@@ -223,7 +225,7 @@ var_dump($_SESSION['form_data']);
             <tr>
                 <th>ご年齢</th>
                 <td>
-                    <select class="age" name="age" required>
+                    <select class="age" name="age">
                         <?php
                         $ages = ["20歳未満", "20〜29歳", "30〜39歳", "40〜49歳", "50〜59歳", "60〜69歳", "70歳以上"];
                         foreach ($ages as $age) {
@@ -240,8 +242,8 @@ var_dump($_SESSION['form_data']);
             <tr>
                 <th>性別</th>
                 <td>
-                    <input type="radio" name="gender" value="男性" required <?= (isset($formData['gender']) && $formData['gender'] === '男性') ? 'checked' : '' ?> />男性<br>
-                    <input type="radio" name="gender" value="女性" required <?= (isset($formData['gender']) && $formData['gender'] === '女性') ? 'checked' : '' ?> />女性
+                    <input type="radio" name="gender" value="男性"  <?= (isset($formData['gender']) && $formData['gender'] === '男性') ? 'checked' : '' ?> />男性<br>
+                    <input type="radio" name="gender" value="女性" <?= (isset($formData['gender']) && $formData['gender'] === '女性') ? 'checked' : '' ?> />女性
                     <?php if (isset($errorMessages['gender'])): ?>
                         <p class="error"><?= htmlspecialchars($errorMessages['gender'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
@@ -250,7 +252,7 @@ var_dump($_SESSION['form_data']);
             <tr>
                 <th>お問い合わせ内容</th>
                 <td>
-                    <textarea name="contact" class="content" maxlength="1000" required><?= htmlspecialchars($formData['contact'] ?? '', ENT_QUOTES) ?></textarea>
+                    <textarea name="contact" class="content" maxlength="1000"><?= htmlspecialchars($formData['contact'] ?? '', ENT_QUOTES) ?></textarea>
                     <?php if (isset($errorMessages['contact'])): ?>
                         <p class="error"><?= htmlspecialchars($errorMessages['contact'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
