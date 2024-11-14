@@ -29,7 +29,8 @@ if (empty($_POST['contact'])) {
 } else if (mb_strlen($_POST['contact']) > 1000) {
     $errors['contact'] = '1000文字以内で入力してください。';
 }
-if (mb_strlen($_POST['request']) > 1000) {
+// ご要望のバリデーション
+if (isset($_POST['request']) && mb_strlen($_POST['request']) > 1000) {
     $errors['request'] = '1000文字以内で入力してください。';
 }
 if (count($errors) > 0) {
@@ -147,8 +148,7 @@ $_SESSION['request'] = $_POST['request'];
                     <input class="form_sendbutton" type="submit" value="送信">
                 </form>
                 <!-- 戻るボタン -->
-                <form action="work.php" method="get">
-                    <input class="form_sendbutton" type="button" onclick="history.back()" value="戻る">
+                <input class="form_sendbutton" type="button" onclick="history.back()" value="戻る">
                 </form>
             </div>
         </div>

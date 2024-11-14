@@ -1,11 +1,10 @@
 <?php
 // post形式でない場合は入力画面にリダイレクト
 session_start();
-if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ./work.php');
     exit();
 }
-
 
 
 // セッションがある場合にデータベースにデータを登録

@@ -224,11 +224,9 @@ $ageOption = [
                 <?php
                 //選択肢をループ
                 foreach ($ageOption as $value => $label) {
-                  $selected = (isset($_SESSION['age']) && $_SESSION['age'] == $value) ? 'selected' : '';
-                  echo '<option value="' . $value . '" ' . $selected . '>' . $label . '</option>';
+                  echo '<option value="' . $value . '">' . $label . '</option>';
                 }
                 ?>
-
               </select>
               <p class="error_message">
                 <?php
@@ -273,7 +271,7 @@ $ageOption = [
               <strong class="form_item_text">ご要望</strong>
             </div>
             <div class="form_content">
-              <textarea class="form_textarea" name="request" required maxlength="1000"></textarea>
+              <textarea class="form_textarea" name="request" maxlength="1000"></textarea>
               <p class="error_message">
                 <?php
                 //requestのエラーメッセージ表示
