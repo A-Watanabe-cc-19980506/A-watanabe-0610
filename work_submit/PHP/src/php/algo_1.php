@@ -10,13 +10,13 @@ $list3 = array(2000,2010,2030,2040); -->
         $list3 = array(2000,2010,2030,2040);
         
         //for
-        for($i =0;$i<count($list1);$i++){
+        for($i = 0; $i < count($list1); $i++){
             $num1 += $list1[$i];
         }
         echo $num1,"<br>";
         //while
         $x=0;
-        while($x<=count($list2)){
+        while($x <= count($list2)){
             $num2 += $list2[$x];
             $x++;
         }

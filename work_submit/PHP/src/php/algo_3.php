@@ -118,11 +118,11 @@ $info = [
             
             foreach($point as $subject => $score){
                 
-                if($score>=80){
+                if($score >= 80){
                     $grade = '優';
-                }elseif($score >=60){
+                }elseif($score >= 60){
                     $grade = '良';
-                }elseif($score>=30){
+                }elseif($score >= 30){
                     $grade = '可';
                 }else{
                     $grade = '不可';
@@ -130,14 +130,15 @@ $info = [
                 }
                 $totalScore += $score;
                 echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
-                if($fukaCount>=2){
-                    echo "不可が{$fukaCount}つあるので、落第です。<br>";
-                }
-                if($fukaCount <=1 && $totalScore<200){
-                    echo "合計点数が{$totalScore}点なので、落第です。<br>";
-                }
+                
                 
             }
+            if($fukaCount >= 2){
+              echo "不可が{$fukaCount}つあるので、落第です。<br>";
+          }
+          if($fukaCount <=1 && $totalScore < 200){
+              echo "合計点数が{$totalScore}点なので、落第です。<br>";
+          }
             echo "<br>";
             
 

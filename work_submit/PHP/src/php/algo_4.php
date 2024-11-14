@@ -7,7 +7,7 @@
 <?php
     $fibonacchi = [0,1];
     $sum = 1;
-        for($i =2; $i < 100; $i++){
+        for($i = 2; $i < 100; $i++){
             $fibonacchi[$i] = $fibonacchi[$i-1] + $fibonacchi[$i-2];
             $sum += $fibonacchi[$i];
         }
