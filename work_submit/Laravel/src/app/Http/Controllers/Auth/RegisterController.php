@@ -36,12 +36,6 @@ class RegisterController extends Controller
             'role'             => $role,
         ]);
         $request->session()->forget('form_data');
-        return view('auth.complete', [
-            'last_name_kana'   => $formData['last_name_kana'],
-            'first_name_kana'  => $formData['first_name_kana'],
-            'last_name_kanji'  => $formData['last_name_kanji'],
-            'first_name_kanji' => $formData['first_name_kanji'],
-            'email'            => $formData['email'],
-        ]);
+        return view('auth.complete');
     }
 }

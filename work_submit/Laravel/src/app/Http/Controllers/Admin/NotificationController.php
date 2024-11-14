@@ -22,17 +22,17 @@ class NotificationController extends Controller
     }
 
     public function list(){
-        $notification_list = Notification::orderBy('start_at','desc')->get();
-        return view('admin.notification.list',compact('notification_list'));
+        $notifications = Notification::orderBy('start_at','desc')->get();
+        return view('admin.notification.list',compact('notifications'));
     }
 
-    public function detail($id){
-        $notification = Notification::find($id);
+    public function detail($notificationId){
+        $notification = Notification::find($notificationId);
         return view('admin.notification.detail',compact('notification'));
     }
 
-    public function update(RegistNotificationRequest $request,$id){
-        $notification = Notification::find($id);
+    public function update(RegistNotificationRequest $request,$notificationId){
+        $notification = Notification::find($notificationId);
         $notification->title = $request->input('title');
         $notification->text = $request->input('text');
         $notification->start_at = $request->input('start_at');
@@ -41,8 +41,8 @@ class NotificationController extends Controller
         return redirect()->route('admin.notification.list');
     }
 
-    public function delete($id){
-        $notification = Notification::find($id);
+    public function delete($notificationId){
+        $notification = Notification::find($notificationId);
         $notification->delete();
         return redirect()->route('admin.notification.list');
     }

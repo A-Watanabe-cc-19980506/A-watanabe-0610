@@ -5,18 +5,21 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\User\TopController;
+use App\Http\Controllers\User\UserController;
+use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\User\UserNotificationController;
+use App\Http\Controllers\User\UserProductController;
 use App\Http\Controllers\User\FavoriteController;
 
 
 // 管理画面のルート
 Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', 'admin']], function () {
     // 管理画面トップ
-    Route::get('/top', [AdminController::class, 'showAdminTop'])->name('top');
+    Route::get('/top', [AdminController::class, 'top'])->name('top');
     // 商品登録画面
     Route::get('/product/create', [ProductController::class, 'create'])->name('product.create');
     // 商品一覧
-    Route::get('/productList', [ProductController::class, 'list'])->name('product.list');
+    Route::get('/product/list', [ProductController::class, 'list'])->name('product.list');
     // 商品保存
     Route::post('/product/store', [ProductController::class, 'store'])->name('product.store');
     // 商品詳細
@@ -28,7 +31,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', '
     // お知らせ作成画面
     Route::get('/notification/create', [NotificationController::class, 'create'])->name('notification.create');
     // お知らせ一覧
-    Route::get('/notificationList', [NotificationController::class, 'list'])->name('notification.list');
+    Route::get('/notification/list', [NotificationController::class, 'list'])->name('notification.list');
     // お知らせ保存
     Route::post('/notification/store', [NotificationController::class, 'store'])->name('notification.store');
     // お知らせ詳細
@@ -55,16 +58,16 @@ Route::group(['prefix' => '/auth', 'as' => 'auth.'], function () {
 // 一般ユーザー向けのトップ画面
 Route::group(['prefix' => '/user', 'as' => 'user.'], function () {
     // 一般ユーザートップ
-    Route::get('/top', [TopController::class, 'top'])->name('top');
-    // 一般ユーザーお知らせ
-    Route::get('/notificationList', [TopController::class, 'notificationList'])->name('notification.list');
-    Route::get('/notification/{id}',[TopController::class,'notificationDetail'])->name('notification.detail');
+    Route::get('/top', [UserController::class, 'top'])->name('top');
     // 一般ユーザー商品
-    Route::get('/productList', [TopController::class, 'productList'])->name('product.list');
-    Route::get('/product/{id}', [TopController::class, 'productDetail'])->name('product.detail');
+    Route::get('/product/list', [UserProductController::class, 'list'])->name('product.list');
+    Route::get('/product/{id}', [UserProductController::class, 'detail'])->name('product.detail');
+    // 一般ユーザーお知らせ
+    Route::get('/notification/list', [UserNotificationController::class, 'list'])->name('notification.list');
+    Route::get('/notification/{id}',[UserNotificationController::class,'detail'])->name('notification.detail');
     // 一般ユーザーカテゴリ
-    Route::get('/categoryList', [TopController::class, 'categoryList'])->name('category.list');
-    Route::get('/category/{id}', [TopController::class, 'categoryDetail'])->name('category.detail');
+    Route::get('/category/list', [CategoryController::class, 'list'])->name('category.list');
+    Route::get('/category/{id}', [CategoryController::class, 'detail'])->name('category.detail');
     // 一般ユーザーお気に入り
     Route::post('/favorite/{id}', [FavoriteController::class, 'toggle'])->name('favorite.toggle');
 });

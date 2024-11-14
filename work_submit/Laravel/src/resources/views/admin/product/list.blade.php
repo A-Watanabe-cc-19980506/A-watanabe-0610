@@ -13,16 +13,16 @@
             <th>詳細</th>
             <th>削除</th> 
         </tr> 
-        @foreach($product_list as $product)
+        @foreach($products as $products)
             <tr>
-                <td>{{ $product->id }}</td>
-                <td>{{ Str::limit($product->name,39,'…') }}</td>
-                <td>{{ $product->category }}</td>
-                <td>{{ $product->price }}</td>
-                <td><a href="{{ route('admin.product.detail',['id'=>$product->id]) }}">詳細</a></td>
+                <td>{{ $products->id }}</td>
+                <td>{{ Str::limit($products->name,39,'…') }}</td>
+                <td>{{ $products->category }}</td>
+                <td>{{ $products->price }}</td>
+                <td><a href="{{ route('admin.product.detail',['id'=>$products->id]) }}">詳細</a></td>
                 <td>
-                    <a href="#"onclick="event.preventDefault(); if(confirm('本当に削除しますか？')) { document.getElementById('delete_form_{{ $product->id }}').submit();}">削除</a>
-                    <form id="delete_form_{{ $product->id }}" action="{{ route('admin.product.delete', ['id' => $product->id]) }}" method="POST" style="display: none;">
+                    <a href="#"onclick="event.preventDefault(); if(confirm('本当に削除しますか？')) { document.getElementById('delete_form_{{ $products->id }}').submit();}">削除</a>
+                    <form id="delete_form_{{ $products->id }}" action="{{ route('admin.product.delete', ['id' => $products->id]) }}" method="POST" style="display: none;">
                         @csrf
                         @method('DELETE')
                     </form>

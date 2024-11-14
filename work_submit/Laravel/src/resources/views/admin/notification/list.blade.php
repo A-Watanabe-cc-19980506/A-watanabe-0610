@@ -14,18 +14,18 @@
                 <th class="notification_table_th">詳細</th>
                 <th class="notification_table_th">削除</th> 
             </tr>
-            @foreach($notification_list as $notification)
+            @foreach($notifications as $notifications)
                 <tr>
-                    <td>{{ $notification->id }}</td>
-                    <td>{{ Str::limit($notification->title,19) }}</td>
-                    <td>{{ $notification->start_at->format('Y/m/d') }}</td>
-                    <td>{{ $notification->end_at->format('Y/m/d') }}</td>
+                    <td>{{ $notifications->id }}</td>
+                    <td>{{ Str::limit($notifications->title,19) }}</td>
+                    <td>{{ $notifications->start_at->format('Y/m/d') }}</td>
+                    <td>{{ $notifications->end_at->format('Y/m/d') }}</td>
                     <td>
-                        <a href="{{ route('admin.notification.detail',['id'=>$notification->id]) }}">詳細</a>
+                        <a href="{{ route('admin.notification.detail',['id'=>$notifications->id]) }}">詳細</a>
                     </td>
                     <td>
-                        <a href="#" onclick="event.preventDefault(); document.getElementById('delete_form_{{ $notification->id }}').submit();">削除</a>
-                        <form id="delete_form_{{ $notification->id }}" action="{{ route('admin.notification.delete',['id'=>$notification->id] )}}" method="POST" style="display: none;">
+                        <a href="#" onclick="event.preventDefault(); document.getElementById('delete_form_{{ $notifications->id }}').submit();">削除</a>
+                        <form id="delete_form_{{ $notifications->id }}" action="{{ route('admin.notification.delete',['id'=>$notifications->id] )}}" method="POST" style="display: none;">
                             @csrf
                             @method('DELETE')
                         </form>

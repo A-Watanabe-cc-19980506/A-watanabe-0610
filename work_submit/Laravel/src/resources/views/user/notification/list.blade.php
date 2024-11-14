@@ -4,11 +4,11 @@
     </head>
     <body>
         <h1>お知らせ一覧</h1>
-        @foreach($notification_list as $notification)
+        @foreach($notifications as $notifications)
             <div>
                 <p>
-                    {{ $notification->created_at->format('Y/m/d') }}&nbsp;&nbsp;
-                    <a href="{{ route('user.notification.detail',['id'=>$notification->id]) }}" class="notification-title">{{$notification->title}}</a>
+                    {{ $notifications->created_at->format('Y/m/d') }}&nbsp;&nbsp;
+                    <a href="{{ route('user.notification.detail',['id'=>$notifications->id]) }}" class="notification-title">{{$notifications->title}}</a>
                 </p>
             </div>
         @endforeach

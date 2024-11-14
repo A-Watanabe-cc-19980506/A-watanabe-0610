@@ -5,7 +5,7 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    public function showAdminTop()
+    public function top()
     {
         return view('admin.top');
     }

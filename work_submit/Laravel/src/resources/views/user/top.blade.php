@@ -108,8 +108,6 @@
                                         </div>
                                     </a>
                                 </div>
-                            @else
-                                <div class="triple_div_child"></div>
                             @endif
                         @endforeach
                     </div>
