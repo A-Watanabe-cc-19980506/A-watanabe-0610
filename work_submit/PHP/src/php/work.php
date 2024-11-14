@@ -2,25 +2,9 @@
 session_start();
 require 'validation.php';
 
-$errors = [];
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (empty($formData)) {
-        $_SESSION['form_data'] = $_POST;
-        $_SESSION['from_confirmation'] = true;  //フラグ
-        exit;  
-    } else {
-        $_SESSION['errors'] = $errors;
-        $_SESSION['form_data'] = $_POST;
-        $errors = validation($_POST);   
-        header('Location: ./work.php#contact');   //id="contact"の位置に移動
-        exit;
-     }
-}
-
 $formData = $_SESSION['form_data'];   
 $errorMessages = $_SESSION['errors'];
-unset($_SESSION['errors'], $_SESSION['form_data']);   //リロード時にデータが残らないようにする
-
+unset($_SESSION['errors'], $_SESSION['form_data']);
 
 $errors = validation($_POST);
 ?>
@@ -221,7 +205,6 @@ $errors = validation($_POST);
                         <?php
                         $ages = ["20歳未満", "20〜29歳", "30〜39歳", "40〜49歳", "50〜59歳", "60〜69歳", "70歳以上"];
                         foreach ($ages as $age) {
-                            $selected = ($formData['age'] ?? '') === $age ? 'selected' : '';
                             echo "<option value='{$age}' {$selected}>{$age}</option>";
                         }
                         ?>
@@ -234,8 +217,8 @@ $errors = validation($_POST);
             <tr>
                 <th>性別</th>
                 <td>
-                    <input type="radio" name="gender" required value="男性"  <?= (isset($formData['gender']) && $formData['gender'] === '男性') ? 'checked' : '' ?> />男性<br>
-                    <input type="radio" name="gender" required value="女性" <?= (isset($formData['gender']) && $formData['gender'] === '女性') ? 'checked' : '' ?> />女性
+                    <input type="radio" name="gender" required value="男性"  <?= (isset($formData['gender'])) ? 'checked' : '' ?> />男性<br>
+                    <input type="radio" name="gender" required value="女性" <?= (isset($formData['gender'])) ? 'checked' : '' ?> />女性
                     <?php if (isset($errorMessages['gender'])): ?>
                         <p class="error"><?= htmlspecialchars($errorMessages['gender'], ENT_QUOTES) ?></p>
                     <?php endif; ?>

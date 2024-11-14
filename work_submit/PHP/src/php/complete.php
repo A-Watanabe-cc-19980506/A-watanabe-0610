@@ -16,7 +16,7 @@
 </head>
 <body>
     <div class="center">
-        <p>お問い合わせいただき、誠にありがとうございました。</p>
+        <p class="tha">お問い合わせいただき、誠にありがとうございました。</p>
     </div>
         <a href="./work.php"><p class="between">トップへ戻る</p></a>
 </body>

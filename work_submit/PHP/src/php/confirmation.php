@@ -4,13 +4,11 @@ session_start();
 require './validation.php';
 $errors = validation($_POST);
 
-//POSTじゃない形式の時の処理
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
      header('Location: work.php');
     exit;
   }
 
-//バリデーションチェック
 if(!empty($errors)){
     $_SESSION['errors'] =$errors;
   header('Location: work.php#contact');
@@ -40,19 +38,19 @@ $contact =htmlspecialchars($_POST['contact']);
         <table>
             <tr>
                 <th>お名前</th>
-                <td><?= htmlspecialchars($user) ?></td>
+                <td><?= $user ?></td>
             </tr>
             <tr>
                 <th>ご年齢</th>
-                <td><?= htmlspecialchars($age) ?></td>
+                <td><?= $age ?></td>
             </tr>
             <tr>
                 <th>性別</th>
-                <td><?= htmlspecialchars($gender) ?></td>
+                <td><?= $gender ?></td>
             </tr>
             <tr>
                 <th>お問い合わせ内容</th>
-                <td><?= htmlspecialchars($contact) ?></td>
+                <td><?= $contact ?></td>
             </tr>
         </table>
 
