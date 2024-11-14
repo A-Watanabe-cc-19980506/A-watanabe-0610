@@ -4,9 +4,16 @@ require 'validation.php';
 
 $formData = $_SESSION['form_data'];   
 $errorMessages = $_SESSION['errors'];
-unset($_SESSION['errors'], $_SESSION['form_data']);
+
 
 $errors = validation($_POST);
+
+$user =htmlspecialchars($_POST['user']);
+$age =htmlspecialchars($_POST['age']);
+$gender =htmlspecialchars($_POST['gender']);
+$contact =htmlspecialchars($_POST['contact']);
+
+unset($_SESSION['errors'], $_SESSION['form_data']);
 ?>
 
 <!DOCTYPE html>
@@ -217,8 +224,8 @@ $errors = validation($_POST);
             <tr>
                 <th>性別</th>
                 <td>
-                    <input type="radio" name="gender" required value="男性"  <?= (isset($formData['gender'])) ? 'checked' : '' ?> />男性<br>
-                    <input type="radio" name="gender" required value="女性" <?= (isset($formData['gender'])) ? 'checked' : '' ?> />女性
+                    <input type="radio" name="gender" required value="男性"  <?= (isset($formData['gender']) && $formData['gender'] === '男性') ? 'checked' : '' ?> />男性<br>
+                    <input type="radio" name="gender" required value="女性" <?= (isset($formData['gender']) && $formData['gender'] === '女性') ? 'checked' : '' ?> />女性
                     <?php if (isset($errorMessages['gender'])): ?>
                         <p class="error"><?= htmlspecialchars($errorMessages['gender'], ENT_QUOTES) ?></p>
                     <?php endif; ?>

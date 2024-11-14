@@ -1,21 +1,23 @@
 <?php
-
 session_start();
+$_SESSION['form_data']=$_POST;
 require './validation.php';
 $errors = validation($_POST);
 
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-     header('Location: work.php');
+     header('Location: ./work.php');
     exit;
   }
 
 if(!empty($errors)){
     $_SESSION['errors'] =$errors;
-  header('Location: work.php#contact');
-  exit;
+    header('Location: ./work.php#contact');
+    exit;
 }
 
-$formData = $_SESSION['form_data'];
+// $formData = $_SESSION['form_data'];
+
+//Warning: Cannot modify header information - headers already sent by (output started at /var/www/html/php/confirmation.php:3) in /var/www/html/php/confirmation.php on line 14
 
 $user =htmlspecialchars($_POST['user']);
 $age =htmlspecialchars($_POST['age']);
