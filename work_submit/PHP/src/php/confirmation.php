@@ -12,22 +12,17 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
 
 //バリデーションチェック
 if(!empty($errors)){
+    $_SESSION['errors'] =$errors;
   header('Location: work.php#contact');
   exit;
 }
 
 $formData = $_SESSION['form_data'];
-echo $_SERVER['REQUEST_METHOD'];
 
 $user =htmlspecialchars($_POST['user']);
 $age =htmlspecialchars($_POST['age']);
 $gender =htmlspecialchars($_POST['gender']);
 $contact =htmlspecialchars($_POST['contact']);
-
-if(empty($_POST['user'])){
-    header('Location: work.php#contact');
-  exit;
-}
 ?>
 
 <!DOCTYPE html>

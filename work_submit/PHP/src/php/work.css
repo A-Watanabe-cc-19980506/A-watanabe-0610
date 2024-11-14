@@ -388,6 +388,12 @@ input {
   font-size: 16px;
   color: red;
 }
+.confSpace {
+  margin: 5px;
+}
+.confTxt {
+  font-size: 20px;
+}
 
 /* フッター */
 .footerSpace {
@@ -404,7 +410,7 @@ input {
   padding: 90px;
 }
 .between {
-  margin: 5px;
+  margin: 10px;
 }
 /* レスポンシブ対応 */
 @media screen and (max-width: 400px) {

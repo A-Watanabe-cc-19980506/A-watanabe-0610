@@ -2,10 +2,7 @@
     session_start();
 
     if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-        var_dump(3);
-        exit;
         header('Location: work.php');
-        
      }
 
     unset($_SESSION['form_data']);
@@ -21,6 +18,6 @@
     <div class="center">
         <p>お問い合わせいただき、誠にありがとうございました。</p>
     </div>
-        <a href="./work.php">トップへ戻る</a>
+        <a href="./work.php"><p class="between">トップへ戻る</p></a>
 </body>
 </html>

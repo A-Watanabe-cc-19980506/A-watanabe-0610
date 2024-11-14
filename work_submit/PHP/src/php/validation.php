@@ -4,7 +4,6 @@ function validation($data) {
 
     if (empty($_POST['user'])) {
         $errors['user'] = 'お名前は必須です。';
-        return $errors;
     } elseif (mb_strlen($data['user']) > 30) {
         $errors['user'] = 'お名前は30文字以内で入力してください。';
     }
