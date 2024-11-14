@@ -1,44 +1,45 @@
 <?php
 session_start();
 // バリデーション
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $errors = [];
-    if (empty($_POST['name'])) {
-        // 名前のバリデーション
-        $errors['name'] = 'この項目は必須です。';
-    } else if (mb_strlen($_POST['name']) > 30) {
-        $errors['name'] = 'お名前は30文字以内で入力してください。';
-    }
-    if ($_POST['age'] === '') {
-        // 年齢のバリデーション
-        $errors['age'] = 'この項目は必須です。';
-    }
-    if (empty($_POST['gender'])) {
-        // 性別のバリデーション
-        $errors['gender'] = 'この項目は必須です。';
-    }
-    if (empty($_POST['contact'])) {
-        // 問い合わせ内容のバリデーション
-        $errors['contact'] = 'この項目は必須です。';
-    } else if (mb_strlen($_POST['contact']) > 1000) {
-        $errors['contact'] = '1000文字以内で入力してください。';
-    }
-    if (mb_strlen($_POST['request']) > 1000) {
-        $errors['request'] = '1000文字以内で入力してください。';
-    }
-    if (count($errors) > 0) {
-        // エラーがあれば入力画面の「お問い合わせ」にリダイレクト
-        $_SESSION['errors'] = $errors;
-        header('Location: ./work.php#section3');
-        exit();
-    }
-} else {
-    // $_SERVER['REQUEST_METHODがpostでない場合にリダイレクト
-    //session_destroy();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ./work.php');
     exit();
 }
 
+// POSTリクエストの場合、ここから処理を続ける
+$errors = [];
+
+if (empty($_POST['name'])) {
+    // 名前のバリデーション
+    $errors['name'] = 'この項目は必須です。';
+} else if (mb_strlen($_POST['name']) > 30) {
+    $errors['name'] = 'お名前は30文字以内で入力してください。';
+}
+if ($_POST['age'] === '') {
+    // 年齢のバリデーション
+    $errors['age'] = 'この項目は必須です。';
+}
+if (empty($_POST['gender'])) {
+    // 性別のバリデーション
+    $errors['gender'] = 'この項目は必須です。';
+}
+if (empty($_POST['contact'])) {
+    // 問い合わせ内容のバリデーション
+    $errors['contact'] = 'この項目は必須です。';
+} else if (mb_strlen($_POST['contact']) > 1000) {
+    $errors['contact'] = '1000文字以内で入力してください。';
+}
+if (mb_strlen($_POST['request']) > 1000) {
+    $errors['request'] = '1000文字以内で入力してください。';
+}
+if (count($errors) > 0) {
+    // エラーがあれば入力画面の「お問い合わせ」にリダイレクト
+    $_SESSION['errors'] = $errors;
+    header('Location: ./work.php#section3');
+    exit();
+}
+
+// エラーがない場合、ここから処理を続ける
 
 $_SESSION['name'] = $_POST['name'];
 $_SESSION['age'] = $_POST['age'];

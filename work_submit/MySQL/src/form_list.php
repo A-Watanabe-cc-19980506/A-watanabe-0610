@@ -1,6 +1,16 @@
 <?php
 session_start();
 require 'database.php';
+
+$ageOption = [
+    0 => '20歳未満',
+    1 => '20~29歳',
+    2 => '30~39歳',
+    3 => '40~49歳',
+    4 => '50~59歳',
+    5 => '60~69歳',
+    6 => '70歳以上'
+];
 ?>
 
 <!DOCTYPE html>
@@ -16,16 +26,18 @@ require 'database.php';
         <?php
         $count = 1;
         // データを取得
-        $sql = "SELECT id,age,gender,question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
+        $sql = "SELECT id, age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
         // pdoにSQL文を渡す
         $stmt = $pdo->prepare($sql);
         // ステートメント実行
         $stmt->execute();
         // データの総数を取得
         $totalRecords = $stmt->rowCount();
-        // 取得したデータをfetchに入れる
+        // データベースから取得した各レコードに対してループ処理を行う
         while ($record = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            // 各レコードの処理は下記
         ?>
+
             <!-- 取得したデータの表示 -->
             <div class="number">
                 <!-- No.〜 -->
@@ -40,15 +52,6 @@ require 'database.php';
                         <p>
                             <?php
                             $age = $record['age'];
-                            $ageOption = [
-                                0 => '20歳未満',
-                                1 => '20~29歳',
-                                2 => '30~39歳',
-                                3 => '40~49歳',
-                                4 => '50~59歳',
-                                5 => '60~69歳',
-                                6 => '70歳以上'
-                            ];
                             echo $ageOption[$age];
                             ?>
                         </p>
@@ -80,6 +83,7 @@ require 'database.php';
                 </div>
             </div>
         <?php
+        // 各レコードの処理ここまで
         }
         ?>
         <!-- メインページに戻る -->

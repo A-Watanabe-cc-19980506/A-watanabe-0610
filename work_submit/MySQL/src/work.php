@@ -4,7 +4,19 @@ session_start();
 $errors = $_SESSION['errors'] ?? [];
 // セッションを破棄
 session_destroy();
+
+//年齢選択肢の配列を定義
+$ageOption = [
+  0 => '20歳未満',
+  1 => '20~29歳',
+  2 => '30~39歳',
+  3 => '40~49歳',
+  4 => '50~59歳',
+  5 => '60~69歳',
+  6 => '70歳以上'
+];
 ?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -210,22 +222,12 @@ session_destroy();
             <div class="form_content">
               <select class="form_select" type="option" name="age" required>
                 <?php
-                //選択肢の配列を定義
-                $ageOption = [
-                  0 => '20歳未満',
-                  1 => '20~29歳',
-                  2 => '30~39歳',
-                  3 => '40~49歳',
-                  4 => '50~59歳',
-                  5 => '60~69歳',
-                  6 => '70歳以上'
-                ];
                 //選択肢をループ
                 foreach ($ageOption as $value => $label) {
                   $selected = (isset($_SESSION['age']) && $_SESSION['age'] == $value) ? 'selected' : '';
                   echo '<option value="' . $value . '" ' . $selected . '>' . $label . '</option>';
-              }
-              ?>
+                }
+                ?>
 
               </select>
               <p class="error_message">
@@ -241,15 +243,15 @@ session_destroy();
               <strong class="form_item_text">性別</strong>
             </div>
             <div class="form_content">
-              <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" required><label for="radio1">男性</label>
-              <br>
-              <input class="form_radio" id="radio2" type="radio" name="gender" value="女性" required><label for="radio2">女性</label><br>
+              <input class="radio" id="radio1" type="radio" name="gender" value="1" checked required />
+              <label class="form_radio" for="radio1">男性</label><br>
+              <input class="radio" id="radio2" type="radio" name="gender" value="2" required />
+              <label class="form_radio" for="radio2">女性</label><br>
               <p class=error_message>
                 <?php
                 //genderのエラーメッセージ表示
-                echo $errors['gender'];
+                echo htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8');
                 ?>
-              </p>
             </div>
           </div>
           <div class="form_row">

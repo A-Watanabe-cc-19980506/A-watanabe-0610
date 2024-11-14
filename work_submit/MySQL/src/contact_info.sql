@@ -15,9 +15,8 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --  テーブル database.contact_info の構造をダンプしています
-DROP TABLE IF EXISTS `contact_info`;
 CREATE TABLE IF NOT EXISTS `contact_info` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` char(30) NOT NULL,
   `age` int NOT NULL,
   `gender` int NOT NULL,
@@ -25,17 +24,23 @@ CREATE TABLE IF NOT EXISTS `contact_info` (
   `display_flg` tinyint(1) NOT NULL,
   `request` text,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- テーブル database.contact_info: ~6 rows (約) のデータをダンプしています
+-- テーブル database.contact_info: ~12 rows (約) のデータをダンプしています
 DELETE FROM `contact_info`;
 INSERT INTO `contact_info` (`id`, `name`, `age`, `gender`, `question`, `display_flg`, `request`) VALUES
-	(1, '1', 0, 1, '1', 1, '1'),
-	(2, '2', 0, 2, '2', 1, '2'),
-	(3, '3', 2, 1, '3', 0, '3'),
-	(4, '4', 3, 1, '4', 0, '4'),
-	(5, '5', 4, 2, '5', 1, '5'),
-	(6, '10', 6, 1, '10', 1, '10');
+	(1, '山田太郎', 1, 1, 'これは質問です', 1, 'これは要望です'),
+	(2, '10', 0, 2, '1\r\n', 1, '1\r\n'),
+	(3, '5', 4, 2, '5', 1, '5'),
+	(4, '11', 6, 2, '11', 1, '11男性'),
+	(5, '11', 0, 2, '111男性', 1, '111'),
+	(6, '性別確認', 2, 1, '男性入力', 1, '男性'),
+	(7, '40', 3, 2, '女性', 1, '女性'),
+	(8, '50', 4, 1, '男性', 1, '男性'),
+	(9, '60', 5, 2, '女性', 1, '女性'),
+	(10, '公開する', 0, 2, '公開する', 1, '公開する'),
+	(11, '公開しない', 0, 2, '公開しないテスト', 0, '公開しないてすと'),
+	(12, '公開しない', 5, 1, 'しない', 0, 'しないてすと');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
