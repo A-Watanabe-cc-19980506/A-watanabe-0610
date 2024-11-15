@@ -11,24 +11,35 @@ var isScrolling = false;
 var textContents = document.querySelectorAll('.text_contents');
 
 // スクロールが発生したときに実行する関数
-function handleScroll() {
-    if (!isScrolling) {
-        // スクロールが発生したときに実行する処理
-        textContents.forEach(function (element) {
-            element.classList.add('text_contents_after');
-        });
+// IntersectionObserverの設定
+let options = {
+    root: null, // null はビューポート
+    rootMargin: '0px', // ビューポートとのマージン設定（今回は無し）
+    threshold: 0.1 // 要素の10%がビューポート内に表示されたら発火
+};
 
-        isScrolling = true;
-    }
+function handleIntersection(entries, observer) {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) { // 最初の要素がビューポート内に入った場合
+            // 全ての.text_contentsにアニメーションクラスを追加
+            document.querySelectorAll('.text_contents').forEach((element) => {
+                element.classList.add('text_contents_after');
+            });
 
-    // 一定時間経過後にスクロールの状態をリセットする
-    setTimeout(function () {
-        isScrolling = false;
-    }, 500); // 0.5秒後にリセット
+            // 最初の要素がビューポートに入ったら監視を停止
+            observer.disconnect();
+        }
+    });
 }
 
-// スクロールの動きを監視する
-document.addEventListener('scroll', handleScroll);
+// IntersectionObserverを作成
+let observer = new IntersectionObserver(handleIntersection, options);
+
+// 最初の.text_contents要素を監視
+document.querySelectorAll('.text_contents').forEach((element) => {
+    observer.observe(element);
+});
+
 
 
 
@@ -141,7 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     navClose.addEventListener("click", function () {
         navInput.checked = false;
-        navContents.style.transform = "translateX(-105%)";
+        navContents.style.transform = "translateX(-100%)";
         navClose.style.display = "none";
         navClose.style.opacity = "0";
     });
