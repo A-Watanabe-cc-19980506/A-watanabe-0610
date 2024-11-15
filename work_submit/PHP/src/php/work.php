@@ -1,78 +1,71 @@
 <?php
-session_start();
-require 'validation.php';
+  session_start();
+  
+  require 'validation.php';
 
-$formData = $_SESSION['form_data'];   
-$errorMessages = $_SESSION['errors'];
+  $errorMessages = $_SESSION['errors'];
 
+  $errors = validation($_POST);
 
-$errors = validation($_POST);
-
-$user =htmlspecialchars($_POST['user']);
-$age =htmlspecialchars($_POST['age']);
-$gender =htmlspecialchars($_POST['gender']);
-$contact =htmlspecialchars($_POST['contact']);
-
-unset($_SESSION['errors'], $_SESSION['form_data']);
+  unset($_SESSION['errors'], $_SESSION['form_data']);
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>株式会社LWF</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
-    <link rel="stylesheet" href="./work.css" />
+  <title>株式会社LWF</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <link rel="stylesheet" href="./work.css" />
 </head>
 <body>
   <!-- ヘッダー〜メイン画像 -->
   <header>
-      <div class="header">
-        <h1>株式会社LWF</h1>
-        <ul class="menuList">
-          <li><a href="#fruitsLife">果物のある生活</a></li>
-          <li><a href="#fruitsIntroduce">果物紹介</a></li>
-          <li><a href="#contact">お問い合わせ</a></li>
-        </ul>
-      </div>
-    </header>
-    <!-- ハンバーガーメニュー -->
-    <button class="hamburger" id="hamClick">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="hamburgerListContainer">
-      <nav>
-        <ul class="hamburgerList" id="hamLink">
-          <li class="hamListClick"><a href="#fruitsLife">果物のある生活</a></li>
-          <li class="hamListClick"><a href="#fruitsIntroduce">果物紹介</a></li>
-          <li class="hamListClick"><a href="#contact">お問い合わせ</a></li>
-        </ul>
-      </nav>
+    <div class="header">
+      <h1>株式会社LWF</h1>
+      <ul class="menuList">
+         <li><a href="#fruitsLife">果物のある生活</a></li>
+        <li><a href="#fruitsIntroduce">果物紹介</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
     </div>
-    <div class="hamMask" id="maskSpace"></div>
+  </header>
+    <!-- ハンバーガーメニュー -->
+  <button class="hamburger" id="hamClick">
+    <span></span>
+    <span></span>
+    <span></span>
+   </button>
+  <div class="hamburgerListContainer">
+    <nav>
+       <ul class="hamburgerList" id="hamLink">
+        <li class="hamListClick"><a href="#fruitsLife">果物のある生活</a></li>
+        <li class="hamListClick"><a href="#fruitsIntroduce">果物紹介</a></li>
+        <li class="hamListClick"><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="hamMask" id="maskSpace"></div>
 
-    <section>
-      <div class="main">
-        <div class="mainImage">
-          <img src="img/main.jpg" />
-          <div class="mainText">
-            <p class="appearText">果物のある生活を</p>
-          </div>
+  <section>
+     <div class="main">
+      <div class="mainImage">
+      <img src="img/main.jpg" />
+        <div class="mainText">
+          <p class="appearText">果物のある生活を</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
     <!-- 果物のある生活 -->
-    <section class="fruitsLife" id="fruitsLife">
-      <h2 class="centerText">果物のある生活</h2>
-      <div class="flexContainer">
-        <div class="flexBox">
-          <div class="circleOrange circleParent circleAppear">
-            <div class="ciecleText"><h1>健康</h1></div>
-          </div>
-
+   <section class="fruitsLife" id="fruitsLife">
+    <h2 class="centerText">果物のある生活</h2>
+    <div class="flexContainer">
+      <div class="flexBox">
+        <div class="circleOrange circleParent circleAppear">
+          <div class="ciecleText"><h1>健康</h1></div>
+      </div>
           <h3>健康的な生活の助けに</h3>
           <div class="textBox textBoxAppear">
             <p>いつの時代も、健康の悩みは尽きないものです。</p>
@@ -108,26 +101,26 @@ unset($_SESSION['errors'], $_SESSION['form_data']);
             <p>色々な果物を調べてみるのも楽しめるかもしれません。</p>
           </div>
         </div>
-        <div class="flexBox">
-          <div class="circleGreen circleParent circleAppear">
-            <div class="ciecleText"><h1>贈品</h1></div>
-          </div>
+      <div class="flexBox">
+        <div class="circleGreen circleParent circleAppear">
+          <div class="ciecleText"><h1>贈品</h1></div>
+        </div>
 
-          <h3>友達から大切な人まで</h3>
-          <div class="textBox textBoxAppear">
-            <p>最近果物を食べましたか？</p>
-            <p>
-              お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。
-            </p>
-            <p>日常的に買う人でない限り、果物には少し特別感があるでしょう。</p>
-            <p>
-              そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。
-            </p>
-            <p>何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。</p>
-          </div>
+        <h3>友達から大切な人まで</h3>
+        <div class="textBox textBoxAppear">
+          <p>最近果物を食べましたか？</p>
+          <p>
+            お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。
+          </p>
+          <p>日常的に買う人でない限り、果物には少し特別感があるでしょう。</p>
+          <p>
+            そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。
+          </p>
+          <p>何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
     <!-- 果物紹介 -->
     <section class="fruitsIntroduce" id="fruitsIntroduce">
       <h2 class="centerText">果物紹介</h2>
@@ -208,35 +201,35 @@ unset($_SESSION['errors'], $_SESSION['form_data']);
             <tr>
                 <th>ご年齢</th>
                 <td>
-                    <select class="age" name="age" required>
-                        <?php
-                        $ages = ["20歳未満", "20〜29歳", "30〜39歳", "40〜49歳", "50〜59歳", "60〜69歳", "70歳以上"];
-                        foreach ($ages as $age) {
-                            echo "<option value='{$age}' {$selected}>{$age}</option>";
-                        }
-                        ?>
-                    </select>
-                    <?php if (isset($errorMessages['age'])): ?>
-                        <p class="error"><?= htmlspecialchars($errorMessages['age'], ENT_QUOTES) ?></p>
-                    <?php endif; ?>
+                  <select class="age" name="age" required>
+                    <?php
+                      $ages = ["20歳未満", "20〜29歳", "30〜39歳", "40〜49歳", "50〜59歳", "60〜69歳", "70歳以上"];
+                      foreach ($ages as $age) {
+                         echo "<option value='{$age}' {$selected}>{$age}</option>";
+                      }
+                    ?>
+                  </select>
+                  <?php if (isset($errorMessages['age'])): ?>
+                    <p class="error"><?= htmlspecialchars($errorMessages['age'], ENT_QUOTES) ?></p>
+                  <?php endif; ?>
                 </td>
             </tr>
             <tr>
                 <th>性別</th>
                 <td>
-                    <input type="radio" name="gender" required value="男性"  <?= (isset($formData['gender']) && $formData['gender'] === '男性') ? 'checked' : '' ?> />男性<br>
-                    <input type="radio" name="gender" required value="女性" <?= (isset($formData['gender']) && $formData['gender'] === '女性') ? 'checked' : '' ?> />女性
+                  <input type="radio" name="gender" required value="男性"  <?= (isset($formData['gender']) && $formData['gender'] === '男性') ? 'checked' : '' ?> />男性<br>
+                  <input type="radio" name="gender" required value="女性" <?= (isset($formData['gender']) && $formData['gender'] === '女性') ? 'checked' : '' ?> />女性
                     <?php if (isset($errorMessages['gender'])): ?>
-                        <p class="error"><?= htmlspecialchars($errorMessages['gender'], ENT_QUOTES) ?></p>
+                      <p class="error"><?= htmlspecialchars($errorMessages['gender'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
                 </td>
             </tr>
             <tr>
                 <th>お問い合わせ内容</th>
                 <td>
-                    <textarea name="contact" class="content" maxlength="1000" required><?= htmlspecialchars($formData['contact'] ?? '', ENT_QUOTES) ?></textarea>
+                  <textarea name="contact" class="content" maxlength="1000" required><?= htmlspecialchars($formData['contact'] ?? '', ENT_QUOTES) ?></textarea>
                     <?php if (isset($errorMessages['contact'])): ?>
-                        <p class="error"><?= htmlspecialchars($errorMessages['contact'], ENT_QUOTES) ?></p>
+                      <p class="error"><?= htmlspecialchars($errorMessages['contact'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
                 </td>
             </tr>
