@@ -16,7 +16,7 @@ table td {
   text-align: center;
 }
 
-span {
+.arrange {
   font-weight: bold;
   color: red;
 }
@@ -34,7 +34,7 @@ ul {
   padding-left: 0;
 }
 
-li.hover-sample:hover {
+.hover-sample:hover {
   color: red;
 }
 
@@ -43,7 +43,7 @@ li.hover-sample:hover {
   height: 500px;
   background-color: gray;
   margin: auto;
-  position: relative
+  position: relative;
 }
 
 .div_circle_left_top {
@@ -71,7 +71,7 @@ li.hover-sample:hover {
   right: 0px;
   top: 0px;
   border-radius: 50%;
-  background-color: lightgray:
+  background-color: lightgray;
 }
 
 .div_diamond_right_top {
@@ -81,7 +81,7 @@ li.hover-sample:hover {
   right: 14px;
   top: 114px;
   transform: rotate(45deg);
-  background-color:lightgray;
+  background-color: lightgray;
 }
 
 .div_circle_left_bottom {
@@ -91,7 +91,7 @@ li.hover-sample:hover {
   left: 0px;
   bottom: 0px;
   border-radius: 50%;
-  background-color: lightgray
+  background-color: lightgray;
 }
 
 .div_diamond_left_bottom {
@@ -111,7 +111,7 @@ li.hover-sample:hover {
   right: 0px;
   bottom: 0px;
   border-radius: 50%;
-  background-color: lightgray
+  background-color: lightgray;
 }
 
 .div_diamond_right_bottom {
@@ -121,7 +121,7 @@ li.hover-sample:hover {
   right: 114.3px;
   bottom: 14.3px;
   transform: rotate(45deg);
-  background-color: lightgray
+  background-color: lightgray;
 }
 
 .position {
@@ -141,4 +141,3 @@ li.hover-sample:hover {
   top: 240px;
   color: white;
 }
-
