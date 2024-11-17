@@ -1,0 +1,1 @@
+SELECT gender AS gend,count(gender) AS amount FROM students GROUP BY gender;

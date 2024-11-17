@@ -1,0 +1,1 @@
+SELECT grade,count(grade) AS amount FROM students GROUP BY grade;

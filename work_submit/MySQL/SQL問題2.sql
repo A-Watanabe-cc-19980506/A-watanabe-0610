@@ -1,0 +1,1 @@
+SELECT DISTINCT name AS name_list FROM students
