@@ -14,8 +14,8 @@ class FavoriteController extends Controller
     {
         $user_id = Auth::user()->id;
         $product_id = $request->product_id;
-        $already_liked = Favorite::where('user_id', $user_id)->where('product_id', $product_id)->first();
-        if (!$already_liked) {
+        $already_favorited = Favorite::where('user_id', $user_id)->where('product_id', $product_id)->first();
+        if (!$already_favorited) {
             $favorite = new Favorite;
             $favorite->product_id = $product_id;
             $favorite->user_id = $user_id;

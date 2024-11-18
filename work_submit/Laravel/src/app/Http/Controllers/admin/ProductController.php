@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\UpdateProductRequest;
 
 class ProductController extends Controller
 {
@@ -47,15 +48,17 @@ class ProductController extends Controller
   }
 
   // 商品データを更新し、一覧画面にリダイレクト
-  public function update(RegistProductRequest $request)
+  public function update(UpdateProductRequest $request)
   {
     $product = Product::find($request->id);
-    if ($product) {
-      $product->update([
-        "name" => $request->name,
-        "price" => $request->price,
-      ]);
+    if (is_null($product)) {
+      return redirect()->route('admin.product.list');
     }
+
+    $product->update([
+      "name" => $request->name,
+      "price" => $request->price,
+    ]);
     return redirect()->route('admin.product.list');
   }
 

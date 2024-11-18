@@ -1,9 +1,8 @@
 <html lang="ja">
   <head>
     <title>No Name</title>
-    <link rel="stylesheet" href="{{ asset('css/user/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/user/category_list.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('/css/user/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('/css/user/category_list.css') }}">
   </head>
   <body>
     <header class="main-header" style="height: 3rem;">
@@ -27,7 +26,7 @@
                 <a class="menu-link" href="{{ route('user.logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                   ログアウト
                 </a>
-                <form id="logout-form" action="{{ route('user.logout') }}" method="POST" style="display: none;">
+                <form id="logout-form" method="post" action="{{ route('user.logout') }}" style="display: none;">
                   @csrf
                 </form>
               </li>
@@ -46,7 +45,7 @@
         @else
           @foreach($products as $product)
             <div class="product_item">
-              <a class="product_link" href="{{ route('user.product.detail',[$product->id]) }}">
+              <a class="product_link" href="{{ route('user.product.detail', ['id' => $product->id]) }}">
                 <div class="product_detail">
                   <img class="product_img" src="{{ asset('/storage/product_image/'. $product->image_path) }}">
                 </div>

@@ -1,15 +1,14 @@
 <html lang="ja">
   <head>
     <title>商品一覧</title>
-    <link rel="stylesheet" href="{{ asset('./css/admin/admin_product.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('/css/admin/admin_product.css') }}">
   </head>
-  <body class="vsc-initialized" cz-shortcut-listen="true">
+  <body>
     <div>
       <table class="product_table">
         <tr>
           <th>商品id</th>
-          <th class="product_table_test">商品名</th>
+          <th>商品名</th>
           <th>カテゴリ</th>
           <th>価格</th>
           <th>詳細</th>
@@ -22,10 +21,10 @@
           <td>{{ $product->category }}</td>
           <td>{{ intval($product->price) }}</td>
           <td>
-            <a class="product_link" href="{{ route('admin.product.detail', [$product->id]) }}">詳細</a>
+            <a href="{{ route('admin.product.detail', ['id' => $product->id]) }}">詳細</a>
           </td>
           <td>
-            <a href="{{ route('admin.product.delete', $product->id) }}"
+            <a href="{{ route('admin.product.delete', ['id' => $product->id]) }}"
               class="delete_btn"
               onclick="(function(e) { 
                 e.preventDefault();
@@ -35,7 +34,7 @@
               })(event);">
               削除
             </a>
-            <form id="delete-form-{{ $product->id }}" action="{{ route('admin.product.delete', $product->id) }}" method="POST" style="display: none;">
+            <form id="delete-form-{{ $product->id }}" method="post" action="{{ route('admin.product.delete', ['id' => $product->id]) }}" style="display: none;">
               @csrf
             </form>
           </td>
@@ -43,6 +42,6 @@
         @endforeach
       </table>
     </div>
-    <a href="{{ url(route('admin.index')) }}">戻る</a>
+    <a href="{{ route('admin.index') }}">戻る</a>
   </body>
 </html>

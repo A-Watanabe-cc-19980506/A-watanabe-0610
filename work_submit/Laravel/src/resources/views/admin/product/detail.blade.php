@@ -2,15 +2,11 @@
   <head>
     <title>商品詳細</title>
     <link rel="stylesheet" href="{{ asset('/css/admin/admin_product.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{ route('admin.product.update') }}" enctype="multipart/form-data">
+      <form method="post" action="{{ route('admin.product.update', ['id' => $product->id]) }}" enctype="multipart/form-data">
         @csrf
-        <input type="hidden" name="id" value="{{ $product->id }}">
-        <input type="hidden" name="category_id" value="{{ $product->category_id }}">
-        <input type="hidden" name="image_path" value="{{ $product->image_path }}">
         <label class="input_label" for="name">商品名</label>
         <br>
         <input class="text_input_w100" type="text" name="name" value="{{ $product->name }}" maxlength="255" required>

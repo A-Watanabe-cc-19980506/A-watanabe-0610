@@ -1,8 +1,8 @@
 <html lang="ja">
   <head>
     <title>No Name</title>
-    <link rel="stylesheet" href="{{ asset('css/user/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/user/top.css') }}">
+    <link rel="stylesheet" href="{{ asset('/css/user/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('/css/user/top.css') }}">
   </head>
   <body>
     <header class="main-header">
@@ -26,7 +26,7 @@
                 <a class="menu-link" href="{{ route('user.logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                   ログアウト
                 </a>
-                <form id="logout-form" action="{{ route('user.logout') }}" method="POST" style="display: none;">
+                <form id="logout-form" method="post" action="{{ route('user.logout') }}" style="display: none;">
                   @csrf
                 </form>
               </li>
@@ -47,11 +47,11 @@
       </div>
     </header>
     <div class="contents">
-      <div class="" id="listTab">
+      <div id="listTab">
         <div class="list_area">
           @foreach($products as $product)
             <div class="product_item">
-              <a class="product_link" href="{{ route('user.product.detail',[$product->id]) }}">
+              <a class="product_link" href="{{ route('user.product.detail', ['id' => $product->id]) }}">
                 <div class="product_list_div">
                   <div class="product_detail">
                     <img class="product_img" src="{{ asset('/storage/product_image/'. $product->image_path)}}">
@@ -65,62 +65,48 @@
         </div>
       </div>
     </div>
-    <div class="favorite_area" id="favoriteTab">
+    <div id="favoriteTab">
       <!-- お気に入り -->
       <div id="favorite_area" class="favorite tab-contents-item">
         @guest
-        <p style="margin-top:0px; margin-bottom: 0px;">お気に入り機能はログインするとご利用できます。</p>
-        @elseif(Auth::check())
-        @if($favorites)
-        <div class="list_area">
-        @foreach($favorites as $favorite)
-        @if($favorite->product) <!-- お気に入りの商品が存在する場合のみ処理 -->
-          <div class="product_item">
-            <a class="product_link" href="{{ route('user.product.detail', [$favorite->product->id]) }}">
-              <div class="product_detail">
-                <img class="product_img" src="{{ asset('/storage/product_image/' . $favorite->product->image_path) }}" alt="{{ $favorite->product->image_path }}">
-              </div>
-              <span>{{ mb_strimwidth($favorite->product->name, 0, 10, '...') }}</span>
-              <span>&yen;{{ number_format($favorite->product->taxed_price) }}</span>
-            </a>
-          </div>
-        @endif
-        @endforeach
-        </div>
+          <p style="margin-top:0px; margin-bottom: 0px;">お気に入り機能はログインするとご利用できます。</p>
         @else
-        <p style="margin-top:0px; margin-bottom:0px;">お気に入り登録されている商品はありません。</p>
-        @endif
+          @if($favorites && $favorites->isNotEmpty())
+            <div class="list_area">
+              @foreach($favorites as $favorite)
+                @if($favorite->product) <!-- お気に入りの商品が存在する場合のみ処理 -->
+                  <div class="product_item">
+                    <a class="product_link" href="{{ route('user.product.detail', ['id' => $favorite->product->id]) }}">
+                      <div class="product_detail">
+                        <img class="product_img" src="{{ asset('/storage/product_image/' . $favorite->product->image_path) }}" alt="{{ $favorite->product->name }}">
+                      </div>
+                      <span>{{ mb_strimwidth($favorite->product->name, 0, 10, '...') }}</span>
+                      <span>&yen;{{ number_format($favorite->product->taxed_price) }}</span>
+                    </a>
+                  </div>
+                @endif
+              @endforeach
+            </div>
+          @else
+            <p style="margin-top:0px; margin-bottom:0px;">お気に入り登録されている商品はありません。</p>
+          @endif
         @endguest
       </div>
     </div>
-    <div class="category" id="categoryTab">
+    <div id="categoryTab">
       <!-- カテゴリ -->
       <div class="category">
         <div class="list_area">
-          <div class="product_item">
-            <a class="product_link" href="{{ route('user.product.category', ['category'=>1]) }}">
-              <div class="product_detail">
-                <img class="product_img" src="{{ asset('img/category/fashion.jpg')}}">
-              </div>
-              <span>ファッション</span>
-            </a>
-          </div>
-          <div class="product_item">
-            <a class="product_link" href="{{ route('user.product.category', ['category'=>2]) }}">
-              <div class="product_detail">
-                <img class="product_img" src="{{ asset('img/category/toys.jpg')}}">
-              </div>
-              <span>ホビー</span>
-            </a>
-          </div>
-          <div class="product_item">
-            <a class="product_link" href="{{ route('user.product.category', ['category'=>3]) }}">
-              <div class="product_detail">
-                <img class="product_img" src="{{ asset('img/category/books.jpg')}}">
-              </div>
-              <span>書籍</span>
-            </a>
-          </div>
+          @foreach($categories as $category)
+            <div class="product_item">
+              <a class="product_link" href="{{ route('user.product.category', ['category' => $category->id]) }}">
+                <div class="product_detail">
+                  <img class="product_img" src="{{ asset($category->category_img_path) }}">
+                </div>
+                <span>{{ $category->category }}</span>
+              </a>
+            </div>
+          @endforeach
         </div>
       </div>
     </div>

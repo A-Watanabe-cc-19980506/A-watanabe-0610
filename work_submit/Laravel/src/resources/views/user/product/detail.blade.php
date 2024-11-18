@@ -1,8 +1,8 @@
 <html lang="ja">
     <head>
         <title>{{ Str::limit($product->name) }}</title>
-        <link rel="stylesheet" href="{{ asset('css/user/header.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/user/product_detail.css') }}">
+        <link rel="stylesheet" href="{{ asset('/css/user/header.css') }}">
+        <link rel="stylesheet" href="{{ asset('/css/user/product_detail.css') }}">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
         <script src="{{ asset('/js/favorite.js') }}"></script>
@@ -30,7 +30,7 @@
                                 <a class="menu-link" href="{{ route('user.logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                     ログアウト
                                 </a>
-                                <form id="logout-form" action="{{ route('user.logout') }}" method="POST" style="display: none;">
+                                <form id="logout-form" method="post" action="{{ route('user.logout') }}" style="display: none;">
                                     @csrf
                                 </form>
                             </li>

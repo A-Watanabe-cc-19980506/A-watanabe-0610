@@ -2,12 +2,11 @@
   <head>
     <title>新規会員登録</title>
     <link rel="stylesheet" href="{{ asset('/css/registration/index.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div id="container">
       <p class="title">会員登録</p>
-      <form action="{{ route('user.registration.confirm') }}" method="POST" enctype="multipart/form-data">
+      <form method="post" action="{{ route('user.registration.confirm') }}" enctype="multipart/form-data">
         @csrf
         <div class="input-row">
           <div class="name-input-container">

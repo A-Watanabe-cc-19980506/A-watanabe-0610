@@ -28,7 +28,7 @@ Route::group(['middleware' => 'admin', 'prefix' => '/admin', 'as' => 'admin.'], 
     
     // お知らせ関連
     Route::get('/notification/add', 'admin\NotificationController@add')->name('notification.add');
-    Route::post('/notification/register', 'admin\NotificationController@register')->name('notification.register');
+    Route::post('/notification/store', 'admin\NotificationController@store')->name('notification.store');
     Route::get('/notification/list', 'admin\NotificationController@list')->name('notification.list');
     Route::get('/notification/detail/{id}', 'admin\NotificationController@showDetail')->name('notification.detail');
     Route::post('/notification/update', 'admin\NotificationController@update')->name('notification.update');

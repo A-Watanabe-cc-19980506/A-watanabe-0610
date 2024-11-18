@@ -1,8 +1,7 @@
 <html lang="ja">
     <head>
         <title>ログイン</title>
-        <link rel="stylesheet" href="{{ asset('css/user/login.css') }}">
-        <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+        <link rel="stylesheet" href="{{ asset('/css/user/login.css') }}">
     </head>
     <body>
         <div id="container">
@@ -11,7 +10,7 @@
                 @error('error')
                     <p class="error">{{ $message }}</p>
                 @enderror
-                <form method="POST" action="{{ route('user.login') }}">
+                <form method="post" action="{{ route('user.login') }}">
                     @csrf
                     <label class="text_label" for="email">メールアドレス</label>
                     <br>
@@ -33,7 +32,7 @@
             @else
                 @if( Auth::check())
                     <p class="title">ログアウト</p>
-                    <form id="logout-form" action="{{ route('user.logout') }}" method="POST">
+                    <form id="logout-form" method="post" action="{{ route('user.logout') }}" style="display: none;">
                         @csrf
                         <button class="submit_btn" type="submit">
                             ログアウト

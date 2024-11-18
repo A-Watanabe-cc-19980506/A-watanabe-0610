@@ -11,7 +11,8 @@ class ConfirmUserRequest extends FormRequest
      *
      * @return bool
      */
-    public function authorize(){
+    public function authorize()
+    {
         return true;
     }
 
@@ -20,7 +21,8 @@ class ConfirmUserRequest extends FormRequest
      *
      * @return array
      */
-    public function rules(){
+    public function rules()
+    {
         
         return [
             'last_name_kana' => 'required|max:30|regex:/\A[ァ-ヴー]+\z/u',
@@ -31,8 +33,8 @@ class ConfirmUserRequest extends FormRequest
             'password' => 'required|between:7,50',
         ];
     }
-
-    public function messages(){
+    public function messages()
+    {
         return [
             'last_name_kana.required' => 'セイは必ず入力してください。',
             'last_name_kana.max' => 'セイは30文字以内で入力してください。',

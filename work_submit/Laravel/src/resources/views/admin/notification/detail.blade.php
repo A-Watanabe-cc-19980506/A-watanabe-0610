@@ -2,19 +2,17 @@
   <head>
     <title>商品一覧</title>
     <link rel="stylesheet" href="{{ asset('/css/admin/admin_notification.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
-  <body class="vsc-initialized" cz-shortcut-listen="true">
+  <body>
     <div id="container">
-      <form method="post" action="{{ route('admin.notification.update') }}" enctype="multipart/form-data">
+      <form method="post" action="{{ route('admin.notification.update', ['id' => $notification->id]) }}" enctype="multipart/form-data">
         @csrf
-        <input type="hidden" name="id" value="{{ $notification->id }}">
         <label class="input_label" for="title">タイトル</label>
         <input class="text_input_w100" name="title" value="{{ $notification->title }}" maxlength="255" required>
         @error('title')
         <li class="error">{{ $message }}</li>
         @enderror
-        <label class="input_label" for="text">お知らせ内容</label>
+        <label class="input_label" for="text">お知らせ内ss容</label>
         <textarea class="notification_textarea" name="text" maxlength="255" required>{{ $notification->text }}</textarea>
         <br>
         @error('text')
@@ -34,7 +32,7 @@
         <input class="submit_btn" style="margin-top: 30px;" type="submit" value="更新">
       </form>
       <div class="back_btn">
-        <a href="{{ url(route('admin.notification.list')) }}">戻る</a>
+        <a href="{{ route('admin.notification.list') }}">戻る</a>
       </div>
     </div>
   </body>

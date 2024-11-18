@@ -2,12 +2,11 @@
   <head>
     <title>お知らせ追加</title>
     <link rel="stylesheet" href="{{ asset('/css/admin/admin_notification.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{ route('admin.notification.register') }}" enctype="multipart/form-data">
-        {{ csrf_field() }}
+      <form method="post" action="{{ route('admin.notification.store') }}" enctype="multipart/form-data">
+        @csrf
         <label class="input_label" for="title">タイトル</label>
         <br>
         <input class="text_input_w100" type="text" name="title" maxlength="255" required>

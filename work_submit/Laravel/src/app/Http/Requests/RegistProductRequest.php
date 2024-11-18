@@ -27,7 +27,7 @@ class RegistProductRequest extends FormRequest
         return [
             'category_id' => ['required', new CheckCategoryIdRule()],
             'name' => 'required|max:255',
-            'price' => 'required|min:1|max:9',
+            'price' => 'required|digits_between:1,9',
             'image_path' => 'required',
         ];
     }
@@ -40,8 +40,7 @@ class RegistProductRequest extends FormRequest
             'name.max' => '商品名は255文字以内で入力してください。',
 
             'price.required' => '価格は必ず入力してください。',
-            'price.min' => '価格は1桁から9桁の間で指定してください。',
-            'price.max' => '価格は1桁から9桁の間で指定してください。',
+            'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
             
             'image_path.required' => '商品画像は必ず入力してください。',
         ];

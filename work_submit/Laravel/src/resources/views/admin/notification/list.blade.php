@@ -2,7 +2,6 @@
   <head>
     <title>お知らせ一覧</title>
     <link rel="stylesheet" href="{{ asset('/css/admin/admin_notification.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div>
@@ -22,10 +21,10 @@
           <td>{{ date('Y/m/d', strtotime($notification->start_at)) }}</td>
           <td>{{ date('Y/m/d', strtotime($notification->end_at)) }}</td>
           <td>
-            <a href="{{ route('admin.notification.detail', ['id'=>$notification->id]) }}">詳細</a>
+            <a href="{{ route('admin.notification.detail', ['id' => $notification->id]) }}">詳細</a>
           </td>
           <td>
-            <a href="{{ route('admin.notification.delete', $notification->id) }}"
+            <a href="{{ route('admin.notification.delete', ['id' => $notification->id]) }}"
               class="delete_btn"
               onclick="(function(e) { 
                 e.preventDefault();
@@ -35,7 +34,7 @@
               })(event);">
               削除
             </a>
-            <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notification.delete', $notification->id) }}" method="POST" style="display: none;">
+            <form id="delete-form-{{ $notification->id }}" method="post" action="{{ route('admin.notification.delete', ['id' => $notification->id]) }}" style="display: none;">
               @csrf
             </form>
           </td>

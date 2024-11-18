@@ -1,7 +1,7 @@
 <html lang="ja">
   <head>
     <title>管理画面トップ</title>
-    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('/css/admin/admin.css') }}">
   </head>
   <body>
     <div id="container">

@@ -9,12 +9,14 @@ use Illuminate\Http\Request;
 class LoginController extends Controller
 {
     // ログインフォーム画面を表示
-    public function showLoginForm(){
+    public function showLoginForm()
+    {
         return view('login');
     }
 
     // 管理者ユーザー、一般ユーザーか判別をする。判別後は各指定された画面にリダイレクト
-    public function login(LoginRequest $request){
+    public function login(LoginRequest $request)
+    {
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
@@ -32,7 +34,8 @@ class LoginController extends Controller
     }
 
     // ログアウト処理を行い、一般ユーザー画面にリダイレクト
-    public function logout(Request $request){
+    public function logout(Request $request)
+    {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

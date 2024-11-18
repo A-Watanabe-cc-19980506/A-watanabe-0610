@@ -2,16 +2,15 @@
   <head>
     <title>商品追加</title>
     <link rel="stylesheet" href="{{ asset('/css/admin/admin_product.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div id="container">
       <form method="post" action="{{ route('admin.product.store') }}" enctype="multipart/form-data">
-        {{ csrf_field() }}
+        @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" required>
-        @foreach (\App\Models\Category::all() as $category)
+        @foreach ($categories as $category)
         <option value="{{ $category->id }}">{{ $category->category }}</option>
         @endforeach
         </select>
