@@ -1,1 +1,1 @@
-SELECT DISTINCT name AS name_list FROM students
+SELECT count(DISTINCT name) AS name_list FROM students;

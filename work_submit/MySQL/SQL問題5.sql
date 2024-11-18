@@ -1,1 +1,1 @@
-SELECT gender AS gend,count(gender) AS amount FROM students GROUP BY gender;
+SELECT gender AS grade_gend,count(gender) AS amount FROM students GROUP BY gender,grade;
