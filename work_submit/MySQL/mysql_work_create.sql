@@ -1,4 +1,4 @@
-CREATE TABLE contact_info(
+﻿CREATE TABLE contact_info(
     id INT AUTO_INCREMENT PRIMARY KEY,
     name CHAR(30) NOT NULL,
     age INT(1) NOT NULL,

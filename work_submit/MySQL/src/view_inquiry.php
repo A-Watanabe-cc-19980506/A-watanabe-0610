@@ -35,7 +35,11 @@ try {
     <link rel="stylesheet" href="./work.css">
 </head>
 <body>
-        <?php foreach ($inquiries as $inquiry): 
+        <?php 
+            //お問い合わせ内容に振る番号を定義
+            $counter = count($inquiries); 
+        
+            foreach ($inquiries as $inquiry): 
             //age,genderの番号を項目内容へ変換する
             $ageLabel = array (
                 "20歳未満" => 1,
@@ -53,8 +57,9 @@ try {
                 "女性" => 2
             );
             $selectedLabelGender = array_search($inquiry['gender'], $genderLabel);
+
         ?>
-            <p><?php echo "No.".htmlspecialchars($inquiry['id']); ?></p>
+            <p><?php echo "No.".$counter--; ?></p>
             <div style="display: flex; width: 100%;">
             <!--ご年齢-->
                 <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
