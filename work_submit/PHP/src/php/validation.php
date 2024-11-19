@@ -1,6 +1,6 @@
 <?php
   function validation($data) {
-    
+
     $errors = [];
 
     if (empty($_POST['user'])) {
@@ -21,5 +21,3 @@
     }
     return $errors;
   }
-
-?>

@@ -1,11 +1,7 @@
 <?php
   session_start();
-  
-  require 'validation.php';
 
   $errorMessages = $_SESSION['errors'];
-
-  $errors = validation($_POST);
 
   unset($_SESSION['errors'], $_SESSION['form_data']);
 ?>
@@ -217,8 +213,8 @@
             <tr>
                 <th>性別</th>
                 <td>
-                  <input type="radio" name="gender" required value="男性"  <?= (isset($formData['gender']) && $formData['gender'] === '男性') ? 'checked' : '' ?> />男性<br>
-                  <input type="radio" name="gender" required value="女性" <?= (isset($formData['gender']) && $formData['gender'] === '女性') ? 'checked' : '' ?> />女性
+                  <input type="radio" name="gender" required value="男性" />男性<br>
+                  <input type="radio" name="gender" required value="女性" />女性
                     <?php if (isset($errorMessages['gender'])): ?>
                       <p class="error"><?= htmlspecialchars($errorMessages['gender'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
