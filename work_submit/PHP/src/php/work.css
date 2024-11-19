@@ -1,0 +1,627 @@
+body{
+    font-family: serif;
+}
+
+/*Header*/
+#header{
+    width: 100%;
+    height: 10%;
+    top: 0;
+    position: fixed; /*常にトップに固定*/
+    background-color: #F0F8FF;
+    z-index: 10000; /*要素の重なりの優先順位*/  
+}
+:root{ /*カスタムプロパティ（css変数）*/
+    scroll-padding-top: 15.2%; /*スクロールしたときにN%ずらす=ページ内リンクの固定ヘッダー分のずれ解消*/
+}
+
+
+.header_name{
+    height: 100%; /*親要素(#haeder)の100％の高さ*/
+    display: flex; /*直下の要素を横並びにする*/
+    float: left; /*要素を左側に固定（要素同士を横並びにできる）*/
+    align-items: center; /*上下中央(justify-content: center; 左右中央)*/
+    p{
+        font-weight: bold;
+        font-size: 1.5vw; /*ウィンドウサイズの横幅に合わせて可動(vw:ViewportWidth)*/
+    }
+}
+
+.menu{
+    ul{
+        list-style: none;
+        display: flex; /*直下の要素を横並びにする（メニュー項目を横並び）*/
+        float: right;
+        height: 73px;
+        line-height: 80px;
+        margin: 0;
+    }
+    li{
+        display: inline; /*要素が平べったく横に並んでいく*/
+    }
+    li:nth-of-type(2){ /*:nth-of-type(n)でn番目を指定*/
+        margin: 0 30px; /*左右にマージンを追加*/
+    }
+    li:nth-of-type(3){
+        margin-right: 35px; /*右側にマージンを追加*/
+    }
+    a{ /*アンカー要素の装飾を消す操作*/
+        text-decoration: none; /*下線と押下後の赤字設定を消す*/
+        color: black; /*親要素の設定を継承=黒字に戻す*/
+        font-family: serif;
+        font-size: 1.1vw;
+    }
+}
+@media screen and (min-width: 401px){
+    #hamburger{
+        display: none;
+    }
+}
+
+
+/*TOP*/
+.top{
+    width: 100%;
+    height: 38vw;
+    
+    opacity: 80%; /*不透明度を設定する*/
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative; /*相対配置*/
+}
+@media screen and (max-width: 1024px) {
+    .top{
+        background-size: 100%;
+    }
+    
+}
+
+.top_text{
+    position: absolute; /*絶対配置*/
+    top: 50%;
+    left: 50%; /*親要素のrelativeに対して上から半分、左から半分*/
+    transform: translate(-50%, -50%); /*top,leftのみだと中心からズレるから50%戻す*/
+
+    animation-name: fade-in-top; /*アニメーション名の定義*/
+    animation-duration: 3s; /*アニメーションの効果時間指定*/
+    animation-fill-mode: forwards; /*アニメーション再生中・再生後のスタイル指定(forwards:元の状態に戻らずアニメーション最後の状態を維持*/
+
+    p{
+        font-weight: bold;
+        font-size: 6vw;
+        color: #ffff;
+    }
+}
+@keyframes fade-in-top{ /*アニメーションの開始から終了までの変化を指定*/
+    from{ /*0%でも可*/
+       opacity: 0;
+    }
+
+    to{ /*100%でも可*/
+       opacity: 1; /*開始時は完全に透明で終了時は完全に不透明である*/
+    }
+}
+
+/*MAIN*/
+.jump_title{
+    margin-top: 20px;
+
+    h2{
+        font-size: 24px;
+        text-align: center;
+    }
+}
+
+/*Main_Contents_1*/
+.contents_1{
+    width: 85%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    display: flex;
+    justify-content: space-between; /*flex内の要素を等間隔に並べる*/
+    margin: 99px auto 70.5px auto; /*上,右,下,左*/
+}
+@media screen and (max-width: 1025px) {
+    .contents_1{
+        flex-direction: column;
+        margin: 49px auto 70px auto;
+    }
+}
+
+.contents{ /*ボックス*/
+    position: relative;
+    width: 33%;
+    border: 3px solid #c0c0c0;
+    border-radius: 8%;
+    display: flex;
+    flex-direction: column; /*子要素を縦に並べる*/
+}
+.contents_beauty{
+    margin: 0 50px; /*両隣との間を空けたい*/
+}
+@media screen and (max-width: 1025px) {
+    .contents{
+        width: 100%;
+    }
+    .contents_beauty{
+        margin: 50px 0;
+    }
+}
+
+
+.title{
+    /*円の設定*/
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 19px auto;
+
+    /*文字の設定*/
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 100px; /*円の高さと合わせる*/
+
+    /*Animation*/
+    animation-name: fade-in-contents;
+    animation-fill-mode: forwards;
+}
+@keyframes fade-in-contents{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+.health_title{
+    background-color: #ff7f50;
+    animation-duration: 1.5s;
+}
+.beauty_title{
+    background-color: #e0c0c0;
+    animation-duration: 3s;
+}
+.gift_title{
+    background-color: #d5ead8;
+    animation-duration: 4.5s;
+}
+
+.subtitle{
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2.5px;
+}
+.main_textbox{
+    visibility: hidden;
+
+    width: 85%;
+    margin: 0 auto;
+
+    span{
+        font-weight: bold;
+    }
+}
+.display{
+    visibility: visible;
+
+    animation-name: fade-in-textbox;
+    animation-duration: 3.5s;
+
+}
+@keyframes fade-in-textbox{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+
+/*Main_Contents_2*/
+.contents_2{
+    width: 90%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    height: auto;
+    margin: -1.5px auto;
+}
+.contents_fruits{
+    width: 100%;
+    height: 75vh;
+    margin: -1.5px auto;
+    position: relative;
+}
+.fruits{
+    width: 100%;
+    height: 100%;    
+    display: flex;
+    position: absolute;
+}
+.fruits_orange{ /*オレンジを最前面に*/
+    z-index: 300;
+}
+.hidden{
+    display: none;
+}
+
+.img{
+    width: 50%;
+    height: 100%;
+    background-size: cover; /*背景をdiv内いっぱいに(縦横比は固定)*/
+    background-position: center;
+}
+.orange_img{
+    background-image: url(img/orange.jpg);
+}
+.grape_img{
+    background-image: url(img/grape.jpg);
+}
+.strawberry_img{
+    background-image: url(img/strawberry.jpg);
+}
+
+.boxes{
+    width: 50%;
+    height: 100%;
+    padding: 0 20px; /*これだけだとwidthまで広がる*/
+    box-sizing: border-box; /*widthを広げずにpaddingを設定*/
+
+    .fruits_title{
+        text-align: center;
+        font-weight: bold;
+        color: white;
+        font-size: 2.6vw;
+        margin: 20px 0 0 0;
+    }
+    .fruits_subtitle{
+        font-weight: bold;
+        color: white;
+        font-size: 1.6vw;
+        margin: 0;
+    }
+    .fruits_textbox{
+        margin: 16px 0 26px 0;
+    
+        p{
+            font-size: 1.3vw;
+            color: white;
+            margin: 0 0 10px 0;
+        }
+    }
+}
+.orange_box{
+    background-color: #ffa500;
+}
+.grape_box{
+    background-color: #ba55d3;
+}
+.strawberry_box{
+    background-color: #dc143c;
+}
+
+
+.buttons{
+    margin: 51.5px auto;
+    height: 20px;
+    text-align: center;
+    align-items: center;
+
+    .btn{
+        width: 20px;
+        height: 20px;
+        border-radius: 50%; /*円形にする*/
+        border: none; /*枠線を消す*/
+        margin: 0 2.45%;
+    }
+    .btn:hover{
+        transform: scale(2.0); /*ホバーしたら2.0倍拡大する*/
+    }
+    #button_orange{
+        background-color: #ffa500;
+    }
+    #button_grape{
+        background-color: #ba55d3;
+    }
+    #button_strawberry{
+        background-color: #dc143c;
+    }
+}
+
+/*INQUIRY*/
+.title_inquiry{
+    margin-top: 101.5px;
+
+    h2{
+        font-size: 24px;
+        text-align: center;
+    }
+}
+
+.inquiry_box{
+    width: 90%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    height: auto;
+    margin: -1.5px auto 32px auto;
+}
+form{
+    width: 100%;
+    height: auto;
+
+    background-color: white;
+}
+table{
+    width: 100%;
+    height: auto;
+    table-layout: fixed; /*列幅の固定(ここでは309列でwidth:100%を指定しているのでその値で固定)*/
+}
+tr{
+    width: 100%;
+    height: auto;
+}
+table, td{
+    border: 1.5px solid #c0c0c0; /*枠線の設定*/
+    border-collapse: collapse; /*枠線を1本にする*/
+}
+
+.tableheader{
+    width: 30.8%;
+    height: 80px;
+
+    /*文字の設定*/
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left; /*align:水平方向*/
+    vertical-align: top; /*vertical:垂直方向*/
+    font-weight: bold;
+
+    background-color: #d5ead8;
+}
+
+.data{
+    width: 70%;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left; /*align:水平方向*/
+    vertical-align: top; /*vertical:垂直方向*/
+    font-family: Arial;
+
+    .name, .age, .textarea{
+        width: 100%;
+        border: 1.5px solid #c0c0c0;
+    }
+    .name{
+        padding: 6px 0;
+    }
+    .age{
+        height: 30px;
+    }
+    .textarea{
+        line-height: 2em;
+        resize: none; /*右下の伸縮ボタンを消す*/
+    }
+    p{
+        font-size: 8px;
+    }
+}
+
+.push_text{
+    margin: 49.5px auto 30px auto;
+    text-align: center;
+}
+.send{
+    display: block;
+    margin: auto;
+    border: 1.5px solid #c0c0c0;
+}
+
+#footer{
+    height: 50px;
+    border-top: 1.5px solid #c0c0c0;
+
+    p{
+        text-align: center;
+        line-height: 25px;
+    }
+}
+
+
+
+/*モバイルサイズ*/
+@media screen and (max-width: 400px) {
+    /*デスクトップサイズのヘッダーを非表示*/
+    #header{
+        display: none;
+    }
+
+    /*ハンバーガーメニュー*/
+    #hamburger_icon{
+        display: block;
+        width: 25px;
+        height: 20px;
+        position: relative;
+        position: fixed;
+        float: left;
+        margin: 0;
+        padding: 0;
+        z-index: 480;
+    }
+    .line{
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        border-radius: 50px;
+        background-color: #555555;
+    }
+    .line_1{
+        top: 0%;
+    }
+    .line_2{
+        top: 40%;
+    }
+    .line_3{
+        top: 80%;
+    }
+
+    /*メニュー*/
+    .hamburger_menu{
+        position: fixed;
+        width: 100%;
+        height: 65px;
+        top: 0;
+        left: 0;
+
+        background-color: #ffffff;
+        z-index: 500;
+
+        /*アニメーション*/
+        transform: translateX(-100%);
+        transition: 0.3s;
+
+        ul{
+            list-style: none;
+            width: 100%;
+            height: 100%;
+            line-height: 65px;
+            margin: 0;
+            padding: 0;
+        }
+        li{
+            display: inline; /*要素が平べったく横に並んでいく*/
+        }
+        li:nth-of-type(1){
+            margin-left: 60px;
+        }
+        li:nth-of-type(2){
+            margin-left: 25.8px;
+            margin-right: 25.8px;
+        }
+        a{
+            text-decoration: none;
+            color: black;
+            font-family: serif;
+            font-size: 3vw;
+        }
+    }
+    .menu_active{
+        transform: translateX(0);
+    }
+    :root{
+        scroll-padding-top: 17.4%;
+    }
+
+    .mask{
+        display: none;
+
+        position: absolute;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        top: 0;
+        left: 0;
+
+        background-color: black;
+        opacity: 0.5;
+        z-index: 490;
+    }
+    .mask_active{
+        display: flex;
+    }
+
+    /*TOP*/
+    .top_text p{
+        font-size: 5.5vw;
+    }
+
+    /*Contents_1*/
+    .contents_1{
+        margin: 49px auto 29px auto;
+    }
+
+    .contents_beauty{
+        margin: 50.5px 0px;
+    }
+
+
+    /*Contents_2*/
+    .fruits_itro{
+        padding-top: 21.5px;
+    }
+
+    .contents_2{
+        width: 90%;
+        height: auto;
+        margin: -1.5px auto;
+    }
+    .contents_fruits{
+        width: 100%;
+        height: 75vh;
+        margin: -1.5px auto;
+        position: relative;
+    }
+    .fruits{
+        width: 100%;
+        height: 100%;
+        display: block; /*デスクトップサイズで指定したflex解除*/
+        position: absolute;
+    }
+    .fruits_orange{
+        z-index: 300;
+    }
+    .hidden{
+        display: none;
+    }
+    
+    .img{
+        width: 100%;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: 0 0; /*トリミング位置の調整*/
+
+        position: relative;
+    }
+    .orange_img{
+        background-image: url(img/orange.jpg);
+    }
+    .grape_img{
+        background-image: url(img/grape.jpg);
+    }
+    .strawberry_img{
+        background-image: url(img/strawberry.jpg);
+    }
+    
+    .boxes{
+        width: 100%;
+        height: 100%;
+        margin-top: -482px; /*画像の上に完全に重ねるためのマイナスマージン*/
+        padding: 0 20px; /*これだけだとwidthまで広がる*/
+        box-sizing: border-box; /*widthを広げずにpaddingを設定*/
+        position: absolute;
+
+        opacity: 100%;
+        background-color: transparent; /*背景色を解除*/
+    
+        .fruits_title{
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px #000000;
+            font-size: 8vw;
+            margin: 20px 0 0 0;
+        }
+        .fruits_subtitle{
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px #000000;
+            font-size: 4.9vw;
+            margin: 0;
+        }
+        .fruits_textbox{
+            margin: 16px 0 16px 0;
+        
+            p{
+                font-size: 4vw;
+                color: white;
+                text-shadow: 1px 1px 2px #000000;
+                margin: 0;
+            }
+        }
+    }
+    .buttons{
+        margin: 51px auto;
+    
+        .btn{
+            margin: 0 5.8%;
+        }
+    }
+}
