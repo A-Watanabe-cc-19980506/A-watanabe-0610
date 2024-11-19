@@ -73,7 +73,7 @@
         <div class="container">
             <div id="list_content" class="content">
                 <div class="triple_div_parent">
-                    @foreach ($product_list as $product)
+                    @foreach ($products as $product)
                         <div class="triple_div_child">
                             <a href="{{ route('user.product.detail',['id'=>$product->id]) }}" class="product_link">
                                 <div class="product_list_div">
@@ -93,7 +93,7 @@
             <div id="favorite_content" class="content">
                 @auth
                     <div class="triple_div_parent">
-                        @foreach ($favorite_list as $favorite)
+                        @foreach ($favorites as $favorite)
                             @if ($favorite->product)
                                 <div class="triple_div_child">
                                     <a href="{{ route('user.product.detail', ['id' => $favorite->product_id]) }}" class="product_link">
@@ -118,7 +118,7 @@
             </div>
             <div id="category_content" class="content">
                 <div class="triple_div_parent">
-                    @foreach ($category_list as $category)
+                    @foreach ($categorys as $category)
                         <div class="triple_div_child">
                             <a href="{{ route('user.category.detail',['id'=>$category->id]) }}" class="product_link">
                                 <div class="category_list_div">

@@ -21,9 +21,9 @@ class UserController extends Controller
         }
         $categories = Category::all();
         return view('user.top', [
-            'product_list' => $products, 
-            'favorite_list' => $favorites, 
-            'category_list' => $categories
+            'products' => $products, 
+            'favorites' => $favorites, 
+            'categorys' => $categories
         ]);
     }
 }
