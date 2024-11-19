@@ -188,7 +188,7 @@
             <tr>
                 <th>お名前</th>
                 <td>
-                    <input type="text" class="name" name="user" maxlength="30" required value="<?= htmlspecialchars($formData['user'] ?? '', ENT_QUOTES) ?>" />
+                    <input type="text" class="name" name="user" maxlength="30" required value="" />
                     <?php if (isset($errorMessages['user'])): ?>
                         <p class="error"><?= htmlspecialchars($errorMessages['user'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
@@ -223,7 +223,7 @@
             <tr>
                 <th>お問い合わせ内容</th>
                 <td>
-                  <textarea name="contact" class="content" maxlength="1000" required><?= htmlspecialchars($formData['contact'] ?? '', ENT_QUOTES) ?></textarea>
+                  <textarea name="contact" class="content" maxlength="1000" required></textarea>
                     <?php if (isset($errorMessages['contact'])): ?>
                       <p class="error"><?= htmlspecialchars($errorMessages['contact'], ENT_QUOTES) ?></p>
                     <?php endif; ?>
