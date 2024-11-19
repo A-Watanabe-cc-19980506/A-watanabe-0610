@@ -16,7 +16,8 @@ class RegisterController extends Controller
     public function confirm(RegisterRequest $request) 
     {
         $request->session()->put('form_data', $request->all());
-        return view('auth.confirm', ['validated' => $request->validated()]);
+        $validated = $request->validated();
+        return view('auth.confirm', compact('validated'));
     }
     
     public function complete(Request $request) 

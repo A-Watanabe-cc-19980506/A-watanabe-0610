@@ -20,9 +20,6 @@ class UserProductController extends Controller
                                     ->where('product_id', $product->id)
                                     ->exists();
         }
-        return view('user.product.detail', [
-            'product' => $product, 
-            'isFavorite' => $isFavorite
-        ]);
+        return view('user.product.detail', compact('product', 'isFavorite'));
     }
 }

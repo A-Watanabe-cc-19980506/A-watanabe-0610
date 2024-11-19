@@ -15,15 +15,11 @@ class UserController extends Controller
         $favorites = [];
         if (Auth::check()) {
             $favorites = Favorite::where('user_id', Auth::id())
-                                        ->with('product')
-                                        ->orderBy('product_id', 'asc')
-                                        ->get();
+                                    ->with('product')
+                                    ->orderBy('product_id', 'asc')
+                                    ->get();
         }
         $categories = Category::all();
-        return view('user.top', [
-            'products' => $products, 
-            'favorites' => $favorites, 
-            'categorys' => $categories
-        ]);
+        return view('user.top', compact('products', 'favorites', 'categories'));
     }
 }

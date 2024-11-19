@@ -118,7 +118,7 @@
             </div>
             <div id="category_content" class="content">
                 <div class="triple_div_parent">
-                    @foreach ($categorys as $category)
+                    @foreach ($categories as $category)
                         <div class="triple_div_child">
                             <a href="{{ route('user.category.detail',['id'=>$category->id]) }}" class="product_link">
                                 <div class="category_list_div">

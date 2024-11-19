@@ -12,19 +12,15 @@ class UserNotificationController extends Controller
     public function list()
     {
         $notifications = Notification::where('start_at', '<=', Carbon::today())
-                                            ->where('end_at', '>=', Carbon::today())
-                                            ->get();
-        return view('user.notification.list', [
-            'notifications' => $notifications
-        ]);
+                                        ->where('end_at', '>=', Carbon::today())
+                                        ->get();
+        return view('user.notification.list', compact('notifications'));
     }
 
     public function detail($notificationId)
     {
         $notification = Notification::find($notificationId);
         
-        return view('user.notification.detail', [
-            'notification' => $notification
-        ]);
+        return view('user.notification.detail', compact('notification'));
     }
 }

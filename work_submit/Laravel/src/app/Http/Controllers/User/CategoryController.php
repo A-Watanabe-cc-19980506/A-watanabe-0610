@@ -9,10 +9,8 @@ use App\Models\Category;
 class CategoryController extends Controller
 {
     public function detail($categoryId)
-    {
-        $category = Category::with('products')->find($categoryId);
-        return view('user.category.detail', [
-            'category' => $category
-        ]);
-    }
+        {
+            $category = Category::with('products')->find($categoryId);
+            return view('user.category.detail', compact('category'));
+        }
 }
