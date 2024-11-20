@@ -17,5 +17,3 @@ window.onpageshow = function(event) {
         });
     }
 };
-
-

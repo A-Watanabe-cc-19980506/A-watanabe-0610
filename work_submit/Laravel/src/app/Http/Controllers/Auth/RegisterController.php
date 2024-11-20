@@ -8,17 +8,20 @@ use Illuminate\Support\Facades\Hash;
 
 class RegisterController extends Controller
 {
-    public function register()
-    {
-        return view('auth.register');
-    }
+    public function register(Request $request)
+{
+    return view('auth.register');
+}
 
-    public function confirm(RegisterRequest $request) 
-    {
-        $request->session()->put('form_data', $request->all());
-        $validated = $request->validated();
-        return view('auth.confirm', compact('validated'));
-    }
+
+public function confirm(RegisterRequest $request)
+{
+    $request->session()->put('form_data', $request->all());
+    $validated = $request->validated();
+    $request->session()->forget('errors');
+    return view('auth.confirm', compact('validated'));
+}
+
     
     public function complete(Request $request) 
     {
