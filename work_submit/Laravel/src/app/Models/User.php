@@ -30,28 +30,4 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-
-    public function favorites()
-    {
-        return $this->belongsToMany('App\Models\Product', 'favorites', 'user_id', 'product_id')->withTimestamps();
-    }
-
-    public function hasFavorited($productId)
-    {
-        return $this->favorites()->where('product_id', $productId)->exists();
-    }
-
-    public function addFavorite($productId)
-    {
-        if (!$this->hasFavorited($productId)) {
-            $this->favorites()->attach($productId);
-        }
-    }
-
-    public function removeFavorite($productId)
-    {
-        if ($this->hasFavorited($productId)) {
-            $this->favorites()->detach($productId);
-        }
-    }
 }

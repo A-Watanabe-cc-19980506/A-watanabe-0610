@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\user;
+namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -13,6 +13,7 @@ class UserNotificationController extends Controller
     {
         $notifications = Notification::where('start_at', '<=', Carbon::today())
                                         ->where('end_at', '>=', Carbon::today())
+                                        ->orderBy('start_at', 'desc')
                                         ->get();
         return view('user.notification.list', compact('notifications'));
     }
