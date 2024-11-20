@@ -2,8 +2,8 @@
 session_start();
 //form_checkでエラーが出た場合に$_SESSION['errors']の値を$errorsに入れる
 $errors = $_SESSION['errors'] ?? [];
-// セッションを破棄
-session_destroy();
+// エラーをクリア
+unset($_SESSION['errors']);
 
 //年齢選択肢の配列を定義
 $ageOption = [
@@ -205,12 +205,13 @@ $ageOption = [
             <div class="form_item">
               <strong class="form_item_text">お名前</strong>
             </div>
+            <!-- 名前入力フィールドにセッションデータを反映 -->
             <div class="form_content">
-              <input class="form_input" type="text" name="name" required maxlength="30">
+              <input class="form_input" type="text" name="name" required maxlength="30" value="<?php echo isset($_SESSION['name']) ? htmlspecialchars($_SESSION['name']) : ''; ?>">
               <p class="error_message">
                 <?php
                 //nameのエラーメッセージ表示
-                echo $errors['name'];
+                echo $errors['name'] ?? '';
                 ?>
               </p>
             </div>
@@ -222,16 +223,18 @@ $ageOption = [
             <div class="form_content">
               <select class="form_select" type="option" name="age" required>
                 <?php
-                //選択肢をループ
-                foreach ($ageOption as $value => $label) {
-                  echo '<option value="' . $value . '">' . $label . '</option>';
+                foreach ($ageOption as $value => $label)
+                // 選択状態をセッションデータに基づいて設定 
+                {
+                  $selected = (isset($_SESSION['age']) && $_SESSION['age'] == $value) ? 'selected' : '';
+                  echo '<option value="' . $value . '" ' . $selected . '>' . $label . '</option>';
                 }
                 ?>
               </select>
               <p class="error_message">
                 <?php
                 //ageのエラーメッセージ表示
-                echo $errors['age'];
+                echo $errors['age'] ?? ''; 
                 ?>
               </p>
             </div>
@@ -241,14 +244,15 @@ $ageOption = [
               <strong class="form_item_text">性別</strong>
             </div>
             <div class="form_content">
-              <input class="radio" id="radio1" type="radio" name="gender" value="1" checked required />
+              <!-- 性別ラジオボタンにセッションデータを反映 -->
+              <input class="radio" id="radio1" type="radio" name="gender" value="1" <?php echo (isset($_SESSION['gender']) && $_SESSION['gender'] === '1') ? 'checked' : 'checked'; ?> required />
               <label class="form_radio" for="radio1">男性</label><br>
-              <input class="radio" id="radio2" type="radio" name="gender" value="2" required />
+              <input class="radio" id="radio2" type="radio" name="gender" value="2" <?php echo (isset($_SESSION['gender']) && $_SESSION['gender'] === '2') ? 'checked' : ''; ?> required />
               <label class="form_radio" for="radio2">女性</label><br>
               <p class=error_message>
                 <?php
                 //genderのエラーメッセージ表示
-                echo htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8');
+                echo $errors['gender'] ?? ''; 
                 ?>
             </div>
           </div>
@@ -257,12 +261,12 @@ $ageOption = [
               <strong class="form_item_text">お問い合わせ内容</strong>
             </div>
             <div class="form_content">
-              <textarea class="form_textarea" name="contact" required maxlength="1000"></textarea>
+              <!-- お問い合わせ内容にセッションデータを反映 -->
+              <textarea class="form_textarea" name="contact" required maxlength="1000"><?php echo htmlspecialchars($_SESSION['contact'], ENT_QUOTES, 'UTF-8'); ?></textarea>
               <p class="error_message">
                 <?php
                 //contactのエラーメッセージ表示
-                echo $errors['contact'];
-                ?>
+                echo $errors['contact'] ?? ''; ?>
               </p>
             </div>
           </div>
@@ -271,11 +275,12 @@ $ageOption = [
               <strong class="form_item_text">ご要望</strong>
             </div>
             <div class="form_content">
-              <textarea class="form_textarea" name="request" maxlength="1000"></textarea>
+              <!-- ご要望にセッションデータを反映 -->
+              <textarea class="form_textarea" name="request" maxlength="1000"><?php echo htmlspecialchars($_SESSION['request'], ENT_QUOTES, 'UTF-8'); ?></textarea>
               <p class="error_message">
                 <?php
                 //requestのエラーメッセージ表示
-                echo $errors['request'];
+                echo $errors['request'] ?? ''; 
                 ?>
               </p>
             </div>
@@ -283,7 +288,9 @@ $ageOption = [
         </div>
         <!-- 問い合わせ内容公開するチェックボックス -->
         <div class="form_checkbox">
-          <input id="open_checkbox" type="checkbox" name="open" value="1" />
+          <!-- チェックボックスにセッションデータを反映 -->
+          <input id="open_checkbox" type="checkbox" name="open" value="1" 
+          <?php echo (isset($_SESSION['open']) && $_SESSION['open'] === '1') ? 'checked' : ''; ?> />
           <label for="open_checkbox">問い合わせ内容を公開する</label><br>
         </div>
 

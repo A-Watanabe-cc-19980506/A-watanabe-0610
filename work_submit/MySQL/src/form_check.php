@@ -40,6 +40,16 @@ if (count($errors) > 0) {
     exit();
 }
 
+// バリデーション成功時にセッションデータをクリア
+if (count($errors) === 0) {
+    unset($_SESSION['name']);
+    unset($_SESSION['age']);
+    unset($_SESSION['gender']);
+    unset($_SESSION['contact']);
+    unset($_SESSION['request']);
+    unset($_SESSION['open']);
+}
+
 // エラーがない場合、ここから処理を続ける
 
 $_SESSION['name'] = $_POST['name'];
@@ -63,7 +73,7 @@ $_SESSION['request'] = $_POST['request'];
     <main>
         <!--お問い合わせフォーム-->
         <div class="form_box">
-            <form id="form_contents">
+            <div id="form_contents">
                 <div class="table_line">
                     <div class="form_info">
                         <div class="form_title"><strong>お名前</strong></div>
@@ -141,7 +151,7 @@ $_SESSION['request'] = $_POST['request'];
                     <?php endif; ?>
                 </div>
                 <p class="guide_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-            </form>
+            </div>
             <div class="send_button">
                 <!-- 送信ボタン -->
                 <form action="finish.php" method="post">
