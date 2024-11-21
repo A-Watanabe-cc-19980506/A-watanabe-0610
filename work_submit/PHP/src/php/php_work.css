@@ -2,7 +2,7 @@ html {
     scroll-padding-top: 72px;
 }
 
-.inquiry__answer{
+.inquiry_answer{
     width: 100%;
     margin: auto;
 }
@@ -87,9 +87,8 @@ html {
 .thanks_coment{
     height:1px;
     padding-top: 40px;
-    margin-top: 70px;
+    margin-top: -20px;
     padding-bottom: 35px;
     text-align: center;
-    font-family: Serif;
-    font-size: 2.0vw;
+    font-family: serif;
 }

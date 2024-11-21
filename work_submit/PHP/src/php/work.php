@@ -1,4 +1,5 @@
-<?php session_start();
+<?php 
+    session_start();
     $errors = $_SESSION['errors'] ?? [];
     session_destroy(); 
 ?>
@@ -183,7 +184,7 @@
                         <strong class="contact_item">お名前</strong>
                     </div>
                     <div class="contact_body">
-                        <input class="from_input" type="text" name="name"<?php echo ($name); ?> required maxlength="30" >
+                        <input class="from_input" type="text" name="name" required maxlength="30" >
                         <span style="color: red;"><?php echo $errors['name_err']; ?>
                     </div>
                 </div>
@@ -193,7 +194,7 @@
                         <strong class="contact_item">ご年齢</strong>
                     </div>
                     <div class="contact_body">
-                        <select class="form_select" name="age" <?php echo ($age); ?> required>
+                        <select class="form_select" name="age" required>
                             <?php
                                 $age = [
                                         '20歳未満',
@@ -207,8 +208,8 @@
                                 foreach($age as $key => $value){
                                     $age_deta.='<option value="' . $key . '">' . $value . '</option>';
                                 }
+                                echo $age_deta;
                             ?>
-                            <?php echo $age_deta; ?>
                         </select>
                         <span style="color: red;"><?php echo $errors['age_err']; ?>
                     </div>
@@ -220,7 +221,7 @@
                     </div>
                     <div class="contact_body">
                         <div>
-                            <label class="contact_sex"><input type="radio" value="男性" name="gender" <?php echo ($gender); ?> required>男性</label>
+                            <label class="contact_sex"><input type="radio" value="男性" name="gender" required>男性</label>
                         </div>
                         <div>
                             <label class="contact_sex"><input type="radio" value="女性" name="gender">女性</label>
@@ -234,7 +235,7 @@
                         <strong class="contact_item">お問い合わせ内容</strong>
                     </div>
                     <div class="contact_body">
-                        <textarea name="inquery" class="form_textarea" <?php echo ($inquery); ?> required maxlength="1000" ></textarea>
+                        <textarea name="inquery" class="form_textarea" required maxlength="1000" ></textarea>
                         <span style="color: red;"><?php echo $errors['inquery_err']; ?>
                     </div>
                     

@@ -1,7 +1,7 @@
 <?php
 session_start();
-// post意外だと入力画面に戻す
-if($_SERVER["REQUEST_METHOD"] == "POST"){
+// post以外だと入力画面に戻す
+if($_SERVER["REQUEST_METHOD"] === "POST"){
     $name = $_POST["name"];
     $age = $_POST["age"];
     $gender = $_POST["gender"];

@@ -29,9 +29,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     header('Location: work.php');
     exit();
 }
-?>
-
-<?php
 //配列番号にてデータ取得。
 $age = $_POST['age'];
 $agelist = [
@@ -62,8 +59,7 @@ $agelist = [
                                 <strong class="contact_item">お名前</strong>
                             </div>
                             <div class="contact_body">
-                            <input type="hidden" >
-                            <p class=answer> <?php echo $_POST["name"];?></p>
+                                <p class=answer> <?php echo $_POST["name"];?></p>
                             </div>
                         </div>
                         <!-- ご年齢 -->
@@ -72,10 +68,7 @@ $agelist = [
                                 <strong class="contact_item">ご年齢</strong>
                             </div>
                             <div class="contact_body">
-                                <p class="answer">
-                                <?php
-                                echo $agelist[$age];
-                                ?>
+                                <p class="answer"> <?php echo $agelist[$age];?></p>
                             </div>
                         </div>
                         <!-- 性別 -->
@@ -84,7 +77,7 @@ $agelist = [
                                 <strong class="contact_item">性別</strong>
                             </div>
                             <div class="contact_body">
-                                <label class="contact_sex"><input type="hidden"></label>
+                                <label class="contact_sex"></label>
                                 <p class="answer"><?php echo $_POST["gender"];?></p>
                             </div>
                         </div>
@@ -94,7 +87,6 @@ $agelist = [
                                 <strong class="contact_item">お問い合わせ内容</strong>
                             </div>
                             <div class="contact_body">
-                                <input type="hidden">
                                 <p class="answer"><?php echo $_POST["inquery"];?></p>
                             </div>
                         </div>
