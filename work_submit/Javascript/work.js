@@ -87,7 +87,6 @@ document.addEventListener("DOMContentLoaded", function () {
         navContents.style.transform = "translateX(0%)";
         navClose.style.display = "block";
         navClose.style.opacity = "0.5";
-        document.body.style.overflow = "hidden"; 
     });
 
     navClose.addEventListener("click", closeNav);
@@ -97,4 +96,5 @@ document.addEventListener("DOMContentLoaded", function () {
     links.forEach(function (link) {
         link.addEventListener('click', closeNav);
     });
+
 });
