@@ -14,8 +14,6 @@ function fib_sum($n) {
     }
     return array_sum($fib);
 }
-
 // 最初の100個のフィボナッチ数列の合計を計算して表示
 $result = fib_sum(100);
 echo $result;
-?>

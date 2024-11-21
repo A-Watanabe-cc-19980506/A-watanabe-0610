@@ -21,4 +21,3 @@
       echo '名前は'.$value['name'].'です。年齢は'.$value['age'].'歳です。';
       echo '<br>'; 
     };
-?>

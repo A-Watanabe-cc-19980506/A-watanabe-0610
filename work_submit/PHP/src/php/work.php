@@ -207,8 +207,8 @@
                                 ];
                                 foreach($age as $key => $value){
                                     $age_deta.='<option value="' . $key . '">' . $value . '</option>';
-                                }
-                                echo $age_deta;
+                                    echo $age_deta;
+                                }       
                             ?>
                         </select>
                         <span style="color: red;"><?php echo $errors['age_err']; ?>
