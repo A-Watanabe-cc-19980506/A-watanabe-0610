@@ -246,13 +246,13 @@ $ageOption = [
             </div>
             <div class="form_content">
               <!-- 性別ラジオボタンにセッションデータを反映 -->
-              <input class="radio" id="radio1" type="radio" name="gender" value="1" <?php echo (isset($_SESSION['gender']) && $_SESSION['gender'] === '1') ? 'checked' : 'checked'; ?> required />
+              <input class="radio" id="radio1" type="radio" name="gender" value="1" <?php echo (isset($_SESSION['gender']) && $_SESSION['gender'] === '1') ? 'checked' : ''; ?> required />
               <label class="form_radio" for="radio1">男性</label><br>
               <input class="radio" id="radio2" type="radio" name="gender" value="2" <?php echo (isset($_SESSION['gender']) && $_SESSION['gender'] === '2') ? 'checked' : ''; ?> required />
               <label class="form_radio" for="radio2">女性</label><br>
               <p class=error_message>
                 <?php
-                //genderのエラーメッセージ表示
+                // genderのエラーメッセージ表示
                 echo $errors['gender'] ?? '';
                 ?>
             </div>
