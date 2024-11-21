@@ -12,7 +12,7 @@ if ($_SESSION) {
     // 作成したDB接続用のファイルを読み込んで使用する
     require 'database.php';
 
-    
+
     // レコードの新規登録
     // 登録するデータを用意
     $name = $_SESSION['name'];
@@ -24,9 +24,9 @@ if ($_SESSION) {
 
     // ステートメントの準備　レコード新規追加
     $stmt = $pdo->prepare("INSERT INTO contact_info (
-        name, age, gender,question,display_flg,request
+        name, age, gender, question, display_flg, request
         ) VALUES (
-        :name, :age, :gender,:question,:display_flg,:request
+        :name, :age, :gender, :question, :display_flg, :request
         )");
 
     // 登録するデータをセット（パラメーターのバインド）

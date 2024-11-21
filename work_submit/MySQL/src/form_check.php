@@ -1,5 +1,17 @@
 <?php
 session_start();
+
+// 年齢選択肢の配列を定義
+$ageOption = [
+    0 => '20歳未満',
+    1 => '20~29歳',
+    2 => '30~39歳',
+    3 => '40~49歳',
+    4 => '50~59歳',
+    5 => '60~69歳',
+    6 => '70歳以上'
+];
+
 // バリデーション
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ./work.php');
@@ -40,24 +52,16 @@ if (count($errors) > 0) {
     exit();
 }
 
-// バリデーション成功時にセッションデータをクリア
-if (count($errors) === 0) {
-    unset($_SESSION['name']);
-    unset($_SESSION['age']);
-    unset($_SESSION['gender']);
-    unset($_SESSION['contact']);
-    unset($_SESSION['request']);
-    unset($_SESSION['open']);
-}
-
 // エラーがない場合、ここから処理を続ける
-
-$_SESSION['name'] = $_POST['name'];
-$_SESSION['age'] = $_POST['age'];
-$_SESSION['gender'] = $_POST['gender'];
-$_SESSION['contact'] = $_POST['contact'];
-$_SESSION['open'] = $_POST['open'];
-$_SESSION['request'] = $_POST['request'];
+if (count($errors) === 0) {
+    // セッションデータを設定
+    $_SESSION['name'] = $_POST['name'];
+    $_SESSION['age'] = $_POST['age'];
+    $_SESSION['gender'] = $_POST['gender'];
+    $_SESSION['contact'] = $_POST['contact'];
+    $_SESSION['open'] = $_POST['open'];
+    $_SESSION['request'] = $_POST['request'];
+}
 
 ?>
 <!DOCTYPE html>
@@ -92,15 +96,7 @@ $_SESSION['request'] = $_POST['request'];
                     <div class="form_entry">
                         <?php
                         // 年齢の表示
-                        $ageOption = [
-                            0 => '20歳未満',
-                            1 => '20~29歳',
-                            2 => '30~39歳',
-                            3 => '40~49歳',
-                            4 => '50~59歳',
-                            5 => '60~69歳',
-                            6 => '70歳以上'
-                        ];
+
                         echo $ageOption[$_SESSION['age']];
                         ?>
                     </div>
@@ -158,7 +154,8 @@ $_SESSION['request'] = $_POST['request'];
                     <input class="form_sendbutton" type="submit" value="送信">
                 </form>
                 <!-- 戻るボタン -->
-                <input class="form_sendbutton" type="button" onclick="history.back()" value="戻る">
+                <form action="work.php#section3" method="get">
+                    <input class="form_sendbutton" type="submit" value="戻る">
                 </form>
             </div>
         </div>

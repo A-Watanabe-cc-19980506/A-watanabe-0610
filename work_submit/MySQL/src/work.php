@@ -2,8 +2,9 @@
 session_start();
 //form_checkでエラーが出た場合に$_SESSION['errors']の値を$errorsに入れる
 $errors = $_SESSION['errors'] ?? [];
-// エラーをクリア
-unset($_SESSION['errors']);
+
+// セッションを破棄
+session_destroy();
 
 //年齢選択肢の配列を定義
 $ageOption = [
@@ -234,7 +235,7 @@ $ageOption = [
               <p class="error_message">
                 <?php
                 //ageのエラーメッセージ表示
-                echo $errors['age'] ?? ''; 
+                echo $errors['age'] ?? '';
                 ?>
               </p>
             </div>
@@ -252,7 +253,7 @@ $ageOption = [
               <p class=error_message>
                 <?php
                 //genderのエラーメッセージ表示
-                echo $errors['gender'] ?? ''; 
+                echo $errors['gender'] ?? '';
                 ?>
             </div>
           </div>
@@ -280,7 +281,7 @@ $ageOption = [
               <p class="error_message">
                 <?php
                 //requestのエラーメッセージ表示
-                echo $errors['request'] ?? ''; 
+                echo $errors['request'] ?? '';
                 ?>
               </p>
             </div>
@@ -289,8 +290,8 @@ $ageOption = [
         <!-- 問い合わせ内容公開するチェックボックス -->
         <div class="form_checkbox">
           <!-- チェックボックスにセッションデータを反映 -->
-          <input id="open_checkbox" type="checkbox" name="open" value="1" 
-          <?php echo (isset($_SESSION['open']) && $_SESSION['open'] === '1') ? 'checked' : ''; ?> />
+          <input id="open_checkbox" type="checkbox" name="open" value="1"
+            <?php echo (isset($_SESSION['open']) && $_SESSION['open'] === '1') ? 'checked' : ''; ?> />
           <label for="open_checkbox">問い合わせ内容を公開する</label><br>
         </div>
 

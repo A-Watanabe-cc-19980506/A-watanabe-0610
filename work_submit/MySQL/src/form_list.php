@@ -24,7 +24,6 @@ $ageOption = [
 <body>
     <main>
         <?php
-        $count = 1;
         // データを取得
         $sql = "SELECT id, age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
         // pdoにSQL文を渡す
@@ -34,8 +33,9 @@ $ageOption = [
         // データの総数を取得
         $totalRecords = $stmt->rowCount();
         // データベースから取得した各レコードに対してループ処理を行う
-        while ($record = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            // 各レコードの処理は下記
+        while ($record = $stmt->fetch(PDO::FETCH_ASSOC)):
+            // データベースから取得した年齢を変数に代入
+            $age = $record['age'];
         ?>
 
             <!-- 取得したデータの表示 -->
@@ -51,7 +51,6 @@ $ageOption = [
                     <div class="answer list_data">
                         <p>
                             <?php
-                            $age = $record['age'];
                             echo $ageOption[$age];
                             ?>
                         </p>
@@ -76,15 +75,17 @@ $ageOption = [
                 <div class="list_topic question">
                     <div class="category_list topic_question"><strong>質問</strong></div>
                     <div class="answer list_question">
-                        <p class="question_text"><?php
-                                                    echo htmlspecialchars($record['question'], ENT_QUOTES, 'UTF-8');
-                                                    ?></p>
+                        <p class="question_text">
+                            <?php
+                            echo htmlspecialchars($record['question'], ENT_QUOTES, 'UTF-8');
+                            ?>
+                        </p>
                     </div>
                 </div>
             </div>
+
         <?php
-        // 各レコードの処理ここまで
-        }
+        endwhile;
         ?>
         <!-- メインページに戻る -->
         <div class="back">
