@@ -4,10 +4,34 @@ window.addEventListener('load', function () {
     const element = document.querySelector('.top_text');
 
     element.classList.add('visible');
+
+    const titleCircle = document.querySelector('.title_circle');
+    titleCircle.classList.add('log_after1');
+
+    const contents = document.querySelectorAll('.title_log');
+    contents.forEach(function (content, index) {
+        let className = '';
+        switch (index) {
+            case 0:
+                className = 'log_health';
+                break;
+            case 1: 
+                className = 'log_beauty';
+                break;
+            case 2:
+                className = 'log_present';
+                break;
+        }
+        content.classList.add(className);
+    });
+
+    const titleCircle2 = document.querySelectorAll('.title_circle')[1];
+    const titleCircle3 = document.querySelectorAll('.title_circle')[2];
+    titleCircle2.classList.add('log_after2');
+    titleCircle3.classList.add('log_after3');
+
 });
 
-let isScrolling = false; // 値が変更されるのでletを使用
-const textContents = document.querySelectorAll('.text_contents'); // 値が変更されないのでconstを使用
 
 const options = {  
     root: null, 
@@ -36,35 +60,28 @@ document.querySelectorAll('.text_contents').forEach((element) => {
 
 
 
-// windowがロードされた時の処理
-window.addEventListener('load', function () {
+document.querySelector('.select_1').addEventListener('click', function () {
 
-    const titleCircle = document.querySelector('.title_circle');
-    titleCircle.classList.add('log_after1');
-
-    const contents = document.querySelectorAll('.title_log');
-    contents.forEach(function (content, index) {
-        let className = '';
-        switch (index) {
-            case 0:
-                className = 'log_health';
-                break;
-            case 1: 
-                className = 'log_beauty';
-                break;
-            case 2:
-                className = 'log_present';
-                break;
-        }
-        content.classList.add(className);
+    document.querySelectorAll('.slide_gallery').forEach(slide => {
+        slide.classList.remove('active');
     });
 
-    const titleCircle2 = document.querySelectorAll('.title_circle')[1];
-    const titleCircle3 = document.querySelectorAll('.title_circle')[2];
-    titleCircle2.classList.add('log_after2');
-    titleCircle3.classList.add('log_after3');
+    document.querySelector('.slide_gallery:nth-child(1)').classList.add('active');
 });
 
+document.querySelector('.select_2').addEventListener('click', function () {
+    document.querySelectorAll('.slide_gallery').forEach(slide => {
+        slide.classList.remove('active');
+    });
+    document.querySelector('.slide_gallery:nth-child(2)').classList.add('active');
+});
+
+document.querySelector('.select_3').addEventListener('click', function () {
+    document.querySelectorAll('.slide_gallery').forEach(slide => {
+        slide.classList.remove('active');
+    });
+    document.querySelector('.slide_gallery:nth-child(3)').classList.add('active');
+});
 
 
 // ハンバーガーメニューの開閉の処理
