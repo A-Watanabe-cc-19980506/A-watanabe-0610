@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\Hash;
 class RegisterController extends Controller
 {
     public function register(Request $request)
-{
-    return view('auth.register');
-}
+    {
+        return view('auth.register');
+    }
 
     public function confirm(RegisterRequest $request)
     {
