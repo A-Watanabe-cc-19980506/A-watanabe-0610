@@ -184,7 +184,7 @@
                     </div>
                     <div class="contact_body">
                         <input class="from_input" type="text" name="name"<?php echo ($name); ?> required maxlength="30" >
-                        <span style="color: red;"><?php echo $errors['name_err'] ; ?>
+                        <span style="color: red;"><?php echo $errors['name_err']; ?>
                     </div>
                 </div>
                 <!-- ご年齢 -->
@@ -210,7 +210,7 @@
                             ?>
                             <?php echo $age_deta; ?>
                         </select>
-                        <span style="color: red;"><?php echo $errors['age_err'] ; ?>
+                        <span style="color: red;"><?php echo $errors['age_err']; ?>
                     </div>
                 </div>
                 <!-- 性別 -->
@@ -225,7 +225,7 @@
                         <div>
                             <label class="contact_sex"><input type="radio" value="女性" name="gender">女性</label>
                         </div>
-                        <span style="color: red;"><?php echo $errors['gender_err'] ; ?>
+                        <span style="color: red;"><?php echo $errors['gender_err']; ?>
                     </div>
                 </div>
                 <!-- 問い合わせ内容 -->
@@ -234,8 +234,8 @@
                         <strong class="contact_item">お問い合わせ内容</strong>
                     </div>
                     <div class="contact_body">
-                        <textarea name="inquery" class="form_textarea" <?php echo ($inquery); ?>required maxlength="1000" ></textarea>
-                        <span style="color: red;"><?php echo $errors['inquery_err'] ; ?>
+                        <textarea name="inquery" class="form_textarea" <?php echo ($inquery); ?> required maxlength="1000" ></textarea>
+                        <span style="color: red;"><?php echo $errors['inquery_err']; ?>
                     </div>
                     
                 </div>

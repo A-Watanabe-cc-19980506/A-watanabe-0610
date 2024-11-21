@@ -51,7 +51,7 @@ foreach ($info as $value) {
       $result = '良';
     } elseif ($score >= 30) {
       $result = '可';
-    } else {
+    } elseif ($score < 30) {
       $result = '不可';
     }
     
@@ -67,7 +67,7 @@ foreach ($info as $value) {
     echo '不可が' . $count . 'つあるので、落第です。<br><br>';
   } 
   
-  if ($totalPoint <= 200) {
+  if ($count <= 1 && $totalPoint < 200) {
     echo "合計点数が" . $totalPoint . "点なので、落第です。<br><br>";
   }
 }

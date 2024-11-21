@@ -30,6 +30,21 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     exit();
 }
 ?>
+
+<?php
+//配列番号にてデータ取得。
+$age = $_POST['age'];
+$agelist = [
+    0 => '20歳未満',
+    1 => '20~29歳',
+    2 => '30~39歳',
+    3 => '40~49歳',
+    4 => '50~59歳',
+    5 => '60~69歳',
+    6 => '70歳以上'
+];
+?>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -57,20 +72,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                                 <strong class="contact_item">ご年齢</strong>
                             </div>
                             <div class="contact_body">
-                                <p class=answer>
-                                <!-- <?php var_dump($_POST["age"])?> -->
+                                <p class="answer">
                                 <?php
-                                //配列番号にてデータ取得。
-                                $age = $_POST['age'];
-                                $agelist = [
-                                    0 => '20歳未満',
-                                    1 => '20~29歳',
-                                    2 => '30~39歳',
-                                    3 => '40~49歳',
-                                    4 => '50~59歳',
-                                    5 => '60~69歳',
-                                    6 => '70歳以上'
-                                ];
                                 echo $agelist[$age];
                                 ?>
                             </div>
@@ -82,7 +85,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                             </div>
                             <div class="contact_body">
                                 <label class="contact_sex"><input type="hidden"></label>
-                                <p class=answer><?php echo $_POST["gender"];?></p>
+                                <p class="answer"><?php echo $_POST["gender"];?></p>
                             </div>
                         </div>
                         <!-- 問い合わせ内容 -->
@@ -92,7 +95,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                             </div>
                             <div class="contact_body">
                                 <input type="hidden">
-                                <p class=answer><?php echo $_POST["inquery"];?></p>
+                                <p class="answer"><?php echo $_POST["inquery"];?></p>
                             </div>
                         </div>
                 </div>

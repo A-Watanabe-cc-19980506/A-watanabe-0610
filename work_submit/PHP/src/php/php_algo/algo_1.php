@@ -20,24 +20,24 @@ echo $sum."<br>";
 
 <?php
 $list2 = array(1,100,101,301);
-$sum = 0;
+$sum_arr = 0;
 $i = 0;
 
 while ($i < count($list2)) {
-    $sum += $list2[$i];
+    $sum_arr += $list2[$i];
     $i++;
 }
 
-echo $sum."<br>";
+echo $sum_arr."<br>";
 ?>
 
 <?php
 $list3 = array(2000,2010,2030,2040);
-$sum = 0;
+$sum_answer = 0;
 
 foreach ($list3 as $value) {
-    $sum += $value;
+    $sum_answer += $value;
 }
 
-echo $sum."<br>";
+echo $sum_answer."<br>";
 ?>
