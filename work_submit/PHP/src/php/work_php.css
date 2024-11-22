@@ -7,47 +7,47 @@ body{
     width: 100%;
     height: 10%;
     top: 0;
-    position: fixed; /*常にトップに固定*/
+    position: fixed;
     background-color: #F0F8FF;
-    z-index: 10000; /*要素の重なりの優先順位*/  
+    z-index: 10000;
 }
-:root{ /*カスタムプロパティ（css変数）*/
-    scroll-padding-top: 15.2%; /*スクロールしたときにN%ずらす=ページ内リンクの固定ヘッダー分のずれ解消*/
+:root{
+    scroll-padding-top: 15.2%;
 }
 
 
 .header_name{
-    height: 100%; /*親要素(#haeder)の100％の高さ*/
-    display: flex; /*直下の要素を横並びにする*/
-    float: left; /*要素を左側に固定（要素同士を横並びにできる）*/
-    align-items: center; /*上下中央(justify-content: center; 左右中央)*/
+    height: 100%;
+    display: flex;
+    float: left;
+    align-items: center;
     p{
         font-weight: bold;
-        font-size: 1.5vw; /*ウィンドウサイズの横幅に合わせて可動(vw:ViewportWidth)*/
+        font-size: 1.5vw;
     }
 }
 
 .menu{
     ul{
         list-style: none;
-        display: flex; /*直下の要素を横並びにする（メニュー項目を横並び）*/
+        display: flex;
         float: right;
         height: 73px;
         line-height: 80px;
         margin: 0;
     }
     li{
-        display: inline; /*要素が平べったく横に並んでいく*/
+        display: inline;
     }
-    li:nth-of-type(2){ /*:nth-of-type(n)でn番目を指定*/
-        margin: 0 30px; /*左右にマージンを追加*/
+    li:nth-of-type(2){
+        margin: 0 30px;
     }
     li:nth-of-type(3){
-        margin-right: 35px; /*右側にマージンを追加*/
+        margin-right: 35px;
     }
-    a{ /*アンカー要素の装飾を消す操作*/
-        text-decoration: none; /*下線と押下後の赤字設定を消す*/
-        color: black; /*親要素の設定を継承=黒字に戻す*/
+    a{
+        text-decoration: none;
+        color: black;
         font-family: serif;
         font-size: 1.1vw;
     }
@@ -64,11 +64,11 @@ body{
     width: 100%;
     height: 38vw;
     
-    opacity: 80%; /*不透明度を設定する*/
+    opacity: 80%;
     background-image: url(img/main.jpg);
     background-position: center;
     background-repeat: no-repeat;
-    position: relative; /*相対配置*/
+    position: relative;
 }
 @media screen and (max-width: 1024px) {
     .top{
@@ -78,14 +78,14 @@ body{
 }
 
 .top_text{
-    position: absolute; /*絶対配置*/
+    position: absolute;
     top: 50%;
-    left: 50%; /*親要素のrelativeに対して上から半分、左から半分*/
-    transform: translate(-50%, -50%); /*top,leftのみだと中心からズレるから50%戻す*/
+    left: 50%;
+    transform: translate(-50%, -50%);
 
-    animation-name: fade-in-top; /*アニメーション名の定義*/
-    animation-duration: 3s; /*アニメーションの効果時間指定*/
-    animation-fill-mode: forwards; /*アニメーション再生中・再生後のスタイル指定(forwards:元の状態に戻らずアニメーション最後の状態を維持*/
+    animation-name: fade-in-top;
+    animation-duration: 3s;
+    animation-fill-mode: forwards;
 
     p{
         font-weight: bold;
@@ -93,13 +93,13 @@ body{
         color: #ffff;
     }
 }
-@keyframes fade-in-top{ /*アニメーションの開始から終了までの変化を指定*/
-    from{ /*0%でも可*/
+@keyframes fade-in-top{
+    from{
        opacity: 0;
     }
 
-    to{ /*100%でも可*/
-       opacity: 1; /*開始時は完全に透明で終了時は完全に不透明である*/
+    to{
+       opacity: 1;
     }
 }
 
@@ -115,10 +115,10 @@ body{
 
 /*Main_Contents_1*/
 .contents_1{
-    width: 85%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    width: 85%;
     display: flex;
-    justify-content: space-between; /*flex内の要素を等間隔に並べる*/
-    margin: 99px auto 70.5px auto; /*上,右,下,左*/
+    justify-content: space-between;
+    margin: 99px auto 70.5px auto;
 }
 @media screen and (max-width: 1025px) {
     .contents_1{
@@ -133,10 +133,10 @@ body{
     border: 3px solid #c0c0c0;
     border-radius: 8%;
     display: flex;
-    flex-direction: column; /*子要素を縦に並べる*/
+    flex-direction: column;
 }
 .contents_beauty{
-    margin: 0 50px; /*両隣との間を空けたい*/
+    margin: 0 50px;
 }
 @media screen and (max-width: 1025px) {
     .contents{
@@ -159,7 +159,7 @@ body{
     font-size: 24px;
     font-weight: bold;
     text-align: center;
-    line-height: 100px; /*円の高さと合わせる*/
+    line-height: 100px;
 
     /*Animation*/
     animation-name: fade-in-contents;
@@ -211,7 +211,7 @@ body{
 
 /*Main_Contents_2*/
 .contents_2{
-    width: 90%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    width: 90%;
     height: auto;
     margin: -1.5px auto;
 }
@@ -227,7 +227,7 @@ body{
     display: flex;
     position: absolute;
 }
-.fruits_orange{ /*オレンジを最前面に*/
+.fruits_orange{
     z-index: 300;
 }
 .hidden{
@@ -237,7 +237,7 @@ body{
 .img{
     width: 50%;
     height: 100%;
-    background-size: cover; /*背景をdiv内いっぱいに(縦横比は固定)*/
+    background-size: cover;
     background-position: center;
 }
 .orange_img{
@@ -253,8 +253,8 @@ body{
 .boxes{
     width: 50%;
     height: 100%;
-    padding: 0 20px; /*これだけだとwidthまで広がる*/
-    box-sizing: border-box; /*widthを広げずにpaddingを設定*/
+    padding: 0 20px;
+    box-sizing: border-box;
 
     .fruits_title{
         text-align: center;
@@ -299,12 +299,12 @@ body{
     .btn{
         width: 20px;
         height: 20px;
-        border-radius: 50%; /*円形にする*/
-        border: none; /*枠線を消す*/
+        border-radius: 50%;
+        border: none;
         margin: 0 2.45%;
     }
     .btn:hover{
-        transform: scale(2.0); /*ホバーしたら2.0倍拡大する*/
+        transform: scale(2.0);
     }
     #button_orange{
         background-color: #ffa500;
@@ -328,7 +328,7 @@ body{
 }
 
 .inquiry_box{
-    width: 90%; /*余白(に見える)をウィンドウサイズに合わせて可動にする*/
+    width: 90%;
     height: auto;
     margin: -1.5px auto 32px auto;
 }
@@ -341,15 +341,15 @@ form{
 table{
     width: 100%;
     height: auto;
-    table-layout: fixed; /*列幅の固定(ここでは309列でwidth:100%を指定しているのでその値で固定)*/
+    table-layout: fixed;
 }
 tr{
     width: 100%;
     height: auto;
 }
 table, td{
-    border: 1.5px solid #c0c0c0; /*枠線の設定*/
-    border-collapse: collapse; /*枠線を1本にする*/
+    border: 1.5px solid #c0c0c0;
+    border-collapse: collapse;
 }
 
 .tableheader{
@@ -359,8 +359,8 @@ table, td{
     /*文字の設定*/
     padding: 10px;
     box-sizing: border-box;
-    text-align: left; /*align:水平方向*/
-    vertical-align: top; /*vertical:垂直方向*/
+    text-align: left;
+    vertical-align: top;
     font-weight: bold;
 
     background-color: #d5ead8;
@@ -370,8 +370,8 @@ table, td{
     width: 70%;
     padding: 10px;
     box-sizing: border-box;
-    text-align: left; /*align:水平方向*/
-    vertical-align: top; /*vertical:垂直方向*/
+    text-align: left;
+    vertical-align: top;
     font-family: Arial;
 
     .name, .age, .textarea{
@@ -386,7 +386,7 @@ table, td{
     }
     .textarea{
         line-height: 2em;
-        resize: none; /*右下の伸縮ボタンを消す*/
+        resize: none;
     }
     p{
         font-size: 8px;
@@ -397,8 +397,12 @@ table, td{
     margin: 49.5px auto 30px auto;
     text-align: center;
 }
-.send{
-    display: block;
+.button_area{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.submit{
     margin: auto;
     border: 1.5px solid #c0c0c0;
 }
@@ -412,6 +416,20 @@ table, td{
         line-height: 25px;
     }
 }
+
+
+/*PHP用追記*/
+.error_massage{
+    margin: 0;
+    color: red;
+    font-size: 15px !important;
+}
+
+
+
+
+
+
 
 
 
@@ -475,7 +493,7 @@ table, td{
             padding: 0;
         }
         li{
-            display: inline; /*要素が平べったく横に並んでいく*/
+            display: inline;
         }
         li:nth-of-type(1){
             margin-left: 60px;
@@ -552,7 +570,7 @@ table, td{
     .fruits{
         width: 100%;
         height: 100%;
-        display: block; /*デスクトップサイズで指定したflex解除*/
+        display: block;
         position: absolute;
     }
     .fruits_orange{
@@ -566,7 +584,7 @@ table, td{
         width: 100%;
         height: 100%;
         background-repeat: no-repeat;
-        background-position: 0 0; /*トリミング位置の調整*/
+        background-position: 0 0;
 
         position: relative;
     }
@@ -583,13 +601,13 @@ table, td{
     .boxes{
         width: 100%;
         height: 100%;
-        margin-top: -482px; /*画像の上に完全に重ねるためのマイナスマージン*/
-        padding: 0 20px; /*これだけだとwidthまで広がる*/
-        box-sizing: border-box; /*widthを広げずにpaddingを設定*/
+        margin-top: -482px;
+        padding: 0 20px;
+        box-sizing: border-box;
         position: absolute;
 
         opacity: 100%;
-        background-color: transparent; /*背景色を解除*/
+        background-color: transparent;
     
         .fruits_title{
             text-align: center;
