@@ -23,20 +23,20 @@ let strawberry_screen = document.querySelector("#strawberry_screen");
 
 orange_btn.onclick = () => {
     orange_screen.classList.remove("hidden");
-    grape_screen.classList.add ("hidden");
-    strawberry_screen.classList.add ("hidden");
+    grape_screen.classList.add("hidden");
+    strawberry_screen.classList.add("hidden");
 };
 
 grape_btn.onclick = () => {
     orange_screen.classList.add("hidden");
-    grape_screen.classList.remove ("hidden");
-    strawberry_screen.classList.add ("hidden");
+    grape_screen.classList.remove("hidden");
+    strawberry_screen.classList.add("hidden");
 };
 
 strawberry_btn.onclick = () => {
     orange_screen.classList.add("hidden");
-    grape_screen.classList.add ("hidden");
-    strawberry_screen.classList.remove ("hidden");
+    grape_screen.classList.add("hidden");
+    strawberry_screen.classList.remove("hidden");
 };
 
 //ハンバーガーメニュー 
