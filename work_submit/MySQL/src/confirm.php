@@ -17,9 +17,10 @@
   }
   $age_data[0] = '20歳未満';
   for ($i = 3; $i < 8; $i++) {
-    $age_data[$i-2] = ($i-1).'0歳以上~'.$i.'0歳';
+    $age_data[$i-2] = ($i-1).'0~'.($i-1).'9歳';
   }
   $age_data[6] = '70歳以上';
+
   
   $_SESSION['flash'] = [];
   //「お名前」「性別」「問い合わせ」が空の時にエラーメッセージを表示する
@@ -117,11 +118,11 @@
       </table>
       <div class="display_flg">
         <?php
-          if(isset($_POST['display_flg'])){
+          if($_POST['display_flg'] == 1){
             $color = 'red';
             $_POST['display_flg'] = '問い合わせを公開する';
           } else {
-            $display_flg = 1;
+            $display_flg = 0;
             $_POST['display_flg'] = '問い合わせを公開しない';
           }
         ?>

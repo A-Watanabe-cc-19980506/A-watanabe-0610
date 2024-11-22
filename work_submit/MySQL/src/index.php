@@ -9,7 +9,7 @@
   }
   $age_data[0] = '20歳未満';
   for ($i = 3; $i < 8; $i++) {
-    $age_data[$i-2] = ($i-1).'0歳以上~'.$i.'0歳';
+    $age_data[$i-2] = ($i-1).'0~'.($i-1).'9歳';
   }
   $age_data[6] = '70歳以上';
 
@@ -265,7 +265,7 @@
                     </table>
                     <div class="display_flg">
                         <label for="display_flg">
-                            <input type="checkbox" id="display_flg" name="display_flg" value=0 checked />問い合わせ内容を公開する
+                            <input type="checkbox" id="display_flg" name="display_flg" value=1/>問い合わせ内容を公開する
                         </label>
                     </div>
                     <div class="contact-check">上記の内容でお間違いなければ、送信ボタンを押してください。</div>

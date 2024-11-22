@@ -11,7 +11,7 @@ $age_data[6] = '70歳以上';
 
 require "dbc.php";
 
-$sql = 'SELECT * FROM contact_info WHERE display_flg = 0 ORDER BY  id DESC';
+$sql = 'SELECT ROW_NUMBER () OVER(ORDER BY question ASC) AS number,age,gender,question FROM contact_info WHERE display_flg = 1 ORDER BY number DESC;';
 $stmt = $dbh->query($sql);
 $result = $stmt->fetchAll(PDO::FETCH_ASSOC)
 
@@ -25,7 +25,7 @@ $result = $stmt->fetchAll(PDO::FETCH_ASSOC)
     </head>
     <body class="box">
         <?php foreach($result as $column):?>
-            <div class="index_number">No.<?php echo $column['id']?></div>
+            <div class="index_number">No.<?php echo $column['number']?></div>
             <table class="request_list"  cellpadding="0" cellspacing="0">
                 <tr>
                     <th class="request_head">年齢</th>
