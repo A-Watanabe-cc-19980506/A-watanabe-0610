@@ -14,10 +14,10 @@
 							<label class="text-label" for="last_name_kana">セイ</label><br>
 							<input class="text-area" type="text" value="{{ $registration_data['last_name_kana'] }}" name="last_name_kana" readonly>
 						</div>
-						<div class="div_w_5"></div>
+					<div class="div_w_5"></div>
 					</div>
 					<div class="name-input-container">
-						<div class="div_w_5"></div>
+					<div class="div_w_5"></div>
 						<div class="div_w_95">
 							<label class="text-label" for="first_name_kana">メイ</label><br>
 							<input class="text-area" type="text" value="{{ $registration_data['first_name_kana'] }}" name="first_name_kana" readonly>
@@ -30,10 +30,10 @@
 							<label class="text-label" for="last_name_kanji">姓</label><br>
 							<input class="text-area" type="text" value="{{ $registration_data['last_name_kanji'] }}" name="last_name_kanji" readonly>
 						</div>
-						<div class="div_w_5"></div>
+					<div class="div_w_5"></div>
 					</div>
 					<div class="name-input-container">
-						<div class="div_w_5"></div>
+					<div class="div_w_5"></div>
 						<div class="div_w_95">
 							<label class="text-label" for="first_name_kanji">名</label><br>
 							<input class="text-area" type="text" value="{{ $registration_data['first_name_kanji'] }}" name="first_name_kanji" readonly>
@@ -45,8 +45,7 @@
 				<br>
 				<input class="submit-button" type="submit" value="登録">
 				<input type="hidden" value="{{ $registration_data['password'] }}" name="password" required>
-				<div class="back-btn">
-				</div>
+				<div class="back-btn"></div>
 			</form>
 			<form method="GET" action="{{ route('user.registration.index') }}">
 				@csrf

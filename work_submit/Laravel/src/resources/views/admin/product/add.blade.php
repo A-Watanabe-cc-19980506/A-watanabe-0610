@@ -10,9 +10,9 @@
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" required>
-        @foreach ($categories as $category)
-        <option value="{{ $category->id }}">{{ $category->category }}</option>
-        @endforeach
+          @foreach ($categories as $category)
+            <option value="{{ $category->id }}">{{ $category->category }}</option>
+          @endforeach
         </select>
         @error('category_id')
           <li class="error">{{ $message }}</li>
