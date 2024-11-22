@@ -1,0 +1,18 @@
+html {
+    font-family: Serif;
+}
+
+.responce {
+    font-size: 1.5em;
+    height: 1px;
+    padding-top: 40px;
+    margin-top: 50px;
+    padding-bottom: 35px;
+    text-align: center;
+}
+
+.back {
+    font-size: 16px;
+    font-weight: lighter;
+    font-family: Hiragino Kaku Gothic ProN;
+}
