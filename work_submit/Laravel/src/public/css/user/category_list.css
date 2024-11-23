@@ -1,0 +1,43 @@
+.content{
+    padding-top: 50px;
+}
+
+.category_center{
+    text-align: center;
+}
+
+.product_img{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+.product_link{
+    text-decoration: none;
+    color: black;
+}
+
+.product_link:hover{
+    opacity: 0.8;
+}
+
+.list_area{
+    width: 90%;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 auto;
+}
+
+.product_item{
+    width: 30%;
+    height: 300px;
+    margin: 0 10px;
+}
+
+.product_detail{
+    height: 80%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #f5f5f5;
+}
