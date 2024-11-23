@@ -1,11 +1,11 @@
 <?php 
 $age_data = [];
 for ($i = 0;$i < 7;$i++){
-    $age_data[] = $i;
+  $age_data[] = $i;
 }
 $age_data[0] = '20歳未満';
 for ($i = 3; $i < 8; $i++) {
-$age_data[$i-2] = ($i-1).'0歳以上~'.$i.'0歳';
+  $age_data[$i-2] = ($i-1).'0~'.($i-1).'9歳';
 }
 $age_data[6] = '70歳以上';
 
