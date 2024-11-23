@@ -5,9 +5,10 @@
 }
 .request_head {
     padding: 0.8em;
-    width: 0.7em;
+    width: 3%;
+    height: 5.3em;
     font-family: serif;
-    font-size: 1.63vw;
+    font-size: 1.3vw;
     text-align: left;
     vertical-align: top;
     background-color: #D5EAD8;
@@ -15,27 +16,46 @@
 }
 .request_body {
     padding: 0.8em;
-    width: 2.4em;
-    height:10vw;
-    font-size: 1.63vw;
+    width: 6%;
+    height: 5.3em;
+    font-size: 1.3vw;
     border: solid 0.09em silver;
 }
 .content {
     margin-top: 1rem;
     margin-bottom: 1rem;
-    max-width: 74%;
     border: solid 0.09em silver;
-    font-size: 1.63vw;
-    padding: 0.8em;
+    font-size: 1.3vw;
+    padding-top: 1.3em;
+    padding-bottom: 1.3em;
+    padding-left: 0.8em;
+    padding-right: 0.8em;
 }
 .start {
-    font-size: 1.63vw;
+    font-size: 1.5vw;
     text-align: center;
     margin-top: 5vw;
     margin-bottom: 5vw;
 }
 .index_number {
-    font-size: 1.5vw;
+    font-size: 1.3vw;
     margin-top: 1em;
     margin-bottom: 1em;
+}
+@media screen and (min-width: 980px) {
+    .request_body,
+    .request_head,
+    .content {
+        font-size: 13px;
+    }
+}
+@media screen and (max-width: 250px) {
+    .request_list {
+        overflow: hidden;
+    }
+    .request_body,
+    .request_head,
+    .content {
+       font-size: 4px;
+    }
 }
