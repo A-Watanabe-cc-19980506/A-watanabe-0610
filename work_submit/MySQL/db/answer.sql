@@ -20,9 +20,12 @@ GROUP BY grade;
 -- 問4
 -- 全生徒のうち、女性と男性が何人ずつかを表示してください。
 -- 表示されるカラム名は「gend」、「amount」とします。
-SELECT gender as gend,COUNT(*) AS amount 
-FROM students 
+SELECT CASE gender
+WHEN 0 THEN '女性' WHEN 1 THEN '男性' END AS gend,
+COUNT(*) AS amount
+FROM students
 GROUP BY gender;
+
 
 -- 問5
 -- 全生徒のうち、学年ごとに女性と男性が何人ずつかを表示してください。
@@ -34,12 +37,17 @@ GROUP BY grade, gender;
 -- 問6
 -- 生徒ごとに各教科の合計点数を表示してください。
 -- 表示されるカラム名は「student_id」、「name」、「sum_all」とします。
-SELECT students.id AS student_id, students.name, 
-SUM(scores.score) AS sum_all 
-FROM students
-INNER JOIN scores 
-ON students.id = scores.student_id 
-GROUP BY students.id;
+SELECT CASE
+WHEN grade = 1 && gender = 0 THEN '1年女性'
+WHEN grade = 1 && gender = 1 THEN '1年男性'
+WHEN grade = 2 && gender = 0 THEN '2年女性'
+WHEN grade = 2 && gender = 1 THEN '2年男性'
+WHEN grade = 3 && gender = 0 THEN '3年女性'
+WHEN grade = 3 && gender = 1 THEN '3年男性'
+END AS grade_gend,
+COUNT(gender) AS amount
+FROM students 
+GROUP BY grade_gend;
 
 -- 問7
 -- 生徒ごとに理系教科、文系教科、全教科それぞれの合計点数を分けて表示してください。

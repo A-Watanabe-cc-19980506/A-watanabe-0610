@@ -35,7 +35,8 @@ $age_list = [
                     <ul class="nav_ul">
                         <li class="nav_item"><a href="#subtitle_link">果物のある生活</a></li>
                         <li class="nav_item"><a href="#info_link">果物紹介</a></li>
-                        <li class="nav_item"><a href=question_list.php>お問い合わせ</a></li>
+                        <li class="nav_item"><a href="#form_link">お問い合わせ</a></li>
+                        <li class="nav_item"><a href=question_list.php>お問い合わせ一覧</a></li>
                     </ul>
                 </div>
             </nav>
