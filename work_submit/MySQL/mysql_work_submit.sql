@@ -15,14 +15,22 @@ GROUP BY grade;
 
 -- 問題4
 SELECT
-    gender AS gend,
+    CASE 
+        WHEN gender = 0 THEN '女性'
+        WHEN gender = 1 THEN '男性'
+    END AS gender,
     count(*) AS amount
 FROM students
 GROUP BY gender;
 
 -- 問題5
 SELECT
-    concat(grade, '_', gender) as grade_gend,
+    concat(grade, '_',
+        CASE 
+            WHEN gender = 0 THEN '女性'
+            WHEN gender = 1 THEN '男性'
+        END
+    ) AS grade_gend,
     count(*) AS amount
 FROM students
 GROUP BY grade, gender
@@ -43,8 +51,8 @@ ORDER BY student_id;
 SELECT
     st.id AS student_id,
     st.name,
-    SUM(CASE WHEN sc.category IN(1) THEN sc.score else 0 END) AS bun,
-    SUM(CASE WHEN sc.category IN(2)THEN sc.score else 0 END) AS ri,
+    SUM(CASE WHEN sub.category IN(1) THEN sc.score else 0 END) AS bun,
+    SUM(CASE WHEN sub.category IN(2)THEN sc.score else 0 END) AS ri,
     SUM(sc.score) AS sum_all
 FROM students AS st
 JOIN scores AS sc
