@@ -1,11 +1,5 @@
 <?php
 session_start();
-// 使用するセッションを初期化
-//$_SESSION['nameError'] = "";
-//$_SESSION['ageError'] = "";
-//$_SESSION['genderError'] = "";
-//$_SESSION['contentError'] = "";
-//$_SESSION['requestError'] = "";
 
 //エラーメッセージを格納する配列を定義
 $_SESSIOM['errors'] = [];

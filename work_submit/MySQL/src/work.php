@@ -299,6 +299,7 @@
                         <!--公開非公開-->
                         <div class="check_publish">
                             <div class="checkbox">
+                                <input type="hidden" name="display_flg" value="0">
                                 <input style="transform:scale(1);" type="checkbox" name="display_flg" value="1">     
                                 <p class="checkbox_message">問い合わせ内容を公開する</p>
                             </div> 

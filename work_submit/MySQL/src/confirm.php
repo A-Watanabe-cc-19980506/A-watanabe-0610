@@ -108,7 +108,7 @@ $display_flg = htmlspecialchars($_SESSION['display_flg'] ?? '');
                 </div>
             <!--公開非公開-->
                 <?php
-                    if ($_POST['display_flg'] == 1){
+                    if ($_SESSION['display_flg'] == 1){
                         echo '<p style="color: red; text-align: center;">問い合わせを公開する</p>';
                     } else{
                         echo '<p style="text-align: center;">問い合わせを公開しない</p>';
