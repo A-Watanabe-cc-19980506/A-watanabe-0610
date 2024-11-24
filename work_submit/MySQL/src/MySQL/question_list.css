@@ -1,0 +1,36 @@
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td{
+    height: 80px;
+    border: 1px solid #ccc;
+
+}
+
+th{
+    width: 3%;
+    padding: 10px 25px 10px 10px;
+    font-family: serif;
+    vertical-align: top;
+    background-color: rgb(214, 231, 214);
+}
+
+td{
+    width: 6.5%;
+}
+
+td.wide{
+    width: 80%;
+    padding: 13px;
+}
+
+.rec_txt{
+    text-align: center;
+}
+
+div{
+    padding: 50px ;
+    text-align: center;
+}
