@@ -1,0 +1,58 @@
+table{
+    width: 90%;
+    margin: auto;
+}
+
+tr{
+    display: flex;
+    height: 80px;
+}
+
+th, td{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-collapse: collapse;
+}
+
+th{
+    font-family: serif;
+    text-align: left;
+    width: 30%;
+    background-color: rgb(214, 231, 214);
+    margin-bottom: -1px;
+    margin-right: -1px;
+}
+
+td{
+    display: flex;
+    align-items: center;
+    width: 70%;
+    padding: 10px;
+}
+
+.button_div{
+    text-align: center;
+}
+
+p{
+    font-family: serif;
+    text-align: center;
+}
+
+.confirm_text{
+    font-family: serif;
+    font-size: 25px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.form_button{
+    border: 1px solid #ccc;
+}
+
+.thanks_msg{
+    padding-top: 40px;
+    font-family: serif;
+    font-size: 24px;
+    text-align: center;
+}
