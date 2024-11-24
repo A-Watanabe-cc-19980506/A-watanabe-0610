@@ -2,7 +2,7 @@
     <head>
         <meta charset="UTF-8">
         <title>お問い合わせ 一覧画面</title>
-        <link rel="stylesheet" href="question_list.css">
+        <link rel="stylesheet" href="./css/question_list.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>

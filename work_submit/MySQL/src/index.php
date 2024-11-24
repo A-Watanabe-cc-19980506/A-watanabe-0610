@@ -20,7 +20,7 @@ $age_list = [
     <head>
         <meta charset="utf-8">
         <title>株式会社LWF</title>
-        <link rel="stylesheet" href="../js_copy/work.css">
+        <link rel="stylesheet" href="./css/work.css">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
@@ -269,6 +269,6 @@ $age_list = [
         <footer>
             <p class="footer_text">2022 ©️Carecon</p>
         </footer>
-        <script src="../js_copy/work.js"></script>
+        <script src="./js/work.js"></script>
     </body>
 </HTML>
