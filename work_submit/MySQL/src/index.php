@@ -265,7 +265,7 @@
                     </table>
                     <div class="display_flg">
                         <label for="display_flg">
-                            <input type="checkbox" id="display_flg" name="display_flg" value=1/>問い合わせ内容を公開する
+                            <input type="checkbox" id="display_flg" name="display_flg" value=1>問い合わせ内容を公開する
                         </label>
                     </div>
                     <div class="contact-check">上記の内容でお間違いなければ、送信ボタンを押してください。</div>
@@ -273,7 +273,7 @@
                     <div class="trans-button">
                         <input type="submit" value="送信" class="transport">
                     </div>
-                </form>
+                </form> 
             </div>
         </div>
         <!--コピーライト-->
