@@ -32,12 +32,7 @@
   $_SESSION['flash'] = [];
   //「お名前」「性別」「問い合わせ」が空の時にエラーメッセージを表示する
   session_start();
-  $_SESSION['posted_data'] = ['name' => $name,
-                              'age' =>$age,
-                              'gender' =>$gender,
-                              'question' =>$question,
-                              'display_flg' =>$display_flg,
-                              'request' =>$request];
+  $_SESSION['posted_data'] = ['name' => $name,'age' => $age,'gender' => $gender,'question' => $question,'display_flg' => $display_flg,'request' => $request];
 
   if(empty($_POST['name'])) {
     $_SESSION['flash']['name'] = 'この項目は必須です。';
