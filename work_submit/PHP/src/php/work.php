@@ -205,10 +205,9 @@
                                         '60~69歳',
                                         '70~79歳'
                                 ];
-                                foreach($age as $key => $value){
-                                    $age_deta.='<option value="' . $key . '">' . $value . '</option>';
-                                    echo $age_deta;
-                                }       
+                                foreach($age as $value){
+                                    echo '<option value="' . $value . '">' . $value . '</option>';
+                                }
                             ?>
                         </select>
                         <span style="color: red;"><?php echo $errors['age_err']; ?>

@@ -29,17 +29,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     header('Location: work.php');
     exit();
 }
-//配列番号にてデータ取得。
-$age = $_POST['age'];
-$agelist = [
-    0 => '20歳未満',
-    1 => '20~29歳',
-    2 => '30~39歳',
-    3 => '40~49歳',
-    4 => '50~59歳',
-    5 => '60~69歳',
-    6 => '70歳以上'
-];
 ?>
 
 <!DOCTYPE html>
@@ -68,7 +57,7 @@ $agelist = [
                                 <strong class="contact_item">ご年齢</strong>
                             </div>
                             <div class="contact_body">
-                                <p class="answer"> <?php echo $agelist[$age];?></p>
+                                <p class="answer"> <?php echo $_POST["age"];?></p>
                             </div>
                         </div>
                         <!-- 性別 -->
