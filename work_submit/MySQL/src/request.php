@@ -11,7 +11,7 @@ $age_data[6] = '70歳以上';
 
 require "dbc.php";
 
-$sql = 'SELECT ROW_NUMBER () OVER(ORDER BY question ASC) AS number,age,gender,question FROM contact_info WHERE display_flg = 1 ORDER BY number DESC;';
+$sql = 'SELECT ROW_NUMBER () OVER(ORDER BY question DESC) AS number,age,gender,question FROM contact_info WHERE display_flg = 1 ORDER BY number DESC;';
 $stmt = $dbh->query($sql);
 $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
