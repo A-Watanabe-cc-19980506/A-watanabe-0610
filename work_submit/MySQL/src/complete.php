@@ -21,12 +21,6 @@
   } else {
     $gender = 1;
   }
-  var_dump($name);
-  var_dump($age);
-  var_dump($gender);
-  var_dump($question);
-  var_dump($display_flg);
-  var_dump($request);
 
   $sql = "INSERT INTO contact_info (name,age,gender,question,display_flg,request) VALUES (:name,:age,:gender,:question,:display_flg,:request)";
   $stmt = $dbh->prepare($sql);
