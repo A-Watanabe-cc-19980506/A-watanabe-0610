@@ -32,11 +32,19 @@
   
   $user = htmlspecialchars($_POST['user']);
   $age = $ages[$_POST['age']];
+  $ageAbout = array_search($_POST['age'],$ages);
   $gender = $genders[$_POST['gender']];
   $genderAbout = array_search($_POST['gender'],$genders);
   $contact = htmlspecialchars($_POST['contact']);
   $publish = htmlspecialchars($_POST['publish']);
   $request = htmlspecialchars($_POST['request']);
+
+  $_SESSION['user'] = $user;
+  $_SESSION['age'] = $_POST['age'];
+  $_SESSION['gender'] = $_POST['gender'];
+  $_SESSION['contact'] = $contact;
+  $_SESSION['request'] = $request;
+
 
   $token = uniqid('', true);;
 
@@ -58,7 +66,7 @@
       <table>
         <tr>
           <th>お名前</th>
-          <td><?= $user ?></td>
+          <td><?= $_SESSION['user'] ?></td>
         </tr>
         <tr>
           <th>ご年齢</th>
@@ -70,29 +78,23 @@
         </tr>
         <tr>
           <th>お問い合わせ内容</th>
-          <td><?= $contact ?></td>
+          <td><?= $_SESSION['contact'] ?></td>
         </tr>
         <tr>
           <th>ご要望</th>
-          <td><?= $request ?></td>
+          <td><?= $_SESSION['request'] ?></td>
         </tr>
-        <input type="hidden" name="user" value="<?php echo $user; ?>">
-        <input type="hidden" name="ageAbout" value="<?php echo $_POST['age']; ?>">
-        <input type="hidden" name="genderAbout" value="<?php echo $_POST['gender']; ?>">
-        <input type="hidden" name="contact" value="<?php echo $contact; ?>">
-        <input type="hidden" name="request" value="<?php echo $request; ?>">
         <input type="hidden" name="token" value="<?php echo $token;?>">
       </table>
       <?php
         if($publish === "1"){
           echo '<div class="publishYes"><p>問い合わせを公開する</p></div>';
-          $publish =true;
+          $_SESSION['publish'] = true;
         }else{
-          echo '<p class="publishNo">問い合わせを公開しない</p>';
-          $publish =false;
+          echo '<div class="publishNo"><p>問い合わせを公開しない</p></div>';
+          $_SESSION['publish'] = false;
         }
       ?>
-      <input type="hidden" name="publish" value="<?php echo $_POST['publish']; ?>">
 
       <div class="center">
         <p class="confTxt">上記の内容でお間違いなければ、送信ボタンを押してください。</p>

@@ -1,9 +1,7 @@
-contact.List
-
 <?php
   session_start();
 
-  require './db_connection.php';
+  require './dbConnection.php';
 
   $ages = [
     1 => "20歳未満", 
@@ -37,10 +35,6 @@ contact.List
 </head>
 <body>
   <section class="contact" id="contact">
-    <?PHP 
-      foreach($records as $key => $contact){?>
-    <?PHP }?>
-
     <div class="contactListSpace">
       <?php 
         $count = count($records) + 1 ;

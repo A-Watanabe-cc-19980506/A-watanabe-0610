@@ -1,7 +1,7 @@
 <?php
   session_start();
   
-  require 'validation.php';
+  require './validation.php';
 
   $errorMessages = $_SESSION['errors'];
 

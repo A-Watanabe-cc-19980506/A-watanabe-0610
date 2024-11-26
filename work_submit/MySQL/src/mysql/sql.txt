@@ -23,10 +23,17 @@ SELECT grade AS grade,COUNT(*) AS amount FROM students GROUP BY grade;
 
 問4）全生徒のうち、女性と男性が何人ずつかを表示してください。表示されるカラム名は「gend」、「amount」とします。
 
-SELECT CASE 
+SELECT 
+    CASE 
         WHEN gender = 0 THEN '男性'
         WHEN gender = 1 THEN '女性'
-    END AS gend, COUNT(DISTINCT name)AS amount FROM students GROUP BY gender;
+        ELSE '不明'
+    END AS gend, 
+    COUNT(name) AS amount 
+FROM 
+    students 
+GROUP BY 
+    gender;
 
 
 
@@ -66,17 +73,4 @@ FROM
 	INNER JOIN students ON scores.student_id = students.id RIGHT JOIN subjects ON scores.subject_id = subjects.id
 GROUP BY
 	student_id,name;
-
-
-                foreach($records as $contact){
-                    $age = (int)$contact['age'];
-                    $ageLabel = $ages[$age] ?? "不明";
-                    echo "{$ageLabel}";
-                }
-                
-                foreach($records as $contact){
-                    $age = (int)$contact['age'];
-                    $ageLabel = $ages[$age] ?? "不明";
-                    echo "{$ageLabel}";
-                }
                 

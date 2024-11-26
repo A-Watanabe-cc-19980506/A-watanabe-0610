@@ -2,40 +2,41 @@
   session_start();
 
   if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-    header('Location: work.php');
+    header('Location: ./work.php');
   }
 
-  $user =$_POST['user'];
-  $age = (int)$_POST['ageAbout'];
-  $gender = (int)$_POST['genderAbout'];
-  $question = $_POST['contact'];
-  $display_flg = (int)$_POST['publish'];
-  $request = $_POST['request'];
+  $user = $_SESSION['user'];
+  $age = (int)$_SESSION['age'];
+  $gender = (int)$_SESSION['gender'];
+  $genderAbout = (int)$_SESSION['genderAbout'];
+  $question = $_SESSION['contact'];
+  $display_flg = (int)$_SESSION['publish'];
+  $request = $_SESSION['request'];
 
   // 二重登録防止処理
   $token = isset($_POST["token"]) ? $_POST["token"] : "";
   $session_token = isset($_SESSION["token"]) ? $_SESSION["token"] : "";
   unset($_SESSION["token"]);
 
-  require './db_connection.php';
+  require './dbConnection.php';
 
-if($token != "" && $token == $session_token) {
-  try{
-    $sql ="INSERT INTO contact_info (name,age,gender,question,display_flg,request) VALUES(:user,:age,:gender,:question,:display_flg,:request)";
-    $st = $db->prepare($sql);
-    $st->execute([
-      ':user' => $user,
-      ':age' => $age,
-      ':gender' => $gender,
-      ':question' => $question,
-      ':display_flg' => $display_flg,
-      ':request' => $request
-    ]);
+  if($token != "" && $token == $session_token) {
+    try{
+      $sql ="INSERT INTO contact_info (name, age, gender, question, display_flg, request) VALUES(:user, :age, :gender, :question, :display_flg, :request)";
+      $st = $db->prepare($sql);
+      $st->execute([
+        ':user' => $user,
+        ':age' => $age,
+        ':gender' => $gender,
+        ':question' => $question,
+        ':display_flg' => $display_flg,
+        ':request' => $request
+      ]);
 
-  }catch(PDOException $e){
-    echo "データベースエラー" . $e->getMessage();
+    }catch(PDOException $e){
+      echo "データベースエラー" . $e->getMessage();
+    }
   }
-}
 
 ?>
 <!DOCTYPE html>

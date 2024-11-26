@@ -485,10 +485,9 @@ input {
   text-align: center;
   padding-bottom: 40px;
 }
-.publishNo {
+.publishNo p {
   width: 100%;
   text-align: center;
-  justify-content: center;
   padding-bottom: 40px;
 }
 /* レスポンシブ対応 */
