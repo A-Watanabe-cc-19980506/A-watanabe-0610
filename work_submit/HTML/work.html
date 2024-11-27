@@ -1,14 +1,15 @@
-<html>
+<!DOCTYPE html>
+<html lang="ja">
   <head>
     <title>HTMLを書いてみよう</title>
     <meta charset="UTF-8">
   </head>
   <body>
     <h1>よく使うタグをいくつか使ってみましょう</h1>
-      <h2>はじめはtableタグ</h2>
-        <h3>次にimgタグ</h3>
-          <h4>その次にulタグ</h4>
-            <h5>最後にformタグを使いましょう</h5>
+    <h2>はじめはtableタグ</h2>
+    <h3>次にimgタグ</h3>
+    <h4>その次にulタグ</h4>
+    <h5>最後にformタグを使いましょう</h5>
     <section>
     <div class="subtitle">1.<b><u>tableタグ</u></b></div>
       <p>CSSを使えばtableの枠線をつけることができます。</p>
@@ -34,7 +35,7 @@
     <section>
     <div class="subtitle">2.<b><u>imgタグ</u></b></div>
       <p>画像が表示されない場合のaltも設定してください。</p>
-      <img src = "code.jpg" alt="コード" >
+      <img src="code.jpg" alt="コード" >
     </section>
     <br>
     <section>
@@ -53,7 +54,7 @@
         <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
         <div>
           <label for="nickname">お名前：</label>
-          <input type="text"name="nickname"placeholder="田中 太郎">
+          <input type="text" id="nickname" placeholder="田中 太郎">
         </div>
         <div>
           <label for="sex">性別：</label>
@@ -62,18 +63,18 @@
         </div>
         <div>
           <label for="age">年齢：</label>
-          <select>
-            <option>20歳未満</option>
-            <option>20〜29歳</option>
-            <option>30〜39歳</option>
-            <option>40〜49歳</option>
-            <option>50〜59歳</option>
-            <option>60歳以上</option>
-          </select> 
+          <select name="age" id="age">
+            <option value="20歳未満">20歳未満</option>
+            <option value="20〜29歳">20〜29歳</option>
+            <option value="30〜39歳">30〜39歳</option>
+            <option value="40〜49歳">40〜49歳</option>
+            <option value="50〜59歳">50〜59歳</option>
+            <option value="60歳以上">60歳以上</option>
+          </select>
         </div>
         <div>
           <label for="message">抱負：</label>
-          <textarea name="content"></textarea>
+          <textarea name="content" id="message"></textarea>
         </div> 
         <div>
         <button type="submit">送信</button>
