@@ -1,0 +1,1 @@
+SELECT count(id) AS amount FROM students;

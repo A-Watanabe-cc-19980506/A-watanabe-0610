@@ -1,0 +1,54 @@
+.request_list {
+    box-sizing: border-box;
+    border-collapse: collapse;
+    width: 100%;
+}
+.request_head {
+    padding: 0.8em;
+    width: 3%;
+    height: 5.3em;
+    font-family: serif;
+    font-size: 1.3vw;
+    text-align: left;
+    vertical-align: top;
+    background-color: #D5EAD8;
+    border: solid 0.09em silver;
+}
+.request_body {
+    padding: 0.8em;
+    width: 6%;
+    height: 5.3em;
+    font-size: 1.3vw;
+    border: solid 0.09em silver;
+}
+.content {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: solid 0.09em silver;
+    font-size: 1.2vw;
+    padding-top: 1.3em;
+    padding-bottom: 1.3em;
+    padding-left: 0.8em;
+    padding-right: 0.8em;
+}
+.start {
+    font-size: 1.3vw;
+    text-align: center;
+    margin-top: 3em;
+    margin-bottom: 5vw;
+}
+.index_number {
+    font-size: 1.1vw;
+    margin-top: 0.6em;
+    margin-bottom: 1em;
+}
+@media screen and (max-width: 250px) {
+    .request_list {
+        overflow: hidden;
+    }
+    .request_body,
+    .request_head,
+    .content {
+       font-size: 4px;
+    }
+}
