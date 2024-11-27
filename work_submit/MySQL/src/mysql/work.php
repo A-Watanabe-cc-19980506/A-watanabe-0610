@@ -230,12 +230,6 @@
             <tr>
                 <th>性別</th>
                 <td>
-                <?php
-                      $genders = [
-                        1 => "20歳未満", 
-                        0 => "20〜29歳", 
-                      ];
-                    ?>
                   <input type="radio" name="gender" required value="0" />男性<br>
                   <input type="radio" name="gender" required value="1" />女性
                     <?php if (isset($errorMessages['gender'])): ?>

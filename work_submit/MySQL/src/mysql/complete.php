@@ -8,7 +8,6 @@
   $user = $_SESSION['user'];
   $age = (int)$_SESSION['age'];
   $gender = (int)$_SESSION['gender'];
-  $genderAbout = (int)$_SESSION['genderAbout'];
   $question = $_SESSION['contact'];
   $display_flg = (int)$_SESSION['publish'];
   $request = $_SESSION['request'];

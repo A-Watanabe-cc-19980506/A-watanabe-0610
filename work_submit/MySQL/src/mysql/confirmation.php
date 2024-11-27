@@ -32,9 +32,7 @@
   
   $user = htmlspecialchars($_POST['user']);
   $age = $ages[$_POST['age']];
-  $ageAbout = array_search($_POST['age'],$ages);
   $gender = $genders[$_POST['gender']];
-  $genderAbout = array_search($_POST['gender'],$genders);
   $contact = htmlspecialchars($_POST['contact']);
   $publish = htmlspecialchars($_POST['publish']);
   $request = htmlspecialchars($_POST['request']);
