@@ -7,6 +7,10 @@ html {
     margin: auto;
 }
 
+.answer{
+    word-break: break-all;
+}
+
 #form_all{
     width: 90%;
     margin: auto;

@@ -203,7 +203,7 @@
                                         '40~49歳',
                                         '50~59歳',
                                         '60~69歳',
-                                        '70~79歳'
+                                        '70歳以上'
                                 ];
                                 foreach($age as $value){
                                     echo '<option value="' . $value . '">' . $value . '</option>';
