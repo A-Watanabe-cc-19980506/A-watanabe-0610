@@ -404,7 +404,7 @@ table, td{
 }
 .submit{
     margin: auto;
-    border: 1.5px solid #c0c0c0;
+    border: 1px solid #c0c0c0;
 }
 
 #footer{
@@ -420,9 +420,8 @@ table, td{
 
 /*PHP用追記*/
 .error_massage{
-    margin: 0;
+    font-size: 80px;
     color: red;
-    font-size: 15px !important;
 }
 
 

@@ -1,0 +1,66 @@
+body{
+    font-family: serif;
+}
+
+.inquiry_box{
+    width: 90%;
+    height: auto;
+    margin: -1.5px auto 32px auto;
+}
+form{
+    width: 100%;
+    height: auto;
+
+    background-color: white;
+}
+table{
+    width: 100%;
+    height: auto;
+    table-layout: fixed;
+}
+tr{
+    width: 100%;
+    height: auto;
+}
+table, td{
+    border: 1.5px solid #c0c0c0;
+    border-collapse: collapse;
+}
+
+.tableheader{
+    width: 30.8%;
+    height: 80px;
+
+    /*文字の設定*/
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left;
+    vertical-align: top;
+    font-weight: bold;
+
+    background-color: #d5ead8;
+}
+
+.data{
+    width: 70%;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: left;
+    vertical-align: center;
+    font-family: Arial;
+}
+
+.push_text{
+    margin: 49.5px auto 30px auto;
+    text-align: center;
+    font-size: 25px;
+}
+.button_area{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.buttons{
+    margin: auto;
+    border: 1px solid #c0c0c0;
+}

@@ -10,7 +10,7 @@
         <meta charset="utf=-8">
         <meta name="description" content="株式会社LWF">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="work_php.css">
+        <link rel="stylesheet" href="work_index.css">
     </head>
     <body>
         <!-- Header -->
@@ -174,11 +174,8 @@
                         <td class="tableheader">お名前</td>
                         <td class="data">
                             <input class="name" type="text" name="name" maxlength="30" required>
-                            <p>例)山田 太郎</p>
                             <p class="error_massage">
-                                <?php
-                                    echo $errors['name'];
-                                ?>
+                                <?php echo $errors['name']; ?>
                             </p>
                         </td>
                     </tr>
@@ -186,8 +183,7 @@
                     <tr>
                         <td class="tableheader">ご年齢</td>
                         <td class="data">
-                            <select class="age" name="age" required>
-                                <?php
+                            <?php
                                 $age_list = [ /*変数を定義*/
                                     1 => '20歳未満',
                                     2 => '20~29歳',
@@ -197,17 +193,15 @@
                                     6 => '60~69歳',
                                     7 => '70歳以上'
                                 ];
-                                ?>
-                                
-                                <?php foreach($age_list as $key => $value): ?>
-                                    <option value=<?php echo $key; ?>><?php echo $value; ?></option>
+                            ?>
+                            <select class="age" name="age" required>                                
+                                <?php foreach($age_list as $key => $label): ?>
+                                    <option value=<?php echo $label; ?>><?php echo $label; ?></option>
                                 <?php endforeach; ?>
 
                             </select>
                             <p class="error_massage">
-                                <?php
-                                    echo $errors['age'];
-                                ?>
+                                <?php echo $errors['age']; ?>
                             </p>
                         </td>
                     </tr>
@@ -215,13 +209,11 @@
                     <tr>
                         <td class="tableheader">性別</td>
                         <td class="data">
-                            <label><input class="sex" type="radio" name="sex" value="men" required>男性</label>
+                            <label><input class="sex" type="radio" name="sex" value="男性" required>男性</label>
                             <br>
-                            <label><input class="sex" type="radio" name="sex" value="women" required>女性</label>
+                            <label><input class="sex" type="radio" name="sex" value="女性" required>女性</label>
                             <p class="error_massage">
-                                <?php
-                                    echo $errors['sex'];
-                                ?>
+                                <?php echo $errors['sex']; ?>
                             </p>
                         </td>
                     </tr>
@@ -231,9 +223,7 @@
                         <td class="data">
                             <textarea class="textarea" type="text" name="inquirytext" maxlength="1000" required></textarea>
                             <p class="error_massage">
-                                <?php
-                                    echo $errors['inquirytext'];
-                                ?>
+                                <?php echo $errors['inquirytext']; ?>
                             </p>
                         </td>
                     </tr>
