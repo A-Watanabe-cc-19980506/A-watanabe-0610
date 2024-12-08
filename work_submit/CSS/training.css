@@ -1,0 +1,112 @@
+p {
+    font-size: 10px;
+}
+ul {
+    width: 100px;
+}
+li {
+    color: blue;
+}
+h1 {
+    color: palevioletred;
+}
+h3{
+    font-size: 20px;
+}
+h2{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.date {
+    display: none;
+}
+.nav{
+    list-style:none
+}
+.nav li:nth-child(2) a{
+    pointer-events: none;
+}
+.box{
+    width: 50px;
+    height: 50px;
+    background-color: red;
+}
+/* --------------------------------------------- */
+/* ▼モバイルファースト (全環境に共通のデザイン) */
+/* --------------------------------------------- */
+.text {
+    background-color: red;
+}
+@media screen and (min-width:480px) {
+    /*　画面サイズが480pxからはここを読み込む　*/
+    .text {
+        background-color: yellow;
+  }
+}
+@media screen and (min-width:768px) and ( max-width:1024px) {
+    /*　画面サイズが768pxから1024pxまではここを読み込む　*/
+    .text {
+        background-color: green;
+    }
+}
+@media screen and (min-width:1024px) {
+    /*　画面サイズが1024pxからはここを読み込む　*/
+    .text {
+        background-color: red;
+    }
+}
+/* --------------------------------------------- */
+/* ▼デスクトップファースト (全環境に共通のデザイン) */
+/* --------------------------------------------- */
+
+/* 1024pxまでの幅の場合に適用される */
+.nav {
+    display: block;
+}
+@media screen and (max-width: 768px) {
+/* 768pxまでの幅の場合に適用される */
+    .nav {
+        display:none;
+    }
+}
+  @media screen and (max-width: 480px) {
+/* 480pxまでの幅の場合に適用される */
+    .nav {
+        display: block;
+    }
+}
+@media screen and (max-width: 320px) {
+/* 320pxまでの幅の場合に適用される */
+    .nav  {
+        display: none;
+    }
+}
+@keyframes fadeOut {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .fade-out {
+    animation: fadeOut 3s;
+  }
+  .box{
+  background-color: black;
+  width: 50px;
+  height: 50px;
+  animation-name: box;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+}
+@keyframes box{
+    0% {
+      background: red;
+    }
+    50% {
+      background: blue;
+    }
+    100% {
+      background: green;
+    }
+}
