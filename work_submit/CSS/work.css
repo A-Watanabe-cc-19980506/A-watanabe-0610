@@ -1,7 +1,6 @@
 body{
     margin-top: 0%;
     width: 100%;
-    font-family: 'Times New Roman', Times, serif;
 }
 .item{
     margin-top: 10px;
@@ -49,7 +48,7 @@ li{
     margin-top: 20px;
 }
 .box{
-    margin-left: 9%;
+    margin:auto;
     height: 500px;
     width: 1000px;
     background-color: gray;
