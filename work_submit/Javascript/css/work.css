@@ -1,0 +1,145 @@
+body{
+    font-family: Serif;
+    margin: 0;
+    padding-right: 5;
+}
+.fruit_head{
+    position:fixed;
+    vertical-align: top;
+    padding: 5px;
+    z-index: 1;
+    background-color: aqua;
+    display:flex;
+    margin: auto;
+    width: 100%;
+    height: 65px;
+    align-content: center;
+}
+.possion{
+    position: relative;
+}
+.fruit_main_img{
+    position: absolute;
+    padding: 5px;
+    height: 90%;
+    width: 75%;
+}
+.moji_fruit{
+    position: absolute;
+    color:white;
+    font-size: 78px;
+    top:27%;
+    left:26%;
+}
+.h2_center{
+    text-align:  center;
+    margin-top: 3%;
+}
+.h2_center::before{
+    content:"";
+    display: block;
+    height:15%;
+    margin-top: -7%;
+    visibility: hidden;
+}
+a{
+    color: black;
+    text-decoration: none;
+}
+a::active{
+    color: black;
+}
+.list_three{
+    display: flex;
+    vertical-align:bottom;
+    top: 10%;
+    right: 0%;
+    position: absolute;
+    font-size: 90%;
+
+}
+.list_change{
+    display: flex;
+    list-style-type: none;
+    padding: 5px;
+}
+.list_pack{
+    padding-right: 20px;
+}
+.lwf_link{
+    position: absolute;
+    ;
+}
+.syokai{
+    display: flex;
+    margin: 5%;
+}
+.syokai_waku{
+    margin: 5%;
+    padding: 15px;
+    border:solid 5px #BBBBBB;
+    border-radius: 50px;   
+    margin-top: 15px;
+}
+.color_maru{
+    text-align: center;
+    font-size: 25px;
+    background-color: #BBBBBB;
+    padding: 25%;
+    margin: 10%;
+    font: bold;
+}
+.color_maru#kenkou_col{
+    background-color: #ff7f50;
+}
+.color_maru#biyo_col{
+    background-color: #e0c0c0;
+}
+.color_maru#kohin_col{
+    background-color: #D5EAD8;;
+}
+.fruit_flex{
+    display: flex;
+    align-content: center;
+    margin-inline: 30px;
+}
+.fruit_syokai_img,.fruit_syokai_text{
+    margin: auto;
+}
+.fruit_syokai_img{
+    width: 50%;
+    height: 120%;
+}
+#button_fruit{
+    text-align: center;
+    padding:10px;
+    margin: 5px;
+}
+.form_css{
+    text-align: center;
+    margin-inline:100px;
+
+}
+tr,td{
+    border: solid 1px;
+    margin:  auto;
+    width:100px;
+}
+table{
+    border-collapse: collapse;
+    width: 100%;
+}
+.td_daimei{
+    background-color:lightgreen;
+}
+.td_nyuryoku{
+    padding:10px;
+   
+}
+.fruit_foot{
+    text-align:center;
+    margin-top: 5px;
+}
+hr{
+    color: lightgray;
+}
