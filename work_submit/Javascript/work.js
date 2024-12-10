@@ -17,47 +17,39 @@ document.addEventListener('DOMContentLoaded',() => {
 
 //タイトル図形と見出しを時間差で表示させるアニメーションの実装
 
-//1.図形を時間差表示
-const titleCircle1 = document.getElementById('titleBg1');
-
-window.addEventListener('load',()=>{
-    titleCircle1.classList.add('bg_color_1');
-});
-
-const titleCircle2 = document.getElementById('titleBg2');
-
-window.addEventListener('load',()=>{
-    titleCircle2.classList.add('bg_color_2');
-});
-
-const titleCircle3 = document.getElementById('titleBg3');
-
-window.addEventListener('load',()=>{
-    titleCircle3.classList.add('bg_color_3');
-});
-
-//2.見出しを時間差表示
-const titleElement1 = document.getElementById('circleTitle1');
-
-window.addEventListener('load',()=>{
-    titleElement1.classList.add('circle_title_after1');
-});
-
-const titleElement2 = document.getElementById('circleTitle2');
-
-window.addEventListener('load',()=>{
-    titleElement2.classList.add('circle_title_after2');
-});
-
-const titleElement3 = document.getElementById('circleTitle3');
-
-window.addEventListener('load',()=>{
-    titleElement3.classList.add('circle_title_after3');
+window.addEventListener('load', () =>{
+    //1.図形の要素とクラスの対応
+    const shapes = [
+        {id:'titleBg1',className:'bg_color_1'},
+        {id:'titleBg2',className:'bg_color_2'},
+        {id:'titleBg3',className:'bg_color_3'},
+    ];
+    //2.見出しの要素とクラスの対応
+    const titles = [
+        {id:'circleTitle1',className:'circle_title_after1'},
+        {id:'circleTitle2',className:'circle_title_after2'},
+        {id:'circleTitle3',className:'circle_title_after3'},
+    ];
+    //3.図形を時間差で表示（クラスを追加）
+    shapes.forEach(({id,className})=>{
+        const element = document.getElementById(id);
+        if(element){
+            element.classList.add(className);
+        }
+    });
+    //4.見出しを時間差で表示（クラスを追加）
+    titles.forEach(({id,className})=>{
+        const element = document.getElementById(id);
+        if(element){
+            element.classList.add(className);
+        }
+    });
 });
 
 //メインの説明文のスクロールイベントの実装
+//1.要素を取得
 const explainArea = document.getElementsByClassName('content_text');
-
+//2.イベントを設定
 window.addEventListener('scroll',()=>{
     for(let i = 0; i < explainArea.length; i++){
         const explain = explainArea[i];
@@ -70,23 +62,15 @@ window.addEventListener('scroll',()=>{
 });
 
 // 果物紹介の欄をボタンで内容を切り替える機能を実装
-//  1.ボタンとスライド要素を取得
-const orengeButton = document.getElementsByClassName('select_1')[0];
-const grapeButton = document.getElementsByClassName('select_2')[0];
-const strawberryButton = document.getElementsByClassName('select_3')[0];
-
-const slides = document.getElementsByClassName('slider_div');
-
-// 2.スライドを表示する関数を定義
-const showSlide = (index) => {
-    for(let p = 0; p < slides.length; p++){
-        slides[p].classList.add('slider_div_hide');
-    }
-        slides[index].classList.remove('slider_div_hide');
+//1.ボタンとスライド要素をすべて取得
+const buttons = document.querySelectorAll('.select');
+const slides = document.querySelectorAll('.slider_div');
+//2.スライドを表示する関数を定義
+const ShowSlide = (index) => {
+    slides.forEach(slide =>slide.classList.add('slide_div_hide'));
+    slides[index].classList.remove('slider_div_hide');
 };
-
-
-// 3.ボタンクリックした際に切り替える機能を実装
-orengeButton.addEventListener('click',()=> showSlide(0));
-grapeButton.addEventListener('click',()=> showSlide(1));
-strawberryButton.addEventListener('click',()=> showSlide(2));
+//3.ボタンクリックで切り替えるイベントを実装
+buttons.forEach((button,index) =>{
+    button.addEventListener('click',() =>ShowSlide(index));
+});
