@@ -1,27 +1,41 @@
+/* 全体 */
 body{
     font-family: Serif;
-    margin: 0;
+    margin: 8px;
 }
+/* ヘッダー */
 .fruit_head{
     position:fixed;
-    vertical-align: top;
-    padding: 5px;
-    z-index: 1;
+    top:0;
+    width: 100%;
+    height: 10%;
     background-color: aliceblue;
     display:flex;
-    margin: auto;
-    width: 100%;
-    height: 65px;
+    z-index: 1;
     align-content: center;
+    justify-content: space-between;
 }
-.possion{
+.list_three{
+    margin: 10px 20px 0 0 ;
+}
+.list_change{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0px;
+}
+.list_pack{
+    padding: 0 15px;
+}
+
+.img_fruit{
     position: relative;
-}
-.fruit_main_img{
-    position: absolute;
-    padding: 5px;
-    height: 90%;
-    width: 75%;
+    filter: opacity(80%);
+    background-image:url(../img/main.jpg);  
+    background-position:center;
+    background-repeat: no-repeat;
+    height: 38vw;
+    width: 100%;
 }
 .moji_fruit{
     position: absolute;
@@ -29,6 +43,7 @@ body{
     font-size: 78px;
     top:27%;
     left:26%;
+    font-weight: bold;
 }
 .h2_center{
     text-align:  center;
@@ -48,48 +63,143 @@ a{
 a::active{
     color: black;
 }
-.list_three{
-    display: flex;
-    vertical-align:bottom;
-    top: 10%;
-    right: 0%;
-    position: absolute;
-    font-size: 90%;
 
-}
-.list_change{
-    display: flex;
-    list-style-type: none;
-    padding: 5px;
-}
-.list_pack{
-    padding-right: 20px;
-}
-.lwf_link{
-    position: absolute;
-    ;
-}
+/* 果物のある生活 */
 .syokai{
     display: flex;
-    margin: 50px;
+    width: 85%;
+    margin: 50px auto;
+    justify-content: space-between;
 }
 .syokai_waku{
-    width: 25%;
-    border:solid 5px #BBBBBB;
-    border-radius: 50px;   
-    margin-inline: 50px;
+    width: 33%;
+    border:solid 3px silver;
+    border-radius: 8%;   
+    margin-top: 50px;
 }
 .color_maru{
-    text-align: center;
-    font-size: 25px;
-    background-color: #BBBBBB;
     width: 100px;
     height: 100px;
-    font-weight: bold;
     border-radius: 50%;
-    margin-top: 50px;
-    margin-left: 30%;
+    margin: auto;
+    line-height: 100px;
 }
+.color_maru_text{
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+.syokai_text{
+    width: 85%;
+    margin:auto;
+}
+.syokai_item{
+    text-align: center;
+}
+
+/* 果物紹介*/
+.fruit_flex{
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position:relative;
+}
+.fruit_syokai{
+    width: 100%;
+    display: flex;
+    position: absolute;
+}
+.fruit_syokai_img{
+    width: 50%;
+}
+.fruit_syokai_image{
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+.fruit_syokai_text{
+    padding: 0 20px;
+    width: 50%;
+    height: 75vh;
+    color: white;
+    box-sizing:border-box;
+}
+.fruit_syokai_img{
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0 auto;
+    gap: 0;
+}
+
+/* お問い合わせ */
+.form_css{
+    margin: auto;
+    width:100%;
+
+}
+tr,td{
+    border: solid 1px;
+    margin:  auto;
+}
+table{
+    border-collapse: collapse;
+    margin:auto;
+    width: 90%;
+}
+.td_daimei{
+    background-color:#d5ead8;
+    width: 30%;
+}
+.td_nyuryoku{
+    padding:10px;
+    width: 70%;
+   
+}
+hr{
+    color: lightgray;
+}
+.button_fruit{
+    margin:15px auto;
+    padding:10px;
+    display: flex;
+    justify-content: center;
+    width: 50%;
+    height: 50px;
+}
+.button_width{
+    width: 90px;
+}
+.button_select{
+    margin: auto;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+}
+#username_size{
+    padding:10px;
+    width: 70%;
+}
+#textarea_size{
+    padding:10px;
+    width: 70%;
+    resize: none;
+}
+.submit_other{
+    text-align: center;
+}
+.submit_button{
+    cursor: default;
+    user-select: none;
+}
+
+/* フッター */
+.fruit_foot{
+    text-align:center;
+    margin-top: 35px;
+}
+
+/* カラーリング */
 .color_maru#kenkou_col{
     background-color: #ff7f50;
 }
@@ -99,18 +209,6 @@ a::active{
 .color_maru#kohin_col{
     background-color: #D5EAD8;;
 }
-.fruit_flex{
-    display: flex;
-    align-content: center;
-    margin: auto;
-    width: 90%;
-    height: 75vh;
-}
-.fruit_syokai_text{
-    margin: auto;
-    width: 50%;
-    height: 100%;
-}
 .orange{
     background-color: orange;
 }
@@ -119,47 +217,4 @@ a::active{
 }
 .strawberry{
     background-color: #dc143c;
-}
-.fruit_syokai_img{
-    width: 50%;
-    height: 100%;
-    object-fit: cover;
-    margin: 0 auto;
-    gap: 0;
-}
-#button_fruit{
-    text-align: center;
-    padding:10px;
-    margin: 5px;
-}
-.form_css{
-    text-align: center;
-    margin-inline:100px;
-
-}
-tr,td{
-    border: solid 1px;
-    margin:  auto;
-    width:100px;
-}
-table{
-    border-collapse: collapse;
-    width: 100%;
-}
-.td_daimei{
-    background-color:#d5ead8;
-}
-.td_nyuryoku{
-    padding:10px;
-   
-}
-.fruit_foot{
-    text-align:center;
-    margin-top: 5px;
-}
-hr{
-    color: lightgray;
-}
-#button_fruit{
-
 }
