@@ -67,15 +67,15 @@ a::active{
 /* 果物のある生活 */
 .syokai{
     display: flex;
-    width: 85%;
+    width: 90%;
     margin: 50px auto;
     justify-content: space-between;
 }
 .syokai_waku{
-    width: 33%;
+    width: 50%;
     border:solid 3px silver;
     border-radius: 8%;   
-    margin-top: 50px;
+    margin: 50px 25px 0 25px;
 }
 .color_maru{
     width: 100px;
@@ -104,6 +104,9 @@ a::active{
     margin: auto;
     position:relative;
 }
+.hidden_fruit{
+    display: none;
+}
 .fruit_syokai{
     width: 100%;
     display: flex;
@@ -131,36 +134,23 @@ a::active{
     margin: 0 auto;
     gap: 0;
 }
-
-/* お問い合わせ */
-.form_css{
-    margin: auto;
-    width:100%;
-
+.fruit_h3{
+    text-align: center;
+    font-size: 40px;
+    margin: 20px 0 0 0;
 }
-tr,td{
-    border: solid 1px;
-    margin:  auto;
+.fruit_h4{
+    margin:0;
+    font-size: 20px;
 }
-table{
-    border-collapse: collapse;
-    margin:auto;
-    width: 90%;
-}
-.td_daimei{
-    background-color:#d5ead8;
-    width: 30%;
-}
-.td_nyuryoku{
-    padding:10px;
-    width: 70%;
-   
-}
-hr{
-    color: lightgray;
+.fruit_p{
+    overflow-wrap: normal;
+    padding-bottom: -10px;
+    margin-top: 10px;
+    font-size: 17px;
 }
 .button_fruit{
-    margin:15px auto;
+    margin:50px auto;
     padding:10px;
     display: flex;
     justify-content: center;
@@ -176,13 +166,48 @@ hr{
     height: 20px;
     width: 20px;
 }
+.button_select:hover{
+    height: 40px;
+    width: 40px;
+    margin-top: -10px;
+}
+/* お問い合わせ */
+.form_css{
+    margin: auto;
+    width:100%;
+}
+table{
+    border-collapse: collapse;
+    margin:auto;
+    width: 90%;
+}
+tr,td{
+    border: solid 1px silver;
+    margin:  auto;
+    height: 80px;
+}
+.td_daimei{
+    background-color:#d5ead8;
+    padding:10px;
+    width: 30%;
+    font-weight: bold;
+}
+.td_nyuryoku{
+    padding:5px;
+    width: 70%;
+}
+hr{
+    color: lightgray;
+}
 #username_size{
     padding:10px;
-    width: 70%;
+    width: 100%;
+    height: 50%;
 }
 #textarea_size{
     padding:10px;
-    width: 70%;
+    width: 100%;
+    height: 50%;
     resize: none;
 }
 .submit_other{
