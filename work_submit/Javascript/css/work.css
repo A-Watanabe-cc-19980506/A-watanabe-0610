@@ -44,6 +44,17 @@ body{
     top:27%;
     left:26%;
     font-weight: bold;
+    opacity: 0;
+    animation: 2s float_text ease-in-out forwards;
+}
+@keyframes float_text{
+    0% {
+        opacity: 0;
+      }
+    
+      100% {
+        opacity: 1;
+      }
 }
 .h2_center{
     text-align:  center;
@@ -96,7 +107,20 @@ a::active{
 .syokai_item{
     text-align: center;
 }
-
+.syokai_content{
+    animation: 2s float_text_up ease-in-out forwards;
+}
+@keyframes float_text_up{
+    0% {
+        opacity: 0;
+        transform:translateY(30px);
+      }
+    
+      100% {
+        opacity: 1;
+        transform:translateY(0)
+      }
+}
 /* 果物紹介*/
 .fruit_flex{
     width: 90%;
@@ -174,48 +198,72 @@ a::active{
 /* お問い合わせ */
 .form_css{
     margin: auto;
-    width:100%;
+    width:90%;
 }
-table{
-    border-collapse: collapse;
-    margin:auto;
-    width: 90%;
+.form_contents{
+    padding:10px;
 }
-tr,td{
-    border: solid 1px silver;
-    margin:  auto;
+.form_row{
+    display: flex;
     height: 80px;
 }
-.td_daimei{
+.form_row:last-child{
+    border-bottom:solid 1px silver;
+}
+.form_item{
     background-color:#d5ead8;
     padding:10px;
     width: 30%;
     font-weight: bold;
+    border-top:solid 1px silver;
+    border-left:solid 1px silver;
 }
-.td_nyuryoku{
+.form_content{
     padding:5px;
     width: 70%;
+    border-top:solid 1px silver;
+    border-left:solid 1px silver;
+    border-right:solid 1px silver ;
 }
-hr{
-    color: lightgray;
-}
-#username_size{
-    padding:10px;
+.username_size{
+    padding:5px;
+    margin-top: 5px;
     width: 100%;
     height: 50%;
+    border: solid 1px silver;
 }
-#textarea_size{
-    padding:10px;
+.p_mini{
+    font-size: 8px;
+    margin: 5px;
+    font-family:"MS Pゴシック",sans-serif;
+}
+.select_size{
+    margin-top: 5px;
+    padding:5px;
     width: 100%;
     height: 50%;
+    border: solid 1px silver;
+}
+.sexiarity_font{
+    font-family:"MS Pゴシック",sans-serif;
+}
+.textarea_size{
+    margin-top: 5px;
+    padding: 5px;
+    width: 100%;
+    height: 90%;
     resize: none;
+    border: solid 1px silver;
 }
 .submit_other{
     text-align: center;
+    padding:10px;
 }
 .submit_button{
     cursor: default;
     user-select: none;
+    margin:10px;
+    border: solid 1px silver;
 }
 
 /* フッター */
