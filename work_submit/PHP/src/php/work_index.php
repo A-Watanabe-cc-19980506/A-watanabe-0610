@@ -173,7 +173,7 @@
                     <tr>
                         <td class="tableheader">お名前</td>
                         <td class="data">
-                            <input class="name" type="text" name="name" maxlength="30">
+                            <input class="name" type="text" name="name" maxlength="30" required>
                             <p class="error_massage">
                                 <?php echo $errors['name']; ?>
                             </p>
@@ -194,7 +194,7 @@
                                     7 => '70歳以上'
                                 ];
                             ?>
-                            <select class="age" name="age">                                
+                            <select class="age" name="age" required>                                
                                 <?php foreach($age_list as $key => $label): ?>
                                     <option value=<?php echo $label; ?>><?php echo $label; ?></option>
                                 <?php endforeach; ?>
@@ -209,9 +209,9 @@
                     <tr>
                         <td class="tableheader">性別</td>
                         <td class="data">
-                            <label><input class="sex" type="radio" name="sex" value="男性">男性</label>
+                            <label><input class="sex" type="radio" name="sex" value="男性" required>男性</label>
                             <br>
-                            <label><input class="sex" type="radio" name="sex" value="女性">女性</label>
+                            <label><input class="sex" type="radio" name="sex" value="女性" required>女性</label>
                             <p class="error_massage">
                                 <?php echo $errors['sex']; ?>
                             </p>
@@ -221,7 +221,7 @@
                     <tr>
                         <td class="tableheader">お問い合わせ内容</td>
                         <td class="data">
-                            <textarea class="textarea" type="text" name="inquirytext" maxlength="1000"></textarea>
+                            <textarea class="textarea" type="text" name="inquirytext" maxlength="1000" required></textarea>
                             <p class="error_massage">
                                 <?php echo $errors['inquirytext']; ?>
                             </p>

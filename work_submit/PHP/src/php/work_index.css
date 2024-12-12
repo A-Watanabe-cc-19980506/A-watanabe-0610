@@ -390,9 +390,9 @@ table, td{
     }
 
     /*PHP用追記*/
-    p{
+    .error_massage{
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     color: red;
     }
 }
