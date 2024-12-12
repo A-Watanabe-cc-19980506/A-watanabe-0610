@@ -1,3 +1,18 @@
+<?php
+session_start();
+
+/*POST以外の形式でアクセスすると入力画面にリダイレクトする*/
+if($_SERVER['REQUEST_METHOD'] === 'PSOT'){
+    $name = $_POST['name'];
+    $age = $_POST['age'];
+    $sex = $_POST['sex'];
+    $inquirytext = $_POST['inquirytext'];
+}else{
+    header('Location: work_index.php');
+    exit();
+}
+?>
+
 <html lang="ja">
     <head>
         <title>お問い合わせ-完了</title>

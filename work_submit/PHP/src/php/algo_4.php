@@ -11,15 +11,14 @@
 -->
 
 <?php
-    function fibonacci($n){ /*$n=フィボナッチ数列の項数*/
-        $fib = [0,1]; /*1項目目(0)と2項目目(1)*/
+function fibonacci($n){ /*$n=フィボナッチ数列の項数*/
+    $fib = [0,1]; /*1項目目(0)と2項目目(1)*/
 
-        //3項目目以降の繰り返し//
-        for($i = 2; $i < $n; $i++){ /*初期値=2, $iが$nより小さいとき, 1項目ずつ足す*/
-            $fib[$i] = $fib[$i - 1] + $fib[$i - 2];
-        }
-        echo array_sum($fib); /*array_sum = 配列の要素の合計値を取得する関数*/
+    //3項目目以降の繰り返し//
+    for($i = 2; $i < $n; $i++){ /*初期値=2, $iが$nより小さいとき, 1項目ずつ足す*/
+        $fib[$i] = $fib[$i - 1] + $fib[$i - 2];
     }
-    $result = fibonacci(100); /*$n=100: フィボナッチ数列が100項目あるとき*/
-    echo $result;
-?>
+    return array_sum($fib); /*array_sum = 配列の要素の合計値を取得する関数*/
+}
+$result = fibonacci(100); /*$n=100: フィボナッチ数列が100項目あるとき*/
+echo $result;

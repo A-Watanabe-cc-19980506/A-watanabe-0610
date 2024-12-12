@@ -385,11 +385,15 @@ table, td{
         height: 30px;
     }
     .textarea{
-        line-height: 2em;
+        line-height: 1.5em;
         resize: none;
     }
+
+    /*PHP用追記*/
     p{
-        font-size: 8px;
+    margin: 0;
+    font-size: 15px;
+    color: red;
     }
 }
 
@@ -416,17 +420,6 @@ table, td{
         line-height: 25px;
     }
 }
-
-
-/*PHP用追記*/
-.error_massage{
-    font-size: 80px;
-    color: red;
-}
-
-
-
-
 
 
 

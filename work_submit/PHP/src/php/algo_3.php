@@ -77,73 +77,72 @@ $info = [
 -->
 
 <?php
-  $info = [
-    [
-      'name' => '米田',
-      'point' => [
-        '国語' => 40,
-        '数学' => 30,
-        '英語' => 30,
-        '理科' => 20,
-        '社会' => 30,
-      ]
-    ],
-    [
-      'name' => '麦田',
-      'point' => [
-        '国語' => 40,
-        '数学' => 20,
-        '英語' => 10,
-        '理科' => 100,
-        '社会' => 70,
-      ]
-    ],
-    [
-      'name' => '肉倉',
-      'point' => [
-        '国語' => 80,
-        '数学' => 90,
-        '英語' => 70,
-        '理科' => 100,
-        '社会' => 70,
-      ]
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
     ]
-  ];
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
 
-  foreach($info as $value){
-    echo "{$value['name']}さんの試験結果は以下になります。<br>";
+foreach($info as $value){
+  echo "{$value['name']}さんの試験結果は以下になります。<br>";
 
-    //教科の点数と成績//
-    $sum = 0; /*合計($sum)を初期値に戻す*/
-    $fail = 0; /*落第した教科数を数えるための変数*/
+  //教科の点数と成績//
+  $sum = 0; /*合計($sum)を初期値に戻す*/
+  $fail = 0; /*落第した教科数を数えるための変数*/
 
-    foreach($value['point'] as $subject => $score){
-      $sum += $score;
-      $grade = "";
-      if($score >= 80){
-        $grade = "優";
-      }elseif($score >= 60){
-        $grade = "良";
-      }elseif($score >= 30){
-        $grade = "可";
-      }else{
-        $grade = "不可";
-        $fail += 1; /*30点未満の教科があったら1ずつカウント*/
-      }
-
-      echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
+  foreach($value['point'] as $subject => $score){
+    $sum += $score;
+    $grade = "";
+    if($score >= 80){
+      $grade = "優";
+    }elseif($score >= 60){
+      $grade = "良";
+    }elseif($score >= 30){
+      $grade = "可";
+    }else{
+      $grade = "不可";
+      $fail += 1; /*30点未満の教科があったら1ずつカウント*/
     }
 
-    //落第数による文章追加の条件分岐//
-    $result = ""; /*文章代入用の空の変数*/
-
-    if($fail >= 2){
-      $result = "不可が{$fail}つあるので、落第です。<br>";
-      echo $result;
-    }elseif($fail <= 1 && $sum < 200){
-      $result = "合計点数が{$sum}点なので、落第です。<br>";
-      echo $result;
-    }
-    echo '<br>';
+    echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
   }
-?>
+
+  //落第数による文章追加の条件分岐//
+  $result = ""; /*文章代入用の空の変数*/
+
+  if($fail >= 2){
+    $result = "不可が{$fail}つあるので、落第です。<br>";
+    echo $result;
+  }elseif($fail <= 1 && $sum < 200){
+    $result = "合計点数が{$sum}点なので、落第です。<br>";
+    echo $result;
+  }
+  echo '<br>';
+}
