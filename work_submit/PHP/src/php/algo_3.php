@@ -136,7 +136,7 @@ $info = [
     }
     if($out <= 1 && $sum < 200){
       $result = "合計点数が{$sum}点なので、落第です。</br>";
+      echo $result;
     }
     echo '</br>';
   };
-?>

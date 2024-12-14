@@ -213,13 +213,20 @@
                                     </div>
                                     <div class="form-content">
                                         <select class="age_select" type="select" name="age" required>
-                                            <option value="20歳未満">20歳未満</option>
-                                            <option value="20~29歳">20〜29歳</option>
-                                            <option value="30~39歳">30〜39歳</option>
-                                            <option value="40~49歳">40〜49歳</option>
-                                            <option value="50~59歳">50〜59歳</option>
-                                            <option value="60~69歳">60〜69歳</option>
-                                            <option value="70歳以上">70歳以上</option>
+                                            <?php
+                                                $age = [
+                                                    '20歳未満',
+                                                    '20~29歳',
+                                                    '30~39歳',
+                                                    '40~49歳',
+                                                    '50~59歳',
+                                                    '60~69歳',
+                                                    '70歳以上'
+                                                ];
+                                                foreach($age as $value){
+                                                    echo '<option value="' . $value . '">' . $value . '</option>';
+                                                }
+                                            ?>
                                         </select><br>
                                         <span style="color: red;">
                                         <?php if(isset($errors['age_error'])) 

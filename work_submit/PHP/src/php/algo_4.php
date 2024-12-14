@@ -11,4 +11,3 @@
         $array[$i] = $array[$i - 2] + $array[$i - 1];
     };
     echo array_sum($array);
-?>

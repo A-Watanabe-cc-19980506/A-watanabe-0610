@@ -28,4 +28,3 @@ $data = [
     echo "名前は{$value['name']}です。年齢は{$value['age']}です。";
     echo '</br>';
   }
-?>
