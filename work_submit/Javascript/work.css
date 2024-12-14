@@ -81,8 +81,6 @@ body {
     color: white;
     top: 50%;
     left: 50%;
-    animation-fill-mode: forwards;
-    transition-property: opacity;
     transition-duration: 3s;
     opacity: 0;
 }
@@ -131,7 +129,6 @@ body {
 
 #kenkou {
     background-color: coral;
-    transition-property: opacity;
     transition-duration: 1s;
     opacity: 0;
 }
@@ -142,7 +139,6 @@ body {
 
 #biyou {
     background-color: #e0c0c0;
-    transition-property: opacity;
     transition-duration: 2s;
     opacity: 0;
 }
@@ -153,7 +149,6 @@ body {
 
 #zouhin {
     background-color: #d5ead8;
-    transition-property: opacity;
     transition-duration: 3s;
     opacity: 0;
 }
@@ -162,34 +157,9 @@ body {
     opacity: 1;
 }
 
-.circle1 {
+.circle {
     text-align: center;
     font-family: serif;
-}
-
-.animation1 {
-    opacity: 1;
-    transition: opacity 1s;
-}
-
-.circle2 {
-    text-align: center;
-    font-family: serif;
-}
-
-.animation2 {
-    opacity: 1;
-    transition: opacity 3s;
-}
-
-.circle3 {
-    text-align: center;
-    font-family: serif;
-}
-
-.animation3 {
-    opacity: 1;
-    transition: opacity 5s;
 }
 
 .content {
@@ -208,7 +178,7 @@ body {
 
 .text_contents {
     opacity: 0;
-    transform: translateY(0px);
+    transform: translateY(0);
     transition: 2s;
 }
 
@@ -357,7 +327,7 @@ body {
     border-bottom: 1px solid silver;
 }
 
-.text {
+.inqury {
     font-family: serif;
 }
 
@@ -491,7 +461,6 @@ footer {
 }
 
 #drawer_input:checked ~ #hamburger_menu {
-    -webkit-transform: translateX(0%);
     transform: translateX(0%);
     box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
 }
