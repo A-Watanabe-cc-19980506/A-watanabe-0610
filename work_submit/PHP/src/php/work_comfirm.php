@@ -1,12 +1,37 @@
-<?php 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") { 
+<?php
+    session_start();
+    if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $name = $_POST["name"];
         $age = $_POST["age"];
         $gender = $_POST["gender"];
-        $content = $_POST["content"]; 
-    } else { 
-        header("Location: work_index.php"); 
-    } 
+        $content = $_POST["content"];
+
+        $errors = [];
+        if(empty($_POST['name'])){
+            $errors['name_error'] = 'この項目は必須です';
+        }elseif(mb_strlen($_POST['name']) > 30){
+            $errors['name_error'] = '30文字以内で入力してください。';
+        }
+        if($_POST['age'] === ''){
+            $errors['age_error'] = 'この項目は必須です。';
+        }
+        if(empty($_POST['gender'])){
+            $errors['gender_error'] = 'この項目は必須です。';
+        }
+        if(empty($_POST['content'])){
+            $errors['content_error'] = 'この項目は必須です。';
+        }elseif(mb_strlen($_POST['content']) > 1000){
+            $errors['content_error'] = '1000文字以内で入力してください。';
+        }
+        if(count($errors) > 0){
+            $_SESSION['errors'] = $errors;
+            header('Location: work_index.php#inquiry_link');
+            exit();
+        }
+    }else{
+        header('Location: work_index.php');
+        exit();
+    }
 ?>
 
 <html>
@@ -25,9 +50,8 @@
                         </div>
                         <div class="form-content">
                             <p class="sentences">
-                                <?php 
-                                    echo htmlspecialchars($name, ENT_QUOTES, 'utf-8');
-                                ?>
+                                <input type="hidden" name="name" value="<?php echo $name; ?>">
+                                <?php echo $name; ?>
                                 <br/>
                             </p>
                         </div>
@@ -39,9 +63,8 @@
                         </div>
                         <div class="form-content">
                             <p class>
-                                <?php
-                                    echo htmlspecialchars($age, ENT_QUOTES, 'utf-8');
-                                ?>
+                                <input type="hidden" name="age" value="<?php echo $age; ?>">
+                                <?php echo $age; ?>
                                 <br/>
                             </p>
                         </div>
@@ -54,9 +77,8 @@
                         <div class="form-content">
                             <div>
                                 <p class>
-                                    <?php
-                                        echo htmlspecialchars($gender, ENT_QUOTES, 'utf-8');
-                                    ?>
+                                    <input type="hidden" name="gender" value="<?php echo $gender; ?>">
+                                    <?php echo $gender; ?>
                                 </p>
                             </div>
                         </div>
@@ -67,10 +89,9 @@
                             <strong class="inqury">お問い合わせ内容</strong>
                         </div>
                         <div class="form-content">
-                            <p class="sentences">
-                                <?php
-                                    echo htmlspecialchars($content, ENT_QUOTES, 'utf-8');
-                                ?>
+                            <input type="hidden" name="content" value="<?php echo $content; ?>">
+                            <p class="break">
+                                <?php echo $content; ?>
                             </p>
                         </div>
                     </div>
@@ -78,7 +99,7 @@
                 <p class="complete_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="submit_button">
                     <input class="submit" type="submit" value="送信">
-                    <input class="submit" type="button" onclick="history.back()" value="戻る">
+                    <input class="submit" type="button" onclick="history.back(-1)" value="戻る">
                 </div>
             </form>
         </div>

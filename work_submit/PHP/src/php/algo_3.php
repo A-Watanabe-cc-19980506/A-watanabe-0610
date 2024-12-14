@@ -127,7 +127,7 @@ $info = [
         $grade = "不可";
         $out += 1;
       }
-      echo "{$subject}は{$score}で、成績は{$grade}です。</br>";
+      echo "{$subject}は{$score}点で、成績は{$grade}です。</br>";
     };
     $result = "";
     if($out >= 2){
@@ -135,7 +135,7 @@ $info = [
       echo $result;
     }
     if($out <= 1 && $sum < 200){
-      $result = "合計点数が{$sum}なので、落第です。</br>";
+      $result = "合計点数が{$sum}点なので、落第です。</br>";
     }
     echo '</br>';
   };

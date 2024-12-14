@@ -1,6 +1,9 @@
 <?php
-
+    session_start();
+    $errors = $_SESSION['errors'] ?? [];
+    session_destroy(); 
 ?>
+
 <html>
     <head>
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
@@ -49,7 +52,7 @@
                             <p id="ph_title" class="photo_title">果物のある生活を</p>
                         </div>
                     </div>
-                    <h2 id="area-1" class="area_title">果物のある生活</h2>
+                    <h2 id="fruitslife_link" class="area_title">果物のある生活</h2>
                 <!--果物のある生活-->
                     <div class="area1_content">
                         <!--健康-->
@@ -107,7 +110,7 @@
                             </div>
                     </div>
                 <!--果物紹介-->
-                    <h2 id="area-2" class="area_title" >果物紹介</h2>
+                    <h2 id="fruits_link" class="area_title" >果物紹介</h2>
                     <div class="area2_content">
                         <!--オレンジ-->
                             <div class="content-fruits show">
@@ -186,7 +189,7 @@
                         </div>
                     </div>
                 <!--お問い合わせフォーム-->
-                    <h2 id="area-3" class="area_title">お問い合わせ</h2>
+                    <h2 id="inquiry_link" class="area_title">お問い合わせ</h2>
                     <div class="form-link">
                         <form action="work_comfirm.php" method="POST" class="form-main">
                             <div class="form">
@@ -196,8 +199,11 @@
                                         <strong class="inqury">お名前</strong>
                                     </div>
                                     <div class="form-content">
-                                        <input class="name_form" type="text" name="name" required maxlength="30">
-                                        <p class="name">例)山田 太郎</p>
+                                        <input class="input_form" type="text" name="name" required maxlength="30">
+                                        <span style="color: red;">
+                                        <?php if(isset($errors['name_error'])) 
+                                            echo $errors['name_error'];
+                                        ?>
                                     </div>
                                 </div>
                                 <!--年齢-->
@@ -215,6 +221,10 @@
                                             <option value="60~69歳">60〜69歳</option>
                                             <option value="70歳以上">70歳以上</option>
                                         </select><br>
+                                        <span style="color: red;">
+                                        <?php if(isset($errors['age_error'])) 
+                                            echo $errors['age_error'];
+                                        ?>
                                     </div>
                                 </div>
                                 <!--性別-->
@@ -228,9 +238,13 @@
                                             <label for="radio1">男性</label>
                                         </div>
                                         <div>
-                                            <input id="radio2"t class="radio" type="radio" name="gender" value="女性">
+                                            <input id="radio2" class="radio" type="radio" name="gender" value="女性">
                                             <label for="radio2">女性</label>
                                         </div>
+                                        <span style="color: red;">
+                                        <?php if(isset($errors['gender_error'])) 
+                                            echo $errors['gender_error'];
+                                        ?>
                                     </div>
                                 </div>
                                 <!--お問合せ内容-->
@@ -240,6 +254,10 @@
                                     </div>
                                     <div class="form-content">
                                         <textarea class="textarea" name="content" required maxlength="1000"></textarea>
+                                        <span style="color: red;">
+                                        <?php if(isset($errors['content_error'])) 
+                                            echo $errors['content_error'];
+                                        ?>
                                     </div>
                                 </div>
                             </div>

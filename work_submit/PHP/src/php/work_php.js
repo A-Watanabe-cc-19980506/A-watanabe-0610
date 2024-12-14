@@ -14,18 +14,11 @@
   1025px以上の場合（レスポンシブ対応処理）
 */
 let inner = window.innerHeight
-// console.log(inner + "inner")
 let scroll = window.scrollY
 let Height = document.documentElement.clientHeight;
 all = scroll + Height
-// console.log(scroll)
-// console.log(Height)
-// console.log (all)
 window.addEventListener('scroll' , function(){
   const text = this.document.querySelectorAll('.text_contents')
-  // console.log(text[0].offsetTop + "kenko")
-  // console.log(text[1].offsetTop + "biyou")
-  // console.log(text[2].offsetTop + "zouhin")
   for(let i=0; i < text.length; i++ ){
     var targetTop = text[i].offsetTop
     if(this.window.matchMedia('(max-width: 1024px)').matches){
@@ -39,29 +32,11 @@ window.addEventListener('scroll' , function(){
       if(inner < targetTop + this.window.scrollY){
         text[i].classList.add('text_aft')
         content = targetTop + scrollY
-        // console.log(content)
-        // console.log(this.window.scrollY + "plus")
       }
     }
   }
 })
-  // window.addEventListener('scroll' , function(){
-  //   const text = this.document.querySelectorAll('.text_contents')
-  //    for(let i=0; i < text.length; i++ ){
-  //     var targetTop = text[i].offsetTop;
-  //     if (window.matchMedia('(max-width: 1024px)').matches) {
-  //       if(this.window.scrollY + 10000 > targetTop){
-  //         text[i].classList.add('text_aft')
-  //       }
-  //     } 
-  //     else if (window.matchMedia('(min-width:1025px)').matches) {
-  //       if(this.window.scrollY + 700 > targetTop){
-  //         text[i].classList.add('text_aft')
-  //       }
-  //     }
-  //   }
-  // })
- 
+
 // 果物紹介の画像切り替え処理
   const fruits = document.querySelectorAll('.content-fruits')
   const orange = fruits[0]

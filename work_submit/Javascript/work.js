@@ -1,31 +1,67 @@
 // フェードイン発火処理
-  window.onload = function(){
-  document.getElementById("ph_title").classList.add("fadein")
-  document.getElementById("kenkou").classList.add("fadein")
-  document.getElementById("biyou").classList.add("fadein")
-  document.getElementById("zouhin").classList.add("fadein")
-  }
+//onloadいらない(今回はbodyの一番下に <script src="work.js"></script>を入れたいる
+//よって読み込んだ時点で必要なclassタグ（ph_titleなど）がscriptよりも上にいるから自動的に発火できる)
+//ただし、html内でbody前に <script src="work.js"></script>を入れた場合は読み込まれるタイミングの指定が必要だからいる
+// window.onload = function(){
+    document.getElementById("ph_title").classList.add("fadein")
+    document.getElementById("kenkou").classList.add("fadein")
+    document.getElementById("biyou").classList.add("fadein")
+    document.getElementById("zouhin").classList.add("fadein")
+// }
 /*
   スクロールイベント発火処理
   1024px以下の場合（レスポンシブ対応処理）
   1025px以上の場合（レスポンシブ対応処理）
 */
-  window.addEventListener('scroll' , function(){
-    const text = this.document.querySelectorAll('.text_contents')
-    for(let i=0; i < text.length; i++ ){
-      var targetTop = text[i].offsetTop;
-      if (window.matchMedia('(max-width: 1024px)').matches) {
-        if(this.window.scrollY + 10000 > targetTop){
-          text[i].classList.add('text_aft')
-        }
-      } 
-      else if (window.matchMedia('(min-width:1025px)').matches) {
-        if(this.window.scrollY + 700 > targetTop){
-          text[i].classList.add('text_aft')
-        }
+let inner = window.innerHeight
+// console.log(inner + "inner")
+let scroll = window.scrollY
+let Height = document.documentElement.clientHeight;
+all = scroll + Height
+// console.log(scroll)
+// console.log(Height)
+// console.log (all)
+window.addEventListener('scroll' , function(){
+  const text = this.document.querySelectorAll('.text_contents')
+  // console.log(text[0].offsetTop + "kenko")
+  // console.log(text[1].offsetTop + "biyou")
+  // console.log(text[2].offsetTop + "zouhin")
+  for(let i=0; i < text.length; i++ ){
+    var targetTop = text[i].offsetTop
+    if(this.window.matchMedia('(max-width: 1024px)').matches){
+      if(inner < targetTop + this.window.scrollY){
+        text[i].classList.add('text_aft')
+        // console.log(this.window.scrollY + "plus")
+      }
+      text[i].classList.add('text_aft')
+    }
+    else if (this.window.matchMedia('(min-width:1025px)').matches){
+      if(inner < targetTop + this.window.scrollY){
+        text[i].classList.add('text_aft')
+        content = targetTop + scrollY
+        // console.log(content)
+        // console.log(this.window.scrollY + "plus")
       }
     }
-  })
+  }
+})
+  // window.addEventListener('scroll' , function(){
+  //   const text = this.document.querySelectorAll('.text_contents')
+  //    for(let i=0; i < text.length; i++ ){
+  //     var targetTop = text[i].offsetTop;
+  //     if (window.matchMedia('(max-width: 1024px)').matches) {
+  //       if(this.window.scrollY + 10000 > targetTop){
+  //         text[i].classList.add('text_aft')
+  //       }
+  //     } 
+  //     else if (window.matchMedia('(min-width:1025px)').matches) {
+  //       if(this.window.scrollY + 700 > targetTop){
+  //         text[i].classList.add('text_aft')
+  //       }
+  //     }
+  //   }
+  // })
+ 
 // 果物紹介の画像切り替え処理
   const fruits = document.querySelectorAll('.content-fruits')
   const orange = fruits[0]
