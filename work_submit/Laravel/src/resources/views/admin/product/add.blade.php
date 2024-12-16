@@ -6,24 +6,47 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="" enctype="multipart/form-data">
-        {{ csrf_field() }}
+      <form method="POST" action={{ route('admin.productAdd') }} enctype="multipart/form-data">
+        @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
-        <select class="text_input_w100" name="category_id" required>
+        <select class="text_input_w100" name="category_id" value="{{ old('category_id') }}" required>
+          <option value="1">ファッション</option>
+          <option value="2">ホビー</option>
+          <option value="3">書籍</option>
         </select>
+        @error ('category_id')
+            <div>
+                <li class="error_msg">{{ $errors->first('category_id') }}</li>
+            </div>
+        @enderror
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required>
+        <input class="text_input_w100" type="text" name="name" maxlength="255" value="{{ old('name') }}" required>
+        @error ('name')
+            <div>
+                <li class="error_msg">{{ $errors->first('name') }}</li>
+            </div>
+        @enderror
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" required>
+        <input class="text_input_w100" type="number" name="price" min="0" max="999999999" value="{{ old('price') }}" required>
+        @error ('price')
+            <div>
+                <li class="error_msg">{{ $errors->first('price') }}</li>
+            </div>
+        @enderror
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control">
+        <input type="file" id="file" name="image_path" class="form-control" value="{{ old('image_path') }}" required>
+        @error ('image_path')
+            <div>
+                <li class="error_msg">{{ $errors->first('image_path') }}</li>
+            </div>
+        @enderror
         <br>
         <input class="submit_btn" type="submit" value="登録">
       </form>

@@ -1,0 +1,33 @@
+.container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+    }
+.title{
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.input_label{
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+.input{
+    width: 100%;
+    height: 7%;
+    border: solid 1px lightgray;
+}    
+.submit{
+    margin-top: 30px;
+    border: none;
+    background-color: red;
+    color: white;
+    font-weight: bold;
+    width: 100%;
+    height: 7%;
+}
+.link{
+    position: absolute;
+    right: 0;
+}

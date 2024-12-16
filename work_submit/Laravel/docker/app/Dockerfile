@@ -14,3 +14,6 @@ COPY --from=composer:2.0 /usr/bin/composer /usr/bin/composer
 RUN apt-get install -y nodejs npm && npm install n -g && n 14.15.3
 
 WORKDIR /app
+
+RUN pecl install xdebug \
+    && docker-php-ext-enable xdebug
