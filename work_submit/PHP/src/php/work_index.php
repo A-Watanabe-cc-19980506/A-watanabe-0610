@@ -2,6 +2,16 @@
     session_start();
     $errors = $_SESSION['errors'] ?? []; /*form_checkでエラーが出た場合に$_SESSION['erros']の値を$errorsに入れる*/
     session_destroy(); /*セッションを破棄*/
+
+    $age_list = [ /*変数を定義*/
+        1 => '20歳未満',
+        2 => '20~29歳',
+        3 => '30~39歳',
+        4 => '40~49歳',
+        5 => '50~59歳',
+        6 => '60~69歳',
+        7 => '70歳以上'
+    ];
 ?>
 
 <html lang="ja">
@@ -168,7 +178,7 @@
             <h2>お問い合わせ</h2>
         </div>
         <div class="inquiry_box">
-            <form method="post" action="work_comfirm.php">
+            <form method="post" action="work_confirm.php">
                 <table>
                     <tr>
                         <td class="tableheader">お名前</td>
@@ -183,17 +193,6 @@
                     <tr>
                         <td class="tableheader">ご年齢</td>
                         <td class="data">
-                            <?php
-                                $age_list = [ /*変数を定義*/
-                                    1 => '20歳未満',
-                                    2 => '20~29歳',
-                                    3 => '30~39歳',
-                                    4 => '40~49歳',
-                                    5 => '50~59歳',
-                                    6 => '60~69歳',
-                                    7 => '70歳以上'
-                                ];
-                            ?>
                             <select class="age" name="age" required>                                
                                 <?php foreach($age_list as $key => $label): ?>
                                     <option value=<?php echo $label; ?>><?php echo $label; ?></option>

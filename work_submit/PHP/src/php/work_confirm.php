@@ -7,6 +7,8 @@
         
         if(empty($_POST['name'])){
             $errors['name'] = 'この項目は必須です。';
+        }elseif(mb_strlen($_POST['name']) > 30){ /*mb_strlen:multi byte string length 文字数を返す関数*/
+            $errors['name'] = '30文字以内で入力してください。';
         }
 
         if(empty($_POST['age'])){
@@ -19,6 +21,8 @@
 
         if(empty($_POST['inquirytext'])){
             $errors['inquirytext'] = 'この項目は必須です。';
+        }elseif(mb_strlen($_POST['inquirytext']) > 1000){
+            $errors['inquirytext'] = '1000文字以内で入力してください。';
         }
 
         /*エラーがあれば入力画面に戻る*/
@@ -39,7 +43,7 @@
         <meta charset="utf=-8">
         <meta name="description" content="株式会社LWF">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="work_comfirm.css">
+        <link rel="stylesheet" href="work_confirm.css">
     </head>
     <body>
         <!-- INQUIRY -->
