@@ -56,6 +56,7 @@ body{
         opacity: 1;
       }
 }
+
 .h2_center{
     text-align:  center;
     margin-top: 3%;
@@ -107,9 +108,6 @@ a::active{
 .syokai_item{
     text-align: center;
 }
-.syokai_content{
-    animation: 2s float_text_up ease-in-out forwards;
-}
 @keyframes float_text_up{
     0% {
         opacity: 0;
@@ -121,15 +119,45 @@ a::active{
         transform:translateY(0)
       }
 }
+.syokai_content.is_animated{
+    animation: 2s float_text_up linear forwards;
+}
 /* 果物紹介*/
-.fruit_flex{
+#fruit_flex_orange{
+    background-color: orange;
     width: 90%;
     height: 75vh;
     margin: auto;
     position:relative;
+    opacity: 1;
 }
-.hidden_fruit{
-    display: none;
+#fruit_flex_orange.active{
+    opacity: 0;
+    pointer-events: none; 
+}
+#fruit_flex_grape{
+    opacity: 0;
+    pointer-events: none; 
+}
+#fruit_flex_grape.active{
+    background-color: #ba55d3;
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position:relative;
+    opacity: 1;
+}
+#fruit_flex_strawberry{
+    opacity: 0;
+    pointer-events: none; 
+}
+#fruit_flex_strawberry.active{
+    background-color: #dc143c;
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position:relative;
+    opacity: 1;
 }
 .fruit_syokai{
     width: 100%;
@@ -184,13 +212,39 @@ a::active{
 .button_width{
     width: 90px;
 }
-.button_select{
+
+#button_select_orange{
     margin: auto;
     border-radius: 50%;
     height: 20px;
     width: 20px;
+    background-color: orange;
 }
-.button_select:hover{
+#button_select_grape{
+    margin: auto;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    background-color: #ba55d3;
+}
+#button_select_strawberry{
+    margin: auto;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    background-color: #dc143c;
+}
+#button_select_orange:hover{
+    height: 40px;
+    width: 40px;
+    margin-top: -10px;
+}
+#button_select_grape:hover{
+    height: 40px;
+    width: 40px;
+    margin-top: -10px;
+}
+#button_select_strawberry:hover{
     height: 40px;
     width: 40px;
     margin-top: -10px;
@@ -281,13 +335,4 @@ a::active{
 }
 .color_maru#kohin_col{
     background-color: #D5EAD8;;
-}
-.orange{
-    background-color: orange;
-}
-.grape{
-    background-color: #ba55d3;
-}
-.strawberry{
-    background-color: #dc143c;
 }
