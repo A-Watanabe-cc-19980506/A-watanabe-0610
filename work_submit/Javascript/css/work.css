@@ -123,68 +123,65 @@ a::active{
     animation: 2s float_text_up linear forwards;
 }
 /* 果物紹介*/
-#fruit_flex_orange{
+.fruit_orange{
+    opacity: 0;
+    pointer-events: none; 
+}
+.fruit_orange.active{
+    opacity: 1;
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position:relative;
     background-color: orange;
+}
+.fruit_grape{
+    opacity: 0;
+    pointer-events: none; 
+}
+.fruit_grape.active{
+    opacity: 1;
     width: 90%;
     height: 75vh;
     margin: auto;
     position:relative;
-    opacity: 1;
-}
-#fruit_flex_orange.active{
-    opacity: 0;
-    pointer-events: none; 
-}
-#fruit_flex_grape{
-    opacity: 0;
-    pointer-events: none; 
-}
-#fruit_flex_grape.active{
     background-color: #ba55d3;
-    width: 90%;
-    height: 75vh;
-    margin: auto;
-    position:relative;
-    opacity: 1;
 }
-#fruit_flex_strawberry{
+.fruit_strawberry{
     opacity: 0;
     pointer-events: none; 
 }
-#fruit_flex_strawberry.active{
-    background-color: #dc143c;
+.fruit_strawberry.active{
+    opacity: 1;
     width: 90%;
     height: 75vh;
     margin: auto;
     position:relative;
-    opacity: 1;
+    background-color: #dc143c;
 }
-.fruit_syokai{
+.fruit_flex{
     width: 100%;
     display: flex;
     position: absolute;
 }
-.fruit_syokai_img{
-    width: 50%;
-}
-.fruit_syokai_image{
-    width: 100%;
-    height: 75vh;
-    object-fit: cover;
-}
-.fruit_syokai_text{
-    padding: 0 20px;
-    width: 50%;
-    height: 75vh;
-    color: white;
-    box-sizing:border-box;
-}
-.fruit_syokai_img{
+.fruit_img{
     width: 50%;
     height: 100%;
     object-fit: cover;
     margin: 0 auto;
     gap: 0;
+}
+.fruit_image{
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+.fruit_text{
+    padding: 0 20px;
+    width: 50%;
+    height: 75vh;
+    color: white;
+    box-sizing:border-box;
 }
 .fruit_h3{
     text-align: center;

@@ -12,26 +12,28 @@ window.addEventListener(('scroll'),function() {
     }
 });
 //ボタン押して切り替えるやつ
-const buttonA = document.getElementsById('.button_select_orange');
-const buttonB = document.getElementsById('.button_select_grape');
-const buttonC = document.getElementsById('.button_select_strawberry');
+let buttonA = document.getElementsById('button_select_orange');
+let buttonB = document.getElementsById('button_select_grape');
+let buttonC = document.getElementsById('button_select_strawberry');
 
-const fruitA = document.querySelector('.fruit_flex_orange');
-const fruitB = document.querySelector('.fruit_flex_grape');
-const fruitC = document.querySelector('.fruit_flex_strawberry');
+let fruitA = document.querySelector('.fruit_orange');
+let fruitB = document.querySelector('.fruit_grape');
+let fruitC = document.querySelector('.fruit_strawberry');
 
-buttonA.addEventListener('click',function(){
-    fruitA.classList.remove('active');
+fruitA.classList.add('active');
+
+buttonA.addEventListener(('click'),function(){
+    fruitA.classList.add('active');
     fruitB.classList.remove('active');
     fruitC.classList.remove('active');
 });
-buttonB.addEventListener('click',function(){
-    fruitA.classList.add('active');
+buttonB.addEventListener(('click'),function(){
+    fruitA.classList.remove('active');
     fruitB.classList.add('active');
     fruitC.classList.remove('active');
 });
-buttonC.addEventListener('click',function(){
-    fruitA.classList.add('active');
+buttonC.addEventListener(('click'),function(){
+    fruitA.classList.remove('active');
     fruitB.classList.remove('active');
     fruitC.classList.add('active');
 });
