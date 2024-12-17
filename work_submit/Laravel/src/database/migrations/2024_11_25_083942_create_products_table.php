@@ -18,7 +18,7 @@ class CreateProductsTable extends Migration
             $table->string('name');
             $table->integer('price');
             $table->string('image_path');
-            $table->integer('category_id');
+            $table->unsignedBigInteger('category_id');
             $table->string('description')->nullable();
             $table->timestamps();
             $table->softDeletes();

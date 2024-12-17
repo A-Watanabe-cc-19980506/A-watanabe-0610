@@ -26,7 +26,7 @@ class ProductRequest extends FormRequest
         return [
             'category_id' => ['required', 'exists:categories'],
             'name' => ['required', 'max:255'],
-            'price'=> ['required', 'max:999999999', 'min:0'],
+            'price'=> ['required', 'digits_between:1,9',],
             'image_path' => ['required']
         ];
     }
