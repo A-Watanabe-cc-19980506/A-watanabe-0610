@@ -28,7 +28,7 @@ return [
     'between' => [
         'numeric' => 'The :attribute must be between :min and :max.',
         'file' => 'The :attribute must be between :min and :max kilobytes.',
-        'string' => ':attributeは:min文字以上:max文字以内で入力してください。',
+        'string' => ':attributeは:min~:max文字で入力してください。',
         'array' => 'The :attribute must have between :min and :max items.',
     ],
     'boolean' => 'The :attribute field must be true or false.',
@@ -49,7 +49,7 @@ return [
     'email' => 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
     'ends_with' => 'The :attribute must end with one of the following: :values.',
     'enum' => 'The selected :attribute is invalid.',
-    'exists' => '存在しないカテゴリです。.',
+    'exists' => '存在しないカテゴリです。',
     'file' => 'The :attribute must be a file.',
     'filled' => 'The :attribute field must have a value.',
     'gt' => [

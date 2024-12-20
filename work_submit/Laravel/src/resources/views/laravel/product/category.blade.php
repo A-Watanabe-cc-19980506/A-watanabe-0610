@@ -23,6 +23,8 @@
     @endguest
 @endsection
 
+@section('header_list_style','style=padding-top:8px;')
+
 @section('category')
     <div id="container">
         <h1 style="text-align: center">
@@ -47,7 +49,7 @@
                                     <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
                                 </div>
                                 <div class="product_bottom">
-                                    <span class="product_name">{{ $product->name }}</span>
+                                    <span class="product_name">{{ Str::limit($product->name, 9, '…') }}</span>
                                     &nbsp;&nbsp;
                                     <span class="product_price">{{ number_format($product->taxed_price,0) }}</span>
                                 </div>

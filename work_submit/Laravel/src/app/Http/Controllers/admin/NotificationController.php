@@ -25,7 +25,7 @@ class NotificationController extends Controller
     }
 
     public function showIndex(){
-        $notifications = Notification::orderByDesc('id')->get();
+        $notifications = Notification::orderByDesc('start_at')->orderBy('id')->get();
 
         return view('admin.notification.index',['notifications' => $notifications]);
     }

@@ -51,7 +51,7 @@ class LaravelController extends Controller
     }
 
     public function showNotification(){
-      $notificationsList = Notification::orderByDesc('id')->get();
+      $notificationsList = Notification::orderByDesc('start_at')->orderBy('id')->get();
       $notifications = [];
       foreach($notificationsList as $notification){
         $notification_start_at = Carbon::parse($notification->start_at)->format('Y/m/d');

@@ -5,11 +5,11 @@
     <body>
         <h1>お知らせ一覧</h1>
         <div>
-            @if(empty($notifications))
+            @if(isset($notifications))
                 <div>
                     @foreach($notifications as $notification)
                         <p>{{ Carbon\Carbon::parse($notification->start_at)->format('Y/m/d') }}&nbsp;&nbsp;
-                            <a href="{{ route('laravel.showNotificationDetail',$notification->id) }}">{{ $notification->title }}</a>
+                            <a href="{{ route('laravel.showNotificationDetail',$notification->id) }}">{{ Str::limit($notification->title, 20, '...') }}</a>
                         </p>
                     @endforeach
                 </div>

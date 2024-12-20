@@ -17,7 +17,7 @@
         @foreach ($products as $product)
             <tr>
                 <td>{{ $product->id }}</td>
-                <td>{{ $product->name }}</td>
+                <td>{{ Str::limit($product->name, 39, '…') }}</td>
                 <td>{{ $category_name[$product->category] }}</td>
                 <td>{{ $product->price }}</td>
                 <td><a href="{{ route('admin.productDetail',$product->id) }}">詳細</a></td>

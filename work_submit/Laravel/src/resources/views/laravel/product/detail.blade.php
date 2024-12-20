@@ -24,6 +24,8 @@
     @endguest
 @endsection
 
+@section('header_list_style','style=padding-top:8px;')
+
 @section('product_detail')
     <div id="container" style="height: calc(100% - 49px)">
         <div class="product_div">
@@ -55,9 +57,14 @@
                     <p>離島への配送は、別途料金をいただく場合がございます</p>
                 </div>
                 <span hidden id="hidden_product_id" data-product-id="{{ $product->id }}"></span>
-                <span hidden id="hidden_user_id" data-user-id="{{ auth()->user()->id }}"></span>
+                @auth
+                    <span hidden id="hidden_user_id" data-user-id="{{ auth()->user()->id }}"></span>
+                @endauth
+                @guest
+                    <span hidden id="hidden_user_id" data-user-id></span>
+                @endguest
                 <div class="buy_btn">
-                    <a href="#">購入に進む</a>
+                    <a href="#" @guest onclick="alert('購入するにはログインが必要です。'); return false;" @endguest>購入に進む</a>
                 </div>
             </div>
         </div>

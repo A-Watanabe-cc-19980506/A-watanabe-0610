@@ -27,7 +27,7 @@ class LoginController extends Controller
 
         return
             back() ->withErrors([
-            'email' => '入力された情報に誤りがあります。',
+            'error' => '入力された情報に誤りがあります。',
         ])->onlyInput('email');
     }
 

@@ -10,7 +10,7 @@
 
 @section('password')
    <div style="display: none">
-    <input class="text_input_w100" id="password" type="password" name="password" value="{{ old('password') }}" required readonly>
+    <input class="text_input_w100" id="password" type="password" name="password" value="{{ old('password') }}" minlength="7" maxlength="50" required readonly>
    </div>
 @endsection
 
