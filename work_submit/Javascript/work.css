@@ -212,6 +212,11 @@ header a{
     margin: 20px;
 }
 @media screen and (max-width: 400px){
+    #life_title{
+        margin-top: 0;
+        padding-top: 50px;
+        margin-bottom: 50px;
+    }
     .topic1{
         margin: 30px auto;
         width: 99%;
