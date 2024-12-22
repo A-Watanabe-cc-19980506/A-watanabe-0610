@@ -1,27 +1,30 @@
-body{
+body {
     font-family: serif;
     padding-top: 40px;
-    margin: 0 ;
+    margin: 0;
 }
-.header{
+
+.header {
     position: fixed;
     width: 100%;
-    height: 68px;
+    height: 10%;
     background-color: aliceblue;
     align-items: center;
     display: flex;
     top: 0;
-    left: 0 ;
+    left: 0;
     justify-content: space-between;
     z-index: 5;
     margin-bottom: 0px;
 }
-.hamburger{
+
+.hamburger {
     position: fixed;
     left: 0;
     z-index: 9999;
 }
-.btn{
+
+.btn {
     position: fixed;
     top: -7px;
     left: -7px;
@@ -32,7 +35,10 @@ body{
     align-items: center;
     z-index: 100;
 }
-.btn span,.btn span:before,.btn span:after{
+
+.btn span,
+.btn span:before,
+.btn span:after {
     content: '';
     display: block;
     height: 3px;
@@ -41,22 +47,26 @@ body{
     background-color: #555;
     position: absolute;
 }
-.btn span:before{
+
+.btn span:before {
     bottom: 8px;
 }
-.btn span:after{
+
+.btn span:after {
     top: 8px;
 }
-#hamburger_line:checked ~ .btn span,
-#hamburger_line:checked ~ .btn span::before,
-#hamburger_line:checked ~ .btn span::after
-{
+
+#hamburger_line:checked~.btn span,
+#hamburger_line:checked~.btn span::before,
+#hamburger_line:checked~.btn span::after {
     background-color: transparent;
 }
-#hamburger_line{
+
+#hamburger_line {
     display: none;
 }
-.headerbutton_sp{
+
+.headerbutton_sp {
     background-color: #fff;
     width: 100%;
     height: 10%;
@@ -67,6 +77,7 @@ body{
     z-index: 9997;
     transition: all 0.5s;
 }
+
 .top_menu_SP {
     display: flex;
     height: 100%;
@@ -79,42 +90,49 @@ body{
     margin-left: 10vw;
     margin-top: 0;
 }
-#hamburger_line:checked ~ .headerbutton_sp{
+
+#hamburger_line:checked~.headerbutton_sp {
     right: 0;
 }
-#hamburger_line:checked ~ .musk{
+
+#hamburger_line:checked~.mask {
     position: fixed;
     width: 100%;
     height: 100%;
     top: 0;
     right: 0;
 }
-#hamburger_line:checked ~ .musk .musk_label{
+
+#hamburger_line:checked~.mask .mask_label {
     position: fixed;
     width: 100%;
     height: 100%;
-    top:0;
+    top: 0;
     right: 0;
     z-index: 9995;
-    background:rgba(0, 0, 0, .5);
+    background: rgba(0, 0, 0, .5);
     display: block;
     cursor: pointer;
 }
-@media(min-width:401px){
-    .hamburger{
+
+@media(min-width:401px) {
+    .hamburger {
         display: none;
     }
 }
-@media (max-width:400px){
-    .header{
+
+@media (max-width:400px) {
+    .header {
         display: none;
     }
 }
-.headerbutton{
+
+.headerbutton {
     justify-content: center;
     width: fit-content;
 }
-.top{
+
+.top {
     width: 100%;
     height: 38vw;
     display: flex;
@@ -122,7 +140,8 @@ body{
     margin-top: -25px;
     margin-bottom: -145px;
 }
-.top_menu{
+
+.top_menu {
     display: flex;
     list-style: none;
     justify-content: right;
@@ -132,17 +151,21 @@ body{
     text-align: center;
     width: 35vw;
 }
-.top_menu li{
+
+.top_menu li {
     padding: 10px;
 }
-header a{
+
+header a {
     color: black;
     text-decoration: none;
 }
-.header h2{
+
+.header h2 {
     font-size: 1.5vw;
 }
-.title{
+
+.title {
     background-image: url(./img/main.jpg);
     background-size: 100%;
     background-repeat: no-repeat;
@@ -157,8 +180,9 @@ header a{
     text-align: center;
     aspect-ratio: 5 / 2;
     position: relative;
-    }
-.title_text{
+}
+
+.title_text {
     width: 100%;
     font-size: 6vw;
     text-align: center;
@@ -173,15 +197,17 @@ header a{
     animation-duration: 2s;
     animation-fill-mode: forwards;
 }
-@keyframes fadeIn{
-    0%{
-    }
-    100%{
+
+@keyframes fadeIn {
+    0% {}
+
+    100% {
         opacity: 1;
         transform: translate(-50%, -50%);
     }
 }
-.items1{
+
+.items1 {
     width: 85%;
     display: flex;
     flex-direction: row;
@@ -189,44 +215,57 @@ header a{
     padding: 10px;
     margin: 50px auto;
 }
-@media screen and (max-width: 400px){
-    .items1{
+
+@media screen and (max-width: 400px) {
+    .items1 {
         flex-direction: column;
     }
 }
-#life, #introduction, #contact{
+
+#life,
+#introduction,
+#contact {
     display: block;
     padding-top: 65px;
     margin-top: 65px;
 }
-#life div{
+
+#life div {
     margin: 0 auto;
 }
-#life_title{
+
+#life_title {
     margin-bottom: 50px;
 }
-.topic1{
+
+.topic1 {
     width: 80%;
     border: 3px solid lightgray;
     border-radius: 25px / 38px;
     margin: 20px;
 }
-@media screen and (max-width: 400px){
-    #life_title{
+
+@media screen and (max-width: 400px) {
+    #life_title {
         margin-top: 0;
         padding-top: 50px;
         margin-bottom: 50px;
     }
-    .topic1{
+
+    .topic1 {
         margin: 30px auto;
         width: 99%;
     }
 }
-.topic1 text{
+
+.topic1 text {
     width: 80%;
     height: 85%;
 }
-.circle1,.circle2,.circle3{
+
+.circle1,
+.circle2,
+.circle3 {
     margin: 0 auto;
     width: 100px;
     height: 100px;
@@ -241,35 +280,42 @@ header a{
     animation-duration: 1s;
     animation-fill-mode: forwards;
 }
-@keyframes fadeIn2{
-    0%{
-    }
-    100%{
+
+@keyframes fadeIn2 {
+    0% {}
+
+    100% {
         opacity: 1;
     }
 }
-.circle1{
+
+.circle1 {
     background: #ff7f50;
 }
-.circle2{
+
+.circle2 {
     background: #e0c0c0;
 }
-.circle3{
+
+.circle3 {
     background: #d5ead8;
 }
-.topic_title{
+
+.topic_title {
     text-align: center;
 }
-.topic1_text{
+
+.topic1_text {
     padding-inline: 23px;
     opacity: 0;
     transition: 2s;
 }
 
-.topic1_text.after{
+.topic1_text.after {
     opacity: 1;
 }
-.topic2{
+
+.topic2 {
     width: 90%;
     height: 75vh;
     margin: auto;
@@ -277,7 +323,10 @@ header a{
     display: flex;
     justify-content: center;
 }
-#orange,#grape,#strawberry{
+
+#orange,
+#grape,
+#strawberry {
     height: 100%;
     width: 90vw;
     color: white;
@@ -286,185 +335,239 @@ header a{
     justify-content: center;
     position: absolute;
 }
-#orange{
+
+#orange {
     opacity: 1;
     pointer-events: auto;
 }
-#orange.active{
+
+#orange.active {
     opacity: 0;
     pointer-events: none;
 }
-#grape{
+
+#grape {
     opacity: 0;
     pointer-events: none;
 }
-#grape.active{
+
+#grape.active {
     opacity: 1;
     pointer-events: auto;
 }
-#strawberry{
+
+#strawberry {
     opacity: 0;
     pointer-events: none;
 }
-#strawberry.active{
+
+#strawberry.active {
     opacity: 1;
     pointer-events: auto;
 }
-.introduction img{
+
+.introduction img {
     width: 600px;
     height: 100%;
     object-fit: cover;
     flex: 1;
 }
-.fruit{
+
+.fruit {
     text-align: center;
     font-size: 2.6vw;
     margin-bottom: -10px;
 }
-.topic2 h3{
+
+.topic2 h3 {
     font-size: 1.6vw;
 }
-.topic2 p{
+
+.topic2 p {
     font-size: 1.3vw;
     margin-top: -10px;
 }
-.orange_text,.grape_text,.strawberry_text{
+
+.orange_text,
+.grape_text,
+.strawberry_text {
     flex: 1;
     padding-left: 20px;
 }
-.orange_text,#orange_button{ 
+
+.orange_text,
+#orange_button {
     background-color: orange;
 }
-.grape_text,#grape_button{
+
+.grape_text,
+#grape_button {
     background-color: #ba55d3;
 }
-.strawberry_text,#strawberry_button{
+
+.strawberry_text,
+#strawberry_button {
     background-color: #dc143c;
 }
-.orange_img{
+
+.orange_img {
     background-image: url(img/orange.jpg);
     background-repeat: no-repeat;
     background-size: cover;
     width: 50%;
 }
-.grape_img{
+
+.grape_img {
     background-image: url(img/grape.jpg);
     background-repeat: no-repeat;
     background-size: cover;
     width: 50%;
 }
-.strawberry_img{
+
+.strawberry_img {
     background-image: url(img/strawberry.jpg);
     background-repeat: no-repeat;
     background-size: cover;
     width: 50%;
 }
-@media screen and (max-width: 400px){
-    #orange, #grape, #strawberry{
+
+@media screen and (max-width: 400px) {
+
+    #orange,
+    #grape,
+    #strawberry {
         width: 100%;
     }
-    .orange_img, .grape_img, .strawberry_img{
+
+    .orange_img,
+    .grape_img,
+    .strawberry_img {
         display: none;
     }
-    .fruit{
+
+    .fruit {
         font-size: 8vw;
     }
-    .orange_text{
+
+    .orange_text {
         background-image: url(img/orange.jpg);
         background-repeat: no-repeat;
         background-size: cover;
     }
-    .grape_text{
+
+    .grape_text {
         background-image: url(img/grape.jpg);
         background-repeat: no-repeat;
         background-size: cover;
     }
-    .strawberry_text{
+
+    .strawberry_text {
         background-image: url(img/strawberry.jpg);
         background-repeat: no-repeat;
         background-size: cover;
     }
-    .topic2 h2, .topic2 h3, .topic2 p{
+
+    .topic2 h2,
+    .topic2 h3,
+    .topic2 p {
         text-shadow: 1px 2px black;
     }
-    .topic2 h3{
+
+    .topic2 h3 {
         font-size: 4.9vw;
     }
-    .topic2 p{
+
+    .topic2 p {
         font-size: 4vw;
     }
 
 }
-.select{
+
+.select {
     height: 50px;
     width: 200px;
     margin: 50px auto;
     display: flex;
     justify-content: space-between;
 }
-.select button{
+
+.select button {
     width: 20px;
     height: 20px;
     border-radius: 50px;
-    border: 0 ;
+    border: 0;
     top: 50%;
     left: 50%;
     transition: 0ms;
 }
-.select button:hover{
-    transform: scale(2,2);
+
+.select button:hover {
+    transform: scale(2, 2);
     height: 20px;
 }
-#contact{
+
+#contact {
     width: 100%;
     margin: auto;
 }
-table{
+
+table {
     width: 90%;
     margin: 0 auto;
     border-collapse: collapse;
 }
-table tr{
+
+table tr {
     height: 80px;
 }
-table th,table td{
+
+table th,
+table td {
     border: solid 1px silver;
 }
-table th{
+
+table th {
     width: 30%;
     text-align: start;
     vertical-align: top;
     background-color: #d5ead8;
     padding: 10px;
 }
-table td{
+
+table td {
     width: 70%;
     padding: 10px;
     vertical-align: top;
 }
-table .sup{
+
+table .sup {
     font-size: 8px;
 }
+
 table .b {
     width: 100%;
     height: 30px;
     border: solid 1px silver;
 }
-textarea{
+
+textarea {
     width: 100%;
     height: 60px;
     border: solid 1px silver;
     resize: none;
 }
-.submit{
+
+.submit {
     margin-top: 50px;
     text-align: center;
 }
-.submit button{
-margin: 30 auto;
-border: solid 1px silver;
+
+.submit button {
+    margin: 30 auto;
+    border: solid 1px silver;
 }
-footer{
+
+footer {
     width: 100%;
     height: 40px;
     text-align: center;
