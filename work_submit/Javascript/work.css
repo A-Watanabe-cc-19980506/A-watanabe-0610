@@ -6,8 +6,8 @@ body{
 .header{
     position: fixed;
     width: 100%;
-    height: 40px;
-    background-color: lightblue;
+    height: 68px;
+    background-color: aliceblue;
     align-items: center;
     display: flex;
     top: 0;
@@ -23,8 +23,8 @@ body{
 }
 .btn{
     position: fixed;
-    top: 10px;
-    left: 10px;
+    top: -7px;
+    left: -7px;
     display: flex;
     height: 50px;
     width: 50px;
@@ -38,7 +38,7 @@ body{
     height: 3px;
     width: 25px;
     border-radius: 3px;
-    background-color: palegoldenrod;
+    background-color: #555;
     position: absolute;
 }
 .btn span:before{
@@ -57,8 +57,9 @@ body{
     display: none;
 }
 .headerbutton_sp{
-    background-color: lightblue;
+    background-color: #fff;
     width: 100%;
+    height: 10%;
     justify-content: center;
     position: fixed;
     top: 0;
@@ -68,12 +69,15 @@ body{
 }
 .top_menu_SP {
     display: flex;
+    height: 100%;
     list-style: none;
     justify-content: space-between;
-    font-size: 10px;
+    font-size: 3vw;
     cursor: pointer;
     align-items: center;
-    margin-right: 10vw;
+    margin-right: 18vw;
+    margin-left: 10vw;
+    margin-top: 0;
 }
 #hamburger_line:checked ~ .headerbutton_sp{
     right: 0;
@@ -108,46 +112,56 @@ body{
 }
 .headerbutton{
     justify-content: center;
+    width: fit-content;
 }
 .top{
-    margin-left: auto;
-    margin-right: auto;
+    width: 100%;
+    height: 38vw;
+    display: flex;
+    justify-content: center;
+    margin-top: -25px;
+    margin-bottom: -145px;
 }
-.top_menu {
+.top_menu{
     display: flex;
     list-style: none;
-    justify-content: space-between;
-    margin-left: 100px;
-    font-size: 10px;
+    justify-content: right;
+    font-size: 1.1vw;
+    padding-left: 0;
     cursor: pointer;
-    align-items: center;
-    width: 300px;
+    text-align: center;
+    width: 35vw;
 }
 .top_menu li{
-    width: 100%;
-    margin: 0 auto;
+    padding: 10px;
+}
+header a{
+    color: black;
+    text-decoration: none;
+}
+.header h2{
+    font-size: 1.5vw;
 }
 .title{
     background-image: url(./img/main.jpg);
-    background-size: auto 100%;
+    background-size: 100%;
     background-repeat: no-repeat;
-    background-position: center;
-    width: 90%;
-    height: 60vh;
+    background-position: top;
+    width: 99%;
+    opacity: .8;
     top: 0px;
-    left: 5%;
     margin-top: 0px;
+    margin-left: 0px;
+    margin-bottom: 0px;
+    padding-bottom: 0px;
     text-align: center;
+    aspect-ratio: 5 / 2;
     position: relative;
-    }
-@media(max-width:400px){
-    .title{
-        height: 25vh;
-    }
     }
 .title_text{
     width: 100%;
-    font-size: 5vw;
+    font-size: 6vw;
+    text-align: center;
     opacity: 0;
     color: white;
     position: absolute;
@@ -168,33 +182,44 @@ body{
     }
 }
 .items1{
+    width: 85%;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     padding: 10px;
+    margin: 50px auto;
 }
 @media screen and (max-width: 400px){
     .items1{
         flex-direction: column;
     }
 }
-.life div{
+#life, #introduction, #contact{
+    display: block;
+    padding-top: 65px;
+    margin-top: 65px;
+}
+#life div{
     margin: 0 auto;
+}
+#life_title{
+    margin-bottom: 50px;
 }
 .topic1{
     width: 80%;
     border: 3px solid lightgray;
-    border-radius: 75px / 50px;
-    margin: 10px;
+    border-radius: 25px / 38px;
+    margin: 20px;
 }
 @media screen and (max-width: 400px){
     .topic1{
-        margin: 10px auto;
+        margin: 30px auto;
+        width: 99%;
     }
 }
 .topic1 text{
-    width: 90%;
-    height: 90%;
+    width: 80%;
+    height: 85%;
 }
 .circle1,.circle2,.circle3{
     margin: 0 auto;
@@ -219,19 +244,19 @@ body{
     }
 }
 .circle1{
-    background: orange;
+    background: #ff7f50;
 }
 .circle2{
-    background: peachpuff;
+    background: #e0c0c0;
 }
 .circle3{
-    background: mediumturquoise;
+    background: #d5ead8;
 }
 .topic_title{
     text-align: center;
 }
 .topic1_text{
-    padding-inline: 10px;
+    padding-inline: 23px;
     opacity: 0;
     transition: 2s;
 }
@@ -240,13 +265,15 @@ body{
     opacity: 1;
 }
 .topic2{
-    height: 500px;
+    width: 90%;
+    height: 75vh;
+    margin: auto;
     position: relative;
     display: flex;
     justify-content: center;
 }
 #orange,#grape,#strawberry{
-    height: 500px;
+    height: 100%;
     width: 90vw;
     color: white;
     display: flex;
@@ -286,19 +313,28 @@ body{
 }
 .fruit{
     text-align: center;
+    font-size: 2.6vw;
+    margin-bottom: -10px;
+}
+.topic2 h3{
+    font-size: 1.6vw;
+}
+.topic2 p{
+    font-size: 1.3vw;
+    margin-top: -10px;
 }
 .orange_text,.grape_text,.strawberry_text{
     flex: 1;
-    padding: 20px;
+    padding-left: 20px;
 }
 .orange_text,#orange_button{ 
     background-color: orange;
 }
 .grape_text,#grape_button{
-    background-color: blueviolet;
+    background-color: #ba55d3;
 }
 .strawberry_text,#strawberry_button{
-    background-color: crimson;
+    background-color: #dc143c;
 }
 .orange_img{
     background-image: url(img/orange.jpg);
@@ -325,6 +361,9 @@ body{
     .orange_img, .grape_img, .strawberry_img{
         display: none;
     }
+    .fruit{
+        font-size: 8vw;
+    }
     .orange_text{
         background-image: url(img/orange.jpg);
         background-repeat: no-repeat;
@@ -343,6 +382,13 @@ body{
     .topic2 h2, .topic2 h3, .topic2 p{
         text-shadow: 1px 2px black;
     }
+    .topic2 h3{
+        font-size: 4.9vw;
+    }
+    .topic2 p{
+        font-size: 4vw;
+    }
+
 }
 .select{
     height: 50px;
@@ -358,57 +404,65 @@ body{
     border: 0 ;
     top: 50%;
     left: 50%;
-    transition: .1s;
+    transition: 0ms;
 }
 .select button:hover{
     transform: scale(2,2);
     height: 20px;
+}
+#contact{
+    width: 100%;
+    margin: auto;
 }
 table{
     width: 90%;
     margin: 0 auto;
     border-collapse: collapse;
 }
+table tr{
+    height: 80px;
+}
 table th,table td{
-    border: solid 1px;
-    height: 70px;
+    border: solid 1px silver;
 }
 table th{
     width: 30%;
-    background-color: rgb(149, 203, 173);
     text-align: start;
     vertical-align: top;
+    background-color: #d5ead8;
+    padding: 10px;
 }
 table td{
-    vertical-align: top;
     width: 70%;
+    padding: 10px;
+    vertical-align: top;
 }
-table sup{
-    margin-left: 10px;
-    font-size: 7px;
+table .sup{
+    font-size: 8px;
 }
 table .b {
-    width: 95%;
-    height: 50%;
-    margin-top: .5vh;
-    margin-left: 1.5vw;
+    width: 100%;
+    height: 30px;
+    border: solid 1px silver;
 }
 textarea{
-    width: 95%;
-    height: 90%;
-    margin-top: .5vh;
-    margin-left: 1.5vw;
+    width: 100%;
+    height: 60px;
+    border: solid 1px silver;
     resize: none;
 }
 .submit{
-    margin-top: 20px;
+    margin-top: 50px;
     text-align: center;
+}
+.submit button{
+margin: 30 auto;
+border: solid 1px silver;
 }
 footer{
     width: 100%;
     height: 40px;
     text-align: center;
-    margin-top: 20px;
-    padding: 20px 0;
-    border-top: solid 1px;
+    padding-bottom: 20px;
+    border-top: solid 1px silver;
 }
