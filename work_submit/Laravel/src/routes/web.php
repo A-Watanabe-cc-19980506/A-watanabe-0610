@@ -25,7 +25,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','adm
   // 管理画面トップ
   Route::get('/', 'admin\AdminController@index')->name('index');
   //商品一覧表示
-  Route::get('/product','admin\ProductController@showIndex')->name('showProductIndex');
+  Route::get('/product','admin\ProductController@index')->name('showProductIndex');
   // 商品登録画面表示
   Route::get('/product/add', 'admin\ProductController@showAdd')->name('showProductAdd');
   //商品登録実行
@@ -41,7 +41,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','adm
   //お知らせ登録実行
   Route::post('/notification/add','admin\NotificationController@add')->name('notificationAdd');
   //お知らせ一覧表示
-  Route::get('/notification','admin\NotificationController@showIndex')->name('showNotificationIndex');
+  Route::get('/notification','admin\NotificationController@index')->name('showNotificationIndex');
   //お知らせ登録削除
   Route::get('/notification/delete/{id}','admin\NotificationController@destroy')->name('notificationDelete');
   //お知らせ詳細表示

@@ -11,9 +11,9 @@
     @auth
         @if (auth()->user()->role === 1)
             <li class="li_a"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
-            <li class="li_a"><a href="{{ route('login.logout') }}">ログアウト</a></li>
+            <li class="li_a"><a class="li_a" href="{{ route('login.logout') }}">ログアウト</a></li>
         @elseif (auth()->user()->role === 0)
-            <li class="li_a"><a href="{{ route('login.logout') }}">ログアウト</a></li>
+            <li class="li_a"><a class="li_a" href="{{ route('login.logout') }}">ログアウト</a></li>
         @endif
     @endauth
 

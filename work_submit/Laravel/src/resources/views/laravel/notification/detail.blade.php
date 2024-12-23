@@ -3,7 +3,7 @@
         <title>お知らせ詳細</title>
     </head>
     <body>
-        <h1>{{ $notification->title }}</h1>
+        <h1 style="overflow-wrap:anywhere;">{{ $notification->title }}</h1>
         <div>
             <div>
                 <p>{!! nl2br(e($notification->text)) !!}</p>

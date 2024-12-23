@@ -24,7 +24,7 @@ class NotificationController extends Controller
         return redirect()->route('admin.showNotificationIndex');
     }
 
-    public function showIndex(){
+    public function index(){
         $notifications = Notification::orderByDesc('start_at')->orderBy('id')->get();
 
         return view('admin.notification.index',['notifications' => $notifications]);

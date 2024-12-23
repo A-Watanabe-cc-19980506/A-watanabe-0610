@@ -43,7 +43,7 @@ class ProductController extends Controller
     return redirect()->route('admin.showProductIndex');
   }
 
-  public function showIndex(){
+  public function index(){
     $products = Product::with('category')->get();
     $category_name = [
       1 => 'ファッション',
