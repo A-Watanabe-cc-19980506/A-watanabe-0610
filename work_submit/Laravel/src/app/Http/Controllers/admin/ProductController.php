@@ -4,7 +4,7 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductAddRequest;
-use App\Http\Requests\ProductDetailRequest;
+use App\Http\Requests\ProductUpdateRequest;
 use App\Models\Product;
 
 class ProductController extends Controller
@@ -52,7 +52,7 @@ class ProductController extends Controller
     return view('admin.product.detail',['product' => $product]);
   }
 
-  public function update(ProductDetailRequest $request){
+  public function update(ProductUpdateRequest $request){
     $product = Product::find($request->id);
     $product->update([
       "name" => $request->name,
