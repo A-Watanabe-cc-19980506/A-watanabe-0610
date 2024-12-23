@@ -1,0 +1,98 @@
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>よく使うタグをいくつか使ってみましょう</h1>
+    <h2>はじめはtableタグ</h2>
+    <h3>次にimgタグ</h3>
+    <h4>その次にulタグ</h4>
+    <h5>最後にformタグを使いましょう</h5>
+    <p>1.
+        <u>
+            <strong>tableタグ</strong>
+        </u>
+    </p>
+    <p>CSSを使えばtableの枠線をつけることができます。</p>
+    <!-- table -->
+
+    <table>
+        <tbody>
+          <tr>
+              <th>名前</th>
+              <th>年齢</th>
+              <th>出身</th>
+          </tr>
+          <tr>
+              <td>山田</td>
+              <td>30</td>
+              <td>大阪</td>
+          </tr>
+        </tbody>
+    </table>
+
+    <p>
+        2.
+      <u>
+        <strong>imgタグ</strong>
+      </u> 
+    </p>
+        <!-- img -->
+    <p>画像が表示されない場合のaltも設定してください。</p>
+    <img src="https://work.code-strategy.app/img/code.jpg" alt="text">
+    <p>
+        3.
+    <u>
+        <strong>ulタグ</strong>
+    </u>
+</p>
+
+<!-- ul -->
+ <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+ <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+ </ul>
+ <p>
+    4.
+    <u>
+        <strong>formタグ</strong>
+    </u>
+ </p>
+ <!-- form -->
+  <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。
+  </p>
+  <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。
+  </p>
+  <form method="get" action="#">
+    <label for="username">お名前:</label>
+    <input id="username" name="name" type="text" placeholder="田中 太郎"/><br>
+    <label for="gender">性別:</label> 
+    <input type="radio" id="male" name="gender" value="male">
+    <label for="male">男性</label>
+  
+    <input type="radio" id="female" name="gender" value="female">
+    <label for="female">女性</label>
+    <br>
+    <label for="age">年齢:</label>
+    <select name="age" id="age">
+        <option name="age" value="under20">20歳未満</option>
+        <option name="age" value="20th">20-29歳</option>
+        <option name="age" value="30th">30-39歳</option>
+        <option name="age" value="40th">40-49歳</option>
+        <option name="age" value="50th">50-59歳</option>
+        <option>60歳以上</option>
+    </select>
+    <br>
+    <label for="ambition">抱負:</label>
+    <textarea name="ambition" value="ambition" id="ambition"></textarea>
+    <input type="submit" value="送信">
+  </form>
+  <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
+  <a href="#">トップへ戻る</a>
+  <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+</body>
+</html>
