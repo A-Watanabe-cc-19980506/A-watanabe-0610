@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Favorite;
@@ -45,8 +44,7 @@ class LaravelController extends Controller
     }
 
     public function showCategory($id){
-      $category =Category::where('category_id', $id)->get();
-      $products = Product::whereIn('category_id',$category->pluck('id'))->get();
+      $products = Product::where('category_id',$id)->get();
       return view('laravel.product.category',['id'=>$id,'products'=>$products]);
     }
 

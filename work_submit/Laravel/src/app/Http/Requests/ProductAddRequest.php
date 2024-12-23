@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class ProductRequest extends FormRequest
+class ProductAddRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,7 +24,7 @@ class ProductRequest extends FormRequest
     public function rules()
     {
         return [
-            'category_id' => ['required', 'exists:categories'],
+            'category_id' => ['required', 'exists:categories,id'],
             'name' => ['required', 'max:255'],
             'price'=> ['required', 'digits_between:1,9',],
             'image_path' => ['required']

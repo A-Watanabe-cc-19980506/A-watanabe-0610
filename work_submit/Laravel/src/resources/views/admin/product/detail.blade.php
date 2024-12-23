@@ -25,7 +25,7 @@
             @enderror
             <br>
             <p class="label">カテゴリ</p>
-            <span>{{ $category_name[$product->category] }}</span>
+            <span>{{ $product->category }}</span>
             <input type="hidden" name="id" value="{{ $product->id }}">
             <br>
             <p class="label" style="margin-top:30px">商品画像</p>

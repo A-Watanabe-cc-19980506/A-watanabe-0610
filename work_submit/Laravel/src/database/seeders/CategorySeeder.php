@@ -16,13 +16,16 @@ class CategorySeeder extends Seeder
     {
         DB::table('categories')->insert([
             [
-                'category_id' =>1,
+                'category' => 'ファッション',
+                'category_img_path' => 'img/categoty/fashion.jpg'
             ],
             [
-                'category_id' =>2,
+                'category' => 'ホビー',
+                'category_img_path' => 'img/categoty/toys.jpg'
             ],
             [
-                'category_id' =>3,
+                'category' => '書籍',
+                'category_img_path' => 'img/categoty/books.jpg'
             ],
         ]);
     }

@@ -3,8 +3,7 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Category;
-use App\Http\Requests\ProductRequest;
+use App\Http\Requests\ProductAddRequest;
 use App\Http\Requests\ProductDetailRequest;
 use App\Models\Product;
 
@@ -16,12 +15,8 @@ class ProductController extends Controller
     return view('admin.product.add');
   }
 
-  public function add(ProductRequest $request){
-    $category = new Category;
+  public function add(ProductAddRequest $request){
     $product = new Product;
-
-    $category->category_id = $request->category_id;
-    $category->save();
 
     $img = $request->file('image_path');
     $path = $img->store('img','public');
@@ -30,28 +25,16 @@ class ProductController extends Controller
     $product->name = $request->name;
     $product->price = $request->price;
     $product->image_path = $path;
-    $product->category_id = $category->id;
-    $product->save();
-
-    $products = Product::with('category')->get();
-    $category_name = [
-      1 => 'ファッション',
-      2 => 'ホビー',
-      3 => '書籍'
-    ];
+    $product->category_id = $request->category_id;
+    $product->save();;
 
     return redirect()->route('admin.showProductIndex');
   }
 
   public function index(){
     $products = Product::with('category')->get();
-    $category_name = [
-      1 => 'ファッション',
-      2 => 'ホビー',
-      3 => '書籍'
-    ];
-
-    return view('admin.product.index',['products' => $products,'category_name'=>$category_name]);
+    
+    return view('admin.product.index',['products' => $products]);
   }
 
   public function destroy($id){
@@ -64,13 +47,9 @@ class ProductController extends Controller
   }
   public function detail($id){
     $product = Product::find($id);
-    $category_name = [
-      1 => 'ファッション',
-      2 => 'ホビー',
-      3 => '書籍'
-    ];
 
-    return view('admin.product.detail',['product' => $product,'category_name'=>$category_name]);
+
+    return view('admin.product.detail',['product' => $product]);
   }
 
   public function update(ProductDetailRequest $request){
