@@ -12,11 +12,29 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
+// トップ画面
+Route::get('/Noname/top', 'user\TopController@topView')->name('top');
+// ログイン
+Route::get('/login', 'user\LoginController@loginView')->name('login');
+Route::post('/login', 'user\LoginController@userLogin')->name('login');
+// ログアウト
+Route::get('/logout', 'user\LogoutController@userLogout')->name('logout');
+// 会員登録
+Route::get('/registration', 'user\registration\RegistrationController@registView')->name('registration');
+// 確認画面
+Route::get('/registration/confirm', 'user\registration\RegistrationController@registView')->name('confirm');
+Route::post('/registration/confirm', 'user\registration\ConfirmController@postValidates')->name('confirm');
+// 完了画面
+Route::post('/registration/complete', 'user\registration\CompleteController@register')->name('complete');
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
+Route::middleware(['AdminMiddleware'])->group(function(){
+  Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+    Route::get('/', 'admin\AdminController@index')->name('index');
+    // 商品登録画面
+    Route::get('/product/add', 'admin\product\ProductController@addView')->name('product.add');
+    Route::post('/product/add', 'admin\product\ProductController@add')->name('product.add');
+    // 商品一覧
+    Route::get('/product/list', 'admin\product\ProductListController@listView')->name('product.list');
+  });
 });
