@@ -14,13 +14,12 @@ class ProductController extends Controller
     return view('admin.product.add');
   }
 
+
   public function add(ProductAddRequest $request)
   {
     $product = new Product;
-
     $img = $request->file('image_path');
     $path = $img->store('img', 'public');
-
     $product->name = $request->name;
     $product->price = $request->price;
     $product->image_path = $path;
@@ -30,6 +29,7 @@ class ProductController extends Controller
     return redirect()->route('admin.showProductIndex');
   }
 
+
   public function index()
   {
     $products = Product::with('category')->get();
@@ -37,21 +37,23 @@ class ProductController extends Controller
     return view('admin.product.index', ['products' => $products]);
   }
 
+
   public function destroy($id)
   {
     $product = Product::find($id);
-
     $product->delete();
 
     return redirect()->route('admin.showProductIndex');
   }
   
+
   public function detail($id)
   {
     $product = Product::find($id);
 
     return view('admin.product.detail', ['product' => $product]);
   }
+
 
   public function update(ProductUpdateRequest $request)
   {

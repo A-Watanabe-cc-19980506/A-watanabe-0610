@@ -17,25 +17,26 @@ class TopController extends Controller
     $user_id = Auth::id();
     $favorited = Favorite::where('user_id', $user_id)->get();
     $favorited_products = Product::whereIn('id', $favorited->pluck('product_id'))->get();
+
     return view('laravel.index', ['products' => $products, 'favorited_products' => $favorited_products]);
   }
+
 
   public function detail($id)
   {
     $product = Product::find($id);
     $user_id = Auth::id();
     $favorite = Favorite::where('user_id', $user_id)->where('product_id', $id)->get();
+
     return view('laravel.product.detail', ['product' => $product, 'favorite' => $favorite]);
   }
+
 
   public function favorite(Request $request)
   {
     $user_id = Auth::id();
-
     $product_id = $request->product_id;
-
     $alreadyFavorite = Favorite::where('user_id', $user_id)->where('product_id', $product_id)->first();
-
     if (!$alreadyFavorite) {
       $favorite = new Favorite();
       $favorite->user_id = $user_id;
@@ -46,11 +47,14 @@ class TopController extends Controller
     }
   }
 
+
   public function showCategory($id)
   {
     $products = Product::where('category_id', $id)->get();
+
     return view('laravel.product.category', ['id' => $id, 'products' => $products]);
   }
+
 
   public function showNotificationIndex()
   {
@@ -68,6 +72,7 @@ class TopController extends Controller
     return view('laravel.notification.list', ['notifications' => $notifications]);
   }
 
+  
   public function showNotificationDetail($id)
   {
     $notification = Notification::find($id);

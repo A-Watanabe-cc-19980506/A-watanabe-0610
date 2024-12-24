@@ -12,11 +12,11 @@ class NotificationController extends Controller
     {
         return view('admin.notification.add');
     }
+    
 
     public function add(NotificationRequest $request)
     {
         $notification = new Notification;
-
         $notification->title = $request->title;
         $notification->text = $request->text;
         $notification->start_at = $request->start_at;
@@ -26,6 +26,7 @@ class NotificationController extends Controller
         return redirect()->route('admin.showNotificationIndex');
     }
 
+
     public function index()
     {
         $notifications = Notification::orderByDesc('start_at')->orderBy('id')->get();
@@ -33,14 +34,15 @@ class NotificationController extends Controller
         return view('admin.notification.index', ['notifications' => $notifications]);
     }
 
+
     public function destroy($id)
     {
         $notification = Notification::find($id);
-
         $notification->delete();
 
         return redirect()->route('admin.showNotificationIndex');
     }
+
 
     public function detail($id)
     {
@@ -48,6 +50,7 @@ class NotificationController extends Controller
 
         return view('admin.notification.detail', ['notification' => $notification]);
     }
+
 
     public function update(NotificationRequest $request)
     {

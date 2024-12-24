@@ -15,18 +15,20 @@ class IndexController extends Controller
         return view('registration.index');
     }
 
+
     public function confirm(IndexRequest $request)
     {
         session()->flashInput($request->all());
+
         return view("registration.confirm", [
             'index' => $request->all(),
         ]);
     }
 
+
     public function completed(Request $request)
     {
         $user = new User;
-
         $user->last_name_kana = $request->last_name_kana;
         $user->first_name_kana = $request->first_name_kana;
         $user->last_name_kanji = $request->last_name_kanji;
