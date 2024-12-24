@@ -5,19 +5,21 @@
 }
 
 .main_table {
-    border: solid 1px;
 }
 
 .border-bottom {
-    border: solid 1px gray;
+
 }
 
 .table_th {
+    border-top: solid 1px gray;
     border-left: solid 1px gray;
 }
+
 .table_td {
-    border-bottom: solid 1px gray;
     text-align: center;
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
 }
 
 .table_td_bottom {
@@ -25,7 +27,11 @@
 }
 
 .table_td_right {
-border-right: solid 1px gray;
+    border-right: solid 1px gray;
+}
+
+.table_tr {
+    border-right: solid 1px gray;
 }
 
 .text_decorate_red {
@@ -59,79 +65,64 @@ border-right: solid 1px gray;
     position: relative;
 }
 
-.div_circle_left_top {
+/* 共通の円形スタイル */
+.circle {
     position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background-color: lightgray;
+}
+
+/* 共通のダイヤモンド形スタイル */
+.diamond {
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+}
+
+.div_circle_left_top {
+    left: 0;
+    top: 0;
 }
 
 .div_diamond_left_top {
-position: absolute;
-width: 71.4px;
-height: 71.4px;
-left: 114.3px;
-top: 14.3px;
-transform: rotate(45deg);
-background-color: lightgray;
-}
-
-.div_diamond_right_top {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: lightgray;
-    right: 0px;
+    left: 114.3px;
+    top: 14.3px;
 }
 
 .div_circle_right_top {
-    position: absolute;
-    width: 71.4px;
-    height: 71.4px;
+    right: 0;
+    top: 0;
+}
+
+.div_diamond_right_top {
     right: 14.3px;
     top: 114.3px;
-    transform: rotate(45deg);
-    background-color: lightgray;
 }
 
-.div_diamond_left_bottom{
-position: absolute;
-width: 71.4px;
-height: 71.4px;
-background-color: lightgray;
-bottom: 114.3px;
-left: 14.3px;
-transform: rotate(45deg);
+
+.div_circle_left_bottom {
+    left: 0;
+    bottom: 0;
 }
 
-.div_circle_left_bottom{
-position: absolute;
-width: 100px;
-height: 100px;
-border-radius: 50%;
-bottom: 0px;
-background-color: lightgray;
+.div_diamond_left_bottom {
+    left: 14.3px;
+    bottom: 114.3px;
 }
-.div_diamond_right_bottom {
-    position: absolute;
-    width: 71.4px;
-    height: 71.4px;
-    background-color: lightgray;
-    bottom: 14.3px;
-    right: 114.3px;
-    transform: rotate(45deg);
-}
+
 
 .div_circle_right_bottom {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    bottom: 0px;
-    right: 0px;
-    background-color: lightgray;
+    right: 0;
+    bottom: 0;
+}
+
+.div_diamond_right_bottom {
+    right: 114.3px;
+    bottom: 14.3px;
 }
 
 .position_text_div {
