@@ -9,7 +9,7 @@ use App\Models\Notification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
-class LaravelController extends Controller
+class TopController extends Controller
 {
   public function index()
   {
@@ -52,7 +52,7 @@ class LaravelController extends Controller
     return view('laravel.product.category', ['id' => $id, 'products' => $products]);
   }
 
-  public function showNotification()
+  public function showNotificationIndex()
   {
     $notificationsList = Notification::orderByDesc('start_at')->orderBy('id')->get();
     $notifications = [];
