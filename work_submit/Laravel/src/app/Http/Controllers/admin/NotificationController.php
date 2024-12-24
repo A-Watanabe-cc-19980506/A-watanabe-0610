@@ -35,9 +35,9 @@ class NotificationController extends Controller
 
     public function destroy($id)
     {
-        $product = Notification::find($id);
+        $notification = Notification::find($id);
 
-        $product->delete();
+        $notification->delete();
 
         return redirect()->route('admin.showNotificationIndex');
     }

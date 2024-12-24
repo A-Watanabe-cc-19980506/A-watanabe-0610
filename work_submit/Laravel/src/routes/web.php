@@ -47,7 +47,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','adm
   //お知らせ詳細表示
   Route::get('/notification/detail/{id}','admin\NotificationController@detail')->name('notificationDetail');
   //お知らせ更新実行
-  Route::post('/notification/detail}','admin\NotificationController@update')->name('notificationUpdate');
+  Route::post('/notification/detail','admin\NotificationController@update')->name('notificationUpdate');
 });
 Route::group(['prefix' => '/registration', 'as' => 'registration.'], function(){
   //新規会員登録画面
@@ -60,15 +60,15 @@ Route::group(['prefix' => '/registration', 'as' => 'registration.'], function(){
 //トップ画面
 Route::group(['prefix' => '/laravel', 'as' => 'laravel.'], function(){
   // 商品トップ
-  Route::get('/', 'LaravelController@index')->name('index');
+  Route::get('/', 'TopController@index')->name('index');
   //商品詳細表示
-  Route::get('/product/detail/{id}','LaravelController@detail')->name('showDetail');
+  Route::get('/product/detail/{id}','TopController@detail')->name('showDetail');
   //お気に入り登録
-  Route::post('/favorite','LaravelController@favorite')->name('favorite');
+  Route::post('/favorite','TopController@favorite')->name('favorite');
   //カテゴリ別表示
-  Route::get('/product/category/{id}','LaravelController@showCategory')->name('showCategory');
+  Route::get('/product/category/{id}','TopController@showCategory')->name('showCategory');
   //お知らせ一覧表示
-  Route::get('notification/list','LaravelController@showNotification')->name('showNotificationList');
+  Route::get('notification/list','TopController@showNotificationIndex')->name('showNotificationList');
   //お知らせ詳細表示
-  Route::get('notification/detail/{id}','LaravelController@showNotificationDetail')->name('showNotificationDetail');
+  Route::get('notification/detail/{id}','TopController@showNotificationDetail')->name('showNotificationDetail');
 });
