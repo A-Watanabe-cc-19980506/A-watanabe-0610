@@ -16,3 +16,23 @@ $data = [
 ];
 
  -->
+
+ <?php
+    $data = [
+      ['name' => '中村', 'age' => 27],
+      ['name' => '田中', 'age' => 25],
+      ['name' => '高橋', 'age' => 29],
+      ['name' => '佐藤', 'age' => 21],
+      ['name' => '鈴木', 'age' => 31]
+    ];
+    
+    for($i = 0; $i < count($data); $i++){
+      if(isset($data[$i]["name"])){
+        echo "名前は",$data[$i]["name"],"です。";
+      }
+
+      if(isset($data[$i]["age"])){
+        echo "年齢は",$data[$i]["age"],"歳です。<br/>";
+      }
+    };
+ ?>
