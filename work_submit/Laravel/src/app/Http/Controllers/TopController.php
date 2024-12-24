@@ -22,11 +22,11 @@ class TopController extends Controller
   }
 
 
-  public function detail($id)
+  public function detail($product_id)
   {
-    $product = Product::find($id);
+    $product = Product::find($product_id);
     $user_id = Auth::id();
-    $favorite = Favorite::where('user_id', $user_id)->where('product_id', $id)->get();
+    $favorite = Favorite::where('user_id', $user_id)->where('product_id', $product_id)->get();
 
     return view('laravel.product.detail', ['product' => $product, 'favorite' => $favorite]);
   }
@@ -48,11 +48,11 @@ class TopController extends Controller
   }
 
 
-  public function showCategory($id)
+  public function showProductsByCategory($category_id)
   {
-    $products = Product::where('category_id', $id)->get();
+    $products = Product::where('category_id', $category_id)->get();
 
-    return view('laravel.product.category', ['id' => $id, 'products' => $products]);
+    return view('laravel.product.category', ['id' => $category_id, 'products' => $products]);
   }
 
 
@@ -73,9 +73,9 @@ class TopController extends Controller
   }
 
   
-  public function showNotificationDetail($id)
+  public function showNotificationDetail($notification_id)
   {
-    $notification = Notification::find($id);
+    $notification = Notification::find($notification_id);
 
     return view('laravel.notification.detail', ['notification' => $notification]);
   }

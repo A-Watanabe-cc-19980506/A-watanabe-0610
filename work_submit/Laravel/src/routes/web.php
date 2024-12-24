@@ -51,11 +51,11 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','adm
 });
 Route::group(['prefix' => '/registration', 'as' => 'registration.'], function(){
   //新規会員登録画面
-  Route::get('/index', 'IndexController@index')->name('index');
+  Route::get('/index', 'RegistrationController@index')->name('index');
   //登録情報確認
-  Route::post('/comfirm', 'IndexController@confirm')->name('confirm');
+  Route::post('/comfirm', 'RegistrationController@confirm')->name('confirm');
   //情報登録
-  Route::post('/completed','IndexController@completed')->name('completed');
+  Route::post('/completed','RegistrationController@completed')->name('completed');
 });
 //トップ画面
 Route::group(['prefix' => '/laravel', 'as' => 'laravel.'], function(){
@@ -66,7 +66,7 @@ Route::group(['prefix' => '/laravel', 'as' => 'laravel.'], function(){
   //お気に入り登録
   Route::post('/favorite','TopController@favorite')->name('favorite');
   //カテゴリ別表示
-  Route::get('/product/category/{id}','TopController@showCategory')->name('showCategory');
+  Route::get('/product/category/{id}','TopController@showProductsByCategory')->name('showProductsByCategory');
   //お知らせ一覧表示
   Route::get('notification/list','TopController@showNotificationIndex')->name('showNotificationList');
   //お知らせ詳細表示

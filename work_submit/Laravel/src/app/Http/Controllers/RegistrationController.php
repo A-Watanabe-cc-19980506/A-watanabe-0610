@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\IndexRequest;
+use App\Http\Requests\RegistrationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 
-class IndexController extends Controller
+class RegistrationController extends Controller
 {
     public function index()
     {
@@ -16,7 +16,7 @@ class IndexController extends Controller
     }
 
 
-    public function confirm(IndexRequest $request)
+    public function confirm(RegistrationRequest $request)
     {
         session()->flashInput($request->all());
 

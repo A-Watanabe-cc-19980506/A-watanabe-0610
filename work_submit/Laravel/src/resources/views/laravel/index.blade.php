@@ -108,7 +108,7 @@
     <div id="category_content" style="display: none">
         <div class="triple_div_parent">
             <div class="triple_div_child">
-                <a class="product_link" href="{{ route('laravel.showCategory', $id = 1) }}">
+                <a class="product_link" href="{{ route('laravel.showProductsByCategory', $id = 1) }}">
                     <div class="product_list_div">
                         <div class="product_upper">
                             <img src="{{ asset('img/category/fashion.jpg/') }}" class="product_img">
@@ -122,7 +122,7 @@
                 </a>
             </div>
             <div class="triple_div_child">
-                <a class="product_link" href="{{ route('laravel.showCategory', $id = 2) }}">
+                <a class="product_link" href="{{ route('laravel.showProductsByCategory', $id = 2) }}">
                     <div class="product_list_div">
                         <div class="product_upper">
                             <img src="{{ asset('img/category/toys.jpg/') }}" class="product_img">
@@ -136,7 +136,7 @@
                 </a>
             </div>
             <div class="triple_div_child">
-                <a class="product_link" href="{{ route('laravel.showCategory', $id = 3) }}">
+                <a class="product_link" href="{{ route('laravel.showProductsByCategory', $id = 3) }}">
                     <div class="product_list_div">
                         <div class="product_upper">
                             <img src="{{ asset('img/category/books.jpg/') }}" class="product_img">
