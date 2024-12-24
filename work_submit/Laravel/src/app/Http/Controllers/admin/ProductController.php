@@ -11,8 +11,6 @@ class ProductController extends Controller
 {
   public function showAdd()
   {
-    // $categories = Category::all()->toArray();
-    // return view('admin.product.add', compact('categories'));
     return view('admin.product.add');
   }
 
@@ -23,12 +21,11 @@ class ProductController extends Controller
     $img = $request->file('image_path');
     $path = $img->store('img', 'public');
 
-
     $product->name = $request->name;
     $product->price = $request->price;
     $product->image_path = $path;
     $product->category_id = $request->category_id;
-    $product->save();;
+    $product->save();
 
     return redirect()->route('admin.showProductIndex');
   }
@@ -48,10 +45,10 @@ class ProductController extends Controller
 
     return redirect()->route('admin.showProductIndex');
   }
+  
   public function detail($id)
   {
     $product = Product::find($id);
-
 
     return view('admin.product.detail', ['product' => $product]);
   }

@@ -15,9 +15,9 @@ class TopController extends Controller
   {
     $products = Product::all();
     $user_id = Auth::id();
-    $favorites = Favorite::where('user_id', $user_id)->get();
-    $favorites_prodcuts = Product::whereIn('id', $favorites->pluck('product_id'))->get();
-    return view('laravel.index', ['products' => $products, 'favorites_prodcuts' => $favorites_prodcuts]);
+    $favorited = Favorite::where('user_id', $user_id)->get();
+    $favorited_products = Product::whereIn('id', $favorited->pluck('product_id'))->get();
+    return view('laravel.index', ['products' => $products, 'favorited_products' => $favorited_products]);
   }
 
   public function detail($id)

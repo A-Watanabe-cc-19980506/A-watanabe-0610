@@ -65,24 +65,24 @@
     <div id="favorite_content" style="display: none">
         @auth
             @if (auth()->user()->role === 1 || auth()->user()->role === 0)
-                @if (!$favorites_prodcuts->isEmpty())
+                @if (!$favorited_products->isEmpty())
                     <?php $count = 0; ?>
-                    @foreach ($favorites_prodcuts as $favorites_prodcut)
+                    @foreach ($favorited_products as $favorited_product)
                         @if ($count % 3 == 0)
                             <div class="triple_div_parent">
                         @endif
                         <div class="triple_div_child">
-                            <a class="product_link" href="{{ route('laravel.showDetail', $favorites_prodcut->id) }}">
+                            <a class="product_link" href="{{ route('laravel.showDetail', $favorited_product->id) }}">
                                 <div class="product_list_div">
                                     <div class="product_upper">
-                                        <img src="{{ asset('storage/' . $favorites_prodcut->image_path) }}"
+                                        <img src="{{ asset('storage/' . $favorited_product->image_path) }}"
                                             class="product_img">
                                     </div>
                                     <div class="product_bottom">
-                                        <span class="product_name">{{ Str::limit($favorites_prodcut->name, 9, '…') }}</span>
+                                        <span class="product_name">{{ Str::limit($favorited_product->name, 9, '…') }}</span>
                                         &nbsp;&nbsp;
                                         <span
-                                            class="product_price">{{ number_format($favorites_prodcut->taxed_price, 0) }}</span>
+                                            class="product_price">{{ number_format($favorited_product->taxed_price, 0) }}</span>
                                     </div>
                                 </div>
                             </a>

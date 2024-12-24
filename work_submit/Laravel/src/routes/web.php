@@ -51,11 +51,11 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','adm
 });
 Route::group(['prefix' => '/registration', 'as' => 'registration.'], function(){
   //新規会員登録画面
-  Route::get('/index', 'registration\IndexController@index')->name('index');
+  Route::get('/index', 'IndexController@index')->name('index');
   //登録情報確認
-  Route::post('/comfirm', 'registration\IndexController@confirm')->name('confirm');
+  Route::post('/comfirm', 'IndexController@confirm')->name('confirm');
   //情報登録
-  Route::post('/completed','registration\IndexController@completed')->name('completed');
+  Route::post('/completed','IndexController@completed')->name('completed');
 });
 //トップ画面
 Route::group(['prefix' => '/laravel', 'as' => 'laravel.'], function(){
