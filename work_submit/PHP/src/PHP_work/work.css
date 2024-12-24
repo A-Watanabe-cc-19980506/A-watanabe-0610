@@ -41,7 +41,7 @@ a{
 
 /*メイン画像*/
 .main-image{
-    background-image: url(main.jpg);
+    background-image: url(./img/main.jpg);
     background-size: 100%;
     height: 38vw;
     width: 100%;
@@ -293,7 +293,7 @@ td{
 }
 
 .name{
-    width: 97%;
+    width: 95%;
     padding: 7px;
     border: 1px solid silver;
     position: absolute;
@@ -320,8 +320,8 @@ select{
 .inquiry{
     resize: none;
     position: absolute;
-    width: 97%;
-    padding: 15px;
+    width: 94%;
+    padding: 8px;
     border: 1px solid silver;
     left: 10px;
     top: -30px;
@@ -335,6 +335,24 @@ select{
 .send{
     margin-top: 10px;
     border: 1px solid silver;
+}
+
+.msg{
+    color: red;
+    margin: -35px;
+    margin-top: 20px;
+    margin-left: 10px;
+}
+
+.seibetu{
+    color: red;
+    margin: 0;
+    margin-bottom: -10px;
+}
+
+.radio{
+    margin-left: 10px;
+    margin-top: -10px;
 }
 
 /*フッター*/
@@ -480,17 +498,17 @@ nav{
     }
 
     .orange{
-        background-image: url(orange.jpg);
+        background-image: url(./img/orange.jpg);
         object-fit: cover;
     }
 
     .grape{
-        background-image: url(grape.jpg);
+        background-image: url(./img/grape.jpg);
         background-size: cover;
     }
 
     .strawberry{
-        background-image: url(strawberry.jpg);
+        background-image: url(./img/strawberry.jpg);
         background-size: cover;
     }
 
@@ -526,7 +544,7 @@ nav{
     }
 
     .name{
-        width: 90%;
+        width: 84%;
     }
 
     select{
@@ -534,7 +552,7 @@ nav{
     }
 
     .inquiry{
-        width: 90%;
+        width: 76%;
     }
 
     th{
