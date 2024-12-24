@@ -10,7 +10,7 @@
         @if (isset($notifications))
             <div>
                 @foreach ($notifications as $notification)
-                    <p>{{ Carbon\Carbon::parse($notification->start_at)->format('Y/m/d') }}&nbsp;&nbsp;
+                    <p>{{ $notification->trimStartAt }}&nbsp;&nbsp;
                         <a
                             href="{{ route('laravel.showNotificationDetail', $notification->id) }}">{{ Str::limit($notification->title, 20, '...') }}</a>
                     </p>

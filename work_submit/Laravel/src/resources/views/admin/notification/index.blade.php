@@ -20,8 +20,8 @@
             <tr>
                 <td>{{ $notification->id }}</td>
                 <td>{{ Str::limit($notification->title, 20, '...') }}</td>
-                <td>{{ Carbon\Carbon::parse($notification->start_at)->format('Y/m/d') }}</td>
-                <td>{{ Carbon\Carbon::parse($notification->end_at)->format('Y/m/d') }}</td>
+                <td>{{ $notification->trimStartAt }}</td>
+                <td>{{ $notification->trimEndAt }}</td>
                 <td><a href="{{ route('admin.notificationDetail', $notification->id) }}">詳細</a></td>
                 <td><a href="{{ route('admin.notificationDelete', $notification->id) }}"
                         onclick="return confirm('削除しますか?')">削除</a></td>

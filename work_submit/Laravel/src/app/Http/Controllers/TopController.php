@@ -61,8 +61,8 @@ class TopController extends Controller
     $notificationsList = Notification::orderByDesc('start_at')->orderBy('id')->get();
     $notifications = [];
     foreach ($notificationsList as $notification) {
-      $notification_start_at = Carbon::parse($notification->start_at)->format('Y/m/d');
-      $notification_end_at = Carbon::parse($notification->end_at)->format('Y/m/d');
+      $notification_start_at = $notification->trimStartAt;
+      $notification_end_at = $notification->trimEndAt;
       $now = Carbon::now()->format('Y/m/d');
       if ($now >= $notification_start_at && $now <= $notification_end_at) {
         array_push($notifications, $notification);
