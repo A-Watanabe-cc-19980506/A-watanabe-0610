@@ -1,11 +1,11 @@
-.top_area{
+.top_area {
     width: 100%;
     height: 6rem;
     max-height: 200px;
     border-bottom: solid 1px lightgray;
 }
 
-.header_list{
+.header_list {
     width: 100%;
     height: 50%;
     display: flex;
@@ -13,48 +13,48 @@
     justify-content: flex-start;
 }
 
-.start_section{
+.start_section {
     display: inline-flex;
     height: 100%;
     width: 15%;
     align-items: center;
 }
 
-.logo{
+.logo {
     width: 70%;
 }
 
-.center_section{
+.center_section {
     display: inline-flex;
     height: 100%;
     width: 50%;
     align-items: center;
 }
 
-.center_section form{
+.center_section form {
     margin-bottom: 0px;
 }
 
-#search{
+#search {
     width: 100%;
 }
 
-.search_input{
+.search_input {
     width: 80%;
 }
 
-.search_button{
+.search_button {
     width: 18%;
 }
 
-.end_section{
+.end_section {
     display: inline-flex;
     height: 100%;
     width: 35%;
     align-items: center;
 }
 
-.header_ul{
+.header_ul {
     display: flex;
     height: 100%;
     width: 100%;
@@ -63,58 +63,58 @@
     justify-content: space-evenly;
 }
 
-.header_li:first-child{
+.header_li:first-child {
     margin-left: 20px;
 }
 
-.li_a{
+.li_a {
     text-decoration: none;
     color: black;
     font-size: 0.8rem;
 }
 
-.products_tab_list{
+.products_tab_list {
     height: 50%;
     width: 35%;
     display: flex;
 }
 
-input[name="tab_item"]{
+input[name="tab_item"] {
     display: none;
 }
 
-.tab_label{
+.tab_label {
     color: gray;
     font-weight: bold;
-    width: calc(100%/3);
+    width: calc(100% / 3);
     height: 100%;
     line-height: 300%;
     text-align: center;
     display: block;
 }
 
-.tab_label:hover{
+.tab_label:hover {
     background-color: lightgray;
 }
 
-.products_tab_list input:checked + .tab_label{
-    background: linear-gradient(transparent 95%,red 95%);
+.products_tab_list input:checked + .tab_label {
+    background: linear-gradient(transparent 95%, red 95%);
 }
 
-.triple_div_parent{
+.triple_div_parent {
     width: 90%;
     display: flex;
     margin: auto;
     justify-content: flex-start;
 }
 
-.triple_div_child{
+.triple_div_child {
     width: 30%;
     height: 300px;
     margin: 0 10px;
 }
 
-.product_upper{
+.product_upper {
     height: 80%;
     width: 100%;
     display: flex;
@@ -122,32 +122,32 @@ input[name="tab_item"]{
     background-color: #f5f5f5;
 }
 
-.product_list_div{
+.product_list_div {
     width: 80%;
     margin: 0 auto;
 }
 
-.product_img{
+.product_img {
     height: 100%;
     width: 100%;
     object-fit: contain;
 }
 
-.product_bottom{
+.product_bottom {
     width: 100%;
     height: 20%;
     display: flex;
 }
 
-.product_link{
+.product_link {
     text-decoration: none;
     color: black;
 }
 
-.triple_div_chile:hover{
+.triple_div_chile:hover {
     opacity: 80%;
 }
 
-#container{
+#container {
     padding-top: 50px;
 }

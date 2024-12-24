@@ -2,11 +2,12 @@
 
 @section('css')
     <link rel="stylesheet" href="{{ asset('css/product.css') }}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 @endsection
 
-@section('header_style','style=height:3rem;')
+@section('header_style', 'style=height:3rem;')
 
 @section('header')
     @auth
@@ -24,7 +25,7 @@
     @endguest
 @endsection
 
-@section('header_list_style','style=padding-top:8px;')
+@section('header_list_style', 'style=padding-top:8px;')
 
 @section('product_detail')
     <div id="container" style="height: calc(100% - 49px)">
@@ -36,16 +37,16 @@
                 <p class="product_name">{{ $product->name }}</p>
                 @auth
                     @if (auth()->user()->role === 1 || auth()->user()->role === 0)
-                        @if(!$favorite->isEmpty() && $favorite->first()->product_id == $product->id)
+                        @if (!$favorite->isEmpty() && $favorite->first()->product_id == $product->id)
                             <span class="material-symbols-outlined fav_on" id="fav_icon">favorite</span>
                         @else
                             <span class="material-symbols-outlined" id="fav_icon">favorite</span>
                         @endif
                     @endif
                 @endauth
-                
+
                 <p>
-                    <span class="price">¥{{ number_format($product->taxed_price,0) }}</span>
+                    <span class="price">¥{{ number_format($product->taxed_price, 0) }}</span>
                     （税込）
                 </p>
                 <div class="note">
@@ -72,5 +73,5 @@
 @endsection
 
 @section('js')
-    <script src={{ asset("js/fetch.js") }}></script>
+    <script src={{ asset('js/fetch.js') }}></script>
 @endsection

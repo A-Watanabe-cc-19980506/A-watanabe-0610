@@ -24,10 +24,10 @@ class NotificationRequest extends FormRequest
     public function rules()
     {
         return [
-            'title' => ['required','max:255'],
-            'text' => ['required','max:255'],
-            'start_at' => ['required','date'],
-            'end_at' => ['required','date','after:start_at']
+            'title' => ['required', 'max:255'],
+            'text' => ['required', 'max:255'],
+            'start_at' => ['required', 'date'],
+            'end_at' => ['required', 'date', 'after:start_at']
         ];
     }
 }

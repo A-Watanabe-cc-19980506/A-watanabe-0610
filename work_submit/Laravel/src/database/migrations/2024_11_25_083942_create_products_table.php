@@ -23,7 +23,6 @@ class CreateProductsTable extends Migration
             $table->softDeletes();
 
             $table->foreign('category_id')->references('id')->on('categories');
-
         });
     }
 

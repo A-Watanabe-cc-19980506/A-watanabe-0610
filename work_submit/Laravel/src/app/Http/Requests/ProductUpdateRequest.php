@@ -25,7 +25,7 @@ class ProductUpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'max:255'],
-            'price'=> ['required', 'digits_between:1,9']
+            'price' => ['required', 'digits_between:1,9']
         ];
     }
 }

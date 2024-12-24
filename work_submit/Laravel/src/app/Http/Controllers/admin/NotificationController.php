@@ -8,11 +8,13 @@ use App\Models\Notification;
 
 class NotificationController extends Controller
 {
-    public function showAdd(){
+    public function showAdd()
+    {
         return view('admin.notification.add');
     }
 
-    public function add(NotificationRequest $request){
+    public function add(NotificationRequest $request)
+    {
         $notification = new Notification;
 
         $notification->title = $request->title;
@@ -24,28 +26,31 @@ class NotificationController extends Controller
         return redirect()->route('admin.showNotificationIndex');
     }
 
-    public function index(){
+    public function index()
+    {
         $notifications = Notification::orderByDesc('start_at')->orderBy('id')->get();
 
-        return view('admin.notification.index',['notifications' => $notifications]);
+        return view('admin.notification.index', ['notifications' => $notifications]);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $product = Notification::find($id);
-  
+
         $product->delete();
-  
+
         return redirect()->route('admin.showNotificationIndex');
-  
     }
 
-    public function detail($id){
+    public function detail($id)
+    {
         $notification = Notification::find($id);
 
-        return view('admin.notification.detail',['notification' => $notification]);
+        return view('admin.notification.detail', ['notification' => $notification]);
     }
 
-    public function update(NotificationRequest $request){
+    public function update(NotificationRequest $request)
+    {
         $notification = Notification::find($request->id);
         $notification->update([
             "title" => $request->title,

@@ -10,18 +10,21 @@ use App\Models\User;
 
 class IndexController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return view('registration.index');
-      }
-    
-    public function confirm(IndexRequest $request){
+    }
+
+    public function confirm(IndexRequest $request)
+    {
         session()->flashInput($request->all());
-        return view("registration.confirm",[
-            'index' => $request ->all(),
+        return view("registration.confirm", [
+            'index' => $request->all(),
         ]);
     }
-    
-    public function completed(Request $request){
+
+    public function completed(Request $request)
+    {
         $user = new User;
 
         $user->last_name_kana = $request->last_name_kana;
@@ -34,8 +37,7 @@ class IndexController extends Controller
         $user->save();
 
         $request->session()->regenerateToken();
-    
+
         return view("registration.completed");
-    
     }
 }

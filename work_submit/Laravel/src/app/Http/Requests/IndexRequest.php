@@ -12,9 +12,8 @@ class IndexRequest extends FormRequest
      * @return bool
      */
     public function authorize()
-    {   
-        if ($this->path() == 'registration/comfirm')
-        {
+    {
+        if ($this->path() == 'registration/comfirm') {
             return true;
         } else {
             return false;

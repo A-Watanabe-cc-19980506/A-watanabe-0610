@@ -9,17 +9,19 @@ use App\Models\Product;
 
 class ProductController extends Controller
 {
-  public function showAdd(){
+  public function showAdd()
+  {
     // $categories = Category::all()->toArray();
     // return view('admin.product.add', compact('categories'));
     return view('admin.product.add');
   }
 
-  public function add(ProductAddRequest $request){
+  public function add(ProductAddRequest $request)
+  {
     $product = new Product;
 
     $img = $request->file('image_path');
-    $path = $img->store('img','public');
+    $path = $img->store('img', 'public');
 
 
     $product->name = $request->name;
@@ -31,28 +33,31 @@ class ProductController extends Controller
     return redirect()->route('admin.showProductIndex');
   }
 
-  public function index(){
+  public function index()
+  {
     $products = Product::with('category')->get();
-    
-    return view('admin.product.index',['products' => $products]);
+
+    return view('admin.product.index', ['products' => $products]);
   }
 
-  public function destroy($id){
-      $product = Product::find($id);
+  public function destroy($id)
+  {
+    $product = Product::find($id);
 
-      $product->delete();
+    $product->delete();
 
-      return redirect()->route('admin.showProductIndex');
-
+    return redirect()->route('admin.showProductIndex');
   }
-  public function detail($id){
+  public function detail($id)
+  {
     $product = Product::find($id);
 
 
-    return view('admin.product.detail',['product' => $product]);
+    return view('admin.product.detail', ['product' => $product]);
   }
 
-  public function update(ProductUpdateRequest $request){
+  public function update(ProductUpdateRequest $request)
+  {
     $product = Product::find($request->id);
     $product->update([
       "name" => $request->name,
@@ -62,5 +67,3 @@ class ProductController extends Controller
     return redirect()->route('admin.showProductIndex');
   }
 }
-
-

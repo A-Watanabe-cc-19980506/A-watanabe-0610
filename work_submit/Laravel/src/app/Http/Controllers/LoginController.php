@@ -9,29 +9,32 @@ use App\Http\Requests\LoginRequest;
 
 class LoginController extends Controller
 {
-    public function showLogin(){
+    public function showLogin()
+    {
         return view('login');
     }
 
-    public function login(LoginRequest $request){
-        $credentials = $request->only('email','password');
-        if(Auth::attempt($credentials)){     
-                   
+    public function login(LoginRequest $request)
+    {
+        $credentials = $request->only('email', 'password');
+        if (Auth::attempt($credentials)) {
+
             $request->session()->regenerate();
             if (auth()->user()->role == 1) {
                 return redirect()->intended('admin');
-            } else {                 
+            } else {
                 return redirect()->intended('laravel');
             }
         }
 
         return
-            back() ->withErrors([
-            'error' => '入力された情報に誤りがあります。',
-        ])->onlyInput('email');
+            back()->withErrors([
+                'error' => '入力された情報に誤りがあります。',
+            ])->onlyInput('email');
     }
 
-    public function logout(Request $request){
+    public function logout(Request $request)
+    {
         Auth::logout();
 
         $request->session()->invalidate();

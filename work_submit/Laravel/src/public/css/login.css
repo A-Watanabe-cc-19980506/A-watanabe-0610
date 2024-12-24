@@ -3,22 +3,22 @@
     width: 50%;
     margin: auto;
     position: relative;
-    }
-.title{
+}
+.title {
     text-align: center;
     font-size: 1.5rem;
     font-weight: bold;
 }
-.input_label{
+.input_label {
     font-weight: bold;
     font-size: 0.9rem;
 }
-.input{
+.input {
     width: 100%;
     height: 7%;
     border: solid 1px lightgray;
-}    
-.submit{
+}
+.submit {
     margin-top: 30px;
     border: none;
     background-color: red;
@@ -27,7 +27,7 @@
     width: 100%;
     height: 7%;
 }
-.link{
+.link {
     position: absolute;
     right: 0;
 }
