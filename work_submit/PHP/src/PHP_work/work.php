@@ -1,3 +1,35 @@
+<?php
+session_start();
+$error = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $post = filter_input_array(INPUT_POST, $_POST);
+    //フォームの送信時にエラーをチェックする
+    if ($post['fullname'] === '') {
+        $error['fullname'] = 'blank';
+    }
+    if ($post['age'] === '') {
+        $error['age'] = 'blank';
+    }
+    if ($post['gender'] === '') {
+        $error['gender'] = 'blank';
+    }
+    if ($post['message'] === '') {
+        $error['message'] = 'blank';
+    }
+
+    if (count($error) === 0) {
+        //エラーがないので確認画面に移動
+        $_SESSION['form'] = $post;
+        header('Location: confirm.php');
+        exit();
+    }
+    } else {
+        if (isset($_SESSION['form'])) {
+        $post = $_SESSION['form'];
+        }
+    }
+?>
 <!DOCTYPE html>
 <html>
     <head>
@@ -5,7 +37,7 @@
         <meta charset="utf-8">
         <meta name="description" content="株式会社LWF">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
-        <link rel="stylesheet" href="work.css">
+        <link rel="stylesheet" type="text/css" href="work.css">
     </head>
     <body>
         <div class="header">
@@ -49,19 +81,19 @@
                     <h2>健康</h2>
                 </div>
                 <h3>健康的な生活の助けに</h3>
-                    <div class="subject scroll-up">
-                        <p>いつの時代も、健康の悩みは尽きないものです。</p>
-                        <p>食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
-                        <p>そんなあなたにおすすめしたいのが、食事に果物を一品足す習慣です。</p>
-                        <p>認知機能を向上させる
-                            <strong>プラム、</strong>
-                            がんを抑える
-                            <strong>柑橘類、</strong>
-                            胃腸の不快感を和らげる
-                            <strong>キウイ</strong>
-                            などが挙げればきりがないほどです。
-                        </p>
-                    </div>
+                <div class="subject scroll-up">
+                    <p>いつの時代も、健康の悩みは尽きないものです。</p>
+                    <p>食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
+                    <p>そんなあなたにおすすめしたいのが、食事に果物を一品足す習慣です。</p>
+                    <p>認知機能を向上させる
+                        <strong>プラム、</strong>
+                        がんを抑える
+                        <strong>柑橘類、</strong>
+                        胃腸の不快感を和らげる
+                        <strong>キウイ</strong>
+                        などが挙げればきりがないほどです。
+                    </p>
+                </div>
             </div>
 
             <div class="flame">
@@ -108,7 +140,7 @@
 
             <div id="orange_screen" class="fruits">
                 <div class="photo">
-                    <img src="orange.jpg" alt="オレンジ">
+                    <img src="./img/orange.jpg" alt="オレンジ">
                 </div>
                 <div class="square orange">
                     <h3>オレンジ</h3>
@@ -125,7 +157,7 @@
 
             <div id="grape_screen" class="fruits hidden">
                 <div class="photo">
-                    <img src="grape.jpg" alt="グレープ">
+                    <img src="./img/grape.jpg" alt="グレープ">
                 </div>
                 <div class="square grape">
                     <h3>ブドウ</h3>
@@ -142,7 +174,7 @@
 
             <div id="strawberry_screen" class="fruits hidden">
                 <div class="photo">
-                    <img src="strawberry.jpg" alt="イチゴ">
+                    <img src="./img/strawberry.jpg" alt="イチゴ">
                 </div>
                 <div class="square strawberry">
                     <h3>イチゴ</h3>
@@ -169,49 +201,66 @@
         <!-- inquiry -->
         <h2 id="inquiry" class="subtitle">お問い合わせ</h2>
         <div class="box">
-            <form>
+            <form action="work.php" method="POST">
                 <table>
                     <tr>
                         <th>お名前</th>
                         <td>
-                            <input class="name" type="text" name="fullname">
+                            <input class="name" type="text" name="fullname" maxlength="30" value="<?php echo htmlspecialchars($post['fullname']); ?>" required>
+                            <?php if ($error['fullname'] === 'blank'): ?>
+                                <p class="msg">この項目は必須です。</p>
+                            <?php endif; ?>
                             <br>
-                            <p class="example">例）山田 太郎</p>
+                            <!--<p class="example">例）山田 太郎</p>-->
                         </td>
                     </tr>
                     <tr>
                         <th>ご年齢</th>
                         <td>
-                            <select name="age">
-                                <option>20歳未満</option>
-                                <option>20~29歳</option>
-                                <option>30~39歳</option>
-                                <option>40~49歳</option>
-                                <option>50~59歳</option>
-                                <option>60~69歳</option>
-                                <option>70歳以上</option>
+                            <select name="age" required>
+                                <?php
+                                    $age = ["20歳未満","20~29歳","30~39歳","40~49歳","50~59歳","60~69歳","70歳以上"];
+                                    foreach ($age as $value) {
+                                        echo "<option value=\"$value\">$value</option>";
+                                    }
+                                    echo htmlspecialchars($post['value']);
+                                ?>
                             </select>
+                            <?php if ($error['value'] === 'blank'): ?>
+                                <p class="msg">この項目は必須です。</p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr>
                         <th>性別</th>
                         <td>
-                            <input type="radio" name="gender">男性
-                            <br>
-                            <input type="radio" name="gender">女性
+                            <div class="radio">
+                                <input id="male" type="radio" name="gender" value="男性" required>
+                                <label for="male">男性</label>
+                                <br>
+                                <input id="female" type="radio" name="gender" value="女性">
+                                <label for="female">女性</label>
+                                <input type="radio" name="gender" value="" checked="checked" style="display:none;">
+                                <?php if ($error['gender'] === 'blank'): ?>
+                                    <p class="seibetu">この項目は必須です。</p>
+                                <?php endif; ?>
+                            </div>
                         </td>
                     </tr>
                     <tr>
                         <th>お問い合わせ内容<br></th>
                         <td>
-                            <textarea type="text" class="inquiry"></textarea>
+                            <textarea class="inquiry" type="text" name="message" maxlength="1000" required><?php echo htmlspecialchars($post['message']); ?></textarea>
+                            <?php if ($error['message'] === 'blank'): ?>
+                                <p class="msg">この項目は必須です。</p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 </table>
-
+                
                 <div class="confurmation">
                     <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                    <input type="submit" value="送信">
+                    <input type="submit" name="confirm" value="送信">
                 </div>
             </form>
         </div>
