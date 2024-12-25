@@ -60,15 +60,15 @@ Route::group(['prefix' => '/registration', 'as' => 'registration.'], function(){
 //トップ画面
 Route::group(['prefix' => '/laravel', 'as' => 'laravel.'], function(){
   // 商品トップ
-  Route::get('/', 'TopController@index')->name('index');
+  Route::get('/', 'top\ProductController@index')->name('index');
   //商品詳細表示
-  Route::get('/product/detail/{id}','TopController@detail')->name('showDetail');
+  Route::get('/product/detail/{id}','top\ProductController@detail')->name('showDetail');
   //お気に入り登録
-  Route::post('/favorite','TopController@favorite')->name('favorite');
+  Route::post('/favorite','top\ProductController@favorite')->name('favorite');
   //カテゴリ別表示
-  Route::get('/product/category/{id}','TopController@showProductsByCategory')->name('showProductsByCategory');
+  Route::get('/product/category/{id}','top\ProductController@showProductsByCategory')->name('showProductsByCategory');
   //お知らせ一覧表示
-  Route::get('notification/list','TopController@showNotificationIndex')->name('showNotificationList');
+  Route::get('notification/list','top\NotificationController@showNotificationIndex')->name('showNotificationList');
   //お知らせ詳細表示
-  Route::get('notification/detail/{id}','TopController@showNotificationDetail')->name('showNotificationDetail');
+  Route::get('notification/detail/{id}','top\NotificationController@showNotificationDetail')->name('showNotificationDetail');
 });

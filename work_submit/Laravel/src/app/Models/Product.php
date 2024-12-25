@@ -27,25 +27,7 @@ class Product extends Model
         'taxed_price'
     ];
 
-
-    public function category()
-    {
-        return $this->belongsTo('App\Models\Category');
-    }
-
-
-    public function user()
-    {
-        return $this->belongsTo('App\Models\User');
-    }
-
-
-    public function favorite()
-    {
-        return $this->hasMany('App\Models\Favorite');
-    }
-
-
+    
     public function getCategoryAttribute()
     {
         return Category::find($this->category_id)->category;
