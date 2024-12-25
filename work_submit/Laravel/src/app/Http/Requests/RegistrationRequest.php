@@ -36,16 +36,4 @@ class RegistrationRequest extends FormRequest
             'password' => 'required|between:7,50',
         ];
     }
-
-    public function attributes()
-    {
-        return [
-            'last_name_kana' => 'セイ',
-            'first_name_kana' => 'メイ',
-            'last_name_kanji' => '姓',
-            'first_name_kanji' => '名',
-            'email'           => 'メールアドレス',
-            'password'        => 'パスワード',
-        ];
-    }
 }
