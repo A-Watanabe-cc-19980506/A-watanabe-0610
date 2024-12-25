@@ -1,0 +1,129 @@
+
+.separate_section {
+    width: 100%;
+    background: lightgray;
+}
+
+.table_th {
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+}
+
+.table_td {
+    text-align: center;
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+}
+
+.table_td_bottom {
+    border-bottom: solid 1px gray;
+}
+
+.table_td_right {
+    border-right: solid 1px gray;
+}
+
+.table_tr {
+    border-right: solid 1px gray;
+}
+
+.text_decorate_red {
+        color: red;
+        font-weight: bold;
+}
+
+.justify_img {
+    margin: auto;
+    text-align: center;
+}
+
+.main_img {
+    border-radius: 10%;
+    margin: auto;
+}
+
+.language_ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.language_li:hover {
+    color: red;
+}
+
+.top_div {
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+
+/* 共通の円形スタイル */
+.circle {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+
+/* 共通のダイヤモンド形スタイル */
+.diamond {
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+}
+
+.div_circle_left_top {
+    left: 0;
+    top: 0;
+}
+
+.div_diamond_left_top {
+    left: 114.3px;
+    top: 14.3px;
+}
+
+.div_circle_right_top {
+    right: 0;
+    top: 0;
+}
+
+.div_diamond_right_top {
+    right: 14.3px;
+    top: 114.3px;
+}
+
+.div_circle_left_bottom {
+    left: 0;
+    bottom: 0;
+}
+
+.div_diamond_left_bottom {
+    left: 14.3px;
+    bottom: 114.3px;
+}
+
+.div_circle_right_bottom {
+    right: 0;
+    bottom: 0;
+}
+
+.div_diamond_right_bottom {
+    right: 114.3px;
+    bottom: 14.3px;
+}
+
+.position_text_div {
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.position_text {
+    color: white;
+    text-shadow: 2px 2px black;
+}
