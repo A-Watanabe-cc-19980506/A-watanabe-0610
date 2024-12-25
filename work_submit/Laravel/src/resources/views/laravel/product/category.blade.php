@@ -29,13 +29,7 @@
 @section('category')
     <div id="container">
         <h1 style="text-align: center">
-            @if ($id == 1)
-                ファッション
-            @elseif($id == 2)
-                ホビー
-            @elseif($id == 3)
-                書籍
-            @endif
+            {{ $category->category }}
         </h1>
         @if (isset($products))
             <?php $count = 0; ?>

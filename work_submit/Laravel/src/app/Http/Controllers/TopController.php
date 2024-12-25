@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Favorite;
+use App\Models\Category;
 use App\Models\Notification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -17,8 +18,9 @@ class TopController extends Controller
     $user_id = Auth::id();
     $favorited = Favorite::where('user_id', $user_id)->get();
     $favorited_products = Product::whereIn('id', $favorited->pluck('product_id'))->get();
+    $categories = Category::all();
 
-    return view('laravel.index', ['products' => $products, 'favorited_products' => $favorited_products]);
+    return view('laravel.index', ['products' => $products, 'favorited_products' => $favorited_products, 'categories' => $categories]);
   }
 
 
@@ -51,8 +53,9 @@ class TopController extends Controller
   public function showProductsByCategory($category_id)
   {
     $products = Product::where('category_id', $category_id)->get();
+    $category = Category::find($category_id);
 
-    return view('laravel.product.category', ['id' => $category_id, 'products' => $products]);
+    return view('laravel.product.category', ['id' => $category_id, 'products' => $products, 'category' => $category]);
   }
 
 

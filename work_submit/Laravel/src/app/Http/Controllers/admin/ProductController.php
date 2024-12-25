@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductAddRequest;
 use App\Http\Requests\ProductUpdateRequest;
 use App\Models\Product;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
   public function showAdd()
   {
-    return view('admin.product.add');
+    $categories = Category::all();
+
+    return view('admin.product.add',['categories' => $categories]);
   }
 
 

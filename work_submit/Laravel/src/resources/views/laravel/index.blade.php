@@ -61,96 +61,82 @@
                     </div>
                 @endif
             @endif
-    </div>
-    <div id="favorite_content" style="display: none">
-        @auth
-            @if (auth()->user()->role === 1 || auth()->user()->role === 0)
-                @if (!$favorited_products->isEmpty())
-                    <?php $count = 0; ?>
-                    @foreach ($favorited_products as $favorited_product)
-                        @if ($count % 3 == 0)
-                            <div class="triple_div_parent">
-                        @endif
-                        <div class="triple_div_child">
-                            <a class="product_link" href="{{ route('laravel.showDetail', $favorited_product->id) }}">
-                                <div class="product_list_div">
-                                    <div class="product_upper">
-                                        <img src="{{ asset('storage/' . $favorited_product->image_path) }}"
-                                            class="product_img">
+        </div>
+        <div id="favorite_content" style="display: none">
+            @auth
+                @if (auth()->user()->role === 1 || auth()->user()->role === 0)
+                    @if (!$favorited_products->isEmpty())
+                        <?php $count = 0; ?>
+                        @foreach ($favorited_products as $favorited_product)
+                            @if ($count % 3 == 0)
+                                <div class="triple_div_parent">
+                            @endif
+                            <div class="triple_div_child">
+                                <a class="product_link" href="{{ route('laravel.showDetail', $favorited_product->id) }}">
+                                    <div class="product_list_div">
+                                        <div class="product_upper">
+                                            <img src="{{ asset('storage/' . $favorited_product->image_path) }}"
+                                                class="product_img">
+                                        </div>
+                                        <div class="product_bottom">
+                                            <span class="product_name">{{ Str::limit($favorited_product->name, 9, '…') }}</span>
+                                            &nbsp;&nbsp;
+                                            <span
+                                                class="product_price">{{ number_format($favorited_product->taxed_price, 0) }}</span>
+                                        </div>
                                     </div>
-                                    <div class="product_bottom">
-                                        <span class="product_name">{{ Str::limit($favorited_product->name, 9, '…') }}</span>
-                                        &nbsp;&nbsp;
-                                        <span
-                                            class="product_price">{{ number_format($favorited_product->taxed_price, 0) }}</span>
-                                    </div>
+                                </a>
+                            </div>
+                            @if ($count % 3 == 2)
                                 </div>
-                            </a>
-                        </div>
-                        @if ($count % 3 == 2)
+                            @endif
+                            <?php $count++; ?>
+                        @endforeach
+                        @if ($count % 3 != 0)
                             </div>
                         @endif
-                        <?php $count++; ?>
-                    @endforeach
-                    @if ($count % 3 != 0)
+                    @else
+                        お気に入り登録されている商品はありません。
+                    @endif
+                @endif
+            @endauth
+
+            @guest
+                お気に入り機能はログインするとご利用できます。
+            @endguest
+        </div>
+        
+        <div id="category_content" style="display: none">
+            @if (isset($categories))
+                <?php $count = 0; ?>
+                @foreach ($categories as $category)
+                    @if ($count % 3 == 0)
+                        <div class="triple_div_parent">
+                    @endif
+                    <div class="triple_div_child">
+                        <a class="product_link" href="{{ route('laravel.showProductsByCategory', $category->id) }}">
+                            <div class="product_list_div">
+                                <div class="product_upper">
+                                    <img src="{{ asset($category->category_img_path) }}" class="product_img">
+                                </div>
+                                <div class="product_bottom">
+                                    <span>{{ $category->category }}</span>
+                                    &nbsp;&nbsp;
+                                    <span></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    @if ($count % 3 == 2)
                         </div>
                     @endif
-                @else
-                    お気に入り登録されている商品はありません。
-                 @endif
+                    <?php $count++; ?>
+                @endforeach
+                @if ($count % 3 != 0)
+                    </div>
+                @endif
             @endif
-        @endauth
-
-        @guest
-            お気に入り機能はログインするとご利用できます。
-        @endguest
-    </div>
-    <div id="category_content" style="display: none">
-        <div class="triple_div_parent">
-            <div class="triple_div_child">
-                <a class="product_link" href="{{ route('laravel.showProductsByCategory', $id = 1) }}">
-                    <div class="product_list_div">
-                        <div class="product_upper">
-                            <img src="{{ asset('img/category/fashion.jpg/') }}" class="product_img">
-                        </div>
-                        <div class="product_bottom">
-                            <span>ファッション</span>
-                            &nbsp;&nbsp;
-                            <span></span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="triple_div_child">
-                <a class="product_link" href="{{ route('laravel.showProductsByCategory', $id = 2) }}">
-                    <div class="product_list_div">
-                        <div class="product_upper">
-                            <img src="{{ asset('img/category/toys.jpg/') }}" class="product_img">
-                        </div>
-                        <div class="product_bottom">
-                            <span>ホビー</span>
-                            &nbsp;&nbsp;
-                            <span></span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="triple_div_child">
-                <a class="product_link" href="{{ route('laravel.showProductsByCategory', $id = 3) }}">
-                    <div class="product_list_div">
-                        <div class="product_upper">
-                            <img src="{{ asset('img/category/books.jpg/') }}" class="product_img">
-                        </div>
-                        <div class="product_bottom">
-                            <span>書籍</span>
-                            &nbsp;&nbsp;
-                            <span></span>
-                        </div>
-                    </div>
-                </a>
-            </div>
         </div>
-    </div>
     </div>
 @endsection
 

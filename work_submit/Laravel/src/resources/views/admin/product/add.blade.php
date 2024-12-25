@@ -13,9 +13,9 @@
             <label class="input_label" for="category_id">カテゴリ</label>
             <br>
             <select class="text_input_w100" name="category_id" value="{{ old('category_id') }}" required>
-                <option value="1">ファッション</option>
-                <option value="2">ホビー</option>
-                <option value="3">書籍</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}">{{ $category->category }}</option>
+                @endforeach
             </select>
             @error('category_id')
                 <div>
