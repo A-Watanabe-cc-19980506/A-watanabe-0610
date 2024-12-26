@@ -21,10 +21,10 @@
                 <td>{{ $product['category'] }}</td>
                 <td>{{ $product['price'] }}</td>
                 <td>
-                    <a href="">詳細</a>
+                    <a href="{{ route('admin.product.detail', $product['id']) }}">詳細</a>
                 </td>
                 <td>
-                    <a href="">削除</a>
+                    <a href="{{ route('admin.product.delete', $product['id']) }}" onclick="return confirm('削除しますか?')">削除</a>
                 </td>
             </tr>
             @endforeach

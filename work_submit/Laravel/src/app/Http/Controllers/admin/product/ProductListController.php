@@ -13,4 +13,10 @@ class ProductListController extends Controller
         $products = Product::all()->toArray();
         return view('admin.product.list', compact('products'));
     }
+
+    public function listDelete($id)
+    {
+        Product::find($id)->delete();
+        return redirect()->route('admin.product.list');
+    }
 }

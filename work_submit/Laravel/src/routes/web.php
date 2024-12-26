@@ -36,5 +36,8 @@ Route::middleware(['AdminMiddleware'])->group(function(){
     Route::post('/product/add', 'admin\product\ProductController@add')->name('product.add');
     // 商品一覧
     Route::get('/product/list', 'admin\product\ProductListController@listView')->name('product.list');
+    Route::get('/product/delete/{id}', 'admin\product\ProductListController@listDelete')->name('product.delete');
+    // 商品詳細
+    Route::get('/product/detail/{id}', 'admin\product\ProductDetailController@detailView')->name('product.detail');
   });
 });
