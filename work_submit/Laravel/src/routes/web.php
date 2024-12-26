@@ -23,9 +23,9 @@ Route::group(['prefix' => '/login', 'as' => 'login.'], function(){
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','admin']], function(){
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+  Route::get('/', 'admin\AdminController@showIndex')->name('showIndex');
   //商品一覧表示
-  Route::get('/product','admin\ProductController@index')->name('showProductIndex');
+  Route::get('/product','admin\ProductController@showIndex')->name('showProductIndex');
   // 商品登録画面表示
   Route::get('/product/add', 'admin\ProductController@showAdd')->name('showProductAdd');
   //商品登録実行
@@ -33,7 +33,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','adm
   //商品登録削除
   Route::get('/product/delete/{id}','admin\ProductController@destroy')->name('productDelete');
   //商品詳細表示
-  Route::get('/product/detail/{id}','admin\ProductController@detail')->name('productDetail');
+  Route::get('/product/detail/{id}','admin\ProductController@showDetail')->name('showProductDetail');
   //商品更新実行
   Route::post('/product/detail','admin\ProductController@update')->name('productUpdate');
   //お知らせ登録画面表示
@@ -41,17 +41,17 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>['auth','adm
   //お知らせ登録実行
   Route::post('/notification/add','admin\NotificationController@add')->name('notificationAdd');
   //お知らせ一覧表示
-  Route::get('/notification','admin\NotificationController@index')->name('showNotificationIndex');
+  Route::get('/notification','admin\NotificationController@showIndex')->name('showNotificationIndex');
   //お知らせ登録削除
   Route::get('/notification/delete/{id}','admin\NotificationController@destroy')->name('notificationDelete');
   //お知らせ詳細表示
-  Route::get('/notification/detail/{id}','admin\NotificationController@detail')->name('notificationDetail');
+  Route::get('/notification/detail/{id}','admin\NotificationController@showDetail')->name('showNotificationDetail');
   //お知らせ更新実行
   Route::post('/notification/detail','admin\NotificationController@update')->name('notificationUpdate');
 });
 Route::group(['prefix' => '/registration', 'as' => 'registration.'], function(){
   //新規会員登録画面
-  Route::get('/index', 'RegistrationController@index')->name('index');
+  Route::get('/index', 'RegistrationController@showIndex')->name('showIndex');
   //登録情報確認
   Route::post('/comfirm', 'RegistrationController@confirm')->name('confirm');
   //情報登録
@@ -60,7 +60,7 @@ Route::group(['prefix' => '/registration', 'as' => 'registration.'], function(){
 //トップ画面
 Route::group(['prefix' => '/laravel', 'as' => 'laravel.'], function(){
   // 商品トップ
-  Route::get('/', 'top\ProductController@index')->name('index');
+  Route::get('/', 'top\ProductController@showIndex')->name('showIndex');
   //商品詳細表示
   Route::get('/product/detail/{id}','top\ProductController@detail')->name('showDetail');
   //お気に入り登録

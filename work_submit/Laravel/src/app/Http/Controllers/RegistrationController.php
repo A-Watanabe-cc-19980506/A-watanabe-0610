@@ -10,7 +10,7 @@ use App\Models\User;
 
 class RegistrationController extends Controller
 {
-    public function index()
+    public function showIndex()
     {
         return view('registration.index');
     }

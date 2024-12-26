@@ -10,7 +10,7 @@
     <div id="container">
         <p class="title">ユーザー登録が完了しました。</p>
         <div class="top_btn">
-            <a class="link" href="{{ route('laravel.index') }}">トップへ戻る</a>
+            <a class="link" href="{{ route('laravel.showIndex') }}">トップへ戻る</a>
         </div>
         <div class="login_btn">
             <a class="link" href="{{ route('login.showLogin') }}">ログイン</a>

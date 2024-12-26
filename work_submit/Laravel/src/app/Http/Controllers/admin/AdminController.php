@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 class AdminController extends Controller
 {
-  public function index()
+  public function showIndex()
   {
     return view('admin.index');
   }

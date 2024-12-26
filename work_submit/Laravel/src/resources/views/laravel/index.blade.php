@@ -5,7 +5,7 @@
 @section('header')
     @auth
         @if (auth()->user()->role === 1)
-            <li class="li_a"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
+            <li class="li_a"><a class="li_a" href="{{ route('admin.showIndex') }}">管理画面</a></li>
             <li class="li_a"><a class="li_a" href="{{ route('login.logout') }}">ログアウト</a></li>
         @elseif (auth()->user()->role === 0)
             <li class="li_a"><a class="li_a" href="{{ route('login.logout') }}">ログアウト</a></li>
@@ -14,7 +14,7 @@
 
     @guest
         <li class="li_a"><a class="li_a" href="{{ route('login.showLogin') }}">ログイン</a></li>
-        <li class="li_a"><a class="li_a" href="{{ route('registration.index') }}">会員登録</a></li>
+        <li class="li_a"><a class="li_a" href="{{ route('registration.showIndex') }}">会員登録</a></li>
     @endguest
 @endsection
 

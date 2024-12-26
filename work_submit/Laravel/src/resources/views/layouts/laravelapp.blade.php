@@ -10,7 +10,7 @@
     <header class="top_area" @yield('header_style')>
         <div class="header_list" @yield('header_list_style')>
             <div class="start_section">
-                <a href="{{ route('laravel.index') }}"><img src="{{ asset('png/logo.png') }}" alt="ロゴ画像"
+                <a href="{{ route('laravel.showIndex') }}"><img src="{{ asset('png/logo.png') }}" alt="ロゴ画像"
                         class="logo"></a>
             </div>
             <div class="center_section">

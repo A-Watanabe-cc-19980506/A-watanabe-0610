@@ -22,13 +22,13 @@
                 <td>{{ Str::limit($notification->title, 20, '...') }}</td>
                 <td>{{ $notification->trimStartAt }}</td>
                 <td>{{ $notification->trimEndAt }}</td>
-                <td><a href="{{ route('admin.notificationDetail', $notification->id) }}">詳細</a></td>
+                <td><a href="{{ route('admin.showNotificationDetail', $notification->id) }}">詳細</a></td>
                 <td><a href="{{ route('admin.notificationDelete', $notification->id) }}"
                         onclick="return confirm('削除しますか?')">削除</a></td>
             </tr>
         @endforeach
     </table>
-    <a href="{{ route('admin.index') }}">戻る</a>
+    <a href="{{ route('admin.showIndex') }}">戻る</a>
 </body>
 
 </html>

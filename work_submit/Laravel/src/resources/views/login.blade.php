@@ -32,7 +32,7 @@
             <br>
             <input class="submit" type="submit" value="ログイン">
         </form>
-        <a class="link" href="{{ route('registration.index') }}">会員登録がまだの方はコチラ</a>
+        <a class="link" href="{{ route('registration.showIndex') }}">会員登録がまだの方はコチラ</a>
     </div>
 </body>
 

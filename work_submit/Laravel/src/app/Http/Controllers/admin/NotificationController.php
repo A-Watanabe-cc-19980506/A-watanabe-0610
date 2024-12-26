@@ -27,7 +27,7 @@ class NotificationController extends Controller
     }
 
 
-    public function index()
+    public function showIndex()
     {
         $notifications = Notification::orderByDesc('start_at')->orderBy('id')->get();
 
@@ -44,7 +44,7 @@ class NotificationController extends Controller
     }
 
 
-    public function detail($id)
+    public function showDetail($id)
     {
         $notification = Notification::find($id);
 

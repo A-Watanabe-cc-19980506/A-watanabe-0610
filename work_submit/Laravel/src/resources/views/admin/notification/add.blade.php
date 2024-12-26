@@ -51,7 +51,7 @@
             <input class="submit_btn" type="submit" value="登録">
         </form>
         <div class="back_btn">
-            <a href="{{ route('admin.index') }}">戻る</a>
+            <a href="{{ route('admin.showIndex') }}">戻る</a>
         </div>
     </div>
 </body>

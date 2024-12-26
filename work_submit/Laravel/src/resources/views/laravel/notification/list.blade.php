@@ -18,7 +18,7 @@
             </div>
         @endif
     </div>
-    <a href="{{ route('laravel.index') }}">トップへ戻る</a>
+    <a href="{{ route('laravel.showIndex') }}">トップへ戻る</a>
 </body>
 
 </html>

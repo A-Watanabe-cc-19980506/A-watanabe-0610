@@ -33,9 +33,9 @@ class ProductController extends Controller
   }
 
 
-  public function index()
+  public function showIndex()
   {
-    $products = Product::with('category')->get();
+    $products = Product::all();
 
     return view('admin.product.index', ['products' => $products]);
   }
@@ -50,7 +50,7 @@ class ProductController extends Controller
   }
   
 
-  public function detail($id)
+  public function showDetail($id)
   {
     $product = Product::find($id);
 

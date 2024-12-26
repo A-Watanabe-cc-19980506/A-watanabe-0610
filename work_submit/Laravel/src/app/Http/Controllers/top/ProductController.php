@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
-  public function index()
+  public function showIndex()
   {
     $products = Product::all();
     $favorites = Favorite::where('user_id', Auth::id())->get();

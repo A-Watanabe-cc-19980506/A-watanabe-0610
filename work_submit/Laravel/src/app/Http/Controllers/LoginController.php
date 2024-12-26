@@ -40,6 +40,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('laravel.index');
+        return redirect()->route('laravel.showIndex');
     }
 }
