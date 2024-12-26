@@ -2,10 +2,9 @@
 
 namespace App\Http\Requests;
 
-use App\Rules\CheckCategoryIdRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class RegistProductRequest extends FormRequest
+class ProductAddRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -25,10 +24,10 @@ class RegistProductRequest extends FormRequest
     public function rules()
     {
         return [
-            'category_id' => ['required', new CheckCategoryIdRule()],
-            'name' => 'required|max:255',
-            'price' => 'required|digits_between:1,9',
-            'image_path' => 'required',
+            'category_id' => ['required', 'exists:categories,id'],
+            'name' => ['required', 'max:255'],
+            'price' => ['required', 'digits_between:1,9',],
+            'image_path' => ['required']
         ];
     }
 }
