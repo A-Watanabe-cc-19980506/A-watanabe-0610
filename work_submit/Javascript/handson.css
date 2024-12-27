@@ -1,0 +1,284 @@
+.fruits_header {
+    background-color: aliceblue;
+    display: flex;
+    justify-content: space-between;
+}
+
+.fruits_select {
+    font-size: 21px;
+    color: black;
+    text-decoration: none;
+    margin: auto 10px;
+}
+
+.fruits_company {
+    font-size: 25px;
+
+    font-weight: bold;
+}
+
+.fruits_about {
+   margin-top: 25px;
+}
+
+.fruits_promote {
+  display: flex;
+  justify-content: center;  /* 横方向に中央揃え */
+  align-items: center;
+}
+
+.fruits_main_img {
+    margin-top: 40px;
+    position: relative;
+    z-index: 10;
+    opacity: 0.8;
+}
+
+.fruits_main_img_txt {
+  position: absolute;
+  top: 33%;             
+  left: 50%;            
+  transform: translate(-50%, -50%);  
+  color: white; 
+  font-size: 115px; 
+  font-weight: bold;
+  z-index: 20;
+  opacity: 0;
+  animation: fadeIn 3s forwards; /* アニメーションの名前と時間 */
+}
+
+/* アニメーションの定義 */
+@keyframes fadeIn {
+  0% {
+      opacity: 0; /* 最初は透明 */
+  }
+  100% {
+      opacity: 1; /* 最終的に完全に表示 */
+  }
+}
+.fruits_merits {
+  display: block;
+  justify-content: center;  /* 横方向に中央揃え */
+  text-align: center;
+}
+
+.fruits_metit_sub_ttl
+ {
+    font-family: serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+.fruits_merit_ttl {
+    margin: 140px;
+    font-family: serif;
+    font-weight: bold;
+}
+
+.fruits_each_metit {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.circle {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center; /* 水平方向に中央配置 */
+    align-items: center; /* 垂直方向に中央配置 */
+    text-align: center; /* テキストが中央揃えになるように */
+    margin: 20px auto;
+}
+
+.fruits_main_ttl1 {
+    background-color: #ff7f50;
+
+}
+.fruits_main_ttl2 {
+    background-color: #e0c0c0;
+}
+
+.fruits_main_ttl3 {
+    background-color: #D5EAD8;
+}
+.fruits_merit {
+    width: 485px;
+    height: 525px;
+    flex-wrap: wrap;
+    border: solid lightgray;
+    border-radius: 10%;
+    margin: auto 30px;
+    text-align: left;
+}
+
+.fruits_merit_dtl {
+    padding: 15px;
+    font-size: 1em;
+    line-height: 30px;
+}
+
+.fruits_introduce {
+    margin: auto 90px;
+    justify-content: center; /* 水平方向に中央配置 */
+    align-items: center; /* 垂直方向に中央配置 */
+    text-align: center; /* テキストが中央揃えになるように */
+    justify-content: center;   
+}
+
+.img_fruits {
+    width: 736px;
+    height: 698px;
+    object-fit: cover; 
+}
+
+.fruits_introduce_ttl {
+    color: white;
+    text-align: center;
+    
+}
+
+.fruits_introduce_ttl1 {
+    font-size: 30px;
+    text-align: left;
+}
+
+.fruits_introduce_dtl {
+    display: flex; /* フレックスボックスを使用 */
+    text-align: left; /* 縦方向に中央揃え */
+   
+}
+
+.fruits_introduce_dtl_txt {
+    color: white;
+    font-size: 23px;
+    margin-left: 20px;
+}
+
+.fruits_btn {
+    margin: 45px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: none;
+}
+
+.fruits_btn:hover {
+    transform: scale(2); /* サイズをスケールで調整 */
+}
+
+.orange {
+    background-color: orange;
+}
+
+.grape {
+    background-color: #ba55d3;
+}
+
+.strawberry {
+    background-color: #dc143c;
+}
+
+/* ボタンの親要素に固定レイアウトを適用 */
+.fruits_introduce_btn {
+    display: flex; /* 横並び */
+    justify-content: center; /* 中央揃え */
+    align-items: center;
+}
+
+
+
+
+
+
+
+.contact {
+    flex-direction: column;
+    align-items: center; /* 横方向の中央揃え */
+    text-align: center; /* テキストの中央揃え */
+}
+
+.fruits_contact {
+margin: auto;
+border-collapse: collapse;
+width: 90%;/* テーブルセルの隙間をなくす */
+}
+
+.table_th {
+    background-color: #D5EAD8;
+    width: 200px;
+    text-align: left;
+    padding: 10px 20px 40px;
+    border: solid 1px lightgray;
+}
+
+.table_td {
+    width: 600px;
+    padding: 10px;
+    text-align: left;
+}
+
+.gender_btn {
+
+}
+
+.table_tr {
+    border: solid 1px rgb(211, 211, 211);
+}
+
+.contact_input {
+    width: 95%;
+    border: solid 1px lightgray;
+}
+
+.shorter {
+    height: 30px;
+}
+
+.taller {
+    height: 50px;
+}
+
+.Carecon_footer {
+    margin-top: 20px;
+    border-top: solid 1px lightgray;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.show-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 2px solid #4CAF50;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.show-button:hover {
+    background-color: #45a049;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    display: inline-block;
+}
+
+.font_change {
+    font-family: serif;
+}
+
+
+
+
