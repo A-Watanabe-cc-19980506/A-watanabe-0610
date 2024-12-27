@@ -13,7 +13,6 @@
 
 .fruits_company {
     font-size: 25px;
-
     font-weight: bold;
 }
 
@@ -117,6 +116,12 @@
     padding: 15px;
     font-size: 1em;
     line-height: 30px;
+    transition: color 2s ease; /* 色が変わるアニメーションを設定 */
+    color: transparent; /* 初期の文字色 */
+}
+
+.text_float {
+    color: black;
 }
 
 .fruits_introduce {
@@ -187,12 +192,6 @@
     align-items: center;
 }
 
-
-
-
-
-
-
 .contact {
     flex-direction: column;
     align-items: center; /* 横方向の中央揃え */
@@ -247,37 +246,11 @@ width: 90%;/* テーブルセルの隙間をなくす */
     justify-content: center;
 }
 
-.container {
-    text-align: center;
-    margin-top: 50px;
-}
-
-.show-button {
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    border: 2px solid #4CAF50;
-    border-radius: 5px;
-    background-color: #4CAF50;
-    color: white;
-    transition: background-color 0.3s;
-}
-
-.show-button:hover {
-    background-color: #45a049;
-}
-
-.message {
-    margin-top: 20px;
-    padding: 10px;
-    background-color: #f9f9f9;
-    border: 1px solid #ccc;
-    display: inline-block;
-}
-
 .font_change {
     font-family: serif;
 }
+
+ 
 
 
 
