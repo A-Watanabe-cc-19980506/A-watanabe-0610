@@ -1,40 +1,40 @@
 <?php
   session_start();
 
-/*バリデーションエラー*/
-if($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $error = [];
+  /*バリデーションエラー*/
+  if($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $error = [];
 
-  if(empty($_POST['fullname'])) {
-    $error['fullname'] = 'この項目は必須です。';
-  }elseif(strlen($_POST['fullname']) > 30) {
-    $error['fullname'] = '30文字以内で入力してください。';
-  }
+    if(empty($_POST['fullname'])) {
+      $error['fullname'] = 'この項目は必須です。';
+    }elseif(mb_strlen($_POST['fullname']) > 30) {
+      $error['fullname'] = '30文字以内で入力してください。';
+    }
 
-  if(empty($_POST['age'])) {
-    $error['age'] = 'この項目は必須です。';
-  }
+    if(empty($_POST['age'])) {
+      $error['age'] = 'この項目は必須です。';
+    }
 
-  if(empty($_POST['gender'])) {
-    $error['gender'] = 'この項目は必須です。';
-  }
+    if(empty($_POST['gender'])) {
+      $error['gender'] = 'この項目は必須です。';
+    }
 
-  if(empty($_POST['message'])) {
-    $error['message'] = 'この項目は必須です。';
-  }elseif(strlen($_POST['message']) > 1000) {
-    $error['message'] = '1000文字以内で入力してください。';
-  }
+    if(empty($_POST['message'])) {
+      $error['message'] = 'この項目は必須です。';
+    }elseif(mb_strlen($_POST['message']) > 1000) {
+      $error['message'] = '1000文字以内で入力してください。';
+    }
 
-  //エラーあれば戻る 
-  if(count($error) > 0) {
-    $_SESSION['error'] = $error;
-    header('Location: work.php#inquiry');
+    //エラーあれば戻る 
+    if(count($error) > 0) {
+      $_SESSION['error'] = $error;
+      header('Location: work.php#inquiry');
+      exit();
+    }
+  }else {
+    header('Location: work.php');
     exit();
   }
-}else {
-  header('Location: work.php');
-  exit();
-}
 ?>
 <!DOCTYPE html>
 <html>
