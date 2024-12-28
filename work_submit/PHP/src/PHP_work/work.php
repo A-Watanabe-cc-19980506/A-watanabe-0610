@@ -1,34 +1,11 @@
 <?php
 session_start();
-$error = [];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $post = filter_input_array(INPUT_POST, $_POST);
-    //フォームの送信時にエラーをチェックする
-    if ($post['fullname'] === '') {
-        $error['fullname'] = 'blank';
-    }
-    if ($post['age'] === '') {
-        $error['age'] = 'blank';
-    }
-    if ($post['gender'] === '') {
-        $error['gender'] = 'blank';
-    }
-    if ($post['message'] === '') {
-        $error['message'] = 'blank';
-    }
+$error = $_SESSION['error'] ?? [];
+session_destroy();
 
-    if (count($error) === 0) {
-        //エラーがないので確認画面に移動
-        $_SESSION['form'] = $post;
-        header('Location: confirm.php');
-        exit();
-    }
-    } else {
-        if (isset($_SESSION['form'])) {
-        $post = $_SESSION['form'];
-        }
-    }
+$age = ["20歳未満","20~29歳","30~39歳","40~49歳","50~59歳","60~69歳","70歳以上"];
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -201,33 +178,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- inquiry -->
         <h2 id="inquiry" class="subtitle">お問い合わせ</h2>
         <div class="box">
-            <form action="work.php" method="POST">
+            <form action="confirm.php" method="POST">
                 <table>
                     <tr>
                         <th>お名前</th>
                         <td>
-                            <input class="name" type="text" name="fullname" maxlength="30" value="<?php echo htmlspecialchars($post['fullname']); ?>" required>
-                            <?php if ($error['fullname'] === 'blank'): ?>
-                                <p class="msg">この項目は必須です。</p>
+                            <input class="name" type="text" name="fullname" maxlength="30" value="" required>
+                            <?php if(isset($error['fullname'])): ?>
+                                <p class="error"><?= htmlspecialchars($error['fullname'],ENT_QUOTES) ?></p>
                             <?php endif; ?>
-                            <br>
-                            <!--<p class="example">例）山田 太郎</p>-->
                         </td>
                     </tr>
                     <tr>
                         <th>ご年齢</th>
                         <td>
                             <select name="age" required>
-                                <?php
-                                    $age = ["20歳未満","20~29歳","30~39歳","40~49歳","50~59歳","60~69歳","70歳以上"];
-                                    foreach ($age as $value) {
-                                        echo "<option value=\"$value\">$value</option>";
-                                    }
-                                    echo htmlspecialchars($post['value']);
-                                ?>
+                                <?php foreach($age as $value) :?>
+                                    <option name="age" value=<?= $value; ?>><?php echo $value; ?></option>
+                                <?php endforeach; ?>
                             </select>
-                            <?php if ($error['value'] === 'blank'): ?>
-                                <p class="msg">この項目は必須です。</p>
+                            <?php if(isset($error['age'])): ?>
+                                <p class="error"><?= htmlspecialchars($error['age'],ENT_QUOTES) ?></p>
                             <?php endif; ?>
                         </td>
                     </tr>
@@ -240,19 +211,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <br>
                                 <input id="female" type="radio" name="gender" value="女性">
                                 <label for="female">女性</label>
-                                <input type="radio" name="gender" value="" checked="checked" style="display:none;">
-                                <?php if ($error['gender'] === 'blank'): ?>
-                                    <p class="seibetu">この項目は必須です。</p>
-                                <?php endif; ?>
                             </div>
+                            <?php if(isset($error['gender'])): ?>
+                                <p class="error seibetu"><?= htmlspecialchars($error['gender'],ENT_QUOTES) ?></p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr>
                         <th>お問い合わせ内容<br></th>
                         <td>
-                            <textarea class="inquiry" type="text" name="message" maxlength="1000" required><?php echo htmlspecialchars($post['message']); ?></textarea>
-                            <?php if ($error['message'] === 'blank'): ?>
-                                <p class="msg">この項目は必須です。</p>
+                            <textarea class="inquiry" type="text" name="message" maxlength="1000" required></textarea>
+                            <?php if(isset($error['message'])): ?>
+                                <p class="error"><?= htmlspecialchars($error['message'],ENT_QUOTES) ?></p>
                             <?php endif; ?>
                         </td>
                     </tr>
