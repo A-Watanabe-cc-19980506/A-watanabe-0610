@@ -20,8 +20,8 @@ body{
     justify-content: space-between;
 }
 .list_head{
-    font-size: 29px;
-    margin-top:22px;
+    font-size: 120%;
+    margin-top:16px;
     padding-bottom:-5px;
 }
 .list_three{
@@ -35,7 +35,7 @@ body{
 }
 .list_pack{
     padding: 0 15px;
-    font-size:21px;
+    font-size:88%;
 }
 
 .img_fruit{
@@ -50,7 +50,7 @@ body{
 .moji_fruit{
     position: absolute;
     color:white;
-    font-size: 116px;
+    font-size:483%;
     top:21.1%;
     left:25.7%;
     font-weight: bold;
@@ -200,12 +200,12 @@ a::active{
 }
 .fruit_h3{
     text-align: center;
-    font-size: 50px;
+    font-size: 220%;
     margin: 20px 0 20px 0;
 }
 .fruit_h4{
     margin:20px auto 20px;
-    font-size: 30px;
+    font-size: 150%;
     padding-top: -10px;
 }
 .fruit_p{
@@ -213,7 +213,7 @@ a::active{
     padding-bottom: -10px;
     margin-top: 10px;
     margin-bottom: 10px;
-    font-size: 25px;
+    font-size: 95%;
 }
 .button_fruit{
     margin:50px auto;
