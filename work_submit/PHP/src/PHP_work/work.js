@@ -56,4 +56,3 @@ mask.onclick = () => {
 ul.onclick = () => {
     nav.classList.toggle("open");
 };
-
