@@ -1,20 +1,40 @@
 <?php
   session_start();
 
-  //入力画面からのアクセスでなければ戻す
-  if (!isset($_SESSION['form'])) {
-    header('Location: work.php');
-    exit();
-  } else {
-      $post = $_SESSION['form'];
+/*バリデーションエラー*/
+if($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $error = [];
+
+  if(empty($_POST['fullname'])) {
+    $error['fullname'] = 'この項目は必須です。';
+  }elseif(strlen($_POST['fullname']) > 30) {
+    $error['fullname'] = '30文字以内で入力してください。';
   }
 
-  //セッション消す
-  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    unset($_SESSION['form']);
-    header('Location: send.html');
+  if(empty($_POST['age'])) {
+    $error['age'] = 'この項目は必須です。';
+  }
+
+  if(empty($_POST['gender'])) {
+    $error['gender'] = 'この項目は必須です。';
+  }
+
+  if(empty($_POST['message'])) {
+    $error['message'] = 'この項目は必須です。';
+  }elseif(strlen($_POST['message']) > 1000) {
+    $error['message'] = '1000文字以内で入力してください。';
+  }
+
+  //エラーあれば戻る 
+  if(count($error) > 0) {
+    $_SESSION['error'] = $error;
+    header('Location: work.php#inquiry');
     exit();
   }
+}else {
+  header('Location: work.php');
+  exit();
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -25,41 +45,37 @@
       <link rel="stylesheet" href="confirm.css">
   </head>
   <body>
-    <form action="" method="post">
+    <form action="send.php" method="post">
       <table>
         <tr>
           <th>お名前</th>
           <td>
-            <input type="hidden" name="fullname">
-            <?php echo htmlspecialchars($post['fullname']); ?>
+          <?php echo $_POST["fullname"]; ?>
           </td>
         </tr>
         <tr>
           <th>ご年齢</th>
           <td>
-          <input type="hidden" name="age">
-          <?php echo htmlspecialchars($post['age']); ?>
+          <?php echo $_POST["age"]; ?>
           </td>
         </tr>
         <tr>
           <th>性別</th>
           <td>
-            <input type="hidden" name="gender">
-            <?php echo htmlspecialchars($post['gender']); ?>
+            <?php echo $_POST["gender"]; ?>
           </td>
         </tr>
         <tr>
           <th>お問い合わせ内容</th>
           <td>
-            <input type="hidden" name="message">
-            <?php echo nl2br(htmlspecialchars($post['message'])); ?>
+          <?php echo $_POST["message"]; ?>
           </td>
         </tr>
       </table>
       <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
       <div class="button">
         <input type="submit" value="送信">
-        <input type="button" value="戻る" onClick="history.back()"/>
+        <input type="button" value="戻る" onclick="history.back()">
       </div>
     </form>  
   </body>
