@@ -11,4 +11,3 @@ for($i = 2; $i < 100; $i++) {
 };
 
 echo array_sum($fibonatchi);
-
