@@ -1,4 +1,12 @@
+.body {
+    display: block;
+    margin: 8px;
+}
+
 .fruits_header {
+    position: sticky;
+    top: 0; /* ヘッダーが固定される基準位置 */
+    z-index: 1000; 
     background-color: aliceblue;
     display: flex;
     justify-content: space-between;
@@ -31,6 +39,7 @@
     position: relative;
     z-index: 10;
     opacity: 0.8;
+    width: 100%;
 }
 
 .fruits_main_img_txt {
@@ -39,7 +48,7 @@
   left: 50%;            
   transform: translate(-50%, -50%);  
   color: white; 
-  font-size: 115px; 
+  font-size: 6vw; 
   font-weight: bold;
   z-index: 20;
   opacity: 0;
@@ -56,10 +65,17 @@
   }
 }
 .fruits_merits {
-  display: block;
+  width: 85%;
+  margin: 50px auto;
+  display: flex;
   justify-content: center;  /* 横方向に中央揃え */
-  text-align: center;
 }
+
+@media screen and (max-width: 1024px) {
+.fruits_merits  {
+    display: block;
+    margin: auto 30px;
+}}
 
 .fruits_metit_sub_ttl
  {
@@ -69,15 +85,12 @@
 }
 
 .fruits_merit_ttl {
-    margin: 140px;
-    font-family: serif;
-    font-weight: bold;
-}
-
-.fruits_each_metit {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: Serif;
 }
 
 .circle {
@@ -102,18 +115,39 @@
 .fruits_main_ttl3 {
     background-color: #D5EAD8;
 }
+
 .fruits_merit {
-    width: 485px;
-    height: 525px;
+    width: 33%;
     flex-wrap: wrap;
-    border: solid lightgray;
-    border-radius: 10%;
-    margin: auto 30px;
+    border: solid 3px silver;
+    border-radius: 8%;
     text-align: left;
+    margin:50px auto;
 }
 
+@media screen and (max-width: 1024px) {
+    .fruits_merit {
+        display: block;
+        width: 100%;
+        justify-content: center; /* 水平方向に中央配置 */
+        align-items: center; /* 垂直方向に中央配置 */
+        text-align: center; /* テキストが中央揃えになるように */
+    }
+}
+
+.fruits_merit:nth-child(1),
+.fruits_merit:nth-child(2),
+.fruits_merit:nth-child(3)
+ {
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+
+
+
 .fruits_merit_dtl {
-    padding: 15px;
+    padding: 10px;
     font-size: 1em;
     line-height: 30px;
     transition: color 2s ease; /* 色が変わるアニメーションを設定 */
@@ -125,46 +159,53 @@
 }
 
 .fruits_introduce {
-    margin: auto 90px;
-    justify-content: center; /* 水平方向に中央配置 */
-    align-items: center; /* 垂直方向に中央配置 */
-    text-align: center; /* テキストが中央揃えになるように */
-    justify-content: center;   
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    display: flex;
+}
+
+.fruits_introduce_img {
+    width: 50%;    
 }
 
 .img_fruits {
-    width: 736px;
-    height: 698px;
+    width: 100%;
+    height: 75Vh;
     object-fit: cover; 
+    display: flex;
+
 }
 
 .fruits_introduce_ttl {
     color: white;
+    font-size: 2.6vw;
     text-align: center;
     
 }
 
-.fruits_introduce_ttl1 {
-    font-size: 30px;
-    text-align: left;
+.fruits_introduce_ttl_sub {
+    color: white;
+    font-size: 1.6vw;
 }
 
-.fruits_introduce_dtl {
-    display: flex; /* フレックスボックスを使用 */
-    text-align: left; /* 縦方向に中央揃え */
-   
+.fruits_introduce_content {
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
 }
 
 .fruits_introduce_dtl_txt {
     color: white;
-    font-size: 23px;
-    margin-left: 20px;
+    font-size: 1.3vw;
 }
 
 .fruits_btn {
+    width: 400px;
     margin: 45px;
-    width: 25px;
-    height: 25px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     border: none;
 }
