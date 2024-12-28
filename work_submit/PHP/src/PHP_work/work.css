@@ -298,7 +298,7 @@ td{
     border: 1px solid silver;
     position: absolute;
     left: 10px;
-    top: -10px;
+    top: -20px;
 }
 
 
@@ -337,22 +337,20 @@ select{
     border: 1px solid silver;
 }
 
-.msg{
+.radio{
+    margin-left: 10px;
+    margin-top: -25px;
+}
+
+.error{
     color: red;
     margin: -35px;
-    margin-top: 20px;
+    margin-top: 15px;
     margin-left: 10px;
 }
 
 .seibetu{
-    color: red;
-    margin: 0;
-    margin-bottom: -10px;
-}
-
-.radio{
-    margin-left: 10px;
-    margin-top: -10px;
+    margin-top: 0px;
 }
 
 /*フッター*/
