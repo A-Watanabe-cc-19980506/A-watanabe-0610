@@ -26,13 +26,6 @@ $data = [
       ['name' => '鈴木', 'age' => 31]
     ];
     
-    for($i = 0; $i < count($data); $i++){
-      if(isset($data[$i]["name"])){
-        echo "名前は",$data[$i]["name"],"です。";
-      }
-
-      if(isset($data[$i]["age"])){
-        echo "年齢は",$data[$i]["age"],"歳です。<br/>";
-      }
+    foreach($data as $value) {
+      echo"名前は{$value['name']}です。年齢は{$value['age']}歳です。<br>";
     };
- ?>
