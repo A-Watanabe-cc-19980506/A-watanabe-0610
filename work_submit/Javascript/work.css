@@ -45,6 +45,22 @@ body {
   font-size: 1.1vw;
 }
 
+/* ハンバーガーメニュー */
+.nav-drawer__content {
+  overflow: auto;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 100%;
+  height: 10%;
+  background: #fff;
+  transition: 0.3s ease-in-out;
+  transform: translateX(-105%);
+  display: flex;
+  justify-content: center;
+}
+
 .nav-drawer__close {
   display: none;
 }
@@ -412,21 +428,6 @@ footer {
     bottom: -16px;
   }
 
-  .nav-drawer__content {
-    overflow: auto;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 90;
-    width: 100%;
-    height: 10%;
-    background: #fff;
-    transition: 0.3s ease-in-out;
-    transform: translateX(-105%);
-    display: flex;
-    justify-content: center;
-  }
-
   .nav-drawer__checkbox:checked ~ .nav-drawer__content {
     transform: translateX(0);
     box-shadow: 6px 0 25px rgba(0, 0, 0, 0.15);
@@ -464,6 +465,42 @@ footer {
 
   .section {
     width: 100%;
+  }
+
+  .gallery__image-wrapper {
+    display: none;
+  }
+
+  .gallery__content {
+    width: 100%;
+    text-shadow: 1px 1px 2px black;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .gallery__content--orange {
+    background-image: url(./img/orange.jpg);
+  }
+
+  .gallery__content--grape {
+    background-image: url(./img/grape.jpg);
+  }
+
+  .gallery__content--strawberry {
+    background-image: url(./img/strawberry.jpg);
+  }
+
+  .gallery__content-title {
+    font-size: 8vw;
+  }
+
+  .gallery__content-subtitle {
+    font-size: 4.9vw;
+  }
+
+  .gallery__list-item {
+    font-size: 4vw;
+    padding-bottom: 0px;
   }
 }
 
