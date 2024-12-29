@@ -1,0 +1,144 @@
+body {
+  font-family: serif;
+}
+
+/* グローバルナビゲーション */
+.global-nav {
+  position: fixed;
+  display: flex;
+  z-index: 100;
+  width: 100%;
+  height: 10%;
+  top: 0;
+  background-color: aliceblue;
+  justify-content: space-between;
+}
+
+.global-nav__logo {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.global-nav__company-name {
+  font-size: 1.5vw;
+  font-weight: bold;
+  display: inline;
+}
+
+.global-nav__links {
+  margin: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+}
+
+.global-nav__link-item {
+  padding: 0 15px;
+}
+
+.global-nav__link {
+  text-decoration: none;
+  color: black;
+  font-size: 1.1vw;
+}
+
+/* メインコンテンツ */
+.top-area {
+  width: 100%;
+  height: 38vw;
+  filter: opacity(80%);
+  background-image: url("./img/main.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.top-area__text {
+  color: white;
+  font-size: 6vw;
+  font-weight: bold;
+}
+
+.main-content__title {
+  width: 100%;
+  text-align: center;
+}
+
+.main-content__sections {
+  width: 85%;
+  margin: 50px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section {
+  width: 33%;
+  border-radius: 8%;
+  margin-top: 50px;
+  border: solid 3px silver;
+}
+
+.section:nth-child(2) {
+  margin-right: 50px;
+  margin-left: 50px;
+}
+
+.section--health__header {
+  background-color: #ff7f50;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.section--beauty__header {
+  background-color: #e0c0c0;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+}
+
+.section--gift__header {
+  background-color: #d5ead8;
+  opacity: 0;
+  animation: fadeIn 5s forwards;
+}
+
+.section__header {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: auto;
+  text-align: center;
+  line-height: 100px;
+}
+
+.section__title {
+  text-align: center;
+}
+
+.section__body {
+  width: 85%;
+  margin: auto;
+}
+
+.section__subtitle {
+  text-align: center;
+}
+
+.section__text {
+  opacity: 0;
+  transition: opacity 3s;
+}
+
+.section__text.show {
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
