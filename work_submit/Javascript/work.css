@@ -45,6 +45,10 @@ body {
   font-size: 1.1vw;
 }
 
+.nav-drawer__close {
+  display: none;
+}
+
 /* メインコンテンツ */
 .top-area {
   width: 100%;
@@ -266,6 +270,201 @@ body {
 
 .fruit-gallery-section__button--3 {
   background-color: #dc143c;
+}
+
+.inquiry__title {
+  text-align: center;
+}
+
+.inquiry__form {
+  width: 90%;
+  margin: auto;
+}
+
+.inquiry__form-item {
+  display: flex;
+  height: 80px;
+}
+
+.inquiry__form-item:last-child {
+  border-bottom: 1px solid silver;
+}
+
+.inquiry__form-label-container {
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #d5ead8;
+}
+
+.inquiry__form-input-container {
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.inquiry__form-input {
+  width: 100%;
+  height: 50%;
+  border: 1px solid silver;
+}
+
+.inquiry__form-text {
+  font-size: 8px;
+}
+
+.inquiry__form-select {
+  width: 100%;
+  height: 50%;
+  border: 1px solid silver;
+}
+
+.inquiry__form-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 1px solid silver;
+}
+
+.inquiry__confirm-text {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.inquiry__form-button-container {
+  width: 50%;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.inquiry__form-button {
+  border: 1px solid silver;
+}
+
+footer {
+  border-top: 1px solid silver;
+  height: 50px;
+}
+
+.footer__text {
+  text-align: center;
+  line-height: 25px;
+}
+
+@media (max-width: 400px) {
+  .global-nav {
+    display: none;
+  }
+
+  .nav-drawer {
+    z-index: 110;
+    position: fixed;
+  }
+
+  .nav-drawer__checkbox {
+    display: none;
+  }
+
+  .nav-drawer__open {
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    vertical-align: middle;
+  }
+
+  .nav-drawer__close {
+    position: fixed;
+    z-index: 90;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    transition: 0.3s ease-in-out;
+  }
+
+  .nav-drawer__checkbox:checked ~ .nav-drawer__close {
+    display: block;
+    opacity: 0.5;
+  }
+
+  .nav-drawer__icon,
+  .nav-drawer__icon::before,
+  .nav-drawer__icon::after {
+    position: absolute;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background: #555;
+    display: block;
+    content: "";
+    cursor: pointer;
+  }
+
+  .nav-drawer__icon::before {
+    bottom: -8px;
+  }
+
+  .nav-drawer__icon::after {
+    bottom: -16px;
+  }
+
+  .nav-drawer__content {
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    width: 100%;
+    height: 10%;
+    background: #fff;
+    transition: 0.3s ease-in-out;
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-drawer__checkbox:checked ~ .nav-drawer__content {
+    transform: translateX(0);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .nav-drawer__links {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .nav-drawer__link-item {
+    padding: 0 15px;
+  }
+
+  .nav-drawer__link {
+    font-size: 3vw;
+    text-decoration: none;
+    color: black;
+  }
+
+  .top-area {
+    background-size: 100%;
+  }
+
+  .main-content__sections {
+    display: block;
+  }
+
+  .section:nth-child(2) {
+    margin-right: 0px;
+    margin-left: 0px;
+  }
+
+  .section {
+    width: 100%;
+  }
 }
 
 @keyframes fadeIn {

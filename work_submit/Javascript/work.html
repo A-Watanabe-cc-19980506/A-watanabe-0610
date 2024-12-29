@@ -3,6 +3,10 @@
     <title>株式会社LWF</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="work.css" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1.0,minimum-scale=1.0"
+    />
   </head>
   <body>
     <nav class="global-nav">
@@ -23,6 +27,30 @@
         </ul>
       </div>
     </nav>
+    <div class="nav-drawer">
+      <input
+        id="nav-drawer__input"
+        type="checkbox"
+        class="nav-drawer__checkbox"
+      />
+      <label for="nav-drawer__input" class="nav-drawer__open">
+        <span class="nav-drawer__icon"></span>
+      </label>
+      <label for="nav-drawer__input" class="nav-drawer__close"></label>
+      <div class="nav-drawer__content">
+        <ul class="nav-drawer__links">
+          <li class="nav-drawer__link-item">
+            <a href="#lwf_link" class="nav-drawer__link">果物のある生活</a>
+          </li>
+          <li class="nav-drawer__link-item">
+            <a href="#introduction_link" class="nav-drawer__link">果物紹介</a>
+          </li>
+          <li class="nav-drawer__link-item">
+            <a href="#inquiry_link" class="nav-drawer__link">お問い合わせ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
     <main>
       <div class="top-area">
         <div class="top-area__text-box">
@@ -102,13 +130,12 @@
           </div>
         </div>
       </div>
-      <!-- イントロダクション -->
+
       <div class="fruit-gallery-section">
         <h2 id="introduction_link" class="fruit-gallery-section__title">
           果物紹介
         </h2>
         <div class="gallery">
-          <!-- オレンジ -->
           <div class="gallery__item gallery__item--orange active">
             <div class="gallery__image-wrapper">
               <img class="gallery__image" src="img/orange.jpg" alt="オレンジ" />
@@ -136,7 +163,6 @@
             </div>
           </div>
 
-          <!-- ブドウ -->
           <div class="gallery__item gallery__item--grape">
             <div class="gallery__image-wrapper">
               <img class="gallery__image" src="img/grape.jpg" alt="ブドウ" />
@@ -166,7 +192,6 @@
             </div>
           </div>
 
-          <!-- イチゴ -->
           <div class="gallery__item gallery__item--strawberry">
             <div class="gallery__image-wrapper">
               <img
@@ -197,7 +222,6 @@
           </div>
         </div>
 
-        <!-- ギャラリー選択エリア -->
         <div class="fruit-gallery-section__select-area">
           <div class="fruit-gallery-section__button-wrapper">
             <div
@@ -216,7 +240,87 @@
           </div>
         </div>
       </div>
+
+      <div id="inquiry_link" class="inquiry">
+        <h2 class="inquiry__title">お問い合わせ</h2>
+        <form class="inquiry__form">
+          <div class="inquiry__form-group">
+            <div class="inquiry__form-item">
+              <div class="inquiry__form-label-container">
+                <strong class="inquiry__form-label">お名前</strong>
+              </div>
+              <div class="inquiry__form-input-container">
+                <input id="name" type="text" class="inquiry__form-input" />
+                <p class="inquiry__form-text">例)山田 太郎</p>
+              </div>
+            </div>
+            <div class="inquiry__form-item">
+              <div class="inquiry__form-label-container">
+                <strong class="inquiry__form-label">ご年齢</strong>
+              </div>
+              <div class="inquiry__form-input-container">
+                <select class="inquiry__form-select" type="select" name="age">
+                  <option value="1">20歳未満</option>
+                  <option value="2">20~29歳</option>
+                  <option value="3">30~39歳</option>
+                  <option value="4">40~49歳</option>
+                  <option value="5">50~59歳</option>
+                  <option value="6">60~69歳</option>
+                  <option value="7">70歳以上</option>
+                </select>
+              </div>
+            </div>
+            <div class="inquiry__form-item">
+              <div class="inquiry__form-label-container">
+                <strong class="inquiry__form-label">性別</strong>
+              </div>
+              <div class="inquiry__form-input-container">
+                <div>
+                  <input
+                    class="inquiry__form-radio"
+                    id="radio1"
+                    type="radio"
+                    name="gender"
+                    value="1"
+                  /><label for="radio1">男性</label>
+                </div>
+                <div>
+                  <input
+                    class="inquiry__form-radio"
+                    id="radio2"
+                    type="radio"
+                    name="gender"
+                    value="2"
+                  /><label for="radio2">女性</label>
+                </div>
+              </div>
+            </div>
+            <div class="inquiry__form-item">
+              <div class="inquiry__form-label-container">
+                <strong class="inquiry__form-label">お問い合わせ内容</strong>
+              </div>
+              <div class="inquiry__form-input-container">
+                <textarea
+                  class="inquiry__form-textarea"
+                  name="content"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="inquiry__form-submit">
+            <p class="inquiry__confirm-text">
+              上記の内容でお間違いなければ、送信ボタンを押してください。
+            </p>
+            <div class="inquiry__form-button-container">
+              <button class="inquiry__form-button" type="submit">送信</button>
+            </div>
+          </div>
+        </form>
+      </div>
     </main>
+    <footer>
+      <p class="footer__text">2022 ©Carecon</p>
+    </footer>
     <!-- スクリプト -->
     <script src="work.js"></script>
   </body>

@@ -59,3 +59,14 @@ strawberryButton.addEventListener("click", () => {
     targetContent.classList.add("active");
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const menuLinks = document.querySelectorAll(".nav-drawer__link");
+  const checkbox = document.getElementById("nav-drawer__input");
+
+  menuLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      checkbox.checked = false;
+    });
+  });
+});
