@@ -1,5 +1,5 @@
 .content-container {
-  margin: 8px;
+  padding-bottom: 16px;
 }
 
 .table-wrapper {
@@ -16,6 +16,10 @@ th,
 td {
   border: 1px solid black;
   text-align: center;
+}
+
+.image-wrapper {
+  padding-bottom: 16px;
 }
 
 .center-content {
