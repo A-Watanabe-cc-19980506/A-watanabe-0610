@@ -13,3 +13,49 @@ document.addEventListener("scroll", () => {
     });
   }
 });
+
+const orangeButton = document.querySelector(
+  ".fruit-gallery-section__button--1"
+);
+orangeButton.addEventListener("click", () => {
+  const galleryContents = document.querySelectorAll(".gallery__item");
+
+  galleryContents.forEach((content) => {
+    content.classList.remove("active");
+  });
+
+  const targetContent = document.querySelector(".gallery__item--orange");
+  if (targetContent) {
+    targetContent.classList.add("active");
+  }
+});
+
+const grapeButton = document.querySelector(".fruit-gallery-section__button--2");
+grapeButton.addEventListener("click", () => {
+  const galleryContents = document.querySelectorAll(".gallery__item");
+
+  galleryContents.forEach((content) => {
+    content.classList.remove("active");
+  });
+
+  const targetContent = document.querySelector(".gallery__item--grape");
+  if (targetContent) {
+    targetContent.classList.add("active");
+  }
+});
+
+const strawberryButton = document.querySelector(
+  ".fruit-gallery-section__button--3"
+);
+strawberryButton.addEventListener("click", () => {
+  const galleryContents = document.querySelectorAll(".gallery__item");
+
+  galleryContents.forEach((content) => {
+    content.classList.remove("active");
+  });
+
+  const targetContent = document.querySelector(".gallery__item--strawberry");
+  if (targetContent) {
+    targetContent.classList.add("active");
+  }
+});

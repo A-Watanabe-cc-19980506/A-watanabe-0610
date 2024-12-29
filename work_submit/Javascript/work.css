@@ -137,6 +137,137 @@ body {
   opacity: 1;
 }
 
+/* イントロダクション */
+.fruit-gallery-section__title {
+  text-align: center;
+}
+
+.gallery {
+  width: 90%;
+  height: 75vh;
+  margin: auto;
+  position: relative;
+}
+
+.gallery__item {
+  width: 100%;
+  position: absolute;
+}
+
+.gallery__item--orange {
+  display: none;
+}
+
+.gallery__item--orange.active {
+  display: flex;
+}
+
+.gallery__item--grape {
+  display: none;
+}
+
+.gallery__item--grape.active {
+  display: flex;
+}
+
+.gallery__item--strawberry {
+  display: none;
+}
+
+.gallery__item--strawberry.active {
+  display: flex;
+}
+
+.gallery__image-wrapper {
+  width: 50%;
+}
+
+.gallery__image {
+  width: 100%;
+  height: 75vh;
+  object-fit: cover;
+}
+
+.gallery__content {
+  width: 50%;
+  height: 75vh;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.gallery__content--orange {
+  background-color: orange;
+}
+
+.gallery__content--grape {
+  background-color: #ba55d3;
+}
+
+.gallery__content--strawberry {
+  background-color: #dc143c;
+}
+
+.gallery__content-title {
+  color: white;
+  text-align: center;
+  font-size: 2.6vw;
+  margin: 20px 0 0 0;
+}
+
+.gallery__content-subtitle {
+  color: white;
+  font-size: 1.6vw;
+  margin: 0;
+}
+
+.gallery__list {
+  list-style: none;
+  padding: 0;
+}
+
+.gallery__list-item {
+  color: white;
+  overflow-wrap: normal;
+  font-size: 1.3vw;
+  padding-bottom: 10px;
+}
+
+.fruit-gallery-section__select-area {
+  width: 50%;
+  height: 50px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.fruit-gallery-section__button-wrapper {
+  width: 90px;
+}
+
+.fruit-gallery-section__button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: auto;
+  border: none;
+}
+
+.fruit-gallery-section__button:hover {
+  scale: 2;
+}
+
+.fruit-gallery-section__button--1 {
+  background-color: orange;
+}
+
+.fruit-gallery-section__button--2 {
+  background-color: #ba55d3;
+}
+
+.fruit-gallery-section__button--3 {
+  background-color: #dc143c;
+}
+
 @keyframes fadeIn {
   to {
     opacity: 1;
