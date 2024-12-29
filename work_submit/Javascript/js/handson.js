@@ -73,6 +73,14 @@ document.querySelector('.fruits_introduce').addEventListener('click', (event) =>
           }
         });
       });
+
+        function toggleMenu() {
+          const hamburger = document.querySelector('.hamburger');
+          const menu = document.getElementById('menu');
+
+          hamburger.classList.toggle('active');
+          menu.classList.toggle('active');
+    }
       
 
 
