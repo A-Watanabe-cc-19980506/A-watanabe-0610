@@ -14,16 +14,19 @@ document.addEventListener("scroll", () => {
   }
 });
 
-const orangeButton = document.querySelector(
-  ".fruit-gallery-section__button--1"
-);
-orangeButton.addEventListener("click", () => {
+const deactivateGalleryItems = () => {
   const galleryContents = document.querySelectorAll(".gallery__item");
 
   galleryContents.forEach((content) => {
     content.classList.remove("active");
   });
+};
 
+const orangeButton = document.querySelector(
+  ".fruit-gallery-section__button--1"
+);
+orangeButton.addEventListener("click", () => {
+  deactivateGalleryItems();
   const targetContent = document.querySelector(".gallery__item--orange");
   if (targetContent) {
     targetContent.classList.add("active");
@@ -32,11 +35,7 @@ orangeButton.addEventListener("click", () => {
 
 const grapeButton = document.querySelector(".fruit-gallery-section__button--2");
 grapeButton.addEventListener("click", () => {
-  const galleryContents = document.querySelectorAll(".gallery__item");
-
-  galleryContents.forEach((content) => {
-    content.classList.remove("active");
-  });
+  deactivateGalleryItems();
 
   const targetContent = document.querySelector(".gallery__item--grape");
   if (targetContent) {
@@ -48,11 +47,7 @@ const strawberryButton = document.querySelector(
   ".fruit-gallery-section__button--3"
 );
 strawberryButton.addEventListener("click", () => {
-  const galleryContents = document.querySelectorAll(".gallery__item");
-
-  galleryContents.forEach((content) => {
-    content.classList.remove("active");
-  });
+  deactivateGalleryItems();
 
   const targetContent = document.querySelector(".gallery__item--strawberry");
   if (targetContent) {
