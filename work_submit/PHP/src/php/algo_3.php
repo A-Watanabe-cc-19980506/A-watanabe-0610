@@ -75,3 +75,113 @@ $info = [
 
 
 -->
+
+<?php
+  function getGradeFromScore($score) {
+    if ($score >= 80) {
+      return "優";
+    } elseif ($score >= 60) {
+      return "良";
+    } else if ($score >= 30) {
+      return "可";
+    } else {
+      return "不可";
+    }
+  }
+
+  function getCountOfFails($point) {
+    $count = 0;
+
+    foreach($point as $_ => $score) {
+      if ($score < 30) {
+        $count += 1;
+      }
+    }
+
+    return $count;
+  }
+
+  function getTotalScore($point) {
+    $sum = 0;
+
+    foreach($point as $_ => $score) {
+      $sum += $score;
+    }
+
+    return $sum;
+  }
+
+  function getFailMessage($point) {
+    $countOfFails = getCountOfFails($point);
+    if($countOfFails >= 2) {
+      // 不可の数が 2 個以上の場合、「不可がXつあるので、落第です。」を返す
+      return "不可が{$countOfFails}つあるので、落第です。<br>";
+    }
+
+    $total = getTotalScore($point);
+    if ($total < 200) {
+      // 不可の数が 1 個以下かつ合計点数が 200 点未満の場合、「合計点数がZZ点なので、落第です。」を返す
+      return "合計点数が{$total}点なので、落第です。<br>";
+    }
+
+    return "";
+  }
+
+  function displayExamResults($result) {
+    // XXXさんの試験結果は以下になります。を表示する
+    echo "{$result["name"]}さんの試験結果は以下になります。<br>";
+    
+    // 各教科の結果を表示する
+    foreach($result["point"] as $subject => $score) {
+      $grade = getGradeFromScore($score);
+
+      echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
+    }
+
+    // 試験の結果を表示する
+
+    $message = getFailMessage($result["point"]);
+
+    echo "{$message}";
+
+    //
+    echo "<br>";
+  }
+
+  $info = [
+    [
+      'name' => '米田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 30,
+        '英語' => 30,
+        '理科' => 20,
+        '社会' => 30,
+      ]
+    ],
+    [
+      'name' => '麦田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 20,
+        '英語' => 10,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ],
+    [
+      'name' => '肉倉',
+      'point' => [
+        '国語' => 80,
+        '数学' => 90,
+        '英語' => 70,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ]
+  ];
+
+  foreach($info as $data) {
+    displayExamResults($data);
+  }
+?>
