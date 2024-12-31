@@ -77,9 +77,11 @@ document.querySelector('.fruits_introduce').addEventListener('click', (event) =>
         function toggleMenu() {
           const hamburger = document.querySelector('.hamburger');
           const menu = document.getElementById('menu');
+          const darker = document.getElementById('overlay');
 
           hamburger.classList.toggle('active');
           menu.classList.toggle('active');
+          darker.classList.toggle('');
     }
       
 

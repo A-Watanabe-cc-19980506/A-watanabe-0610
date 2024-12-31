@@ -1,6 +1,5 @@
 .body {
     display: block;
-    margin: 8px;
 }
 
 .fruits_header {
@@ -128,19 +127,6 @@
   }
 }
 
-.fruits_merits {
-  width: 85%;
-  margin: 50px auto;
-  display: flex;
-  justify-content: center;  /* 横方向に中央揃え */
-}
-
-@media screen and (max-width: 1024px) {
-.fruits_merits  {
-    display: block;
-    margin: auto 30px;
-}}
-
 .fruits_metit_sub_ttl
  {
     font-family: serif;
@@ -180,16 +166,25 @@
     background-color: #D5EAD8;
 }
 
+
 .fruits_merit {
     width: 33%;
     flex-wrap: wrap;
     border: solid 3px silver;
     border-radius: 8%;
     text-align: left;
-    margin:50px auto;
 }
 
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1015px) {
+
+    .fruits_merits {
+        display: block;
+        margin: auto 30px;
+        flex-direction: column; /* 縦並びにする */
+        justify-content: center; /* 水平方向を中央揃え */
+        align-items: center; /* 縦方向も中央揃え */
+    }
+
     .fruits_merit {
         display: block;
         width: 100%;
@@ -197,22 +192,33 @@
         align-items: center; /* 垂直方向に中央配置 */
         text-align: center; /* テキストが中央揃えになるように */
     }
+
+    .fruits_merit_dtl {
+        text-align: left;
+    }
+}
+
+.fruits_merits  {
+    display: flex;
+    margin: 10px auto 50px;
+    width: 85%;
+    justify-content: center;
 }
 
 .fruits_merit:nth-child(1),
 .fruits_merit:nth-child(2),
-.fruits_merit:nth-child(3)
- {
-    margin-left: 50px;
-    margin-right: 50px;
+.fruits_merit:nth-child(3) {
+   margin: 10px 25px;
 }
 
+
 .fruits_merit_dtl {
-    padding: 10px;
     font-size: 1em;
     line-height: 30px;
     transition: color 2s ease; /* 色が変わるアニメーションを設定 */
-    color: transparent; /* 初期の文字色 */
+    color: transparent;
+    padding: 2px 12px 0; 
+
 }
 
 .text_float {
@@ -305,6 +311,10 @@
     background-image: url(img/strawberry.jpg);
     background-size: cover; 
 }
+
+.fruits_introduce_img {
+    display: none;
+}
 }
 
 .fruits_btn {
@@ -396,3 +406,6 @@ width: 90%;/* テーブルセルの隙間をなくす */
 .font_change {
     font-family: serif;
 }
+
+↑あたらしい
+
