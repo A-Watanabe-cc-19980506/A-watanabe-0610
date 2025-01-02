@@ -7,7 +7,7 @@ session_start();
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header('Location: work.php');
+    header("Location: work.php");
     exit;
 }
 
@@ -18,7 +18,7 @@ if (trim($name) === "") {
     $errors["name"] = "この項目は必須です。";
 }
 if (mb_strlen($name) > 30) {
-    $errors['name'] = '30文字以内で入力してください。';
+    $errors["name"] = "30文字以内で入力してください。";
 }
 
 // age を取得
@@ -48,14 +48,14 @@ if (trim($content) === "") {
     $errors["content"] = "この項目は必須です。";
 }
 if (mb_strlen($content) > 1000) {
-    $errors['content'] = '1000文字以内で入力してください。';
+    $errors["content"] = "1000文字以内で入力してください。";
 }
 
 # バリデーションエラーの場合、入力画面にリダイレクト
 if (!empty($errors)) {
     $_SESSION["errors"] = $errors;
     $_SESSION["old"] = $_POST;
-    header('Location: work.php#inquiry_link');
+    header("Location: work.php#inquiry_link");
     exit;
 }
 
@@ -64,7 +64,7 @@ $_SESSION["age"] = $age;
 $_SESSION["gender"] = $gender;
 $_SESSION["content"] = $content;
 
-header('Location: confirm.php');
+header("Location: confirm.php");
 
 exit;
 ?>
