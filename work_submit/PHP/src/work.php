@@ -1,3 +1,18 @@
+<?php
+include "constants.php";
+
+session_start();
+
+// セッションからエラーメッセージや入力値を取得
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+
+// セッションデータをクリア
+unset($_SESSION['errors']);
+unset($_SESSION['old']);
+
+?>
+
 <html>
   <head>
     <title>株式会社LWF</title>
@@ -241,15 +256,27 @@
 
       <div id="inquiry_link" class="inquiry">
         <h2 class="content__title">お問い合わせ</h2>
-        <form class="inquiry__form">
+        <form action="contact_handler.php" method="post" class="inquiry__form">
           <div class="inquiry__form-group">
             <div class="inquiry__form-item">
               <div class="inquiry__form-label-container">
                 <strong class="inquiry__form-label">お名前</strong>
               </div>
               <div class="inquiry__form-input-container">
-                <input id="name" type="text" class="inquiry__form-input" />
-                <p class="inquiry__form-text">例)山田 太郎</p>
+                <input
+                  id="name"
+                  type="text"
+                  name="name"
+                  value="<?php echo htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                  class="inquiry__form-input"
+                  required
+                  maxlength="30"
+                />
+                <?php if (!empty($errors['name'])): ?>
+                    <p class="error_msg"><?php echo htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8'); ?></p>
+                <?php else: ?>
+                  <p class="inquiry__form-text">例)山田 太郎</p>
+                <?php endif; ?>
               </div>
             </div>
             <div class="inquiry__form-item">
@@ -257,15 +284,22 @@
                 <strong class="inquiry__form-label">ご年齢</strong>
               </div>
               <div class="inquiry__form-input-container">
-                <select class="inquiry__form-select" type="select" name="age">
-                  <option value="1">20歳未満</option>
-                  <option value="2">20~29歳</option>
-                  <option value="3">30~39歳</option>
-                  <option value="4">40~49歳</option>
-                  <option value="5">50~59歳</option>
-                  <option value="6">60~69歳</option>
-                  <option value="7">70歳以上</option>
+                <select
+                  class="inquiry__form-select"
+                  type="select"
+                  name="age"
+                  value="<?php echo htmlspecialchars($old['age'] ?? '1', ENT_QUOTES, 'UTF-8'); ?>"
+                  required
+                >
+                  <?php
+                    foreach($OPTIONS as $value => $label) {
+                      echo "<option value=\"$value\">$label</option>";
+                    }
+                  ?>
                 </select>
+                <?php if (!empty($errors['age'])): ?>
+                    <p class="error_msg"><?php echo htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8'); ?></p>
+                <?php endif; ?>
               </div>
             </div>
             <div class="inquiry__form-item">
@@ -280,7 +314,9 @@
                     type="radio"
                     name="gender"
                     value="1"
-                  /><label for="radio1">男性</label>
+                    required
+                    <?php echo $old["gender"] === '1' ? 'checked' : ''; ?>
+                    /><label for="radio1">男性</label>
                 </div>
                 <div>
                   <input
@@ -289,8 +325,12 @@
                     type="radio"
                     name="gender"
                     value="2"
+                    <?php echo $old["gender"]  === '2' ? 'checked' : ''; ?>
                   /><label for="radio2">女性</label>
                 </div>
+                <?php if (!empty($errors['gender'])): ?>
+                    <p class="error_msg"><?php echo htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8'); ?></p>
+                <?php endif; ?>
               </div>
             </div>
             <div class="inquiry__form-item">
@@ -301,7 +341,13 @@
                 <textarea
                   class="inquiry__form-textarea"
                   name="content"
+                  value="<?php echo htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                  required
+                  maxlength="1000"
                 ></textarea>
+                <?php if (!empty($errors['content'])): ?>
+                    <p class="error_msg"><?php echo htmlspecialchars($errors['content'], ENT_QUOTES, 'UTF-8'); ?></p>
+                <?php endif; ?>
               </div>
             </div>
           </div>
