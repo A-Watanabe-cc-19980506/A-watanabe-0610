@@ -1,0 +1,44 @@
+.inquiry-container {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.inquiry-details {
+  width: 100%;
+  display: flex;
+}
+
+.inquiry-row {
+  display: flex;
+  min-height: 80px;
+  height: auto;
+  border-bottom: 1px solid silver;
+}
+
+.inquiry-key {
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #d5ead8;
+}
+
+.inquiry-key-text {
+  font-family: serif;
+  text-align: center;
+}
+
+.inquiry-value {
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.small-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: none;
+}
