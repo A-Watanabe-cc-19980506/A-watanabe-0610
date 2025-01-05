@@ -76,11 +76,6 @@ body {
     padding: 20px;
   }
 
-  .hamburger.active {
-    opacity: 0;
-    padding: 40px;
-  }
-
   .overlay {
     position: fixed;
     top: 0;

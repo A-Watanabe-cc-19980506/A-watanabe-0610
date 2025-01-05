@@ -82,5 +82,17 @@ function toggleMenu() {
 
   hamburger.classList.toggle("active");
   menu.classList.toggle("active");
-  overlay.style.display = overlay.style.display === "block" ? "none" : "block";
+  overlay.style.display = "block";
 }
+
+function closeMenu() {
+  const overlay = document.getElementById("overlay");
+  const hamburger = document.querySelector(".hamburger");
+  const menu = document.getElementById("menu");
+
+  hamburger.classList.remove("active");
+  menu.classList.remove("active");
+  overlay.style.display = "none";
+}
+
+document.getElementById("overlay").addEventListener("click", closeMenu);
