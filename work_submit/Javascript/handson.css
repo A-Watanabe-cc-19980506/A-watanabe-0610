@@ -23,12 +23,17 @@ body {
 }
 
 @media screen and (max-width: 400px) {
+
+  body {
+    margin: 8px;
+  }
+
   .fruits_header {
     display: none;
   }
 
   .hamburger {
-    position: relative;
+    position: fixed;
     width: 25px;
     height: 20px;
     cursor: pointer;
