@@ -13,7 +13,7 @@
             <p class="label">カテゴリ</p>
             <span>{{ $products['category']}}</span>
             <p class="label" style="margin-top: 30px;">商品画像</p>
-            <img src="{{ asset($products['image_path'])}}">
+            <img src="{{ asset($products['image_path']) }}">
             </div>
     </body> 
 </html>
