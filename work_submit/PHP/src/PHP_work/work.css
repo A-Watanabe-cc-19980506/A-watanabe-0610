@@ -22,21 +22,25 @@ html{
     display: inline;
 }
 
-.menu{
-    display: flex;
-    text-align: center;
-    align-items: center;
-    padding-top: 10px;
+.menu_box{
+    margin: 10px 20px 0 0;
 }
 
-.menu p{
-    padding:15px;
-    font-size: 1.1vw;
+.menu{
+    display: flex;
+    align-items: center;
+    padding: 0;
+    list-style-type: none;
+}
+
+.menu_name{
+    padding: 0 15px;
 }
 
 a{
     color: black;
     text-decoration: none;
+    font-size: 1.1vw;
 }
 
 /*メイン画像*/
@@ -129,12 +133,20 @@ h2,h3{
 .flame{
     border: solid 3px silver;
     border-radius: 8%;
-    width: 30%;
-    margin: 0px 18px;
+    width: 100%;
+    margin-top: 50px;
+    position: relative;
 }
 
-.flame p{
-    padding: 0 15px;
+.flame:nth-child(2){
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
+.subject{
+    width: 85%;
+    opacity: 0;
+    margin: auto;
 }
 
 .scroll-up{
@@ -253,12 +265,12 @@ img{
 
 /*inquiry*/
 .box{
-    width: 100%;
+    width: 90%;
+    margin: -1.5px auto 30px auto;
 }
 
 form{
-    width: 90%;
-    margin: auto;
+    width: 100%;
     margin-top: -50px;
 }
 
@@ -280,25 +292,25 @@ tr{
 th{
     text-align: left;
     vertical-align: text-top;
-    width: 40%;
+    width: 30%;
     padding: 10px;
     border-right: 1px solid silver;
     background-color: #d5ead8;
 }
 
 td{
-    margin: auto;
-    width: 100%;
+    width: 70%;
     position: relative;
+    padding: 10px;
 }
 
 .name{
     width: 95%;
-    padding: 7px;
+    height: 40%;
     border: 1px solid silver;
     position: absolute;
-    left: 10px;
-    top: -20px;
+    box-sizing: border-box;
+    left: 6px;
 }
 
 
@@ -309,22 +321,24 @@ td{
 }
 
 select{
-    width: 97%;
+    width: 95%;
     padding: 7px;
     position: absolute;
     border: 1px solid silver;
-    left: 10px;
-    top: -10px;
+    left: 6px;
+    top: 10px;
+    box-sizing: border-box;
 }
 
 .inquiry{
     resize: none;
     position: absolute;
-    width: 94%;
-    padding: 8px;
+    width: 95%;
+    height: 60%;
     border: 1px solid silver;
-    left: 10px;
-    top: -30px;
+    left: 6px;
+    top: 10px;
+    box-sizing: border-box;
 }
 
 .confurmation{
@@ -338,8 +352,8 @@ select{
 }
 
 .radio{
-    margin-left: 10px;
-    margin-top: -25px;
+    position: absolute;
+    top: 10px;
 }
 
 .error{
@@ -542,15 +556,15 @@ nav{
     }
 
     .name{
-        width: 84%;
+        width: 85%;
     }
 
     select{
-        width: 90%;
+        width: 85%;
     }
 
     .inquiry{
-        width: 76%;
+        width: 85%;
     }
 
     th{
@@ -559,4 +573,13 @@ nav{
 
 }
 
+@media screen and (max-width:1024px){
+    .flame:nth-child(2){
+        margin-right: 0px;
+        margin-left: 0px;
+    }
 
+    .back{
+        display: block;
+    }
+}
