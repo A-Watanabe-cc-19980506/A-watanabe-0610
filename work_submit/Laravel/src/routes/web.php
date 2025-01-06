@@ -26,12 +26,13 @@ Route::get('/registration/confirm', 'user\registration\RegistrationController@re
 Route::post('/registration/confirm', 'user\registration\ConfirmController@postValidates')->name('confirm');
 // 完了画面
 Route::post('/registration/complete', 'user\registration\CompleteController@register')->name('complete');
+
 // 管理画面
 Route::middleware(['AdminMiddleware'])->group(function(){
   Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
     Route::get('/', 'admin\AdminController@index')->name('index');
-    // 商品登録画面
+    // 商品登録
     Route::get('/product/add', 'admin\product\ProductController@addView')->name('product.add');
     Route::post('/product/add', 'admin\product\ProductController@add')->name('product.add');
     // 商品一覧
@@ -39,5 +40,12 @@ Route::middleware(['AdminMiddleware'])->group(function(){
     Route::get('/product/delete/{id}', 'admin\product\ProductListController@listDelete')->name('product.delete');
     // 商品詳細
     Route::get('/product/detail/{id}', 'admin\product\ProductDetailController@detailView')->name('product.detail');
+    Route::post('/product/detail/{id}', 'admin\product\ProductDetailController@update')->name('product.update');
+    // お知らせ登録
+    Route::get('/notification/add', 'admin\notification\NotificationController@addView')->name('notification.add');
+    Route::post('/notification/add', 'admin\notification\NotificationController@add')->name('notification.add');
+    // お知らせ一覧
+    Route::get('/notification/list', 'admin\notification\NotificationListController@listView')->name('notification.list');
+
   });
 });
