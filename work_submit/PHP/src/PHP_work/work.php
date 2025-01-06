@@ -21,10 +21,12 @@ $age = ["20歳未満","20~29歳","30~39歳","40~49歳","50~59歳","60~69歳","70
             <div class="logo">
                 <p>株式会社LWF</p>
             </div>
-            <div class="menu">
-                <p><a href="#concept">果物のある生活</a></p>
-                <p><a href="#introduction">果物紹介</a></p>
-                <p><a href="#inquiry">お問い合わせ</a></p>
+            <div class="menu_box">
+                <ul class="menu">
+                    <li class="menu_name"><a href="#concept">果物のある生活</a></li>
+                    <li class="menu_name"><a href="#introduction">果物紹介</a></li>
+                    <li class="menu_name"><a href="#inquiry">お問い合わせ</a></li>
+                </ul>
             </div>
         </div>
 
