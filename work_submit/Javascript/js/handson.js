@@ -53,14 +53,6 @@ document
 
 const fruitscontact = document.querySelector("#fruits_introduce");
 
-// スクロールさせる
-document.querySelector(".fruits_contact").addEventListener("click", (event) => {
-  event.preventDefault(); // デフォルトのリンク動作を無効化
-
-  const fruitscontact = document.querySelector("#fruits_contact");
-  fruitscontact.scrollIntoView({ behavior: "smooth" });
-});
-
 document.addEventListener("scroll", () => {
   const targets = document.querySelectorAll(".fruits_merit_dtl"); // クラスを持つ全要素を取得
   const windowHeight = window.innerHeight;

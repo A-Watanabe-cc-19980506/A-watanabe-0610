@@ -369,7 +369,7 @@ body {
   font-family: Serif;
   color: black;
 }
-.fruits_contact {
+.fruits_contact_table {
   margin: auto;
   border-collapse: collapse;
   width: 90%; /* テーブルセルの隙間をなくす */
