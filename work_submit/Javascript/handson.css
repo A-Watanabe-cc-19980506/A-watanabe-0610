@@ -195,6 +195,10 @@ body {
   .fruits_merit_dtl {
     text-align: left;
   }
+
+  .fruits_promote {
+    background-size: 100%;
+  }
 }
 
 .fruits_merits {
