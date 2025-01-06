@@ -48,15 +48,15 @@ window.addEventListener('load', () =>{
 
 //メインの説明文のスクロールイベントの実装
 //1.要素を取得
-const explainArea = document.getElementsByClassName('content_text');
+const explainArea = document.querySelectorAll('.content_text');
 //2.イベントを設定
 window.addEventListener('scroll',()=>{
-    for(let i = 0; i < explainArea.length; i++){
-        const explain = explainArea[i];
+    for(const explain of explainArea){
         const rect = explain.getBoundingClientRect();
 
         if(rect.top < window.innerHeight && rect.bottom > 0){
-            explain.classList.add('content_text_after');
+            explainArea.forEach(item =>item.classList.add('content_text_after'));
+            break; //ループ終了
         }
     }
 });
