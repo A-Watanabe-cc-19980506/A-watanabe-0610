@@ -30,7 +30,9 @@ GROUP BY grade;
 
 -- 表示されるカラム名は「gend」、「amount」とします。
 
-SELECT gender as gend, COUNT(*) as amount
+SELECT 
+  CASE gender WHEN 0 THEN "女性" ELSE "男性" END as gend,
+  COUNT(*) as amount
 FROM students
 GROUP BY gender;
 
@@ -60,10 +62,7 @@ SELECT
   SUM(scores.score) as sum_all
 FROM
   students
-INNER JOIN
-  scores
-ON
-  students.id = scores.student_id
+INNER JOIN scores ON students.id = scores.student_id
 GROUP BY
   students.id;
 
@@ -77,17 +76,15 @@ SELECT
   students.id as student_id,
   students.name as name,
   SUM(
-    CASE WHEN scores.subject_id IN (1,2,5) THEN scores.score ELSE 0 END
+    CASE subjects.category WHEN 1 THEN scores.score ELSE 0 END
   ) as bun,
   SUM(
-    CASE WHEN scores.subject_id IN (3,4) THEN scores.score ELSE 0 END
+    CASE subjects.category WHEN 2 THEN scores.score ELSE 0 END
   ) as ri,
   SUM(scores.score) as sum_all
 FROM
   students
-INNER JOIN
-  scores
-ON
-  students.id = scores.student_id
+INNER JOIN scores ON students.id = scores.student_id
+INNER JOIN subjects ON scores.subject_id = subjects.id
 GROUP BY
   students.id;
