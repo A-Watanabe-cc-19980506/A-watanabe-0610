@@ -42,17 +42,6 @@ document.querySelector(".fruits_merits").addEventListener("click", (event) => {
 const fruitsintroduce = document.querySelector("#fruits_introduce");
 
 // スクロールさせる
-document
-  .querySelector(".fruits_introduce")
-  .addEventListener("click", (event) => {
-    event.preventDefault(); // デフォルトのリンク動作を無効化
-
-    const fruitsintroduce = document.querySelector("#fruits_introduce");
-    fruitsintroduce.scrollIntoView({ behavior: "smooth" });
-  });
-
-const fruitscontact = document.querySelector("#fruits_introduce");
-
 document.addEventListener("scroll", () => {
   const targets = document.querySelectorAll(".fruits_merit_dtl"); // クラスを持つ全要素を取得
   const windowHeight = window.innerHeight;
@@ -77,14 +66,17 @@ function toggleMenu() {
   overlay.style.display = "block";
 }
 
-function closeMenu() {
-  const overlay = document.getElementById("overlay");
+function closeMenu() { 
   const hamburger = document.querySelector(".hamburger");
   const menu = document.getElementById("menu");
+  const overlay = document.getElementById("overlay");
+  
 
-  hamburger.classList.remove("active");
-  menu.classList.remove("active");
+  hamburger.classList.toggle("active");
+  menu.classList.toggle("active");
   overlay.style.display = "none";
 }
 
 document.getElementById("overlay").addEventListener("click", closeMenu);
+document.getElementById("menu").addEventListener("click", closeMenu);
+
