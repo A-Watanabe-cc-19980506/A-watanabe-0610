@@ -67,10 +67,23 @@ const buttons = document.querySelectorAll('.select');
 const slides = document.querySelectorAll('.slider_div');
 //2.スライドを表示する関数を定義
 const ShowSlide = (index) => {
-    slides.forEach(slide =>slide.classList.add('slide_div_hide'));
+    slides.forEach(slide =>slide.classList.add('slider_div_hide'));
     slides[index].classList.remove('slider_div_hide');
 };
 //3.ボタンクリックで切り替えるイベントを実装
 buttons.forEach((button,index) =>{
     button.addEventListener('click',() =>ShowSlide(index));
+});
+
+//ハンバーガーメニュー表示の際、リンクを押したら自動的に閉じる処理を実装
+document.addEventListener('DOMContentLoaded',() =>{
+    //要素を取得
+    const navInput = document.getElementById('nav-input'); //チェックボックス
+    const navLinks = document.querySelectorAll('.grobal_anchor'); //各リンク
+    //メニューを閉じる処理を実装
+    navLinks.forEach(link => {
+        link.addEventListener('click',()=>{
+            navInput.checked = false;
+        });
+    });
 });
