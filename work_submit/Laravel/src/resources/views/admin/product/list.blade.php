@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
-        <table>
+        <table class="product_table">
             <tr>
                 <th><b>商品id</b></th>
                 <th><b>商品名</b></th>
