@@ -79,7 +79,7 @@ buttons.forEach((button,index) =>{
 document.addEventListener('DOMContentLoaded',() =>{
     //要素を取得
     const navInput = document.getElementById('nav-input'); //チェックボックス
-    const navLinks = document.querySelectorAll('.grobal_anchor'); //各リンク
+    const navLinks = document.querySelectorAll('.global_anchor'); //各リンク
     //メニューを閉じる処理を実装
     navLinks.forEach(link => {
         link.addEventListener('click',()=>{
