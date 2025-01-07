@@ -43,7 +43,7 @@ GROUP BY gender;
 -- 表示されるカラム名は「grade_gend」、「amount」とします。
 
 SELECT
-  CONCAT(grade, "_", gender) as grade_gend,
+  CONCAT(grade, "_", CASE gender WHEN 0 THEN "女性" ELSE "男性" END) as grade_gend,
   COUNT(*)
 FROM
   students
