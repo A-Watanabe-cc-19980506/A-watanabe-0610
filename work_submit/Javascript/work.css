@@ -34,10 +34,10 @@ html{
     list-style-type: none;
     padding: 0;
 }
-.grobal_link{
+.global_link{
     padding: 0 15px;
 }
-.grobal_anchor{
+.global_anchor{
     text-decoration: none;
     color: black;
     font-family: serif;
@@ -443,7 +443,7 @@ footer{
         background-repeat: no-repeat;
         background-size: cover;
     }
-    .grobal_anchor{
+    .global_anchor{
         font-size: 3vw;
     }
     .slider_content_1{
