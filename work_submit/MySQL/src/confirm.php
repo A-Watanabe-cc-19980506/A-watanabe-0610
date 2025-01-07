@@ -39,9 +39,9 @@ $gender_display = $gender == "1" ? "男性": "女性";
               <strong class="form-label">お名前</strong>
             </div>
             <div class="form-input-wrapper">
-              <input type="hidden" name="name" value="<?php echo htmlspecialchars($name, ENT_QUOTES, "UTF-8"); ?>" >
+              <input type="hidden" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES, "UTF-8"); ?>" >
               <p class="form-display">
-                <?php echo htmlspecialchars($name, ENT_QUOTES, "UTF-8"); ?>
+                <?= htmlspecialchars($name, ENT_QUOTES, "UTF-8"); ?>
               </p>
             </div>
           </div>
@@ -50,9 +50,9 @@ $gender_display = $gender == "1" ? "男性": "女性";
               <strong class="form-label">ご年齢</strong>
             </div>
             <div class="form-input-wrapper">
-              <input type="hidden" name="age" value="<?php echo htmlspecialchars($age, ENT_QUOTES, "UTF-8"); ?>" >
+              <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES, "UTF-8"); ?>" >
               <p class="form-display">
-                <?php echo $age_display; ?>
+                <?= $age_display; ?>
               </p>
             </div>
           </div>
@@ -61,9 +61,9 @@ $gender_display = $gender == "1" ? "男性": "女性";
               <strong class="form-label">性別</strong>
             </div>
             <div class="form-input-wrapper">
-              <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender, ENT_QUOTES, "UTF-8"); ?>" >
+              <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES, "UTF-8"); ?>" >
               <p class="form-display">
-                <?php echo $gender_display; ?>
+                <?= $gender_display; ?>
               </p>
             </div>
           </div>
@@ -72,9 +72,9 @@ $gender_display = $gender == "1" ? "男性": "女性";
               <strong class="form-label">お問い合わせ内容</strong>
             </div>
             <div class="form-input-wrapper">
-              <input type="hidden" name="content" value="<?php echo htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>" >
+              <input type="hidden" name="content" value="<?= htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>" >
               <p class="form-display">
-                <?php echo htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>
+                <?= htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>
               </p>
             </div>
           </div>
@@ -83,9 +83,9 @@ $gender_display = $gender == "1" ? "男性": "女性";
               <strong class="form-label">ご要望</strong>
             </div>
             <div class="form-input-wrapper">
-              <input type="hidden" name="request" value="<?php echo htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>" >
+              <input type="hidden" name="request" value="<?= htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>" >
               <p class="form-display">
-                <?php echo htmlspecialchars($request, ENT_QUOTES, "UTF-8"); ?>
+                <?= htmlspecialchars($request, ENT_QUOTES, "UTF-8"); ?>
               </p>
             </div>
           </div>
@@ -94,7 +94,7 @@ $gender_display = $gender == "1" ? "男性": "女性";
           <?php else: ?>
               <p style="font-family: serif; text-align: center;">問い合わせを公開しない</p>
           <?php endif; ?>
-          <input type="hidden" name="display_flg" value="<?php echo htmlspecialchars($display_flg, ENT_QUOTES, "UTF-8"); ?>">
+          <input type="hidden" name="display_flg" value="<?= htmlspecialchars($display_flg, ENT_QUOTES, "UTF-8"); ?>">
         </div>
         <p class="confirm-form">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="form-button-wrapper">

@@ -20,20 +20,20 @@ $records = getContactList($pdo);
     <div class="inquiry-container">
       <?php foreach ($records as $index => $record): ?>
         <div class="inquiry-item">
-          <p>No.<?php echo htmlspecialchars($index + 1, ENT_QUOTES, "UTF-8"); ?></p>
+          <p>No.<?= htmlspecialchars($index + 1, ENT_QUOTES, "UTF-8"); ?></p>
           <div class="inquiry-details">
             <div style="width: 10%;" class="inquiry-row">
               <div class="inquiry-key"><strong class="inquiry-key-text">年齢</strong></div>
               <div class="inquiry-value small-value">
-                <p><?php echo $OPTIONS[$record["age"]]; ?></p></div>
+                <p><?= $OPTIONS[$record["age"]]; ?></p></div>
             </div>
             <div style="width: 10%;" class="inquiry-row">
               <div class="inquiry-key"><strong class="inquiry-key-text">性別</strong></div>
-              <div class="inquiry-value small-value"><p><?php echo $record["gender"] == "1" ? "男性": "女性"; ?></p></div>
+              <div class="inquiry-value small-value"><p><?= $record["gender"] == "1" ? "男性": "女性"; ?></p></div>
             </div>
             <div style="width: 80%;" class="inquiry-row">
               <div style="width: 2.4%;" class="inquiry-key"><strong class="inquiry-key-text">質問</strong></div>
-              <div style="width: 100%;" class="inquiry-value"><p><?php echo htmlspecialchars($record["question"], ENT_QUOTES, "UTF-8"); ?></p></div>
+              <div style="width: 100%;" class="inquiry-value"><p><?= htmlspecialchars($record["question"], ENT_QUOTES, "UTF-8"); ?></p></div>
             </div>
           </div>
         </div>
