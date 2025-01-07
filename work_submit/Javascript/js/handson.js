@@ -28,18 +28,32 @@ orangebutton.addEventListener("click", () => {
   orange.style.display = "";
 });
 
-// 移動したい要素を取得
-const fruitsmerits = document.querySelector("#fruits_merits");
+// "果物紹介"リンクをクリックしたときの処理
+document.getElementById("link_fruits_introduce").addEventListener("click", function(e) {
+  // デフォルトのリンク動作（ページ遷移）を無効化
+  e.preventDefault();
 
-// スクロールさせる
-document.querySelector(".fruits_merits").addEventListener("click", (event) => {
-  event.preventDefault(); // デフォルトのリンク動作を無効化
+  const targetElement = document.getElementById("fruits_introduce"); // ターゲット要素（<h2 id="fruits_introduce">）
+  const headerHeight = document.querySelector('.fruits_header').offsetHeight; // ヘッダーの高さを取得
 
-  const fruitsmerits = document.querySelector("#fruits_merits");
-  fruitsmerits.scrollIntoView({ behavior: "smooth" });
+  // スクロール位置を調整してスムーズにスクロール
+  window.scrollTo({
+      top: targetElement.offsetTop - headerHeight - 50, // ヘッダーの高さ + 50px上にスクロール
+  });
 });
 
-const fruitsintroduce = document.querySelector("#fruits_introduce");
+document.getElementById("link_fruits_merits").addEventListener("click", function(e) {
+  // デフォルトのリンク動作（ページ遷移）を無効化
+  e.preventDefault();
+
+  const targetElement = document.getElementById("fruits_merits"); // ターゲット要素（<h2 id="fruits_introduce">）
+  const headerHeight = document.querySelector('.fruits_header').offsetHeight; // ヘッダーの高さを取得
+
+  // スクロール位置を調整してスムーズにスクロール
+  window.scrollTo({
+      top: targetElement.offsetTop - headerHeight - 50, // ヘッダーの高さ + 50px上にスクロール
+  });
+});
 
 // スクロールさせる
 document.addEventListener("scroll", () => {

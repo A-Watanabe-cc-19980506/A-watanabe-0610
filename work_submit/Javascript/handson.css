@@ -4,9 +4,9 @@ body {
 }
 
 .fruits_header {
-  position: sticky;
+  position: fixed;
   top: 0; /* ヘッダーが固定される基準位置 */
-  left: 0;
+  left: 1;
   z-index: 20;
   width: 100%;
   background-color: aliceblue;
@@ -103,7 +103,7 @@ body {
 }
 
 .fruits_company {
-  font-size: 1.5vw;
+  font-size: 1.7vw;
   font-weight: bold;
 }
 
@@ -310,6 +310,7 @@ body {
 
   .orange {
     background-image: url(img/orange.jpg);
+    background-size: cover;
   }
 
   .grape {
@@ -401,6 +402,7 @@ body {
 .contact_input {
   width: 95%;
   border: solid 1px lightgray;
+  resize: none;
 }
 
 .shorter {
