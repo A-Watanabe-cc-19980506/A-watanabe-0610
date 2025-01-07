@@ -17,7 +17,7 @@ $request = $_SESSION["request"];
 $display_flg = $_SESSION["display_flg"];
 
 $age_display = $OPTIONS[$age];
-$gender_display = $gender == "1" ? "男性": "女性"
+$gender_display = $gender == "1" ? "男性": "女性";
 ?>
 
 <html>
@@ -74,7 +74,7 @@ $gender_display = $gender == "1" ? "男性": "女性"
             <div class="form-input-wrapper">
               <input type="hidden" name="content" value="<?php echo htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>" >
               <p class="form-display">
-                <?php echo htmlspecialchars($content, ENT_QUOTES, "UTF-8");; ?>
+                <?php echo htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>
               </p>
             </div>
           </div>
@@ -85,7 +85,7 @@ $gender_display = $gender == "1" ? "男性": "女性"
             <div class="form-input-wrapper">
               <input type="hidden" name="request" value="<?php echo htmlspecialchars($content, ENT_QUOTES, "UTF-8"); ?>" >
               <p class="form-display">
-                <?php echo htmlspecialchars($request, ENT_QUOTES, "UTF-8");; ?>
+                <?php echo htmlspecialchars($request, ENT_QUOTES, "UTF-8"); ?>
               </p>
             </div>
           </div>
