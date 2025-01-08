@@ -3,10 +3,6 @@
 
   /*POST以外リダイレクトする*/
   if($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $fullname = $_POST['fullname'];
-    $age = $_POST['age'];
-    $gender = $_POST['gender'];
-    $massage = $_POST['massage'];
   }else {
     header('Location: work.php');
     exit();
