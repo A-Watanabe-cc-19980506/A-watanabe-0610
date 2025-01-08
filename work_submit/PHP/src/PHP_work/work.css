@@ -359,12 +359,16 @@ select{
 .error{
     color: red;
     margin: -35px;
-    margin-top: 15px;
-    margin-left: 10px;
+    margin-top: 30px;
+    margin-left: 0px;
 }
 
 .seibetu{
-    margin-top: 0px;
+    margin-top: 45px;
+}
+
+.contents{
+    margin-top: 48px;
 }
 
 /*フッター*/
@@ -417,12 +421,8 @@ nav{
         padding: 0;
         display: flex;
         margin: auto;
-        margin-left: 50px;
-        margin-top: 35px;
-    }
-
-    li{
-        font-size: 3vw;
+        margin-left: 65px;
+        margin-top: 30px;
     }
 
     .menu01{
@@ -433,6 +433,9 @@ nav{
         margin-left: 30px;
     }
 
+    a{
+        font-size: 3vw;
+    }
     /*ハンバーガーボタン*/
     .hamburger{
         display: block;
