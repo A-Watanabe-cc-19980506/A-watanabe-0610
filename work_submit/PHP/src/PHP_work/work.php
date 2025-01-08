@@ -224,7 +224,7 @@ $age = ["20歳未満","20~29歳","30~39歳","40~49歳","50~59歳","60~69歳","70
                         <td>
                             <textarea class="inquiry" type="text" name="message" maxlength="1000" required></textarea>
                             <?php if(isset($error['message'])): ?>
-                                <p class="error"><?= htmlspecialchars($error['message'],ENT_QUOTES) ?></p>
+                                <p class="error contents"><?= htmlspecialchars($error['message'],ENT_QUOTES) ?></p>
                             <?php endif; ?>
                         </td>
                     </tr>
