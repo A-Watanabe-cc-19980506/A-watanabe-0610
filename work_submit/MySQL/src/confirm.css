@@ -1,0 +1,61 @@
+.inquiry {
+  width: 100%;
+}
+
+form {
+  width: 90%;
+  margin: auto;
+}
+
+.form-group {
+  display: flex;
+  min-height: 80px;
+  height: auto;
+}
+
+.form-group:last-of-type {
+  border-bottom: 1px solid silver;
+}
+
+.form-label-wrapper {
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #d5ead8;
+}
+
+.form-label {
+  font-family: serif;
+  text-align: center;
+}
+
+.form-input-wrapper {
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.form-display {
+  word-break: break-all;
+}
+
+.confirm-form {
+  margin-top: 50px;
+  text-align: center;
+  font-family: serif;
+  font-size: 25px;
+}
+
+.form-button-wrapper {
+  width: 50%;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.form-button {
+  margin: auto;
+  border: solid 1px silver;
+}
