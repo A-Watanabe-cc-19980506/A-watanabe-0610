@@ -21,7 +21,7 @@
                 <td>{{ $notification['start_at'] }}</td>
                 <td>{{ $notification['end_at'] }}</td>
                 <td>
-                    <a href="">詳細</a>
+                    <a href="{{ route('admin.notification.detail', $notification['id']) }}">詳細</a>
                 </td>
                 <td>
                     <a href="{{ route('admin.notification.delete', $notification['id']) }}">削除</a>
