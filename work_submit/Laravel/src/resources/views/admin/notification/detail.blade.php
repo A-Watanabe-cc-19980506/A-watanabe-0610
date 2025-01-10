@@ -6,16 +6,43 @@
     </head>
     <body>
         <div id="container">
-            <form method="post" action=""> 
+            <form method="post" action="{{ route('admin.notification.update', $notifications['id']) }}"> 
                 @csrf
                 <lavel class="input_label" for="title">タイトル</lavel>
+                <br>
                 <input class="text_input_w100" type="text" id="title" required maxlength="255" value="{{ $notifications['title'] }}">
+                @if($errors->has('title'))
+                    @foreach($errors->get('title') as $message)
+                    <div class="error_msg"><span>{{$message}}</span></div>
+                    @endforeach
+                @endif  
+                <br>             
                 <lavel class="input_label" for="text">お知らせ内容</lavel>
                 <textarea class="text_h200" name="text" required maxlength="255">{{ $notifications['text'] }}</textarea>
+                @if($errors->has('text'))
+                    @foreach($errors->get('text') as $message)
+                    <div class="error_msg"><span>{{$message}}</span></div>
+                    @endforeach
+                @endif
+                <br>
                 <lavel class="input_label" for="start_at">開始日</lavel>
+                <br>
                 <input class="text_input_w100" type="date" id="start_at" required value="{{ $notifications['start_at'] }}">
+                @if($errors->has('start_at'))
+                    @foreach($errors->get('start_at') as $message)
+                    <div class="error_msg"><span>{{$message}}</span></div>
+                    @endforeach
+                @endif
+                <br>
                 <lavel class="input_label" for="start_at">終了日</lavel>
+                <br>
                 <input class="text_input_w100" type="date" id="end_at" required value="{{ $notifications['end_at'] }}">
+                @if($errors->has('end_at'))
+                    @foreach($errors->get('end_at') as $message)
+                    <div class="error_msg"><span>{{$message}}</span></div>
+                    @endforeach
+                @endif
+                <br>
                 <input class="submit_btn" type="submit" value="更新">
             </form>
             <div class="back_btn">

@@ -49,5 +49,6 @@ Route::middleware(['AdminMiddleware'])->group(function(){
     Route::get('/notification/delete/{id}', 'admin\notification\NotificationListController@listDelete')->name('notification.delete');
     // お知らせ詳細
     Route::get('/notification/detail/{id}', 'admin\notification\NotificationDetailController@detailView')->name('notification.detail');
+    Route::post('/notification/detail/{id}', 'admin\notification\NotificationDetailController@update')->name('notification.update');
   });
 });
