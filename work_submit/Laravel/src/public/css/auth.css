@@ -1,0 +1,124 @@
+/* 共通 */
+.form-container {
+    position: relative;
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+}
+
+.form__title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.form__input-row {
+    width: 100%;
+    display: flex;
+    gap: 25px;
+    margin-bottom: 30px;
+    height: 7%;
+}
+
+.form__input-item {
+    flex: 1;
+}
+
+.form__label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.form__input {
+    width: 100%;
+    border: 1px solid lightgray;
+}
+
+.form__actions {
+    margin-top: 30px;
+}
+
+.form__button--primary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    color: white;
+    background-color: red;
+    border: none;
+    height: 7%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form__button--secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    color: white;
+    background-color: rgb(0, 100, 255);
+    border: none;
+    height: 7%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form__signup-link {
+    position: absolute;
+    bottom: -2rem;
+    right: 0px;
+}
+
+.error-message {
+    color: red;
+    font-size: 12px;
+}
+
+/* ログインページ */
+
+.login-form .form__input {
+    height: 7%;
+}
+
+/* 会員情報入力ページ */
+.signup-form .form__input {
+    height: 80%;
+}
+
+.signup-form .form__input-row:last-child {
+    margin-bottom: 45px;
+}
+
+.signup-form .form__button--primary {
+    height: 5.6%;
+}
+
+/* 会員情報確認ページ */
+.confirm-form .form__input {
+    height: 80%;
+}
+
+.confirm-form .form__input-row:last-child {
+    margin-bottom: 45px;
+}
+
+.confirm-form .form__button--primary {
+    height: 5.6%;
+}
+
+.confirm-form .form__button--secondary {
+    margin-top: 20px;
+    height: 5.6%;
+}
+
+.completed-form .form__button--primary {
+    height: 5.6%;
+    font-size: 0.85rem;
+}
+
+.completed-form .form__button--secondary {
+    margin-top: 30px;
+    height: 5.6%;
+    font-size: 0.85rem;
+}

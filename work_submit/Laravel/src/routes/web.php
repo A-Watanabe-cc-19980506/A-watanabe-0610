@@ -1,17 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ShopController;
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
@@ -20,3 +11,24 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+// 認証画面
+Route::group(['as' => 'auth.'], function() {
+  // ログイン画面
+  Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+  Route::post('/login', [AuthController::class, 'login'])->name('login');
+  
+  // ユーザー情報入力フォーム
+  Route::get('/registration/index', [AuthController::class, 'signup'])->name('signup');
+
+  // ユーザー情報確認画面
+  Route::get('/registration/confirm', [AuthController::class, 'showConfirm'])->name('showConfirm');
+  Route::post('/registration/confirm', [AuthController::class, 'confirm'])->name('confirm');
+
+  Route::post('/registration/register', [AuthController::class, 'handleConfirmForm'])->name("handleConfirmForm");
+
+  Route::get('/registration/completed', [AuthController::class, 'completed'])->name('completed');
+});
+
+// トップページを表示
+Route::get("/", [ShopController::class, 'top'])->name('top');
