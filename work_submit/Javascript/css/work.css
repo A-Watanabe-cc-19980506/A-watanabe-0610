@@ -361,6 +361,7 @@ a::active{
     .fruit_hamburger{
         width: 100%;
         height: 10%;
+        z-index: 20;
     }
     .button_hamburger{
         text-align: left;
@@ -368,11 +369,19 @@ a::active{
     .syokai{
         display: block;
     }
+    .fruit_flex{
+        display: block;
+    }
     .fruit_img{
+        position: absolute;
         width: 100%;
+        z-index: 10;
     }
     .fruit_text{
+        position: absolute;
+        padding: 0;
         width: 100%;
+        z-index: 20;
     }
 }
     
