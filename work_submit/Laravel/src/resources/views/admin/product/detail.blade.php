@@ -8,10 +8,10 @@
         <div id="container">
             <form method="post" action="{{ route('admin.product.update', $products['id']) }}"> 
                 @csrf
-                <lavel class="input_label" for="name">商品名</lavel>
-                <input class="text_input_w100" type="text" id="name" required maxlength="255" value="{{ $products['name'] }}">
-                <lavel class="input_label" for="price">値段</lavel>
-                <input class="text_input_w100" type="text" id="price" required minlength="1" maxlength="9" value="{{ $products['price'] }}">
+                <label class="input_label" for="name">商品名</label>
+                <input class="text_input_w100" type="text" name="name" id="name" required maxlength="255" value="{{ $products['name'] }}">
+                <label class="input_label" for="price">値段</label>
+                <input class="text_input_w100" type="text" name="name" id="price" required minlength="1" maxlength="9" value="{{ $products['price'] }}">
                 <p class="label">カテゴリ</p>
                 <span>{{ $products['category'] }}</span>
                 <p class="label" style="margin-top: 30px;">商品画像</p>
