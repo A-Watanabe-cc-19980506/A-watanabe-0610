@@ -17,6 +17,9 @@ Route::group(['as' => 'auth.'], function() {
   // ログイン画面
   Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
   Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+  // ログアウト
+  Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
   
   // ユーザー情報入力フォーム
   Route::get('/registration/index', [AuthController::class, 'signup'])->name('signup');

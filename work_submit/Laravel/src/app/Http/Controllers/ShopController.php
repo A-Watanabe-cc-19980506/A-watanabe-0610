@@ -7,6 +7,6 @@ use Illuminate\Http\Request;
 class ShopController extends Controller
 {
     public function top() {
-        return view('top');
+        return view('shop.top');
     }
 }

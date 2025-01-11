@@ -37,6 +37,12 @@ class AuthController extends Controller
         ])->withInput();
     }
 
+    // ログアウト処理
+    public function logout() {
+        Auth::logout();
+        return redirect('/');
+    }
+
     // ユーザー情報入力フォームを表示する
     public function signup() {
         return view('auth.signup');
