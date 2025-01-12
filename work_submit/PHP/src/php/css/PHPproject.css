@@ -420,3 +420,15 @@ body {
   justify-content: center;
 }
 
+.font_change {
+  font-family: serif;
+}
+
+.confirm {
+  font-size: 25px;
+  text-align: center;
+}
+
+.confirm_table {
+  margin-top: 10px;
+}

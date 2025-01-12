@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/handson.css">
+    <link rel="stylesheet" href="css/PHPproject.css">
     <title>Document</title>
 </head>
 <body>
-<table class="fruits_contact_table">
+<table class="fruits_contact_table confirm_table">
+<form method="post" action="/PHP/thanks.php">
             <tbody>
                 <tr class="table_tr">
                     <th class="font_change table_th">
@@ -44,6 +45,8 @@
                 </tr>
             </tbody>
         </table>
-        <p class="font_change tsuba">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <p class="font_change confirm">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <input type="submit" value="">
+        </form>
 </body>
 </html>
