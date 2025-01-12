@@ -1,52 +1,18 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/PHPproject.css">
-    <title>Document</title>
+    <title>お問い合わせ-完了</title>
 </head>
+
 <body>
-<table class="fruits_contact_table confirm_table">
-<form method="post" action="/PHP/thanks.php">
-            <tbody>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                        お名前
-                    </th>
-                    <td class="table_td">
-                        <?php echo htmlspecialchars($_POST['name']); ?>
-                    </td>
-                </tr>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                        ご年齢
-                    </th>
-                    <td class="table_td">
-                    <?php echo (string) $_POST['age']; ?> 
-                    </td>
-                </tr>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                        性別
-                    </th>
-                    <td class="table_td">
-                    <?php echo (string) $_POST['gender']; ?> 
-                       
-                    </td>
-                </tr>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                       お問い合わせ内容
-                    </th>
-                    <td class="table_td">
-                    <?php echo htmlspecialchars($_POST['inquiry']); ?>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <p class="font_change confirm">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-        <input type="submit" value="">
-        </form>
+    <div class="thanks">
+        <p class="font_change confirm_thanks">お問い合わせいただき、誠にありがとうございました。</p>
+    </div>
+    <a href="/PHP/contact.php">トップへ戻る</a>
 </body>
+
 </html>

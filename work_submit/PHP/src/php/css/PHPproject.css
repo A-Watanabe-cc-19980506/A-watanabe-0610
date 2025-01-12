@@ -425,10 +425,37 @@ body {
 }
 
 .confirm {
-  font-size: 25px;
   text-align: center;
+  justify-content: space-around;
 }
 
 .confirm_table {
   margin-top: 10px;
+  width: 90%;
+}
+
+.confirm_txt {
+  font-size: 25px;
+}
+
+.confirm_btn {
+  margin: auto 2px;
+  border:solid 1px silver;
+}
+
+.confirm_th {
+  width:31%;
+  padding: auto;
+}
+
+.thanks {
+  margin-top: 5%;
+  justify-content: space-around;
+}
+
+.confirm_thanks {
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+
 }

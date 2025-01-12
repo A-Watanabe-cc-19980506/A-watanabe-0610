@@ -21,7 +21,7 @@
         <div class="menu" id="menu">
             <ul class="hamburger_menu">
                 <li class="hamburger_menu_link"><a href="#fruits_merits"
-                        class="font_change fruits_humberger" >果物のある生活</a>
+                        class="font_change fruits_humberger">果物のある生活</a>
                 </li>
                 <li class="hamburger_menu_link"><a href="#fruits_introduce"
                         class="font_change fruits_humberger">果物紹介</a>
@@ -158,58 +158,58 @@
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
         <form method="post" action="/PHP/confirm.php">
-        <table class="fruits_contact_table">
-            <tbody>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                        お名前
-                    </th>
-                    <td class="table_td">
-                        <input type="text" id="name" name="name" class="contact_input shorter" value="" required><br>
-                        <small>例）山田太郎</small>
-                    </td>
-                </tr>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                        ご年齢
-                    </th>
-                    <td class="table_td">
-                        <select name="age" id="age" class="contact_input shorter">
-                            <option value="20歳未満">20歳未満</option>
-                            <option value="20～29歳">20～29歳</option>
-                            <option value="30～39歳">30～39歳</option>
-                            <option value="40～49歳">40～49歳</option>
-                            <option value="40～49歳">50～59歳</option>
-                            <option value="40～49歳">60～69歳</option>
-                            <option value="40～49歳">70歳以上</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                        性別
-                    </th>
-                    <td class="table_td">
-                        <label for="1"><input type="radio" name="gender" value="男性" id="1" required>男性<br></label>
-                        <label for="2"><input type="radio" name="gender" value="女性" id="2">女性</label>
-                       
-                    </td>
-                </tr>
-                <tr class="table_tr">
-                    <th class="font_change table_th">
-                       お問い合わせ内容
-                    </th>
-                    <td class="table_td">
-                        <textarea name="inquiry" id="inquiry" class="contact_input taller" required></textarea>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <p class="font_change">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-        <input type="submit" value="送信">
-    </form>
+            <table class="fruits_contact_table">
+                <tbody>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">
+                            お名前
+                        </th>
+                        <td class="table_td">
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="" required><br>
+                            <small>例）山田太郎</small>
+                        </td>
+                    </tr>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">
+                            ご年齢
+                        </th>
+                        <td class="table_td">
+                            <select name="age" id="age" class="contact_input shorter">
+                                <option value="20歳未満">20歳未満</option>
+                                <option value="20～29歳">20～29歳</option>
+                                <option value="30～39歳">30～39歳</option>
+                                <option value="40～49歳">40～49歳</option>
+                                <option value="40～49歳">50～59歳</option>
+                                <option value="40～49歳">60～69歳</option>
+                                <option value="40～49歳">70歳以上</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">
+                            性別
+                        </th>
+                        <td class="table_td">
+                            <label for="1"><input type="radio" name="gender" value="男性" id="1" required>男性<br></label>
+                            <label for="2"><input type="radio" name="gender" value="女性" id="2">女性</label>
+
+                        </td>
+                    </tr>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">
+                            お問い合わせ内容
+                        </th>
+                        <td class="table_td">
+                            <textarea name="inquiry" id="inquiry" class="contact_input taller" required></textarea>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="font_change">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+            <input type="submit" value="送信">
+        </form>
     </div>
-   
+
     <footer class="Carecon_footer">
         <p class="font_change tsuba">2022 ©Carecon</p>
     </footer>
