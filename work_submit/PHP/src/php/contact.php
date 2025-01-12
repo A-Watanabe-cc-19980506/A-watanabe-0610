@@ -211,7 +211,7 @@
     </div>
    
     <footer class="Carecon_footer">
-        <p class="font_change">2022 ©Carecon</p>
+        <p class="font_change tsuba">2022 ©Carecon</p>
     </footer>
 </body>
 <script src="js/handson.js"></script>
