@@ -7,6 +7,7 @@ use App\Models\Favorite;
 
 class FavoriteController extends Controller
 {
+    // お気に入り登録のオン・オフを変更する
     public function toggle(Request $request)
     {
         $user = auth()->user();

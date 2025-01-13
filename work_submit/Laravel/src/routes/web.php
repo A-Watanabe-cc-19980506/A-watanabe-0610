@@ -59,7 +59,7 @@ Route::group(['as' => 'auth.'], function() {
   Route::get('/registration/completed', [AuthController::class, 'completed'])->name('completed');
 });
 
-// トップページを表示
+// トップページ
 Route::get('/', [ShopController::class, 'top'])->name('top');
 
 // 商品詳細

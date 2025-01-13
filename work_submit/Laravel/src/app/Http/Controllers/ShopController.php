@@ -8,6 +8,7 @@ use App\Models\Category;
 
 class ShopController extends Controller
 {
+    // トップページ（商品一覧）を表示する
     public function top() {
         $products = Product::all();
         $favoriteProducts = auth()->check()
@@ -17,6 +18,7 @@ class ShopController extends Controller
         return view('shop.top')->with(compact('products', 'favoriteProducts', 'categories'));
     }
 
+    // 商品詳細を表示する
     public function show(string $productId) {
         $product = Product::with('category')->findOrFail($productId);
 
@@ -27,6 +29,7 @@ class ShopController extends Controller
         return view('shop.show', compact('product', 'isFavorite'));
     }
 
+    // カテゴリーに所属する商品一覧を表示する
     public function categoryList(string $categoryId) {
         $category = Category::with('products')->findOrFail($categoryId);
         $products = $category->products;
