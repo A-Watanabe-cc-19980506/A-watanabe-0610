@@ -7,7 +7,7 @@
     </div>
     <div class="main-header__user-actions">
       <div class="main-header__user-action">
-        <a href="#" class="main-header__link">お知らせ</a>
+        <a href="{{ route('notification.list') }}" class="main-header__link">お知らせ</a>
       </div>
       @auth
         @if(auth()->user()->isAdmin())

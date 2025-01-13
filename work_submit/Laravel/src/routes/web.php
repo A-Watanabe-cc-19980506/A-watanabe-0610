@@ -68,3 +68,9 @@ Route::post('/favorite/toggle', [FavoriteController::class, 'toggle'])->middlewa
 
 // カテゴリー商品一覧
 Route::get('/product/category/{categoryId}', [ShopController::class, 'categoryList'])->name('product.category.list');
+
+// お知らせ一覧
+Route::get('/notification/list', [NotificationController::class, 'listActive'])->name('notification.list');
+
+// お知らせ詳細
+Route::get('/notification/detail/{notificationId}', [NotificationController::class, 'showActive'])->name('notification.show');

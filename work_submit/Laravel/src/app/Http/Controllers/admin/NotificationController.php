@@ -55,4 +55,20 @@ class NotificationController extends Controller
 
         return redirect()->route('admin.notification.list');
     }
+
+    public function listActive() {
+        $currentDateTime = now()->toDateString();
+
+        $notifications = Notification::where('start_at', '<=', $currentDateTime)
+                                        ->whereRaw('DATE(end_at) >= ?', [$currentDateTime])
+                                        ->get();
+
+        return view('notification.list', compact('notifications'));
+    }
+
+    public function showActive(string $notificationId) {
+        $notification = Notification::findOrFail($notificationId);
+
+        return view('notification.show', compact('notification'));
+    }
 }
