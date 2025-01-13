@@ -84,3 +84,8 @@ p {
     padding: 0;
     font-size: inherit;
 }
+
+.notification_table th {
+    text-align: left;
+    padding-right: 60px;
+}

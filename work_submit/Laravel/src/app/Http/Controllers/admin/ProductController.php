@@ -42,8 +42,8 @@ class ProductController extends Controller
   }
 
   public function update(string $productId, RegistProductRequest $request) {
-    $product = Product::findOrFail($productId);
     $validatedData = $request->validated();
+    $product = Product::findOrFail($productId);
 
     $product->update([
       'name' => $validatedData['name'],

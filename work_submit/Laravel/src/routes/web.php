@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\admin\NotificationController;
 use App\Http\Middleware\IsAdmin;
 
 // 管理画面
@@ -17,11 +18,23 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => IsAdmin::c
 
   // 商品一覧画面
   Route::get('/product', [ProductController::class, 'list'])->name('product.list');
+  Route::delete('/product/{productId}', [ProductController::class, 'delete'])->name('product.delete');
 
   // 商品詳細画面
   Route::get('/product/detail/{productId}', [ProductController::class, 'show'])->name('product.show');
   Route::patch('/product/detail/{productId}', [ProductController::class, 'update'])->name('product.update');
-  Route::delete('/product/detail/{productId}', [ProductController::class, 'delete'])->name('product.delete');
+
+  // 通知登録画面
+  Route::get('/notification/add', [NotificationController::class, 'add'])->name('notification.add');
+  Route::post('/notification/add', [NotificationController::class, 'store'])->name('notification.store');
+
+  // 通知一覧画面
+  Route::get('/notification', [NotificationController::class, 'list'])->name('notification.list');
+  Route::delete('/notification/{notificationId}', [NotificationController::class, 'delete'])->name('notification.delete');
+
+  // 通知詳細画面
+  Route::get('/notification/detail/{notificationId}', [NotificationController::class, 'show'])->name('notification.show');
+  Route::patch('/notification/detail/{notificationId}', [NotificationController::class, 'update'])->name('notification.update');
 });
 
 // 認証画面
