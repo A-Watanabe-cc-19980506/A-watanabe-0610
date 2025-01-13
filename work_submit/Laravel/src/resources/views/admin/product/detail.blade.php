@@ -11,7 +11,7 @@
                 <label class="input_label" for="name">商品名</label>
                 <input class="text_input_w100" type="text" name="name" id="name" required maxlength="255" value="{{ $products['name'] }}">
                 <label class="input_label" for="price">値段</label>
-                <input class="text_input_w100" type="text" name="name" id="price" required minlength="1" maxlength="9" value="{{ $products['price'] }}">
+                <input class="text_input_w100" type="text" name="price" id="price" required minlength="1" maxlength="9" value="{{ $products['price'] }}">
                 <p class="label">カテゴリ</p>
                 <span>{{ $products['category'] }}</span>
                 <p class="label" style="margin-top: 30px;">商品画像</p>

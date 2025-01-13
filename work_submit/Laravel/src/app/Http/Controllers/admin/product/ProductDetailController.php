@@ -15,7 +15,7 @@ class ProductDetailController extends Controller
         return view('admin.product.detail', compact('products'));
     }
 
-    public function update(RegistUpdateRequest $request)
+    public function update(RegistUpdateRequest $request, $id)
     {
         $product = Product::find($id);
         $product->update($request->all());

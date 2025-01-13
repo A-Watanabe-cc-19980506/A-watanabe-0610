@@ -26,6 +26,8 @@ Route::get('/registration/confirm', 'user\registration\RegistrationController@re
 Route::post('/registration/confirm', 'user\registration\ConfirmController@postValidates')->name('confirm');
 // 完了画面
 Route::post('/registration/complete', 'user\registration\CompleteController@register')->name('complete');
+// 商品詳細
+Route::get('/product/detail/{id}', 'user\product\ProductDetailController@detailView')->name('product.detail');
 
 // 管理画面
 Route::middleware(['AdminMiddleware'])->group(function(){
