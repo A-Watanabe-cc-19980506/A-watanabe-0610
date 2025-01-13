@@ -6,6 +6,7 @@ use App\Http\Controllers\ShopController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\admin\NotificationController;
 use App\Http\Middleware\IsAdmin;
+use App\Http\Controllers\FavoriteController;
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => IsAdmin::class, ], function(){
@@ -60,3 +61,10 @@ Route::group(['as' => 'auth.'], function() {
 
 // トップページを表示
 Route::get('/', [ShopController::class, 'top'])->name('top');
+
+// 商品詳細
+Route::get('/product/detail/{productId}', [ShopController::class, 'show'])->name('product.show');
+Route::post('/favorite/toggle', [FavoriteController::class, 'toggle'])->middleware('auth');
+
+// カテゴリー商品一覧
+Route::get('/product/category/{categoryId}', [ShopController::class, 'categoryList'])->name('product.category.list');

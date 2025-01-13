@@ -1,52 +1,45 @@
 <html>
   <head>
-    <title>No Name work</title>
+    <title>No Name</title>
     <link rel="stylesheet" href="{{ asset('css/shop.css') }}">
   </head>
   <body>
-    <header class="main-header">
-      <div class="main-header__actions">
-        <div class="main-header__logo">
-          <a href="{{ route('top') }}">
-            <img src="{{ asset('img/logo.png') }}" class="main-header__logo-image" alt="ロゴ画像">
-          </a>
-        </div>
-        <div class="main-header__user-actions">
-          <div class="main-header__user-action">
-            <a href="#" class="main-header__link">お知らせ</a>
-          </div>
-          @auth
-            @if(auth()->user()->isAdmin())
-              <div class="main-header__user-action">
-                <a href="{{ route('admin.index') }}" class="main-header__link">管理画面</a>
-              </div>
-            @endif
-            <form class="main-header__user-action" method="POST" action="{{ route('auth.logout') }}">
-              @csrf
-              <button type="submit">ログアウト</button>
-            </form>
-          @endauth
-          @guest
-            <div class="main-header__user-action">
-              <a href="{{ route('auth.login') }}" class="main-header__link">ログイン</a>
-            </div>
-            <div class="main-header__user-action">
-              <a href="{{ route('auth.signup') }}" class="main-header__link">会員登録</a>
-            </div>
-          @endguest
-        </div>
-      </div>
-      <div class="main-header__tabs">
-
-      </div>
-    </header>
-    <h1>トップ画面</h1>
-    @auth
-      <p>認証済みのユーザー専用のメッセージです。</p>
-    @endauth
-    @guest
-      <p>ゲスト向けのメッセージです。</p>
-    @endguest
+    @include('shop.layouts.header', ['showTabs' => true])
     
+    <div class="tab-contents">
+      <div class="tab-content__item active" id="list">
+        @include('shop.layouts.list', ['products' => $products])
+      </div>
+      <div class="tab-content__item" id="favorite">
+        @auth
+          @include('shop.layouts.list', ['products' => $favoriteProducts])
+        @endauth
+        @guest
+          <div>お気に入り機能はログインするとご利用できます。</div>
+        @endguest
+      </div>
+      <div class="tab-content__item" id="category">
+        @include('shop.layouts.category', ['categories' => $categories])
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabButtons = document.querySelectorAll(".main-header__tab-button");
+        const tabContents = document.querySelectorAll(".tab-content__item");
+
+        tabButtons.forEach(button => {
+          button.addEventListener("click", () => {
+            tabButtons.forEach(btn => btn.classList.remove("active"));
+            tabContents.forEach(content => content.classList.remove("active"));
+
+            button.classList.add("active");
+
+            const tabId = button.getAttribute("data-tab");
+            document.getElementById(tabId).classList.add("active");
+          });
+        });
+      });
+    </script>
   </body>
 </html>
