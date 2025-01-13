@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -75,3 +75,88 @@ $info = [
 
 
 -->
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <?php
+  $info = [
+    [
+      'name' => '米田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 30,
+        '英語' => 30,
+        '理科' => 20,
+        '社会' => 30,
+      ]
+    ],
+    [
+      'name' => '麦田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 20,
+        '英語' => 10,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ],
+    [
+      'name' => '肉倉',
+      'point' => [
+        '国語' => 80,
+        '数学' => 90,
+        '英語' => 70,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ]
+  ];
+
+  foreach ($info as $person) {
+    echo "{$person['name']}さんの試験結果は以下になります。";
+    echo "<br>";
+    $total = 0;
+    $notCount = 0;
+    foreach ($person['point'] as $subject => $score) {
+      $total += $score;
+      echo "{$subject}は {$score}点で、成績は";
+
+      // 成績を判定
+      if ($score >= 80) {
+        echo "優";
+      } elseif ($score >= 60) {
+        echo "良";
+      } elseif ($score >= 30) {
+        echo "可";
+      } else {
+        echo "不可";
+        $notCount++;
+      }
+      echo "です。<br>";
+     }
+    if ($total < 200 && $notCount <= 1 ) {
+      echo "合計点数が" . $total. "点なので不合格です。<br>"; 
+      echo "<br>";
+    }elseif ($notCount >= 2)
+    {
+      echo "不可の数が" . $notCount. "つあるので、落第です。<br>"; 
+      echo "<br>";
+    }
+    
+
+   
+ 
+  }
+
+  ?>
+</body>
+
+</html>
