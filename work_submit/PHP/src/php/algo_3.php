@@ -141,19 +141,14 @@ $info = [
         $notCount++;
       }
       echo "です。<br>";
-     }
-    if ($total < 200 && $notCount <= 1 ) {
-      echo "合計点数が" . $total. "点なので不合格です。<br>"; 
+    }
+    if ($total < 200 && $notCount <= 1) {
+      echo "合計点数が" . $total . "点なので不合格です。<br>";
       echo "<br>";
-    }elseif ($notCount >= 2)
-    {
-      echo "不可の数が" . $notCount. "つあるので、落第です。<br>"; 
+    } elseif ($notCount >= 2) {
+      echo "不可の数が" . $notCount . "つあるので、落第です。<br>";
       echo "<br>";
     }
-    
-
-   
- 
   }
 
   ?>

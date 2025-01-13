@@ -7,15 +7,15 @@
 -->
 
 <?php
-  // フィボナッチ数列の最初の100個を計算
-  $fibonacci = [0, 1]; // 初期値
-  for ($i = 2; $i < 100; $i++) {
+// フィボナッチ数列の最初の100個を計算
+$fibonacci = [0, 1]; // 初期値
+for ($i = 2; $i < 100; $i++) {
     $fibonacci[] = $fibonacci[$i - 1] + $fibonacci[$i - 2];
-  }
+}
 
-  // 合計を計算
-  $sum = array_sum($fibonacci);
+// 合計を計算
+$sum = array_sum($fibonacci);
 
-  // 結果を表示
-  echo "$sum";
-?> 
+// 結果を表示
+echo "$sum";
+?>
