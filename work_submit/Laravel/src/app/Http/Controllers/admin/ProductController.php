@@ -32,6 +32,30 @@ class ProductController extends Controller
   }
 
   public function list() {
-    return view('admin.product.list');
+    $products = Product::all();
+    return view('admin.product.list')->with(compact('products'));
+  }
+
+  public function show(string $productId) {
+    $product = Product::with('category')->findOrFail($productId);
+    return view('admin.product.show', compact('product'));
+  }
+
+  public function update(string $productId, RegistProductRequest $request) {
+    $product = Product::findOrFail($productId);
+    $validatedData = $request->validated();
+
+    $product->update([
+      'name' => $validatedData['name'],
+      'price' => $validatedData['price'],
+    ]);
+
+    return redirect()->route('admin.product.list');
+  }
+
+  public function delete(string $productId) {
+    $product = Product::findOrFail($productId);
+    $product->delete();
+    return redirect()->route('admin.product.list'); 
   }
 }

@@ -10,7 +10,7 @@
         @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
-        <select class="text_input_w100" name="category_id" required>
+        <select class="text_input_w100" name="category_id" required value="{{ old('category_id') }}">
           @foreach ($categories as $category)
             <option value="{{ $category->id }}">{{ $category->category }}</option>
           @endforeach
@@ -21,21 +21,21 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required maxlength="255">
+        <input class="text_input_w100" type="text" name="name" required maxlength="255" value="{{ old('name') }}">
         @error('name')
           <div class="error-message">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" required min="0" max="999999999">
+        <input class="text_input_w100" type="number" name="price" required min="0" max="999999999" value="{{ old('price') }}">
         @error('price')
           <div class="error-message">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control" required>
+        <input type="file" id="file" name="image_path" class="form-control" required value="{{ old('image_path') }}">
         @error('image_path')
           <div class="error-message">{{ $message }}</div>
         @enderror

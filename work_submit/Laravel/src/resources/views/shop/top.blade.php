@@ -16,6 +16,11 @@
             <a href="#" class="main-header__link">お知らせ</a>
           </div>
           @auth
+            @if(auth()->user()->isAdmin())
+              <div class="main-header__user-action">
+                <a href="{{ route('admin.index') }}" class="main-header__link">管理画面</a>
+              </div>
+            @endif
             <form class="main-header__user-action" method="POST" action="{{ route('auth.logout') }}">
               @csrf
               <button type="submit">ログアウト</button>

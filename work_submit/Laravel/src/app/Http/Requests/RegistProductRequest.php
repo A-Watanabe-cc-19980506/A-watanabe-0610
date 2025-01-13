@@ -24,12 +24,19 @@ class RegistProductRequest extends FormRequest
      */
     public function rules()
     {
-        return [
-            'category_id' => ['required', new CheckCategoryIdRule()],
+        $rules = [
             'name' => 'required|max:255',
             'price' => 'required|digits_between:1,9',
-            'image_path' => 'required',
         ];
+
+        if ($this->isMethod('post')) {
+            $rules = array_merge($rules, [
+                'category_id' => ['required', new CheckCategoryIdRule()],
+                'image_path' => 'required|image|max:2048|mimes:jpeg,png,jpg,gif',
+            ]);
+        }
+    
+        return $rules;
     }
 
     public function messages()
@@ -44,7 +51,8 @@ class RegistProductRequest extends FormRequest
             "price.required" => "価格は必ず入力してください。",
             'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
             // image_path
-            "image_path.required" => "商品画像は必ず入力してください。"
+            "image_path.required" => "商品画像は必ず入力してください。",
+            'image_path.image' => '商品画像は画像形式である必要があります。',
         ];
     }
 }

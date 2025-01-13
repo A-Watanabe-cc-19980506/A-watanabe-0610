@@ -17,6 +17,11 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => IsAdmin::c
 
   // 商品一覧画面
   Route::get('/product', [ProductController::class, 'list'])->name('product.list');
+
+  // 商品詳細画面
+  Route::get('/product/detail/{productId}', [ProductController::class, 'show'])->name('product.show');
+  Route::patch('/product/detail/{productId}', [ProductController::class, 'update'])->name('product.update');
+  Route::delete('/product/detail/{productId}', [ProductController::class, 'delete'])->name('product.delete');
 });
 
 // 認証画面
@@ -35,10 +40,10 @@ Route::group(['as' => 'auth.'], function() {
   Route::get('/registration/confirm', [AuthController::class, 'showConfirm'])->name('showConfirm');
   Route::post('/registration/confirm', [AuthController::class, 'confirm'])->name('confirm');
 
-  Route::post('/registration/register', [AuthController::class, 'handleConfirmForm'])->name("handleConfirmForm");
+  Route::post('/registration/register', [AuthController::class, 'handleConfirmForm'])->name('handleConfirmForm');
 
   Route::get('/registration/completed', [AuthController::class, 'completed'])->name('completed');
 });
 
 // トップページを表示
-Route::get("/", [ShopController::class, 'top'])->name('top');
+Route::get('/', [ShopController::class, 'top'])->name('top');

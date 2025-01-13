@@ -67,3 +67,20 @@ p {
 .error-message {
     color: red;
 }
+
+.product-list__action-delete {
+}
+
+.product-list__delete-form {
+    display: inline;
+}
+
+.product-list__delete-button {
+    background: none;
+    border: none;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}
