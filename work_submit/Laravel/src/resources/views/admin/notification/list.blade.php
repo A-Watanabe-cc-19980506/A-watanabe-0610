@@ -19,7 +19,7 @@
         @foreach($notifications as $notification)
           <tr>
             <td>{{ $notification->id }}</td>
-            <td>{{ $notification->title }}</td>
+            <td>{{ Str::limit($notification->title, '20', '...') }}</td>
             <td>{{ $notification->formatted_start_at }}</td>
             <td>{{ $notification->formatted_end_at }}</td>
             <td>

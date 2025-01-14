@@ -1,3 +1,7 @@
+@php
+  use Illuminate\Support\Str;
+@endphp
+
 <html>
   <head>
     <title>商品一覧</title>
@@ -19,7 +23,7 @@
         @foreach($products as $product)
           <tr>
             <td>{{ $product->id }}</td>
-            <td>{{ $product->name }}</td>
+            <td>{{ Str::limit($product->name, '20', '...') }}</td>
             <td>{{ $product->categoryName }}</td>
             <td>{{ $product->price }}</td>
             <td>
