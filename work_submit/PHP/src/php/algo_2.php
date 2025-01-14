@@ -16,3 +16,33 @@ $data = [
 ];
 
  -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <?php
+
+  $data = [
+    ['name' => '中村', 'age' => 27],
+    ['name' => '田中', 'age' => 25],
+    ['name' => '高橋', 'age' => 29],
+    ['name' => '佐藤', 'age' => 21],
+    ['name' => '鈴木', 'age' => 31]
+  ];
+
+
+  foreach ($data as $data) {
+    echo '名前は' . $data['name'] . 'です。年齢は' . $data['age'] . 'です。<br>';
+  }
+
+  ?>
+</body>
+
+</html>
