@@ -116,7 +116,7 @@ input[name=tab_item]{
     width: 80%;
     height: 80%;
     display: flex;
-    background-color: rgb(237, 237, 237);
+    background-color: rgb(245, 243, 243);
     justify-content: center;
     margin: auto;
 }

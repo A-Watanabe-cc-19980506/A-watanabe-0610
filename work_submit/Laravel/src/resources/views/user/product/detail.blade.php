@@ -1,7 +1,7 @@
 <html>
     <head>
-        <title>No Name</title>
-        <link rel="stylesheet" href="{{ asset('css/user/top.css') }}">
+        <title>{{ $products['name'] }}</title>
+        <link rel="stylesheet" href="{{ asset('css/user/detail.css') }}">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
@@ -51,6 +51,24 @@
         </header>
         <main>
             <div class="container">
+                <div class="product_div">
+                    <div class="product_img">
+                        <img src="{{ asset($products['image_path']) }}" class="img">
+                    </div>
+                    <div class="product_text">
+                        <p class="product_name">{{ $products['name'] }}</p>
+                        <span class="product_price">¥{{ number_format($products['taxed_price']) }}</span>(税込)
+                        <div class="attention">
+                            <p><b>注意事項</b></p>
+                            <p>発送にはご注文から最長で1週間かかります。</p>
+                            <p>お住いの地域によっては、発送からご到着まで最長3日間かかります。</p>
+                            <p>離島への配送は、別途料金をいただく場合がございます。</p>
+                        </div>
+                        <div class="buy_btn">
+                            <a href=#>購入に進む</a>
+                        </div>
+                    </div>                 
+                </div>
             </div>
         </main>
     </body>

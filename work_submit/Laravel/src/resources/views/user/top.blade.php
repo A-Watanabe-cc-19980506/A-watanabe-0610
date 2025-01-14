@@ -69,7 +69,7 @@
                                     </div>
                                     <div class="product_text">
                                         <span class="product_name">{{ $product['name'] }}</span>
-                                        <span class="product_price">{{ $product['price'] }}</span>
+                                        <span class="product_price">¥{{ number_format($product['taxed_price']) }}</span>
                                     </div>
                                 </a>
                             </div>
