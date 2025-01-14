@@ -15,7 +15,7 @@ class ShopController extends Controller
             ? Product::whereIn('id', optional(auth()->user())->favorites()->pluck('product_id'))->get()
             : collect(); 
         $categories = Category::all();
-        return view('shop.top')->with(compact('products', 'favoriteProducts', 'categories'));
+        return view('shop.top', compact('products', 'favoriteProducts', 'categories'));
     }
 
     // 商品詳細を表示する

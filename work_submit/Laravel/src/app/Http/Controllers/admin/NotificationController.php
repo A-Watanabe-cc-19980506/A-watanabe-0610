@@ -31,7 +31,7 @@ class NotificationController extends Controller
     // お知らせ一覧を表示する
     public function list() {
         $notifications = Notification::all();
-        return view('admin.notification.list')->with(compact('notifications'));
+        return view('admin.notification.list', compact('notifications'));
     }
 
     // お知らせ削除処理

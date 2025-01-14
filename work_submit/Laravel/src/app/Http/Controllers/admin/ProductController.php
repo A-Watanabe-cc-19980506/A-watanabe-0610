@@ -36,7 +36,7 @@ class ProductController extends Controller
   // 商品一覧を表示する
   public function list() {
     $products = Product::all();
-    return view('admin.product.list')->with(compact('products'));
+    return view('admin.product.list', compact('products'));
   }
 
   // 商品詳細を表示する
