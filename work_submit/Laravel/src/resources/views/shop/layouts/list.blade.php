@@ -13,7 +13,7 @@
             </div>
             <div class="product-item__text-container">
               <span>{{ Str::limit($product->name, '9', '...') }}</span>
-              <span>￥{{ $product->price }}</span>
+              <span>￥{{ $product->taxed_price }}</span>
             </div>
           </div>
         </a>

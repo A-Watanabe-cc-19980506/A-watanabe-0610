@@ -22,7 +22,7 @@
             >favorite</span>
           @endauth
           <p>
-            <span class="product-detail__price">¥{{ number_format($product->price) }}</span>
+            <span class="product-detail__price">¥{{ number_format($product->taxed_price) }}</span>
             (税込)
           </p>
           <div class="product-detail__note">
