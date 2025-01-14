@@ -5,7 +5,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
-use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\ProductFormRequest;
 
 class ProductController extends Controller
 {
@@ -16,7 +16,7 @@ class ProductController extends Controller
   }
 
   // 商品登録処理
-  public function store(RegistProductRequest $request) {
+  public function store(ProductFormRequest $request) {
     $validatedData = $request->validated();
 
     $file = $request->file('image_path'); 
@@ -46,7 +46,7 @@ class ProductController extends Controller
   }
 
   // 商品更新処理
-  public function update(string $productId, RegistProductRequest $request) {
+  public function update(string $productId, ProductFormRequest $request) {
     $validatedData = $request->validated();
     $product = Product::findOrFail($productId);
 
