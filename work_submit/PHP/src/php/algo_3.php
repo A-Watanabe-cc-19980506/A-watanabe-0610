@@ -127,7 +127,7 @@ $info = [
     $notCount = 0;
     foreach ($person['point'] as $subject => $score) {
       $total += $score;
-      echo "{$subject}は {$score}点で、成績は";
+      echo "{$subject}は{$score}点で、成績は";
 
       // 成績を判定
       if ($score >= 80) {
@@ -143,10 +143,10 @@ $info = [
       echo "です。<br>";
     }
     if ($total < 200 && $notCount <= 1) {
-      echo "合計点数が" . $total . "点なので不合格です。<br>";
+      echo "合計点数が" . $total . "点なので、落第です。<br>";
       echo "<br>";
     } elseif ($notCount >= 2) {
-      echo "不可の数が" . $notCount . "つあるので、落第です。<br>";
+      echo "不可が". $notCount . "つあるので、落第です。<br>";
       echo "<br>";
     }
   }
