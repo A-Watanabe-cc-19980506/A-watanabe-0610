@@ -39,5 +39,4 @@ $list3 = array(2000,2010,2030,2040); -->
     echo $answer3 . '<br>';
     ?>
 </body>
-
 </html>
