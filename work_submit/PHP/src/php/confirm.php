@@ -10,7 +10,7 @@
 
 <body>
     <table class="fruits_contact_table confirm_table">
-        <form method="post" action="/PHP/thanks.php">
+        <form method="get" action="/php/thanks.php">
             <tbody>
                 <tr class="table_tr">
                     <th class="font_change table_th confirm_th">

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/PHPproject.css">
-    <title>株式会社LWF</title>
+    <title>お問い合わせ-確認</title>
 </head>
 
 <body>
@@ -157,7 +157,7 @@
 
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
-        <form method="post" action="/PHP/confirm.php">
+        <form method="post" action="/php/confirm.php">
             <table class="fruits_contact_table">
                 <tbody>
                     <tr class="table_tr">
@@ -165,7 +165,7 @@
                             お名前
                         </th>
                         <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="" required><br>
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="" maxlength="30" required><br>
                             <small>例）山田太郎</small>
                         </td>
                     </tr>
@@ -174,14 +174,21 @@
                             ご年齢
                         </th>
                         <td class="table_td">
+                            <?php
+                            $ageselected = [
+                                "20歳未満" => "20歳未満",
+                                "20～29歳" => "20～29歳",
+                                "30～39歳" => "30～39歳",
+                                "40～49歳" => "40～49歳",
+                                "50～59歳" => "50～59歳",
+                                "60～69歳" => "60～69歳",
+                                "70歳以上" => "70歳以上"
+                            ];
+                            ?>
                             <select name="age" id="age" class="contact_input shorter">
-                                <option value="20歳未満">20歳未満</option>
-                                <option value="20～29歳">20～29歳</option>
-                                <option value="30～39歳">30～39歳</option>
-                                <option value="40～49歳">40～49歳</option>
-                                <option value="40～49歳">50～59歳</option>
-                                <option value="40～49歳">60～69歳</option>
-                                <option value="40～49歳">70歳以上</option>
+                            <?php foreach ($ageselected as $value => $label): ?>
+                    <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($label); ?></option>
+                <?php endforeach; ?>
                             </select>
                         </td>
                     </tr>
@@ -200,7 +207,7 @@
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea name="inquiry" id="inquiry" class="contact_input taller" required></textarea>
+                            <textarea name="inquiry" id="inquiry" class="contact_input taller" value="inquiry" maxlength="1000" required></textarea>
                         </td>
                     </tr>
                 </tbody>
