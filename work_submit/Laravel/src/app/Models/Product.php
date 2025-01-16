@@ -40,4 +40,8 @@ class Product extends Model
         return $this->price * 1.10;
     }
     
+    public function favorites()
+    {
+        return $this->hasMany('App\Models\Favorite');
+    }
 }
