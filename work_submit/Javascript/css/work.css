@@ -7,6 +7,10 @@ body{
 /* ヘッダー */
 .fruit_hamburger{
     display: none;
+    position: fixed;
+}
+.un_shown{
+    display: none;
 }
 .fruit_head{
     position:fixed;
@@ -15,7 +19,7 @@ body{
     height: 10%;
     background-color: aliceblue;
     display:flex;
-    z-index: 1;
+    z-index: 10000;
     align-content: center;
     justify-content: space-between;
 }
@@ -359,13 +363,58 @@ a::active{
         display: none;
     }
     .fruit_hamburger{
+        display: inline;
+        z-index: 10002;
+    }
+    #open_hamburger{
+        display: inline-block;
+        width: 30px;
+        height: 22px;
+        vertical-align: middle;
+    }
+    #img_burger{
+        position: absolute;
+        height: 35px;
+        width:35px;
+        display: block;
+        margin: -5 5 0 -5;
+    }
+    #close_hamburger{
+        display: none;
+        position: fixed;
+        z-index: 99;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        opacity: 0;
+        transition: 3s ease-in-out;
+    }
+    #hamburger_three{
+        overflow: auto;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 900;
         width: 100%;
         height: 10%;
-        z-index: 20;
+        background: #fff;
+        transition: .3s ease-in-out;
+        transform: translateX(-105%);
+        display: flex;
+        justify-content: center;
     }
-    .button_hamburger{
-        text-align: left;
+    #button_hamburger:checked ~ #close_hamburger{
+    
+        display: block;
+        opacity: .5;
     }
+    #button_hamburger:checked ~ #hamburger_three {
+        -webkit-transform: translateX(0%);
+        transform: translateX(0%);
+        box-shadow: 6px 0 25px rgba(0,0,0,.15);
+      }
     .syokai{
         display: block;
     }
@@ -382,6 +431,19 @@ a::active{
         padding: 0;
         width: 100%;
         z-index: 20;
+    }
+    .fruit_h3{
+        font-size:8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .fruit_h4{
+        font-size:4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .fruit_p{
+        font-size:4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0;
     }
 }
     

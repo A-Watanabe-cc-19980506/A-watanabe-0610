@@ -6,6 +6,7 @@
         <link rel="stylesheet" href="css/work.css">
     </head>
     <body>
+        <!-- デフォルト -->
         <header class="fruit_head">
             <h3 class="list_head">株式会社LWF</h3>
             <div class="list_three">
@@ -13,14 +14,24 @@
                     <li class="list_pack"><a href="#jump_1">果物のある生活</a></li>
                     <li class="list_pack"><a href="#jump_2">果物紹介</a></li>
                     <li class="list_pack"><a href="#jump_3">お問い合わせ</a></li>
-                </ul><div>
+                </ul>
+            </div>
         </header>
-        <header class="fruit_hamburger">
-            <button id="button_hamburger">
-                
-                <img src="img\bars_24.png" alt="ハンバーガーメニュー">
-            </button>
-        </header>
+        <!-- ハンバーガー　-->
+        <div class="fruit_hamburger">
+            <input id="button_hamburger" type="checkbox" class="un_shown">
+            <label id="open_hamburger" for="button_hamburger">
+                <img src="img\bars_24.png" alt="ハンバーガーメニュー" id="img_burger">
+            </label>
+            <label id="close_hamburger" class="un_shown" for="button_hamburger"></label>
+            <div id="hamburger_three">
+                <ul class="list_change">
+                    <li class="list_pack"><a href="#jump_1">果物のある生活</a></li>
+                    <li class="list_pack"><a href="#jump_2">果物紹介</a></li>
+                    <li class="list_pack"><a href="#jump_3">お問い合わせ</a></li>
+                </ul>
+            </div>
+        </div>
         <main>
             <div class="img_fruit">
                 <p class="moji_fruit" id="floatText">果物のある生活を</p>
