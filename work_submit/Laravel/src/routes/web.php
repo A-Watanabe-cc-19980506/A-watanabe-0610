@@ -28,6 +28,8 @@ Route::post('/registration/confirm', 'user\registration\ConfirmController@postVa
 Route::post('/registration/complete', 'user\registration\CompleteController@register')->name('complete');
 // 商品詳細
 Route::get('/product/detail/{id}', 'user\product\ProductDetailController@detailView')->name('product.detail');
+// カテゴリ別商品一覧
+Route::get('/product/category/{id}', 'user\product\CategoryController@category')->name('category');
 
 // 管理画面
 Route::middleware(['AdminMiddleware'])->group(function(){

@@ -59,6 +59,7 @@
         </header>
         <main>
             <div class="container">
+                <!-- 一覧 -->
                 <div id="product_list">
                     <div class="product_line">
                         @foreach($products as $product)
@@ -76,6 +77,27 @@
                         @endforeach
                     </div>
                 </div>
+                <!-- お気に入り -->
+                <div id="favorite_list">
+                </div>
+                <!-- カテゴリ別 -->
+                <div id="category_list">
+                    <div class="product_line">
+                        @foreach($categories as $category)
+                            <div class="product_id">
+                                <a href="{{ route('category' , $category['id']) }}" class="product_link">
+                                    <div class="category_box">
+                                        <img src="{{ asset($category['category_img_path']) }}" class="product_img">
+                                    </div>
+                                    <div class="category_text">
+                                        <span>{{ $category['category'] }}</span>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>>
+            </div>
         </main>
     </body>
 </html>

@@ -125,6 +125,14 @@ input[name=tab_item]{
     overflow-wrap: anywhere;
 }
 
+.material-symbols-outlined{
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 300,
+    'GRAD' 0,
+    'opsz' 30;
+}
+
 .product_price{
     color: red;
     font-size: 1.5rem;

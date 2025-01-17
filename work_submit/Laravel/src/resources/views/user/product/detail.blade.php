@@ -2,7 +2,7 @@
     <head>
         <title>{{ $products['name'] }}</title>
         <link rel="stylesheet" href="{{ asset('css/user/detail.css') }}">
-        <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=favorite" />        <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
         <header class="top">
@@ -57,7 +57,11 @@
                     </div>
                     <div class="product_text">
                         <p class="product_name">{{ $products['name'] }}</p>
-                        <span class="product_price">¥{{ number_format($products['taxed_price']) }}</span>(税込)
+                        <span class="material-symbols-outlined">favorite</span>
+                        <p>
+                            <span class="product_price">¥{{ number_format($products['taxed_price']) }}</span>
+                            <span>(税込)</span>
+                        </p>
                         <div class="attention">
                             <p><b>注意事項</b></p>
                             <p>発送にはご注文から最長で1週間かかります。</p>

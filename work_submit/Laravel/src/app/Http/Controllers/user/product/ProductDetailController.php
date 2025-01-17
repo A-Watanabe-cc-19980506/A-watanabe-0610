@@ -11,6 +11,6 @@ class ProductDetailController extends Controller
     public function detailView($id)
     {
         $products = Product::find($id)->toArray();
-        return view('user.product.detail', compact('products'));
+        return view('admin.product.detail', compact('products'));
     }
 }
