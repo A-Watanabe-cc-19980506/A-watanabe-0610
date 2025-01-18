@@ -4,32 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>テーブルの例</title>
-    <style>
-        table {
-            width: 50%; /* テーブルの幅 */
-            border-collapse: collapse; /* セル間の隙間をなくす */
-            margin: 20px auto; /* テーブルを中央に配置 */
-            font-family: Arial, sans-serif; /* フォントを設定 */
-        }
-
-        th, td {
-            border: 1px solid #000; /* 黒い枠線を追加 */
-            padding: 10px; /* セルの余白 */
-            text-align: center; /* テキストを中央揃え */
-        }
-
-        th {
-            background-color: #f2f2f2; /* ヘッダーの背景色 */
-        }
-
-        tr:nth-child(even) {
-            background-color: #f9f9f9; /* 偶数行の背景色 */
-        }
-
-        tr:hover {
-            background-color: #d1e7fd; /* ホバー時の行の背景色 */
-        }
-    </style>
 </head>
 <body>
    <table>
@@ -54,150 +28,69 @@
         </tbody>
     </table>
 </body>
-</html>
-
-
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>画像テスト</title>
-</head>
-<body>
-  <img src="code.jpg" alt="Code Image">
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ULリスト例</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <ul id="language-list">
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>JavaScript</li>
-  </ul>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>会員登録フォーム</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  
-  <form id="registration-form">
-    <div class="form-group">
-      <label for="name">お名前:</label>
-      <input type="text" id="name" name="name" placeholder="田中 太郎" required>
+<img src="code.jpg" alt="Code Image">
+<ul id="language-list">
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+<form id="registration-form">
+  <div class="form-group">
+    <label for="name">お名前:</label>
+    <input type="text" id="name" name="name" placeholder="田中 太郎" required>
+  </div>
+  <div class="form-group">
+      <label for="name">性別:</label>
+      <label for="male">男性
+        <input type="radio" id="male" name="gender" value="男性">
+      </label>
+      <label for="female">女性
+        <input type="radio" id="female" name="gender" value="女性">
+      </label>
     </div>
-    <div class="form-group">
-        <label for="name">性別:</label>
-        <label for="male">男性
-          <input type="radio" id="male" name="gender" value="男性">
-        </label>
-        <label for="female">女性
-          <input type="radio" id="female" name="gender" value="女性">
-        </label>
-      </div>
-      
-      <!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>年齢選択</title>
-  <style>
-    /* ドロップダウンリストの枠線を黒にする */
-    #age {
-      padding: 1px; /* 内側の余白を設定 */
+    <form>
+      <label for="age">年齢:</label>
+      <select id="age" name="age">
+        <option value="under20">20歳未満</option>
+        <option value="over20">20歳～29歳</option>
+        <option value="over20">30歳～39歳</option>
+        <option value="over20">40歳～49歳</option>
+        <option value="over20">50歳～59歳</option>
+        <option value="over20">60歳以上</option>
+      </select>
+    </form>
+    <label for="goal">抱負：</label>
+    <textarea id="goal" name="goal" rows="2" required></textarea><br><br>
+    </style>
+    <div class="form-buttons">
+    <input type="submit" value="送信">
+    <style>.form-buttons {
+      display: flex;
+      flex-direction: column; /* 要素を縦並びに配置 */
+      align-items: flex-start; /* 左揃え */
+      gap: 0px; /* 要素間の隙間 */
     }
-  </style>
-</head>
-<body>
-  <form>
-    <label for="age">年齢:</label>
-    <select id="age" name="age">
-      <option value="under20">20歳未満</option>
-      <option value="over20">20歳～29歳</option>
-      <option value="over20">30歳～39歳</option>
-      <option value="over20">40歳～49歳</option>
-      <option value="over20">50歳～59歳</option>
-      <option value="over20">60歳以上</option>
-    </select>
-  </form>
-</body>
-</html>
+    </style>
 
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <form id="registration-form">
-    <div class="form-group">
-      <label for="name">抱負:</label>
-  <style>
-    /* テキストエリアのスタイル */
-    textarea {
-      width: 5%; /* 幅を100%に設定 */
-      height: 10px; /* 初期高さ */
-      padding: 10px;
-      font-size: 16px;
-      resize: both; /* 横と縦の両方でサイズ変更を許可 */
-      overflow: auto; /* サイズ変更時にオーバーフローの処理 */
-      border-radius: 5px; /* 角を丸める */
+    <a href="#" class="to-top">トップへ戻る</a>
+  </div>
+    <style>.form-buttons {
+      display: flex;
+      flex-direction: column; /* 要素を縦並びに配置 */
+      align-items: flex-start; /* 左揃え */
+      gap: 10px; /* 要素間の隙間 */
     }
-  </style>
-  <textarea id="fuku" name="fuku" placeholder=""></textarea><br><br>
-  <!-- 送信ボタン -->
-  <button type="submit" class="submit-btn">送信</button>
-</form>
-</body>
+
+        .back-to-top {
+            color:navy;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+
 </html>
  
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>トップへ戻る</title>
-  <style>
-    /* トップへ戻るボタンのスタイル */
-    .back-to-top {
-      position: fixed; /* 固定位置 */
-      bottom: 20px; /* 画面の下から20px */
-      right: 20px; /* 画面の右から20px */
-      padding: 10px 20px;
-      color: blue;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-  </style>
-</head>
-<body>
 
-  <!-- ページのコンテンツ（長いページを仮定） -->
-  <div style="height: 1500px;">
-  </div>
-
-  <!-- トップへ戻るボタン -->
-  <a href="#" class="back-to-top">トップへ戻る</a>
-
-</body>
-</html>
 
 
 
