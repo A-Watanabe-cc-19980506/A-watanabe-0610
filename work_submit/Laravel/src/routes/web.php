@@ -28,6 +28,9 @@ Route::post('/registration/confirm', 'user\registration\ConfirmController@postVa
 Route::post('/registration/complete', 'user\registration\CompleteController@register')->name('complete');
 // 商品詳細
 Route::get('/product/detail/{id}', 'user\product\ProductDetailController@detailView')->name('product.detail');
+// お気に入り
+Route::post('/product/detail/favorite', 'user\FavoriteController@favorite')->name('favorite');
+Route::get('/user/favorite', 'user\FavoriteController@test');
 // カテゴリ別商品一覧
 Route::get('/product/category/{id}', 'user\product\CategoryController@category')->name('category');
 

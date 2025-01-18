@@ -48,8 +48,13 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public function products()
+    {
+        return $this->hasMany('App\Models\Product');
+    }
+
     public function favorites()
     {
-        return $this->hasMany('App\Models\Favorite');
+        return $this->belongToMany('App\Models\Product');
     }
 }
