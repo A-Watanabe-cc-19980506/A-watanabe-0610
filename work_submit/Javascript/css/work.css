@@ -17,9 +17,9 @@ body{
 }
 .fruit_head{
     position:fixed;
-    top:0;
     width: 100%;
     height: 10%;
+    top:0;
     background-color: aliceblue;
     display:flex;
     z-index: 10000;
@@ -30,7 +30,7 @@ body{
     height:100%;
     display: flex;
     align-content: center;
-    justify-content: space-between;
+    align-items: center;
 }
 .text_head{
     font-size: 1.5vw;
@@ -63,8 +63,9 @@ body{
 }
 .img_text{
     position: absolute;
-    top:25%;
-    left:25%;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
 }
 .moji_fruit{
     color:white;
