@@ -5,7 +5,9 @@ namespace App\Http\Controllers\user;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Favorite;
 use App\Models\Category;
+use Auth;
 
 
 class TopController extends Controller
@@ -14,7 +16,17 @@ class TopController extends Controller
     {
         $products = Product::all()->toArray();
         $categories = Category::all()->toArray();
+        $user = Auth::user();
 
-        return view('user.top', compact('products','categories'));
+        if(isset($user))
+        {
+        $favorites = $user->favorited_product()->get()->toArray();
+        return view('user.top', compact('products','favorites','categories'));
+        }
+        else
+        {
+            return view('user.top', compact('products','categories'));
+        }  
     }
-}
+}      
+

@@ -49,8 +49,8 @@
                 </div>
             </div>
             <div class="product_tab">
-                <input id="list" type="radio" name="tab_item" checked>
-                <label class="tab_label" for="list">一覧</label>
+                <input id="product" type="radio" name="tab_item" checked>
+                <label class="tab_label" for="product">一覧</label>
                 <input id="favorite" type="radio" name="tab_item">
                 <label class="tab_label" for="favorite">お気に入り</label>
                 <input id="category" type="radio" name="tab_item">
@@ -78,26 +78,55 @@
                     </div>
                 </div>
                 <!-- お気に入り -->
-                <div id="favorite_list">
+                <div class="hide" id="favorite_list">
+                @canany(['user','admin'])
+                @empty($favorites)
+                    <span>
+                        お気に入り登録されている商品はありません。
+                    </span>
+                @else
+                    <div class="product_line">
+                        @foreach($favorites as $favorite)
+                            <div class="product_id">
+                                <a href="{{ route('product.detail' , $favorite['id']) }}" class="product_link">
+                                    <div class="product_main">
+                                        <img src="{{ asset($favorite['image_path']) }}" class="product_img">
+                                    </div>
+                                    <div class="product_text">
+                                        <span class="product_name">{{ $favorite['name'] }}</span>
+                                        <span class="product_price">¥{{ number_format($favorite['taxed_price']) }}</span>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                @endempty
+                @endcanany
+                @guest
+                    <span>
+                        お気に入り機能はログインするとご利用できます。
+                    </span>
+                @endguest
                 </div>
                 <!-- カテゴリ別 -->
-                <div id="category_list">
+                <div class="hide" id="category_list">
                     <div class="product_line">
                         @foreach($categories as $category)
                             <div class="product_id">
                                 <a href="{{ route('category' , $category['id']) }}" class="product_link">
-                                    <div class="category_box">
+                                    <div class="product_main">
                                         <img src="{{ asset($category['category_img_path']) }}" class="product_img">
                                     </div>
-                                    <div class="category_text">
+                                    <div class="product_text">
                                         <span>{{ $category['category'] }}</span>
                                     </div>
                                 </a>
                             </div>
                         @endforeach
                     </div>
-                </div>>
+                </div>
             </div>
         </main>
+        <script src="{{ asset('/js/top.js') }}"></script>
     </body>
 </html>

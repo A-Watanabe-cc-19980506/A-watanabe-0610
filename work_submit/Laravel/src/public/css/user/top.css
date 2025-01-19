@@ -88,11 +88,6 @@ input[name=tab_item]{
     position: relative;
 }
 
-#product_list{
-    width: 100%;
-    display: block;
-}
-
 .product_line{
     margin: auto;
     display: flex;
@@ -141,4 +136,11 @@ input[name=tab_item]{
     display: block;
     max-width: 5em;
     margin-right: 10px;
+}
+
+.hide{
+    display: none;
+}
+
+.comment{
 }

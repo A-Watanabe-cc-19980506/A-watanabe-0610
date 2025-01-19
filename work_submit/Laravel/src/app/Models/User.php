@@ -57,4 +57,18 @@ class User extends Authenticatable
     {
         return $this->belongToMany('App\Models\Product');
     }
+
+    public function favorite_check($product_id): bool
+    {
+        return $this
+        ->favorited()
+        ->where('product_id', $product_id)
+        ->exists();
+    }
+
+    public function favorited_product()
+  {
+    return $this
+    ->belongsToMany(Product::class,'favorites','user_id','product_id');
+  }
 }
