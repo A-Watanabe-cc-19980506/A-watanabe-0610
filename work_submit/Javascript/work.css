@@ -1,0 +1,233 @@
+body{
+  font-family: serif;
+  margin-top: 0;
+}
+
+header{
+  position:fixed;
+  z-index: 100;
+  height: 80px;
+  width: 100vw;
+  background-color: #EFF8FF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px 0 3px;
+}
+
+.header-title{
+  font-weight: bold;
+  font-size: 1.5vw;
+}
+
+ul{
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+}
+
+li{
+  margin: 0 15px;
+  font-size: 1vw;
+}
+
+a{
+  text-decoration: none;
+  color: #000;
+}
+
+/*↓果物のある生活を*/
+
+.main-img-area{
+  background-image: url(img/main.jpg);
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 40vw;
+  width: 100%;
+  position: relative;
+  filter: opacity(0.8);
+}
+
+.main-img-content{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 80px;
+  font-weight: bold;
+}
+/*↑果物のある生活を*/
+
+/*↓果物のある生活*/
+
+.merit-area{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.three-points{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 50px;
+}
+
+.frame {
+  border: solid 3px lightgray ;
+  border-radius: 20px;
+  width: calc(100% / 3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 20px;
+  padding: 10px 20px;
+  }
+
+span{
+  font-weight: bold;
+}
+
+.three-circle{
+  background-color: aliceblue;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.three-icon{
+  font-size: larger;
+  font-weight: bold;
+}
+
+/*↑果物のある生活*/
+
+
+/*
+果物紹介
+*/
+
+.fruit-area{
+  height: 80vh;
+  width: 90%;
+  position: relative;
+}
+
+.fruit{
+  display: flex;
+  width: 100%;
+  position: absolute;
+} 
+
+.fruit-img-area{
+  width: 50%;
+}
+
+.fruit-img{
+  width: 100%;
+  height: 80Vh;
+  object-fit: cover;
+}
+
+.fruit-content{
+  width: 50%;
+  padding: 0 20px;
+  background-color: aliceblue;
+}
+
+.fruit-name{
+  display: flex;
+  justify-content: center;
+  font-size: 30px;
+  color: white;
+}
+
+.fruit-paragraph{
+  font-size: 1.2vw;
+  color: white;
+}
+
+.sub-title{
+  font-size: 1.5vw;
+  font-weight: bold;
+  color: white;
+}
+
+.orange-content{
+  background-color: orange;
+}
+
+.grape-content{
+  background-color: #B955D3;
+}
+
+.strawberry-content{
+  background-color: #DC143C;
+}
+
+.fruit-btn-area{
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+.fruit-btn{
+  height: 50px;
+  width: 100px;
+  display: flex;
+  justify-content: center;
+}
+
+.buttons{
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+}
+
+.orange-btn{
+  background-color: orange;
+}
+
+.grape-btn{
+  background-color: #B955D3;
+}
+
+.strawberry-btn{
+  background-color: #DC143C;
+}
+/*果物紹介*/
+
+
+h2{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-area{
+  display: flex;
+  justify-content: center;
+  border: 1px solid lightgray;
+  margin: 0 30;
+}
+
+.form-name{
+  width: 30%;
+  background-color: #D5E9D7;
+}
+
+.input-area{
+  width: 70%;
+}
+footer{
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid lightgray;
+  padding: 10px;
+}
