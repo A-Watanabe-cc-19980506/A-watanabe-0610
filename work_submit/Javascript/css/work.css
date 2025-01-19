@@ -27,10 +27,15 @@ body{
     justify-content: space-between;
 }
 .list_head{
+    height:100%;
+    display: flex;
+    align-content: center;
+    justify-content: space-between;
+}
+.text_head{
     font-size: 1.5vw;
     font-weight: bold;
     display: inline;
-    padding-top: 10px;
 }
 .list_three{
     margin: 10px 20px 0 0 ;
@@ -56,12 +61,14 @@ body{
     height: 38vw;
     
 }
-.moji_fruit{
+.img_text{
     position: absolute;
-    color:white;
-    font-size:6vw;
     top:25%;
     left:25%;
+}
+.moji_fruit{
+    color:white;
+    font-size:6vw;
     font-weight: bold;
     opacity: 0;
     animation: 2s float_text ease-in-out forwards;
@@ -78,14 +85,12 @@ body{
 
 .h2_center{
     text-align:  center;
-    margin-top: 13px;
-}
-.h2_center::before{
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
     content:"";
     display: block;
-    height:15%;
-    margin-top: -7%;
-    visibility: hidden;
+    height:1px;
 }
 a{
     color: black;
@@ -107,6 +112,9 @@ a::active{
     border:solid 3px silver;
     border-radius: 8%;   
     margin-top: 50px;
+}
+.syokai_waku:nth-child(2){
+    margin-inline: 50px;
 }
 .color_maru{
     width: 100px;
@@ -151,16 +159,25 @@ a::active{
         opacity: 1;
     }
 }
+.syokai_content{
+    opacity: 0;
+}
 .syokai_content.is_animated{
     animation: 2s float_text_up linear forwards;
 }
 /* width:1024px以内になった場合 */
 @media screen and (max-width:1024px){
+    .img_fruit{
+        background-size: 100%;
+    }
     .syokai{
         display: block;
     }
     .syokai_waku{
         width: 100%;
+    }
+    .syokai_waku:nth-child(2){
+        margin-inline: 0;
     }
 }
 /* 果物紹介*/
@@ -220,13 +237,16 @@ a::active{
 }
 .fruit_h3{
     text-align: center;
-    font-size: 220%;
-    margin: 20px 0 20px 0;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
 }
 .fruit_h4{
-    margin:20px auto 20px;
-    font-size: 150%;
+    margin: 0;
+    font-size: 1.6vw;
     padding-top: -10px;
+}
+.fruit_content{
+    margin:10px 0 10px 0;
 }
 .fruit_p{
     overflow-wrap: normal;
@@ -284,11 +304,12 @@ a::active{
 }
 /* お問い合わせ */
 .form_css{
-    margin: auto;
-    width:90%;
+    width: 100%;
+    margin:auto;
 }
 .form_contents{
-    padding:10px;
+    margin: auto;
+    width:90%;
 }
 .form_row{
     display: flex;
@@ -306,22 +327,19 @@ a::active{
     border-left:solid 1px silver;
 }
 .form_content{
-    padding:5px;
+    padding:10px;
     width: 70%;
     border-top:solid 1px silver;
     border-left:solid 1px silver;
     border-right:solid 1px silver ;
 }
 .username_size{
-    padding:5px;
-    margin-top: 5px;
     width: 100%;
     height: 50%;
     border: solid 1px silver;
 }
 .p_mini{
     font-size: 8px;
-    margin: 5px;
     font-family:"MS Pゴシック",sans-serif;
 }
 .select_size{
@@ -335,10 +353,8 @@ a::active{
     font-family:"MS Pゴシック",sans-serif;
 }
 .textarea_size{
-    margin-top: 5px;
-    padding: 5px;
     width: 100%;
-    height: 90%;
+    height: 100%;
     resize: none;
     border: solid 1px silver;
 }
@@ -356,7 +372,6 @@ a::active{
 /* フッター */
 .fruit_foot{
     text-align:center;
-    margin-top: 35px;
 }
 
 /* カラーリング */
