@@ -152,7 +152,44 @@
     </div>
 
 
+    <?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // フィールドの定義と検証ルール
+    $fields = [
+        "name" => [
+            "label" => "お名前",
+            "max_length" => 30,
+            "required" => true,
+        ],
+        "inquiry" => [
+            "label" => "お問い合わせ内容",
+            "max_length" => 1000,
+            "required" => true,
+        ],
+    ];
 
+    // エラー配列を初期化
+    $errors = [];
+
+    // 入力値の検証
+    foreach ($fields as $field => $rules) {
+        $value = isset($_POST[$field]) ? $_POST[$field] : "";
+
+        // 必須チェック
+        if ($rules["required"] && $value === "") {
+            $errors[$field] = "この項目は必須です。";
+        }
+        // 最大文字数チェック
+        elseif (mb_strlen($value) > $rules["max_length"]) {
+            $errors[$field] = $rules["max_length"] . "字以内で入力してください。";
+        }
+    }
+
+    // エラーがなければ次の処理（例：confirm.phpにリダイレクト）
+   
+}
+
+?>
 
 
     <div class="contact" id="fruits_contact">
@@ -165,8 +202,10 @@
                             お名前
                         </th>
                         <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="" required><br>
-                            <small>例）山田太郎</small>
+                        <input type="text" id="name" name="name" class="contact_input shorter" value="<?= htmlspecialchars($_POST['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+                        <?php if ($_SERVER["REQUEST_METHOD"] === "POST" && empty($_POST['name'])): ?>
+    <small class="error" style="color: red;">この項目は必須です。</small>
+<?php endif; ?>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -174,14 +213,21 @@
                             ご年齢
                         </th>
                         <td class="table_td">
+                        <?php
+                            $ageselected = [
+                                "20歳未満" => "20歳未満",
+                                "20～29歳" => "20～29歳",
+                                "30～39歳" => "30～39歳",
+                                "40～49歳" => "40～49歳",
+                                "50～59歳" => "50～59歳",
+                                "60～69歳" => "60～69歳",
+                                "70歳以上" => "70歳以上"
+                            ];
+                            ?>
                             <select name="age" id="age" class="contact_input shorter">
-                                <option value="20歳未満">20歳未満</option>
-                                <option value="20～29歳">20～29歳</option>
-                                <option value="30～39歳">30～39歳</option>
-                                <option value="40～49歳">40～49歳</option>
-                                <option value="40～49歳">50～59歳</option>
-                                <option value="40～49歳">60～69歳</option>
-                                <option value="40～49歳">70歳以上</option>
+                            <?php foreach ($ageselected as $value => $label): ?>
+                    <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($label); ?></option>
+                <?php endforeach; ?>
                             </select>
                         </td>
                     </tr>
@@ -200,7 +246,10 @@
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea name="inquiry" id="inquiry" class="contact_input taller" required></textarea>
+                        <textarea id="inquiry" name="inquiry" class="contact_input taller" ><?= htmlspecialchars($inquiry ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
+                            <?php if (!empty($errorMessage)): ?>
+        <small class="error" style="color: red;"><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></small>
+    <?php endif; ?>
                         </td>
                     </tr>
                 </tbody>

@@ -7,7 +7,46 @@
     <link rel="stylesheet" href="css/PHPproject.css">
     <title>お問い合わせ-確認</title>
 </head>
+<?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // フィールドの定義と検証ルール
+    $fields = [
+        "name" => [
+            "label" => "お名前",
+            "max_length" => 30,
+            "required" => true,
+        ],
+        "inquiry" => [
+            "label" => "お問い合わせ内容",
+            "max_length" => 1000,
+            "required" => true,
+        ],
+    ];
 
+    // エラー配列を初期化
+    $errors = [];
+
+    // 入力値の検証
+    foreach ($fields as $field => $rules) {
+        $value = isset($_POST[$field]) ? $_POST[$field] : "";
+
+        // 必須チェック
+        if ($rules["required"] && $value === "") {
+            $errors[$field] = "この項目は必須です。";
+        }
+        // 最大文字数チェック
+        elseif (mb_strlen($value) > $rules["max_length"]) {
+            $errors[$field] = $rules["max_length"] . "字以内で入力してください。";
+        }
+    }
+
+    if (!empty($errors)){
+        return header('/php/contact.php');
+    }
+   
+}
+
+?>
 <body>
     <table class="fruits_contact_table confirm_table">
         <form method="get" action="/php/thanks.php">
