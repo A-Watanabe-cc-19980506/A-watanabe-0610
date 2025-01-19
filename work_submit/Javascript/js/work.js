@@ -6,7 +6,7 @@ window.addEventListener(('scroll'),function() {
     var windowHeight = window.innerHeight;
     for(let target of targets){
         var targetPos = target.getBoundingClientRect().top + scroll;
-        if (scroll > targetPos - windowHeight) { //スクロール量 > ターゲット要素の位置
+        if (scroll >= targetPos - windowHeight) { //スクロール量 > ターゲット要素の位置
         target.classList.add('is_animated');//is-animatedクラスを加える
         }
     }
@@ -29,7 +29,7 @@ buttonA.addEventListener(('click'),function(){
     fruitB.classList.add("hidden");
     fruitC.classList.add("hidden");
 });
-buttonB.addEventListener(('click'),function(){
+buttonB.addEventListener(('click'),function(){ 
     fruitA.classList.add("hidden");
     fruitB.classList.remove("hidden");
     fruitC.classList.add("hidden");
@@ -39,3 +39,4 @@ buttonC.addEventListener(('click'),function(){
     fruitB.classList.add("hidden");
     fruitC.classList.remove("hidden");
 });
+

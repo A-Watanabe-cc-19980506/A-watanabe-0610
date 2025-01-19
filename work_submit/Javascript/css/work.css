@@ -30,6 +30,7 @@ body{
     font-size: 1.5vw;
     font-weight: bold;
     display: inline;
+    padding-top: 10px;
 }
 .list_three{
     margin: 10px 20px 0 0 ;
@@ -97,15 +98,15 @@ a::active{
 /* 果物のある生活 */
 .syokai{
     display: flex;
-    width: 90%;
+    width: 85%;
     margin: 50px auto;
     justify-content: space-between;
 }
 .syokai_waku{
-    width: 50%;
+    width: 33%;
     border:solid 3px silver;
     border-radius: 8%;   
-    margin: 50px 25px 0 25px;
+    margin-top: 50px;
 }
 .color_maru{
     width: 100px;
@@ -118,6 +119,8 @@ a::active{
     text-align: center;
     font-size: 25px;
     font-weight: bold;
+    opacity: 1;
+    transition: opacity 1s;
 }
 .syokai_text{
     width: 85%;
@@ -129,12 +132,12 @@ a::active{
 @keyframes float_text_up{
     0% {
         opacity: 0;
-        transform:translateY(30px);
       }
-    
+      5%{
+        opacity: 0;
+    }
     100% {
         opacity: 1;
-        transform:translateY(0)
       }
 }
 @keyframes float_maru_slide{
@@ -150,6 +153,15 @@ a::active{
 }
 .syokai_content.is_animated{
     animation: 2s float_text_up linear forwards;
+}
+/* width:1024px以内になった場合 */
+@media screen and (max-width:1024px){
+    .syokai{
+        display: block;
+    }
+    .syokai_waku{
+        width: 100%;
+    }
 }
 /* 果物紹介*/
 .fruit_orange{
@@ -200,7 +212,7 @@ a::active{
     object-fit: cover;
 }
 .fruit_text{
-    padding: 0 20px 0 20px;
+    padding: 0 20px;
     width: 50%;
     height: 75vh;
     color: white;
@@ -218,10 +230,9 @@ a::active{
 }
 .fruit_p{
     overflow-wrap: normal;
-    padding-bottom: -10px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    font-size: 95%;
+    padding-bottom: 10px;
+    font-size: 1.3vw;
+    margin: 0;
 }
 .button_fruit{
     margin:50px auto;
@@ -419,6 +430,9 @@ a::active{
         transform: translateX(0%);
         box-shadow: 6px 0 25px rgba(0,0,0,.15);
       }
+    .list_pack{
+        font-size:3vw;
+    }
     .syokai{
         display: block;
     }
@@ -432,7 +446,6 @@ a::active{
     }
     .fruit_text{
         position: absolute;
-        padding: 0;
         width: 100%;
         z-index: 20;
     }
@@ -447,7 +460,7 @@ a::active{
     .fruit_p{
         font-size:4vw;
         text-shadow: 1px 1px 2px black;
-        padding-bottom: 0;
+        padding: 0;
     }
 }
     
