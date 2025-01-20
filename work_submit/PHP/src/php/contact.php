@@ -20,6 +20,9 @@ $name = $_SESSION['form_data']['name'] ?? '';
 $error_name = $_SESSION['error']['name'] ?? '';
 $inquiry = $_SESSION['form_data']['inquiry'] ?? '';
 $error_inquiry = $_SESSION['error']['inquiry'] ?? '';
+
+// TODO: 確認画面から「戻る」ボタン押下で戻ってきた場合、フォームの入力値を表示する
+
 ?>
 
 

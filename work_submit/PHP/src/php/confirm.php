@@ -1,8 +1,24 @@
 <?php
 session_start(); // セッション開始
 
+// TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
 
 if(empty($_POST['name']) || empty($_POST['inquiry'])) {
+    // TODO: 文字数バリデーション
+
+    // MEMO: $_SESSIONは確認画面から入力画面に値を引き継げる
+    // バリデーションエラー
+    // →入力画面にリダイレクトして、入力値をもう一度表示して、エラーメッセージを表示する
+    // →じゃあ、$_SESSIONに何を詰めてあげたら便利？
+    // ・フォームの入力内容
+    // ・エラーメッセージ
+
+    // 氏名が未入力：「氏名は必須です」
+    // 氏名が長すぎ：「氏名は30文字以内で入力してください」
+
+    // 問い合わせが未入力：「問い合わせは必須です」
+    // 問い合わせが長すぎ：「問い合わせは1,000文字以内で入力してください」
+
     header('Location: /php/contact.php');
   
     $error_name = $_SESSION['error']['name'] ?? '';
@@ -10,7 +26,7 @@ if(empty($_POST['name']) || empty($_POST['inquiry'])) {
 
     // フォームの入力データをセッションから取得
     $form_name = $_SESSION['form_data']['name'] ?? '';
-    $form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';
+    $form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';    
 }
 
 
