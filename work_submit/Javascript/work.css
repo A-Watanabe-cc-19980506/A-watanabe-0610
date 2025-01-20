@@ -12,7 +12,7 @@ header{
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 10px 0 3px;
+  padding: 0 10 0 3;
 }
 
 .header-title{
@@ -24,10 +24,11 @@ ul{
   display: flex;
   justify-content: space-around;
   list-style: none;
+  margin-right: 3px;
 }
 
 li{
-  margin: 0 15px;
+  margin: 0 15;
   font-size: 1vw;
 }
 
@@ -55,9 +56,22 @@ a{
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;
-  font-size: 80px;
+  font-size: 5vw;
   font-weight: bold;
 }
+
+.main-img-content{
+    animation: fadeUpAnimation 5s ;
+}
+  @keyframes fadeUpAnimation{
+    from{
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
 /*↑果物のある生活を*/
 
 /*↓果物のある生活*/
@@ -71,13 +85,13 @@ a{
 .three-points{
   display: flex;
   justify-content: space-between;
-  width: 100%;
+  width: 90%;
   margin-top: 50px;
 }
 
 .frame {
-  border: solid 3px lightgray ;
-  border-radius: 20px;
+  border: solid 4px lightgray ;
+  border-radius: 30px;
   width: calc(100% / 3);
   display: flex;
   justify-content: center;
@@ -87,24 +101,77 @@ a{
   padding: 10px 20px;
   }
 
-span{
-  font-weight: bold;
-}
-
 .three-circle{
-  background-color: aliceblue;
   border-radius: 50%;
   height: 100px;
   width: 100px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: auto;
+  margin: 0 auto;
 }
 
+.wellness-circle{
+  background-color: #FF7F4F;
+}
+
+.beauty-circle{
+  background-color: #E0C0C0;
+}
+
+.gift-circle{
+  background-color: #D5E9D7;
+}
 .three-icon{
   font-size: larger;
   font-weight: bold;
+}
+
+
+.wellness-circle{
+  animation: fadeUpAnimation 3s ;
+}
+@keyframes fadeUpAnimation{
+  from{
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.beauty-circle{
+  animation: fadeUpAnimation 4s ;
+}
+@keyframes fadeUpAnimation{
+  from{
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.gift-circle {
+   animation: fadeUpAnimation 5s ;
+}
+@keyframes fadeUpAnimation{
+  from{
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.merit-content{
+  opacity: 0;
+  visibility: hidden;
+  transition: all 5s;
+}
+
+.active-content{
+  opacity: 1;
+  visibility: visible;
 }
 
 /*↑果物のある生活*/
@@ -175,13 +242,13 @@ span{
 .fruit-btn-area{
   display: flex;
   justify-content: center;
-  margin-top: 30px;
 }
 .fruit-btn{
-  height: 50px;
+  height: 100px;
   width: 100px;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .buttons{
@@ -194,37 +261,86 @@ span{
   background-color: orange;
 }
 
+.orange-btn:hover{
+  height: 40px;
+  width: 40px;
+}
+
 .grape-btn{
   background-color: #B955D3;
+}
+
+.grape-btn:hover{
+  height: 40px;
+  width: 40px;
 }
 
 .strawberry-btn{
   background-color: #DC143C;
 }
+
+.strawberry-btn:hover{
+  height: 40px;
+  width: 40px;
+}
 /*果物紹介*/
 
-
+/*↓お問い合わせ*/
 h2{
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+
 .form-area{
+  height: 80px;
+  width: 90%;
   display: flex;
   justify-content: center;
+  border-collapse: collapse;
   border: 1px solid lightgray;
-  margin: 0 30;
+  margin: 0 auto -1 auto;
 }
 
 .form-name{
   width: 30%;
   background-color: #D5E9D7;
+  padding: 10 8;
+  font-weight: bold;
+  border-right: 1px solid lightgray;
 }
 
 .input-area{
   width: 70%;
+  padding: 10 8;
 }
+
+.input-name, .input-age, .input-textarea{
+  height: auto;
+  width: 100%;
+  padding: 5 2;
+  border: 1px solid lightgray;
+}
+
+.example-name{
+  font-size: 10px;
+}
+
+.input-textarea{
+  height: 100%;
+  width: 100%;
+
+}
+
+.form-submit-area{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+/*↑お問い合わせ*/
+
 footer{
   display: flex;
   justify-content: center;
