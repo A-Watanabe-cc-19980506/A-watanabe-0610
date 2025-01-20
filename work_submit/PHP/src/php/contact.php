@@ -1,21 +1,27 @@
 <?php
-session_start(); // セッションの開始
-
-// フォーム送信時の処理
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // 入力値をセッションに保存
-    $_SESSION['form_data']['name'] = $_POST['name'];
-    
-    // 必須項目のチェック（例）
+session_start(); // セッションを開始
+    $_SESSION['form_data']['name'] = $_POST['name'] ?? '';
     if (empty($_POST['name'])) {
-        $_SESSION['error']['name'] = "名前は必須項目です。";
-    }
-}
+        $_SESSION['error']['name'] = "この項目は必須です。";
+    } 
+
+    // お問い合わせ内容の入力値をセッションに保存
+    $_SESSION['form_data']['inquiry'] = $_POST['inquiry'] ?? '';
+    if (empty($_POST['inquiry'])) {
+        $_SESSION['error']['inquiry'] = "この項目は必須です。";
+    } 
+
+    // フォームの入力データをセッションから取得
+    $form_name = $_SESSION['form_data']['name'] ?? '';
+    $form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';
 
 // 表示用のデータ（セッションから取得）
 $name = $_SESSION['form_data']['name'] ?? '';
 $error_name = $_SESSION['error']['name'] ?? '';
+$inquiry = $_SESSION['form_data']['inquiry'] ?? '';
+$error_inquiry = $_SESSION['error']['inquiry'] ?? '';
 ?>
+
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -170,6 +176,10 @@ $error_name = $_SESSION['error']['name'] ?? '';
         <button class="fruits_btn strawberry_btn" id="strawberryButton"></button>
     </div>
 
+
+
+
+
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
         <form method="post" action="/php/confirm.php">
@@ -180,10 +190,10 @@ $error_name = $_SESSION['error']['name'] ?? '';
                             お名前
                         </th>
                         <td class="table_td">
-                        <input type="text" id="name" name="name" class="contact_input shorter" value="<?= htmlspecialchars($_POST['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
-                        <?php if ($_SERVER["REQUEST_METHOD"] === "POST" && empty($_POST['name'])): ?>
-    <small class="error" style="color: red;">この項目は必須です。</small>
-<?php endif; ?>
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?= htmlspecialchars($_POST['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
+                            <?php if ($_SERVER["REQUEST_METHOD"] == "POST"  && !empty($error_name)): ?>
+                                <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -191,7 +201,7 @@ $error_name = $_SESSION['error']['name'] ?? '';
                             ご年齢
                         </th>
                         <td class="table_td">
-                        <?php
+                            <?php
                             $ageselected = [
                                 "20歳未満" => "20歳未満",
                                 "20～29歳" => "20～29歳",
@@ -203,9 +213,9 @@ $error_name = $_SESSION['error']['name'] ?? '';
                             ];
                             ?>
                             <select name="age" id="age" class="contact_input shorter">
-                            <?php foreach ($ageselected as $value => $label): ?>
-                    <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($label); ?></option>
-                <?php endforeach; ?>
+                                <?php foreach ($ageselected as $value => $label): ?>
+                                    <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($label); ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </td>
                     </tr>
@@ -224,10 +234,10 @@ $error_name = $_SESSION['error']['name'] ?? '';
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                        <textarea id="inquiry" name="inquiry" class="contact_input taller" ><?= htmlspecialchars($inquiry ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
-                            <?php if (!empty($errorMessage)): ?>
-        <small class="error" style="color: red;"><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></small>
-    <?php endif; ?>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller"><?= htmlspecialchars($inquiry ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
+                            <?php if ($_SERVER["REQUEST_METHOD"] == "POST" && !empty($error_inquiry)): ?>
+                                <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 </tbody>

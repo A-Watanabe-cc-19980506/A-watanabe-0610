@@ -1,33 +1,20 @@
 <?php
-session_start(); // セッションの開始
+session_start(); // セッション開始
 
-// フォームが送信された場合
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // 名前が空の場合
-    if (empty($_POST['name'])) {
-        // セッションにエラーメッセージを格納
-        $_SESSION['error']['name'] = "名前を入力してください。";
-        
-        // フォームの入力データを保持
-        $_SESSION['form_data'] = $_POST;
-        
-        // 前のページにリダイレクト
-        header("Location: " . $_SERVER['HTTP_REFERER']);
-        exit;
-    }
+
+if(empty($_POST['name']) || empty($_POST['inquiry'])) {
+    header('Location: /php/contact.php');
+  
+    $error_name = $_SESSION['error']['name'] ?? '';
+    $error_inquiry = $_SESSION['error']['inquiry'] ?? '';
+
+    // フォームの入力データをセッションから取得
+    $form_name = $_SESSION['form_data']['name'] ?? '';
+    $form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';
 }
 
-// エラーメッセージがセッションにあれば表示
-$error_name = $_SESSION['error']['name'] ?? '';
 
-// セッションのフォームデータを取得
-$form_name = $_SESSION['form_data']['name'] ?? '';
-
-// リダイレクト後にセッションデータを削除
-unset($_SESSION['error']);
-unset($_SESSION['form_data']);
 ?>
-
 <!DOCTYPE html>
 <html lang="ja">
 
