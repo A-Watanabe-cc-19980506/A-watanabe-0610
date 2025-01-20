@@ -1,3 +1,22 @@
+<?php
+session_start(); // セッションの開始
+
+// フォーム送信時の処理
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // 入力値をセッションに保存
+    $_SESSION['form_data']['name'] = $_POST['name'];
+    
+    // 必須項目のチェック（例）
+    if (empty($_POST['name'])) {
+        $_SESSION['error']['name'] = "名前は必須項目です。";
+    }
+}
+
+// 表示用のデータ（セッションから取得）
+$name = $_SESSION['form_data']['name'] ?? '';
+$error_name = $_SESSION['error']['name'] ?? '';
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -150,47 +169,6 @@
         <button class="fruits_btn grape_btn" id="grapeButton"></button>
         <button class="fruits_btn strawberry_btn" id="strawberryButton"></button>
     </div>
-
-
-    <?php
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // フィールドの定義と検証ルール
-    $fields = [
-        "name" => [
-            "label" => "お名前",
-            "max_length" => 30,
-            "required" => true,
-        ],
-        "inquiry" => [
-            "label" => "お問い合わせ内容",
-            "max_length" => 1000,
-            "required" => true,
-        ],
-    ];
-
-    // エラー配列を初期化
-    $errors = [];
-
-    // 入力値の検証
-    foreach ($fields as $field => $rules) {
-        $value = isset($_POST[$field]) ? $_POST[$field] : "";
-
-        // 必須チェック
-        if ($rules["required"] && $value === "") {
-            $errors[$field] = "この項目は必須です。";
-        }
-        // 最大文字数チェック
-        elseif (mb_strlen($value) > $rules["max_length"]) {
-            $errors[$field] = $rules["max_length"] . "字以内で入力してください。";
-        }
-    }
-
-    // エラーがなければ次の処理（例：confirm.phpにリダイレクト）
-   
-}
-
-?>
-
 
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>

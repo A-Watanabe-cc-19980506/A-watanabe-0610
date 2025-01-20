@@ -1,3 +1,33 @@
+<?php
+session_start(); // セッションの開始
+
+// フォームが送信された場合
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // 名前が空の場合
+    if (empty($_POST['name'])) {
+        // セッションにエラーメッセージを格納
+        $_SESSION['error']['name'] = "名前を入力してください。";
+        
+        // フォームの入力データを保持
+        $_SESSION['form_data'] = $_POST;
+        
+        // 前のページにリダイレクト
+        header("Location: " . $_SERVER['HTTP_REFERER']);
+        exit;
+    }
+}
+
+// エラーメッセージがセッションにあれば表示
+$error_name = $_SESSION['error']['name'] ?? '';
+
+// セッションのフォームデータを取得
+$form_name = $_SESSION['form_data']['name'] ?? '';
+
+// リダイレクト後にセッションデータを削除
+unset($_SESSION['error']);
+unset($_SESSION['form_data']);
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -7,46 +37,8 @@
     <link rel="stylesheet" href="css/PHPproject.css">
     <title>お問い合わせ-確認</title>
 </head>
-<?php
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // フィールドの定義と検証ルール
-    $fields = [
-        "name" => [
-            "label" => "お名前",
-            "max_length" => 30,
-            "required" => true,
-        ],
-        "inquiry" => [
-            "label" => "お問い合わせ内容",
-            "max_length" => 1000,
-            "required" => true,
-        ],
-    ];
 
-    // エラー配列を初期化
-    $errors = [];
 
-    // 入力値の検証
-    foreach ($fields as $field => $rules) {
-        $value = isset($_POST[$field]) ? $_POST[$field] : "";
-
-        // 必須チェック
-        if ($rules["required"] && $value === "") {
-            $errors[$field] = "この項目は必須です。";
-        }
-        // 最大文字数チェック
-        elseif (mb_strlen($value) > $rules["max_length"]) {
-            $errors[$field] = $rules["max_length"] . "字以内で入力してください。";
-        }
-    }
-
-    if (!empty($errors)){
-        return header('/php/contact.php');
-    }
-   
-}
-
-?>
 <body>
     <table class="fruits_contact_table confirm_table">
         <form method="get" action="/php/thanks.php">
