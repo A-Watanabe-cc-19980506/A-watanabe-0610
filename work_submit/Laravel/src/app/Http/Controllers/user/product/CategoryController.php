@@ -11,7 +11,9 @@ class CategoryController extends Controller
 {
     public function category($id)
     {
-        $categories = Category::find($id)->toArray();
-        return view('user.product.detail', compact('products'));
+        $categories = Category::where('id', $id)->first('category')->toArray();
+        $products = Product::where('category_id', $id)->get()->toArray();
+
+        return view('user.product.category', compact('products','categories'));
     }
 }

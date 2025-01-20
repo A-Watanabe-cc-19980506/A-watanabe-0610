@@ -109,7 +109,7 @@ input[name=tab_item]{
 
 .product_main{
     width: 80%;
-    height: 80%;
+    height: 100%;
     display: flex;
     background-color: rgb(245, 243, 243);
     justify-content: center;
@@ -140,7 +140,4 @@ input[name=tab_item]{
 
 .hide{
     display: none;
-}
-
-.comment{
 }

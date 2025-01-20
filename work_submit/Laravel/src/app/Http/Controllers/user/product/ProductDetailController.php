@@ -12,8 +12,8 @@ class ProductDetailController extends Controller
 {
     public function detailView($id)
     {
-        $products = Product::find($id)->toArray();
-        $user_id = Auth::user()->id;
+        $products = Product::find($id);
+        $user_id = Auth::check() ? Auth::user()->id : null;
 
         $favorite = Favorite::where('user_id', $user_id)->where('product_id', $id)->first();
 
