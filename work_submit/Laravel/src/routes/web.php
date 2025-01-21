@@ -32,6 +32,11 @@ Route::get('/product/detail/{id}', 'user\product\ProductDetailController@detailV
 Route::post('/product/detail/favorite', 'user\FavoriteController@favorite')->name('favorite');
 // カテゴリ別商品一覧
 Route::get('/product/category/{id}', 'user\product\CategoryController@category')->name('category');
+// お知らせ一覧
+Route::get('/notification/list', 'user\notification\NotificationController@listView')->name('notification');
+// お知らせ詳細
+Route::get('/notification/detail/{id}', 'user\notification\NotificationController@detailView')->name('notification.detail');
+
 
 // 管理画面
 Route::middleware(['AdminMiddleware'])->group(function(){

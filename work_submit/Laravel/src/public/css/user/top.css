@@ -93,7 +93,6 @@ input[name=tab_item]{
     display: flex;
     width: 90%;
     justify-content: flex-start;
-    flex-wrap: wrap;
 }
 
 .product_id{
@@ -109,7 +108,13 @@ input[name=tab_item]{
 
 .product_main{
     width: 80%;
-    height: 100%;
+    background-color: rgb(245, 243, 243);
+    margin: auto;
+}
+
+.product_box{
+    height: 80%;
+    width: 100%;
     display: flex;
     background-color: rgb(245, 243, 243);
     justify-content: center;
@@ -125,7 +130,6 @@ input[name=tab_item]{
 .product_text{
     width: 80%;
     height: 20%;
-    margin: auto;
     display: flex;
 }
   

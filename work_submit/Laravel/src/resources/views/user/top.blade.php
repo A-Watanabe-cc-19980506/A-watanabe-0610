@@ -17,7 +17,7 @@
                     <ul class="menu_ul">
                         @can('admin')
                         <li>
-                            <a class="li_a" href="{{ route('logout') }}">お知らせ</a>
+                            <a class="li_a" href="{{ route('notification') }}">お知らせ</a>
                         </li>
                         <li>
                             <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
@@ -28,7 +28,7 @@
                         @endcan
                         @can('user')
                         <li>
-                            <a class="li_a" href="">お知らせ</a>
+                            <a class="li_a" href="{{ route('notification') }}">お知らせ</a>
                         </li>
                         <li>
                             <a class="li_a" href="{{ route('logout') }}">ログアウト</a>
@@ -36,7 +36,7 @@
                         @endcan
                         @guest
                         <li>
-                            <a class="li_a" href="">お知らせ</a>
+                            <a class="li_a" href="{{ route('notification') }}">お知らせ</a>
                         </li>
                         <li>
                             <a class="li_a" href="{{ route('login') }}">ログイン</a>
@@ -66,7 +66,9 @@
                             <div class="product_id">
                                 <a href="{{ route('product.detail' , $product['id']) }}" class="product_link">
                                     <div class="product_main">
-                                        <img src="{{ asset($product['image_path']) }}" class="product_img">
+                                        <div class="product_box">
+                                            <img src="{{ asset($product['image_path']) }}" class="product_img">
+                                        </div>
                                     </div>
                                     <div class="product_text">
                                         <span class="product_name">{{ $product['name'] }}</span>
@@ -89,7 +91,7 @@
                         @foreach($favorites as $favorite)
                             <div class="product_id">
                                 <a href="{{ route('product.detail' , $favorite['id']) }}" class="product_link">
-                                    <div class="product_main">
+                                    <div class="product_box">
                                         <img src="{{ asset($favorite['image_path']) }}" class="product_img">
                                     </div>
                                     <div class="product_text">
@@ -115,7 +117,9 @@
                             <div class="product_id">
                                 <a href="{{ route('category' , $category['id']) }}" class="product_link">
                                     <div class="product_main">
-                                        <img src="{{ asset($category['category_img_path']) }}" class="product_img">
+                                        <div class="product_box">
+                                            <img src="{{ asset($category['category_img_path']) }}" class="product_img">
+                                        </div>
                                     </div>
                                     <div class="product_text">
                                         <span>{{ $category['category'] }}</span>

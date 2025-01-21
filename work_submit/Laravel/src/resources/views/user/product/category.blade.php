@@ -17,7 +17,7 @@
                     <ul class="menu_ul">
                         @can('admin')
                         <li>
-                            <a class="li_a" href="{{ route('logout') }}">お知らせ</a>
+                            <a class="li_a" href="{{ route('notification') }}">お知らせ</a>
                         </li>
                         <li>
                             <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
@@ -28,7 +28,7 @@
                         @endcan
                         @can('user')
                         <li>
-                            <a class="li_a" href="">お知らせ</a>
+                            <a class="li_a" href="{{ route('notification') }}">お知らせ</a>
                         </li>
                         <li>
                             <a class="li_a" href="{{ route('logout') }}">ログアウト</a>
@@ -36,7 +36,7 @@
                         @endcan
                         @guest
                         <li>
-                            <a class="li_a" href="">お知らせ</a>
+                            <a class="li_a" href="{{ route('notification') }}">お知らせ</a>
                         </li>
                         <li>
                             <a class="li_a" href="{{ route('login') }}">ログイン</a>
