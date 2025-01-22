@@ -5,12 +5,18 @@ session_start(); // セッション開始
 $_SESSION['form_data']['name'] = $_POST['name'];
 if (empty($_POST['name'])) {
     $_SESSION['error']['name'] = "この項目は必須です。";
+} elseif (mb_strlen($_POST['name']) > 30) {
+    // 最大文字数エラー
+    $_SESSION['error']['name'] = "30字以内で入力してください。";
 }
 
 // お問い合わせ内容の入力値をセッションに保存
-$_SESSION['form_data']['inquiry'] = $_POST['inquiry'] ;
+$_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
 if (empty($_POST['inquiry'] === 'POST')) {
     $_SESSION['error']['inquiry'] = "この項目は必須です。";
+} elseif (mb_strlen($_POST['inquiry']) > 1000) {
+    // 最大文字数エラー
+    $_SESSION['error']['inquiry'] = "1000字以内で入力してください。";
 }
 
 $_SESSION['form_data']['gender'] = $_POST['gender'];
@@ -21,7 +27,7 @@ if (empty($_POST['gender'])) {
 
 // TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
 
-if(empty($_POST['name']) || empty($_POST['inquiry'] || empty($_POST['gender']))) {
+if (empty($_POST['name']) || (mb_strlen($_POST['name']) > 30) || empty($_POST['inquiry'] || (mb_strlen($_POST['inquiry']) > 1000) || empty($_POST['gender']))) {
     header('Location: /php/contact.php');
     // TODO: 文字数バリデーション
 
@@ -39,13 +45,15 @@ if(empty($_POST['name']) || empty($_POST['inquiry'] || empty($_POST['gender'])))
     // 氏名が長すぎ：「氏名は30文字以内で入力しい合わせが長すぎ：「問い合わせは1,000文字以内で入力してください」
 
 
-    
+
 }
 
-$form_name = $_SESSION['form_data']['name'] ?? '';
-$form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';    
+$form_name = $_SESSION['form_data']['name'];
+$form_inquiry = $_SESSION['form_data']['inquiry'];
+$form_gender = $_SESSION['form_data']['gender'];
 $error_name = $_SESSION['error']['name'];
 $error_inquiry = $_SESSION['error']['inquiry'];
+$error_gender = $_SESSION['error']['gender'];
 ?>
 <!DOCTYPE html>
 <html lang="ja">

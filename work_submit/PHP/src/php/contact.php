@@ -222,10 +222,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             性別
                         </th>
                         <td class="table_td">
-                            <label for="1"><input type="radio" name="gender" value="男性" id="1" required>男性<br></label>
-                            <label for="2"><input type="radio" name="gender" value="女性" id="2">女性</label><br>
+                            <label for="1"><input type="radio" name="gender" value="男性" id="1"
+                                    <?php echo ($form_gender === '男性') ? 'checked' : ''; ?> required>男性<br></label>
+                            <label for="2"><input type="radio" name="gender" value="女性" id="2"
+                                    <?php echo ($form_gender === '女性') ? 'checked' : ''; ?>>女性</label><br>
                             <?php if (empty($form_gender)): ?>
-                            <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
+                                <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
                             <?php endif; ?>
                         </td>
                     </tr>
@@ -237,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             <form action="your_script.php" method="post">
                                 <textarea id="inquiry" name="inquiry" class="contact_input taller"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
                                 <?php if (empty($form_inquiry)): ?>
-                                <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
+                                    <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
                                 <?php endif; ?>
                         </td>
                     </tr>
