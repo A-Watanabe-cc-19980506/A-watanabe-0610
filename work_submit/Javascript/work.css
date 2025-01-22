@@ -3,8 +3,8 @@ body{
   margin-top: 0;
 }
 
-header{
-  position:fixed;
+#header {
+  position: fixed;
   z-index: 100;
   height: 80px;
   width: 100vw;
@@ -12,8 +12,15 @@ header{
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 10 0 3;
+  padding: 0 10px 0 3px;
 }
+
+@media screen and (max-width: 400px) {
+  #header {
+    display: none;
+  }
+}
+
 
 .header-title{
   font-weight: bold;
@@ -24,7 +31,7 @@ ul{
   display: flex;
   justify-content: space-around;
   list-style: none;
-  margin-right: 3px;
+  margin-right: 30px;
 }
 
 li{
@@ -36,7 +43,59 @@ a{
   text-decoration: none;
   color: #000;
 }
+/*ハンバーガーメニュー*/
+.nav-drawer{
+  position: fixed;
+}
+.drawer-hidden{
+  display: none;
+}
 
+.drawer-open {
+  height: 30px;
+  width: 20px;
+  display: block;
+  position: relative;
+  z-index: 20;
+  margin-top: 10px;
+}
+
+.drawer-open span,
+.drawer-open span::before,
+.drawer-open span::after{
+  display: block;
+  height: 3px;
+  width: 25px;
+  background-color: gray;
+  border-radius: 3px;
+  position: absolute;
+  content: '';
+}
+
+.drawer-open span::before{
+  top: 8px;
+}
+
+.drawer-open span::after{
+  top: 16px;
+}
+
+.nav-content{
+  height: 10%;
+  width: 100%;
+  position: fixed;
+  background-color: white;
+  z-index: 10;
+
+}
+
+.nav-list{
+  display: flex;
+  justify-content: space-around;
+}
+.nav-item{
+  font-size: small;
+}
 /*↓果物のある生活を*/
 
 .main-img-area{
@@ -82,32 +141,42 @@ a{
   flex-direction: column;
 }
 
+
 .three-points{
   display: flex;
   justify-content: space-between;
-  width: 90%;
-  margin-top: 50px;
+  width: 100%;
+  margin: 50px auto;
 }
 
 .frame {
   border: solid 4px lightgray ;
+  text-align: center;
   border-radius: 30px;
   width: calc(100% / 3);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  margin: 0 20px;
-  padding: 10px 20px;
+  margin: 0 20;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .three-points{ 
+      width: 85%;
+      display: block;
+    }
+    .frame {
+      width: 85%;
+      margin: 0 auto;
+    }
+    .beauty{
+      margin-top: 50px;
+      margin-bottom: 50px;
+    }
   }
 
 .three-circle{
   border-radius: 50%;
   height: 100px;
   width: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  text-align: center;
   margin: 0 auto;
 }
 
@@ -125,6 +194,8 @@ a{
 .three-icon{
   font-size: larger;
   font-weight: bold;
+  line-height: 100px;
+  margin: 20px 0;
 }
 
 
@@ -164,9 +235,15 @@ a{
 }
 
 .merit-content{
+  width: 85%;
   opacity: 0;
   visibility: hidden;
   transition: all 5s;
+  margin: auto;
+}
+
+.merit-content-paragraph{
+  text-align: left;
 }
 
 .active-content{
@@ -191,7 +268,16 @@ a{
   display: flex;
   width: 100%;
   position: absolute;
+  z-index: 0;
 } 
+
+.fruit-front{
+  z-index: 10;
+}
+
+#orange-area{
+  z-index: 1;
+}
 
 .fruit-img-area{
   width: 50%;
@@ -206,7 +292,6 @@ a{
 .fruit-content{
   width: 50%;
   padding: 0 20px;
-  background-color: aliceblue;
 }
 
 .fruit-name{
@@ -239,6 +324,27 @@ a{
   background-color: #DC143C;
 }
 
+@media screen and (max-width: 400px){
+  .fruit-img-area{
+    width: 100%;
+    position: relative;
+  }
+  .fruit-content{
+    position: absolute;
+    width: 90%;
+    background-color: transparent;
+    margin: auto;
+    text-shadow: #000 1px 1px 3px;
+  }
+  .sub-title{
+    font-size: 5vw;
+  }
+  .fruit-paragraph{
+    font-size: 4vw;
+    margin: 0;
+  }
+}
+
 .fruit-btn-area{
   display: flex;
   justify-content: center;
@@ -257,39 +363,28 @@ a{
   border-radius: 50%;
 }
 
-.orange-btn{
+.buttons:hover{
+    height: 40px;
+    width: 40px;
+}
+
+#orange-btn{
   background-color: orange;
 }
 
-.orange-btn:hover{
-  height: 40px;
-  width: 40px;
-}
-
-.grape-btn{
+#grape-btn{
   background-color: #B955D3;
 }
 
-.grape-btn:hover{
-  height: 40px;
-  width: 40px;
-}
-
-.strawberry-btn{
+#strawberry-btn{
   background-color: #DC143C;
 }
 
-.strawberry-btn:hover{
-  height: 40px;
-  width: 40px;
-}
 /*果物紹介*/
 
 /*↓お問い合わせ*/
 h2{
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  text-align: center;
 }
 
 
@@ -342,8 +437,7 @@ h2{
 /*↑お問い合わせ*/
 
 footer{
-  display: flex;
-  justify-content: center;
+  text-align: center;
   border-top: 1px solid lightgray;
   padding: 10px;
 }

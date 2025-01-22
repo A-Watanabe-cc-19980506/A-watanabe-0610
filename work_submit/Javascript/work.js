@@ -11,3 +11,28 @@ window.addEventListener("scroll", function(){
   });
 });
 
+const orangeBtn = document.getElementById("orange-btn");
+const grapeBtn = document.getElementById("grape-btn");
+const strawberryBtn = document.getElementById("strawberry-btn");
+
+const orangeArea = document.getElementById("orange-area");
+const grapeArea = document.getElementById("grape-area");
+const strawberryArea = document.getElementById("strawberry-area");
+
+orangeBtn.addEventListener("click", () => {
+  orangeArea.classList.add("fruit-front");
+  grapeArea.classList.remove("fruit-front");
+  strawberryArea.classList.remove("fruit-front");
+});
+
+grapeBtn.addEventListener("click", () => {
+  grapeArea.classList.add("fruit-front");
+  orangeArea.classList.remove("fruit-front");
+  strawberryArea.classList.remove("fruit-front");
+});
+
+strawberryBtn.addEventListener("click", () => {
+  strawberryArea.classList.add("fruit-front");
+  orangeArea.classList.remove("fruit-front");
+  grapeArea.classList.remove("fruit-front");
+});
