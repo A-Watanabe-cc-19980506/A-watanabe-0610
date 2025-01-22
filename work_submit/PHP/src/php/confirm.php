@@ -1,9 +1,28 @@
 <?php
 session_start(); // セッション開始
 
+
+$_SESSION['form_data']['name'] = $_POST['name'];
+if (empty($_POST['name'])) {
+    $_SESSION['error']['name'] = "この項目は必須です。";
+}
+
+// お問い合わせ内容の入力値をセッションに保存
+$_SESSION['form_data']['inquiry'] = $_POST['inquiry'] ;
+if (empty($_POST['inquiry'] === 'POST')) {
+    $_SESSION['error']['inquiry'] = "この項目は必須です。";
+}
+
+$_SESSION['form_data']['gender'] = $_POST['gender'];
+// 単一選択が未選択の場合のエラーメッセージ
+if (empty($_POST['gender'])) {
+    $_SESSION['error']['gender'] = "この項目は必須です。";
+}
+
 // TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
 
-if(empty($_POST['name']) || empty($_POST['inquiry'])) {
+if(empty($_POST['name']) || empty($_POST['inquiry'] || empty($_POST['gender']))) {
+    header('Location: /php/contact.php');
     // TODO: 文字数バリデーション
 
     // MEMO: $_SESSIONは確認画面から入力画面に値を引き継げる
@@ -13,23 +32,20 @@ if(empty($_POST['name']) || empty($_POST['inquiry'])) {
     // ・フォームの入力内容
     // ・エラーメッセージ
 
-    // 氏名が未入力：「氏名は必須です」
-    // 氏名が長すぎ：「氏名は30文字以内で入力してください」
+    // 氏名が未入力：「氏名は必須です」てください」
 
     // 問い合わせが未入力：「問い合わせは必須です」
-    // 問い合わせが長すぎ：「問い合わせは1,000文字以内で入力してください」
+    // 問
+    // 氏名が長すぎ：「氏名は30文字以内で入力しい合わせが長すぎ：「問い合わせは1,000文字以内で入力してください」
 
-    header('Location: /php/contact.php');
-  
-    $error_name = $_SESSION['error']['name'] ?? '';
-    $error_inquiry = $_SESSION['error']['inquiry'] ?? '';
 
-    // フォームの入力データをセッションから取得
-    $form_name = $_SESSION['form_data']['name'] ?? '';
-    $form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';    
+    
 }
 
-
+$form_name = $_SESSION['form_data']['name'] ?? '';
+$form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';    
+$error_name = $_SESSION['error']['name'];
+$error_inquiry = $_SESSION['error']['inquiry'];
 ?>
 <!DOCTYPE html>
 <html lang="ja">

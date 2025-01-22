@@ -1,3 +1,11 @@
+<?php
+session_start();
+
+// 特定のセッションデータを削除
+unset($_SESSION['form_data']); // 入力データを削除
+unset($_SESSION['error']); // エラーメッセージを削除
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 

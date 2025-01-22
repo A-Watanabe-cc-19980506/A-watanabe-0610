@@ -1,25 +1,22 @@
 <?php
 session_start(); // セッションを開始
-    $_SESSION['form_data']['name'] = $_POST['name'] ?? '';
-    if (empty($_POST['name'])) {
-        $_SESSION['error']['name'] = "この項目は必須です。";
-    } 
 
-    // お問い合わせ内容の入力値をセッションに保存
-    $_SESSION['form_data']['inquiry'] = $_POST['inquiry'] ?? '';
-    if (empty($_POST['inquiry'])) {
-        $_SESSION['error']['inquiry'] = "この項目は必須です。";
-    } 
+// フォームの入力データをセッションから取得
+$form_name = $_SESSION['form_data']['name'];
+$form_inquiry = $_SESSION['form_data']['inquiry'];
+$form_gender = $_SESSION['form_data']['gender'];
+$error_name = $_SESSION['error']['name'];
+$error_inquiry = $_SESSION['error']['inquiry'];
+$error_gender = $_SESSION['error']['gender'];
 
-    // フォームの入力データをセッションから取得
-    $form_name = $_SESSION['form_data']['name'] ?? '';
-    $form_inquiry = $_SESSION['form_data']['inquiry'] ?? '';
 
-// 表示用のデータ（セッションから取得）
-$name = $_SESSION['form_data']['name'] ?? '';
-$error_name = $_SESSION['error']['name'] ?? '';
-$inquiry = $_SESSION['form_data']['inquiry'] ?? '';
-$error_inquiry = $_SESSION['error']['inquiry'] ?? '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    unset($_SESSION['error']);
+    unset($_SESSION['form_data']); // エラーセッションを削除
+}
+
+
 
 // TODO: 確認画面から「戻る」ボタン押下で戻ってきた場合、フォームの入力値を表示する
 
@@ -193,10 +190,8 @@ $error_inquiry = $_SESSION['error']['inquiry'] ?? '';
                             お名前
                         </th>
                         <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?= htmlspecialchars($_POST['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"><br>
-                            <?php if ($_SERVER["REQUEST_METHOD"] == "POST"  && !empty($error_name)): ?>
-                                <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
-                            <?php endif; ?>
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?php echo htmlspecialchars($form_name, ENT_QUOTES, 'UTF-8'); ?>"><br>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -228,8 +223,10 @@ $error_inquiry = $_SESSION['error']['inquiry'] ?? '';
                         </th>
                         <td class="table_td">
                             <label for="1"><input type="radio" name="gender" value="男性" id="1" required>男性<br></label>
-                            <label for="2"><input type="radio" name="gender" value="女性" id="2">女性</label>
-
+                            <label for="2"><input type="radio" name="gender" value="女性" id="2">女性</label><br>
+                            <?php if (empty($form_gender)): ?>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -237,10 +234,11 @@ $error_inquiry = $_SESSION['error']['inquiry'] ?? '';
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea id="inquiry" name="inquiry" class="contact_input taller"><?= htmlspecialchars($inquiry ?? '', ENT_QUOTES, 'UTF-8') ?></textarea><br>
-                            <?php if ($_SERVER["REQUEST_METHOD"] == "POST" && !empty($error_inquiry)): ?>
+                            <form action="your_script.php" method="post">
+                                <textarea id="inquiry" name="inquiry" class="contact_input taller"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                                <?php if (empty($form_inquiry)): ?>
                                 <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
-                            <?php endif; ?>
+                                <?php endif; ?>
                         </td>
                     </tr>
                 </tbody>
