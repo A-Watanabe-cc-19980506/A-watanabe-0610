@@ -190,7 +190,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             お名前
                         </th>
                         <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?php echo htmlspecialchars($form_name, ENT_QUOTES, 'UTF-8'); ?>"><br>
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?php echo htmlspecialchars($form_name, ENT_QUOTES, 'UTF-8'); ?>" required maxlength="30"><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
@@ -237,7 +237,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                         </th>
                         <td class="table_td">
                             <form action="your_script.php" method="post">
-                                <textarea id="inquiry" name="inquiry" class="contact_input taller"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                                <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
                                 <?php if (empty($form_inquiry)): ?>
                                     <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
                                 <?php endif; ?>
