@@ -1,0 +1,140 @@
+#tablesousyoku {
+    background-color: lightgray;
+}
+
+table th,
+table td {
+    border: 1px solid grey;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+td {
+    text-align: center;
+}
+
+span {
+    color: red;
+    font-weight: bold
+}
+
+#imgsousyoku {
+    border-radius: 10%;
+}
+
+.center-p1 {
+    text-align: center
+}
+.center-img{
+    text-align: center
+}
+ul {
+    list-style-type: none;
+    padding: 0%;
+}
+
+li:hover {
+    color: red
+}
+
+#ulsousyoku {
+    background-color: lightgray;
+}
+
+.backsquare {
+    width: 1000px;
+    height: 500px;
+    background: gray;
+    position: relative;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.center-p2 {
+    color: white;
+    text-shadow: 2px 2px 0px black;
+    display: flex;
+}
+.circle-top-left {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background: lightgray;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+.circle-top-right {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background: lightgray;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.circle-bottom-left {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background: lightgray;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.circle-bottom-right {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background: lightgray;
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
+
+.diamond-top-left {
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background: lightgray;
+    position: absolute;
+    top: 15px;
+    left: 115px;
+}
+
+.diamond-top-right {
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background: lightgray;
+    position: absolute;
+    top: 115px;
+    right: 15px;
+}
+
+.diamond-bottom-left {
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background: lightgray;
+    position: absolute;
+    bottom: 115px;
+    left: 15px;
+}
+
+.diamond-bottom-right {
+    width: 70px;
+    height: 70px;
+    transform: rotate(45deg);
+    background: lightgray;
+    position: absolute;
+    bottom: 15px;
+    right: 115px;
+}
+
