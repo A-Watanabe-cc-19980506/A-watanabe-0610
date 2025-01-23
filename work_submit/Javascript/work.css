@@ -44,89 +44,96 @@ a{
   color: #000;
 }
 /*ハンバーガーメニュー*/
-.nav-drawer{
-  position: fixed;
-  z-index: 100;
-}
-.drawer-hidden{
-  display: none;
-}
+@media screen and (max-width: 400px){
 
-.drawer-open {
-  height: 30px;
-  width: 20px;
-  display: inline-block;
-  position: fixed;
-  margin-top: 10px;
-}
-
-.drawer-open span,
-.drawer-open span::before,
-.drawer-open span::after{
-  display: block;
-  height: 3px;
-  width: 25px;
-  background-color: black;
-  border-radius: 3px;
-  position: absolute;
-  content: '';
-}
-
-.drawer-open span::before{
-  top: 8px;
-}
-
-.drawer-open span::after{
-  top: 16px;
-}
-
-.nav-content{
-  display: none;
-  height: 10%;
-  width: 100%;
-  position: fixed;
-  left: 0;
-  background-color: white;
-  z-index: 101;
-}
-@keyframes fadeInLeft{
-  from {
-    transform: translateX(-100%);
+  .nav-drawer{
+    position: fixed;
+    z-index: 100;
   }
-  to {
-    transform: translateX(0);
+  .drawer-hidden{
+    display: none;
+  }
+
+  .drawer-open {
+    height: 30px;
+    width: 20px;
+    display: inline-block;
+    position: fixed;
+    margin-top: 10px;
+  }
+
+  .drawer-open span,
+  .drawer-open span::before,
+  .drawer-open span::after{
+    display: block;
+    height: 3px;
+    width: 25px;
+    background-color: black;
+    border-radius: 3px;
+    position: absolute;
+    content: '';
+  }
+
+  .drawer-open span::before{
+    top: 8px;
+  }
+
+  .drawer-open span::after{
+    top: 16px;
+  }
+
+  .nav-content{
+    display: none;
+    height: 10%;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    background-color: white;
+    z-index: 101;
+  }
+  @keyframes fadeInLeft{
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeOutLeft{
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .nav-list{
+    display: flex;
+    justify-content: space-around;
+  }
+  .nav-item{
+    font-size: small;
+  }
+
+  .drawer-shadow{
+    display: none;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    background-color: #000;
+    z-index: 99;
+    left: 0;
+    opacity: 50%;
   }
 }
-
-@keyframes fadeOutLeft{
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-.nav-list{
-  display: flex;
-  justify-content: space-around;
-}
-.nav-item{
-  font-size: small;
-}
-
-.drawer-shadow{
-  display: none;
-  height: 100%;
-  width: 100%;
-  position: fixed;
-  background-color: #000;
-  z-index: 99;
-  left: 0;
-  opacity: 50%;
-}
-
 /*↓果物のある生活を*/
+
+.jumped-title{
+  padding-top: 90px;
+  margin-top: 0;
+}
 
 .main-img-area{
   background-image: url(img/main.jpg);
@@ -137,6 +144,11 @@ a{
   width: 100%;
   position: relative;
   opacity: 0.8;
+}
+@media screen and (max-width: 400px) {
+  .main-img-area {
+    background-size: 100%;
+  }
 }
 
 .main-img-content{
@@ -176,7 +188,7 @@ a{
   display: flex;
   justify-content: space-between;
   width: 100%;
-  margin: 50px auto;
+  margin: 0 auto;
 }
 
 .frame {
@@ -380,8 +392,8 @@ a{
   justify-content: center;
 }
 .fruit-btn{
-  height: 100px;
-  width: 100px;
+  height: 80px;
+  width: 80px;
   display: flex;
   justify-content: center;
   align-items: center;

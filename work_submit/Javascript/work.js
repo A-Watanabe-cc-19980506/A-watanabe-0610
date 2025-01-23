@@ -40,6 +40,7 @@ strawberryBtn.addEventListener("click", () => {
 const openDrawer = document.getElementById("open-drawer");
 const navContent = document.querySelector(".nav-content");
 const drawerShadow = document.querySelector(".drawer-shadow");
+const navJumps = document.querySelectorAll(".nav-jump");
 
 openDrawer.addEventListener("click", () => {
   navContent.style.display = "block";
@@ -53,8 +54,17 @@ drawerShadow.addEventListener("click", () => {
 
 drawerShadow.addEventListener("click", () => {
   navContent.style.animation = "fadeOutLeft 0.5s";
-  
-  setTimeout(() => {
+    setTimeout(() => {
     navContent.style.display = "none";
   }, 500);
+});
+
+navJumps.forEach((navJump) => {
+  navJump.addEventListener("click", () => {
+    drawerShadow.style.display = "none";
+    navContent.style.animation = "fadeOutLeft 0.5s";
+      setTimeout(() => {
+      navContent.style.display = "none";
+    }, 500);
+  });
 });
