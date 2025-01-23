@@ -1,13 +1,6 @@
 <?php
 session_start(); // セッション開始
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /contactform/contact.php');
-    exit;
-}
-
-// 必要なセッションデータがない場合も入力画面にリダイレクト
-if (empty($_SESSION['form_data'])) {
     header('Location: /contactform/contact.php');
     exit;
 }
@@ -79,7 +72,7 @@ $error_gender = $_SESSION['error']['gender'];
 
 <body>
     <table class="fruits_contact_table confirm_table">
-        <form method="get" action="/contactform/thanks.php">
+        <form method="post" action="/contactform/thanks.php">
             <tbody>
                 <tr class="table_tr">
                     <th class="font_change table_th confirm_th">

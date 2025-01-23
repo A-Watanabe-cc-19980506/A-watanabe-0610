@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// POST以外のリクエストは入力画面にリダイレクト
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: /contactform/contact.php');
     exit;
@@ -33,9 +32,7 @@ unset($_SESSION['error']);
         <p class="font_change confirm_thanks">お問い合わせいただき、誠にありがとうございました。</p>
     </div>
     
-    <form method="get" action="/contactform/contact.php">
-    <button type="submit">トップへ戻る</button>
-</form>
+    <a href="/contactform/contact.php">トップへ戻る</a>
 
 
 </body>
