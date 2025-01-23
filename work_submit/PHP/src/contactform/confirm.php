@@ -5,34 +5,43 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-
-$_SESSION['form_data']['name'] = $_POST['name'];
-if (empty($_POST['name'])) {
-    $_SESSION['error']['name'] = "この項目は必須です。";
-} elseif (mb_strlen($_POST['name']) > 30) {
-    // 最大文字数エラー
-    $_SESSION['error']['name'] = "30字以内で入力してください。";
-}
-
-// お問い合わせ内容の入力値をセッションに保存
-$_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
-if (empty($_POST['inquiry'] === 'POST')) {
-    $_SESSION['error']['inquiry'] = "この項目は必須です。";
-} elseif (mb_strlen($_POST['inquiry']) > 1000) {
-    // 最大文字数エラー
-    $_SESSION['error']['inquiry'] = "1000字以内で入力してください。";
-}
-
 $_SESSION['form_data']['gender'] = $_POST['gender'];
 // 単一選択が未選択の場合のエラーメッセージ
 if (empty($_POST['gender'])) {
     $_SESSION['error']['gender'] = "この項目は必須です。";
 }
 
+$_SESSION['form_data']['age'] = $_POST['age'];
+
+$_SESSION['form_data']['name'] = $_POST['name'];
+if (empty($_POST['name'])) {
+    $_SESSION['error']['name'] = "この項目は必須です。";
+} elseif (mb_strlen($_POST['name']) > 30) {
+    // 最大文字数エラー
+    $_SESSION['error']['name'] = "30文字以内で入力してください。";
+}
+
+// お問い合わせ内容の入力値をセッションに保存
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // inquiry のバリデーション
+    if (empty($_POST['inquiry'])) {
+        $_SESSION['error']['inquiry'] = "この項目は必須です。";
+        header('Location: /contactform/contact.php');
+        exit;
+    } elseif (mb_strlen($_POST['inquiry']) > 1000) {
+        // 最大文字数エラー
+        $_SESSION['error']['inquiry'] = "1000文字以内で入力してください。";
+        header('Location: /contactform/contact.php');
+        exit;
+    }
+}
+
+
+
 // TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
 
-if (empty($_POST['name']) || (mb_strlen($_POST['name']) > 30) || empty($_POST['inquiry'] || (mb_strlen($_POST['inquiry']) > 1000) || empty($_POST['gender']))) {
-    header('Location: /php/contact.php');
+if (empty($_POST['name']) || (mb_strlen($_POST['name']) > 30) || empty($_POST['gender'])) {
+    header('Location: /contactform/contact.php');
     // TODO: 文字数バリデーション
 
     // MEMO: $_SESSIONは確認画面から入力画面に値を引き継げる
@@ -55,6 +64,7 @@ if (empty($_POST['name']) || (mb_strlen($_POST['name']) > 30) || empty($_POST['i
 $form_name = $_SESSION['form_data']['name'];
 $form_inquiry = $_SESSION['form_data']['inquiry'];
 $form_gender = $_SESSION['form_data']['gender'];
+$selected_age = $_SESSION['form_data']['age'];
 $error_name = $_SESSION['error']['name'];
 $error_inquiry = $_SESSION['error']['inquiry'];
 $error_gender = $_SESSION['error']['gender'];

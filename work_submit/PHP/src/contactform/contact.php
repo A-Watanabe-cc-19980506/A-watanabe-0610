@@ -5,6 +5,7 @@ session_start(); // セッションを開始
 $form_name = $_SESSION['form_data']['name'];
 $form_inquiry = $_SESSION['form_data']['inquiry'];
 $form_gender = $_SESSION['form_data']['gender'];
+$form_age = $_SESSION['form_data']['age'] ?? '';
 $error_name = $_SESSION['error']['name'];
 $error_inquiry = $_SESSION['error']['inquiry'];
 $error_gender = $_SESSION['error']['gender'];
@@ -15,7 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     unset($_SESSION['error']);
     unset($_SESSION['form_data']); // エラーセッションを削除
 }
-
 
 
 // TODO: 確認画面から「戻る」ボタン押下で戻ってきた場合、フォームの入力値を表示する
@@ -209,10 +209,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                                 "60～69歳" => "60～69歳",
                                 "70歳以上" => "70歳以上"
                             ];
+                            $selected_age = $_SESSION['form_data']['age'] ?? '';
                             ?>
                             <select name="age" id="age" class="contact_input shorter">
                                 <?php foreach ($ageselected as $value => $label): ?>
-                                    <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($label); ?></option>
+                                    <option value="<?= htmlspecialchars($value); ?>"
+                                        <?= $value === $form_age ? 'selected' : ''; ?>>
+                                        <?= htmlspecialchars($label); ?>
+                                    </option>
                                 <?php endforeach; ?>
                             </select>
                         </td>
@@ -236,11 +240,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <form action="your_script.php" method="post">
-                                <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
-                                <?php if (empty($form_inquiry)): ?>
-                                    <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
-                                <?php endif; ?>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller"><?php echo htmlspecialchars($_POST['inquiry'], ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
+
                         </td>
                     </tr>
                 </tbody>
