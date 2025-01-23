@@ -38,8 +38,8 @@ $data = [
   ];
 
 
-  foreach ($data as $data) {
-    echo '名前は' . $data['name'] . 'です。年齢は' . $data['age'] . 'です。<br>';
+  foreach ($data as $personal) {
+    echo '名前は' . $personal['name'] . 'です。年齢は' . $personal['age'] . 'です。<br>';
   }
 
   ?>
