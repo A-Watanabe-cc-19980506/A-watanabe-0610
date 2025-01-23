@@ -1,6 +1,17 @@
 <?php
 session_start(); // セッション開始
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: /contactform/contact.php');
+    exit;
+}
+
+// 必要なセッションデータがない場合も入力画面にリダイレクト
+if (empty($_SESSION['form_data'])) {
+    header('Location: /contactform/contact.php');
+    exit;
+}
+
 
 $_SESSION['form_data']['name'] = $_POST['name'];
 if (empty($_POST['name'])) {

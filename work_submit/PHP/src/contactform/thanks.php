@@ -1,9 +1,21 @@
 <?php
 session_start();
 
-// 特定のセッションデータを削除
-unset($_SESSION['form_data']); // 入力データを削除
-unset($_SESSION['error']); // エラーメッセージを削除
+// POST以外のリクエストは入力画面にリダイレクト
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: /contactform/contact.php');
+    exit;
+}
+
+// 必要なセッションデータがない場合も入力画面にリダイレクト
+if (empty($_SESSION['form_data'])) {
+    header('Location: /contactform/contact.php');
+    exit;
+}
+
+// セッションデータを削除
+unset($_SESSION['form_data']);
+unset($_SESSION['error']);
 ?>
 
 <!DOCTYPE html>
@@ -20,7 +32,12 @@ unset($_SESSION['error']); // エラーメッセージを削除
     <div class="thanks">
         <p class="font_change confirm_thanks">お問い合わせいただき、誠にありがとうございました。</p>
     </div>
-    <a href="/contactform/contact.php">トップへ戻る</a>
+    
+    <form method="get" action="/contactform/contact.php">
+    <button type="submit">トップへ戻る</button>
+</form>
+
+
 </body>
 
 </html>
