@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    public function favorite(Request $request)
+    public function register(Request $request)
     {
         $user_id = Auth::user()->id;
         $product_id = $request->input('product_id');

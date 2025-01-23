@@ -53,23 +53,21 @@
             <div class="container">
                 <!-- カテゴリ別商品一覧 -->
                     <h1 style="text-align:center;">{{ $categories['category'] }}</h1>
-                        @foreach($products as $product)
                         <div class="product_line">
-                            <div class="product_id">
-                                <a href="{{ route('product.detail' , $product['id']) }}" class="product_link">
-                                    <div class="product_main">
-                                        <img src="{{ asset($product['image_path']) }}" class="product_img">
-                                    </div>
-                                    <div class="product_text">
-                                        <span class="product_name">{{ $product['name'] }}</span>
-                                        <span class="product_price">¥{{ number_format($product['taxed_price']) }}</span>
-                                    </div>
-                                </a>
-                            </div>
+                            @foreach($products as $product)
+                                <div class="product_id">
+                                    <a href="{{ route('product.detail' , $product['id']) }}" class="product_link">
+                                        <div class="category_box">
+                                            <img src="{{ asset($product['image_path']) }}" class="category_img">
+                                        </div>
+                                        <div class="category_text">
+                                            <span class="product_name">{{ $product['name'] }}</span>
+                                            <span class="product_price">¥{{ number_format($product['taxed_price']) }}</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endforeach
                         </div>
-                        @endforeach
-                    </div>
-                </div>
             </div>
         </main>
     </body>

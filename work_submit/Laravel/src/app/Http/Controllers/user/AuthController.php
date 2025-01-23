@@ -39,5 +39,14 @@ class LoginController extends Controller
             'false' => '入力された情報に誤りがあります。',
         ]);
     }
+
+    public function userLogout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('top');
+    }
 }
 

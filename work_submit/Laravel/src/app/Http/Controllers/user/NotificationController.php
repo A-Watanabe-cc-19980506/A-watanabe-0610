@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\user\notification;
+namespace App\Http\Controllers\user;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

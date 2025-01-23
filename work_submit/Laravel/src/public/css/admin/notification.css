@@ -66,6 +66,13 @@ p {
     padding-right: 60px;
 }
 
+.notification_table td {
+    max-width: 175px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .error_msg {
     color: red;
     font-size: 12px;

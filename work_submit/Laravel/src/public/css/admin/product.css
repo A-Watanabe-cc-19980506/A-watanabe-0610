@@ -64,6 +64,13 @@ p {
     padding-right: 40px;
 }
 
+.product_table td {
+    max-width: 335px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .error_msg {
     color: red;
 }

@@ -75,9 +75,18 @@
                             <p>お住いの地域によっては、発送からご到着まで最長3日間かかります。</p>
                             <p>離島への配送は、別途料金をいただく場合がございます。</p>
                         </div>
+
+                        @canany(['admin','user'])
                         <div class="buy_btn">
-                            <a href=#>購入に進む</a>
+                            <a href="#">購入に進む</a>
                         </div>
+                        @endcanany
+
+                        @guest
+                        <div class="buy_btn">
+                            <a href="#" onclick="alert('購入するにはログインが必要です。')">購入に進む</a>
+                        </div>
+                        @endguest
                     </div>                 
                 </div>
             </div>

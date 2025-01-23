@@ -9,7 +9,7 @@ use App\Models\Category;
 
 class CategoryController extends Controller
 {
-    public function category($id)
+    public function categoryView($id)
     {
         $categories = Category::where('id', $id)->first('category')->toArray();
         $products = Product::where('category_id', $id)->get()->toArray();

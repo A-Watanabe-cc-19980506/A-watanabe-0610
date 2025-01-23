@@ -10,7 +10,7 @@ use App\Models\Category;
 use Auth;
 
 
-class TopController extends Controller
+class TopDetailController extends Controller
 {
     public function topView()
     {

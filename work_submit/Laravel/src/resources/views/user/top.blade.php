@@ -65,10 +65,8 @@
                         @foreach($products as $product)
                             <div class="product_id">
                                 <a href="{{ route('product.detail' , $product['id']) }}" class="product_link">
-                                    <div class="product_main">
-                                        <div class="product_box">
-                                            <img src="{{ asset($product['image_path']) }}" class="product_img">
-                                        </div>
+                                    <div class="product_box">
+                                        <img src="{{ asset($product['image_path']) }}" class="product_img">
                                     </div>
                                     <div class="product_text">
                                         <span class="product_name">{{ $product['name'] }}</span>
@@ -91,10 +89,10 @@
                         @foreach($favorites as $favorite)
                             <div class="product_id">
                                 <a href="{{ route('product.detail' , $favorite['id']) }}" class="product_link">
-                                    <div class="product_box">
-                                        <img src="{{ asset($favorite['image_path']) }}" class="product_img">
+                                    <div class="favorite_box">
+                                        <img src="{{ asset($favorite['image_path']) }}" class="favorite_img">
                                     </div>
-                                    <div class="product_text">
+                                    <div class="favorite_text">
                                         <span class="product_name">{{ $favorite['name'] }}</span>
                                         <span class="product_price">¥{{ number_format($favorite['taxed_price']) }}</span>
                                     </div>
@@ -116,12 +114,10 @@
                         @foreach($categories as $category)
                             <div class="product_id">
                                 <a href="{{ route('category' , $category['id']) }}" class="product_link">
-                                    <div class="product_main">
-                                        <div class="product_box">
-                                            <img src="{{ asset($category['category_img_path']) }}" class="product_img">
-                                        </div>
+                                    <div class="category_box">
+                                        <img src="{{ asset($category['category_img_path']) }}" class="category_img">
                                     </div>
-                                    <div class="product_text">
+                                    <div class="category_text">
                                         <span>{{ $category['category'] }}</span>
                                     </div>
                                 </a>
