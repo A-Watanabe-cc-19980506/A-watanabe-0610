@@ -46,6 +46,7 @@ a{
 /*ハンバーガーメニュー*/
 .nav-drawer{
   position: fixed;
+  z-index: 100;
 }
 .drawer-hidden{
   display: none;
@@ -54,9 +55,8 @@ a{
 .drawer-open {
   height: 30px;
   width: 20px;
-  display: block;
-  position: relative;
-  z-index: 20;
+  display: inline-block;
+  position: fixed;
   margin-top: 10px;
 }
 
@@ -66,7 +66,7 @@ a{
   display: block;
   height: 3px;
   width: 25px;
-  background-color: gray;
+  background-color: black;
   border-radius: 3px;
   position: absolute;
   content: '';
@@ -81,12 +81,30 @@ a{
 }
 
 .nav-content{
+  display: none;
   height: 10%;
   width: 100%;
   position: fixed;
+  left: 0;
   background-color: white;
-  z-index: 10;
+  z-index: 101;
+}
+@keyframes fadeInLeft{
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
 
+@keyframes fadeOutLeft{
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 .nav-list{
@@ -96,6 +114,18 @@ a{
 .nav-item{
   font-size: small;
 }
+
+.drawer-shadow{
+  display: none;
+  height: 100%;
+  width: 100%;
+  position: fixed;
+  background-color: #000;
+  z-index: 99;
+  left: 0;
+  opacity: 50%;
+}
+
 /*↓果物のある生活を*/
 
 .main-img-area{
@@ -106,7 +136,7 @@ a{
   height: 40vw;
   width: 100%;
   position: relative;
-  filter: opacity(0.8);
+  opacity: 0.8;
 }
 
 .main-img-content{
