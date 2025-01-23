@@ -20,7 +20,7 @@ unset($_SESSION['error']); // エラーメッセージを削除
     <div class="thanks">
         <p class="font_change confirm_thanks">お問い合わせいただき、誠にありがとうございました。</p>
     </div>
-    <a href="/php/contact.php">トップへ戻る</a>
+    <a href="/contactform/contact.php">トップへ戻る</a>
 </body>
 
 </html>

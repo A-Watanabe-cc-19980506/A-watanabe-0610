@@ -68,7 +68,7 @@ $error_gender = $_SESSION['error']['gender'];
 
 <body>
     <table class="fruits_contact_table confirm_table">
-        <form method="get" action="/php/thanks.php">
+        <form method="get" action="/contactform/thanks.php">
             <tbody>
                 <tr class="table_tr">
                     <th class="font_change table_th confirm_th">

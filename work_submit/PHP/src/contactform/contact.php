@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/PHPproject.css">
-    <title>お問い合わせ-確認</title>
+    <title>株式会社LWF</title>
 </head>
 
 <body>
@@ -182,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
-        <form method="post" action="/php/confirm.php">
+        <form method="post" action="/contactform/confirm.php">
             <table class="fruits_contact_table">
                 <tbody>
                     <tr class="table_tr">
