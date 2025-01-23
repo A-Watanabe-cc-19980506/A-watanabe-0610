@@ -42,7 +42,7 @@ $list3 = array(2000,2010,2030,2040); -->
     echo $answer3 . '<br>';
     ?>
 
-    <p>while文</p>
+    <p>while文、foreach文</p>
     <?php
     $list1 = array(1, 91, 111, 201);
     $list2 = array(1, 100, 101, 301);
