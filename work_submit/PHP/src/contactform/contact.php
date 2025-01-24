@@ -226,10 +226,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             性別
                         </th>
                         <td class="table_td">
-                            <input type="radio" name="gender" value="男性"
-                                <?php echo ($form_gender === '男性') ? 'checked' : ''; ?> required>男性<br>
-                            <input type="radio" name="gender" value="女性"
-                                <?php echo ($form_gender === '女性') ? 'checked' : ''; ?>>女性<br>
+                            <label for="male">
+                                <input type="radio" name="gender" value="男性"
+                                    <?php echo ($form_gender === '男性') ? 'checked' : ''; ?> required id='male'>男性
+                            </label><br>
+                            <label for="female">
+                                <input type="radio" name="gender" value="女性"
+                                    <?php echo ($form_gender === '女性') ? 'checked' : ''; ?> id='female'>女性
+                            </label><br>
                             <?php if (empty($form_gender)): ?>
                                 <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
                             <?php endif; ?>

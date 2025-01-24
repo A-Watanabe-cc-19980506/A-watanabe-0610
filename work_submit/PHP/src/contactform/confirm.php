@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
 
-if (!empty($_SESSION['error']['name']) || (!empty($_SESSION['error']['inquiry'])) || !empty($_SESSION['error']['gender'])) {
+if (!empty($_SESSION['error'])) {
     header('Location: /contactform/contact.php');
     // TODO: 文字数バリデーション
 
