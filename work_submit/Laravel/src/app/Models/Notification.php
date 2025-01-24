@@ -25,6 +25,6 @@ class Notification extends Model
   
     protected function serializeDate($date)
     {
-        return $date->format('Y-m-d');
+        return $date->format('Y/m/d');
     }
 }

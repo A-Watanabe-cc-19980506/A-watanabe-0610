@@ -8,7 +8,7 @@
         @foreach($notifications as $notification)
         <div>
             <div>
-                <p>{{ $notification['start_at']->format('Y/m/d') }}
+                <p>{{ $notification['created_at']->format('Y/m/d') }}
                     <a href="{{ route('notification.detail', $notification['id']) }}">{{ $notification['title'] }}</a>
                 </p>
             </div>

@@ -6,7 +6,7 @@
     <body style="overflow-wrap: anywhere;">
         <h1>{{ $notifications['title'] }}</h1>
         <div>
-            <p>{{ $notifications['text'] }}</p>
+            <p style="white-space: pre;">{{ $notifications['text'] }}</p>
         </div>
         <a href="{{ route('notification') }}">お知らせ一覧へ戻る</a>
     </body>
