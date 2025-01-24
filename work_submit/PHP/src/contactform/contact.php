@@ -212,10 +212,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             $selected_age = $_SESSION['form_data']['age'] ?? '';
                             ?>
                             <select name="age" id="age" class="contact_input shorter">
-                                <?php foreach ($ageselected as $value => $label): ?>
+                                <?php foreach ($ageselected as $value ): ?>
                                     <option value="<?= htmlspecialchars($value); ?>"
-                                        <?= $value === $form_age ? 'selected' : ''; ?>>
-                                        <?= htmlspecialchars($label); ?>
+                                        <?= $value === $selected_age ? 'selected' : ''; ?>>
+                                        <?= htmlspecialchars($value); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -240,7 +240,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea id="inquiry" name="inquiry" class="contact_input taller"><?php echo htmlspecialchars($_POST['inquiry'], ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php echo htmlspecialchars($_POST['inquiry'], ENT_QUOTES, 'UTF-8'); ?></textarea><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
 
                         </td>
