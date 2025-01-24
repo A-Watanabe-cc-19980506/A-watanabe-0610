@@ -39,7 +39,7 @@ $data = [
 
 
   foreach ($data as $personal) {
-    echo '名前は' . $personal['name'] . 'です。年齢は' . $personal['age'] . 'です。<br>';
+    echo '名前は' . $personal['name'] . 'です。年齢は' . $personal['age'] . '歳です。<br>';
   }
 
   ?>
