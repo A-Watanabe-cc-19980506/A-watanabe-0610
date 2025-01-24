@@ -22,6 +22,7 @@ if (empty($_POST['name'])) {
 }
 
 // お問い合わせ内容の入力値をセッションに保存
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // inquiry のバリデーション
     if (empty($_POST['inquiry'])) {
@@ -34,8 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: /contactform/contact.php');
         exit;
     }
+    
 }
-
+$_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
 
 
 // TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
@@ -57,9 +59,8 @@ if (!empty($_SESSION['error'])) {
     // 問
     // 氏名が長すぎ：「氏名は30文字以内で入力しい合わせが長すぎ：「問い合わせは1,000文字以内で入力してください」
 
-
-
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="ja">
