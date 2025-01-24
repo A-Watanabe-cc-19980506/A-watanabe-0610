@@ -60,14 +60,6 @@ if (!empty($_SESSION['error']['name']) || (!empty($_SESSION['error']['inquiry'])
 
 
 }
-
-$form_name = $_SESSION['form_data']['name'];
-$form_inquiry = $_SESSION['form_data']['inquiry'];
-$form_gender = $_SESSION['form_data']['gender'];
-$selected_age = $_SESSION['form_data']['age'];
-$error_name = $_SESSION['error']['name'];
-$error_inquiry = $_SESSION['error']['inquiry'];
-$error_gender = $_SESSION['error']['gender'];
 ?>
 <!DOCTYPE html>
 <html lang="ja">
