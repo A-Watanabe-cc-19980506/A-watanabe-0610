@@ -64,7 +64,7 @@
                 </div>
                 <div class="div_label">
                     <label class="input_label" for="password"><b>パスワード</b></label>
-                    <input class="input_w100" type="password" name="password" required>
+                    <input class="input_w100" type="password" name="password" required maxlength="50" minlength="7">
                     @if($errors->has('password'))
                             @foreach($errors->get('password') as $message)
                             <div class="error_msg"><span>{{$message}}</span></div>
