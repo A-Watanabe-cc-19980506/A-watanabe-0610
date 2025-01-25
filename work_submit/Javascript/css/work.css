@@ -437,7 +437,6 @@ a::active{
         justify-content: center;
     }
     #button_hamburger:checked ~ #close_hamburger{
-    
         display: block;
         opacity: .5;
     }

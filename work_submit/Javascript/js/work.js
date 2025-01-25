@@ -37,3 +37,17 @@ buttonStrawberry.addEventListener(('click'),function(){
     fruitStrawberry.classList.remove("hidden");
 });
 
+//メニュー選択したら自動で仕舞われるやつ
+const clickMenu1 = document.querySelector('.list_anchor1');
+const clickMenu2 = document.querySelector('.list_anchor2');
+const clickMenu3 = document.querySelector('.list_anchor3');
+
+clickMenu1.addEventListener(('click'),function(){
+    document.getElementById("button_hamburger").checked = false;
+});
+clickMenu2.addEventListener(('click'),function(){
+    document.getElementById("button_hamburger").checked = false;
+});
+clickMenu3.addEventListener(('click'),function(){
+    document.getElementById("button_hamburger").checked = false;
+});
