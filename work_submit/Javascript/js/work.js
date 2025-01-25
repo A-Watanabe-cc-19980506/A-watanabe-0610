@@ -26,7 +26,7 @@ buttonOrange.addEventListener(('click'),function(){
     fruitGrape.classList.add("hidden");
     fruitStrawberry.classList.add("hidden");
 });
-buttonOrange.addEventListener(('click'),function(){ 
+buttonGrape.addEventListener(('click'),function(){ 
     fruitOrange.classList.add("hidden");
     fruitGrape.classList.remove("hidden");
     fruitStrawberry.classList.add("hidden");
