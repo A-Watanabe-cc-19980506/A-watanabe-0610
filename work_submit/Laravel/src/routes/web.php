@@ -42,7 +42,7 @@ Route::get('/notification/detail/{id}', 'user\NotificationController@detailView'
 Route::middleware(['AdminMiddleware'])->group(function(){
   Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
-    Route::get('/', 'admin\AdminController@index')->name('index');
+    Route::get('/', 'admin\AdminController@indexView')->name('index');
     // 商品登録
     Route::get('/product/add', 'admin\ProductController@addView')->name('product.add');
     Route::post('/product/add', 'admin\ProductController@add')->name('product.add');
@@ -56,7 +56,7 @@ Route::middleware(['AdminMiddleware'])->group(function(){
     Route::get('/notification/add', 'admin\NotificationController@addView')->name('notification.add');
     Route::post('/notification/add', 'admin\NotificationController@add')->name('notification.add');
     // お知らせ一覧
-    Route::get('/notification/list', 'admin\NotificationController@listView')->name('notification.list');
+    Route::get('/notification/list', 'admin\NotificationController@list')->name('notification.list');
     Route::get('/notification/delete/{id}', 'admin\NotificationController@listDelete')->name('notification.delete');
     // お知らせ詳細
     Route::get('/notification/detail/{id}', 'admin\NotificationController@detailView')->name('notification.detail');

@@ -1,6 +1,6 @@
 <html>
     <head>
-        <title>{{ $products['name'] }}</title>
+        <title>{{ $product['name'] }}</title>
         <link rel="stylesheet" href="{{ asset('css/user/detail.css') }}">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=favorite" />
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
@@ -55,18 +55,18 @@
             <div class="container">
                 <div class="product_div">
                     <div class="product_img">
-                        <img src="{{ asset($products['image_path']) }}" class="img">
+                        <img src="{{ asset($product['image_path']) }}" class="img">
                     </div>
                     <div class="product_text">
-                        <p class="product_name">{{ $products['name'] }}</p>
-                        <input type="hidden" class="product_id" data-product_id="{{ $products['id'] }}">
+                        <p class="product_name">{{ $product['name'] }}</p>
+                        <input type="hidden" class="product_id" data-product_id="{{ $product['id'] }}">
                         @if(is_null($favorite))
                         <span class="material-symbols-outlined">favorite</span>
                         @else
                         <span class="material-symbols-outlined favorited">favorite</span>
                         @endif
                         <p>
-                            <span class="product_price">¥{{ number_format($products['taxed_price']) }}</span>
+                            <span class="product_price">¥{{ number_format($product['taxed_price']) }}</span>
                             <span>(税込)</span>
                         </p>
                         <div class="attention">

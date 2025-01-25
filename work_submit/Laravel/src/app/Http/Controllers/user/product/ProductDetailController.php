@@ -12,11 +12,11 @@ class ProductDetailController extends Controller
 {
     public function detailView($id)
     {
-        $products = Product::find($id);
+        $product = Product::find($id);
         $user_id = Auth::check() ? Auth::user()->id : null;
 
         $favorite = Favorite::where('user_id', $user_id)->where('product_id', $id)->first();
 
-        return view('user.product.detail', compact('products', 'favorite'));
+        return view('user.product.detail', compact('product', 'favorite'));
     }
 }

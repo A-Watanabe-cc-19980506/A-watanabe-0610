@@ -22,9 +22,4 @@ class Notification extends Model
         'start_at' => 'date',
         'end_at' => 'date',
     ];
-  
-    protected function serializeDate($date)
-    {
-        return $date->format('Y/m/d');
-    }
 }

@@ -9,7 +9,7 @@ use App\Models\Notification;
 
 class NotificationController extends Controller
 {
-    public function addview()
+    public function addView()
     {
         return view('admin.notification.add');
     }
@@ -26,13 +26,13 @@ class NotificationController extends Controller
         return redirect()->route('admin.notification.list');
     }
 
-    public function listView()
+    public function list()
     {
-        $notifications = Notification::all()->toArray();
+        $notifications = Notification::all();
         return view('admin.notification.list', compact('notifications'));
     }
 
-    public function listDelete($id)
+    public function delete($id)
     {
         Notification::find($id)->delete();
         return redirect()->route('admin.notification.list');
@@ -40,8 +40,8 @@ class NotificationController extends Controller
 
     public function detailView($id)
     {
-        $notifications = Notification::find($id)->toArray();
-        return view('admin.notification.detail', compact('notifications'));
+        $notification = Notification::find($id);
+        return view('admin.notification.detail', compact('notification'));
     }
 
     public function update(RegistNotificationRequest $request, $id)

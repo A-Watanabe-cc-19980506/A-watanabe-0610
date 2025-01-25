@@ -48,8 +48,8 @@ class ProductController extends Controller
 
     public function detailView($id)
     {
-        $products = Product::find($id)->toArray();
-        return view('admin.product.detail', compact('products'));
+        $product = Product::find($id)->toArray();
+        return view('admin.product.detail', compact('product'));
     }
 
     public function update(RegistUpdateRequest $request, $id)

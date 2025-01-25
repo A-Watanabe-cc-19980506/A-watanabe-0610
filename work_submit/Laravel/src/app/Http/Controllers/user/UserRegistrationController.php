@@ -24,7 +24,8 @@ class UserRegistrationController extends Controller
             'last_name_kanji' => $_POST['last_name_kanji'],
             'first_name_kanji' => $_POST['first_name_kanji'],
             'email' => $_POST['email'],
-            'password' => $_POST['password']]);
+            'password' => $_POST['password'],
+        ]);
         return view('user.registration.confirm');
     }
 
@@ -36,8 +37,7 @@ class UserRegistrationController extends Controller
         }
 
         $user_data = $request->session()->all();
-        DB::table('users')->insert
-        ([
+        DB::table('users')->insert([
             'last_name_kana' => $user_data['last_name_kana'],
             'first_name_kana' => $user_data['first_name_kana'],
             'last_name_kanji' => $user_data['last_name_kanji'],

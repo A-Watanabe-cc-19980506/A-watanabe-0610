@@ -9,7 +9,6 @@ use App\Models\Favorite;
 use App\Models\Category;
 use Auth;
 
-
 class TopDetailController extends Controller
 {
     public function topView()
@@ -20,13 +19,11 @@ class TopDetailController extends Controller
 
         if(isset($user))
         {
-        $favorites = $user->favorited_product()->get()->toArray();
-        return view('user.top', compact('products','favorites','categories'));
-        }
-        else
-        {
+            $favorites = $user->favorited_product()->get()->toArray();
+            return view('user.top', compact('products','favorites','categories'));
+        }else{
             return view('user.top', compact('products','categories'));
         }  
     }
-}      
+};     
 

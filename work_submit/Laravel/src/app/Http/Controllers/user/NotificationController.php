@@ -20,8 +20,8 @@ class NotificationController extends Controller
 
     public function detailView($id)
     {
-        $notifications = Notification::find($id);
+        $notification = Notification::find($id);
 
-        return view('user.notification.detail', compact('notifications'));
+        return view('user.notification.detail', compact('notification'));
     }
 }
