@@ -14,7 +14,7 @@ class ProductController extends Controller
 {
     public function addView()
     {
-        $categories = Category::all()->toArray();
+        $categories = Category::all();
         return view('admin.product.add', compact('categories'));
     }
     
@@ -36,7 +36,7 @@ class ProductController extends Controller
 
     public function listView()
     {
-        $products = Product::all()->toArray();
+        $products = Product::all();
         return view('admin.product.list', compact('products'));
     }
 
@@ -48,7 +48,7 @@ class ProductController extends Controller
 
     public function detailView($id)
     {
-        $product = Product::find($id)->toArray();
+        $product = Product::find($id);
         return view('admin.product.detail', compact('product'));
     }
 

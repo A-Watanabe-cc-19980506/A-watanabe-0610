@@ -13,8 +13,8 @@ class TopDetailController extends Controller
 {
     public function topView()
     {
-        $products = Product::all()->toArray();
-        $categories = Category::all()->toArray();
+        $products = Product::all();
+        $categories = Category::all();
         $user = Auth::user();
 
         if(isset($user))
