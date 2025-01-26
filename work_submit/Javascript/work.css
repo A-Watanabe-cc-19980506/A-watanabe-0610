@@ -6,13 +6,12 @@ body{
 #header {
   position: fixed;
   z-index: 100;
-  height: 80px;
+  height: 75px;
   width: 100vw;
   background-color: #EFF8FF;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 10px 0 3px;
 }
 
 @media screen and (max-width: 400px) {
@@ -31,24 +30,29 @@ ul{
   display: flex;
   justify-content: space-around;
   list-style: none;
-  margin-right: 30px;
+  margin-top: 20px;
+  margin-right: 20px;
 }
 
 li{
-  margin: 0 15;
-  font-size: 1vw;
+  margin: 0 15px;
+  font-size: 1.1vw;
 }
 
 a{
   text-decoration: none;
   color: #000;
 }
+
+.nav-drawer,.nav-content{
+  display: none;
+}
 /*ハンバーガーメニュー*/
 @media screen and (max-width: 400px){
-
   .nav-drawer{
+    display: block;
     position: fixed;
-    z-index: 100;
+    z-index: 1000;
   }
   .drawer-hidden{
     display: none;
@@ -83,13 +87,12 @@ a{
   }
 
   .nav-content{
-    display: none;
     height: 10%;
     width: 100%;
     position: fixed;
     left: 0;
     background-color: white;
-    z-index: 101;
+    z-index: 1001;
   }
   @keyframes fadeInLeft{
     from {
@@ -110,11 +113,16 @@ a{
   }
 
   .nav-list{
+    height: 100%;
     display: flex;
     justify-content: space-around;
+    margin: 23px 50px;
+    padding: 0;
   }
+  
   .nav-item{
-    font-size: small;
+    font-size: 12px;
+    margin: 0;
   }
 
   .drawer-shadow{
@@ -129,23 +137,20 @@ a{
   }
 }
 /*↓果物のある生活を*/
-
-.jumped-title{
-  padding-top: 90px;
-  margin-top: 0;
-}
-
 .main-img-area{
+  display: inline-block;
   background-image: url(img/main.jpg);
   background-size: auto;
   background-repeat: no-repeat;
   background-position: center;
+  top: 0;
+  bottom: 0;
   height: 40vw;
   width: 100%;
   position: relative;
   opacity: 0.8;
 }
-@media screen and (max-width: 400px) {
+@media screen and (max-width: 1024px) {
   .main-img-area {
     background-size: 100%;
   }
@@ -157,7 +162,7 @@ a{
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;
-  font-size: 5vw;
+  font-size: 6vw;
   font-weight: bold;
 }
 
@@ -177,10 +182,16 @@ a{
 
 /*↓果物のある生活*/
 
+.jumped-title-merit{
+  padding-top: 110px;
+  margin-top: -160px;
+}
+
 .merit-area{
   display: flex;
   align-items: center;
   flex-direction: column;
+  margin: 50px 80px ;
 }
 
 
@@ -189,23 +200,24 @@ a{
   justify-content: space-between;
   width: 100%;
   margin: 0 auto;
+  padding-top: 80px;
 }
 
 .frame {
-  border: solid 4px lightgray ;
+  border: solid 3px #C0C0C0 ;
   text-align: center;
-  border-radius: 30px;
+  border-radius: 35px;
   width: calc(100% / 3);
-  margin: 0 20;
+  margin: 0 25px;
   }
 
   @media screen and (max-width: 1024px) {
     .three-points{ 
-      width: 85%;
       display: block;
+      padding-top: 30px;
     }
     .frame {
-      width: 85%;
+      width: 100%;
       margin: 0 auto;
     }
     .beauty{
@@ -214,6 +226,11 @@ a{
     }
   }
 
+  @media screen and (max-width: 400px){
+    .merit-area{
+      margin: 50px 30px;
+    }
+  }
 .three-circle{
   border-radius: 50%;
   height: 100px;
@@ -234,7 +251,7 @@ a{
   background-color: #D5E9D7;
 }
 .three-icon{
-  font-size: larger;
+  font-size: x-large;
   font-weight: bold;
   line-height: 100px;
   margin: 20px 0;
@@ -299,15 +316,21 @@ a{
 /*
 果物紹介
 */
+.jumped-title-fruit{
+  padding-top: 110px;
+  margin-top: -80px;
+}
 
 .fruit-area{
-  height: 80vh;
+  height: 40vw;
   width: 90%;
+  margin: 0 auto;
   position: relative;
 }
 
 .fruit{
   display: flex;
+  height: 75vh;
   width: 100%;
   position: absolute;
   z-index: 0;
@@ -327,31 +350,40 @@ a{
 
 .fruit-img{
   width: 100%;
-  height: 80Vh;
+  height: 75Vh;
   object-fit: cover;
 }
 
 .fruit-content{
   width: 50%;
-  padding: 0 20px;
 }
 
 .fruit-name{
-  display: flex;
-  justify-content: center;
-  font-size: 30px;
+  text-align: center;
+  font-size: 2.6vw;
   color: white;
-}
-
-.fruit-paragraph{
-  font-size: 1.2vw;
-  color: white;
+  margin-top: 20px;
+  margin-bottom: 0;
 }
 
 .sub-title{
-  font-size: 1.5vw;
+  font-size: 1.6vw;
   font-weight: bold;
   color: white;
+  margin: 0 20px 16px 20px;
+}
+
+.sub-title-choice{
+  font-size: 1.6vw;
+  font-weight: bold;
+  color: white;
+  margin: 26px 20px 16px 20px;
+}
+
+.fruit-paragraph{
+  font-size: 1.3vw;
+  color: white;
+  margin: 10px 20px;
 }
 
 .orange-content{
@@ -367,23 +399,42 @@ a{
 }
 
 @media screen and (max-width: 400px){
+  .fruit-img{
+    height:  75vh;
+    object-position: top;
+  }
+
+  .fruit-name{
+    width: 100%;
+    font-size: 8vw;
+    text-align: center;
+  }
+
   .fruit-img-area{
     width: 100%;
     position: relative;
   }
+
   .fruit-content{
     position: absolute;
-    width: 90%;
+    width: 100%;
     background-color: transparent;
     margin: auto;
     text-shadow: #000 1px 1px 3px;
   }
+
   .sub-title{
     font-size: 5vw;
+    margin: 0 20px 15px 20px;
   }
+  .sub-title-choice{
+    font-size: 5vw;
+    margin: 15px 20px;
+  }
+
   .fruit-paragraph{
     font-size: 4vw;
-    margin: 0;
+    margin: 0 20px;
   }
 }
 
@@ -391,9 +442,10 @@ a{
   display: flex;
   justify-content: center;
 }
+
 .fruit-btn{
-  height: 80px;
-  width: 80px;
+  height: 100px;
+  width: 90px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -422,13 +474,27 @@ a{
   background-color: #DC143C;
 }
 
+@media screen and (max-width: 400px){
+  .fruit-btn-area{
+    margin-top: 300px;
+  }
+  .fruit-btn{
+    width: 65px;
+
+  }
+}
+
 /*果物紹介*/
 
 /*↓お問い合わせ*/
+.jumped-title-form{
+  padding-top: 120px;
+  margin-top: -60px;
+}
+
 h2{
   text-align: center;
 }
-
 
 .form-area{
   height: 80px;
@@ -436,50 +502,69 @@ h2{
   display: flex;
   justify-content: center;
   border-collapse: collapse;
-  border: 1px solid lightgray;
+  border: 1px solid silver;
   margin: 0 auto -1 auto;
 }
 
 .form-name{
   width: 30%;
   background-color: #D5E9D7;
-  padding: 10 8;
+  padding: 10px;
   font-weight: bold;
-  border-right: 1px solid lightgray;
+  border-right: 1px solid #C0C0C0;
+}
+
+.example-name{
+  font-size: 8px;
+  font-family: sans-serif;
 }
 
 .input-area{
   width: 70%;
-  padding: 10 8;
+  padding: 10px;
 }
 
 .input-name, .input-age, .input-textarea{
   height: auto;
   width: 100%;
-  padding: 5 2;
-  border: 1px solid lightgray;
+  padding: 5px 0;
+  border: 1px solid #C0C0C0;
 }
 
-.example-name{
-  font-size: 10px;
+.input-name{
+  height: 30px;
+}
+
+.input-gender{
+  font-family: sans-serif;
 }
 
 .input-textarea{
   height: 100%;
   width: 100%;
-
+  resize: none;
 }
 
 .form-submit-area{
+  width: 90%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  margin: 0 auto;
+}
+.form-submit-content{
+  margin: 30px 0;
+  text-align: center;
+}
+
+.form-submit{
+  border: 1px solid #C0C0C0;
 }
 /*↑お問い合わせ*/
 
 footer{
   text-align: center;
-  border-top: 1px solid lightgray;
-  padding: 10px;
+  border-top: 1px solid #C0C0C0;
+  padding: 15px 0 10px 0;
 }
