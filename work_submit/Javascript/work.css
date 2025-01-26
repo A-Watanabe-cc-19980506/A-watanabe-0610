@@ -225,12 +225,15 @@ a{
   }
 
   @media screen and (max-width: 1024px) {
+    .merit-area{
+      margin: 50px 0;
+    }
     .three-points{ 
       display: block;
       padding-top: 30px;
     }
     .frame {
-      width: 100%;
+      width: 85%;
       margin: 0 auto;
     }
     .beauty{
