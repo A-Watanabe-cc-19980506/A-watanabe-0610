@@ -38,33 +38,26 @@ strawberryBtn.addEventListener("click", () => {
 });
 
 const openDrawer = document.getElementById("open-drawer");
-const navContent = document.querySelector(".nav-content");
-const drawerShadow = document.querySelector(".drawer-shadow");
+const navContent = document.getElementById("nav-content");
+const drawerShadow = document.getElementById("drawer-shadow");
 const navJumps = document.querySelectorAll(".nav-jump");
 
 openDrawer.addEventListener("click", () => {
-  navContent.style.display = "block";
-  navContent.style.animation = "fadeInLeft 0.3s";
-  drawerShadow.style.display = "block";
+  navContent.classList.add("nav-content-fade-in")
+  navContent.classList.remove("nav-content-fade-out")
+  drawerShadow.classList.add("drawer-shadow")
 });
 
 drawerShadow.addEventListener("click", () => {
-  drawerShadow.style.display = "none";
-});
-
-drawerShadow.addEventListener("click", () => {
-  navContent.style.animation = "fadeOutLeft 0.5s";
-    setTimeout(() => {
-    navContent.style.display = "none";
-  }, 500);
+  drawerShadow.classList.remove("drawer-shadow")
+  navContent.classList.remove("nav-content-fade-in")
+  navContent.classList.add("nav-content-fade-out")
 });
 
 navJumps.forEach((navJump) => {
   navJump.addEventListener("click", () => {
-    drawerShadow.style.display = "none";
-    navContent.style.animation = "fadeOutLeft 0.5s";
-      setTimeout(() => {
-      navContent.style.display = "none";
-    }, 500);
+    drawerShadow.classList.remove("drawer-shadow")
+    navContent.classList.remove("nav-content-fade-in")
+    navContent.classList.add("nav-content-fade-out")
   });
 });

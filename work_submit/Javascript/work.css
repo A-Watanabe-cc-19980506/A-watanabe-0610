@@ -47,6 +47,9 @@ a{
 .nav-drawer,.nav-content{
   display: none;
 }
+.nav-content-hidden{
+  display: none;
+}
 /*ハンバーガーメニュー*/
 @media screen and (max-width: 400px){
   .nav-drawer{
@@ -86,6 +89,7 @@ a{
     top: 16px;
   }
 
+
   .nav-content{
     height: 10%;
     width: 100%;
@@ -93,6 +97,11 @@ a{
     left: 0;
     background-color: white;
     z-index: 1001;
+    display: block;
+    transform: translateX(-100%);
+  }
+  .nav-content-fade-in{
+    animation: fadeInLeft 0.3s forwards;
   }
   @keyframes fadeInLeft{
     from {
@@ -103,6 +112,9 @@ a{
     }
   }
 
+  .nav-content-fade-out{
+    animation: fadeOutLeft 0.3s forwards;
+  }
   @keyframes fadeOutLeft{
     from {
       transform: translateX(0);
@@ -126,7 +138,7 @@ a{
   }
 
   .drawer-shadow{
-    display: none;
+    display: block;
     height: 100%;
     width: 100%;
     position: fixed;
@@ -136,6 +148,7 @@ a{
     opacity: 50%;
   }
 }
+
 /*↓果物のある生活を*/
 .main-img-area{
   display: inline-block;
@@ -322,7 +335,7 @@ a{
 }
 
 .fruit-area{
-  height: 40vw;
+  height: 560px;
   width: 90%;
   margin: 0 auto;
   position: relative;
@@ -399,6 +412,9 @@ a{
 }
 
 @media screen and (max-width: 400px){
+  .fruit-area{
+    height: 450px;
+  }
   .fruit-img{
     height:  75vh;
     object-position: top;
@@ -441,6 +457,7 @@ a{
 .fruit-btn-area{
   display: flex;
   justify-content: center;
+  margin-top: 0;
 }
 
 .fruit-btn{
@@ -475,9 +492,7 @@ a{
 }
 
 @media screen and (max-width: 400px){
-  .fruit-btn-area{
-    margin-top: 300px;
-  }
+
   .fruit-btn{
     width: 65px;
 
