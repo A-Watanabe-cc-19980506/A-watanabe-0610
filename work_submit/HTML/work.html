@@ -32,7 +32,7 @@
 <ul id="language-list">
   <li>HTML</li>
   <li>CSS</li>
-  <li>JavaScript</li>
+  <li>Javascript</li>
 </ul>
 <form id="registration-form">
   <div class="form-group">
@@ -47,8 +47,8 @@
       <label for="female">女性
         <input type="radio" id="female" name="gender" value="女性">
       </label>
-    </div>
-    <form>
+   </div>  
+  <div class="form-group">
       <label for="age">年齢:</label>
       <select id="age" name="age">
         <option value="under20">20歳未満</option>
@@ -58,10 +58,10 @@
         <option value="over20">50歳～59歳</option>
         <option value="over20">60歳以上</option>
       </select>
-    </form>
-    <label for="goal">抱負：</label>
+    </div>  
+    <div class="form-group">
+  <label for="goal">抱負：</label>
     <textarea id="goal" name="goal" rows="2" required></textarea><br><br>
-    </style>
     <div class="form-buttons">
     <input type="submit" value="送信">
     <style>.form-buttons {
@@ -71,23 +71,23 @@
       gap: 0px; /* 要素間の隙間 */
     }
     </style>
-
+   </div>
+   <div class="form-group">
     <a href="#" class="to-top">トップへ戻る</a>
-  </div>
     <style>.form-buttons {
       display: flex;
       flex-direction: column; /* 要素を縦並びに配置 */
       align-items: flex-start; /* 左揃え */
       gap: 10px; /* 要素間の隙間 */
     }
-
         .back-to-top {
             color:navy;
             text-decoration: underline;
             cursor: pointer;
         }
     </style>
-
+   </div>
+</form>
 </html>
  
 
