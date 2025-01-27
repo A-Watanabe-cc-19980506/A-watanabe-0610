@@ -189,7 +189,7 @@ $ageselected = [
 
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
-        <form method="post" action="/contactform/confirm.php" novalidate>
+        <form method="post" action="/contactform/confirm.php">
             <table class="fruits_contact_table">
                 <tbody>
                     <tr class="table_tr">
