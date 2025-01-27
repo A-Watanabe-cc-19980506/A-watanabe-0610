@@ -182,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
-        <form method="post" action="/contactform/confirm.php">
+        <form method="post" action="/contactform/confirm.php" novalidate>
             <table class="fruits_contact_table">
                 <tbody>
                     <tr class="table_tr">
@@ -243,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required ><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
 
                         </td>

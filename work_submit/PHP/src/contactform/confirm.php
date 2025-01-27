@@ -5,13 +5,33 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$_SESSION['form_data']['gender'] = $_POST['gender'];
-// 単一選択が未選択の場合のエラーメッセージ
+
+$allowed_genders = ['男性', '女性'];
 if (empty($_POST['gender'])) {
     $_SESSION['error']['gender'] = "この項目は必須です。";
+} elseif (!in_array($_POST['gender'], $allowed_genders, true)) {
+    $_SESSION['error']['gender'] = "値が不正です。";
 }
 
 $_SESSION['form_data']['age'] = $_POST['age'];
+
+$allowed_ages = [
+    "20歳未満",
+    "20～29歳",
+    "30～39歳",
+    "40～49歳",
+    "50～59歳",
+    "60～69歳",
+    "70歳以上",
+];
+
+// 不正な値を検出する条件
+if (empty($_POST['age'])) {
+    $_SESSION['error']['age'] = "この項目は必須です。";
+} elseif (!in_array($_POST['age'], $allowed_ages, true)) {
+    $_SESSION['error']['age'] = "値が不正です。";
+} 
+
 
 $_SESSION['form_data']['name'] = $_POST['name'];
 if (empty($_POST['name'])) {
@@ -21,14 +41,15 @@ if (empty($_POST['name'])) {
     $_SESSION['error']['name'] = "30文字以内で入力してください。";
 }
 
+
+
 // お問い合わせ内容の入力値をセッションに保存
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     // inquiry のバリデーション
     if (empty($_POST['inquiry'])) {
         $_SESSION['error']['inquiry'] = "この項目は必須です。";
         header('Location: /contactform/contact.php');
-        exit;
     } elseif (mb_strlen($_POST['inquiry']) > 1000) {
         // 最大文字数エラー
         $_SESSION['error']['inquiry'] = "1000文字以内で入力してください。";
@@ -36,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     
-}
+
 $_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
 
 
