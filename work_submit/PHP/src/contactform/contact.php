@@ -18,11 +18,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 }
 
 
-// TODO: 確認画面から「戻る」ボタン押下で戻ってきた場合、フォームの入力値を表示する
+$ageselected = [
+    "20歳未満",
+    "20～29歳",
+    "30～39歳",
+    "40～49歳",
+    "50～59歳",
+    "60～69歳",
+    "70歳以上",
+];
 
 ?>
-
-
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -182,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
-        <form method="post" action="/contactform/confirm.php">
+        <form method="post" action="/contactform/confirm.php" novalidate>
             <table class="fruits_contact_table">
                 <tbody>
                     <tr class="table_tr">
@@ -199,17 +205,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             ご年齢
                         </th>
                         <td class="table_td">
-                            <?php
-                            $ageselected = [
-                                "20歳未満",
-                                "20～29歳",
-                                "30～39歳",
-                                "40～49歳",
-                                "50～59歳",
-                                "60～69歳",
-                                "70歳以上",
-                            ];
-                            ?>
                             <select name="age" id="age" class="contact_input shorter">
                                 <?php foreach ($ageselected as $value): ?>
                                     <option value="<?= htmlspecialchars($value); ?>"
