@@ -6,6 +6,7 @@ $form_name = $_SESSION['form_data']['name'];
 $form_inquiry = $_SESSION['form_data']['inquiry'];
 $form_gender = $_SESSION['form_data']['gender'];
 $form_age = $_SESSION['form_data']['age'];
+$error_age = $_SESSION['error']['age'];
 $error_name = $_SESSION['error']['name'];
 $error_inquiry = $_SESSION['error']['inquiry'];
 $error_gender = $_SESSION['error']['gender'];
@@ -212,7 +213,8 @@ $ageselected = [
                                         <?= htmlspecialchars($value); ?>
                                     </option>
                                 <?php endforeach; ?>
-                            </select>
+                            </select><br>
+                        <small class="error" style="color: red;"><?= htmlspecialchars($error_age, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -228,9 +230,7 @@ $ageselected = [
                                 <input type="radio" name="gender" value="女性"
                                     <?php echo ($form_gender === '女性') ? 'checked' : ''; ?> id='female'>女性
                             </label><br>
-                            <?php if (empty($form_gender)): ?>
                                 <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
-                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr class="table_tr">
