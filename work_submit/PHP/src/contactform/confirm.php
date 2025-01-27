@@ -49,11 +49,11 @@ if (empty($_POST['name'])) {
 // inquiry のバリデーション
 if (empty($_POST['inquiry'])) {
     $_SESSION['error']['inquiry'] = "この項目は必須です。";
-    header('Location: /contactform/contact.php');
+    header('Location: /contactform/contact.php#inquiry');
 } elseif (mb_strlen($_POST['inquiry']) > 1000) {
     // 最大文字数エラー
     $_SESSION['error']['inquiry'] = "1000文字以内で入力してください。";
-    header('Location: /contactform/contact.php');
+    header('Location: /contactform/contact.php#inquiry');
     exit;
 }
 
@@ -64,7 +64,7 @@ $_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
 // TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
 
 if (!empty($_SESSION['error'])) {
-    header('Location: /contactform/contact.php');
+    header('Location: /contactform/contact.php#inquiry');
 }
 
 ?>
