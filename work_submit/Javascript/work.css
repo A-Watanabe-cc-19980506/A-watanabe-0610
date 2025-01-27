@@ -128,7 +128,7 @@ a{
     height: 100%;
     display: flex;
     justify-content: space-around;
-    margin: 23px 50px;
+    margin: 22px 50px;
     padding: 0;
   }
   
@@ -191,6 +191,12 @@ a{
     }
   }
 
+  @media screen and (max-width: 1024px) {
+    .main-img-content{
+      font-size: 5.5vw;
+    }
+  }
+
 /*↑果物のある生活を*/
 
 /*↓果物のある生活*/
@@ -219,7 +225,7 @@ a{
 .frame {
   border: solid 3px #C0C0C0 ;
   text-align: center;
-  border-radius: 35px;
+  border-radius: 8%;
   width: calc(100% / 3);
   margin: 0 25px;
   }
@@ -244,7 +250,7 @@ a{
 
   @media screen and (max-width: 400px){
     .merit-area{
-      margin: 50px 30px;
+      margin: 68px 0;
     }
   }
 .three-circle{
@@ -419,7 +425,7 @@ a{
     height: 450px;
   }
   .fruit-img{
-    height:  75vh;
+    height:  450px;
     object-position: top;
   }
 
