@@ -30,7 +30,7 @@ if (empty($_POST['age'])) {
     $_SESSION['error']['age'] = "この項目は必須です。";
 } elseif (!in_array($_POST['age'], $allowed_ages, true)) {
     $_SESSION['error']['age'] = "値が不正です。";
-} 
+}
 
 
 $_SESSION['form_data']['name'] = $_POST['name'];
@@ -46,17 +46,17 @@ if (empty($_POST['name'])) {
 // お問い合わせ内容の入力値をセッションに保存
 
 
-    // inquiry のバリデーション
-    if (empty($_POST['inquiry'])) {
-        $_SESSION['error']['inquiry'] = "この項目は必須です。";
-        header('Location: /contactform/contact.php');
-    } elseif (mb_strlen($_POST['inquiry']) > 1000) {
-        // 最大文字数エラー
-        $_SESSION['error']['inquiry'] = "1000文字以内で入力してください。";
-        header('Location: /contactform/contact.php');
-        exit;
-    }
-    
+// inquiry のバリデーション
+if (empty($_POST['inquiry'])) {
+    $_SESSION['error']['inquiry'] = "この項目は必須です。";
+    header('Location: /contactform/contact.php');
+} elseif (mb_strlen($_POST['inquiry']) > 1000) {
+    // 最大文字数エラー
+    $_SESSION['error']['inquiry'] = "1000文字以内で入力してください。";
+    header('Location: /contactform/contact.php');
+    exit;
+}
+
 
 $_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
 
