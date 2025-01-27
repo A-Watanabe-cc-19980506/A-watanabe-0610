@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-
+$_SESSION['form_data']['gender'] = $_POST['gender'];
 $allowed_genders = ['男性', '女性'];
 if (empty($_POST['gender'])) {
     $_SESSION['error']['gender'] = "この項目は必須です。";
