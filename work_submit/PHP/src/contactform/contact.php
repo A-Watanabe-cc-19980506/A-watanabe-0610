@@ -190,7 +190,7 @@ $ageselected = [
                             お名前
                         </th>
                         <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?php htmlspecialchars($form_name, ENT_QUOTES, 'UTF-8'); ?>" required maxlength="30"><br>
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?php htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8'); ?>" required maxlength="30"><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
@@ -202,7 +202,7 @@ $ageselected = [
                             <select name="age" id="age" class="contact_input shorter">
                                 <?php foreach ($ageselected as $value): ?>
                                     <option value="<?= htmlspecialchars($value); ?>"
-                                        <?= $value === $form_age ? 'selected' : ''; ?>>
+                                        <?= $value === $ageselected ? 'selected' : ''; ?>>
                                         <?= htmlspecialchars($value); ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -231,7 +231,7 @@ $ageselected = [
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php htmlspecialchars($_POST['inquiry'], ENT_QUOTES, 'UTF-8'); ?></textarea><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
 
                         </td>
