@@ -6,12 +6,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// 必要なセッションデータがない場合も入力画面にリダイレクト
-if (empty($_SESSION['form_data'])) {
-    header('Location: /contactform/contact.php');
-    exit;
-}
-
 // セッションデータを削除
 unset($_SESSION['form_data']);
 unset($_SESSION['error']);
