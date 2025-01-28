@@ -5,7 +5,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$_SESSION['form_data']['gender'] = $_POST['gender'];
 $allowed_genders = ['男性', '女性'];
 if (empty($_POST['gender'])) {
     $_SESSION['error']['gender'] = "この項目は必須です。";
@@ -13,7 +12,6 @@ if (empty($_POST['gender'])) {
     $_SESSION['error']['gender'] = "値が不正です。";
 }
 
-$_SESSION['form_data']['age'] = $_POST['age'];
 
 $allowed_ages = [
     "20歳未満",
@@ -33,14 +31,12 @@ if (empty($_POST['age'])) {
 }
 
 // name のバリデーション
-$_SESSION['form_data']['name'] = $_POST['name'];
 if (empty($_POST['name'])) {
     $_SESSION['error']['name'] = "この項目は必須です。";
 } elseif (mb_strlen($_POST['name']) > 30) {
     // 最大文字数エラー
     $_SESSION['error']['name'] = "30文字以内で入力してください。";
 }
-
 
 
 
@@ -51,10 +47,6 @@ if (empty($_POST['inquiry'])) {
     // 最大文字数エラー
     $_SESSION['error']['inquiry'] = "1000文字以内で入力してください。";
 }
-
-
-$_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
-
 
 // エラーが出たら、リダイレクト
 if (!empty($_SESSION['error'])) {
