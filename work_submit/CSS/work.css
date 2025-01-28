@@ -38,7 +38,9 @@ li:hover{
 }
 .footer{
     width: 1000px;
+    height: 500px;
     background-color: gray;
+    position: relative;
     
 }
 .top-leftcircle{
@@ -47,15 +49,92 @@ li:hover{
     height: 100px;
     border-radius: 50px;
     background-color:#c0c0c0;
- 
+    position: absolute;
+  
 }
 .top-leftbox{
     display: inline-block;
     transform: rotate(45deg);
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
     background-color: #c0c0c0;
-    
+    position: absolute;
+    left:100px;
     
 }
+.top-rightcircle{
+    display: block;
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background-color:#c0c0c0;
+    position: absolute;
+    right: 0px;
+    top:0px;
 
+
+}
+.top-rightbox{
+    display: block;
+    transform: rotate(45deg);
+    width: 80px;
+    height: 80px;
+    background-color: #c0c0c0;
+    position: absolute;
+    right: 0px;
+    top: 100px;
+
+}
+.bottom-leftbox{
+    display: block;
+    transform: rotate(45deg);
+    width: 80px;
+    height: 80px;
+    background-color: #c0c0c0;
+    position: absolute;
+    left:0px;
+    bottom: 100px;
+
+}
+.bottom-leftcircle{
+    display: block;
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background-color:#c0c0c0;
+    position: absolute;
+    left: 0px;
+    bottom: 0px;
+
+}
+.bottom-rightbox{
+    display: inline-block;
+    transform: rotate(45deg);
+    width: 80px;
+    height: 80px;
+    background-color: #c0c0c0;
+    position: absolute;
+    bottom: 0px;
+    right: 100px;
+
+}
+.bottom-rightcircle{
+    display: inline-block;
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background-color:#c0c0c0;
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
+
+}
+.footer-text{
+    display: block;
+    padding: 200px;
+    text-align: center;
+    color: white;
+}
+.footer-text-p{
+    text-shadow: 2px 2px #2b1317 ;
+}
