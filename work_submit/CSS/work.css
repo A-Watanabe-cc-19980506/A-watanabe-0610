@@ -1,6 +1,5 @@
 .header{
-    background-color: #c0c0c0;
-    
+    background-color: #c0c0c0;   
 }
 th,td{
     border: solid 1px;
@@ -17,8 +16,7 @@ span{
     text-align: center;
 }
 .main-contents{
-    text-align: center;
-    
+    text-align: center;   
 }
 .main-img{
     border-radius: 50px;
@@ -41,93 +39,77 @@ li:hover{
     height: 500px;
     background-color: gray;
     position: relative;
-    
+    margin: auto;
 }
-.top-leftcircle{
-    display: inline-block;
+.top-leftcircle{ 
+    position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50px;
     background-color:#c0c0c0;
-    position: absolute;
-  
 }
 .top-leftbox{
-    display: inline-block;
-    transform: rotate(45deg);
-    width: 80px;
-    height: 80px;
-    background-color: #c0c0c0;
     position: absolute;
-    left:100px;
-    
+    transform: rotate(45deg);
+    width: 70px;
+    height: 70px;
+    background-color: #c0c0c0;
+    left:115px;
+    top:15px;
 }
 .top-rightcircle{
-    display: block;
+    position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50px;
     background-color:#c0c0c0;
-    position: absolute;
     right: 0px;
     top:0px;
-
-
 }
 .top-rightbox{
-    display: block;
-    transform: rotate(45deg);
-    width: 80px;
-    height: 80px;
-    background-color: #c0c0c0;
     position: absolute;
-    right: 0px;
-    top: 100px;
-
+    transform: rotate(45deg);
+    width: 70px;
+    height: 70px;
+    background-color: #c0c0c0;
+    right: 15px;
+    top: 115px;
 }
 .bottom-leftbox{
-    display: block;
-    transform: rotate(45deg);
-    width: 80px;
-    height: 80px;
-    background-color: #c0c0c0;
     position: absolute;
-    left:0px;
-    bottom: 100px;
-
+    transform: rotate(45deg);
+    width: 70px;
+    height: 70px;
+    background-color: #c0c0c0;
+    left:15px;
+    bottom: 115px;
 }
 .bottom-leftcircle{
-    display: block;
+    position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50px;
     background-color:#c0c0c0;
-    position: absolute;
     left: 0px;
     bottom: 0px;
-
 }
 .bottom-rightbox{
-    display: inline-block;
-    transform: rotate(45deg);
-    width: 80px;
-    height: 80px;
-    background-color: #c0c0c0;
     position: absolute;
-    bottom: 0px;
-    right: 100px;
-
+    transform: rotate(45deg);
+    width: 70px;
+    height: 70px;
+    background-color: #c0c0c0;
+    bottom: 15px;
+    right: 115px;
 }
 .bottom-rightcircle{
-    display: inline-block;
+    position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50px;
     background-color:#c0c0c0;
-    position: absolute;
     right: 0px;
     bottom: 0px;
-
 }
 .footer-text{
     display: block;
