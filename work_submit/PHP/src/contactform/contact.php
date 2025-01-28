@@ -7,8 +7,8 @@ $error_name = $_SESSION['error']['name'];
 $error_inquiry = $_SESSION['error']['inquiry'];
 $error_gender = $_SESSION['error']['gender'];
 
-    unset($_SESSION['error']);
-    unset($_SESSION['form_data']); // エラーセッションを削除
+unset($_SESSION['error']);
+unset($_SESSION['form_data']); // エラーセッションを削除
 
 
 
@@ -190,7 +190,7 @@ $ageselected = [
                             お名前
                         </th>
                         <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?php echo htmlspecialchars($form_name, ENT_QUOTES, 'UTF-8'); ?>" required maxlength="30"><br>
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="<?php htmlspecialchars($form_name, ENT_QUOTES, 'UTF-8'); ?>" required maxlength="30"><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
@@ -207,7 +207,7 @@ $ageselected = [
                                     </option>
                                 <?php endforeach; ?>
                             </select><br>
-                        <small class="error" style="color: red;"><?= htmlspecialchars($error_age, ENT_QUOTES, 'UTF-8') ?></small>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_age, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -217,13 +217,13 @@ $ageselected = [
                         <td class="table_td">
                             <label for="male">
                                 <input type="radio" name="gender" value="男性"
-                                    <?php echo ($form_gender === '男性') ? 'checked' : ''; ?> required id='male'>男性
+                                    required id='male'>男性
                             </label><br>
                             <label for="female">
                                 <input type="radio" name="gender" value="女性"
-                                    <?php echo ($form_gender === '女性') ? 'checked' : ''; ?> id='female'>女性
+                                    id='female'>女性
                             </label><br>
-                                <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -231,7 +231,7 @@ $ageselected = [
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
 
                         </td>
