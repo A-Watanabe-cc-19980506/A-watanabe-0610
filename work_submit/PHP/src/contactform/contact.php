@@ -13,10 +13,10 @@ $error_gender = $_SESSION['error']['gender'];
 
 
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+
     unset($_SESSION['error']);
     unset($_SESSION['form_data']); // エラーセッションを削除
-}
+
 
 
 $ageselected = [
@@ -238,7 +238,7 @@ $ageselected = [
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required ><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"><?php echo htmlspecialchars($form_inquiry, ENT_QUOTES, 'UTF-8'); ?></textarea><br>
                             <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
 
                         </td>
