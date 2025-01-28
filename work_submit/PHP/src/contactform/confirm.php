@@ -32,7 +32,7 @@ if (empty($_POST['age'])) {
     $_SESSION['error']['age'] = "値が不正です。";
 }
 
-
+// name のバリデーション
 $_SESSION['form_data']['name'] = $_POST['name'];
 if (empty($_POST['name'])) {
     $_SESSION['error']['name'] = "この項目は必須です。";
@@ -42,8 +42,6 @@ if (empty($_POST['name'])) {
 }
 
 
-
-// お問い合わせ内容の入力値をセッションに保存
 
 
 // inquiry のバリデーション
@@ -61,8 +59,7 @@ if (empty($_POST['inquiry'])) {
 $_SESSION['form_data']['inquiry'] = $_POST['inquiry'];
 
 
-// TODO: POST以外で確認画面に遷移したら、入力画面にリダイレクト
-
+// エラーが出たら、リダイレクト
 if (!empty($_SESSION['error'])) {
     header('Location: /contactform/contact.php#inquiry');
 }
