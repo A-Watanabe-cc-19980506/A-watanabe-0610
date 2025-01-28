@@ -2,17 +2,10 @@
 session_start(); // セッションを開始
 
 // フォームの入力データをセッションから取得
-$form_name = $_SESSION['form_data']['name'];
-$form_inquiry = $_SESSION['form_data']['inquiry'];
-$form_gender = $_SESSION['form_data']['gender'];
-$form_age = $_SESSION['form_data']['age'];
 $error_age = $_SESSION['error']['age'];
 $error_name = $_SESSION['error']['name'];
 $error_inquiry = $_SESSION['error']['inquiry'];
 $error_gender = $_SESSION['error']['gender'];
-
-
-
 
     unset($_SESSION['error']);
     unset($_SESSION['form_data']); // エラーセッションを削除
