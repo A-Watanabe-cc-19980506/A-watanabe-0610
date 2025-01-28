@@ -541,7 +541,6 @@ h2{
 
 .example-name{
   font-size: 8px;
-  font-family: sans-serif;
 }
 
 .input-area{
@@ -560,7 +559,7 @@ h2{
   height: 30px;
 }
 
-.input-gender{
+.input-gender, .example-name{
   font-family: sans-serif;
 }
 
