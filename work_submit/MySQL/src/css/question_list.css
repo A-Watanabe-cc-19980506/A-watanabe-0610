@@ -1,0 +1,52 @@
+body {
+    margin: 8px;
+}
+
+table {
+    width: 100%;
+    min-height: 80px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-top: solid 1px silver;
+    border-right: solid 1px silver;
+}
+
+table th,
+table td {
+    height: auto;
+    border-bottom: solid 1px silver;
+    border-left: solid 1px silver;
+    padding: 10px;
+}
+
+table th {
+    font-family: serif;
+    vertical-align: top;
+    text-align: start;
+    background-color: #d5ead8;
+    width: 3.5%;
+}
+
+.question{
+    width: 3.1%;
+}
+
+.age_answer {
+    width: 6.5%;
+    word-break: break-all;
+}
+
+.gender_answer{
+    width: 6.5%;
+    text-align: center;
+    word-break: break-all;
+}
+
+.list_text {
+    width: 76.5%;
+}
+
+.mainpage {
+    width: 144px;
+    margin: 50px auto;
+}
