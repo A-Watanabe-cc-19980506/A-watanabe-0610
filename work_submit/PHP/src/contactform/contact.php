@@ -200,8 +200,9 @@ $allowed_ages = [
                         </th>
                         <td class="table_td">
                             <select name="age" id="age" class="contact_input shorter">
-                                <?php foreach ($allowed_ages as $value): ?>
-                                    <option value="<?= htmlspecialchars($value); ?>">
+                                <?php foreach ($ageselected as $value): ?>
+                                    <option value="<?= htmlspecialchars($value); ?>"
+                                        <?= $value === $allowed_ages ? 'selected' : ''; ?>>
                                         <?= htmlspecialchars($value); ?>
                                     </option>
                                 <?php endforeach; ?>
