@@ -201,7 +201,7 @@ $allowed_ages = [
                         <td class="table_td">
                             <select name="age" id="age" class="contact_input shorter">
                                 <?php foreach ($allowed_ages as $value): ?>
-                                    <option value="<?= htmlspecialchars($value); ?>">
+                                    <option name="age">
                                         <?= htmlspecialchars($value); ?>
                                     </option>
                                 <?php endforeach; ?>
