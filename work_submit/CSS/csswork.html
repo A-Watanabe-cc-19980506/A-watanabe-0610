@@ -1,64 +1,64 @@
 <html>
-<head>
-    <title>HTMLをCSSで装飾してみよう</title>
-    <meta charset="utf-8">
-    <meta name="description" content="HTMLをCSSで装飾してみよう">
-    <link rel="stylesheet" href="work.css">
-
-
-</head>
-<body>
-    <div class="header">
-        <h1>tableを装飾してみよう</h1>
-        <table class="table-contents">
-            <tr>
-                <th>名前</th><th>年齢</th><th>出身</th>
-            </tr>
-            <tr>
-                <td>田中</td><td>20</td><td>東京</td>
-            </tr>
-            <tr>
-                <td>山田</td><td>30</td><td>大阪</td>
-            </tr>
-
-        </table>
-
-
-    </div>
-    <div class="contents">
-        <h1>imgを装飾してみよう</h1>
-        <p>画像が表示されない場合の<span>alt</span>も設定してください</p>
-        <div class="main-contents"><img class="main-img" src="code.jpg" alt="コード画像"></div> 
-
-
-    </div>
-    <div class="list">
-        <h1>ulを装飾してみよう</h1>
-        <p>li要素にカーソルを合わせると色が変わるように実装しましょう</p>
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>Javascript</li>
-        </ul>
-
-    </div>
-    <h1>要素を配置してみよう</h1>
-    <div class="footer">
-        <div class="top-leftcircle"></div>
-        <div class="top-leftbox"></div>
-        <div class="top-rightcircle"></div>
-        <div class="top-rightbox"></div>
-        <div class="bottom-leftbox"></div>
-        <div class="bottom-leftcircle"></div>
-        <div class="bottom-rightbox"></div>
-        <div class="bottom-rightcircle"></div>
-        <div class="footer-text">
-            <p class="footer-text-p">各要素のpxは事由に指定してください</p> 
-            <p class="footer-text-p">一番大きいdivの横幅と円の直径は10：1です</p>
+    <head>
+        <title>HTMLをCSSで装飾してみよう</title>
+        <meta charset="utf-8">
+        <meta name="description" content="HTMLをCSSで装飾してみよう">
+        <link rel="stylesheet" href="work.css">
+    </head>
+    <body>
+        <div class="header">
+            <h1>tableを装飾してみよう</h1>
+            <table class="table-contents">
+                <tr>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th>出身</th>
+                </tr>
+                <tr>
+                    <td>田中</td>
+                    <td>20</td>
+                    <td>東京</td>
+                </tr>
+                <tr>
+                    <td>山田</td>
+                    <td>30</td>
+                    <td>大阪</td>
+                </tr>
+            </table>
         </div>
-     </div>
-    <p>他に使ってみたいCSSがあったらこの下に書いてみてください！</p>
-    
-</body>
-
+        <div class="contents">
+            <h1>imgを装飾してみよう</h1>
+            <p>画像が表示されない場合の<span class="text">alt</span>も設定してください</p>
+            <div class="main-contents"><img class="main-img" src="code.jpg" alt="コード画像"></div>
+        </div>
+        <div class="ul-list">
+            <h1>ulを装飾してみよう</h1>
+            <p>li要素にカーソルを合わせると色が変わるように実装しましょう</p>
+            <ul>
+                <li><span class="list">HTML</span></li>
+                <li><span class="list">CSS</span></li>
+                <li><span class="list">Javascript</span></li>
+            </ul>
+        </div>
+        <h1>要素を配置してみよう</h1>
+        <div class="footer">
+            <div class="circle">
+                <span class="top-leftcircle"></span>
+                <span class="top-rightcircle"></span>
+                <span class="bottom-leftcircle"></span>
+                <span class="bottom-rightcircle"></span>
+            </div>
+            <div class="box">
+                <span class="top-leftbox"></span>
+                <span class="top-rightbox"></span>
+                <span class="bottom-leftbox"></span>
+                <span class="bottom-rightbox"></span>
+            </div>
+            <div class="footer-text">
+                <p class="footer-text-p">各要素のpxは事由に指定してください</p>
+                <p class="footer-text-p">一番大きいdivの横幅と円の直径は10：1です</p>
+            </div>
+        </div>
+        <p>他に使ってみたいCSSがあったらこの下に書いてみてください！</p>
+    </body>
 </html>

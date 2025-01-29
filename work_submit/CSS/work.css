@@ -8,7 +8,7 @@ table{
     border-collapse: collapse;
     text-align: center;
 }
-span{
+span.text{
     color: red;
     font-weight: bold;
 }
@@ -21,17 +21,17 @@ span{
 .main-img{
     border-radius: 50px;
 }
-.list{
+.ul-list{
     background-color: #c0c0c0;
-    padding-bottom: 30px;
+    padding-bottom: 30px;   
 }
 ul{
-    padding-left: 0;
+    padding: 0;
 }
 li{
     list-style: none;
 }
-li:hover{
+span.list:hover{
     color: red;
 }
 .footer{
@@ -41,73 +41,53 @@ li:hover{
     position: relative;
     margin: auto;
 }
-.top-leftcircle{ 
-    position: absolute;
+.circle span{
     width: 100px;
     height: 100px;
     border-radius: 50px;
     background-color:#c0c0c0;
 }
-.top-leftbox{
-    position: absolute;
+.box span{
     transform: rotate(45deg);
     width: 70px;
     height: 70px;
     background-color: #c0c0c0;
+}
+span.top-leftcircle{
+    position: absolute;
+}
+span.top-leftbox{
+    position: absolute;    
     left:115px;
     top:15px;
 }
-.top-rightcircle{
+span.top-rightcircle{
     position: absolute;
-    width: 100px;
-    height: 100px;
-    border-radius: 50px;
-    background-color:#c0c0c0;
     right: 0px;
     top:0px;
 }
-.top-rightbox{
+span.top-rightbox{
     position: absolute;
-    transform: rotate(45deg);
-    width: 70px;
-    height: 70px;
-    background-color: #c0c0c0;
     right: 15px;
     top: 115px;
 }
-.bottom-leftbox{
+span.bottom-leftbox{
     position: absolute;
-    transform: rotate(45deg);
-    width: 70px;
-    height: 70px;
-    background-color: #c0c0c0;
     left:15px;
     bottom: 115px;
 }
-.bottom-leftcircle{
+span.bottom-leftcircle{
     position: absolute;
-    width: 100px;
-    height: 100px;
-    border-radius: 50px;
-    background-color:#c0c0c0;
     left: 0px;
     bottom: 0px;
 }
-.bottom-rightbox{
+span.bottom-rightbox{
     position: absolute;
-    transform: rotate(45deg);
-    width: 70px;
-    height: 70px;
-    background-color: #c0c0c0;
     bottom: 15px;
     right: 115px;
 }
-.bottom-rightcircle{
+span.bottom-rightcircle{
     position: absolute;
-    width: 100px;
-    height: 100px;
-    border-radius: 50px;
-    background-color:#c0c0c0;
     right: 0px;
     bottom: 0px;
 }
