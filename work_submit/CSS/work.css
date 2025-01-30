@@ -1,0 +1,102 @@
+.header{
+    background-color: #c0c0c0;   
+}
+th,td{
+    border: solid 1px;
+}
+table{
+    border-collapse: collapse;
+    text-align: center;
+}
+span.text{
+    color: red;
+    font-weight: bold;
+}
+.contents p{
+    text-align: center;
+}
+.main-contents{
+    text-align: center;   
+}
+.main-img{
+    border-radius: 50px;
+}
+.ul-list{
+    background-color: #c0c0c0;
+    padding-bottom: 30px;   
+}
+ul{
+    padding: 0;
+}
+li{
+    list-style: none;
+}
+span.list:hover{
+    color: red;
+}
+.footer{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    position: relative;
+    margin: auto;
+}
+.circle span{
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    background-color:#c0c0c0;
+}
+.box span{
+    transform: rotate(45deg);
+    width: 70px;
+    height: 70px;
+    background-color: #c0c0c0;
+}
+span.top-leftcircle{
+    position: absolute;
+}
+span.top-leftbox{
+    position: absolute;    
+    left:115px;
+    top:15px;
+}
+span.top-rightcircle{
+    position: absolute;
+    right: 0px;
+    top:0px;
+}
+span.top-rightbox{
+    position: absolute;
+    right: 15px;
+    top: 115px;
+}
+span.bottom-leftbox{
+    position: absolute;
+    left:15px;
+    bottom: 115px;
+}
+span.bottom-leftcircle{
+    position: absolute;
+    left: 0px;
+    bottom: 0px;
+}
+span.bottom-rightbox{
+    position: absolute;
+    bottom: 15px;
+    right: 115px;
+}
+span.bottom-rightcircle{
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
+}
+.footer-text{
+    display: block;
+    padding: 200px;
+    text-align: center;
+    color: white;
+}
+.footer-text-p{
+    text-shadow: 2px 2px #2b1317 ;
+}

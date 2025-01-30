@@ -2,17 +2,18 @@
 <p>いい天気ですね。</p >
 
 <html>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <head>
         <title>HTMLについて学ぼう</title>
         <meta charset="utf-8">
         <meta name="description" content="このLESSONではHTMLについて学べます。">
-        
+        <link rel="stylesheet" href="css.css">
 
     </head>
     <body>
         <header>
             <h1>HTMLについて学ぼう</h1>
-            <img src="C:\Users\nojae\Documents\curriculam\code-strategy-work\work_submit\HTML\code.jpg" alt="サンプル">
+            <img src="code.jpg" alt="サンプル">
             <ul>
                 <li><a href="#html_description">HTML</a></li>
                 <li><a href="#css_description">CSS</a></li>
@@ -28,7 +29,7 @@
                 <h2>
                     Webページに表示されるテキストや画像を書くことができます。
                 </h2>
-                <p>以下はHTMLタグの例です。</p>
+                <p id="title">以下はHTMLタグの例です。</p>
                 <ul>
                     <li>table</li>
                     <li>a</li>
@@ -37,13 +38,13 @@
 
             </section>
             <section id="css_descriotion">
-                <h1>CSS</h1>
+                <h1 class="css">CSS</h1>
                 <h2>
                     文字の色や大きさを変えることができます。
                 </h2>
                 <p>以下はCSSプロパティの例です。</p>
                 <ul>
-                    <li>color</li>
+                    <li class="abc">color</li>
                     <li>width</li>
                     <li>margin</li>
                 </ul>  
@@ -59,6 +60,8 @@
                     <li>onfocus</li>
                 </ul>
             </section>
+            <p><input type="submit" value="送信"></p>
+            <p><input type="submit" value="送信"></p>
         </div>
     </body>
 </html>
