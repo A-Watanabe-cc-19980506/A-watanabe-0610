@@ -7,7 +7,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // セッションデータを削除
-unset($_SESSION['form_data']);
 unset($_SESSION['error']);
 ?>
 
