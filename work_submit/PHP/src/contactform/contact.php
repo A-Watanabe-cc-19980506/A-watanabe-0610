@@ -8,9 +8,6 @@ $error_inquiry = $_SESSION['error']['inquiry'];
 $error_gender = $_SESSION['error']['gender'];
 
 unset($_SESSION['error']);
-unset($_SESSION['form_data']); // エラーセッションを削除
-
-
 
 $allowed_ages = [
     "20歳未満",
