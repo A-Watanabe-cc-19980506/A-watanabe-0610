@@ -28,10 +28,10 @@ CREATE TABLE IF NOT EXISTS `contact_info` (
   `question` text NOT NULL COMMENT '質問',
   `display_flg` tinyint NOT NULL COMMENT '公開フラグ',
   `request` text COMMENT '要望',
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT (now()),
+  `updated_at` timestamp NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='お問い合わせ情報';
+) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='お問い合わせ情報';
 
 -- エクスポートするデータが選択されていません
 
