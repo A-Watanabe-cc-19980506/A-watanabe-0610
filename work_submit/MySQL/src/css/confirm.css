@@ -1,0 +1,83 @@
+body {
+    font-family: serif;
+    margin: 8px;
+}
+
+table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-top: solid 1px silver;
+    border-left: solid 1px silver;
+
+}
+
+table tr {
+    height: 80px;
+    display: flex;
+}
+
+table th,
+table td {
+    border-bottom: solid 1px silver;
+    border-right: solid 1px silver;
+}
+
+th {
+    width: 30%;
+    text-align: start;
+    vertical-align: top;
+    background-color: #d5ead8;
+    padding: 10px;
+}
+
+td {
+    font-family: sans-serif;
+    width: 70%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.publish_check {
+    text-align: center;
+    margin: 16px auto;
+}
+
+.complete {
+    width: 90%;
+    font-size: 25px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.complete p {
+    margin-bottom: 0;
+}
+
+div {
+    width: 100%;
+    margin: auto;
+}
+
+button {
+    margin: auto;
+    border: solid 1px silver;
+}
+
+.submit_button {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.thanks {
+    height: 1px;
+    padding-top: 40px;
+    margin-top: 50px;
+    padding-bottom: 35px;
+    text-align: center;
+}
+
+a {
+    font-family: sans-serif;
+}
