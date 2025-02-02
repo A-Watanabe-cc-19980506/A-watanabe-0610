@@ -5,17 +5,24 @@ FROM students;
 SELECT COUNT(DISTINCT NAME) AS name_list
 FROM students;
 /*問3*/
-SELECT grade AS grade, COUNT(*) AS amount
+SELECT grade, COUNT(*) AS amount
 FROM students
 GROUP BY grade;
 /*問4*/
 /*0:女性, 1:男性*/
-SELECT gender AS gend, COUNT(*) AS amount
+SELECT (
+REPLACE(
+REPLACE(gender, 0, '女性'), 1, '男性')) AS gend, COUNT(*) AS amount
 FROM students
 GROUP BY gender;
 /*問5*/
 /*学年　性別(0:女性, 1:男性)*/
-SELECT GROUP_CONCAT(DISTINCT grade,gender) AS grade_gend, COUNT(*) AS amount
+SELECT GROUP_CONCAT(DISTINCT case when grade LIKE 1 then
+REPLACE(grade, 1, '1年') when grade LIKE 2 then
+REPLACE(grade, 2, '2年') when grade LIKE 3 then
+REPLACE(grade, 3, '3年') END,
+REPLACE(
+REPLACE(gender, 0, '女性'), 1, '男性')) AS grade_gend, COUNT(*) AS amount
 FROM students
 GROUP BY grade,gender;
 /*問6*/
