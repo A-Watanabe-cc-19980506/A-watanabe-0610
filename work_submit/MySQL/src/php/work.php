@@ -1,9 +1,16 @@
-<?php session_start(); ?>
+<?php session_start();
+
+$flash = isset($_SESSION["flash"]) ? $_SESSION["flash"] : [];
+unset($_SESSION["flash"]);
+
+$ages = ['1' => '20歳未満', '2' => '20~29歳', '3' => '30~39歳', '4' => '40~49歳', '5' => '50~59歳', '6' => '60~69歳', '7' => '70歳以上'];
+
+?>
 
 <html>
 
 <head>
-    <link rel="stylesheet" href="css/work.css">
+    <link rel="stylesheet" href="/css/work.css">
     <title>株式会社LWF</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
@@ -143,13 +150,7 @@
     <div id="contact">
         <h2 class="topic_title">お問い合わせ</h2>
 
-        <?php
-        $flash = isset($_SESSION["flash"]) ? $_SESSION["flash"] : [];
-        unset($_SESSION["flash"]);
-
-        ?>
-
-        <form method="POST" action="confirn.php">
+        <form method="POST" action="confirm.php">
             <table>
                 <tr>
                     <th>
@@ -164,7 +165,6 @@
                     <th>
                         <label for="age">ご年齢</label>
                     </th>
-                    <?php $ages = ['1' =>'20歳以下', '2'=>'20~29歳', '3'=>'30~39歳', '4'=>'40~49歳', '5'=>'50~59歳', '6'=>'60~69歳', '7'=>'70歳以上']; ?>
                     <td>
                         <select id="age" name="age" class="b">
                             <?php
@@ -219,7 +219,7 @@
     <footer>
         <p>2022 ©Carecon</p>
     </footer>
-    <script src="js/work.js"></script>
+    <script src="/js/work.js"></script>
 </body>
 
 </html>

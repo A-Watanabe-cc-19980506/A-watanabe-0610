@@ -24,13 +24,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-
 ?>
 
 <html>
 
 <head>
-    <link rel="stylesheet" href="css/confirn.css">
+    <link rel="stylesheet" href="/css/confirm.css">
     <title>お問い合わせ-完了</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">

@@ -14,6 +14,11 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
+
+-- contact のデータベース構造をダンプしています
+CREATE DATABASE IF NOT EXISTS `contact` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `contact`;
+
 --  テーブル contact.contact_info の構造をダンプしています
 CREATE TABLE IF NOT EXISTS `contact_info` (
   `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'ユーザーID',

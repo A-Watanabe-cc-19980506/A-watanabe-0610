@@ -9,7 +9,7 @@ table {
     border-collapse: collapse;
     border-top: solid 1px silver;
     border-left: solid 1px silver;
-    
+
 }
 
 table tr {
@@ -39,36 +39,38 @@ td {
     align-items: center;
 }
 
-.publish_check{
+.publish_check {
     text-align: center;
     margin: 16px auto;
 }
 
 .complete {
+    width: 90%;
     font-size: 25px;
     margin-top: 50px;
     text-align: center;
 }
 
-.complete p{
+.complete p {
     margin-bottom: 0;
 }
 
-div{
+div {
     width: 100%;
     margin: auto;
 }
 
-button{
+button {
     margin: auto;
     border: solid 1px silver;
 }
-.submit_button{
+
+.submit_button {
     margin: 20px auto;
     text-align: center;
 }
 
-.thanks{
+.thanks {
     height: 1px;
     padding-top: 40px;
     margin-top: 50px;
@@ -76,6 +78,6 @@ button{
     text-align: center;
 }
 
-a{
+a {
     font-family: sans-serif;
 }
