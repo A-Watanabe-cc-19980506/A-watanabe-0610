@@ -19,7 +19,6 @@ const grape = document.getElementById('grape_coner')
 const strawberry = document.getElementById('strawberry_coner')
 
 
-
 ham.addEventListener('click', () => {
     ham.classList.toggle('active')
     menu.classList.toggle('active')
