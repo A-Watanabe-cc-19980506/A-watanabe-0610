@@ -20,23 +20,33 @@ $list3 = array(2000,2010,2030,2040); -->
     $list2 = array(1, 100, 101, 301);
     $list3 = array(2000, 2010, 2030, 2040);
 
-
     // 各要素を表示（必要ならループ）
+    $sum1 = 0;
     for ($i = 0; $i < count($list1); $i++) {
+        $sum1 += $list1[$i];
     }
+    echo $sum1 . '<br>';
 
-    $answer1 = array_sum($list1);
-    echo $answer1 . "<br>";
+    $sum2 = 0;
 
-    for ($i = 0; $i < count($list2); $i++) {
+    $i = 0;
+    while ($i < count($list2)) {
+        $sum2 += $list2[$i];
+        $i++;
     }
-    $answer2 = array_sum($list2);
-    echo $answer2 . "<br>";
+    echo $sum2 . '<br>';
 
-    for ($i = 0; $i < count($list3); $i++) {
+
+    $sum3 = 0;
+    foreach ($list3 as $item) {
+        $sum3 += $item;
     }
-    $answer3 = array_sum($list3);
-    echo $answer3 . '<br>';
+    echo $sum3 . "<br>";
+
+
     ?>
+
+
 </body>
+
 </html>

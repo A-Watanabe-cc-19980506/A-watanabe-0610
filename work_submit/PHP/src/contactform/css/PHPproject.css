@@ -112,6 +112,7 @@ body {
 }
 
 .fruits_promote {
+  margin: 5vw auto;
   filter: opacity(80%);
   height: 29vw;
   object-fit: contain;

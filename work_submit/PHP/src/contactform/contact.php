@@ -1,3 +1,25 @@
+<?php
+session_start(); // セッションを開始
+
+// フォームの入力データをセッションから取得
+$error_age = $_SESSION['error']['age'];
+$error_name = $_SESSION['error']['name'];
+$error_inquiry = $_SESSION['error']['inquiry'];
+$error_gender = $_SESSION['error']['gender'];
+
+unset($_SESSION['error']);
+
+$allowed_ages = [
+    "20歳未満",
+    "20～29歳",
+    "30～39歳",
+    "40～49歳",
+    "50～59歳",
+    "60～69歳",
+    "70歳以上",
+];
+
+?>
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -5,7 +27,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/PHPproject.css">
-    <title>お問い合わせ-確認</title>
+    <title>株式会社LWF</title>
 </head>
 
 <body>
@@ -157,7 +179,7 @@
 
     <div class="contact" id="fruits_contact">
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
-        <form method="post" action="/php/confirm.php">
+        <form method="post" action="/contactform/confirm.php">
             <table class="fruits_contact_table">
                 <tbody>
                     <tr class="table_tr">
@@ -165,8 +187,8 @@
                             お名前
                         </th>
                         <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="" required><br>
-                            <small>例）山田太郎</small>
+                            <input type="text" id="name" name="name" class="contact_input shorter" value="" required maxlength="30"><br>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -175,14 +197,13 @@
                         </th>
                         <td class="table_td">
                             <select name="age" id="age" class="contact_input shorter">
-                                <option value="20歳未満">20歳未満</option>
-                                <option value="20～29歳">20～29歳</option>
-                                <option value="30～39歳">30～39歳</option>
-                                <option value="40～49歳">40～49歳</option>
-                                <option value="40～49歳">50～59歳</option>
-                                <option value="40～49歳">60～69歳</option>
-                                <option value="40～49歳">70歳以上</option>
-                            </select>
+                                <?php foreach ($allowed_ages as $value): ?>
+                                    <option name="age">
+                                        <?= htmlspecialchars($value); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select><br>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_age, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -190,9 +211,15 @@
                             性別
                         </th>
                         <td class="table_td">
-                            <label for="1"><input type="radio" name="gender" value="男性" id="1" required>男性<br></label>
-                            <label for="2"><input type="radio" name="gender" value="女性" id="2">女性</label>
-
+                            <label for="male">
+                                <input type="radio" name="gender" value="男性"
+                                    required id='male'>男性
+                            </label><br>
+                            <label for="female">
+                                <input type="radio" name="gender" value="女性"
+                                    id='female'>女性
+                            </label><br>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
                         </td>
                     </tr>
                     <tr class="table_tr">
@@ -200,7 +227,9 @@
                             お問い合わせ内容
                         </th>
                         <td class="table_td">
-                            <textarea name="inquiry" id="inquiry" class="contact_input taller" required></textarea>
+                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"></textarea><br>
+                            <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
+
                         </td>
                     </tr>
                 </tbody>

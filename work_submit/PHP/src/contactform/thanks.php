@@ -1,3 +1,15 @@
+<?php
+session_start();
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: /contactform/contact.php');
+    exit;
+}
+
+// セッションデータを削除
+unset($_SESSION['error']);
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -12,7 +24,10 @@
     <div class="thanks">
         <p class="font_change confirm_thanks">お問い合わせいただき、誠にありがとうございました。</p>
     </div>
-    <a href="/php/contact.php">トップへ戻る</a>
+    
+    <a href="/contactform/contact.php">トップへ戻る</a>
+
+
 </body>
 
 </html>

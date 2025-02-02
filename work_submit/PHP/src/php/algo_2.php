@@ -38,12 +38,11 @@ $data = [
   ];
 
 
-  foreach ($data as $profile) {
-    echo '名前は' . $profile['name'] . 'です。年齢は' . $profile['age'] . 'です。<br>';
+  foreach ($data as $personal) {
+    echo '名前は' . $personal['name'] . 'です。年齢は' . $personal['age'] . '歳です。<br>';
   }
 
   ?>
 </body>
-  
-</html>
 
+</html>
