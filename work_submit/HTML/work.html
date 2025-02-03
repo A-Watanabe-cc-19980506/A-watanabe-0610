@@ -7,21 +7,28 @@
 <html lang="en">
   <style>
     .form-buttons {
-    display: flex;
-    flex-direction: column; /* 要素を縦並びに配置 */
-    align-items: flex-start; /* 左揃え */
-    gap: 0px; /* 要素間の隙間 *
-    flex-direction: column; /* 要素を縦並びに配置 */
-    align-items: flex-start; /* 左揃え */
-    gap: 10px; /* 要素間の隙間 */
+      display: flex;
+      flex-direction: column; /* 要素を縦並びに配置 */
+      align-items: flex-start; /* 左揃え */
+      gap: 0px; /* 要素間の隙間 *
+      flex-direction: column; /* 要素を縦並びに配置 */
+      align-items: flex-start; /* 左揃え */
+      gap: 10px; /* 要素間の隙間 */
     }
-     .back-to-top {
-    color:navy;
-    text-decoration: underline;
-    cursor: pointer;
+    .back-to-top {
+      color:navy;
+      text-decoration: underline;
+      cursor: pointer;
     }
     .underline-text {
-    text-decoration: underline; /* 下線を引く */
+      text-decoration: underline; /* 下線を引く */
+    }
+    /* h1～h5の行間を統一 */
+    h1{
+      margin-top: 0;
+      margin-bottom: 5px;
+      padding: 0;
+      line-height: 1; /* 行の高さを詰める */
     }
   </style>
 </head>
@@ -30,11 +37,10 @@
   <h2>はじめはtableタグ</h2>
   <h3>次にimgタグ</h3>
   <h4>その次にulタグ</h4>
-  <h5>最後にformタグを使いましょう</h5>
-</body>   
+  <h5>最後にformタグを使いましょう</h5> 
+</body>
 <h4>1.<u>tableタグ</u></h4>
 <p>CSSを使えばtableの枠線をつけることができます。</p>
-<body>
    <table>
         <thead>
             <tr>
@@ -56,7 +62,6 @@
             </tr>
         </tbody>
     </table>
-</body>
 <h4>2.<u>imgタグ</u></h4>
 <p>画像が表示されない場合のaltも設定してください。</p>
 <img src="code.jpg" alt="Code Image">
@@ -98,7 +103,7 @@
   </div>  
   <div class="form-group">
     <label for="goal">抱負：</label>
-    <textarea id="goal" name="goal" rows="2" required></textarea><br><br>
+    <textarea id="goal" name="goal" rows="2" required></textarea>
   </div>
   <div class="form-buttons">
     <input type="submit" value="送信">
