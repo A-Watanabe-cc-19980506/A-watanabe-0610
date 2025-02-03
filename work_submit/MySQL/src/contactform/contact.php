@@ -20,6 +20,24 @@ $allowed_ages = [
 ];
 
 ?>
+
+<?php
+$host = 'mysql-db-1'; // MySQLコンテナの名前
+$dbname = 'database';     // 使うデータベース
+$username = 'root';   // MySQLユーザー
+$password = 'password';   // MySQLパスワード
+
+try {
+    $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8;port=3306";
+    $pdo = new PDO($dsn, $username, $password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+} catch (PDOException $e) {
+    die("データベース接続エラー: " . $e->getMessage());
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="ja">
 
