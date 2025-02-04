@@ -4,7 +4,7 @@ session_start(); // セッションを開始
 // フォームの入力データをセッションから取得
 $error_age = $_SESSION['error']['age'];
 $error_name = $_SESSION['error']['name'];
-$error_inquiry = $_SESSION['error']['inquiry'];
+$error_question = $_SESSION['error']['question'];
 $error_gender = $_SESSION['error']['gender'];
 
 unset($_SESSION['error']);
@@ -22,20 +22,30 @@ $allowed_ages = [
 ?>
 
 <?php
-$host = 'mysql-db-1'; // MySQLコンテナの名前
-$dbname = 'database';     // 使うデータベース
-$username = 'root';   // MySQLユーザー
-$password = 'password';   // MySQLパスワード
+$host = 'mysql-db-1';  // MySQLコンテナの名前（ホスト名）
+$dbname = 'database';      // 使用するデータベース名
+$username = 'root';    // MySQLのユーザー名
+$password = 'password';    // MySQLのパスワード
 
 try {
     $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8;port=3306";
     $pdo = new PDO($dsn, $username, $password, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
+    
+    // データを取得
+    $stmt = $pdo->prepare("INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
+VALUES (:name, :age, :gender, :question, :display_flg, :request)");
+
+$stmt->bindParam(':display_flg', $display_flg, PDO::PARAM_INT);
+
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);  // 結果を連想配列で取得
+
 } catch (PDOException $e) {
     die("データベース接続エラー: " . $e->getMessage());
 }
 ?>
+
 
 
 <!DOCTYPE html>
@@ -199,64 +209,53 @@ try {
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
         <form method="post" action="/contactform/confirm.php">
             <table class="fruits_contact_table">
-                <tbody>
-                    <tr class="table_tr">
-                        <th class="font_change table_th">
-                            お名前
-                        </th>
-                        <td class="table_td">
-                            <input type="text" id="name" name="name" class="contact_input shorter" value="" required maxlength="30"><br>
-                            <small class="error" style="color: red;"><?= htmlspecialchars($error_name, ENT_QUOTES, 'UTF-8') ?></small>
-                        </td>
-                    </tr>
-                    <tr class="table_tr">
-                        <th class="font_change table_th">
-                            ご年齢
-                        </th>
-                        <td class="table_td">
-                            <select name="age" id="age" class="contact_input shorter">
-                                <?php foreach ($allowed_ages as $value): ?>
-                                    <option name="age">
-                                        <?= htmlspecialchars($value); ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select><br>
-                            <small class="error" style="color: red;"><?= htmlspecialchars($error_age, ENT_QUOTES, 'UTF-8') ?></small>
-                        </td>
-                    </tr>
-                    <tr class="table_tr">
-                        <th class="font_change table_th">
-                            性別
-                        </th>
-                        <td class="table_td">
-                            <label for="male">
-                                <input type="radio" name="gender" value="男性"
-                                    required id='male'>男性
-                            </label><br>
-                            <label for="female">
-                                <input type="radio" name="gender" value="女性"
-                                    id='female'>女性
-                            </label><br>
-                            <small class="error" style="color: red;"><?= htmlspecialchars($error_gender, ENT_QUOTES, 'UTF-8') ?></small>
-                        </td>
-                    </tr>
-                    <tr class="table_tr">
-                        <th class="font_change table_th">
-                            お問い合わせ内容
-                        </th>
-                        <td class="table_td">
-                            <textarea id="inquiry" name="inquiry" class="contact_input taller" required maxlength="1000"></textarea><br>
-                            <small class="error" style="color: red;"><?= htmlspecialchars($error_inquiry, ENT_QUOTES, 'UTF-8') ?></small>
-
-                        </td>
-                    </tr>
-                </tbody>
+            <tbody>
+            <tr class="table_tr">
+                <th class="font_change table_th">お名前</th>
+                <td class="table_td">
+                    <input type="text" id="name" name="name" class="contact_input shorter" required maxlength="30">
+                </td>
+            </tr>
+            <tr class="table_tr">
+                <th class="font_change table_th">ご年齢</th>
+                <td class="table_td">
+                    <select name="age" id="age" class="contact_input shorter">
+                        <?php foreach ($allowed_ages as $value): ?>
+                            <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($value); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </td>
+            </tr>
+            <tr class="table_tr">
+                <th class="font_change table_th">性別</th>
+                <td class="table_td">
+                    <label>
+                        <input type="radio" name="gender" value="男性" required> 男性
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="女性"> 女性
+                    </label>
+                </td>
+            </tr>
+            <tr class="table_tr">
+                <th class="font_change table_th">お問い合わせ内容</th>
+                <td class="table_td">
+                    <textarea id="question" name="question" class="contact_input taller" required maxlength="1000"></textarea>
+                </td>
+            </tr>
+            <tr class="table_tr">
+                <th class="font_change table_th">ご要望</th>
+                <td class="table_td">
+                    <textarea id="request" name="request" class="contact_input taller" required maxlength="1000"></textarea>
+                </td>
+            </tr>
+        </tbody>
             </table>
+            <input type="checkbox" name="display_flg" value="1"> お問い合わせ内容を公開する
             <p class="font_change">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <input type="submit" value="送信">
         </form>
     </div>
-
     <footer class="Carecon_footer">
         <p class="font_change tsuba">2022 ©Carecon</p>
     </footer>
