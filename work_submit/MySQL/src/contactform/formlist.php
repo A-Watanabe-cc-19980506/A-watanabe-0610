@@ -1,4 +1,3 @@
-
 <?php
 
 $host = 'mysql-db-1';  // MySQLコンテナの名前（ホスト名）
@@ -39,24 +38,25 @@ try {
 
 <body>
 
-<table class="formlist_table">
-    <?php foreach ($contacts as $contact): ?>
-        <tr class="formlist_tr">
-            <th class="font_change formlist_th">年齢</th>
-            <td class="formlist_td"><?= htmlspecialchars($contact['age']) ?></td>
+    <table class="formlist_table">
+        <?php foreach ($contacts as $contact): ?>
+            <tr class="formlist_tr">
+                <th class="font_change formlist_th">年齢</th>
+                <td class="formlist_td"><?= htmlspecialchars($contact['age']) ?></td>
 
 
-            <th class="font_change formlist_th">性別</th>
-            <td class="formlist_td"><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
+                <th class="font_change formlist_th">性別</th>
+                <td class="formlist_td"><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
 
 
-            <th class="font_change formlist_th">質問</th>
-            <td class="formlist_td" style="width:85%;"><?= htmlspecialchars($contact['question']) ?></td>
+                <th class="font_change formlist_th">質問</th>
+                <td class="formlist_td" style="width:85%;"><?= htmlspecialchars($contact['question']) ?></td>
 
-        </tr>
-    <?php endforeach; ?>
-</table>
+            </tr>
+        <?php endforeach; ?>
+    </table>
 
 
 </body>
+
 </html>
