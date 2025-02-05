@@ -23,7 +23,6 @@ body {
 }
 
 @media screen and (max-width: 400px) {
-
   body {
     margin: 8px;
   }
@@ -441,11 +440,11 @@ body {
 
 .confirm_btn {
   margin: auto 2px;
-  border:solid 1px silver;
+  border: solid 1px silver;
 }
 
 .confirm_th {
-  width:31%;
+  width: 31%;
   padding: auto;
 }
 
@@ -458,12 +457,25 @@ body {
   font-size: 25px;
   font-weight: bold;
   text-align: center;
+}
 
+.formlist_table {
+  border-spacing: 0 50px; /* 横方向（列）は 0、縦方向（行）は 40px */
+  margin: auto;
 }
 
 .formlist_th {
-  background-color:pink
+  background-color: #d5ead8;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
 
+.formlist_tr {
+  border: solid 1px rgb(211, 211, 211);
+}
 
-
+.formlist_td {
+  margin: 20px;
+  padding: 20px;
+  border: solid 1px rgb(211, 211, 211);
 }

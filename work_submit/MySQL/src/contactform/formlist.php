@@ -39,21 +39,19 @@ try {
 
 <body>
 
-<h2>お問い合わせ一覧</h2>
-
-<table class="fruits_contact_table confirm_table">
+<table class="formlist_table">
     <?php foreach ($contacts as $contact): ?>
-        <tr class="table_tr">
+        <tr class="formlist_tr">
             <th class="font_change formlist_th">年齢</th>
-            <td class="table_td"><?= htmlspecialchars($contact['age']) ?></td>
+            <td class="formlist_td"><?= htmlspecialchars($contact['age']) ?></td>
 
 
-            <th class="font_change table_th confirm_th">性別</th>
-            <td class="table_td"><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
+            <th class="font_change formlist_th">性別</th>
+            <td class="formlist_td"><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
 
 
-            <th class="font_change table_th confirm_th">質問</th>
-            <td class="table_td"><?= htmlspecialchars($contact['question']) ?></td>
+            <th class="font_change formlist_th">質問</th>
+            <td class="formlist_td" style="width:85%;"><?= htmlspecialchars($contact['question']) ?></td>
 
         </tr>
     <?php endforeach; ?>
