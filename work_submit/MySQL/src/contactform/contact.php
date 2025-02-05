@@ -20,34 +20,6 @@ $allowed_ages = [
 ];
 
 ?>
-
-<?php
-$host = 'mysql-db-1';  // MySQLコンテナの名前（ホスト名）
-$dbname = 'database';      // 使用するデータベース名
-$username = 'root';    // MySQLのユーザー名
-$password = 'password';    // MySQLのパスワード
-
-try {
-    $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8;port=3306";
-    $pdo = new PDO($dsn, $username, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-    ]);
-    
-    // データを取得
-    $stmt = $pdo->prepare("INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
-VALUES (:name, :age, :gender, :question, :display_flg, :request)");
-
-$stmt->bindParam(':display_flg', $display_flg, PDO::PARAM_INT);
-
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);  // 結果を連想配列で取得
-
-} catch (PDOException $e) {
-    die("データベース接続エラー: " . $e->getMessage());
-}
-?>
-
-
-
 <!DOCTYPE html>
 <html lang="ja">
 
