@@ -97,7 +97,7 @@ try {
 
     // 値のバインド
     $stmt->bindParam(':name', $name, PDO::PARAM_STR);
-    $stmt->bindParam(':age', $age, PDO::PARAM_INT);
+    $stmt->bindParam(':age', $age, PDO::PARAM_STR);
     $stmt->bindParam(':gender', $gender, PDO::PARAM_INT);
     $stmt->bindParam(':question', $question, PDO::PARAM_STR);
     $stmt->bindParam(':display_flg', $display_flg, PDO::PARAM_INT);

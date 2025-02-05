@@ -41,30 +41,24 @@ try {
 
 <h2>お問い合わせ一覧</h2>
 
-<table>
-    <tr>
-        <th>ID</th>
-        <th>名前</th>
-        <th>年齢</th>
-        <th>性別</th>
-        <th>質問</th>
-        <th>表示フラグ</th>
-        <th>リクエスト</th>
-        <th>作成日時</th>
-    </tr>
+<table class="fruits_contact_table confirm_table">
     <?php foreach ($contacts as $contact): ?>
-    <tr>
-        <td><?= htmlspecialchars($contact['id']) ?></td>
-        <td><?= htmlspecialchars($contact['name']) ?></td>
-        <td><?= htmlspecialchars($contact['age']) ?></td>
-        <td><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
-        <td><?= htmlspecialchars($contact['question']) ?></td>
-        <td><?= $contact['display_flg'] == 1 ? '表示' : '非表示' ?></td>
-        <td><?= htmlspecialchars($contact['request']) ?></td>
-        <td><?= htmlspecialchars($contact['created_at']) ?></td>
-    </tr>
+        <tr class="table_tr">
+            <th class="font_change formlist_th">年齢</th>
+            <td class="table_td"><?= htmlspecialchars($contact['age']) ?></td>
+
+
+            <th class="font_change table_th confirm_th">性別</th>
+            <td class="table_td"><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
+
+
+            <th class="font_change table_th confirm_th">質問</th>
+            <td class="table_td"><?= htmlspecialchars($contact['question']) ?></td>
+
+        </tr>
     <?php endforeach; ?>
 </table>
+
 
 </body>
 </html>
