@@ -39,12 +39,13 @@ try {
 <body>
 
     <table class="formlist_table">
-        <?php $index = 0; // 番号のカウント用 
-        ?>
+        <?php 
+    $index = count($contacts); // データの総数を取得（降順のため）
+    ?>
         <?php foreach ($contacts as $contact): ?>
 
             <tr class="formlist_tr">
-                <td>No.<?= $index + 1 ?></td>
+                <td>No.<?= $index ?></td>
             <tr></tr>
             <th class="font_change formlist_th">年齢</th>
             <td class="formlist_td"><?= htmlspecialchars($contact['age']) ?></td>
@@ -56,7 +57,7 @@ try {
             <td class="question_text"><?= htmlspecialchars($contact['request']) ?></td>
             </tr>
 
-            <?php $index++; // 番号を次に進める 
+             <?php $index--;
             ?>
         <?php endforeach; ?>
     </table>

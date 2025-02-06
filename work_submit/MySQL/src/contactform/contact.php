@@ -203,10 +203,10 @@ $allowed_ages = [
                         <th class="font_change table_th">性別</th>
                         <td class="table_td">
                             <label>
-                                <input type="radio" name="gender" value='1' required> 男性
+                                <input type="radio" name="gender" value='1' required> 男性<br>
                             </label>
                             <label>
-                                <input type="radio" name="gender" value='0'> 女性
+                                <input type="radio" name="gender" value='2'> 女性
                             </label>
                         </td>
                     </tr>
@@ -219,7 +219,7 @@ $allowed_ages = [
                     <tr class="table_tr">
                         <th class="font_change table_th">ご要望</th>
                         <td class="table_td">
-                            <textarea id="request" name="request" class="contact_input taller" required maxlength="1000"></textarea>
+                            <textarea id="request" name="request" class="contact_input taller" maxlength="1000"></textarea>
                         </td>
                     </tr>
                 </tbody>
