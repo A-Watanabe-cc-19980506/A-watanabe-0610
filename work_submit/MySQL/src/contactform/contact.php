@@ -224,7 +224,7 @@ $allowed_ages = [
                     </tr>
                 </tbody>
             </table>
-            <input type="checkbox" name="display_flg" value="1"> お問い合わせ内容を公開する
+            <p class="font_change select_public"><input type="checkbox" name="display_flg" value="1">問い合わせ内容を公開する</p>
             <p class="font_change">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <input type="submit" value="送信">
         </form>

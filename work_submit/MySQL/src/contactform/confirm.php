@@ -119,7 +119,7 @@ try {
         <form method="post" action="/contactform/thanks.php">
             <tbody>
                 <tr class="table_tr">
-                    <th class="font_change table_th confirm_th">
+                    <th class="font_change table_th_confirm confirm_th">
                         お名前
                     </th>
                     <td class="table_td">
@@ -127,7 +127,7 @@ try {
                     </td>
                 </tr>
                 <tr class="table_tr">
-                    <th class="font_change table_th">
+                    <th class="font_change table_th_confirm">
                         ご年齢
                     </th>
                     <td class="table_td">
@@ -135,7 +135,7 @@ try {
                     </td>
                 </tr>
                 <tr class="table_tr">
-                    <th class="font_change table_th">
+                    <th class="font_change table_th_confirm">
                         性別
                     </th>
                     <td class="table_td">
