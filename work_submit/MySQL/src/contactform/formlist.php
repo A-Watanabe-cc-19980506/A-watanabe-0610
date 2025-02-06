@@ -17,7 +17,7 @@ try {
 
 // データ取得クエリの実行（降順にする）
 try {
-    $stmt = $pdo->query("SELECT * FROM contact_info ORDER BY id DESC"); // IDの降順
+    $stmt = $pdo->query("SELECT * FROM contact_info WHERE display_flg = 1 ORDER BY created_at DESC"); // IDの降順
     $contacts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     die("データ取得エラー: " . $e->getMessage());
