@@ -15,9 +15,9 @@ try {
     die("データベース接続エラー: " . $e->getMessage()); // 接続エラー時に停止
 }
 
-// データ取得クエリの実行
+// データ取得クエリの実行（降順にする）
 try {
-    $stmt = $pdo->query("SELECT * FROM contact_info ORDER BY created_at DESC");
+    $stmt = $pdo->query("SELECT * FROM contact_info ORDER BY id DESC"); // IDの降順
     $contacts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     die("データ取得エラー: " . $e->getMessage());
@@ -55,7 +55,7 @@ try {
             </tr>
         <?php endforeach; ?>
     </table>
-
+    <a href="/contactform/contact.php" class="back_to_main">メインページに戻る</a>
 
 </body>
 
