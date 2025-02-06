@@ -75,3 +75,81 @@ $info = [
 
 
 -->
+
+<?php
+    $title = 'algo_3 LESSON'
+?>
+<html>
+    <header>
+        <title><?php echo $title ?></title>
+    </header>
+    <body>
+    <p></p>
+    <?php
+      $info = [
+        [
+          'name' => '米田',
+          'point' => [
+            '国語' => 40,
+            '数学' => 30,
+            '英語' => 30,
+            '理科' => 20,
+            '社会' => 30,
+          ]
+        ],
+        [
+          'name' => '麦田',
+          'point' => [
+            '国語' => 40,
+            '数学' => 20,
+            '英語' => 10,
+            '理科' => 100,
+            '社会' => 70,
+          ]
+        ],
+        [
+          'name' => '肉倉',
+          'point' => [
+            '国語' => 80,
+            '数学' => 90,
+            '英語' => 70,
+            '理科' => 100,
+            '社会' => 70,
+          ]
+        ]
+      ];
+      // echo $info[1]['name'];
+      // ↑これで「麦田さんの名前」が出る。
+      // echo $info[0]['point']['国語'];
+      // ↑一応これで「米田さんの」「成績のうち」「国語の点数」が出るようにはなる。
+      $total = 0;
+      $achive ="";
+      $huka = 0;
+          foreach($info as $keys => $arra1){
+            foreach($arra1 as $key => $arra2){
+              foreach($arra2 as $point => $value){
+            if($value >= 80){
+              $achive = "優";
+             }else if($value >= 60){
+               $achive = "良";
+             }else if($value >= 30){
+               $achive = "可";
+             }else{
+               $achive = "不可";
+               $huka++;
+             }
+             echo "{$point}は{$value}点で、成績は{$achive}です。<br>";
+             $total = $total + $value;
+           }
+        }
+        if($huka >= 2){
+          echo "不可が{$huka}つあるので、落第です。<br>";
+        }else if($huka < 2 && $total < 200){
+          echo "合計点数が{$total}点なので、落第です。<br>";
+        }
+        $total = 0;
+        $huka = 0;
+      }
+    ?>
+    </body>
+</html>
