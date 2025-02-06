@@ -86,7 +86,7 @@ SELECT
     st.name,
     SUM(CASE WHEN sub.category = 1 THEN s.score END) AS bun,
     SUM(CASE WHEN sub.category = 2 THEN s.score END) AS ri,
-    SUM(CASE WHEN sub.category IN (1, 2) THEN s.score END) AS sum_all
+    SUM(s.score) AS sum_all
 FROM scores s
 JOIN subjects sub ON s.subject_id = sub.id
 JOIN students st ON s.student_id = st.id
