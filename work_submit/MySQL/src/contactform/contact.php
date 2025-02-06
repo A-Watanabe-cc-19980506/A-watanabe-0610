@@ -113,7 +113,7 @@ $allowed_ages = [
     <h2 class="fruits_sub_ttl" id="fruits_introduce">果物紹介</h2>
     <div class="fruits_introduce" id="showOrange" style!="display: none;">
         <div class="fruits_introduce_img">
-            <img src="img/orange.jpg" class="img_fruits">
+            <img src="css/img/orange.jpg" class="img_fruits">
         </div>
         <div class="orange orange fruits_introduce_content">
             <h1 class="font_change fruits_introduce_dtl_ttl">オレンジ</h1>
@@ -131,7 +131,7 @@ $allowed_ages = [
     </div>
     <div class="fruits_introduce" id="showGrape" style="display: none;">
         <div class="fruits_introduce_img">
-            <img src="img/grape.jpg" alt="" class="img_fruits">
+            <img src="css/img/grape.jpg" alt="" class="img_fruits">
         </div>
         <div class="grape fruits_introduce_content">
             <h1 class="font_change fruits_introduce_dtl_ttl">ブドウ</h1>
@@ -150,7 +150,7 @@ $allowed_ages = [
     </div>
     <div class="fruits_introduce" id="showStrawberry" style="display: none;">
         <div class="fruits_introduce_img">
-            <img src="img/strawberry.jpg" alt="" class="img_fruits">
+            <img src="css/img/strawberry.jpg" alt="" class="img_fruits">
         </div>
         <div class="strawberry fruits_introduce_content">
             <h1 class="font_change fruits_introduce_dtl_ttl">イチゴ</h1>
