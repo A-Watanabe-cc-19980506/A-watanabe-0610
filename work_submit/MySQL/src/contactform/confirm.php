@@ -99,7 +99,8 @@ try {
 
     // クエリ実行
     $stmt->execute();
-} catch (PDOException $e) {
+}  catch (PDOException $e) {
+    echo "エラーが発生しました: " . $e->getMessage();
 }
 ?>
 <!DOCTYPE html>
