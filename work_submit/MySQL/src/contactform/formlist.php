@@ -50,7 +50,7 @@ try {
 
 
                 <th class="font_change formlist_th">質問</th>
-                <td class="formlist_td" style="width:85%;"><?= htmlspecialchars($contact['question']) ?></td>
+                <td class="formlist_td" style="width:85%;"><?= htmlspecialchars($contact['request']) ?></td>
 
             </tr>
         <?php endforeach; ?>

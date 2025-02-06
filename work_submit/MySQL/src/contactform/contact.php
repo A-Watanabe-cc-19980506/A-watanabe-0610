@@ -61,6 +61,7 @@ $allowed_ages = [
             <a href="#fruits_merits" class="font_change fruits_select" id="link_fruits_merits">果物のある生活</a>
             <a href="#fruits_introduce" class="font_change fruits_select" id="link_fruits_introduce">果物紹介</a>
             <a href="#fruits_contact" class="font_change fruits_select">お問い合わせ</a>
+            <a href="/contactform/formlist.php" class="font_change fruits_select">お問い合わせ一覧</a>
         </div>
     </nav>
     <div class="fruits_promote">
@@ -181,47 +182,47 @@ $allowed_ages = [
         <h2 class="fruits_sub_ttl">お問い合わせ</h2>
         <form method="post" action="/contactform/confirm.php">
             <table class="fruits_contact_table">
-            <tbody>
-            <tr class="table_tr">
-                <th class="font_change table_th">お名前</th>
-                <td class="table_td">
-                    <input type="text" id="name" name="name" class="contact_input shorter" required maxlength="30">
-                </td>
-            </tr>
-            <tr class="table_tr">
-                <th class="font_change table_th">ご年齢</th>
-                <td class="table_td">
-                    <select name="age" id="age" class="contact_input shorter">
-                        <?php foreach ($allowed_ages as $value): ?>
-                            <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($value); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </td>
-            </tr>
-            <tr class="table_tr">
-                <th class="font_change table_th">性別</th>
-                <td class="table_td">
-                    <label>
-                        <input type="radio" name="gender" value="男性" required> 男性
-                    </label>
-                    <label>
-                        <input type="radio" name="gender" value="女性"> 女性
-                    </label>
-                </td>
-            </tr>
-            <tr class="table_tr">
-                <th class="font_change table_th">お問い合わせ内容</th>
-                <td class="table_td">
-                    <textarea id="question" name="question" class="contact_input taller" required maxlength="1000"></textarea>
-                </td>
-            </tr>
-            <tr class="table_tr">
-                <th class="font_change table_th">ご要望</th>
-                <td class="table_td">
-                    <textarea id="request" name="request" class="contact_input taller" required maxlength="1000"></textarea>
-                </td>
-            </tr>
-        </tbody>
+                <tbody>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">お名前</th>
+                        <td class="table_td">
+                            <input type="text" id="name" name="name" class="contact_input shorter" required maxlength="30">
+                        </td>
+                    </tr>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">ご年齢</th>
+                        <td class="table_td">
+                            <select name="age" id="age" class="contact_input shorter">
+                                <?php foreach ($allowed_ages as $value): ?>
+                                    <option value="<?= htmlspecialchars($value); ?>"><?= htmlspecialchars($value); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">性別</th>
+                        <td class="table_td">
+                            <label>
+                                <input type="radio" name="gender" value="男性" required> 男性
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="女性"> 女性
+                            </label>
+                        </td>
+                    </tr>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">お問い合わせ内容</th>
+                        <td class="table_td">
+                            <textarea id="question" name="question" class="contact_input taller" required maxlength="1000"></textarea>
+                        </td>
+                    </tr>
+                    <tr class="table_tr">
+                        <th class="font_change table_th">ご要望</th>
+                        <td class="table_td">
+                            <textarea id="request" name="request" class="contact_input taller" required maxlength="1000"></textarea>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
             <input type="checkbox" name="display_flg" value="1"> お問い合わせ内容を公開する
             <p class="font_change">上記の内容でお間違いなければ、送信ボタンを押してください。</p>

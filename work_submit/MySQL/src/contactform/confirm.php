@@ -82,14 +82,8 @@ $question = isset($_POST['question']) ? $_POST['question'] : null;
 $request = isset($_POST['request']) ? $_POST['request'] : null;
 $display_flg = isset($_POST['display_flg']) ? 1 : 0; // 未チェックなら0
 
-// デバッグ用: 送信データを確認
-var_dump($_POST);
 
 try {
-    // $pdo が null でないか確認
-    if (!$pdo) {
-        die("エラー: データベース接続が確立されていません。");
-    }
 
     // SQL準備
     $stmt = $pdo->prepare("INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
@@ -105,10 +99,7 @@ try {
 
     // クエリ実行
     $stmt->execute();
-
-    echo "データを登録しました！";
 } catch (PDOException $e) {
-    echo "エラー: " . $e->getMessage();
 }
 ?>
 <!DOCTYPE html>
@@ -169,6 +160,13 @@ try {
                 </tr>
             </tbody>
     </table>
+    <?php
+    if ($display_flg === 1) {
+        echo '<span class="public_request font_change">問い合わせを公開する</span>';
+    } else {
+        echo '<span class="private_request font_change">問い合わせを公開しない</span>';
+    }
+    ?>
     <div class="confirm">
         <p class="font_change confirm_txt">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <input type="submit" value="送信" class="confirm_btn"><button type="button" onclick="history.back()" class="confirm_btn">戻る</button>
