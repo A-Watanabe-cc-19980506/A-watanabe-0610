@@ -460,14 +460,15 @@ body {
 }
 
 .formlist_table {
-  border-spacing: 0 50px; /* 横方向（列）は 0、縦方向（行）は 40px */
-  margin: auto;
+  border-spacing: 0 10px; /* 横方向（列）は 0、縦方向（行）は 40px */
+  margin: 0;
 }
 
 .formlist_th {
   background-color: #d5ead8;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
+  width: 2vw;
+  padding: 8px 15px 45px;
+  border: solid 1px rgb(211, 211, 211);
 }
 
 .formlist_tr {
@@ -475,18 +476,30 @@ body {
 }
 
 .formlist_td {
-  margin: 20px;
-  padding: 20px;
+  width: 5vw;
+  padding: 3px 16px;
   border: solid 1px rgb(211, 211, 211);
+  text-align: center;
 }
 
-.back_to_main,.private_request,.public_request{
+.back_to_main,
+.private_request,
+.public_request {
   display: flex; /* フレックスボックスを使用 */
   align-items: center; /* 縦方向の中央揃え */
   justify-content: center; /* 横方向の中央揃え */
 }
 
-
 .public_request {
   color: red;
+}
+
+.number_setting {
+  margin: 20px;
+}
+
+.question_text {
+  width: 73vw;
+  padding: 3px 16px;
+  border: solid 1px rgb(211, 211, 211);
 }

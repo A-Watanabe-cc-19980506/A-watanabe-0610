@@ -203,10 +203,10 @@ $allowed_ages = [
                         <th class="font_change table_th">性別</th>
                         <td class="table_td">
                             <label>
-                                <input type="radio" name="gender" value="男性" required> 男性
+                                <input type="radio" name="gender" value='1' required> 男性
                             </label>
                             <label>
-                                <input type="radio" name="gender" value="女性"> 女性
+                                <input type="radio" name="gender" value='0'> 女性
                             </label>
                         </td>
                     </tr>

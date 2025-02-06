@@ -39,22 +39,28 @@ try {
 <body>
 
     <table class="formlist_table">
+        <?php $index = 0; // 番号のカウント用 
+        ?>
         <?php foreach ($contacts as $contact): ?>
+
             <tr class="formlist_tr">
-                <th class="font_change formlist_th">年齢</th>
-                <td class="formlist_td"><?= htmlspecialchars($contact['age']) ?></td>
+                <td>No.<?= $index + 1 ?></td>
+            <tr></tr>
+            <th class="font_change formlist_th">年齢</th>
+            <td class="formlist_td"><?= htmlspecialchars($contact['age']) ?></td>
 
+            <th class="font_change formlist_th">性別</th>
+            <td class="formlist_td"><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
 
-                <th class="font_change formlist_th">性別</th>
-                <td class="formlist_td"><?= $contact['gender'] == 1 ? '男性' : '女性' ?></td>
-
-
-                <th class="font_change formlist_th">質問</th>
-                <td class="formlist_td" style="width:85%;"><?= htmlspecialchars($contact['request']) ?></td>
-
+            <th class="font_change formlist_th">質問</th>
+            <td class="question_text"><?= htmlspecialchars($contact['request']) ?></td>
             </tr>
+
+            <?php $index++; // 番号を次に進める 
+            ?>
         <?php endforeach; ?>
     </table>
+
     <a href="/contactform/contact.php" class="back_to_main">メインページに戻る</a>
 
 </body>

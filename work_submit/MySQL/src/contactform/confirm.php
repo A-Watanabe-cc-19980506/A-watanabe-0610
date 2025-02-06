@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$allowed_genders = ['男性', '女性'];
+$allowed_genders = ['0', '1'];
 if (empty($_POST['gender'])) {
     $_SESSION['error']['gender'] = "この項目は必須です。";
 } elseif (!in_array($_POST['gender'], $allowed_genders, true)) {
@@ -99,7 +99,7 @@ try {
 
     // クエリ実行
     $stmt->execute();
-}  catch (PDOException $e) {
+} catch (PDOException $e) {
     echo "エラーが発生しました: " . $e->getMessage();
 }
 ?>
@@ -139,7 +139,9 @@ try {
                         性別
                     </th>
                     <td class="table_td">
-                        <?php echo (string) $_POST['gender']; ?>
+                        <?php
+                        echo $_POST['gender'] == 1 ? '男性' : '女性';
+                        ?>
 
                     </td>
                 </tr>
