@@ -125,31 +125,31 @@ $info = [
       $total = 0;
       $achive ="";
       $huka = 0;
-          foreach($info as $keys => $arra1){
-            foreach($arra1 as $key => $arra2){
-              foreach($arra2 as $point => $value){
-            if($value >= 80){
-              $achive = "優";
-             }else if($value >= 60){
-               $achive = "良";
-             }else if($value >= 30){
-               $achive = "可";
-             }else{
-               $achive = "不可";
-               $huka++;
-             }
-             echo "{$point}は{$value}点で、成績は{$achive}です。<br>";
-             $total = $total + $value;
-           }
-        }
-        if($huka >= 2){
-          echo "不可が{$huka}つあるので、落第です。<br>";
-        }else if($huka < 2 && $total < 200){
-          echo "合計点数が{$total}点なので、落第です。<br>";
-        }
-        $total = 0;
-        $huka = 0;
-      }
+      foreach($info as $keys => $arra1){
+        echo "{$arra1['name']}さんの試験結果は以下になります。<br>";
+        foreach($arra1['point'] as $key => $value){
+        if($value >= 80){
+          $achive = "優";
+         }else if($value >= 60){
+           $achive = "良";
+         }else if($value >= 30){
+           $achive = "可";
+         }else{
+           $achive = "不可";
+           $huka++;
+         }
+         echo "{$key}は{$value}点で、成績は{$achive}です。<br>";
+         $total = $total + $value;
+       }
+    if($huka >= 2){
+      echo "不可が{$huka}つあるので、落第です。<br>";
+    }else if($huka < 2 && $total < 200){
+      echo "合計点数が{$total}点なので、落第です。<br>";
+    }
+    $total = 0;
+    $huka = 0;
+    echo "<br>";
+  }
     ?>
     </body>
 </html>
