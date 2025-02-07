@@ -495,7 +495,7 @@ body {
   margin-bottom: 5vw;
 }
 
-.back_to_main,
+
 .private_request,
 .public_request {
   padding: 20px;
@@ -516,4 +516,12 @@ body {
   width: 73vw;
   padding: 3px 16px;
   border: solid 1px rgb(211, 211, 211);
+}
+
+.back_to_main {
+  margin: 40px auto;
+  display: flex; /* フレックスボックスを使用 */
+  align-items: center; /* 縦方向の中央揃え */
+  justify-content: center; /* 横方向の中央揃え */
+  width: 150px;
 }
