@@ -1,0 +1,492 @@
+/* 全体 */
+html {
+    scroll-padding-top: 72px;
+}
+  
+body{
+    font-family: Serif;
+}
+
+/* ヘッダー */
+.fruit_hamburger{
+    display: none;
+    position: fixed;
+}
+.un_shown{
+    display: none;
+}
+.fruit_head{
+    position:fixed;
+    width: 100%;
+    height: 10%;
+    top:0;
+    background-color: aliceblue;
+    display:flex;
+    z-index: 10000;
+    align-content: center;
+    justify-content: space-between;
+}
+.list_head{
+    height:100%;
+    display: flex;
+    align-content: center;
+    align-items: center;
+}
+.text_head{
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+}
+.list_three{
+    margin: 10px 20px 0 0 ;
+}
+.list_change{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0px;
+}
+.list_pack{
+    padding: 0 15px;
+    font-size:1.1vw;
+}
+
+.img_fruit{
+    position: relative;
+    filter: opacity(80%);
+    background-image:url(../img/main.jpg);  
+    background-position:center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 38vw;
+    
+}
+.img_text{
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+}
+.moji_fruit{
+    color:white;
+    font-size:6vw;
+    font-weight: bold;
+    opacity: 0;
+    animation: 2s float_text ease-in-out forwards;
+}
+@keyframes float_text{
+    0% {
+        opacity: 0;
+      }
+    
+      100% {
+        opacity: 1;
+      }
+}
+
+.h2_center{
+    text-align:  center;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    content:"";
+    display: block;
+    height:1px;
+}
+a{
+    color: black;
+    text-decoration: none;
+}
+a::active{
+    color: black;
+}
+
+/* 果物のある生活 */
+.syokai{
+    display: flex;
+    width: 85%;
+    margin: 50px auto;
+    justify-content: space-between;
+}
+.syokai_waku{
+    width: 33%;
+    border:solid 3px silver;
+    border-radius: 8%;   
+    margin-top: 50px;
+}
+.syokai_waku:nth-child(2){
+    margin-inline: 50px;
+}
+.color_maru{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    line-height: 100px;
+}
+.color_maru_text{
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 1s;
+}
+.syokai_text{
+    width: 85%;
+    margin:auto;
+}
+.syokai_item{
+    text-align: center;
+}
+@keyframes float_text_up{
+    0% {
+        opacity: 0;
+      }
+      5%{
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+      }
+}
+@keyframes float_maru_slide{
+    0%{
+        opacity: 0;
+    }
+    5%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+.syokai_content{
+    opacity: 0;
+}
+.syokai_content.is_animated{
+    animation: 2s float_text_up linear forwards;
+}
+/* width:1024px以内になった場合 */
+@media screen and (max-width:1024px){
+    .img_fruit{
+        background-size: 100%;
+    }
+    .syokai{
+        display: block;
+    }
+    .syokai_waku{
+        width: 100%;
+    }
+    .syokai_waku:nth-child(2){
+        margin-inline: 0;
+    }
+}
+/* 果物紹介*/
+.fruit_orange{
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position:relative;
+    background-color: orange;
+}
+.fruit_orange.hidden{
+    display: none;
+}
+.fruit_grape{
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position:relative;
+    background-color: #ba55d3;
+}
+.fruit_grape.hidden{
+    display: none;
+}
+.fruit_strawberry{
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position:relative;
+    background-color: #dc143c;
+}
+.fruit_strawberry.hidden{
+    display: none;
+}
+.fruit_flex{
+    width: 100%;
+    display: flex;
+    position: absolute;
+}
+.fruit_img{
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0 auto;
+    gap: 0;
+}
+.fruit_image{
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+.fruit_text{
+    padding: 0 20px;
+    width: 50%;
+    height: 75vh;
+    color: white;
+    box-sizing:border-box;
+}
+.fruit_h3{
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+.fruit_h4{
+    margin: 0;
+    font-size: 1.6vw;
+    padding-top: -10px;
+}
+.fruit_content{
+    margin:10px 0 10px 0;
+}
+.fruit_p{
+    overflow-wrap: normal;
+    padding-bottom: 10px;
+    font-size: 1.3vw;
+    margin: 0;
+}
+.button_fruit{
+    margin:50px auto;
+    padding:10px;
+    display: flex;
+    justify-content: center;
+    width: 50%;
+    height: 50px;
+}
+.button_width{
+    width: 90px;
+}
+
+#button_orange{
+    margin: auto;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    background-color: orange;
+}
+#button_grape{
+    margin: auto;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    background-color: #ba55d3;
+}
+#button_strawberry{
+    margin: auto;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    background-color: #dc143c;
+}
+#button_orange:hover{
+    height: 40px;
+    width: 40px;
+    margin-top: -10px;
+}
+#button_grape:hover{
+    height: 40px;
+    width: 40px;
+    margin-top: -10px;
+}
+#button_strawberry:hover{
+    height: 40px;
+    width: 40px;
+    margin-top: -10px;
+}
+/* お問い合わせ */
+.form_css{
+    width: 100%;
+    margin:auto;
+}
+.form_contents{
+    margin: auto;
+    width:90%;
+}
+.form_row{
+    display: flex;
+    height: 80px;
+}
+.form_row:last-child{
+    border-bottom:solid 1px silver;
+}
+.form_item{
+    background-color:#d5ead8;
+    padding:10px;
+    width: 30%;
+    font-weight: bold;
+    border-top:solid 1px silver;
+    border-left:solid 1px silver;
+}
+.form_content{
+    padding:10px;
+    width: 70%;
+    border-top:solid 1px silver;
+    border-left:solid 1px silver;
+    border-right:solid 1px silver ;
+}
+.username_size{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+.p_mini{
+    font-size: 8px;
+    font-family:"MS Pゴシック",sans-serif;
+}
+.select_size{
+    margin-top: 5px;
+    padding:5px;
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+.sexiarity_font{
+    font-family:"MS Pゴシック",sans-serif;
+}
+.textarea_size{
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: solid 1px silver;
+}
+.submit_other{
+    text-align: center;
+    padding:10px;
+}
+.submit_button{
+    cursor: default;
+    user-select: auto;
+    margin:10px;
+    border: solid 1px silver;
+}
+
+/* フッター */
+.fruit_foot{
+    text-align:center;
+}
+
+/* カラーリング */
+.color_maru#kenkou_col{
+    background-color: #ff7f50;
+    animation: 1s float_maru_slide linear forwards;
+}
+.color_maru#biyo_col{
+    background-color: #e0c0c0;
+    animation: 1.5s float_maru_slide linear forwards;
+}
+.color_maru#kohin_col{
+    background-color: #D5EAD8;;
+    animation: 2s float_maru_slide linear forwards;
+}
+/* モバイル表示(width400px想定) */
+@media screen and (max-width:400px) {
+    .fruit_head{
+        display: none;
+    }
+    .fruit_hamburger{
+        display: inline;
+        z-index: 10002;
+    }
+    #open_hamburger{
+        display: inline-block;
+        width: 30px;
+        height: 22px;
+        vertical-align: middle;
+    }
+    #img_burger{
+        position: absolute;
+        height: 35px;
+        width:35px;
+        display: block;
+        margin: -5 5 0 -5;
+    }
+    #close_hamburger{
+        display: none;
+        position: fixed;
+        z-index: 99;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        opacity: 0;
+        transition: 3s ease-in-out;
+    }
+    #hamburger_three{
+        overflow: auto;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 900;
+        width: 100%;
+        height: 10%;
+        background: #fff;
+        transition: .3s ease-in-out;
+        transform: translateX(-105%);
+        display: flex;
+        justify-content: center;
+    }
+    #button_hamburger:checked ~ #close_hamburger{
+        display: block;
+        opacity: .5;
+    }
+    #button_hamburger:checked ~ #hamburger_three {
+        -webkit-transform: translateX(0%);
+        transform: translateX(0%);
+        box-shadow: 6px 0 25px rgba(0,0,0,.15);
+      }
+    .list_pack{
+        font-size:3vw;
+    }
+    .syokai{
+        display: block;
+    }
+    .fruit_flex{
+        display: block;
+    }
+    .fruit_img{
+        position: absolute;
+        width: 100%;
+        z-index: 10;
+    }
+    .fruit_text{
+        position: absolute;
+        width: 100%;
+        z-index: 20;
+    }
+    .fruit_h3{
+        font-size:8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .fruit_h4{
+        font-size:4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .fruit_p{
+        font-size:4vw;
+        text-shadow: 1px 1px 2px black;
+        padding: 0;
+    }
+}
+
+/* PHP追加用 */
+.confirm_p{
+    margin-top: 50px;
+    font-size:25px;
+    text-align: center;
+}
+.button_flex{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
