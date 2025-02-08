@@ -310,7 +310,6 @@ h2 {
 
 }
 
-
 .slider_text1 {
     background-color: orange;
 }
@@ -322,7 +321,6 @@ h2 {
 .slider_text3 {
     background-color: #dc143c;
 }
-
 
 .content_child:nth-child(2) {
     margin-right: 50px;
