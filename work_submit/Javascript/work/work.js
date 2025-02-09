@@ -51,20 +51,24 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 /*ハンバーガーメニュー*/ 
-document.addEventListener("DOMContentLoaded", function () {
-  const hamburger = document.getElementById("hamburger");
-  const nav = document.getElementById("js-nav");
-  const overlay = document.getElementById("js-overlay");
+document.addEventListener('DOMContentLoaded', function () {
+  const hamburger = document.getElementById('hamburger');
+  const nav = document.getElementById('js-nav');
+  const overlay = document.getElementById('js-overlay');
 
-  hamburger.addEventListener("click", function () {
-      nav.classList.add("active");
-      overlay.classList.add("active");
-      hamburger.classList.remove = ('active'); 
+  hamburger.addEventListener('click', function () {
+    nav.classList.add('active');
+    overlay.classList.add('active');
+    hamburger.classList.remove = ('active'); 
   });
-
-  overlay.addEventListener("click", function () {
-      nav.classList.remove("active");
-      overlay.classList.remove("active");
-      hamburger.classList.add= ('active');
+  overlay.addEventListener('click', function () {
+    nav.classList.remove('active');
+    overlay.classList.remove('active');
+    hamburger.classList.add= ('active');
+  });
+  nav.addEventListener('click', function(){
+    nav.classList.remove('active');
+    overlay.classList.remove('active');
+    hamburger.classList.add('active');
   });
 });
