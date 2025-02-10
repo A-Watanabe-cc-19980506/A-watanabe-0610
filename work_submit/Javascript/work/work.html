@@ -155,50 +155,49 @@
             </section>
             <section id="contact">
                 <h2 class="subtitle">お問い合わせ</h2>
-                <div class="contact-form">
-                    <form action="#">
-                        <table>
-                            <tr>
-                                <th>お名前</th>
-                                <td>
-                                    <input class="form-input" type="text">
-                                    <div class="name-example">例）山田 太郎</div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th>ご年齢</th>
-                                <td>
-                                    <select class="form-input" name="old">
-                                        <option>20歳未満</option>
-                                        <option>20～29歳</option>
-                                        <option>30～39歳</option>
-                                        <option>40～49歳</option>
-                                        <option>50～59歳</option>
-                                        <option>60～69歳</option>
-                                        <option>70歳以上</option>
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th>性別</th>
-                                <td>
-                                    <div class="form-input-radio">
-                                        <label><input type="radio" name="gender" value="男" id="man">男性</label>
-                                        <label><input type="radio" name="gender" value="女" id="woman">女性</label>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th>お問い合わせ内容</th>
-                                <td>
-                                    <textarea class="form-input input-message" name="message"></textarea>
-                                </td>
-                            </tr>
-                        </table>
-                        <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                        <div class="input-btn"><input class="submit-btn" type="submit" value="送信"></div>
-                    </form>
-                </div>
+                <form action="#">
+                    <div class="contact-form">
+                        <div class="table-row">
+                            <div class="form-text">お名前</div>
+                            <div class="form-content">
+                                <input class="form-input" type="text">
+                                <div class="name-example">例）山田 太郎</div>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div class="form-text">ご年齢</div>
+                            <div class="form-content">
+                                <select class="form-input" name="old">
+                                    <option>20歳未満</option>
+                                    <option>20～29歳</option>
+                                    <option>30～39歳</option>
+                                    <option>40～49歳</option>
+                                    <option>50～59歳</option>
+                                    <option>60～69歳</option>
+                                    <option>70歳以上</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div class="form-text">性別</div>
+                            <div class="form-content">
+                                <div class="form-input-radio">
+                                    <label><input type="radio" name="gender" value="男" id="man">男性</label>
+                                    <label><input type="radio" name="gender" value="女" id="woman">女性</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div class="form-text">お問い合わせ内容</div>
+                            <div class="form-content">
+                                <textarea class="form-input input-message" name="message"></textarea> 
+                            </div>
+                        </div>
+                    </div> 
+                    <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                    <div class="input-btn"><input class="submit-btn" type="submit" value="送信"></div>
+                      
+                </form>
             </section>
             <footer>
                 <div class="copy-right">

@@ -28,6 +28,7 @@ a{
     align-items: center;
     padding: 0;
     margin-right: 20px;
+    font-size: 1.1vw;
 }
 .nav-item{
     padding: 0 13px;
@@ -326,29 +327,28 @@ section{
 .contact-form{
     width: 90%;
     margin: auto;
+    border-top: 1px solid #aaa;
+    border-left: 1px solid #aaa;
+    border-right: 1px solid #aaa;
 }
-.contact-form table{
-    width: 100%;
-    height: 50%;
-    border: 1px solid #aaa;
-    border-collapse: collapse;
-}
-.contact-form th{
+.form-text{
     text-align: left;
+    font-weight: bold;
     width: 30%;
     padding: 10px;
-    vertical-align: top;
     background-color: #d7ead8;
-    border: 1px solid #aaa;
+    border-bottom: 1px solid #aaa;
 }
-.contact-form td{
+.form-content{
     width: 70%;
-    border: 1px solid #aaa;
+    border-bottom: 1px solid #aaa;
+    border-left: 1px solid #aaa;
     padding: 10px;
     vertical-align: top;
 }
-.contact-form tr{
-    height: 25%;
+.table-row{
+    display: flex;
+    height: 80px;
 }
 .form-input{
     width: 100%;
@@ -358,7 +358,7 @@ section{
 .name-example{
     margin: 10px 0;
     font-weight: bold;
-    font-size: 10px;
+    font-size: 8px;
 }
 .input-message{
     height: 100%;
@@ -369,9 +369,13 @@ label{
 .input-btn{
     text-align: center;
 }
-.contact-form p{
+.submit-btn{
+    border: 1px solid #aaa;
+}
+#contact p{
     text-align: center;
-    padding:10px;
+    margin-top: 50px;
+    margin-bottom: 30px;
 }
 /*フッター*/
 footer{
@@ -392,6 +396,9 @@ footer{
     }
     .hamburger-menu{
         display: block;
+    }
+    .nav-list{
+        font-size: 3vw;
     }
     /*ハンバーガーここまで*/
     .top-area{
