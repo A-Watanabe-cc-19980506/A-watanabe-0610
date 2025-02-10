@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$allowed_genders = ['男性', '女性'];
+$allowed_genders = ['1', '2'];
 if (empty($_POST['gender'])) {
     $_SESSION['error']['gender'] = "この項目は必須です。";
 } elseif (!in_array($_POST['gender'], $allowed_genders, true)) {
@@ -40,20 +40,24 @@ if (empty($_POST['name'])) {
 
 
 
-// inquiry のバリデーション
-if (empty($_POST['inquiry'])) {
-    $_SESSION['error']['inquiry'] = "この項目は必須です。";
-} elseif (mb_strlen($_POST['inquiry']) > 1000) {
+// question のバリデーション
+if (empty($_POST['question'])) {
+    $_SESSION['error']['question'] = "この項目は必須です。";
+} elseif (mb_strlen($_POST['question']) > 1000) {
     // 最大文字数エラー
-    $_SESSION['error']['inquiry'] = "1000文字以内で入力してください。";
+    $_SESSION['error']['question'] = "1000文字以内で入力してください。";
 }
 
 // エラーが出たら、リダイレクト
 if (!empty($_SESSION['error'])) {
-    header('Location: /contactform/contact.php#inquiry');
+    header('Location: /contactform/contact.php#question');
 }
 
+$display_flg = isset($_POST['display_flg']) ? 1 : 0; // 未チェックなら0
+
 ?>
+
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -68,9 +72,15 @@ if (!empty($_SESSION['error'])) {
 <body>
     <table class="fruits_contact_table confirm_table">
         <form method="post" action="/contactform/thanks.php">
+            <input type="hidden" name="name" value="<?php echo htmlspecialchars($_POST['name']); ?>">
+            <input type="hidden" name="age" value="<?php echo htmlspecialchars($_POST['age']); ?>">
+            <input type="hidden" name="gender" value="<?php echo htmlspecialchars($_POST['gender']); ?>">
+            <input type="hidden" name="question" value="<?php echo htmlspecialchars($_POST['question']); ?>">
+            <input type="hidden" name="request" value="<?php echo htmlspecialchars($_POST['request']); ?>">
+            <input type="hidden" name="display_flg" value="<?php echo $_POST['display_flg']; ?>">
             <tbody>
                 <tr class="table_tr">
-                    <th class="font_change table_th confirm_th">
+                    <th class="font_change table_th_confirm confirm_th">
                         お名前
                     </th>
                     <td class="table_td">
@@ -78,7 +88,7 @@ if (!empty($_SESSION['error'])) {
                     </td>
                 </tr>
                 <tr class="table_tr">
-                    <th class="font_change table_th">
+                    <th class="font_change table_th_confirm">
                         ご年齢
                     </th>
                     <td class="table_td">
@@ -86,11 +96,13 @@ if (!empty($_SESSION['error'])) {
                     </td>
                 </tr>
                 <tr class="table_tr">
-                    <th class="font_change table_th">
+                    <th class="font_change table_th_confirm">
                         性別
                     </th>
                     <td class="table_td">
-                        <?php echo (string) $_POST['gender']; ?>
+                        <?php
+                        echo $_POST['gender'] == 1 ? '男性' : '女性';
+                        ?>
 
                     </td>
                 </tr>
@@ -99,11 +111,26 @@ if (!empty($_SESSION['error'])) {
                         お問い合わせ内容
                     </th>
                     <td class="table_td">
-                        <?php echo htmlspecialchars($_POST['inquiry']); ?>
+                        <?php echo htmlspecialchars($_POST['question']); ?>
+                    </td>
+                </tr>
+                <tr class="table_tr">
+                    <th class="font_change table_th">
+                        ご要望
+                    </th>
+                    <td class="table_td">
+                        <?php echo htmlspecialchars($_POST['request']); ?>
                     </td>
                 </tr>
             </tbody>
     </table>
+    <?php
+    if ($display_flg === 1) {
+        echo '<span class="public_request font_change">問い合わせを公開する</span>';
+    } else {
+        echo '<span class="private_request font_change">問い合わせを公開しない</span>';
+    }
+    ?>
     <div class="confirm">
         <p class="font_change confirm_txt">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <input type="submit" value="送信" class="confirm_btn"><button type="button" onclick="history.back()" class="confirm_btn">戻る</button>

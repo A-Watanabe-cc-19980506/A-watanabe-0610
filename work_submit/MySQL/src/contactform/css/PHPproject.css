@@ -23,7 +23,6 @@ body {
 }
 
 @media screen and (max-width: 400px) {
-
   body {
     margin: 8px;
   }
@@ -103,7 +102,7 @@ body {
 }
 
 .fruits_company {
-  font-size: 1.7vw;
+  font-size: 1.5vw;
   font-weight: bold;
 }
 
@@ -331,7 +330,7 @@ body {
 
 .fruits_btn {
   width: 400px;
-  margin: 45px;
+  margin: 35px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -384,30 +383,39 @@ body {
 
 .table_th {
   background-color: #d5ead8;
+  width: 250px;
+  text-align: left;
+  padding: 10px 8px 40px;
+  border: solid 1px rgb(187, 187, 187);
+}
+
+.table_th_confirm {
+  background-color: #d5ead8;
   width: 200px;
   text-align: left;
-  padding: 10px 20px 40px;
-  border: solid 1px lightgray;
+  padding: 10px 12px 42px;
+  font-size: 16px;
+  border: solid 1px rgb(187, 187, 187);
 }
 
 .table_td {
   width: 600px;
-  padding: 10px;
+  padding: 0px 10px;
   text-align: left;
 }
 
 .table_tr {
-  border: solid 1px rgb(211, 211, 211);
+  border: solid 1px rgb(187, 187, 187);
 }
 
 .contact_input {
   width: 95%;
   border: solid 1px lightgray;
   resize: none;
-}
+  }
 
 .shorter {
-  height: 30px;
+  height: 25px;
 }
 
 .taller {
@@ -441,11 +449,11 @@ body {
 
 .confirm_btn {
   margin: auto 2px;
-  border:solid 1px silver;
+  border: solid 1px silver;
 }
 
 .confirm_th {
-  width:31%;
+  width: 31%;
   padding: auto;
 }
 
@@ -458,5 +466,62 @@ body {
   font-size: 25px;
   font-weight: bold;
   text-align: center;
+}
 
+.formlist_table {
+  border-spacing: 0 10px; /* 横方向（列）は 0、縦方向（行）は 40px */
+  margin: 0;
+}
+
+.formlist_th {
+  background-color: #d5ead8;
+  width: 2vw;
+  padding: 8px 15px 45px;
+  border: solid 1px rgb(211, 211, 211);
+}
+
+.formlist_tr {
+  border: solid 1px rgb(211, 211, 211);
+}
+
+.formlist_td {
+  width: 5vw;
+  padding: 3px 16px;
+  border: solid 1px rgb(211, 211, 211);
+  text-align: center;
+}
+
+.select_public {
+  margin-bottom: 5vw;
+}
+
+
+.private_request,
+.public_request {
+  padding: 20px;
+  display: flex; /* フレックスボックスを使用 */
+  align-items: center; /* 縦方向の中央揃え */
+  justify-content: center; /* 横方向の中央揃え */
+}
+
+.public_request {
+  color: red;
+}
+
+.number_setting {
+  margin: 20px;
+}
+
+.question_text {
+  width: 73vw;
+  padding: 3px 16px;
+  border: solid 1px rgb(211, 211, 211);
+}
+
+.back_to_main {
+  margin: 40px auto;
+  display: flex; /* フレックスボックスを使用 */
+  align-items: center; /* 縦方向の中央揃え */
+  justify-content: center; /* 横方向の中央揃え */
+  width: 150px;
 }
