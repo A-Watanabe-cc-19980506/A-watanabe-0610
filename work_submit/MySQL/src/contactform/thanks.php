@@ -36,7 +36,7 @@ $age = isset($_POST['age']) ? $_POST['age'] : null;
 $gender = isset($_POST['gender']) ? $_POST['gender'] : null;
 $question = isset($_POST['question']) ? $_POST['question'] : null;
 $request = isset($_POST['request']) ? $_POST['request'] : null;
-$display_flg = isset($_POST['display_flg']) ? 1 : 0; // 未チェックなら0
+$display_flg = (isset($_POST['display_flg']) && $_POST['display_flg'] == "1") ? 1 : 0;
 
 
 try {
