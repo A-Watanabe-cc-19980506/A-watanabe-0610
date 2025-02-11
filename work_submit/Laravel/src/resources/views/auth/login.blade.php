@@ -42,7 +42,7 @@
             <button type="submit">ログイン</button>
         </div>
     </form>
-    <a href="" class="link_register">会員登録がまだの方はコチラ</a>
+    <a href="/register" class="link_register">会員登録がまだの方はコチラ</a>
 </div>
 </div>
 

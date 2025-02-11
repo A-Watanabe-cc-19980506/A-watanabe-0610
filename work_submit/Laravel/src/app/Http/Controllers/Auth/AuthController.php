@@ -67,6 +67,11 @@ class AuthController extends Controller
 
         event(new Registered($user));
 
-        return redirect()->route('login')->with('success', '登録が完了しました。ログインしてください。');
+        return redirect()->route('register_confirm')->with('success', '登録が完了しました。登録内容を確認してください。');
+    }
+
+    public function showRegisterConfirm()
+    {
+        return view('auth.register_confirm');
     }
 }

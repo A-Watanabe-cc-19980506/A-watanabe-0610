@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 
 <head>
     <meta charset="UTF-8">
@@ -13,7 +13,7 @@
     <div class="authentication">
         <div class="container">
             <h2 class="authentication_ttl">ユーザー登録</h2>
-            <form method="POST" action="{{ route('register') }}">
+            <form method="GET" action="{{ route('register_confirm') }}">
                 @csrf
 
                 <div class="form-group name-group">
