@@ -421,6 +421,9 @@ footer{
     .photo{
         display: none;
     }
+    .main-title{
+        font-size: 5.5vw;
+    }
     .slide-contents{
         width: 100%;
         background-repeat: none;
