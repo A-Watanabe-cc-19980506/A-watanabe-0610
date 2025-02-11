@@ -1,7 +1,59 @@
 .authentication {
-    display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: aqua;
+    margin: auto;
+}
+
+.authentication_ttl {
+margin-top: 8%;
+font-size: 30px;
+font-weight: bold;
+
+}
+
+.authentication_input {
+    justify-content: left;
+    align-items: left;
+    text-align: left;
+}
+
+/* フォーム全体の幅を調整 */
+.container {
+    width: 50%;
+    margin: auto;
+}
+
+/* ラベルと入力欄を横並びにする */
+.form-group {
+    display: block;
+    align-items: center; /* 縦方向の中央揃え */
+    margin-bottom: 10px; /* フィールド間の余白 */
+}
+
+/* ラベルのスタイル */
+.form-group label {
+    width: 100%; 
+    text-align: left; 
+    font-weight: bold;
+    margin: 20px 0 0;
+
+}
+
+/* 入力フィールドのスタイル */
+.form-group input {
+    width: 100%; /* ラベルの幅を固定 */
+    border: 1px solid #b1b1b1;
+    height: 40px;
+}
+
+/* ボタンのスタイル */
+.form-group button {
+    width: 100%;
+    padding: 8px;
+    background-color: #ff0000;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
 }

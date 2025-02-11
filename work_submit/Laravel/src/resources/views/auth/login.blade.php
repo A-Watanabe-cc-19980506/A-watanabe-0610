@@ -1,48 +1,50 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ログイン</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{{ asset('css/style.css') }}" rel="stylesheet"> <!-- ✅ 修正済み -->
+    <link href="/css/style.css" rel="stylesheet">
 </head>
-<body class="d-flex align-items-center justify-content-center vh-100 bg-light">
 
-        <div class="authentication">
-            <div class="">
-                        <h3>ログイン</h3>
-                    </div>
-                    <div class="">
-                        @if ($errors->any())
-                            <div class="">
-                                <ul>
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
+<body>
+<div class="authentication">
+    <div class="authentication_ttl">
+        <h3 class="authentication_ttl">ログイン</h3>
+    </div>
+    <div>
+        @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
 
-                        <form method="POST" action="{{ route('login') }}">
-                            @csrf
-                            <div class="">
-                                <label for="email" class="">メールアドレス</label>
-                                <input type="email" class="" id="email" name="email" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="password" class="">パスワード</label>
-                                <input type="password" class="" id="password" name="password" required>
-                            </div>
-                            <div class="d-grid">
-                                <button type="submit" class="">ログイン</button>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="card-footer text-center">
-                        <a href="#">パスワードを忘れた場合</a>
-                    </div>
-                </div>
+        @endif
+    </div>
+    <div class="container">
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
 
+        <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">パスワード</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">ログイン</button>
+        </div>
+    </form>
+</div>
+
+</div>
 </body>
+
 </html>

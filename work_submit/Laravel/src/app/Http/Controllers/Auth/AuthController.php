@@ -29,7 +29,7 @@ class AuthController extends Controller
 
         // 認証処理
         if (Auth::attempt($request->only('email', 'password'))) {
-            return redirect()->intended('/home'); // 成功時 `/home` へリダイレクト
+            return redirect()->intended('/リダイレクト先？'); // 成功時 `/home` へリダイレクト
         }
 
         // 認証失敗時
