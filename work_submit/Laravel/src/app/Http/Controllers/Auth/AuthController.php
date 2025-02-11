@@ -87,11 +87,11 @@ public function registerComplete(Request $request)
         'role' => $request->role ?? 0,
     ]);
 
-    return redirect('/register_complete');
+    return redirect('auth.register_complete');
 }
 
 public function showRegisterComplete()
 {
-return view('register_complete');
+return view('auth.register_complete');
 }
 }
