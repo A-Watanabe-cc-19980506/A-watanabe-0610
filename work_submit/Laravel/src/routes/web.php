@@ -26,3 +26,6 @@ Route::post('login', [AuthController::class, 'login']);
 Route::get('/home', function () {
     return view('home');
 })->middleware('auth');
+
+Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);

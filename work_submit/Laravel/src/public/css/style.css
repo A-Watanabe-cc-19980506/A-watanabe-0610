@@ -14,8 +14,6 @@ font-weight: bold;
 
 .authentication_input {
     justify-content: left;
-    align-items: left;
-    text-align: left;
 }
 
 /* フォーム全体の幅を調整 */
@@ -56,4 +54,22 @@ font-weight: bold;
     font-weight: bold;
     border: none;
     cursor: pointer;
+}
+
+.link_register {
+    display: block; 
+    text-align: right; 
+}
+
+/*register*/
+
+.name-group {
+    display: flex;
+    gap: 10px; /* 姓と名の間に余白を入れる */
+}
+
+.name-field {
+    display: flex;
+    flex-direction: column;
+    width: 50%; /* それぞれ半分の幅を確保 */
 }
