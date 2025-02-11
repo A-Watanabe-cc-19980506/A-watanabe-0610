@@ -13,48 +13,46 @@
     <div class="authentication">
         <div class="container">
             <h2 class="authentication_ttl">ユーザー登録</h2>
-            <form method="GET" action="{{ route('register_confirm') }}">
-                @csrf
+            <form method="POST" action="{{ route('register_confirm') }}">
+    @csrf
+    <div class="form-group name-group">
+        <div class="name-field">
+            <label for="last_name">姓</label>
+            <input type="text" id="last_name" name="last_name_kanji" required>
+        </div>
 
-                <div class="form-group name-group">
-                    <div class="name-field">
-                        <label for="last_name">姓</label>
-                        <input type="text" id="last_name" name="last_name" required>
-                    </div>
+        <div class="name-field">
+            <label for="first_name">名</label>
+            <input type="text" id="first_name" name="first_name_kanji" required>
+        </div>
+    </div>
 
-                    <div class="name-field">
-                        <label for="first_name">名</label>
-                        <input type="text" id="first_name" name="first_name" required>
-                    </div>
-                </div>
+    <div class="form-group name-group">
+        <div class="name-field">
+            <label for="last_name_kana">セイ</label>
+            <input type="text" id="last_name_kana" name="last_name_kana" required>
+        </div>
 
-                <div class="form-group name-group">
-                    <div class="name-field">
-                        <label for="last_name">セイ</label>
-                        <input type="text" id="last_name" name="last_name" required>
-                    </div>
+        <div class="name-field">
+            <label for="first_name_kana">メイ</label>
+            <input type="text" id="first_name_kana" name="first_name_kana" required>
+        </div>
+    </div>
 
-                    <div class="name-field">
-                        <label for="first_name">メイ</label>
-                        <input type="text" id="first_name" name="first_name" required>
-                    </div>
-                </div>
+    <div class="form-group">
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email" required>
+    </div>
 
+    <div class="form-group">
+        <label for="password">パスワード</label>
+        <input type="password" id="password" name="password" required>
+    </div>
 
-                <div class="form-group">
-                    <label for="email">メールアドレス</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="password">パスワード</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
-
-                <div class="form-group">
-                    <button type="submit">送信</button>
-                </div>
-            </form>
+    <div class="form-group">
+        <button type="submit">送信</button>
+    </div>
+</form>
         </div>
     </div>
 

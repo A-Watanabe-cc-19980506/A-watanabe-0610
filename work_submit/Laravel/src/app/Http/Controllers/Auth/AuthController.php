@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User; // ← Userモデルのuse宣言を追加
+use Illuminate\Support\Facades\Hash; // パスワードのハッシュ化に必要
 
 class AuthController extends Controller
 {
@@ -51,27 +53,45 @@ class AuthController extends Controller
     }
 
     // 登録処理
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+
+
+    public function registerConfirm(Request $request)
+{
+    // 入力データを取得
+    $request->validate([
+        'last_name_kanji' => 'required|string|max:255',
+        'first_name_kanji' => 'required|string|max:255',
+        'last_name_kana' => 'required|string|max:255',
+        'first_name_kana' => 'required|string|max:255',
+        'email' => 'required|string|email|max:255|unique:users',
+        'password' => 'required|string|min:8',
         ]);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+    // 入力データを次の画面へ渡す
+    $input = $request->all();
 
-        event(new Registered($user));
+    // register_confirm.blade.php にデータを渡す
+    return view('auth.register_confirm', compact('input'));
+}
 
-        return redirect()->route('register_confirm')->with('success', '登録が完了しました。登録内容を確認してください。');
-    }
+public function registerComplete(Request $request)
+{
+    // ユーザー作成
+    $user = User::create([
+        'last_name_kanji' => $request->last_name_kanji,
+        'first_name_kanji' => $request->first_name_kanji,
+        'last_name_kana' => $request->last_name_kana,
+        'first_name_kana' => $request->first_name_kana,
+        'email' => $request->email,
+        'password' => Hash::make($request->password),
+        'role' => $request->role ?? 0,
+    ]);
 
-    public function showRegisterConfirm()
-    {
-        return view('auth.register_confirm');
-    }
+    return redirect('/register_complete');
+}
+
+public function showRegisterComplete()
+{
+return view('register_complete');
+}
 }
