@@ -1,22 +1,28 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Admin\AdminController; // ✅ 追加
+use App\Http\Controllers\Admin\ProductController; // ✅ 追加
+use App\Http\Controllers\Admin\AdminLoginController; // ✅ 追加
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+  Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+  // 管理者ログイン画面
+  Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login'); // ✅ 修正
 });
+
+// ユーザー用ログイン画面
+Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
+
+// ログイン処理（POST）
+Route::post('login', [AuthController::class, 'login']);
+
+// ログイン後のリダイレクト先
+Route::get('/home', function () {
+    return view('home');
+})->middleware('auth');
