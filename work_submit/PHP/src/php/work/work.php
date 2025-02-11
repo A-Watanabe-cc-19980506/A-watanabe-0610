@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <html>
     <head>
         <title>株式会社LWF</title>
@@ -180,41 +183,108 @@
                         <div class="form_row">
                             <div class="form_item">お名前</div>
                             <div class="form_content">
-                                <input type="text" name="username" class="username_size" required><br>
-                                <p class="p_mini">例）山田　太郎</p>
+                                <input type="text" name="username" class="username_size" required maxlength=30><br>
+                                <?php 
+                                echo $errors_name;
+                                ?>
                             </div>
                         </div>
                         <div class="form_row">
                             <div class="form_item">ご年齢</div>
                             <div class="form_content">
-                                <select name="age" class="select_size">
-                                    <option>20歳未満</option>
-                                    <option>20~29歳</option>
-                                    <option>30~39歳</option>
-                                    <option>40~49歳</option>
-                                    <option>50~59歳</option>
-                                    <option>60~69歳</option>
-                                    <option>70歳以上</option>
+                                <select name="age" class="select_size" required>
+                                <?php
+                                    $i = 0;
+                                    $age = [];
+                                    $age[0] = 20;
+                                    echo "<option>{$age[$i]}歳未満</option>";
+                                    while($i < 10){
+                                        $age[$i+1] = $age[$i] + 9;
+                                        echo "<option>{$age[$i]}～{$age[$i+1]}歳</option>";
+                                        $age[$i+2] = $age[$i+1]+1;
+                                        $i+=2;
+                                    }
+                                    echo "<option>{$age[$i]}歳以上</option>";
+                                ?>
                                 </select>
+                                <?php
+                                echo $errors_age;
+                                ?>
                             </div>
                         </div>
                         <div class="form_row">
                             <div class="form_item">性別</div>
                             <div class="form_content sexiarity_font">
                                 <input type="radio" name="sexiarity" value="mals" required>男性<br>
-                                <input type="radio" required name="sexiarity" value="femals" required>女性
+                                <input type="radio" required name="sexiarity" value="femals">女性
+                                <?php
+                                echo $errors_sexiarity;
+                                ?>
                             </div>
                         </div>
                         <div class="form_row">
                             <div class="form_item">お問い合わせ内容</div>
                             <div class="form_content">
-                                <textarea name="submit_other" class="textarea_size" required></textarea>
+                                <textarea name="submit_other" class="textarea_size" required maxlength=1000></textarea>
+                                <?php
+                                echo $errors_other;
+                                ?>
                             </div>
                         </div>
                     </div>
                     <div class="submit_other">
                         <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                         <input type="submit" value="送信" class="submit_button">
+                        <?php
+                        $errors_name = '<p class="error_msg">この項目は必須です。</p>';
+                        $errors_age = '<p class="error_msg">この項目は必須です。</p>';
+                        $errors_sexiarity = '<p class="error_msg">この項目は必須です。</p>';
+                        $errors_other = '<p class="error_msg">この項目は必須です。</p>';
+                        $_SESSION['username'] =  $_POST['username'];
+                        $_SESSION['age'] = $_POST['age'];
+                        $_SESSION['sexiarity'] = $_POST['sexiarity'];
+                        $_SESSION['submit_other'] = $_POST['submit_other'];
+                        $redirecter = 3;
+                        if(isset($_POST)){
+                            if(empty($_SESSION['username'])){
+                                $redirecter++;
+                                $errors_name = '';
+                                $_SESSION['errors'] = $errors_name;
+                            } elseif (mb_strlen($_SESSION['username'] > 30)){
+                                $errors_name = '<p class="error_msg">お名前は30文字以内で入力してください。</p>';
+                                $_SESSION['errors'] = $errors_name;
+                            } else{
+                                $_SESSION['errors'] = $errors_name;
+                            }
+                            if(!empty($_SESSION['age'])){
+                                $redirecter++;
+                                
+                                $_SESSION['errors'] = $errors_age;
+                            } else {
+                                $_SESSION['errors'] = $errors_age;
+                            }
+                            if(!empty($_SESSION['sexiarity'])){
+                                $redirecter++;
+                                $errors_sexiarity= '';
+                                $_SESSION['errors'] = $errors_sexiarity;
+                            } else {
+                                $_SESSION['errors'] = $errors_sexiarity;
+                            }                        
+                            if(!empty($_SESSION['submit_other'])){
+                                $redirecter++;
+                                $errors_other = '';
+                                $_SESSION['errors'] = $errors_other;
+                            } elseif (mb_strlen($_SESSION['submit_other']) > 1000 ){
+                                $errors_other =  '<p class="error_msg">お問い合わせは1000文字以内で入力してください。</p>';
+                                $_SESSION['errors'] = $errors_other;
+                            } else {
+                                $_SESSION['errors'] = $errors_other;
+                            }  
+                        }
+                        $redirecter = 3;
+                        $_SESSION['redirecter'] = $redirecter;
+                    ?>
+
                     </div>
                 </form>
             </div>
