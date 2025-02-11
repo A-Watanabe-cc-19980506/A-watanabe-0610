@@ -23,5 +23,11 @@ $list3 = array(2000,2010,2030,2040); -->
 ?>
 
 <?php
-  $list3 = array(2000,2010,2030,2040);
+  $lists = array(2000,2010,2030,2040);
+  $sum = 0;
+  foreach ($lists as $list) {
+      $sum = $sum + $list;
+  }
+  echo $sum
+  ?>
   
