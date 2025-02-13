@@ -26,10 +26,10 @@ Route::post('login', [AuthController::class, 'login']);
 Route::get('/home', function () {
     return view('home');
 })->middleware('auth');
-
 Route::get('/register', [AuthController::class, 'showRegistrationForm']);
-Route::post('/register', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 Route::post('/register_confirm', [AuthController::class, 'registerConfirm'])->name('register_confirm');
-Route::get('/register_complete', [AuthController::class, 'registerComplete']);
-Route::post('/register_complete', [AuthController::class, 'registerComplete']);
+Route::get('/register_confirm', [AuthController::class, 'showRegisterConfirmForm'])->name('register_confirm_form'); // 確認画面の表示用
+Route::post('/register_complete', [AuthController::class, 'registerComplete'])->name('register_complete');
+Route::get('/register_complete', [AuthController::class, 'showRegisterComplete'])->name('register_complete_form');
+
 
