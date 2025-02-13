@@ -1,0 +1,145 @@
+.div-1 {
+  width: 100%;
+  background-color: lightgray;
+}
+
+#table-main {
+  border-collapse: collapse;
+}
+
+.table-th {
+  border-top: solid 1px gray;
+  border-left: solid 1px gray;
+  border-right: solid 1px gray;
+}
+
+.table-td {
+  border-top: solid 1px gray;
+  border-left: solid 1px gray;
+  border-bottom: solid 1px gray;
+  border-right: solid 1px gray;
+  text-align: center;
+}
+
+.div-2 {
+  text-align: center;
+}
+
+.text-decration {
+  color: red;
+  font-weight: bold;
+}
+
+.main-img {
+  border-radius: 10%;
+  background-position: center center;
+}
+
+.div-3 {
+  width: 100%;
+  background-color: lightgray;
+}
+
+.ul-1 {
+  list-style: none;
+  padding-left: 0;
+}
+
+.li-1:hover {
+  color: blue;
+}
+
+.div-4 {
+  width: 1000px;
+  height: 500px;
+  background-color: gray;
+  margin: auto;
+  position: relative;
+}
+
+.div-circle-left-top {
+  width: 100px;
+  height: 100px;
+  background-color: lightgray;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.div-diamond-left-top {
+  width: 71.4px;
+  height: 71.4px;
+  left: 114.3px;
+  top: 14.3px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+  position: absolute;
+}
+
+.div-circle-right-top {
+  width: 100px;
+  height: 100px;
+  background-color: lightgray;
+  position: absolute;
+  right: 0px;
+  border-radius: 50%;
+}
+
+.div-diamond-right-top {
+  position: absolute;
+  width: 71.4px;
+  height: 71.4px;
+  right: 14.3px;
+  top: 114.3px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+}
+
+.div-circle-left-bottom {
+  width: 100px;
+  height: 100px;
+  background-color: lightgray;
+  position: absolute;
+  border-radius: 50%;
+  bottom: 0px;
+}
+
+.div-diamond-left-bottom {
+  width: 71.4px;
+  height: 71.4px;
+  bottom: 114.3px;
+  left: 14.3px;
+  background-color: lightgray;
+  transform: rotate(45deg);
+  position: absolute;
+}
+
+.div-diamond-right-bottom {
+  position: absolute;
+  width: 71.4px;
+  height: 71.4px;
+  background-color: lightgray;
+  bottom: 14.3px;
+  right: 114.3px;
+  transform: rotate(45deg);
+}
+
+.div-circle-right-bottom {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  bottom: 0px;
+  right: 0px;
+  background-color: lightgray;
+}
+
+.text-1 {
+  position: absolute;
+  top: 200px;
+  left: 350px;
+}
+
+.text-2 {
+  color: white;
+  text-shadow: 2px 2px black;
+}
