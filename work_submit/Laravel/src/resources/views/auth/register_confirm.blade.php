@@ -15,33 +15,34 @@
             <h2 class="authentication_ttl">ユーザー登録</h2>
             <form method="POST" action="{{ route('register_confirm') }}">
     @csrf
+                <input type="hidden" name="password" value="{{ $input['password'] }}">
     <div class="form-group name-group">
         <div class="name-field">
             <label for="last_name">姓</label>
-            <input type="text" id="last_name" name="last_name_kanji" required>
+            <input type="text" id="last_name" name="last_name_kanji" value="{{ $input['last_name_kanji'] }}" required>
         </div>
 
         <div class="name-field">
             <label for="first_name">名</label>
-            <input type="text" id="first_name" name="first_name_kanji" required>
+            <input type="text" id="first_name" name="first_name_kanji" value="{{ $input['first_name_kanji'] }}" required>
         </div>
     </div>
 
     <div class="form-group name-group">
         <div class="name-field">
             <label for="last_name_kana">セイ</label>
-            <input type="text" id="last_name_kana" name="last_name_kana" required>
+            <input type="text" id="last_name_kana" name="last_name_kana" value="{{ $input['last_name_kana'] }}" required>
         </div>
 
         <div class="name-field">
             <label for="first_name_kana">メイ</label>
-            <input type="text" id="first_name_kana" name="first_name_kana" required>
+            <input type="text" id="first_name_kana" name="first_name_kana" value="{{ $input['first_name_kana'] }}" required>
         </div>
     </div>
 
     <div class="form-group">
         <label for="email">メールアドレス</label>
-        <input type="email" id="email" name="email" required>
+        <input type="email" id="email" name="email" value="{{ $input['email'] }}" required>
     </div>
 
     <div class="form-group">
