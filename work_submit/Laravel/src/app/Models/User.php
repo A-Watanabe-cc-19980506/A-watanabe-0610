@@ -24,6 +24,7 @@ class User extends Authenticatable
         'first_name_kana',
         'last_name_kana',
         'password',
+        'role',
     ];
 
     /**
@@ -34,7 +35,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
-        'role',
+        
     ];
 
     /**
