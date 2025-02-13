@@ -58,12 +58,6 @@ class AuthController extends Controller
     public function registerConfirm(Request $request)
 {
     // 入力データを取得
-
-}
-
-public function registerComplete(Request $request)
-{
-
     $request->validate([
         'last_name_kanji' => 'required|string|max:255',
         'first_name_kanji' => 'required|string|max:255',
@@ -77,12 +71,12 @@ public function registerComplete(Request $request)
     $input = $request->all();
 
     // register_confirm.blade.php にデータを渡す
-    return redirect()->route('auth.register_confirm', compact('input'));
-
+    return view('auth.register_confirm', compact('input'));
 }
 
-public function showRegisterComplete()
+public function registerComplete(Request $request)
 {
+    
     $user = User::create([
         'last_name_kanji' => $request->last_name_kanji,
         'first_name_kanji' => $request->first_name_kanji,
@@ -92,6 +86,8 @@ public function showRegisterComplete()
         'password' => Hash::make($request->password),
         'role' => $request->role ?? 0,
     ]);
-return view('auth.register_complete');
+
+    return redirect()->route('auth.register_complete');
 }
 }
+
