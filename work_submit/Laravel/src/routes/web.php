@@ -30,6 +30,6 @@ Route::get('/home', function () {
 Route::get('/register', [AuthController::class, 'showRegistrationForm']);
 Route::post('/register', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 Route::post('/register_confirm', [AuthController::class, 'registerConfirm'])->name('register_confirm');
-Route::get('/register_complete', [AuthController::class, 'showRegisterComplete']);
+Route::get('/register_complete', [AuthController::class, 'registerComplete']);
 Route::post('/register_complete', [AuthController::class, 'registerComplete']);
 
