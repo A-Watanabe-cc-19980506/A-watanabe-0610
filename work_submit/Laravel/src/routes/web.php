@@ -26,7 +26,8 @@ Route::post('login', [AuthController::class, 'login']);
 Route::get('/home', function () {
     return view('home');
 })->middleware('auth');
-Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register_confirm');
-Route::get('/register_confirm', [AuthController::class, 'registerConfirm'])->name('register_confirm');
-Route::post('/register', [AuthController::class, 'registerConfirm']);
+Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register', [AuthController::class, 'registerConfirm'])->name('register_confirm');
+
+Route::post('/register_confirm', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 

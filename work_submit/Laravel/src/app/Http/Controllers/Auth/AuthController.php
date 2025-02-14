@@ -48,46 +48,59 @@ class AuthController extends Controller
     }
 
     public function showRegistrationForm()
-    { 
+    {
         return view('auth.register');
     }
 
-    // 登録処理
+    public function showRegisterConfirm()
+    {
+          // 入力データを次の画面へ渡す
+        $input = $request->all();
+
+        // セッションからデータを取得
+        $input = session('register_input');
+
+        // セッションがない場合は登録画面へ戻る
+        if (!$input) {
+            return redirect()->route('register');
+        }
+
+        return view('auth.register_confirm', compact('input'));
+    }
 
 
     public function registerConfirm(Request $request)
-{
-    // 入力データを取得
-    $request->validate([
-        'last_name_kanji' => 'required|string|max:255',
-        'first_name_kanji' => 'required|string|max:255',
-        'last_name_kana' => 'required|string|max:255',
-        'first_name_kana' => 'required|string|max:255',
-        'email' => 'required|string|email|max:255|unique:users',
-        'password' => 'required|string|min:8',
+    {
+        // 入力データを取得
+        $request->validate([
+            'last_name_kanji' => 'required|string|max:255',
+            'first_name_kanji' => 'required|string|max:255',
+            'last_name_kana' => 'required|string|max:255',
+            'first_name_kana' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8',
         ]);
 
-    // 入力データを次の画面へ渡す
-    $input = $request->all();
+        // 入力データを次の画面へ渡す
+        $input = $request->all();
 
-    // register_confirm.blade.php にデータを渡す
-    return view('auth.register_confirm', compact('input'));
+        // register_confirm.blade.php にデータを渡す
+        return view('auth.register_confirm', compact('input'));
+    }
+
+    public function registerComplete(Request $request)
+    {
+
+        $user = User::create([
+            'last_name_kanji' => $request->last_name_kanji,
+            'first_name_kanji' => $request->first_name_kanji,
+            'last_name_kana' => $request->last_name_kana,
+            'first_name_kana' => $request->first_name_kana,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => $request->role ?? 0,
+        ]);
+
+        return redirect()->route('auth.register_complete');
+    }
 }
-
-public function registerComplete(Request $request)
-{
-    
-    $user = User::create([
-        'last_name_kanji' => $request->last_name_kanji,
-        'first_name_kanji' => $request->first_name_kanji,
-        'last_name_kana' => $request->last_name_kana,
-        'first_name_kana' => $request->first_name_kana,
-        'email' => $request->email,
-        'password' => Hash::make($request->password),
-        'role' => $request->role ?? 0,
-    ]);
-
-    return redirect()->route('auth.register_complete');
-}
-}
-
