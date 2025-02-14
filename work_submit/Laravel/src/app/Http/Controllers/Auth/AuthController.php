@@ -69,15 +69,6 @@ class AuthController extends Controller
 
     public function registerConfirm(AuthenticateRequest $request)
     {
-        // 入力データを取得
-        $request->validate([
-            'last_name_kanji' => 'required|string|max:255',
-            'first_name_kanji' => 'required|string|max:255',
-            'last_name_kana' => 'required|string|max:255',
-            'first_name_kana' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8',
-        ]);
 
         // 入力データを次の画面へ渡す
         $input = $request->all();
