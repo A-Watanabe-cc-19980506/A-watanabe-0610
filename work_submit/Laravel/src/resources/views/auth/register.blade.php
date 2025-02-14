@@ -15,23 +15,19 @@
             <h2 class="authentication_ttl">ユーザー登録</h2>
             <form method="POST" action="{{ route('register_confirm') }}">
                 @csrf
-                @if ($errors->any())
-                @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-                @endforeach
-                @endif
                 <div class="form-group name-group">
                     <div class="name-field">
-                        <label for="last_name">姓</label>
-                        <input type="text" id="last_name" name="last_name_kanji" required>
+                        <label for="last_name_kanji">姓</label>
+                        <input type="text" id="last_name_kanji" name="last_name_kanji" required>
                     </div>
-
                     <div class="name-field">
-                        <label for="first_name">名</label>
+                        <label for="first_name_kanji">名</label>
                         <input type="text" id="first_name" name="first_name_kanji" required>
                     </div>
                 </div>
-
+                @error('last_name_kanji')
+                    <p class="error">{{$errors->first('last_name_kanji')}}</p>
+                    @enderror
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kana">セイ</label>

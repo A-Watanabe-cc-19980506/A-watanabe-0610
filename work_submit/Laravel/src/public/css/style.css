@@ -5,6 +5,10 @@
     margin: auto;
 }
 
+.error {
+    color: #ff0000;
+}
+
 .authentication_ttl {
 margin-top: 8%;
 font-size: 30px;
