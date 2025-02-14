@@ -15,6 +15,18 @@
             <h2 class="authentication_ttl">ユーザー登録</h2>
             <form method="POST" action="{{ route('register_confirm') }}">
                 @csrf
+
+                <div class="form-group name-group">
+                    <div class="name-field">
+                        <label for="last_name_kana">セイ</label>
+                        <input type="text" id="last_name_kana" name="last_name_kana" required>
+                    </div>
+
+                    <div class="name-field">
+                        <label for="first_name_kana">メイ</label>
+                        <input type="text" id="first_name_kana" name="first_name_kana" required>
+                    </div>
+                </div>
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kanji">姓</label>
@@ -28,17 +40,9 @@
                 @error('last_name_kanji')
                     <p class="error">{{$errors->first('last_name_kanji')}}</p>
                     @enderror
-                <div class="form-group name-group">
-                    <div class="name-field">
-                        <label for="last_name_kana">セイ</label>
-                        <input type="text" id="last_name_kana" name="last_name_kana" required>
-                    </div>
-
-                    <div class="name-field">
-                        <label for="first_name_kana">メイ</label>
-                        <input type="text" id="first_name_kana" name="first_name_kana" required>
-                    </div>
-                </div>
+                    @error('first_name_kanji')
+                    <p class="error">{{$errors->first('first_name_kanji')}}</p>
+                    @enderror
 
                 <div class="form-group">
                     <label for="email">メールアドレス</label>
