@@ -7,7 +7,7 @@ use App\Http\Controllers\Admin\ProductController; // ✅ 追加
 use App\Http\Controllers\Admin\AdminLoginController; // ✅ 追加
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
@@ -24,11 +24,10 @@ Route::post('login', [AuthController::class, 'login']);
 
 // ログイン後のリダイレクト先
 Route::get('/home', function () {
-    return view('home');
+  return view('home');
 })->middleware('auth');
 Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 Route::post('/register_confirm', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 Route::post('/register_complete', [AuthController::class, 'registerComplete'])->name('register_complete');
 Route::get('/register_complete', [AuthController::class, 'showRegisterComplete'])->name('register_complete');
-

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User; // ← Userモデルのuse宣言を追加
 use Illuminate\Support\Facades\Hash; // パスワードのハッシュ化に必要
+use App\Http\Requests\AuthenticateRequest;
 
 class AuthController extends Controller
 {
@@ -54,7 +55,7 @@ class AuthController extends Controller
 
     public function showRegisterConfirm()
     {
-          // 入力データを次の画面へ渡す
+        // 入力データを次の画面へ渡す
         $input = $request->all();
 
         // セッションからデータを取得
@@ -69,7 +70,7 @@ class AuthController extends Controller
     }
 
 
-    public function registerConfirm(Request $request)
+    public function registerConfirm(AuthenticateRequest $request)
     {
         // 入力データを取得
         $request->validate([
@@ -105,7 +106,7 @@ class AuthController extends Controller
     }
 
     public function showRegisterComplete()
-{
-    return view('auth.register_complete');
-}
+    {
+        return view('auth.register_complete');
+    }
 }
