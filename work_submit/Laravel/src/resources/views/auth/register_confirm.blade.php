@@ -13,7 +13,7 @@
     <div class="authentication">
         <div class="container">
             <h2 class="authentication_ttl">ユーザー登録</h2>
-            <form method="POST" action="{{ route('register_confirm') }}">
+            <form method="POST" action="{{ route('register_complete') }}">
     @csrf
                 <input type="hidden" name="password" value="{{ $input['password'] }}">
     <div class="form-group name-group">

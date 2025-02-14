@@ -101,6 +101,11 @@ class AuthController extends Controller
             'role' => $request->role ?? 0,
         ]);
 
-        return redirect()->route('auth.register_complete');
+        return redirect()->route('register_complete');
     }
+
+    public function showRegisterComplete()
+{
+    return view('auth.register_complete');
+}
 }
