@@ -58,9 +58,6 @@ class AuthController extends Controller
         // 入力データを次の画面へ渡す
         $input = $request->all();
 
-        // セッションからデータを取得
-        $input = session('register_input');
-
         // セッションがない場合は登録画面へ戻る
         if (!$input) {
             return redirect()->route('register');

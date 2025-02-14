@@ -19,14 +19,19 @@
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kana">セイ</label>
-                        <input type="text" id="last_name_kana" name="last_name_kana" required>
+                        <input type="text" id="last_name_kana" name="last_name_kana" value="{{ session('register_input.last_name_kana', '') }}" required>
                     </div>
-
                     <div class="name-field">
                         <label for="first_name_kana">メイ</label>
                         <input type="text" id="first_name_kana" name="first_name_kana" required>
                     </div>
                 </div>
+                @error('last_name_kana')
+                    <p class="error">{{ $message }}</p>
+                    @enderror
+                    @error('first_name_kana')
+                    <p class="error">{{ $message }}</p>
+                    @enderror
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kanji">姓</label>
@@ -38,22 +43,26 @@
                     </div>
                 </div>
                 @error('last_name_kanji')
-                    <p class="error">{{$errors->first('last_name_kanji')}}</p>
+                    <p class="error">{{ $message }}</p>
                     @enderror
                     @error('first_name_kanji')
-                    <p class="error">{{$errors->first('first_name_kanji')}}</p>
+                    <p class="error">{{ $message }}</p>
                     @enderror
 
                 <div class="form-group">
                     <label for="email">メールアドレス</label>
                     <input type="email" id="email" name="email" required>
                 </div>
-
+                @error('email')
+                    <p class="error">{{ $message }}</p>
+                    @enderror
                 <div class="form-group">
                     <label for="password">パスワード</label>
                     <input type="password" id="password" name="password" required>
                 </div>
-
+                @error('password')
+                    <p class="error">{{ $message }}</p>
+                    @enderror
                 <div class="form-group">
                     <button type="submit">送信</button>
                 </div>
