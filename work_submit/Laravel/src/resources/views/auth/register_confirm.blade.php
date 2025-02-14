@@ -12,7 +12,7 @@
 <body>
     <div class="authentication">
         <div class="container">
-            <h2 class="authentication_ttl">ユーザー登録</h2>
+            <h2 class="authentication_ttl">以下の内容で登録します。お間違いないですか？</h2>
             <form method="POST" action="{{ route('register_complete') }}">
     @csrf
                 <input type="hidden" name="password" value="{{ $input['password'] }}">
@@ -49,6 +49,9 @@
         <button type="submit">送信</button>
     </div>
 </form>
+<div class="return_back">
+        <button type="submit" type="button" onclick="history.back()">戻る</button>
+    </div>
         </div>
     </div>
 

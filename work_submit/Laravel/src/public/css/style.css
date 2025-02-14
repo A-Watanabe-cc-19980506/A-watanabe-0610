@@ -73,3 +73,13 @@ font-weight: bold;
     flex-direction: column;
     width: 50%; /* それぞれ半分の幅を確保 */
 }
+
+.return_back button {
+    width: 100%;
+    padding: 8px;
+    background-color: blue;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
