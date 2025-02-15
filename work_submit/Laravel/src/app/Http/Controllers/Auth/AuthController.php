@@ -50,41 +50,19 @@ class AuthController extends Controller
 
     public function showRegister()
     {
-        $input = session('register_input', []);
-        return view('auth.register', compact('input'));
+        return view('auth.register');
     }
 
-    public function showConfirm()
-    {
-        // セッションからデータを取得
-        $input = session('register_input');
-    
-    
-        // register_confirm ビューにデータを渡す
-        return view('auth.register_confirm', compact('input'));
-    }
 
 
     public function registerConfirm(AuthenticateRequest $request)
     {
-        $request->validate([
-            'last_name_kanji' => 'required|string|max:255',
-            'first_name_kanji' => 'required|string|max:255',
-            'last_name_kana' => 'required|string|max:255',
-            'first_name_kana' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8',
-            ]);
-
-            $validatedData = $request->validated();
-            if ($validatedData->fails()) { // バリデーションエラーがあるなら、
-                return back()   // 前の画面にリダイレクト
-                    ->withInput();
-            }
-            
         
-            return redirect()->route('register_confirm');
 
+        // 入力データを次の画面へ渡す
+        $input = $request->all();
+        // register_confirm.blade.php にデータを渡す
+        return view('auth.register_confirm', compact('input'));
     }
 
     public function registerComplete(Request $request)

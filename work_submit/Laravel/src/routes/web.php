@@ -29,6 +29,5 @@ Route::get('/home', function () {
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 Route::post('/register_confirm', [AuthController::class, 'registerConfirm'])->name('register_confirm');
-Route::get('/register_confirm', [AuthController::class, 'showConfirm'])->name('register_confirm');
 Route::post('/register_complete', [AuthController::class, 'registerComplete'])->name('register_complete');
 Route::get('/register_complete', [AuthController::class, 'showRegisterComplete'])->name('register_complete');
