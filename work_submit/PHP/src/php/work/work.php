@@ -244,44 +244,46 @@ session_start();
                         $_SESSION['age'] = $_POST['age'];
                         $_SESSION['sexiarity'] = $_POST['sexiarity'];
                         $_SESSION['submit_other'] = $_POST['submit_other'];
-                        $redirecter = 3;
-                        if(isset($_POST)){
-                            if(empty($_SESSION['username'])){
+                        $redirecter = 0;
+                            if($_SESSION['username'] == ''){
                                 $redirecter++;
-                                $errors_name = '';
                                 $_SESSION['errors'] = $errors_name;
                             } elseif (mb_strlen($_SESSION['username'] > 30)){
+                                $redirecter+=4;
                                 $errors_name = '<p class="error_msg">お名前は30文字以内で入力してください。</p>';
                                 $_SESSION['errors'] = $errors_name;
                             } else{
                                 $_SESSION['errors'] = $errors_name;
+                                $errors_name = '';
                             }
-                            if(!empty($_SESSION['age'])){
+
+                            if($_SESSION['age']==''){
                                 $redirecter++;
-                                
-                                $_SESSION['errors'] = $errors_age;
+                                 $_SESSION['errors'] = $errors_age;
                             } else {
                                 $_SESSION['errors'] = $errors_age;
                             }
-                            if(!empty($_SESSION['sexiarity'])){
+
+                            if($_SESSION['sexiarity']==''){
                                 $redirecter++;
                                 $errors_sexiarity= '';
                                 $_SESSION['errors'] = $errors_sexiarity;
                             } else {
                                 $_SESSION['errors'] = $errors_sexiarity;
-                            }                        
-                            if(!empty($_SESSION['submit_other'])){
+                            }           
+
+                            if($_SESSION['submit_other'] == ''){
                                 $redirecter++;
                                 $errors_other = '';
                                 $_SESSION['errors'] = $errors_other;
                             } elseif (mb_strlen($_SESSION['submit_other']) > 1000 ){
+                                $redirecter+=4;
                                 $errors_other =  '<p class="error_msg">お問い合わせは1000文字以内で入力してください。</p>';
                                 $_SESSION['errors'] = $errors_other;
                             } else {
                                 $_SESSION['errors'] = $errors_other;
-                            }  
-                        }
-                        $redirecter = 3;
+                            }
+
                         $_SESSION['redirecter'] = $redirecter;
                     ?>
 

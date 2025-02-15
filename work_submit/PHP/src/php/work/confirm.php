@@ -6,7 +6,7 @@ $_SESSION['sexiarity'] = $_GET['sexiarity'];
 $_SESSION['submit_other'] = $_GET['submit_other'];
 
 
-if($_SESSION['redirecter'] < 4){
+if($_SESSION['redirecter'] > 4){
     header('location:http://localhost:8082/php/work/work.php#jump_3');
     exit();
 }
