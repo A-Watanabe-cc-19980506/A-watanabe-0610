@@ -16,6 +16,18 @@
             <form method="POST" action="{{ route('register_complete') }}">
     @csrf
                 <input type="hidden" name="password" value="{{ $input['password'] }}">
+                <div class="form-group name-group">
+        <div class="name-field">
+            <label for="last_name_kana">セイ</label>
+            <input type="text" id="last_name_kana" name="last_name_kana" value="{{ $input['last_name_kana'] }}" required>
+        </div>
+
+        <div class="name-field">
+            <label for="first_name_kana">メイ</label>
+            <input type="text" id="first_name_kana" name="first_name_kana" value="{{ $input['first_name_kana'] }}" required>
+        </div>
+    </div>
+
     <div class="form-group name-group">
         <div class="name-field">
             <label for="last_name">姓</label>
@@ -25,18 +37,6 @@
         <div class="name-field">
             <label for="first_name">名</label>
             <input type="text" id="first_name" name="first_name_kanji" value="{{ $input['first_name_kanji'] }}" required>
-        </div>
-    </div>
-
-    <div class="form-group name-group">
-        <div class="name-field">
-            <label for="last_name_kana">セイ</label>
-            <input type="text" id="last_name_kana" name="last_name_kana" value="{{ $input['last_name_kana'] }}" required>
-        </div>
-
-        <div class="name-field">
-            <label for="first_name_kana">メイ</label>
-            <input type="text" id="first_name_kana" name="first_name_kana" value="{{ $input['first_name_kana'] }}" required>
         </div>
     </div>
 
