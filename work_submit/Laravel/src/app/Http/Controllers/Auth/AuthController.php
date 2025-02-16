@@ -32,11 +32,16 @@ class AuthController extends Controller
 
         // 認証処理
         if (Auth::attempt($request->only('email', 'password'))) {
-            return redirect()->intended('auth/index');
+            return redirect()->intended('/auth/product/index');
         }
 
         // 認証失敗時
         return back()->withErrors(['email' => '入力された情報に誤りがあります。'])->withInput();
+    }
+
+    public function information()
+    {
+        return view('auth/product/information');
     }
 
     /**

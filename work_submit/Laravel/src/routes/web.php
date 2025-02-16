@@ -23,11 +23,13 @@ Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('login', [AuthController::class, 'login']);
 
 // ログイン後のリダイレクト先
-Route::get('/home', function () {
-  return view('home');
+Route::get('/auth/product/index', function () {
+  return view('auth/product/index');
 })->middleware('auth');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 Route::post('/register_confirm', [AuthController::class, 'registerConfirm'])->name('register_confirm');
 Route::post('/register_complete', [AuthController::class, 'registerComplete'])->name('register_complete');
 Route::get('/register_complete', [AuthController::class, 'showRegisterComplete'])->name('register_complete');
+
+Route::get('/information', [AuthController::class, 'information']);
