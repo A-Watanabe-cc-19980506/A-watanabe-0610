@@ -1,17 +1,27 @@
 <?php
 session_start();
-$_SESSION['username'] =  $_GET['username'];
-$_SESSION['age'] = $_GET['age'];
-$_SESSION['sexiarity'] = $_GET['sexiarity'];
-$_SESSION['submit_other'] = $_GET['submit_other'];
+$_SESSION['errors_name'] =  "";
+$_SESSION['errors_age'] = "";
+$_SESSION['errors_sexiarity'] = "";
+$_SESSION['errors_submit_other'] = "";
 
-
-if($_SESSION['redirecter'] > 4){
-    header('location:http://localhost:8082/php/work/work.php#jump_3');
-    exit();
-}
-var_dump($_SESSION['redirecter']);
-unset($_SESSION['redirecter']);
+    if(empty($_POST['username']) || mb_strlen($_POST['username'] > 30)){
+        $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
+        header('location:http://localhost:8082/php/work/work.php#jump_3');
+        exit();
+    } elseif(empty($_POST['age'])){
+        $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
+        header('location:http://localhost:8082/php/work/work.php#jump_3');
+        exit();
+    } elseif(empty($_POST['sexiarity'])){
+        $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
+        header('location:http://localhost:8082/php/work/work.php#jump_3');
+        exit();
+    } elseif(empty($_POST['submit_other'])|| mb_strlen($_POST['submit_other']) > 1000){
+        $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
+        header('location:http://localhost:8082/php/work/work.php#jump_3');
+        exit();
+    }
 ?>
 <html>
     <head>
@@ -26,25 +36,25 @@ unset($_SESSION['redirecter']);
             <div class="form_row">
                 <div class="form_item">お名前</div>
                     <div class="form_content">
-                        <?php echo $_SESSION['username']; ?>
+                        <?php echo $_POST['username']; ?>
                     </div>
                 </div>
                 <div class="form_row">
                     <div class="form_item">ご年齢</div>
                         <div class="form_content">
-                            <?php echo $_SESSION['age']; ?>
+                            <?php echo $_POST['age']; ?>
                         </div>
                     </div>
                 <div class="form_row">
                     <div class="form_item">性別</div>
                         <div class="form_content sexiarity_font">
-                            <?php echo $_SESSION['sexiarity']; ?>
+                            <?php echo $_POST['sexiarity']; ?>
                         </div>
                     </div>
                 <div class="form_row">
                     <div class="form_item">お問い合わせ内容</div>
                         <div class="form_content">
-                            <?php echo $_SESSION['submit_other']; ?>
+                            <?php echo $_POST['submit_other']; ?>
                         </div>
                     </div>
                 </div>

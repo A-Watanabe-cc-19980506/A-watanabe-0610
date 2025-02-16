@@ -178,14 +178,14 @@ session_start();
             </div>
             <div>
                 <h2 id="jump_3" class="h2_center">お問い合わせ</h2>
-                <form action="confirm.php" class="form_css">
+                <form method="POST" action="confirm.php" class="form_css">
                     <div class="form_contents">
                         <div class="form_row">
                             <div class="form_item">お名前</div>
                             <div class="form_content">
                                 <input type="text" name="username" class="username_size" required maxlength=30><br>
                                 <?php 
-                                echo $errors_name;
+                                echo $_SESSION['errors_name'];
                                 ?>
                             </div>
                         </div>
@@ -208,7 +208,7 @@ session_start();
                                 ?>
                                 </select>
                                 <?php
-                                echo $errors_age;
+                                echo $_SESSION['errors_age'];
                                 ?>
                             </div>
                         </div>
@@ -218,7 +218,7 @@ session_start();
                                 <input type="radio" name="sexiarity" value="mals" required>男性<br>
                                 <input type="radio" required name="sexiarity" value="femals">女性
                                 <?php
-                                echo $errors_sexiarity;
+                                echo $_SESSION['errors_sexiarity'];
                                 ?>
                             </div>
                         </div>
@@ -227,7 +227,7 @@ session_start();
                             <div class="form_content">
                                 <textarea name="submit_other" class="textarea_size" required maxlength=1000></textarea>
                                 <?php
-                                echo $errors_other;
+                                echo $_SESSION['errors_submit_other'];
                                 ?>
                             </div>
                         </div>
@@ -235,58 +235,6 @@ session_start();
                     <div class="submit_other">
                         <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                         <input type="submit" value="送信" class="submit_button">
-                        <?php
-                        $errors_name = '<p class="error_msg">この項目は必須です。</p>';
-                        $errors_age = '<p class="error_msg">この項目は必須です。</p>';
-                        $errors_sexiarity = '<p class="error_msg">この項目は必須です。</p>';
-                        $errors_other = '<p class="error_msg">この項目は必須です。</p>';
-                        $_SESSION['username'] =  $_POST['username'];
-                        $_SESSION['age'] = $_POST['age'];
-                        $_SESSION['sexiarity'] = $_POST['sexiarity'];
-                        $_SESSION['submit_other'] = $_POST['submit_other'];
-                        $redirecter = 0;
-                            if($_SESSION['username'] == ''){
-                                $redirecter++;
-                                $_SESSION['errors'] = $errors_name;
-                            } elseif (mb_strlen($_SESSION['username'] > 30)){
-                                $redirecter+=4;
-                                $errors_name = '<p class="error_msg">お名前は30文字以内で入力してください。</p>';
-                                $_SESSION['errors'] = $errors_name;
-                            } else{
-                                $_SESSION['errors'] = $errors_name;
-                                $errors_name = '';
-                            }
-
-                            if($_SESSION['age']==''){
-                                $redirecter++;
-                                 $_SESSION['errors'] = $errors_age;
-                            } else {
-                                $_SESSION['errors'] = $errors_age;
-                            }
-
-                            if($_SESSION['sexiarity']==''){
-                                $redirecter++;
-                                $errors_sexiarity= '';
-                                $_SESSION['errors'] = $errors_sexiarity;
-                            } else {
-                                $_SESSION['errors'] = $errors_sexiarity;
-                            }           
-
-                            if($_SESSION['submit_other'] == ''){
-                                $redirecter++;
-                                $errors_other = '';
-                                $_SESSION['errors'] = $errors_other;
-                            } elseif (mb_strlen($_SESSION['submit_other']) > 1000 ){
-                                $redirecter+=4;
-                                $errors_other =  '<p class="error_msg">お問い合わせは1000文字以内で入力してください。</p>';
-                                $_SESSION['errors'] = $errors_other;
-                            } else {
-                                $_SESSION['errors'] = $errors_other;
-                            }
-
-                        $_SESSION['redirecter'] = $redirecter;
-                    ?>
-
                     </div>
                 </form>
             </div>
