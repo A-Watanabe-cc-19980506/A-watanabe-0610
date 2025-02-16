@@ -75,3 +75,64 @@ $info = [
 
 
 -->
+
+<?php
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+foreach($info as $student){
+  echo $student['name'].'さんの試験結果は以下になります。<br>';
+  $sum = 0;
+  $failedCount = 0;
+
+  foreach($student['point'] as $subject => $score){
+    if ($score > 80){
+      echo $subject.'は'.$score.'点で、成績は優です。<br>';
+    } elseif($score >= 60) {
+      echo $subject.'は'.$score.'点で、成績は良です。<br>';
+    } elseif($score >= 30) {
+      echo $subject.'は'.$score.'点で、成績は可です。<br>';
+    } else{
+      echo $subject.'は'.$score.'点で、成績は不可です。<br>';
+    }
+    $sum += $score;
+    if ($score < 30){
+      $failedCount++;
+    }
+  }
+  if ($failedCount >= 2) {
+    echo '不可が'.$failedCount.'つあるので、落第です。<br><br>';
+  } elseif ($sum < 200 || $score < 30) {
+    echo '合計点数が'.$sum.'なので、落第です。<br><br>';
+  }
+}
+?>
