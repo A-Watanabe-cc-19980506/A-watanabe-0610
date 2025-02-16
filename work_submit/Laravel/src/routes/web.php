@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AdminController; // ✅ 追加
 use App\Http\Controllers\Admin\ProductController; // ✅ 追加
-use App\Http\Controllers\Admin\AdminLoginController; // ✅ 追加
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
@@ -12,8 +11,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
   Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
-  // 管理者ログイン画面
-  Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login'); // ✅ 修正
+  // 管理者ログイン画面 
 });
 
 // ユーザー用ログイン画面

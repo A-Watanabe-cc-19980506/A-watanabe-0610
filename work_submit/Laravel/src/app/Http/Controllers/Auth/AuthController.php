@@ -32,8 +32,11 @@ class AuthController extends Controller
 
         // 認証処理
         if (Auth::attempt($request->only('email', 'password'))) {
-            return redirect()->intended('/auth/product/index');
-        }
+            if (Auth::user()->role == 1) {
+                return redirect()->intended('/admin'); // 管理者用のページ
+            } else {
+                return redirect()->intended('/auth/product/index'); // 一般ユーザー用のページ
+            }}
 
         // 認証失敗時
         return back()->withErrors(['email' => '入力された情報に誤りがあります。'])->withInput();
@@ -50,12 +53,12 @@ class AuthController extends Controller
     public function destroy()
     {
         Auth::logout();
-        return redirect('/index'); // ログアウト後、ログイン画面へ
+        return redirect('index');
     }
 
     public function index()
     {
-        return view('/index');
+        return view('index');
     }
 
 
