@@ -11,6 +11,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
   Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+  Route::get('/product/product', [ProductController::class, 'product'])->name('product.product');
+  Route::get('/product/notification', [ProductController::class, 'notification'])->name('product.notification');
+  Route::get('/product/notification/add', [ProductController::class, 'notificationAdd'])->name('product.notification.add');
   // 管理者ログイン画面 
 });
 

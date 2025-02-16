@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    
+    お知らせ登録のビューファイル
 </body>
 </html>
