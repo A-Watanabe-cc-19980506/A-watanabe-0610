@@ -6,16 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/style.css" rel="stylesheet">
-    <title>Document</title>
+    <title>新規会員登録</title>
 </head>
 
 <body>
     <div class="authentication">
-        <div class="container">
-            <h2 class="authentication_ttl">ユーザー登録</h2>
+            <h2 class="authentication_ttl">会員登録</h2>
+            <div class="container">
             <form method="POST" action="{{ route('register_confirm') }}">
                 @csrf
-
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kana">セイ</label>

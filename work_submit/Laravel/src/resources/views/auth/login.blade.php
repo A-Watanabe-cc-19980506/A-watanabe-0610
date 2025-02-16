@@ -11,29 +11,22 @@
 
 <body>
     <div class="authentication">
-        <div class="authentication_ttl">
             <h3 class="authentication_ttl">ログイン</h3>
-        </div>
-        <div>
-            @if ($errors->any())
-            <ul>
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-
-            @endif
-        </div>
         <div class="container">
             <form method="POST" action="{{ route('login') }}">
                 @csrf
+                @if ($errors->any())
 
-                <div class="form-group">
+                @foreach ($errors->all() as $error)
+                <p class = "error_login">{{ $error }}</p>
+                @endforeach
+                @endif
+                <div class="form-group_login">
                     <label for="email">メールアドレス</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" name="email" value="{{ old('email') }}" required>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group_login">
                     <label for="password">パスワード</label>
                     <input type="password" id="password" name="password" required>
                 </div>

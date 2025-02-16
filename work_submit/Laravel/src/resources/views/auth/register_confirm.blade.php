@@ -46,7 +46,7 @@
     </div>
 
     <div class="form-group">
-        <button type="submit">送信</button>
+        <button type="submit">登録</button>
     </div>
 </form>
 <div class="return_back">

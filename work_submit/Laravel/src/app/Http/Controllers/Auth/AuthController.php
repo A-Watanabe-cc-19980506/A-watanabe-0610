@@ -36,7 +36,7 @@ class AuthController extends Controller
         }
 
         // 認証失敗時
-        return back()->withErrors(['email' => '違う'])->withInput();
+        return back()->withErrors(['email' => '入力された情報に誤りがあります。'])->withInput();
     }
 
     /**
