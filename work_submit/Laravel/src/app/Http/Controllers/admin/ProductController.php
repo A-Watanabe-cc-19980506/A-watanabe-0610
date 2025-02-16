@@ -13,4 +13,20 @@ class ProductController extends Controller
     // return view('admin.product.add', compact('categories'));
     return view('admin.product.add');
   }
-}
+
+  
+    public function product()
+    {
+      // $categories = Category::all()->toArray();
+      // return view('admin.product.add', compact('categories'));
+      return view('admin.product.product');
+    }
+
+    public function notificationAdd()
+    {
+      // $categories = Category::all()->toArray();
+      // return view('admin.product.add', compact('categories'));
+      return view('admin.product.notification.add');
+    }
+  }
+
