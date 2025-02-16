@@ -1,8 +1,7 @@
 <?php
   session_start();
-  $allowed_method = 'POST';
-  $_request_method = $_SERVER['REQUEST_METHOD'];
-  if ($allowed_method != $_request_method) {
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    session_destroy();
     header('Location:work.php#form-jump');
     exit();
   }
