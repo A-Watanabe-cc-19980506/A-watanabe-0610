@@ -1,1 +1,51 @@
-aaa
+p {
+  font-size: 10px;
+}
+ul {
+  width: 100px;
+}
+li {
+  display: inline;
+  color: blue;
+}
+#title{
+  color: red;
+  font-family: "Times";
+}
+.sample_text{
+  font-size: 20px;
+  color: green;
+  font-family: serif
+}
+#relative {
+  position: relative;
+}
+.one, .two {
+  position: absolute;
+}
+.one {
+  z-index: 10;
+  left: 0,
+  top: 0;
+}
+.two {
+  z-index: 0;
+  left: 20px;
+  top: 20px;
+}
+.sample {
+ pointer-events: none;
+}
+#sample {
+  background-color: red;
+}
+@media screen and (max-width:1000px) {
+  #sample {
+    background-color: blue;
+  }
+}
+@media screen and (max-width:600px) {
+  #sample {
+    background-color: black;
+  }
+}
