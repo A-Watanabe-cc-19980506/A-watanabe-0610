@@ -5,22 +5,39 @@ $_SESSION['errors_age'] = "";
 $_SESSION['errors_sexiarity'] = "";
 $_SESSION['errors_submit_other'] = "";
 
-if(empty($_POST['username']) || mb_strlen($_POST['username'] > 30)){
-    $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
-    header('location:http://localhost:8082/php/work/work.php#jump_3');
-    exit();
-} elseif(empty($_POST['age'])){
-    $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
-    header('location:http://localhost:8082/php/work/work.php#jump_3');
-    exit();
-} elseif(empty($_POST['sexiarity'])){
-    $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
-    header('location:http://localhost:8082/php/work/work.php#jump_3');
-    exit();
-} elseif(empty($_POST['submit_other'])|| mb_strlen($_POST['submit_other']) > 1000){
-    $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
-    header('location:http://localhost:8082/php/work/work.php#jump_3');
-    exit();
+$name = $_POST['username'];
+$age = $_POST['age'];
+$sexiarity = $_POST['sexiarity'];
+$other = $_POST['submit_other'];
+$ride = '';
+
+if(isset($_POST)){    
+    if(empty($name)){
+        $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
+        $rida = 'NG';
+    } else if(mb_strlen($name > 30)){
+        $_SESSION['errors_name'] =  '<p class="error_msg">30文字以内で入力してください。</p>';
+        $rida = 'NG';
+    }
+    if(empty($age)){
+        $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
+        $rida = 'NG';
+    }
+    if(empty($sexiarity)){
+        $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
+        $rida = 'NG';
+    }
+    if(empty($other)){
+        $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
+        $rida = 'NG';
+    } elseif(mb_strlen($other) > 1000){
+        $_SESSION['errors_submit_other'] =  '<p class="error_msg">1000文字以内で入力してください。</p>';
+        $rida = 'NG';
+    }
+    if(!empty($rida)){
+        header('location:http://localhost:8082/php/work/work.php#jump_3');
+        exit();
+    }
 }
 ?>
 <html>
@@ -36,25 +53,25 @@ if(empty($_POST['username']) || mb_strlen($_POST['username'] > 30)){
             <div class="form_row">
                 <div class="form_item">お名前</div>
                     <div class="form_content">
-                        <?php echo $_POST['username']; ?>
+                        <?php echo $name; ?>
                     </div>
                 </div>
                 <div class="form_row">
                     <div class="form_item">ご年齢</div>
                         <div class="form_content">
-                            <?php echo $_POST['age']; ?>
+                            <?php echo $age; ?>
                         </div>
                     </div>
                 <div class="form_row">
                     <div class="form_item">性別</div>
                         <div class="form_content sexiarity_font">
-                            <?php echo $_POST['sexiarity']; ?>
+                            <?php echo $sexiarity; ?>
                         </div>
                     </div>
                 <div class="form_row">
                     <div class="form_item">お問い合わせ内容</div>
                         <div class="form_content">
-                            <?php echo $_POST['submit_other']; ?>
+                            <?php echo $other; ?>
                         </div>
                     </div>
                 </div>
