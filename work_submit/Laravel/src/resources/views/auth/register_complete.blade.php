@@ -11,17 +11,18 @@
 
 <body>
     <div class="authentication">
-        
+
         <h2 class="authentication_ttl">ユーザー登録が完了しました。</h2>
         <div class="container">
-        <div class="form-group">
-            <button type="submit" onclick="history.back()">トップへ戻る</button>
+            <div class="form-group">
+                <button type="submit" onclick="history.back()">トップへ戻る</button>
+            </div>
+            <div class="return_back">
+                <form action="/login" method="get">
+                    <button type="submit">ログイン</button>
+                </form>
+            </div>
         </div>
-        <div class="return_back">
-            <form action="/login" method="get">
-                <button type="submit">ログイン</button>
-            </form>
-        </div></div>
 </body>
 
 </html>

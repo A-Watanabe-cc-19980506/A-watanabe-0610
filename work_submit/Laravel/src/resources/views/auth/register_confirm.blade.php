@@ -14,44 +14,44 @@
         <div class="container">
             <h2 class="authentication_ttl">以下の内容で登録します。お間違いないですか？</h2>
             <form method="POST" action="{{ route('register_complete') }}">
-    @csrf
+                @csrf
                 <input type="hidden" name="password" value="{{ $input['password'] }}">
                 <div class="form-group name-group">
-        <div class="name-field">
-            <label for="last_name_kana">セイ</label>
-            <input type="text" id="last_name_kana" name="last_name_kana" value="{{ $input['last_name_kana'] }}" required>
-        </div>
+                    <div class="name-field">
+                        <label for="last_name_kana">セイ</label>
+                        <input type="text" id="last_name_kana" name="last_name_kana" value="{{ $input['last_name_kana'] }}" required>
+                    </div>
 
-        <div class="name-field">
-            <label for="first_name_kana">メイ</label>
-            <input type="text" id="first_name_kana" name="first_name_kana" value="{{ $input['first_name_kana'] }}" required>
-        </div>
-    </div>
+                    <div class="name-field">
+                        <label for="first_name_kana">メイ</label>
+                        <input type="text" id="first_name_kana" name="first_name_kana" value="{{ $input['first_name_kana'] }}" required>
+                    </div>
+                </div>
 
-    <div class="form-group name-group">
-        <div class="name-field">
-            <label for="last_name">姓</label>
-            <input type="text" id="last_name" name="last_name_kanji" value="{{ $input['last_name_kanji'] }}" required>
-        </div>
+                <div class="form-group name-group">
+                    <div class="name-field">
+                        <label for="last_name">姓</label>
+                        <input type="text" id="last_name" name="last_name_kanji" value="{{ $input['last_name_kanji'] }}" required>
+                    </div>
 
-        <div class="name-field">
-            <label for="first_name">名</label>
-            <input type="text" id="first_name" name="first_name_kanji" value="{{ $input['first_name_kanji'] }}" required>
-        </div>
-    </div>
+                    <div class="name-field">
+                        <label for="first_name">名</label>
+                        <input type="text" id="first_name" name="first_name_kanji" value="{{ $input['first_name_kanji'] }}" required>
+                    </div>
+                </div>
 
-    <div class="form-group">
-        <label for="email">メールアドレス</label>
-        <input type="email" id="email" name="email" value="{{ $input['email'] }}" required>
-    </div>
+                <div class="form-group">
+                    <label for="email">メールアドレス</label>
+                    <input type="email" id="email" name="email" value="{{ $input['email'] }}" required>
+                </div>
 
-    <div class="form-group">
-        <button type="submit">登録</button>
-    </div>
-</form>
-<div class="return_back">
-        <button type="submit" type="button" onclick="history.back()">戻る</button>
-    </div>
+                <div class="form-group">
+                    <button type="submit">登録</button>
+                </div>
+            </form>
+            <div class="return_back">
+                <button type="submit" type="button" onclick="history.back()">戻る</button>
+            </div>
         </div>
     </div>
 

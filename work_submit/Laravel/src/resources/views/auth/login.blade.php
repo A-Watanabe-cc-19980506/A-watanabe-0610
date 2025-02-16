@@ -11,14 +11,14 @@
 
 <body>
     <div class="authentication">
-            <h3 class="authentication_ttl">ログイン</h3>
+        <h3 class="authentication_ttl">ログイン</h3>
         <div class="container">
             <form method="POST" action="{{ route('login') }}">
                 @csrf
                 @if ($errors->any())
 
                 @foreach ($errors->all() as $error)
-                <p class = "error_login">{{ $error }}</p>
+                <p class="error_login">{{ $error }}</p>
                 @endforeach
                 @endif
                 <div class="form-group_login">

@@ -11,8 +11,8 @@
 
 <body>
     <div class="authentication">
-            <h2 class="authentication_ttl">会員登録</h2>
-            <div class="container">
+        <h2 class="authentication_ttl">会員登録</h2>
+        <div class="container">
             <form method="POST" action="{{ route('register_confirm') }}">
                 @csrf
                 <div class="form-group name-group">
@@ -26,11 +26,11 @@
                     </div>
                 </div>
                 @error('last_name_kana')
-                    <p class="error">{{ $message }}</p>
-                    @enderror
-                    @error('first_name_kana')
-                    <p class="error">{{ $message }}</p>
-                    @enderror
+                <p class="error">{{ $message }}</p>
+                @enderror
+                @error('first_name_kana')
+                <p class="error">{{ $message }}</p>
+                @enderror
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kanji">姓</label>
@@ -42,26 +42,26 @@
                     </div>
                 </div>
                 @error('last_name_kanji')
-                    <p class="error">{{ $message }}</p>
-                    @enderror
-                    @error('first_name_kanji')
-                    <p class="error">{{ $message }}</p>
-                    @enderror
+                <p class="error">{{ $message }}</p>
+                @enderror
+                @error('first_name_kanji')
+                <p class="error">{{ $message }}</p>
+                @enderror
 
                 <div class="form-group">
                     <label for="email">メールアドレス</label>
                     <input type="email" id="email" name="email" value="{{ $errors->has('email') ? '' : old('email') }}" required>
                 </div>
                 @error('email')
-                    <p class="error">{{ $message }}</p>
-                    @enderror
+                <p class="error">{{ $message }}</p>
+                @enderror
                 <div class="form-group">
                     <label for="password">パスワード</label>
                     <input type="password" id="password" name="password" required>
                 </div>
                 @error('password')
-                    <p class="error">{{ $message }}</p>
-                    @enderror
+                <p class="error">{{ $message }}</p>
+                @enderror
                 <div class="form-group">
                     <button type="submit">送信</button>
                 </div>
