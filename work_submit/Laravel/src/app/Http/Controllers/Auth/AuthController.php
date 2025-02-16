@@ -47,10 +47,10 @@ class AuthController extends Controller
     /**
      * ログアウト処理
      */
-    public function logout()
+    public function destroy()
     {
         Auth::logout();
-        return redirect('/login'); // ログアウト後、ログイン画面へ
+        return redirect('/index'); // ログアウト後、ログイン画面へ
     }
 
     public function showRegister()

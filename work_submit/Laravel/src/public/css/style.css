@@ -112,3 +112,28 @@ font-family: "Arial Black", sans-serif;
     cursor: pointer;
     text-decoration: underline;
 }
+/*ログイン先*/
+
+.header_list {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.end_section {
+
+}
+
+.header_url_ul {
+    display: flex;
+}
+
+.li_link {
+    color: black;
+    text-decoration: none;
+}
+
+.header_url_li {
+    list-style: none;
+    margin: 0 50px;
+} 

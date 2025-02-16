@@ -15,9 +15,15 @@
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
             <div class="end_section">
                 <ul class="header_url_ul">
-                    <li class="header_url_li"><a href="/information">お知らせ</a></li>
-                    <li class="header_url_li"><a href="/login">ログイン</a></li>
-                    <li class="header_url_li"><a href="/register">会員登録</a></li>
+                    <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
+                    <li class="header_url_li">
+                        <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                            @csrf
+                            <button type="submit" class="li_link" style="background: none; border: none; cursor: pointer;">
+                                ログアウト
+                            </button>
+                        </form>
+                    </li>
                 </ul>
 
             </div>
