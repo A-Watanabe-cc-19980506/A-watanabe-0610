@@ -32,7 +32,7 @@ class AuthController extends Controller
 
         // 認証処理
         if (Auth::attempt($request->only('email', 'password'))) {
-            return redirect()->intended('index');
+            return redirect()->intended('auth/index');
         }
 
         // 認証失敗時
