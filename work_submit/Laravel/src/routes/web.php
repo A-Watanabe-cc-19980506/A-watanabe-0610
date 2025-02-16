@@ -33,4 +33,5 @@ Route::post('/register_complete', [AuthController::class, 'registerComplete'])->
 Route::get('/register_complete', [AuthController::class, 'showRegisterComplete'])->name('register_complete');
 
 Route::get('/information', [AuthController::class, 'information']);
-Route::post('/logout', [AuthController::class, 'destroy'])->name('/index');
+Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+Route::get('/index', [AuthController::class, 'index']);

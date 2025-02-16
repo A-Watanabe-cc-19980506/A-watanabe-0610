@@ -53,6 +53,12 @@ class AuthController extends Controller
         return redirect('/index'); // ログアウト後、ログイン画面へ
     }
 
+    public function index()
+    {
+        return view('/index');
+    }
+
+
     public function showRegister()
     {
         return view('auth.register');
