@@ -82,7 +82,7 @@
       <div class="fruit-area">
         <div class="fruit" id="orange-area">
           <div class="fruit-img-area">
-            <img src="../img/orange.jpg" alt="orange" class="fruit-img">
+            <img src="../../img/orange.jpg" alt="orange" class="fruit-img">
           </div>
           <div class="fruit-content orange-content">
             <h3 class="fruit-name">オレンジ</h3>
@@ -98,7 +98,7 @@
         </div>
         <div class="fruit" id="grape-area">
           <div class="fruit-img-area">
-            <img src="../img/grape.jpg" alt="grape" class="fruit-img">
+            <img src="../../img/grape.jpg" alt="grape" class="fruit-img">
           </div>
           <div class="fruit-content grape-content">
             <h3 class="fruit-name">ブドウ</h3>
@@ -114,7 +114,7 @@
         </div>
         <div class="fruit" id="strawberry-area">
           <div class="fruit-img-area">
-            <img src="../img/strawberry.jpg" alt="strawberry" class="fruit-img">
+            <img src="../../img/strawberry.jpg" alt="strawberry" class="fruit-img">
           </div>
           <div class="fruit-content strawberry-content">
             <h3 class="fruit-name">イチゴ</h3>
@@ -143,7 +143,7 @@
       </div>
         <h2 id="form-jump" class="jumped-title-form">お問い合わせ</h2>
       <!-- <form method="post" action="work.php"> -->
-      <form method="post" action="conform.php">
+      <form method="post" action="confirm.php">
         <div class="form-area">
           <label for="name" class="form-name">お名前</label>
           <div class="input-area">

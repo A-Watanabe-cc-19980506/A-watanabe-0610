@@ -3,7 +3,7 @@
   $allowed_method = 'POST';
   $_request_method = $_SERVER['REQUEST_METHOD'];
   if ($allowed_method != $_request_method) {
-    header('Location:work.php');
+    header('Location:work.php#form-jump');
     exit();
   }
  ?>

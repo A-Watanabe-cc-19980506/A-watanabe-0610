@@ -152,7 +152,7 @@ li{
 /*↓果物のある生活を*/
 .main-img-area{
   display: inline-block;
-  background-image: url(../img/main.jpg);
+  background-image: url(../../img/main.jpg);
   background-size: auto;
   background-repeat: no-repeat;
   background-position: center;
