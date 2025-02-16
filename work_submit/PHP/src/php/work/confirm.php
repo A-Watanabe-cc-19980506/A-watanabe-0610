@@ -5,23 +5,23 @@ $_SESSION['errors_age'] = "";
 $_SESSION['errors_sexiarity'] = "";
 $_SESSION['errors_submit_other'] = "";
 
-    if(empty($_POST['username']) || mb_strlen($_POST['username'] > 30)){
-        $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
-        header('location:http://localhost:8082/php/work/work.php#jump_3');
-        exit();
-    } elseif(empty($_POST['age'])){
-        $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
-        header('location:http://localhost:8082/php/work/work.php#jump_3');
-        exit();
-    } elseif(empty($_POST['sexiarity'])){
-        $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
-        header('location:http://localhost:8082/php/work/work.php#jump_3');
-        exit();
-    } elseif(empty($_POST['submit_other'])|| mb_strlen($_POST['submit_other']) > 1000){
-        $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
-        header('location:http://localhost:8082/php/work/work.php#jump_3');
-        exit();
-    }
+if(empty($_POST['username']) || mb_strlen($_POST['username'] > 30)){
+    $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
+    header('location:http://localhost:8082/php/work/work.php#jump_3');
+    exit();
+} elseif(empty($_POST['age'])){
+    $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
+    header('location:http://localhost:8082/php/work/work.php#jump_3');
+    exit();
+} elseif(empty($_POST['sexiarity'])){
+    $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
+    header('location:http://localhost:8082/php/work/work.php#jump_3');
+    exit();
+} elseif(empty($_POST['submit_other'])|| mb_strlen($_POST['submit_other']) > 1000){
+    $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
+    header('location:http://localhost:8082/php/work/work.php#jump_3');
+    exit();
+}
 ?>
 <html>
     <head>
