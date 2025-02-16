@@ -53,11 +53,9 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-
-
     public function registerConfirm(AuthenticateRequest $request)
     {
-        
+
 
         // 入力データを次の画面へ渡す
         $input = $request->all();
