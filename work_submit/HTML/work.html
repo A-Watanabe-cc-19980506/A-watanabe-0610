@@ -43,11 +43,11 @@
   <p>4.<b><u>formタグ</u></b></p>
   <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
   <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
-  <form action="" method="get">
-    お名前：<input type="text" name="text" value=""placeholder="田中 太郎"><br>
+  <form action="" method="post">
+    <label for="name">お名前：<input id="name" type="text" name="text" value=""placeholder="田中 太郎"><br>
     性別：
-  男性<input type="radio" name="type" value="男性">
-  女性<input type="radio" name="type" value="女性"><br>
+  <label for="r_male">男性<input id="r_male" type="radio" name="type" value="男性">
+  <label for="r_female">女性<input id="r_female" type="radio" name="type" value="女性"><br>
     年齢：
   <select name="年齢">
     <option value="20歳未満">20歳未満</option>
