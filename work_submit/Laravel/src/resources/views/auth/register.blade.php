@@ -18,11 +18,11 @@
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kana">セイ</label>
-                        <input type="text" id="last_name_kana" name="last_name_kana" value="{{ $errors->has('last_name_kana') ? '' : old('last_name_kana') }}" required>
+                        <input type="text" name="last_name_kana" value="{{ session('form_data.last_name_kana', old('last_name_kana', '')) }}" required>
                     </div>
                     <div class="name-field">
                         <label for="first_name_kana">メイ</label>
-                        <input type="text" id="first_name_kana" name="first_name_kana" value="{{ $errors->has('first_name_kana') ? '' : old('first_name_kana') }}" required>
+                        <input type="text" id="first_name_kana" name="first_name_kana" value="{{ session('form_data.first_name_kana', old('last_name_kana', '')) }}"  required>
                     </div>
                 </div>
                 @error('last_name_kana')
@@ -34,11 +34,11 @@
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kanji">姓</label>
-                        <input type="text" id="last_name_kanji" name="last_name_kanji" value="{{ $errors->has('last_name_kanji') ? '' : old('last_name_kanji') }}" required>
+                        <input type="text" id="last_name_kanji" name="last_name_kanji" value="{{ session('form_data.last_name_kanji', old('last_name_kanji', '')) }}"  required>
                     </div>
                     <div class="name-field">
                         <label for="first_name_kanji">名</label>
-                        <input type="text" id="first_name" name="first_name_kanji" value="{{ $errors->has('first_name_kanji') ? '' : old('first_name_kanji') }}" required>
+                        <input type="text" id="first_name" name="first_name_kanji" value="{{ session('form_data.first_name_kanji', old('first_name_kanji', '')) }}"  required>
                     </div>
                 </div>
                 @error('last_name_kanji')
@@ -50,7 +50,7 @@
 
                 <div class="form-group">
                     <label for="email">メールアドレス</label>
-                    <input type="email" id="email" name="email" value="{{ $errors->has('email') ? '' : old('email') }}" required>
+                    <input type="email" id="email" name="email" value="{{ session('form_data.email', old('email', '')) }}" required>
                 </div>
                 @error('email')
                 <p class="error">{{ $message }}</p>

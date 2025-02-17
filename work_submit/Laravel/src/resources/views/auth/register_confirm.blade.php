@@ -50,7 +50,8 @@
                 </div>
             </form>
             <div class="return_back">
-                <button type="submit" type="button" onclick="history.back()">戻る</button>
+                <a href="/register">戻る</a>
+
             </div>
         </div>
     </div>

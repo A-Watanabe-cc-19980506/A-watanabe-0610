@@ -36,7 +36,8 @@ class AuthController extends Controller
                 return redirect()->intended('/admin'); // 管理者用のページ
             } else {
                 return redirect()->intended('/auth/product/index'); // 一般ユーザー用のページ
-            }}
+            }
+        }
 
         // 認証失敗時
         return back()->withErrors(['email' => '入力された情報に誤りがあります。'])->withInput();
@@ -73,7 +74,13 @@ class AuthController extends Controller
 
         // 入力データを次の画面へ渡す
         $input = $request->all();
-        // register_confirm.blade.php にデータを渡す
+        session()->flash('form_data', [
+            'last_name_kana' => $request->input('last_name_kana'),
+            'first_name_kana' => $request->input('first_name_kana'),
+            'last_name_kanji' => $request->input('last_name_kanji'),
+            'first_name_kanji' => $request->input('first_name_kanji'),
+            'email' => $request->input('email'),
+        ]);
         return view('auth.register_confirm', compact('input'));
     }
 
