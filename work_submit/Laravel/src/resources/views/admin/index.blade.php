@@ -17,10 +17,10 @@
       <a class="btn_notification" href="{{ route('admin.product.notification.add') }}">お知らせ登録</a>
     </div>
     <div class="btns">
-      <a class="btn_notification" href="">お知らせ一覧</a>
+      <a class="btn_notification" href="{{ route('admin.product.notification.index') }}">お知らせ一覧</a>
     </div>
     <div class="btns">
-      <a class="btn_user_index" href="">ユーザー画面</a>
+      <a class="btn_user_index" href="{{ route('admin.product.adminindex') }}">ユーザー画面</a>
     </div>
   </div>
 </body>
