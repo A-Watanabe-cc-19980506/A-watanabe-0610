@@ -31,12 +31,8 @@ $data = [
     ['name' => '鈴木', 'age' => 31]
   ];
 
-  //nameとageそれぞれを単一の配列として取得
-  $names = array_column($data, 'name');
-  $ages = array_column($data, 'age');
-
-  for ($i = 0; $i < 5; $i++) {
-    echo "名前は{$names[$i]}です。年齢は{$ages[$i]}歳です。";
+  foreach ($data as $nameAndAge) {
+    echo "名前は{$nameAndAge["name"]}です。年齢は{$nameAndAge["age"]}歳です。";
     echo "<br/>";
   }
 
