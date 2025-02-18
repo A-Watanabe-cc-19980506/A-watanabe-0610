@@ -6,7 +6,7 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="" enctype="multipart/form-data">
+      <form method="post" action="product/add" enctype="multipart/form-data">
         {{ csrf_field() }}
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
@@ -15,15 +15,15 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required>
+        <input class="text_input_w100" type="text" name="name"  value="{{ $product->title }}"> required>
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" required>
+        <input class="text_input_w100" type="number" name="price" value="{{ $product->price }}" required>
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control">
+        <input type="file" id="file" name="image_path" value="{{ $product->image_path }}" class="form-control">
         <br>
         <input class="submit_btn" type="submit" value="登録">
       </form>

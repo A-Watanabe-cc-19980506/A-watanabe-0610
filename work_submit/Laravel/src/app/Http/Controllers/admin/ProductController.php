@@ -5,16 +5,21 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use App\Http\Requests\AuthenticateRequest;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
   public function add(){
-    // $categories = Category::all()->toArray();
-    // return view('admin.product.add', compact('categories'));
+    $product = Product::latest()->get();
     return view('admin.product.add');
   }
 
-  
+  public function addProduct(AuthenticateRequest $request){
+
+    return redirect()->route('admin.product.product');
+  }
+
     public function product()
     {
       // $categories = Category::all()->toArray();

@@ -4,10 +4,11 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\AuthenticateRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User; // ← Userモデルのuse宣言を追加
 use Illuminate\Support\Facades\Hash; // パスワードのハッシュ化に必要
-use App\Http\Requests\AuthenticateRequest;
+
 
 class AuthController extends Controller
 {
