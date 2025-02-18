@@ -50,8 +50,7 @@
                 </div>
             </form>
             <div class="return_back">
-                <a href="/register">戻る</a>
-
+                <a href="/register" class="return_back">戻る</a>
             </div>
         </div>
     </div>

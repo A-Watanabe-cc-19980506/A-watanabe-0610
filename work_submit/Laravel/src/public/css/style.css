@@ -100,7 +100,7 @@ font-family: "Arial Black", sans-serif;
     flex-direction: column;
     width: 50%; /* それぞれ半分の幅を確保 */
 }
-
+.return_back,
 .return_back button {
     width: 100%;
     padding: 15px;
