@@ -10,17 +10,14 @@
 
     //第二項までの数字
     $fibSeries = [0, 1];
-    //フィボナッチ数列合計用
-    $sum = 0;
+    //フィボナッチ数列第一項と第二項を初期値に持つ合計用
+    $sum = $fibSeries[0] + $fibSeries[1];
 
     //第三項から第百項までの数字を求めてそれらの合計を代入
     for ($i = 2; $i < 100; $i++) {
         $fibSeries[$i] = $fibSeries[$i - 1] + $fibSeries[$i - 2];
         $sum = $sum + $fibSeries[$i];
     }
-
-    //第一項と第二項を先ほどの合計に追加
-    $sum = $fibSeries[0] + $fibSeries[1] + $sum;
 
     echo "$sum";
 
