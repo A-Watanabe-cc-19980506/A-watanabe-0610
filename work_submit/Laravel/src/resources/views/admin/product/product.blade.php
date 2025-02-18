@@ -8,7 +8,21 @@
 </head>
 
 <body>
-    商品一覧のビューファイル
+    <table>
+        <tr><th>商品id</th>
+        <th>商品名</th>
+        <th>カテゴリ</th>
+        <th>価格</th>
+        </tr>
+        @foreach($products as $product)
+        <tr>
+        <td>{{ $product->id }} </td>
+        <td>{{ $product->name }}</td>
+        <td>{{ $product->category_id }}</td>
+        <td>{{ $product->price }}</td>
+        </tr>
+        @endforeach
+    </table>
 </body>
 
 </html>

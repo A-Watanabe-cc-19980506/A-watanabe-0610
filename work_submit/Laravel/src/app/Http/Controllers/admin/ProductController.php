@@ -26,14 +26,12 @@ class ProductController extends Controller
 
   // 商品画像の保存処理
   $imagePath = $request->file('image_path')->store('public/images'); // 必ず画像がある前提で保存
-
   $product = Product::create([
     'category_id' => $request->category_id,
     'name' => $request->name,
     'price' => $request->price,
     'image_path' => $imagePath,
 ]);
-
     return redirect()->route('admin.product.product');
   }
 
