@@ -17,6 +17,8 @@ class CreateProductsTable extends Migration
             $table->id();
             $table->string('name');
             $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->unsignedInteger('price'); 
+            $table->string('image_path');
             $table->timestamps();
         });
     }
