@@ -6,24 +6,27 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="product/add" enctype="multipart/form-data">
+    <form method="post" action="{{ route('product') }}" enctype="multipart/form-data">
         {{ csrf_field() }}
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" required>
-        </select>
+        @foreach($categories as $category)
+          <option value="{{ $category->id }}">{{ $category->name }}</option>
+        @endforeach
+      </select>
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name"  value="{{ $product->title }}"> required>
+        <input class="text_input_w100" type="text" name="name"  value="{{ old('name') }}" required>
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" value="{{ $product->price }}" required>
+        <input class="text_input_w100" type="number" name="price" value="{{ old('price') }}" required>
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" value="{{ $product->image_path }}" class="form-control">
+        <input type="file" id="file" name="image_path" value="{{ old('image_path') }}" class="form-control">
         <br>
         <input class="submit_btn" type="submit" value="登録">
       </form>

@@ -6,16 +6,33 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Requests\AuthenticateRequest;
+use App\Http\Requests\RegistProductRequest;
 use App\Models\Product;
 
 class ProductController extends Controller
 {
   public function add(){
-    $product = Product::latest()->get();
-    return view('admin.product.add');
+    $categories = Category::all();
+    return view('admin.product.add',compact('categories'));
   }
 
-  public function addProduct(AuthenticateRequest $request){
+  public function store(RegistProductRequest $request){
+    $request->validate([
+      'category_id' => 'required|exists:categories,id',
+      'name' => 'required|string|max:255',
+      'price' => 'required|numeric',
+      'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // 画像のバリデーション
+  ]);
+
+  // 商品画像の保存処理
+  $imagePath = $request->file('image_path')->store('public/images'); // 必ず画像がある前提で保存
+
+  $product = Product::create([
+    'category_id' => $request->category_id,
+    'name' => $request->name,
+    'price' => $request->price,
+    'image_path' => $imagePath,
+]);
 
     return redirect()->route('admin.product.product');
   }
