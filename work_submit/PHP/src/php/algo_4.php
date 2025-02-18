@@ -8,24 +8,21 @@
     <?php
     // echo "<h2>アルゴリズム4</h2>";
 
-    $a = 0; //1項目
-    $b = 1; //2項目
-    $c = 1; //3項目
-    $cCount = 0; //合計
+    //第二項までの数字
+    $fibSeries = [0, 1];
+    //フィボナッチ数列合計用
+    $sum = 0;
 
-    for ($i = 0; $i < 100; $i++) {
-        if ($i == 0) {
-            $cCount = $a;
-        } else if ($i == 1) {
-            $cCount = $a + $b;
-        } else {
-            $c = $a + $b;
-            $a = $b;
-            $b = $c;
-            $cCount = $cCount + $c;
-        }
+    //第三項から第百項までの数字を求めてそれらの合計を代入
+    for ($i = 2; $i < 100; $i++) {
+        $fibSeries[$i] = $fibSeries[$i - 1] + $fibSeries[$i - 2];
+        $sum = $sum + $fibSeries[$i];
     }
-    echo $cCount;
+
+    //第一項と第二項を先ほどの合計に追加
+    $sum = $fibSeries[0] + $fibSeries[1] + $sum;
+
+    echo "$sum";
 
     ?>
 </body>
