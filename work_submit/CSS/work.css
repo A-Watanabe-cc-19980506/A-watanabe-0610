@@ -1,0 +1,119 @@
+.back {
+  background-color: lightgray;
+  display: block;
+}
+table {
+  border-collapse: collapse;
+  text-align: center;
+}
+table th, table td {
+  border: solid 1px gray;
+}
+.image {
+  text-align: center;
+}
+.alt {
+  color: red;
+  font-weight: bold;
+}
+.img {
+  text-align: center;
+  img{
+  border-radius: 10%;
+  }
+}
+ul{
+  padding-left: 0;
+}
+li{
+  list-style: none;
+}
+.li:hover{
+  color: red;
+}
+.square{
+  margin: 0 auto;
+  position:relative;
+  background-color: gray;
+  width: 1000px;
+  height: 500px
+}
+.px{
+  color: white;
+  position:absolute;
+  text-shadow: 2px 2px #000;
+  top: 200px;
+  left: 350px;
+}
+.circle1{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #d3d3d3;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+.circle2{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #d3d3d3;
+  position: absolute;
+  top: 0px;
+  right: 0px;
+}
+.circle3{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #d3d3d3;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+}
+.circle4{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #d3d3d3;
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+}
+.diamond1{
+  width: 71px;
+  height: 71px;
+  background-color: #d3d3d3;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 15px;
+  left: 114px;
+}
+.diamond2{
+  width: 71px;
+  height: 71px;
+  background-color: #d3d3d3;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 115px;
+  right: 15px;
+}
+.diamond3{
+  width: 71px;
+  height: 71px;
+  background-color: #d3d3d3;
+  transform: rotate(45deg);
+  position: absolute;
+  bottom: 14px;
+  right: 115px;
+}
+.diamond4{
+  width: 71px;
+  height: 71px;
+  background-color: #d3d3d3;
+  transform: rotate(45deg);
+  position: absolute;
+  bottom: 114px;
+  left: 14px;
+}
