@@ -9,20 +9,23 @@
 
 <body>
     <table>
-        <tr><th>商品id</th>
-        <th>商品名</th>
-        <th>カテゴリ</th>
-        <th>価格</th>
+        <tr>
+            <th>商品id</th>
+            <th>商品名</th>
+            <th>カテゴリ</th>
+            <th>価格</th>
         </tr>
         @foreach($products as $product)
         <tr>
-        <td>{{ $product->id }} </td>
-        <td>{{ $product->name }}</td>
-        <td>{{ $product->category->name }}</td>
-        <td>{{ $product->price }}</td>
+            <td>{{ $product->id }} </td>
+            <td>{{ $product->name }}</td>
+            <td>{{ $product->category->name }}</td>
+            <td>{{ $product->price }}</td>
         </tr>
-        @endforeach
+<form action="{{ route('admin.product.destroy', $product) }}" data-method="DELETE">
+<input type="hidden" name="id" value="{{ $product->id }}">
+       <button type="submit">aa</button>
     </table>
-</body>
+</body></form>
 
-</html>
+</html>@endforeach

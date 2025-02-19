@@ -41,6 +41,22 @@ class ProductController extends Controller
       return view('admin.product.product',compact('products'));
     }
 
+    public function destroy(Request $request)
+    {
+        // リクエストからIDを取得
+        $id = $request->input('id');
+
+        // 指定されたIDの商品のみ削除
+        $product = Product::find($id);
+
+        if ($product) {
+            $product->delete(); // ソフトデリート
+            return redirect()->route('admin.product.product')->with('success', '商品を削除しました');
+        }
+
+        return redirect()->route('admin.product.product')->with('error', '商品が見つかりませんでした');
+    }
+    
     public function notificationAdd()
     {
       // $categories = Category::all()->toArray();

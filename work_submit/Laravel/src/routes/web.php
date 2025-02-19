@@ -13,6 +13,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
   Route::post('/product/add', [ProductController::class, 'store'])->name('product.product');
   Route::post('/product/add', [ProductController::class, 'store'])->name('product.store');
+  Route::delete('/product/delete/{product}', [ProductController::class, 'destroy'])->name('product.destroy');
+  Route::get('/product/delete/{product}', [ProductController::class, 'destroy'])->name('product.destroy');
+
 
   Route::get('/product/product', [ProductController::class, 'product'])->name('product.product');
   Route::post('/product/product', [ProductController::class, 'store'])->name('product.product');
