@@ -4,9 +4,11 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Notification;
+
 use Illuminate\Http\Request;
-use App\Http\Requests\AuthenticateRequest;
 use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\RegistNotificationRequest;
 use App\Models\Product;
 
 class ProductController extends Controller
@@ -62,18 +64,22 @@ class ProductController extends Controller
         return redirect()->route('admin.product.product');
     }
     
-    public function notificationAdd()
+    public function notificationAdd(RegistNotificationRequest $request)
     {
-      // $categories = Category::all()->toArray();
-      // return view('admin.product.add', compact('categories'));
-      return view('admin.product.notification.add');
+      $notifications = Notification::create([
+        'title' => $request->title,
+        'text' => $request->text,
+        'start_at' => $request->start_at,
+        'end_at' => $request->end_at,
+    ]);
+      return view('admin.product.notification.add',compact('notifications'));
     }
 
     public function notification()
     {
-      // $categories = Category::all()->toArray();
-      // return view('admin.product.add', compact('categories'));
-      return view('admin.product.notification.index');
+      $notifications = Notification::all();
+
+      return view('admin.product.notification.index',compact('notifications'));
     }
 
     public function AdminIndex()
