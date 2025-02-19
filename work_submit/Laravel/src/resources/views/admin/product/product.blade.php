@@ -24,7 +24,7 @@
             <td class="product_list">{{ $product->name }}</td>
             <td class="product_list">{{ $product->category->name }}</td>
             <td class="product_list">{{ $product->price }}</td>
-            <td class="product_list"><form action='/product/product/detail' method="GET">
+            <td class="product_list"><form action='/product/detail' method="GET">
     <button type="submit">詳細</button>
 </form>
             <td class="product_list"><a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();">

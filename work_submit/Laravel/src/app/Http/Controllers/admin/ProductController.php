@@ -43,7 +43,7 @@ class ProductController extends Controller
 
     public function productDetail()
     {
-      return view('admin.product.product.detail');
+      return view('admin.product.detail');
     }
 
     public function destroy(Request $request)
@@ -56,10 +56,10 @@ class ProductController extends Controller
 
         if ($product) {
             $product->delete(); // ソフトデリート
-            return redirect()->route('admin.product.product')->with('success', '商品を削除しました');
+            return redirect()->route('admin.product.product');
         }
 
-        return redirect()->route('admin.product.product')->with('error', '商品が見つかりませんでした');
+        return redirect()->route('admin.product.product');
     }
     
     public function notificationAdd()
