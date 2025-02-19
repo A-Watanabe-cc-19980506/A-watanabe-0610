@@ -68,7 +68,6 @@ p{
     color: red;
 }
 
-.product_list th{
-    margin: auto 10px;
-    background-color: rgb(51, 99, 83);
+.product_list{
+    padding: 0 18px;
 }
