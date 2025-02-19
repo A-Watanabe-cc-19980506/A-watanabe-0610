@@ -20,7 +20,7 @@
       </ul>
       <label class="input_label" for="price">お知らせ内容</label>
       <br>
-      <input class="text_input_w100" type="text" name="text" value="{{ old('text') }}" required>
+      <input class="text_input_w100" type="text" name="text" value="{{ old('text') }}" maxlength="255" required>
       <br>
       <ul>
         @error('text')
