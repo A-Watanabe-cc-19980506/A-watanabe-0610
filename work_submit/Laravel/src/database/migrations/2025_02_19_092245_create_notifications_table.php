@@ -15,7 +15,12 @@ class CreateNotificationsTable extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->string('title');
+            $table->string('text');
+            $table->date('start_at');
+            $table->date('end_at'); 
+            $table->timestamps(); // created_at, updated_at を追加
+            $table->softDeletes(); // deleted_at を追加（論理削除用）   
         });
     }
 
