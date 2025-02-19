@@ -41,6 +41,11 @@ class ProductController extends Controller
       return view('admin.product.product',compact('products'));
     }
 
+    public function productDetail()
+    {
+      return view('admin.product.product.detail');
+    }
+
     public function destroy(Request $request)
     {
         // リクエストからIDを取得

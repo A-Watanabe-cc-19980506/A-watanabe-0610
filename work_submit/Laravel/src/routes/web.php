@@ -18,6 +18,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
 
 
   Route::get('/product/product', [ProductController::class, 'product'])->name('product.product');
+  Route::get('/product/detail', [ProductController::class, 'productDetail'])->name('product.detail');
   Route::post('/product/product', [ProductController::class, 'store'])->name('product.product');
   Route::get('/product/notification', [ProductController::class, 'notification'])->name('product.notification');
   Route::get('/product/notification/add', [ProductController::class, 'notificationAdd'])->name('product.notification.add');
