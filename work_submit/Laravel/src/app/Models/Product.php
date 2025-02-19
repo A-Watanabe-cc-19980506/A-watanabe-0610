@@ -24,15 +24,15 @@ class Product extends Model
     ];
 
     public function category(){
-        return $this->belongsTo('App\Models\Category');
+        return $this->belongsTo(Category::class);
     }
 
+    // category属性を追加する
     public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+        return $this->category()->first(); // Categoryモデルのインスタンスを取得
     }
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
-    
 }
