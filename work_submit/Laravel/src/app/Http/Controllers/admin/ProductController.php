@@ -5,7 +5,6 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Notification;
-
 use Illuminate\Http\Request;
 use App\Http\Requests\RegistProductRequest;
 use App\Http\Requests\RegistNotificationRequest;
@@ -45,9 +44,10 @@ class ProductController extends Controller
     return view('admin.product.product', compact('products'));
   }
 
-  public function productDetail()
+  public function productDetail($id)
   {
-    return view('admin.product.detail');
+    $products = Product::find($id);
+    return view('admin.product.detail', compact('id','products'));
   }
 
   public function destroy(Request $request)

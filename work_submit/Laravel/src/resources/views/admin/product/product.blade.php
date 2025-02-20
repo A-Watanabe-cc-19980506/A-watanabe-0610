@@ -24,14 +24,15 @@
             <td class="product_list">{{ $product->name }}</td>
             <td class="product_list">{{ $product->category->name }}</td>
             <td class="product_list">{{ $product->price }}</td>
-            <td class="product_list"><a class="btn_product" href="{{ route('admin.product.detail') }}">詳細</a></td>
+            <td class="product_list"> <a class="btn_product" href="{{ route('admin.product.detail', $product->id) }}">詳細</a></td>
 
             <td class="product_list"><a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();">
                     削除
-                </a></td>
-        </tr>
+                </a></td> 
+               </tr>
+               @endforeach
     </table>
-    @endforeach
+   
     <a href="/admin">戻る</a>
 </body>
 
