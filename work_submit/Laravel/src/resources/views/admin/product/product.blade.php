@@ -25,17 +25,19 @@
             <td class="product_list">{{ $product->category->name }}</td>
             <td class="product_list">{{ $product->price }}</td>
             <td class="product_list"> <a class="btn_product" href="{{ route('admin.product.detail', $product->id) }}">詳細</a></td>
-<form action="{{ route('admin.product.destroy', $product) }}" data-method="DELETE">
-            <td class="product_list"><a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();">
-                    削除<input type="hidden" name="id" value="{{ $product->id }}">
-                </a></td> 
-</form>
+            <td class="product_list">
+                <form id="delete-form-{{ $product->id }}" action="{{ route('admin.product.destroy', $product) }}" method="POST" style="display:none;">
+                    @csrf
+                    @method('DELETE')
+                    <input type="hidden" name="id" value="{{ $product->id }}">
+                </form>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();">削除</a>
+            </td>
 
-       <button type="submit">aa</button>
-               
-        </tr> @endforeach
+        </tr>
+        @endforeach
     </table>
-   
+
     <a href="/admin">戻る</a>
 </body>
 
