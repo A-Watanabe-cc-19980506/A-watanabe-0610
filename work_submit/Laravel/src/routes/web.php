@@ -18,7 +18,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
 
 
   Route::get('/product/product', [ProductController::class, 'product'])->name('product.product');
-  Route::get('/admin/product/detail/{id}', [ProductController::class, 'productDetail'])->name('product.detail');
+  Route::get('/product/detail/{id}', [ProductController::class, 'productDetail'])->name('product.detail');
   Route::post('/product/product', [ProductController::class, 'store'])->name('product.product');
   Route::get('/product/notification/add', [ProductController::class, 'createNotification'])->name('product.notification.add');//←お知らせを登録画面を表示するルート
   Route::post('/product/notification/store', [ProductController::class, 'Storenotification'])->name('product.notification.store');//←お知らせを登録するルート
