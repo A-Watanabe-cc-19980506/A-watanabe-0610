@@ -1,8 +1,15 @@
   .separate_section {
     width: 100%;
     background-color: lightgray;
+    position: relative;
+    margin-top: -12px; 
   }
-  
+
+  div {
+    display: block;
+    unicode-bidi: isolate;
+  }
+
   #main_table {
     border-collapse: collapse;
   }
@@ -32,13 +39,12 @@
     font-weight: bold;
   }
 
+
   h3 {
     text-align: center;
     font-weight: 300;
   }
   
-  
-
   .justify_img {
     margin: auto;
     text-align: center;
@@ -48,6 +54,7 @@
    .main_img {
     border-radius: 10%;
     margin: auto;
+    margin-top: 16px; 
   }
 
 
@@ -60,6 +67,14 @@
   
   h2 {
     text-align: left; 
+    display: block;
+    font-size: 1.5em;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
   }
   
   p {
