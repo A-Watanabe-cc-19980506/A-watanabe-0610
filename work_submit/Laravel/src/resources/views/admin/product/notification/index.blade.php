@@ -18,19 +18,31 @@
             <th class="product_list">詳細</th>
             <th class="product_list">削除</th>
         </tr>
-        @foreach($notifications as $notification)
         <tr>
-            <td>{{ $notification->id }} </td>
+            @foreach($notifications as $notification)
+
+            <td class="product_list">{{ $notification->id }} </td>
             <td class="product_list">{{ $notification->title }}</td>
             <td class="product_list">{{ $notification->start_at }}</td>
             <td class="product_list">{{ $notification->end_at }}</td>
-            <td class="product_list"><a class="btn_product" href="{{ route('admin.product.detail') }}">詳細</a></td>
+            <td class="product_list"><a class="btn_product" href="">詳細</a></td>
+            <td class="product_list">
+                <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notification.destroy', $notification->id) }}" method="POST" style="display:none;">
+                    @csrf
+                    @method('DELETE')
+                    <input type="hidden" name="id" value="{{ $notification->id }}">
+                </form>
 
-            <td class="product_list"><a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $notification->id }}').submit();">
-                    削除
-               @endforeach </a></td>
+                <!-- 削除用のアンカータグ -->
+                <a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $notification->id }}').submit();">削除</a>
+            </td>
         </tr>
-    </table><br>
+
+
+        @endforeach
+    </table>
+
+    <img src="/src/public/storage/images/books.jpg" alt="画像"></p>
     <a href="/admin">戻る</a>
 </body>
 

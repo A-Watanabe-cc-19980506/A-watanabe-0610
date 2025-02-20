@@ -68,6 +68,7 @@ p{
     color: red;
 }
 
-.product_list{
+.product_list,
+.product_list_td {
     padding: 0 18px;
 }
