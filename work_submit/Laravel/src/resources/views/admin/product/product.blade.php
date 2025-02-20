@@ -31,8 +31,9 @@
                 </a></td>
         </tr>
     </table>
+    @endforeach
     <a href="/admin">戻る</a>
 </body>
 
 
-</html>@endforeach
+</html>

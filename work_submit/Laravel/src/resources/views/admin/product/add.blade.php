@@ -8,7 +8,7 @@
 
 <body>
   <div id="container">
-    <form method="post" action="/index" enctype="multipart/form-data">
+    <form method="post" action="product" enctype="multipart/form-data">
       {{ csrf_field() }}
       <label class="input_label" for="category_id">カテゴリ</label>
       <br>
@@ -17,12 +17,12 @@
         <option value="{{ $category->id }}">{{ $category->name }}</option>
         @endforeach
       </select>
-      <br> 
+      <br>
       <ul>
-      @error('category_id')
-      <li class="error">{{ $message }}</li>
-      @enderror
-     </ul>
+        @error('category_id')
+        <li class="error">{{ $message }}</li>
+        @enderror
+      </ul>
       <label class="input_label" for="name">商品名</label>
       <br>
       <input class="text_input_w100" type="text" name="name" value="{{ old('name') }}" maxlength="255" required>
