@@ -13,80 +13,85 @@ use App\Models\Product;
 
 class ProductController extends Controller
 {
-  public function add(){
+  public function add()
+  {
     $categories = Category::all();
-    return view('admin.product.add',compact('categories'));
+    return view('admin.product.add', compact('categories'));
   }
 
-  public function store(RegistProductRequest $request){
+  public function store(RegistProductRequest $request)
+  {
     $request->validate([
       'category_id' => 'required|exists:categories,id',
       'name' => 'required|string|max:255',
       'price' => 'required|numeric',
       'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // 画像のバリデーション
-  ]);
+    ]);
 
-  // 商品画像の保存処理
-  $imagePath = $request->file('image_path')->store('public/images'); // 必ず画像がある前提で保存
-  $product = Product::create([
-    'category_id' => $request->category_id,
-    'name' => $request->name,
-    'price' => $request->price,
-    'image_path' => $imagePath,
-]);
+    // 商品画像の保存処理
+    $imagePath = $request->file('image_path')->store('public/images'); // 必ず画像がある前提で保存
+    $product = Product::create([
+      'category_id' => $request->category_id,
+      'name' => $request->name,
+      'price' => $request->price,
+      'image_path' => $imagePath,
+    ]);
     return redirect()->route('admin.product.product');
   }
 
-    public function product()
-    {
-      $products = Product::all();
-      return view('admin.product.product',compact('products'));
-    }
-
-    public function productDetail()
-    {
-      return view('admin.product.detail');
-    }
-
-    public function destroy(Request $request)
-    {
-        // リクエストからIDを取得
-        $id = $request->input('id');
-
-        // 指定されたIDの商品のみ削除
-        $product = Product::find($id);
-
-        if ($product) {
-            $product->delete(); // ソフトデリート
-            return redirect()->route('admin.product.product');
-        }
-
-        return redirect()->route('admin.product.product');
-    }
-    
-    public function Addnotification(RegistNotificationRequest $request)
-    {
-      $notifications = Notification::create([
-        'title' => $request->title,
-        'text' => $request->text,
-        'start_at' => $request->start_at,
-        'end_at' => $request->end_at,
-    ]);
-      return view('admin.product.notification.add');
-    }
-
-    public function notification()
-    {
-      $notifications = Notification::all();
-
-      return view('admin.product.notification.index',compact('notifications'));
-    }
-
-    public function AdminIndex()
-    {
-      // $categories = Category::all()->toArray();
-      // return view('admin.product.add', compact('categories'));
-      return view('admin.product.adminindex');
-    }
+  public function product()
+  {
+    $products = Product::all();
+    return view('admin.product.product', compact('products'));
   }
 
+  public function productDetail()
+  {
+    return view('admin.product.detail');
+  }
+
+  public function destroy(Request $request)
+  {
+    // リクエストからIDを取得
+    $id = $request->input('id');
+
+    // 指定されたIDの商品のみ削除
+    $product = Product::find($id);
+
+    if ($product) {
+      $product->delete(); // ソフトデリート
+      return redirect()->route('admin.product.product');
+    }
+
+    return redirect()->route('admin.product.product');
+  }
+
+  public function createNotification()
+  {
+    return view('admin.product.notification.add');
+  }
+
+  public function Storenotification(RegistNotificationRequest $request)
+  {
+    $notifications = Notification::create([
+      'title' => $request->title,
+      'text' => $request->text,
+      'start_at' => $request->start_at,
+      'end_at' => $request->end_at,
+    ]);
+    return redirect()->route('admin.product.notification.index');
+  }
+
+  public function notification()
+  {
+    $notifications = Notification::all();
+    return view('admin.product.notification.index', compact('notifications'));
+  }
+
+  public function AdminIndex()
+  {
+    // $categories = Category::all()->toArray();
+    // return view('admin.product.add', compact('categories'));
+    return view('admin.product.adminindex');
+  }
+}

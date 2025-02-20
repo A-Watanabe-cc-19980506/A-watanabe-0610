@@ -8,7 +8,8 @@
 
 <body>
   <div id="container">
-    <form method="get" enctype="multipart/form-data">
+    <form method="post" action="index" enctype="multipart/form-data">
+      @csrf
       <label class="input_label" for="name">タイトル</label>
       <br>
       <input class="text_input_w100" type="text" name="name" value="{{ old('title') }}" maxlength="255" required>

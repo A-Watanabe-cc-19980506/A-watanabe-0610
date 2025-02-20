@@ -8,7 +8,7 @@
 
 <body>
   <div id="container">
-    <form method="post" action="product" enctype="multipart/form-data">
+    <form method="post" action="/index" enctype="multipart/form-data">
       {{ csrf_field() }}
       <label class="input_label" for="category_id">カテゴリ</label>
       <br>
