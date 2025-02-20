@@ -88,6 +88,21 @@ class ProductController extends Controller
     return view('admin.product.notification.index', compact('notifications'));
   }
 
+  public function destroyNotification(Request $request)
+  {
+    // リクエストからIDを取得
+    $id = $request->input('id');
+
+    // 指定されたIDの商品のみ削除
+    $notifications = Notification::find($id);
+
+    if ($notifications) {
+      $notifications->delete(); // ソフトデリート
+      return redirect()->route('admin.product.notification.index');
+    }
+
+  }
+
   public function AdminIndex()
   {
     // $categories = Category::all()->toArray();

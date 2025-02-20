@@ -11,10 +11,10 @@
 <body>
     <table>
         <tr>
-            <th>商品id</th>
-            <th class="product_list">商品名</th>
-            <th class="product_list">カテゴリ</th>
-            <th class="product_list">価格</th>
+            <th class="product_list">お知らせid</th>
+            <th class="product_list">タイトル</th>
+            <th class="product_list">開始日</th>
+            <th class="product_list">終了日</th>
             <th class="product_list">詳細</th>
             <th class="product_list">削除</th>
         </tr>
@@ -22,7 +22,6 @@
         <tr>
             <td>{{ $notification->id }} </td>
             <td class="product_list">{{ $notification->title }}</td>
-            <td class="product_list">{{ $notification->text }}</td>
             <td class="product_list">{{ $notification->start_at }}</td>
             <td class="product_list">{{ $notification->end_at }}</td>
             <td class="product_list"><a class="btn_product" href="{{ route('admin.product.detail') }}">詳細</a></td>
