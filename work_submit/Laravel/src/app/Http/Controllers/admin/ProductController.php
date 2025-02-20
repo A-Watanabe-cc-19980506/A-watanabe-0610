@@ -64,7 +64,7 @@ class ProductController extends Controller
         return redirect()->route('admin.product.product');
     }
     
-    public function notificationAdd(RegistNotificationRequest $request)
+    public function Addnotification(RegistNotificationRequest $request)
     {
       $notifications = Notification::create([
         'title' => $request->title,
@@ -72,7 +72,7 @@ class ProductController extends Controller
         'start_at' => $request->start_at,
         'end_at' => $request->end_at,
     ]);
-      return view('admin.product.notification.add',compact('notifications'));
+      return view('admin.product.notification.add');
     }
 
     public function notification()

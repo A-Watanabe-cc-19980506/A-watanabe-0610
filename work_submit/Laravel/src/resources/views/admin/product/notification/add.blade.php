@@ -8,7 +8,7 @@
 
 <body>
   <div id="container">
-    <form method="post" action="product" enctype="multipart/form-data">
+    <form method="get" enctype="multipart/form-data">
       <label class="input_label" for="name">タイトル</label>
       <br>
       <input class="text_input_w100" type="text" name="name" value="{{ old('title') }}" maxlength="255" required>
