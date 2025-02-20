@@ -20,9 +20,8 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/product/product', [ProductController::class, 'product'])->name('product.product');
   Route::get('/product/detail', [ProductController::class, 'productDetail'])->name('product.detail');
   Route::post('/product/product', [ProductController::class, 'store'])->name('product.product');
-  Route::get('/product/notification', [ProductController::class, 'notification'])->name('product.notification');
-  Route::get('/product/notification/add', [ProductController::class, 'createNotification'])->name('product.notification.add');
-  Route::post('/product/notification/store', [ProductController::class, 'Storenotification'])->name('product.notification.store');
+  Route::get('/product/notification/add', [ProductController::class, 'createNotification'])->name('product.notification.add');//←お知らせを登録画面を表示するルート
+  Route::post('/product/notification/store', [ProductController::class, 'Storenotification'])->name('product.notification.store');//←お知らせを登録するルート
   Route::get('/product/notification/index', [ProductController::class, 'notification'])->name('product.notification.index');
   Route::get('/product/adminindex', [ProductController::class, 'AdminIndex'])->name('product.adminindex');
   // 管理者ログイン画面 

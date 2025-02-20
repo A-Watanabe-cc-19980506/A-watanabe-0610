@@ -27,11 +27,11 @@
             <td class="product_list">{{ $notification->end_at }}</td>
             <td class="product_list"><a class="btn_product" href="{{ route('admin.product.detail') }}">詳細</a></td>
 
-            <td class="product_list"><a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();">
+            <td class="product_list"><a href="#" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $notification->id }}').submit();">
                     削除
-                </a></td>
+               @endforeach </a></td>
         </tr>
-    </table>@endforeach
+    </table><br>
     <a href="/admin">戻る</a>
 </body>
 
