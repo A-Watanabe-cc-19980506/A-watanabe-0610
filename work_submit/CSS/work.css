@@ -5,6 +5,7 @@
 
 .separate_section {
     width: 100%;
+    padding-bottom: 24px;
     background-color: lightgray;
 }
 
@@ -127,6 +128,7 @@ span.hover_sample:hover {
 
 .position_text_div {
     position: absolute;
+    text-align: center;
     top: 200px;
     right: 350px;
 }
