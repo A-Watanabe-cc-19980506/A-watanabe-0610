@@ -25,7 +25,8 @@
             <td class="product_list">{{ $notification->title }}</td>
             <td class="product_list">{{ $notification->start_at }}</td>
             <td class="product_list">{{ $notification->end_at }}</td>
-            <td class="product_list"><a class="btn_product" href="">詳細</a></td>
+            <td class="product_list"><a class="btn_product" href="{{ route('admin.product.notification.detail', $notification->id) }}">詳細</a></td>
+            
             <td class="product_list">
                 <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notification.destroy', $notification->id) }}" method="POST" style="display:none;">
                     @csrf

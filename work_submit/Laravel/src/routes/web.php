@@ -22,7 +22,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::post('/product/product', [ProductController::class, 'store'])->name('product.product');
   Route::get('/product/notification/add', [ProductController::class, 'createNotification'])->name('product.notification.add');//←お知らせを登録画面を表示するルート
   Route::post('/product/notification/store', [ProductController::class, 'Storenotification'])->name('product.notification.store');//←お知らせを登録するルート
-  Route::get('/product/notification/index', [ProductController::class, 'notification'])->name('product.notification.index');//お知らせ一覧画面の表示
+  Route::get('/product/notification/index', [ProductController::class, 'notification'])->name('product.notification.index');
+  Route::get('/product/notification/detail/{id}', [ProductController::class, 'notificationDetail'])->name('product.notification.detail');//お知らせ詳細画面の表示
+  Route::put('/product/notification/detail/{id}', [ProductController::class, 'notificationUpdate'])->name('product.notification.update');//お知らせ詳細画面の表示
   // 正しいルート定義
 Route::delete('notification/delete/{notification}', [ProductController::class, 'destroyNotification'])->name('notification.destroy');
 

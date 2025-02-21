@@ -47,7 +47,7 @@ class ProductController extends Controller
   public function productDetail($id)
   {
     $products = Product::find($id);
-    return view('admin.product.detail', compact('id','products'));
+    return view('admin.product.detail', compact('id', 'products'));
   }
 
   public function destroy(Request $request)
@@ -88,6 +88,31 @@ class ProductController extends Controller
     return view('admin.product.notification.index', compact('notifications'));
   }
 
+  public function notificationDetail($id)
+  {
+    $notifications = Notification::find($id);
+    return view('admin.product.notification.detail', compact('id', 'notifications'));
+  }
+
+
+  public function notificationUpdate(RegistNotificationRequest $request, $id)
+  {
+    // バリデーション
+    $validated = $request->validate([
+      'title' => 'required|string|max:255',
+      'text' => 'required|string|max:255',
+      'start_at' => 'required|date_format:Y-m-d',
+      'end_at' => 'required|date_format:Y-m-d|after:start_at',
+    ]);
+    // 通知データを取得
+    $notification = Notification::find($id);
+    // 更新処理
+    $notification->update($validated);
+    // 更新成功後、詳細ページにリダイレクト
+    return redirect()->route('admin.product.notification.detail', $id)
+      ->with('success', '通知が更新されました。');
+  }
+
   public function destroyNotification(Request $request)
   {
     // リクエストからIDを取得
@@ -100,9 +125,7 @@ class ProductController extends Controller
       $notifications->delete(); // ソフトデリート
       return redirect()->route('admin.product.notification.index');
     }
-
   }
-
   public function AdminIndex()
   {
     // $categories = Category::all()->toArray();

@@ -27,7 +27,6 @@ class RegistNotificationRequest extends FormRequest
             'title' => 'required|max:255',
             'text' => 'required|max:255',
             'start_at' => 'required|date_format:Y-m-d',
-            'start_at' => 'required|date_format:Y-m-d',
             'end_at' => 'required|date_format:Y-m-d|after:start_at',
 
 
