@@ -36,18 +36,25 @@
         </ul>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <img src="{{ $products->image_path }}">
-        <p>{{ $products->image_path }}</p>
-        <p><img src="{{ asset('images/' . basename($products->image_path)) }}" alt="商品画像"></p>
-        <p><img src="{{ asset($products->image_path) }}" alt="商品画像"></p>
-        <p><img src="{{ asset($products->image_path) }}" alt="商品画像"></p>
-        <p><img src="{{asset('storagedir/'.$products->image_path)}}">        </p>
-        <p><img src="{{ asset('public/images/books.jpg') }}" alt="商品画像">
-        </p>
         <p><img src="{{ asset('storage/images/4LtHLXAvwW0wCCQRPnWDLjDciEcO4iPfO1NW6dtN.jpg') }}" alt="商品画像">
         </p>
-        <p><img src="src/public/storage/images/books.jpg" alt="aaaa"></p>
+        <p><img src="{{ asset('storage/images/7L4jkbatkEg2dnNfnVAUXQbHBnwarksl8pFb6Zps.jpg') }}" alt="画像aaaa">
+        </p>
         <img src="/src/public/storage/images/books.jpg" alt="">
+        <img src="{{ asset('storage/images/books.jpg') }}" alt="本の画像">
+        <img src="{{ asset('storage/images/books.jpg') }}" alt="本の画像">
+        C:\TSUBAKI\Git\code-strategy-work\work_submit\Laravel\src\public\img\category
+        <img src="{{ asset('src/public/imgs/category/toys.jpg') }}" alt="本の画像">
+        <img src="public/img/category/imae" alt="本の画像">
+        <img src="{{ asset('img/category/books.jpg') }}" alt="本の画像">
+        <img src="{{ asset('') }}" alt="本の画像">
+
+
+
+ 
+
+
+
         <br>
 
         <input class="submit_btn" type="submit" value="登録">
