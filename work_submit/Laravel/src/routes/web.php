@@ -6,7 +6,7 @@ use App\Http\Controllers\Admin\AdminController; // ✅ 追加
 use App\Http\Controllers\Admin\ProductController; // ✅ 追加
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'auth'], function () {
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->middleware('auth');
   // 商品登録画面
