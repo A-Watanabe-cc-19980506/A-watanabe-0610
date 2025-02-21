@@ -43,7 +43,7 @@
     padding-bottom: 0;
 }
 
-li:hover {
+.text_li:hover {
     color:red;
 }
 
@@ -108,3 +108,12 @@ li:hover {
 .top-right .diamond { right: 15px; top: 115px; }
 .bottom-right .diamond { right: 115px; bottom: 15px; }
 .bottom-left .diamond { left: 15px; bottom: 115px; }
+
+.text_div{
+  text-align: center;
+  margin: 0 auto;
+  }
+
+.text1{
+    text-align: left;
+}
