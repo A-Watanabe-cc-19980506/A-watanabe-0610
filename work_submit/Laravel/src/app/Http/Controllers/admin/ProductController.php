@@ -50,6 +50,20 @@ class ProductController extends Controller
     return view('admin.product.detail', compact('id', 'products'));
   }
 
+  public function productUpdate(Request $request, $id)
+  {
+    $validated = $request->validate([
+      'name' => 'required|string|max:255',
+      'price' => 'required|numeric',
+    ]);
+    // 通知データを取得
+    $products = Product::find($id);
+    // 更新処理
+    $products->update($validated);
+    // 更新成功後、詳細ページにリダイレクト
+    return redirect()->route('admin.product.detail', $id);
+  }
+
   public function destroy(Request $request)
   {
     // リクエストからIDを取得
@@ -109,8 +123,7 @@ class ProductController extends Controller
     // 更新処理
     $notification->update($validated);
     // 更新成功後、詳細ページにリダイレクト
-    return redirect()->route('admin.product.notification.detail', $id)
-      ->with('success', '通知が更新されました。');
+    return redirect()->route('admin.product.notification.detail', $id);
   }
 
   public function destroyNotification(Request $request)

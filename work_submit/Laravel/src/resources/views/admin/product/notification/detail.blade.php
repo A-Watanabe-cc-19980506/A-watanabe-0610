@@ -9,11 +9,11 @@
 
 <body>
   <div id="container">
-  <form action="{{ route('admin.product.notification.update', $notifications->id) }}" method="POST">
-    @csrf
-    @method('PUT')
+    <form action="{{ route('admin.product.notification.update', $notifications->id) }}" method="POST">
+      @csrf
+      @method('PUT')
 
-    <input type="hidden" name="id" value="{{ $notifications->id }}">
+      <input type="hidden" name="id" value="{{ $notifications->id }}">
       <label class="input_label" for="name">タイトル</label>
       <br>
       <input class="text_input_w100" type="text" name="title" value="{{ $notifications->title }}" maxlength="255" required>
@@ -50,11 +50,11 @@
         <li class="error">{{ $message }}</li>
         @enderror
       </ul>
-      <input type="hidden" name="id" value="{{ $notifications->id }}" >
+      <input type="hidden" name="id" value="{{ $notifications->id }}">
       <input class="submit_btn" type="submit" value="更新">
     </form>
     <div class="back_btn">
-      <a href="">戻る</a>
+    <a href="javascript:void(0);" onclick="window.history.back();">戻る</a>
     </div>
   </div>
 </body>
