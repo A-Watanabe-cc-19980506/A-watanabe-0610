@@ -9,6 +9,13 @@
     background-color: lightgray;
 }
 
+.table_style,
+th,
+td {
+    border-collapse: collapse;
+    border: solid 1px gray;
+}
+
 .justify_img {
     margin: auto;
     text-align: center;
