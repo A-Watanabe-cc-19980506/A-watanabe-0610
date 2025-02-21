@@ -8,7 +8,7 @@ use App\Http\Controllers\Admin\ProductController; // ✅ 追加
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   // 管理画面トップ
-  Route::get('/', [AdminController::class, 'index'])->name('index');
+  Route::get('/', [AdminController::class, 'index'])->middleware('auth');
   // 商品登録画面
   Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
   Route::post('/product/add', [ProductController::class, 'store'])->name('product.product');
