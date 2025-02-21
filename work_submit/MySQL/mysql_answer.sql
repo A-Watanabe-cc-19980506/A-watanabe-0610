@@ -48,3 +48,32 @@ GROUP BY
 
 
 -- 問6回答
+SELECT
+  students.id AS student_id,
+  students.name AS name,
+  SUM(scores.score) AS sum_all
+FROM
+  students
+INNER JOIN
+	scores ON students.id = scores.student_id
+GROUP BY
+  students.id;
+  
+
+-- 問7回答
+SELECT 
+	students.id AS student_id,
+	students.name AS name,
+	SUM(CASE 
+		WHEN subjects.category = 1 THEN scores.score ELSE 0 END) AS bun,
+	SUM(CASE 
+		WHEN subjects.category = 2 THEN scores.score ELSE 0 END) AS ri,
+	SUM(scores.score) AS sum_all 
+FROM 
+	scores
+INNER JOIN 
+	students ON scores.student_id = students.id
+INNER JOIN 
+	subjects ON scores.subject_id = subjects.id
+GROUP BY 
+	students.id;
