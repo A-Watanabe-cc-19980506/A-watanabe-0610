@@ -25,10 +25,18 @@
                         </form>
                     </li>
                 </ul>
-
+            </div>
+            <div class="products_tub_list">
+            <input id="list" type="radio" name="tab_item" checked="">
+                <label for="list">一覧</label>
+                <input id="favorite" type="radio" name="tab_item">
+                <label for="favorite">お気に入り</label>
+                <input id="category" type="radio" name="tab_item">
+                <label for="category">カテゴリ別</label>
             </div>
         </div>
     </header>
+    <script src="{{ asset('js/Laravel.js') }}"></script>
 </body>
 
 </html>

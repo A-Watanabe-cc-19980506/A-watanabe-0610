@@ -14,11 +14,11 @@
         <div class="header_list">
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
             <div class="end_section">
-            <ul class="header_url_ul">
+                <ul class="header_url_ul">
                     <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
                     <li class="header_url_li"><a href="/admin" class="li_link">管理画面</a></li>
                     <li class="header_url_li">
-                    <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                        <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                             @csrf
                             <button type="submit" class="li_link" style="background: none; border: none; cursor: pointer;">
                                 ログアウト
@@ -26,10 +26,17 @@
                         </form>
                     </li>
                 </ul>
-
             </div>
         </div>
     </header>
+    <div class="products_tub_list">
+        <input id="list" type="radio" name="tab_item" checked="">
+        <label for="list">一覧</label>
+        <input id="favorite" type="radio" name="tab_item">
+        <label for="favorite">お気に入り</label>
+        <input id="category" type="radio" name="tab_item">
+        <label for="category">カテゴリ別</label>
+    </div>
 </body>
 
 </html>

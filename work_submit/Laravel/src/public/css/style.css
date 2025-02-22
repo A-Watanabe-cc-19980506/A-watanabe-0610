@@ -120,10 +120,6 @@ font-family: "Arial Black", sans-serif;
     padding: 10px;
 }
 
-.end_section {
-
-}
-
 .header_url_ul {
     display: flex;
 }
@@ -137,3 +133,7 @@ font-family: "Arial Black", sans-serif;
     list-style: none;
     margin: 0 50px;
 } 
+
+.products_tub_list {
+    background-color: #ff0000;
+}
