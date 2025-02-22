@@ -1,0 +1,122 @@
+#tablesoshoku {
+    background-color: lightgray;
+}
+
+#tablewaku{
+    border-collapse: collapse;
+  }
+
+.table_th,
+.table_td {
+    border: 1px solid gray;
+    padding: 1px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.textcenter {
+    text-align: center;
+}
+
+#altred {
+    color: red;
+    font-weight: bold;
+}
+
+#imgsoshoku {
+    border-top-left-radius: 10% 10%;
+    border-top-right-radius: 10% 10%;
+    border-bottom-right-radius: 10% 10%;
+    border-bottom-left-radius: 10% 10%;
+}
+
+#ul_soshoku {
+    background-color: lightgray;
+}
+
+#ul_text {
+    list-style-type: none;
+    padding-inline-start: 0px;  
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+}
+
+.text_li:hover {
+    color:red;
+}
+
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.largesquare {
+    width: 1000px;
+    height: 500px;
+    background-color: grey;
+    position: static;
+    position: relative;
+    display: flex;
+    align-items: left;
+    justify-content: center;
+    flex-direction: column;
+    text-align: left;
+    color: white;
+    text-shadow: 2px 2px black;
+}
+
+.largesquare {
+    margin: 10px auto;
+    text-align: center;
+}
+
+.shape {
+    position: absolute;
+}
+
+.top-left { top: 0px; left: 0px; }
+.top-right { top: 0px; right: 0px; }
+.bottom-right { bottom: 0px; right: 0px; }
+.bottom-left { bottom: 0px; left: 0px; }
+
+.circle, .diamond {
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    position: absolute;
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+.top-left .circle { top: 0px; left: 0px; }
+.top-right .circle { top: 0px; right: 0px; }
+.bottom-right .circle { bottom: 0px; right: 0px; }
+.bottom-left .circle { bottom: 0px; left: 0px; }
+
+.diamond {
+    transform: rotate(45deg);
+    width: 70px;
+    height: 70px;
+}
+
+.top-left .diamond { left: 115px; top: 15px; }
+.top-right .diamond { right: 15px; top: 115px; }
+.bottom-right .diamond { right: 115px; bottom: 15px; }
+.bottom-left .diamond { left: 15px; bottom: 115px; }
+
+.text_div{
+  position: absolute;
+  text-align: center;
+  top: 200px;
+  left: 350px;
+  margin: 0 auto;
+}
+
+.text1{
+    text-align: left;
+}
