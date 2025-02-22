@@ -9,36 +9,42 @@ $name = $_POST['username'];
 $age = $_POST['age'];
 $sexiarity = $_POST['sexiarity'];
 $other = $_POST['submit_other'];
-$ride = '';
+$ride = True;
 
-if(isset($_POST)){    
-    if(empty($name)){
-        $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
-        $rida = 'NG';
-    } else if(mb_strlen($name > 30)){
-        $_SESSION['errors_name'] =  '<p class="error_msg">30文字以内で入力してください。</p>';
-        $rida = 'NG';
-    }
-    if(empty($age)){
-        $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
-        $rida = 'NG';
-    }
-    if(empty($sexiarity)){
-        $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
-        $rida = 'NG';
-    }
-    if(empty($other)){
-        $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
-        $rida = 'NG';
-    } elseif(mb_strlen($other) > 1000){
-        $_SESSION['errors_submit_other'] =  '<p class="error_msg">1000文字以内で入力してください。</p>';
-        $rida = 'NG';
-    }
-    if(!empty($rida)){
-        header('location:http://localhost:8082/php/work/work.php#jump_3');
-        exit();
-    }
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    if(isset($_POST)){    
+        if(empty($name)){
+            $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
+            $rida = false;
+        } else if(mb_strlen($name > 30)){
+            $_SESSION['errors_name'] =  '<p class="error_msg">30文字以内で入力してください。</p>';
+            $rida = false;
+        }
+        if(empty($age)){
+            $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
+            $rida = false;
+        }
+        if(empty($sexiarity)){
+            $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
+            $rida = false;
+        }
+        if(empty($other)){
+            $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
+            $rida = false;
+        } elseif(mb_strlen($other) > 1000){
+            $_SESSION['errors_submit_other'] =  '<p class="error_msg">1000文字以内で入力してください。</p>';
+            $rida = false;
+        }
+        if($rida === false){
+            header('location:http://localhost:8080/php/work/work.php#jump_3');
+        }
+    }   
+}else{
+    header('location:http://localhost:8080/php/work/work.php');
+    exit();
 }
+
+
 ?>
 <html>
     <head>
@@ -48,7 +54,7 @@ if(isset($_POST)){
         <link rel="stylesheet" href="css/work.css">
     </head>
     <body>
-    <form action="complete.php" class="form_css">
+    <form method="POST" action="complete.php" class="form_css">
         <div class="form_contents">
             <div class="form_row">
                 <div class="form_item">お名前</div>

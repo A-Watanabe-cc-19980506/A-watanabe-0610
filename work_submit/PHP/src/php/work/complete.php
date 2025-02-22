@@ -1,3 +1,12 @@
+<?php
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    
+} else {
+    header('location:http://localhost:8080/php/work/work.php');
+    exit();
+}
+
+?>
 <html>
     <head>
         <title>株式会社LWF</title>
