@@ -110,9 +110,12 @@
 .bottom-left .diamond { left: 15px; bottom: 115px; }
 
 .text_div{
+  position: absolute;
   text-align: center;
+  top: 200px;
+  left: 350px;
   margin: 0 auto;
-  }
+}
 
 .text1{
     text-align: left;
