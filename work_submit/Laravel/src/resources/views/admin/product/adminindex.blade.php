@@ -29,14 +29,15 @@
             </div>
         </div>
     </header>
-    <div class="products_tub_list">
-        <input id="list" type="radio" name="tab_item" checked="">
-        <label for="list">一覧</label>
-        <input id="favorite" type="radio" name="tab_item">
-        <label for="favorite">お気に入り</label>
-        <input id="category" type="radio" name="tab_item">
-        <label for="category">カテゴリ別</label>
+    <div class="tabs">
+        <div class="tab active" onclick="changeTab(0)">一覧</div>
+        <div class="tab" onclick="changeTab(1)">お気に入り</div>
+        <div class="tab" onclick="changeTab(2)">カテゴリ別</div>
     </div>
+    <div class="content active">タブ1の内容</div>
+    <div class="content">タブ2の内容</div>
+    <div class="content">タブ3の内容</div>
+    <script src="{{ asset('js/Laravel.js') }}"></script>
 </body>
 
 </html>

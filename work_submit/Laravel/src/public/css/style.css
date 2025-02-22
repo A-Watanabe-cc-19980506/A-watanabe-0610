@@ -134,6 +134,28 @@ font-family: "Arial Black", sans-serif;
     margin: 0 50px;
 } 
 
-.products_tub_list {
-    background-color: #ff0000;
+.tabs { 
+    display: flex; cursor: pointer;
 }
+.tab { 
+    width: 400px;
+    border: 1px solid #ccc;
+    font-size: 17px;
+    font-weight: bold;
+}
+.tab.active {
+    font-weight: bold; 
+}
+
+.tab:hover {
+    background-color: #d8d2d2;
+}
+.content {
+    display: none; 
+    padding: 20px; 
+    border: 1px solid #ccc;
+     border-top: none; 
+}
+        .content.active {
+             display: block; 
+            }
