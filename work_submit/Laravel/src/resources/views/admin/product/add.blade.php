@@ -15,7 +15,11 @@
       <!-- カテゴリ -->
       <label class="label_item" for="category_id">カテゴリ</label>
       <select class="entry_item" name="category_id" required>
+        @foreach($categories as $category)
         <option value="{{ $category->id }}" {{ old('category_id')==$category->id ? 'selected' : '' }}>
+          {{ $category->category }}
+        </option>
+        @endforeach
       </select>
       @error('category_id')
       <li class="alert alert_danger">{{$message}}</li>
