@@ -204,9 +204,8 @@ session_start();
                                         "60～69歳",
                                         "70歳以上"
                                     ];
-                                    while($i < 7){
-                                        echo "<option>{$age[$i]}</option>";
-                                        $i += 1;
+                                    foreach($age as $value){
+                                        echo "<option>{$value}</option>";
                                     }
                                 ?>
                                 </select>
