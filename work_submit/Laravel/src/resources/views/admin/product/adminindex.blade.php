@@ -38,8 +38,9 @@
 
     @foreach ($products as $product)
             <li>{{ $product->name }}</li>
+        
+        <a href="{{ route('admin.product.productdetail', $product->id) }}">test</a>
         @endforeach
-        <a href="productdetail">test</a>
     </div>
     <div class="content">タブ2の内容</div>
     <div class="content">タブ3の内容</div>
