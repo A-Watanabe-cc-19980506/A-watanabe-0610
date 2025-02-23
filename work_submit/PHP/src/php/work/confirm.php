@@ -27,6 +27,9 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         if(empty($sexiarity)){
             $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
             $rida = false;
+        } elseif($sexiarity != "mals" && $sexiarity != "femals"){
+            $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
+            $rida = false;
         }
         if(empty($other)){
             $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
@@ -70,7 +73,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                     </div>
                 <div class="form_row">
                     <div class="form_item">性別</div>
-                        <div class="form_content sexiarity_font">
+                        <div class="form_content">
                             <?php echo $sexiarity; ?>
                         </div>
                     </div>

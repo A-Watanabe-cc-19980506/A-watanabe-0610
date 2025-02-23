@@ -18,9 +18,9 @@ session_start();
             </div>
             <div class="list_three">
                 <ul class="list_change">
-                    <li class="list_pack"><a href="#jump_1">果物のある生活</a></li>
-                    <li class="list_pack"><a href="#jump_2">果物紹介</a></li>
-                    <li class="list_pack"><a href="#jump_3">お問い合わせ</a></li>
+                    <li class="list_pack"><a href="#jump_1" class="list_font">果物のある生活</a></li>
+                    <li class="list_pack"><a href="#jump_2" class="list_font">>果物紹介</a></li>
+                    <li class="list_pack"><a href="#jump_3" class="list_font">>お問い合わせ</a></li>
                 </ul>
             </div>
         </header>
@@ -34,13 +34,13 @@ session_start();
             <div id="hamburger_three">
                 <ul class="list_change">
                     <li class="list_pack">
-                        <a href="#jump_1" class="list_anchor1">果物のある生活</a>
+                        <a href="#jump_1" class="list_font">果物のある生活</a>
                     </li>
                     <li class="list_pack">
-                        <a href="#jump_2" class="list_anchor2">果物紹介</a>
+                        <a href="#jump_2" class="list_font">果物紹介</a>
                     </li>
                     <li class="list_pack">
-                        <a href="#jump_3" class="list_anchor3">お問い合わせ</a>
+                        <a href="#jump_3" class="list_font">お問い合わせ</a>
                     </li>
                 </ul>
             </div>
@@ -214,9 +214,12 @@ session_start();
                         </div>
                         <div class="form_row">
                             <div class="form_item">性別</div>
-                            <div class="form_content sexiarity_font">
-                                <input type="radio" name="sexiarity" value="mals" required>男性<br>
-                                <input type="radio" required name="sexiarity" value="femals">女性
+                            <div class="form_content">
+                                <input type="radio" id="radio1" name="sexiarity" value="mals" required>
+                                <label for="radio1">男性</label>
+                                <br>
+                                <input type="radio" id="radio2" name="sexiarity" value="femals" required>
+                                <label for="radio2">女性</label>
                                 <?php
                                 echo $_SESSION['errors_sexiarity'];
                                 ?>
