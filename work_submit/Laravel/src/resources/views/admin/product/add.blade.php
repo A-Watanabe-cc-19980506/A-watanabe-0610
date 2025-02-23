@@ -36,7 +36,7 @@
       @enderror
       <!-- 商品画像 -->
       <label class="label_item" for="image_path">商品画像</label><br>
-      <input type="file" name="image_path" required>
+      <input type="file" name="image_path" accept="image/*" required>
       @error('image_path')
       <li class="alert alert_danger">{{$message}}</li>
       @enderror
