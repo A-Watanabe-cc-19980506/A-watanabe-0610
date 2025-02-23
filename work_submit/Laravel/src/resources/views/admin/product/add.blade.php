@@ -15,9 +15,7 @@
       <!-- カテゴリ -->
       <label class="label_item" for="category_id">カテゴリ</label>
       <select class="entry_item" name="category_id" required>
-        <option value="1" {{ old('category_id') == 1 ? 'selected' : '' }}>ファッション</option>
-        <option value="2" {{ old('category_id') == 2 ? 'selected' : '' }}>ホビー</option>
-        <option value="3" {{ old('category_id') == 3 ? 'selected' : '' }}>書籍</option>
+        <option value="{{ $category->id }}" {{ old('category_id')==$category->id ? 'selected' : '' }}>
       </select>
       @error('category_id')
       <li class="alert alert_danger">{{$message}}</li>
