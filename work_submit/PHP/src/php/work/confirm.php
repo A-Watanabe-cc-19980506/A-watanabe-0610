@@ -9,7 +9,7 @@ $name = $_POST['username'];
 $age = $_POST['age'];
 $sexiarity = $_POST['sexiarity'];
 $other = $_POST['submit_other'];
-$is_redirect = true;
+$is_redirect = false;
 
 $ageOption = [
     "20歳未満",
@@ -26,43 +26,39 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
     if(isset($_POST)){    
         if(empty($name)){
             $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $is_redirect = false;
+            $is_redirect = true;
         } elseif(mb_strlen($name > 30)){
             $_SESSION['errors_name'] =  '<p class="error_msg">30文字以内で入力してください。</p>';
-            $is_redirect = false;
+            $is_redirect = true;
         }
         if(empty($age)){
             $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $is_redirect = false;
+            $is_redirect = true;
         } else{
-            foreach($ageOption as $value){
-                if($age == $value){
-                    break;
-                }else{
-                    $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
-                    $is_redirect = false;
-                }
+            if(!in_array($age,$ageOption)){
+                $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
+                $is_redirect = true;
             }
         }
         if(empty($sexiarity)){
             $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $is_redirect = false;
+            $is_redirect = true;
         } elseif($sexiarity == "males"){
             $sexiarity = "男性";
         } elseif($sexiarity == "females"){
             $sexiarity = "女性";
         }else{
             $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $is_redirect = false;
+            $is_redirect = true;
         }
         if(empty($other)){
             $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $is_redirect = false;
+            $is_redirect = true;
         } elseif(mb_strlen($other) > 1000){
             $_SESSION['errors_submit_other'] =  '<p class="error_msg">1000文字以内で入力してください。</p>';
-            $is_redirect = false;
+            $is_redirect = true;
         }
-        if($is_redirect === false){
+        if($is_redirect === true){
             header('location:http://localhost:8080/php/work/work.php#jump_3');
             exit();
         }

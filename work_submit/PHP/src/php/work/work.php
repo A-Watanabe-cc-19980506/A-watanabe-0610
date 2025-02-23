@@ -194,7 +194,6 @@ session_start();
                             <div class="form_content">
                                 <select name="age" class="select_size" required>
                                 <?php
-                                    $i = 0;
                                     $age = [
                                         "20歳未満",
                                         "20～29歳",
