@@ -9,37 +9,42 @@ $name = $_POST['username'];
 $age = $_POST['age'];
 $sexiarity = $_POST['sexiarity'];
 $other = $_POST['submit_other'];
-$ride = True;
+$link_ride = true;
 
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     if(isset($_POST)){    
         if(empty($name)){
             $_SESSION['errors_name'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $rida = false;
-        } else if(mb_strlen($name > 30)){
+            $link_ride = false;
+        } elseif(mb_strlen($name > 30)){
             $_SESSION['errors_name'] =  '<p class="error_msg">30文字以内で入力してください。</p>';
-            $rida = false;
+            $link_ride = false;
         }
         if(empty($age)){
             $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $rida = false;
+            $link_ride = false;
         }
         if(empty($sexiarity)){
             $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $rida = false;
-        } elseif($sexiarity != "mals" && $sexiarity != "femals"){
+            $link_ride = false;
+        } elseif($sexiarity == "males"){
+            $sexiarity = "男性";
+        } elseif($sexiarity == "females"){
+            $sexiarity = "女性";
+        }else{
             $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $rida = false;
+            $link_ride = false;
         }
         if(empty($other)){
             $_SESSION['errors_submit_other'] =  '<p class="error_msg">この項目は必須です。</p>';
-            $rida = false;
+            $$link_ride = false;
         } elseif(mb_strlen($other) > 1000){
             $_SESSION['errors_submit_other'] =  '<p class="error_msg">1000文字以内で入力してください。</p>';
-            $rida = false;
+            $link_ride = false;
         }
-        if($rida === false){
+        if($link_ride === false){
             header('location:http://localhost:8080/php/work/work.php#jump_3');
+            exit();
         }
     }   
 }else{

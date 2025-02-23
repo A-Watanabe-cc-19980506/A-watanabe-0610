@@ -195,16 +195,19 @@ session_start();
                                 <select name="age" class="select_size" required>
                                 <?php
                                     $i = 0;
-                                    $age = [];
-                                    $age[0] = 20;
-                                    echo "<option>{$age[$i]}歳未満</option>";
-                                    while($i < 10){
-                                        $age[$i+1] = $age[$i] + 9;
-                                        echo "<option>{$age[$i]}～{$age[$i+1]}歳</option>";
-                                        $age[$i+2] = $age[$i+1]+1;
-                                        $i+=2;
+                                    $age = [
+                                        "20歳未満",
+                                        "20～29歳",
+                                        "30～39歳",
+                                        "40～49歳",
+                                        "50～59歳",
+                                        "60～69歳",
+                                        "70歳以上"
+                                    ];
+                                    while($i < 7){
+                                        echo "<option>{$age[$i]}</option>";
+                                        $i += 1;
                                     }
-                                    echo "<option>{$age[$i]}歳以上</option>";
                                 ?>
                                 </select>
                                 <?php
@@ -215,10 +218,10 @@ session_start();
                         <div class="form_row">
                             <div class="form_item">性別</div>
                             <div class="form_content">
-                                <input type="radio" id="radio1" name="sexiarity" value="mals" required>
+                                <input type="radio" id="radio1" name="sexiarity" value="males" required>
                                 <label for="radio1">男性</label>
                                 <br>
-                                <input type="radio" id="radio2" name="sexiarity" value="femals" required>
+                                <input type="radio" id="radio2" name="sexiarity" value="females" required>
                                 <label for="radio2">女性</label>
                                 <?php
                                 echo $_SESSION['errors_sexiarity'];
