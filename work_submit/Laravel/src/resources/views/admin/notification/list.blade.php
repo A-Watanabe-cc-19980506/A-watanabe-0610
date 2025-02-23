@@ -25,7 +25,11 @@
             <td>{{ \Carbon\Carbon::parse($notification['end_at'])->format('Y/m/d') }}</td>
             <td><a href="{{ route('admin.notification.detail', $notification['id'])}}">詳細</a></td>
             <td>
-                <a href="{{ route('admin.notification.destroy', $notification['id']) }}">削除</a>
+                <form action="{{ route('admin.notification.destroy', $notification['id']) }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="delete-button">削除</button>
+                </form>
             </td>
         </tr>
         @endforeach

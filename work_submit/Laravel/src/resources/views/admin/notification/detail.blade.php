@@ -11,9 +11,10 @@
 <body>
     <div id="container">
         <!-- お知らせ詳細フォーム -->
-        <form method="post" action="{{ url('admin/notification/update/' . $notification->id) }}"
+        <form method="POST" action="{{ route('admin.notification.update', $notification->id) }}"
             enctype="multipart/form-data">
             @csrf
+            @method('PUT')
             <!-- タイトル -->
             <label class="label_item" for="title">タイトル</label>
             <input class="entry_item" type="text" name="title" value="{{ $notification['title'] }}" maxlength="255"

@@ -32,9 +32,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', '
   // 商品の詳細
   Route::get('/product/detail/{id}', [ProductController::class, 'detail'])->name('product.detail');
   // 商品の削除
-  Route::get('/product/list/{id}', [ProductController::class, 'destroy'])->name('product.destroy');
+  Route::delete('/product/list/{id}', [ProductController::class, 'destroy'])->name('product.destroy');
   // 商品の更新
-  Route::post('/product/update/{id}', [ProductController::class, 'update'])->name('product.update');
+  Route::put('/product/update/{id}', [ProductController::class, 'update'])->name('product.update');
 
   // お知らせ登録
   Route::get('/notification/add', [NotificationController::class, 'add'])->name('notification.add');
@@ -42,9 +42,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', '
   // お知らせ一覧
   Route::get('/notification/list', [NotificationController::class, 'list'])->name('notification.list');
   // お知らせの削除
-  Route::get('/notification/list/{id}', [NotificationController::class, 'destroy'])->name('notification.destroy');
+  Route::delete('/notification/list/{id}', [NotificationController::class, 'destroy'])->name('notification.destroy');
   // お知らせの詳細
-  Route::get('/notification/detail/{id}', [NotificationController::class, 'detail'])->name('notification.detail');
+  Route::put('/notification/update/{id}', [NotificationController::class, 'update'])->name('notification.update');
   // お知らせの更新
   Route::post('/notification/update/{id}', [NotificationController::class, 'update'])->name('notification.update');
 });
