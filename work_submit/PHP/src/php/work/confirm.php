@@ -11,6 +11,17 @@ $sexiarity = $_POST['sexiarity'];
 $other = $_POST['submit_other'];
 $is_redirect = true;
 
+$ageOption = [
+    "20歳未満",
+    "20～29歳",
+    "30～39歳",
+    "40～49歳",
+    "50～59歳",
+    "60～69歳",
+    "70歳以上"
+];
+
+
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     if(isset($_POST)){    
         if(empty($name)){
@@ -23,6 +34,15 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         if(empty($age)){
             $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
             $is_redirect = false;
+        } else{
+            foreach($ageOption as $value){
+                if($age == $value){
+                    break;
+                }else{
+                    $_SESSION['errors_age'] =  '<p class="error_msg">この項目は必須です。</p>';
+                    $is_redirect = false;
+                }
+            }
         }
         if(empty($sexiarity)){
             $_SESSION['errors_sexiarity'] =  '<p class="error_msg">この項目は必須です。</p>';
