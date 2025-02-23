@@ -32,14 +32,16 @@
             <br />
             <!-- 開始日 -->
             <label class="label_item" for="start_at">開始日</label>
-            <input class="entry_item" type="date" name="start_at" value="{{ $notification['start_at'] }}" required />
+            <input class="entry_item" type="date" name="start_at" value="{{ $notification->start_at->format('Y-m-d') }}"
+                required />
             @error('start_at')
             <li class="alert alert_danger">{{ $message }}</li>
             @enderror
             <br />
             <!-- 終了日 -->
             <label class="label_item" for="end_at">終了日</label>
-            <input class="entry_item" type="date" name="end_at" value="{{ $notification['end_at'] }}" required />
+            <input class="entry_item" type="date" name="end_at" value="{{ $notification->end_at->format('Y-m-d') }}"
+                required />
             @error('end_at')
             <li class="alert alert_danger">{{ $message }}</li>
             @enderror
