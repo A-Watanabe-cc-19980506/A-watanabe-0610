@@ -19,8 +19,8 @@ session_start();
             <div class="list_three">
                 <ul class="list_change">
                     <li class="list_pack"><a href="#jump_1" class="list_font">果物のある生活</a></li>
-                    <li class="list_pack"><a href="#jump_2" class="list_font">>果物紹介</a></li>
-                    <li class="list_pack"><a href="#jump_3" class="list_font">>お問い合わせ</a></li>
+                    <li class="list_pack"><a href="#jump_2" class="list_font">果物紹介</a></li>
+                    <li class="list_pack"><a href="#jump_3" class="list_font">お問い合わせ</a></li>
                 </ul>
             </div>
         </header>
