@@ -31,6 +31,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'auth'], f
 
   Route::get('/notification/delete/{notification}', [ProductController::class, 'destroyNotification'])->name('notification.destroy');
   Route::get('/product/adminindex', [ProductController::class, 'AdminIndex'])->name('product.adminindex');
+  Route::get('/product/productdetail', [ProductController::class, 'AdminIndexDetail'])->name('product.productdetail');
   // 管理者ログイン画面 
 });
 

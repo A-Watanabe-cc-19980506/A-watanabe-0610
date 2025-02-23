@@ -34,7 +34,13 @@
         <div class="tab" onclick="changeTab(1)">お気に入り</div>
         <div class="tab" onclick="changeTab(2)">カテゴリ別</div>
     </div>
-    <div class="content active">タブ1の内容</div>
+    <div class="content active">
+
+    @foreach ($products as $product)
+            <li>{{ $product->name }}</li>
+        @endforeach
+        <a href="productdetail">test</a>
+    </div>
     <div class="content">タブ2の内容</div>
     <div class="content">タブ3の内容</div>
     <script src="{{ asset('js/Laravel.js') }}"></script>

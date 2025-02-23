@@ -141,8 +141,18 @@ class ProductController extends Controller
   }
   public function AdminIndex()
   {
-    // $categories = Category::all()->toArray();
-    // return view('admin.product.add', compact('categories'));
-    return view('admin.product.adminindex');
+    $products = Product::all();
+    return view('admin.product.adminindex',compact('products'));
+  }
+
+  public function AdminIndexDetail()
+  {
+    $products = [
+      ['id' => 1, 'name' => 'Laptop', 'price' => 100000],
+      ['id' => 2, 'name' => 'Smartphone', 'price' => 50000],
+      ['id' => 3, 'name' => 'Tablet', 'price' => 60000],
+  ];
+
+    return view('admin.product.productdetail',compact('products'));
   }
 }
