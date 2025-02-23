@@ -145,14 +145,9 @@ class ProductController extends Controller
     return view('admin.product.adminindex',compact('products'));
   }
 
-  public function AdminIndexDetail()
-  {
-    $products = [
-      ['id' => 1, 'name' => 'Laptop', 'price' => 100000],
-      ['id' => 2, 'name' => 'Smartphone', 'price' => 50000],
-      ['id' => 3, 'name' => 'Tablet', 'price' => 60000],
-  ];
+  public function AdminIndexDetail($id) {
+    $products = Product::find($id); // IDで商品を取得
+    return view('admin.productdetail', compact('products','id'));
+}
 
-    return view('admin.product.productdetail',compact('products'));
-  }
 }

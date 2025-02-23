@@ -35,4 +35,12 @@ class Product extends Model
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
+
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
+    
+    public function favorites() {
+        return $this->hasMany(Favorite::class);
+    }
 }
