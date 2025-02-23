@@ -4,7 +4,8 @@
     <title>{{ $product->name }}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="{{ asset('css/user/product/detail.css') }}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 </head>
 
 <body>
@@ -60,9 +61,11 @@
                 @auth
                 <!-- お気に入りアイコン -->
                 @if($favorites->contains($product->id))
-                <span id="icon_heart" class="heart active" data-product-id="{{ $product->id }}" data-url="{{ route('favorite') }}">favorite</span>
+                <span id="icon_heart" class="heart active" data-product-id="{{ $product->id }}"
+                    data-url="{{ route('favorite') }}" style="cursor: pointer;">favorite</span>
                 @else
-                <span id="icon_heart" class="heart" data-product-id="{{ $product->id }}" data-url="{{ route('favorite') }}">favorite</span>
+                <span id="icon_heart" class="heart" data-product-id="{{ $product->id }}"
+                    data-url="{{ route('favorite') }}" style="cursor: pointer;">favorite</span>
                 @endif
                 @endauth
                 <p><span class="product_price">¥{{ $product->formatted_taxed_price }}</span>(税込)</p>
