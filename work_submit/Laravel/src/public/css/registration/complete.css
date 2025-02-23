@@ -1,0 +1,39 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.complete {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.top_back a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    background: red;
+    height: 5.6%;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 30px;
+}
+
+.login_link a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    background: blue;
+    height: 5.6%;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+}

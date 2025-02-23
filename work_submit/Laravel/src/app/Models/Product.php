@@ -22,19 +22,32 @@ class Product extends Model
 
     protected $appends = [
         'category',
-        'taxed_price'
+        'taxed_price',
+        'formatted_taxed_price',
     ];
 
-    public function category(){
+    public function category()
+    {
         return $this->belongsTo('App\Models\Category');
     }
 
-    public function getCategoryAttribute(){
+    public function getCategoryAttribute()
+    {
         return Category::find($this->category_id)->category;
     }
 
-    public function getTaxedPriceAttribute(){
+    public function getTaxedPriceAttribute()
+    {
         return $this->price * 1.10;
     }
-    
+
+    public function getFormattedTaxedPriceAttribute()
+    {
+        return number_format($this->taxed_price);
+    }
+
+    public function favorites()
+    {
+        return $this->hasMany('App\Models\Favorite');
+    }
 }
