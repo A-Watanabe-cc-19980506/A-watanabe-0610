@@ -10,7 +10,6 @@ class Notification extends Model
 {
     use HasFactory;
     use SoftDeletes;
-
     protected $fillable = [
         'title',
         'text',

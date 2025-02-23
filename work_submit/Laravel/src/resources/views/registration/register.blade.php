@@ -16,11 +16,15 @@
                 <!-- セイ -->
                 <div class="lastname">
                     <label class="item_title" for="last_name_kana"><strong>セイ</strong></label>
-                    <input class="form_name" id="last_name_kana" type="text" name="last_name_kana"
+                    <<<<<<< HEAD <input class="form_name" id="last_name_kana" type="text" name="last_name_kana"
                         value="{{ old('last_name_kana') }}" maxlength="30" required>
-                    @error('last_name_kana')
-                    <div class="alert alert_danger">{{$message}}</div>
-                    @enderror
+                        =======
+                        <input class="form_name" id="last_name_kana" type="text" name="last_name_kana"
+                            value="{{ old('last_name_kana') }}" maxlength="30" required>
+                        >>>>>>> a36d1723d6f366cbf78f1509ff6b11866ae29dfa
+                        @error('last_name_kana')
+                        <div class="alert alert_danger">{{$message}}</div>
+                        @enderror
                 </div>
                 <div class="div_width"></div>
                 <!-- メイ -->
