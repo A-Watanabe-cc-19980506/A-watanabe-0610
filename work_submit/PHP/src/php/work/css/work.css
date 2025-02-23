@@ -2,10 +2,6 @@
 html {
     scroll-padding-top: 72px;
 }
-  
-body{
-    font-family: Serif;
-}
 /* ヘッダー */
 .fruit_hamburger{
     display: none;
@@ -35,6 +31,7 @@ body{
     font-size: 1.5vw;
     font-weight: bold;
     display: inline;
+    font-family: Serif;
 }
 .list_three{
     margin: 10px 20px 0 0 ;
@@ -52,6 +49,7 @@ body{
     text-decoration: none;
     color: black;
     font-size:1.1vw;
+    font-family: Serif;
 }
 
 .img_fruit{
@@ -76,6 +74,7 @@ body{
     font-weight: bold;
     opacity: 0;
     animation: 2s float_text ease-in-out forwards;
+    font-family: Serif;
 }
 @keyframes float_text{
     0% {
@@ -95,6 +94,7 @@ body{
     content:"";
     display: block;
     height:1px;
+    font-family: Serif;
 }
 
 /* 果物のある生活 */
@@ -126,13 +126,16 @@ body{
     font-weight: bold;
     opacity: 1;
     transition: opacity 1s;
+    font-family: Serif;
 }
 .syokai_text{
     width: 85%;
     margin:auto;
+    font-family: Serif;
 }
 .syokai_item{
     text-align: center;
+    font-family: Serif;
 }
 @keyframes float_text_up{
     0% {
@@ -158,6 +161,7 @@ body{
 }
 .syokai_content{
     opacity: 0;
+    font-family: Serif;
 }
 .syokai_content.is_animated{
     animation: 2s float_text_up linear forwards;
@@ -231,6 +235,7 @@ body{
     height: 75vh;
     color: white;
     box-sizing:border-box;
+    font-family: Serif;
 }
 .fruit_h3{
     text-align: center;
@@ -325,6 +330,7 @@ body{
     font-weight: bold;
     border-top:solid 1px silver;
     border-left:solid 1px silver;
+    font-family: Serif;
 }
 .form_content{
     padding:10px;
@@ -358,6 +364,7 @@ body{
 .submit_other{
     text-align: center;
     padding:10px;
+    font-family: Serif;
 }
 .submit_button{
     cursor: default;
@@ -369,6 +376,7 @@ body{
 /* フッター */
 .fruit_foot{
     text-align:center;
+    font-family: Serif;
 }
 
 /* カラーリング */
