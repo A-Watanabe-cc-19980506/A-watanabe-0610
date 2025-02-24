@@ -193,7 +193,7 @@ $flash = $_SESSION["flash"]; //セッション変数エラーメッセージ内�
             </div>
 
             <!-- お問い合わせ -->
-            <h2 id="inquiry_link" class="sub_title">お問い合わせ</h3>
+            <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
                 <div class="inquiry">
                     <form id="main_form" action="confirm.php" method="POST">
                         <div class="form_contents">
@@ -254,7 +254,7 @@ $flash = $_SESSION["flash"]; //セッション変数エラーメッセージ内�
                                             echo "checked";
                                         }
                                         ?>><label
-                                            for="radio1">男性</label></radio>
+                                            for="radio1">男性</label>
                                     </div>
                                     <div>
                                         <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php
@@ -262,7 +262,7 @@ $flash = $_SESSION["flash"]; //セッション変数エラーメッセージ内�
                                             echo "checked";
                                         }
                                         ?>><label
-                                            for="radio2">女性</label></radio>
+                                            for="radio2">女性</label>
                                     </div>
                                     <span class="error_msg"><?php 
                                     echo $flash['gender_error_session']; 
