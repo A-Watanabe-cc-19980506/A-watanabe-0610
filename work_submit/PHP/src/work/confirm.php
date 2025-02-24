@@ -1,0 +1,86 @@
+<?php
+    session_start();
+    if(empty($_POST['name'])) {
+        $_SESSION['flash']['name'] = 'この項目は必須です。';
+      }
+    if(empty($_POST['age'])) {
+        $_SESSION['flash']['age'] = 'この項目は必須です。';
+      }
+    if(empty($_POST['gender'])) {
+        $_SESSION['flash']['gender'] = 'この項目は必須です。';
+      }
+    if(empty($_POST['message'])) {
+        $_SESSION['flash']['message'] = 'この項目は必須です。';
+    }
+    if(empty($_POST['name']) || empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['message'])){
+        header('Location:http://localhost/php_work/input.php#contact');
+    }
+    if(!isset($SESSION_['name'])){
+        $SESSION_['name'] = 0;
+    }else{
+        $SESSION_['name']++;
+    }
+    if(!isset($SESSION_['age'])){
+        $SESSION_['age'] = 0;
+    }else{
+        $SESSION_['age']++;
+    }
+    if(!isset($SESSION_['gender'])){
+        $SESSION_['gender'] = 0;
+    }else{
+        $SESSION_['gender']++;
+    }
+    if(!isset($SESSION_['message'])){
+        $SESSION_['message'] = 0;
+    }else{
+        $SESSION_['message']++;
+    }
+    if($_SERVER['REQUEST_METHOD']!='POST'){
+        header("location:http://localhost/php_work/input.php#contact");
+        exit;
+    }
+?>
+<html>
+    <head>
+        <title>お問い合わせ-確認</title>
+        <link rel="stylesheet" href="work.css">
+    </head>
+    <body>
+        <section id="contact">
+            <form action="completion.php" method="post">
+                <div class="contact-form">
+                    <div class="table-rows">
+                        <div class="form-text"><label for="name">お名前</label></div>
+                        <div class="form-content">
+                        <div class="confirm"><?php echo $_POST["name"]; ?></div> 
+                        </div>
+                    </div>
+                    <div class="table-rows">
+                        <div class="form-text"><label for="age">ご年齢</label></div>
+                        <div class="form-content">
+                            <div class="confirm"><?php echo $_POST['age']; ?></div> 
+                        </div>
+                    </div>
+                    <div class="table-rows">
+                        <div class="form-text">性別</div>
+                        <div class="form-content">
+                            <div class="confirm"><?php echo $_POST['gender']; ?></div> 
+                        </div>
+                    </div>
+                    <div class="table-rows">
+                        <div class="form-text"><label for="message">お問い合わせ内容</label></div>
+                        <div class="form-content">
+                            <div class="confirm"><?php echo $_POST['message']; ?></div> 
+                        </div>
+                    </div>
+                </div>
+                <p class="confirm-txt">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                <div class="input-btn">
+                    <input class="submit-btn" type="submit" name="completion" value="送信">
+                    <button class="submit-btn" type="button" onclick=history.back()>戻る</button>
+                </div>
+            </form>
+        </section> 
+    </body>
+
+</html>
