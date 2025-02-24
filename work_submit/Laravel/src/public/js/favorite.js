@@ -1,13 +1,24 @@
 const favBtn = document.getElementById("icon_heart");
-const url = favBtn.dataset.url;
+// 追加と削除のURLを別々に取得
+const addUrl = favBtn.dataset.addUrl;
+const removeUrl = favBtn.dataset.removeUrl;
+const productId = favBtn.dataset.productId;
 
 favBtn.addEventListener("click", () => {
-    const productId = favBtn.dataset.productId; // 商品IDを取得
+    // ボタンの状態に応じて、適切なURLとHTTPメソッドを選択
+    const isFavorite = favBtn.classList.contains("active");
+    const url = isFavorite ? removeUrl : addUrl;
+    const method = isFavorite ? "DELETE" : "POST";
 
     // サーバーにリクエストを送信
     fetch(url, {
-        method: "POST",
-        body: JSON.stringify({ product_id: productId }), // JSON形式でデータを送信
+        method: method,
+        // POSTの場合のみbodyにデータを含める
+        body:
+            method === "POST"
+                ? JSON.stringify({ product_id: productId })
+                : null,
+        // JSON形式でデータを送信
         headers: {
             "Content-Type": "application/json",
             "X-CSRF-TOKEN": document
@@ -15,7 +26,13 @@ favBtn.addEventListener("click", () => {
                 .getAttribute("content"),
         },
     })
-        .then((response) => response.json())
+        .then((response) => {
+            // レスポンスのステータスコードをチェック
+            if (!response.ok) {
+                throw new Error("Network response was not ok");
+            }
+            return response.json();
+        })
         .then((data) => {
             if (data.status === "added") {
                 console.log("お気に入りに追加しました");

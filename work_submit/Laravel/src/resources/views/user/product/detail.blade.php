@@ -62,10 +62,15 @@
                 <!-- お気に入りアイコン -->
                 @if($favorites->contains($product->id))
                 <span id="icon_heart" class="heart active" data-product-id="{{ $product->id }}"
-                    data-url="{{ route('favorite') }}" style="cursor: pointer;">favorite</span>
+                    data-add-url="{{ route('favorite.add') }}"
+                    data-remove-url="{{ route('favorite.remove', ['id' => $product->id]) }}"
+                    style="cursor: pointer;">favorite</span>
                 @else
+                <!-- お気に入りされていない場合 -->
                 <span id="icon_heart" class="heart" data-product-id="{{ $product->id }}"
-                    data-url="{{ route('favorite') }}" style="cursor: pointer;">favorite</span>
+                    data-add-url="{{ route('favorite.add') }}"
+                    data-remove-url="{{ route('favorite.remove', ['id' => $product->id]) }}"
+                    style="cursor: pointer;">favorite</span>
                 @endif
                 @endauth
                 <p><span class="product_price">¥{{ $product->formatted_taxed_price }}</span>(税込)</p>

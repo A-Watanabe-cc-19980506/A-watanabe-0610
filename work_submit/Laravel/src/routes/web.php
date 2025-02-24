@@ -75,6 +75,8 @@ Route::get('notification/detail/{id}', [TopController::class, 'notificationDetai
 Route::middleware(['auth'])->group(function () {
   // ログアウト
   Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
-  // お気に入り
-  Route::post('/favorite', [FavoriteController::class, 'favorite'])->name('favorite');
+  // お気に入り追加
+  Route::post('/favorites', [FavoriteController::class, 'add'])->name('favorite.add');
+  // お気に入り削除
+  Route::delete('/favorites/{id}', [FavoriteController::class, 'remove'])->name('favorite.remove');
 });
