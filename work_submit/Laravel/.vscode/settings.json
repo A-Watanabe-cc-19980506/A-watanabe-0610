@@ -6,6 +6,7 @@
         "endguest",
         "firstname",
         "maxlength",
+        "onsubmit",
         "Regist",
         "register",
         "stylesheet"

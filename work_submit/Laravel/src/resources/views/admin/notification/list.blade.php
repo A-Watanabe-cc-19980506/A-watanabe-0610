@@ -23,7 +23,7 @@
             <td>{{ Str::limit($notification['title'], 20, '…') }}</td>
             <td>{{ \Carbon\Carbon::parse($notification['start_at'])->format('Y/m/d') }}</td>
             <td>{{ \Carbon\Carbon::parse($notification['end_at'])->format('Y/m/d') }}</td>
-            <td><a href="{{ route('admin.notification.detail', $notification['id'])}}">詳細</a></td>
+            <td><a href="{{ route('admin.notification.detail', $notification['id']) }}">詳細</a></td>
             <td>
                 <form action="{{ route('admin.notification.destroy', $notification['id']) }}" method="POST">
                     @csrf

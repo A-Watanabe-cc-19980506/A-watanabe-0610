@@ -11,7 +11,7 @@
 <body>
     <div id="container">
         <!-- お知らせ詳細フォーム -->
-        <form method="POST" action="{{ route('admin.notification.update', $notification->id) }}"
+        <form method="POST" action="{{ route('admin.notification.update', $notification['id']) }}"
             enctype="multipart/form-data">
             @csrf
             @method('PUT')

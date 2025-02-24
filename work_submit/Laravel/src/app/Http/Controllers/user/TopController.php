@@ -7,7 +7,7 @@ use App\Models\Category;
 use App\Models\Favorite;
 use App\Models\Notification;
 use App\Models\Product;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
 class TopController extends Controller

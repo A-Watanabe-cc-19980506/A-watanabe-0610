@@ -9,8 +9,9 @@
 <body>
     <div id="container">
         <!-- 商品詳細フォーム -->
-        <form method="post" action="{{ url('admin/product/update/' . $product->id) }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('admin.product.update', $product->id) }}" enctype="multipart/form-data">
             @csrf
+            @method('PUT')
             <!-- 商品名 -->
             <label class="label_item" for="name">商品名</label>
             <input class="entry_item" type="text" name="name" value="{{ $product['name']}}" maxlength="255" required>
@@ -20,7 +21,8 @@
             <br>
             <!-- 値段 -->
             <label class="label_item" for="price">値段</label>
-            <input class="entry_item" type="number" name="price" value="{{ $product['price']}}" min="0" max="999999999" required>
+            <input class="entry_item" type="number" name="price" value="{{ $product['price']}}" min="0" max="999999999"
+                required>
             @error('price')
             <li class="alert alert_danger">{{$message}}</li>
             @enderror

@@ -44,9 +44,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', '
   // お知らせの削除
   Route::delete('/notification/list/{id}', [NotificationController::class, 'destroy'])->name('notification.destroy');
   // お知らせの詳細
-  Route::put('/notification/update/{id}', [NotificationController::class, 'update'])->name('notification.update');
+  Route::get('/notification/detail/{id}', [NotificationController::class, 'detail'])->name('notification.detail');
   // お知らせの更新
-  Route::post('/notification/update/{id}', [NotificationController::class, 'update'])->name('notification.update');
+  Route::put('/notification/update/{id}', [NotificationController::class, 'update'])->name('notification.update');
 });
 
 // ログイン画面 
@@ -69,6 +69,7 @@ Route::get('product/category/{id}', [TopController::class, 'category'])->name('c
 Route::get('notification', [TopController::class, 'notification'])->name('notification');
 // お知らせの詳細
 Route::get('notification/detail/{id}', [TopController::class, 'notificationDetail'])->name('notification.detail');
+
 
 // authグループ
 Route::middleware(['auth'])->group(function () {

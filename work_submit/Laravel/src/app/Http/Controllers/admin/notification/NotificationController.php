@@ -46,7 +46,7 @@ class NotificationController extends Controller
     // お知らせ内容の詳細
     public function detail($id)
     {
-        $notification = Notification::find($id);
+        $notification = Notification::findOrFail($id);
         return view('admin.notification.detail', compact('notification'));
     }
 
