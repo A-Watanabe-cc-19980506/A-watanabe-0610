@@ -1,3 +1,7 @@
+@php
+use App\Models\User;
+@endphp
+
 <html>
 
 <head>
@@ -23,7 +27,7 @@
                 <ul class="header_ul">
                     <li class="header_li"><a class="header_item" href="{{ route('notification') }}">お知らせ</a></li>
                     @auth
-                    @if (auth()->user()->role == 1)
+                    @if (auth()->user()->role == User::ROLE_ADMIN)
                     <!-- 管理者でログインしている場合 -->
                     <li class="header_li">
                         <a class="header_item" href="{{ route('admin.index') }}">管理画面</a>
@@ -61,7 +65,8 @@
                     <a class="product_link" href="{{ route('product.detail', $product['id']) }}">
                         <div class="product_info">
                             <div class="product_top">
-                                <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="product_img">
+                                <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}"
+                                    class="product_img">
                             </div>
                             <div class="product_bottom">
                                 <span class="product_name">{{ Str::limit($product->name,8,'…') }}</span>

@@ -26,7 +26,7 @@ class UserSeeder extends Seeder
         'first_name_kanji' => '太郎',
         'email' => 'admin000@sample.com',
         'password' => Hash::make('admin000'),
-        'role' => 1, // 1は管理者
+        'role' => User::ROLE_USER,
       ]);
     }
   }

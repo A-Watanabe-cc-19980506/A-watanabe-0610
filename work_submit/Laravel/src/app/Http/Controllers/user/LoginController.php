@@ -5,7 +5,8 @@ namespace App\Http\Controllers\user;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use Validator;
+use Illuminate\Support\Facades\Validator;
+use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -44,7 +45,7 @@ class LoginController extends Controller
         if (Auth::attempt($credentials)) {
             // 認証成功
             $user = Auth::user();
-            if ($user->role == 1) {
+            if ($user->role == User::ROLE_ADMIN) {
                 // 管理ユーザー
                 return redirect()->route('admin.index');
             } else {

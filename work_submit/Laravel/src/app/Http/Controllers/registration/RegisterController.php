@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Exception;
 use Illuminate\Support\Facades\Log;
 
+
 class RegisterController extends Controller
 {
     // 登録画面遷移処理
@@ -42,7 +43,7 @@ class RegisterController extends Controller
                 'email' => $validated['email'],
                 'email_verified_at' => null,
                 'password' => Hash::make($validated['password']),
-                'role' => '0',
+                'role' => User::ROLE_USER,
                 'remember_token' => null
             ]);
             return view('registration.complete');
