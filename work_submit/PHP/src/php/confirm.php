@@ -80,7 +80,9 @@ if (empty($_POST["name"]) || empty($_POST["age"]) || empty($_POST["gender"]) || 
             </div>
             <!-- 入力内容記載項目 -->
             <div class="form_content">
-                <p><?php echo $_POST["name"]; ?></p>
+                <p><?php 
+                echo htmlspecialchars($_POST["name"]); ?>
+                </p>
             </div>
         </div>
 
@@ -125,7 +127,7 @@ if (empty($_POST["name"]) || empty($_POST["age"]) || empty($_POST["gender"]) || 
             <!-- 入力内容記載項目 -->
             <div class="form_content form_item_last_element">
                 <p class="form_input_content">
-                    <?php echo $_POST["content"]; ?>
+                    <?php echo htmlspecialchars($_POST["content"]); ?>
                 </p>
             </div>
         </div>
