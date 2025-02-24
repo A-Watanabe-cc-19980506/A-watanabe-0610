@@ -8,9 +8,8 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-  public function add(){
-    // $categories = Category::all()->toArray();
-    // return view('admin.product.add', compact('categories'));
+  public function add()
+  {
     return view('admin.product.add');
   }
 }
