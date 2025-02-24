@@ -32,7 +32,7 @@
             <div class="login_item item_name">
                 <!-- 姓 -->
                 <div class="lastname">
-                    <label class="item_title" for="last_name_kanji"><strong>性</strong></label>
+                    <label class="item_title" for="last_name_kanji"><strong>姓</strong></label>
                     <input class="form_name" id="last_name_kanji" type="text" name="last_name_kanji"
                         value="{{$validated['last_name_kanji']}}" required maxlength="30" readonly>
                 </div>
