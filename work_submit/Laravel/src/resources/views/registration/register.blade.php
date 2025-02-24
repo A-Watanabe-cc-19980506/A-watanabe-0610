@@ -18,8 +18,6 @@
                     <label class="item_title" for="last_name_kana"><strong>セイ</strong></label>
                     <input class="form_name" id="last_name_kana" type="text" name="last_name_kana"
                         value="{{ old('last_name_kana') }}" maxlength="30" required>
-                    <input class="form_name" id="last_name_kana" type="text" name="last_name_kana"
-                        value="{{ old('last_name_kana') }}" maxlength="30" required>
                     @error('last_name_kana')
                     <div class="alert alert_danger">{{$message}}</div>
                     @enderror
