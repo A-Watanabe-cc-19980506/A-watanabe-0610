@@ -60,7 +60,7 @@ Route::post('/check', [RegisterController::class, 'check'])->name('check');
 Route::post('/complete', [RegisterController::class, 'complete'])->name('complete');
 
 // 一般ユーザートップ画面
-Route::get('/top', [TopController::class, 'top'])->name('top');
+Route::get('/', [TopController::class, 'top'])->name('top');
 // ユーザー画面の商品詳細
 Route::get('product/detail/{id}', [TopController::class, 'productDetail'])->name('product.detail');
 // カテゴリ画面
