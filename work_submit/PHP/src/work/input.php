@@ -165,14 +165,14 @@
                         <div class="table-row">
                             <div class="form-text"><label for="name">お名前</label></div>
                             <div class="form-content">
-                                <input class="form-input" type="text" id="name" name="name" value="<?php if(!empty($_POST['name'])){ echo $_POST['name'] ; } ?>" maxlength="30" required>
-                                <div class="error-ms"><?php echo isset($flash['name']) ? $flash['name'] : null ?></div>
+                                <input class="form-input" type="text" id="name" name="name" max-length="30"  required>
+                                <div class="error-ms"><?php echo $flash['name'] ?? null;?></div>
                             </div>
                         </div>
                         <div class="table-row">
                             <div class="form-text"><label for="age">ご年齢</label></div>
                             <div class="form-content">
-                                <select class="form-input" name="age" name="age" value="<?php if(!empty($_POST['age'])){ echo $_POST['age'] ; } ?>" required>
+                                <select class="form-input" name="age" name="age"  required>
                                     <?php
                                     $age = array(
                                         "20歳未満",
@@ -188,24 +188,24 @@
                                     }
                                     ?>
                                 </select>
-                                <div class="error-ms"><?php echo isset($flash['age']) ? $flash['age'] : null ?></div>
+                                <div class="error-ms"><?php echo ($flash['age']) ?? null ?></div>
                             </div>
                         </div>
                         <div class="table-row">
                             <div class="form-text">性別</div>
                             <div class="form-content">
                                 <div class="form-input-radio">
-                                    <label for="man"><input type="radio" name="gender" value="男" id="man" value="<?php if(!empty($_POST['gender'])){ echo $_POST['gender'] ; } ?>" required>男性</label>
+                                    <label for="man"><input type="radio" name="gender" value="男" id="man" required>男性</label>
                                     <label for="woman"><input type="radio" name="gender" value="女" id="woman">女性</label>
                                 </div>
-                                <div class="error-ms"><?php echo isset($flash['gender']) ? $flash['gender'] : null ?></div>
+                                <div class="error-ms"><?php echo ($flash['gender']) ?? null ?></div>
                             </div>
                         </div>
                         <div class="table-rows">
                             <div class="form-text"><label for="message">お問い合わせ内容</label></div>
                             <div class="form-content">
-                                <textarea class="input-message" id="message" name="message" value="<?php if(!empty($_POST['message'])){ echo $_POST['message'] ; } ?>" maxlength="1000" required></textarea>
-                                <div class="error-ms"><?php echo isset($flash['message']) ? $flash['message'] : null ?></div>
+                                <textarea class="input-message" id="message" name="message"  maxlength="1000" required></textarea>
+                                <div class="error-ms"><?php echo ($flash['message']) ?? null ?></div>
                             </div>
                         </div>
                     </div>
