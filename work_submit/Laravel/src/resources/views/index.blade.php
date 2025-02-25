@@ -44,13 +44,13 @@
         <div class="tab" onclick="changeTab(2)">カテゴリ別</div>
     </div>
     <div class="content active">
+        <div class="product_view">
+            @foreach ($products as $product)
+            <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}" alt="" class="home_img">
+            <p>{{ $product->name }}  \{{ $product->price }}</p>
 
-        @foreach ($products as $product)
-        {{ $product->name }}
-        @endforeach
-        <img src="{{ asset('images/pi0YU7q2q9mHBlJxtmYvddQRXVoE8yJkoP5HyP6z.jpg') }}" alt="画像">
-        <img src="/images/pi0YU7q2q9mHBlJxtmYvddQRXVoE8yJkoP5HyP6z.jpg" alt="画像">
-
+            @endforeach
+        </div>
     </div>
     <div class="content">タブ2の内容</div>
     <div class="content">タブ3の内容</div>
