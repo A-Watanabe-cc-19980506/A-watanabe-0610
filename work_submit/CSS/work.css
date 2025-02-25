@@ -1,90 +1,60 @@
-  .separate_section {
+  .separate_section{
     width: 100%;
     background-color: lightgray;
-    position: relative;
-    margin-top: -12px; 
+    width: 100%;  /* 幅を100%に変更 */
+    margin-top: -12px;
   }
-
-  div {
-    display: block;
-    unicode-bidi: isolate;
-  }
-
-  #main_table {
+  
+  #main_table{
     border-collapse: collapse;
   }
 
-  .table_th {
+  .table_th{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     border-right: solid 1px gray;
   }
   
-  .table_td {
+  .table_td{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     text-align: center;
   }
   
-  .table_td_bottom {
+  .table_td_bottom{
     border-bottom: solid 1px gray;
   }
   
-  .table_td_right {
+  .table_td_right{
     border-right: solid 1px gray;  
   }
 
-  .text_decorate_red {
+  .text_decorate_red{
     color: red;
     font-weight: bold;
   }
 
-
-  h3 {
-    text-align: center;
-    font-weight: 300;
-  }
-  
-  .justify_img {
+  .justify_img{
     margin: auto;
     text-align: center;
   }
 
-
-   .main_img {
+  .main_img{
     border-radius: 10%;
-    margin: auto;
-    margin-top: 16px; 
+    margin: auto; 
+    margin: 16px;
   }
 
-
-   .language_ul {
-    padding-left: 0;  /* デフォルトのパディングを削除 */
-    margin-left: 10;   /* 左の余白を削除 */
-    list-style: none; /* デフォルトのリストスタイルを削除 */
-    text-align: left;
+  .language_ul{
+    /* list-style: none; */
+    padding-left: 0px; 
+    height: 70px;
   }
   
-  h2 {
-    text-align: left; 
-    display: block;
-    font-size: 1.5em;
-    margin-block-start: 0.83em;
-    margin-block-end: 0.83em;
-    margin-inline-start: 0px;
-    margin-inline-end: 0px;
-    font-weight: bold;
-    unicode-bidi: isolate;
-  }
-  
-  p {
-    text-align: left; 
-  }
-
   .language_li:hover{
-    color: red;  
+    color: red; 
   }
-  
+    
   .top_div{
     width: 1000px;
     height: 500px;
@@ -101,7 +71,6 @@
     background-color: lightgray;
   }
   
-
   .div_diamond_left_top{
     position: absolute;
     width: 71.4px;
