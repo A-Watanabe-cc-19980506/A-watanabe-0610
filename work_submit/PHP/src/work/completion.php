@@ -12,7 +12,7 @@
     <body>
         
         <p class="completion-txt">お問い合わせいただき、誠にありがとうございました。</p>
-        <a href="http://localhost:8080/work/input.php#contact">トップに戻る</a>
+        <a href="http://localhost:8080/work/input.php">トップに戻る</a>
     </body>
    
 </html>
