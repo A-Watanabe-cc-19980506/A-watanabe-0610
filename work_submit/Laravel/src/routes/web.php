@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AdminController; // ✅ 追加
 use App\Http\Controllers\Admin\ProductController; // ✅ 追加
+use App\Http\Controllers\FavoriteController; // ✅ 追加
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'auth'], function () {
@@ -30,8 +31,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'auth'], f
   Route::delete('notification/delete/{notification}', [ProductController::class, 'destroyNotification'])->name('notification.destroy');
 
   Route::get('/notification/delete/{notification}', [ProductController::class, 'destroyNotification'])->name('notification.destroy');
-  Route::get('/product/adminindex', [ProductController::class, 'AdminIndex'])->name('product.adminindex');
-  Route::get('/product/productdetail/{id}', [ProductController::class, 'AdminIndexDetail'])->name('product.productdetail');
+
+  Route::get('/product/productinfo/{id}', [ProductController::class, 'ProductInfo'])->name('product.productinfo');
+  Route::post('/product/productinfo/{id}', [FavoriteController::class, 'favorite'])->name('product.productinfo');
   // 管理者ログイン画面 
 });
 
@@ -53,4 +55,5 @@ Route::get('/register_complete', [AuthController::class, 'showRegisterComplete']
 
 Route::get('/information', [AuthController::class, 'information']);
 Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
-Route::get('/index', [AuthController::class, 'index']);
+Route::get('/index', [AuthController::class, 'index'])->name('index');
+

@@ -8,6 +8,9 @@
 <body>
 
             <li>{{ $products->name }}</li>
+            <form action="favorite" method="post">
+                <button>お気に入り登録をする</button>
+            </form>
         
 </body>
 </html>

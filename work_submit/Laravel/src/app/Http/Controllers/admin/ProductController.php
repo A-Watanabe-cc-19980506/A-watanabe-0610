@@ -139,15 +139,10 @@ class ProductController extends Controller
       return redirect()->route('admin.product.notification.index');
     }
   }
-  public function AdminIndex()
-  {
-    $products = Product::all();
-    return view('admin.product.adminindex',compact('products'));
-  }
 
-  public function AdminIndexDetail($id) {
+  public function ProductInfo ($id) {
     $products = Product::find($id); // IDで商品を取得
-    return view('admin.productdetail', compact('products','id'));
+    return view('admin.productinfo', compact('products','id'));
 }
 
 }
