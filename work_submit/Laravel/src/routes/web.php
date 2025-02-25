@@ -44,8 +44,8 @@ Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('login', [AuthController::class, 'login']);
 
 // ログイン後のリダイレクト先
-Route::get('/auth/product/index', function () {
-  return view('auth/product/index');
+Route::get('/index', function () {
+  return view('/index');
 })->middleware('auth');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'registerConfirm'])->name('register_confirm');
@@ -54,6 +54,6 @@ Route::post('/register_complete', [AuthController::class, 'registerComplete'])->
 Route::get('/register_complete', [AuthController::class, 'showRegisterComplete'])->name('register_complete');
 
 Route::get('/information', [AuthController::class, 'information']);
-Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+Route::post('/logout', [AuthController::class, 'destroy'])->name('admin');
 Route::get('/index', [AuthController::class, 'index'])->name('index');
 

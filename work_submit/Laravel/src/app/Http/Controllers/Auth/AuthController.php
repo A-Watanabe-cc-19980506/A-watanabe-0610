@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\AuthenticateRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User; // ← Userモデルのuse宣言を追加
+use App\Models\Product;
 use Illuminate\Support\Facades\Hash; // パスワードのハッシュ化に必要
 
 
@@ -36,7 +37,7 @@ class AuthController extends Controller
             if (Auth::user()->role == 1) {
                 return redirect()->intended('/admin'); // 管理者用のページ
             } else {
-                return redirect()->intended('/auth/product/index'); // 一般ユーザー用のページ
+                return redirect()->intended('/index'); // 一般ユーザー用のページ
             }
         }
 
@@ -60,7 +61,8 @@ class AuthController extends Controller
 
     public function index()
     {
-        return view('index');
+        $products = Product::all();
+        return view('index',compact('products'));
     }
 
 
