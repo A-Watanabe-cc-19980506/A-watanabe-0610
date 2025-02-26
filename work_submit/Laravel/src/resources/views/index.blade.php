@@ -60,20 +60,47 @@
         <p>お気に入り機能はログインするとご利用できます。</p>
         @else
         タブ2の内容
+        
+
+
+
+
+
+
+
+        @if ($favoriteProducts->isEmpty())
+    <p>お気に入りの商品はありません。</p>
+@else
+    @foreach ($favoriteProducts as $product)
+        <div class="product_view">
+            <a href="{{ route('productinfo', ['id' => $product->id]) }}">
+                <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}" 
+                     alt="{{ $product->name }}" class="home_img">
+            </a>
+            <p>{{ $product->name }} ¥{{ $product->price }}</p>
+            <p>★ お気に入り</p>
+        </div>
+    @endforeach
+@endif
+
+
+
+
+
         @endguest
     </div>
     <div class="content">
         <div class="product_list">
             <div class="product_view">
-                <img src="{{ asset('img/category/fashion.jpg') }}" alt="本のカテゴリー" class="home_img">
+                <img src="{{ asset('img/category/fashion.jpg') }}" class="home_img">
                 <p>ファッション</p>
             </div>
             <div class="product_view">
-                <img src="{{ asset('img/category/toys.jpg') }}" alt="本のカテゴリー" class="home_img">
+                <img src="{{ asset('img/category/toys.jpg') }}" class="home_img">
                 <p>ホビー</p>
             </div>
             <div class="product_view">
-                <img src="{{ asset('img/category/books.jpg') }}" alt="本のカテゴリー" class="home_img">
+                <img src="{{ asset('img/category/books.jpg') }}" class="home_img">
                 <p>書籍</p>
             </div>
         </div>

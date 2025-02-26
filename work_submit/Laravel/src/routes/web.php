@@ -55,5 +55,7 @@ Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 Route::get('/index', [AuthController::class, 'index'])->name('index');
 
 Route::get('/product/productinfo/{id}', [ProductController::class, 'ProductInfo'])->name('productinfo');
-Route::post('/favorite', [FavoriteController::class, 'store'])->name('favorite.store');
+Route::post('product/productinfo/{id}/favorite', [FavoriteController::class, 'store'])->name('favorite.store');
+Route::delete('product/productinfo/{id}/favorite', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
+
 
