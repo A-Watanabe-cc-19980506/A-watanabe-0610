@@ -32,8 +32,6 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'auth'], f
 
   Route::get('/notification/delete/{notification}', [ProductController::class, 'destroyNotification'])->name('notification.destroy');
 
-  Route::get('/product/productinfo/{id}', [ProductController::class, 'ProductInfo'])->name('product.productinfo');
-  Route::post('/product/productinfo/{id}', [FavoriteController::class, 'favorite'])->name('product.productinfo');
   // 管理者ログイン画面 
 });
 
@@ -53,7 +51,9 @@ Route::post('/register_confirm', [AuthController::class, 'registerConfirm'])->na
 Route::post('/register_complete', [AuthController::class, 'registerComplete'])->name('register_complete');
 Route::get('/register_complete', [AuthController::class, 'showRegisterComplete'])->name('register_complete');
 
-Route::get('/information', [AuthController::class, 'information']);
 Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 Route::get('/index', [AuthController::class, 'index'])->name('index');
+
+Route::get('/product/productinfo/{id}', [ProductController::class, 'ProductInfo'])->name('productinfo');
+Route::post('/product/productinfo/{id}', [FavoriteController::class, 'favorite'])->name('productinfo');
 

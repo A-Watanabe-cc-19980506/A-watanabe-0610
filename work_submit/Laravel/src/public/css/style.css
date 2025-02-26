@@ -135,17 +135,22 @@ font-family: "Arial Black", sans-serif;
 } 
 
 .tabs { 
-    display: flex; cursor: pointer;
+    display: flex;
+    cursor: pointer;
+    border-bottom: #d8d2d2 solid 1px;
 }
 .tab { 
-    width: 400px;
-    border: 1px solid #ccc;
+    width: 200px;
     font-size: 17px;
     font-weight: bold;
+    text-align: center;
     color: gray;
+    padding: 10px;
 }
 .tab.active {
     font-weight: bold; 
+    padding: 10px;
+    border-bottom: solid 2px #ff0000;
 }
 
 .tab:hover {
@@ -154,9 +159,28 @@ font-family: "Arial Black", sans-serif;
 .content {
     display: none; 
     padding: 20px; 
-    border: 1px solid #ccc;
      border-top: none; 
 }
-        .content.active {
-             display: block; 
-            }
+
+.content.active {
+    display: inline-block;
+    margin: 1vw 10vw;
+    justify-content: space-between;
+}
+
+.product_list {
+    display: flex; /* 商品ごとのまとまりを横並びに */
+    gap: 20px; /* 間隔調整 */
+}
+
+.product_view {
+    display: flex;
+    flex-direction: column; /* 画像と文字を縦並びに */
+    margin: 1vw;
+    width: 25%;
+}
+
+.product_view img {
+    max-width: 100%; /* 画像のサイズ調整 */
+    height: auto;
+}

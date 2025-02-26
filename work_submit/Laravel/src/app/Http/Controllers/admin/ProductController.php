@@ -142,7 +142,7 @@ class ProductController extends Controller
 
   public function ProductInfo ($id) {
     $products = Product::find($id); // IDで商品を取得
-    return view('admin.productinfo', compact('products','id'));
+    return view('productinfo', compact('products','id'));
 }
 
 }

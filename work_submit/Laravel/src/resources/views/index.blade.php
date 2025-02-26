@@ -44,16 +44,40 @@
         <div class="tab" onclick="changeTab(2)">カテゴリ別</div>
     </div>
     <div class="content active">
-        <div class="product_view">
+        <div class="product_list">
             @foreach ($products as $product)
-            <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}" alt="" class="home_img">
-            <p>{{ $product->name }}  \{{ $product->price }}</p>
-
+            <div class="product_view">
+                <a href="{{ route('productinfo', ['id' => $product->id]) }}">
+                    <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}" alt="{{ $product->name }}" class="home_img">
+                </a>
+                <p>{{ $product->name }} \{{ $product->price }}</p>
+            </div>
             @endforeach
         </div>
     </div>
-    <div class="content">タブ2の内容</div>
-    <div class="content">タブ3の内容</div>
+    <div class="content">
+        @guest
+        <p>お気に入り機能はログインするとご利用できます。</p>
+        @else
+        タブ2の内容
+        @endguest
+    </div>
+    <div class="content">
+        <div class="product_list">
+            <div class="product_view">
+                <img src="{{ asset('img/category/fashion.jpg') }}" alt="本のカテゴリー" class="home_img">
+                <p>ファッション</p>
+            </div>
+            <div class="product_view">
+                <img src="{{ asset('img/category/toys.jpg') }}" alt="本のカテゴリー" class="home_img">
+                <p>ホビー</p>
+            </div>
+            <div class="product_view">
+                <img src="{{ asset('img/category/books.jpg') }}" alt="本のカテゴリー" class="home_img">
+                <p>書籍</p>
+            </div>
+        </div>
+    </div>
     <script src="{{ asset('js/Laravel.js') }}"></script>
 </body>
 
