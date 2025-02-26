@@ -180,6 +180,10 @@ font-family: "Arial Black", sans-serif;
     width: 25%;
 }
 
+.product_view:hover {
+    filter: brightness(1.05); /* 明るくする */
+}
+
 .product_view img {
     max-width: 100%; /* 画像のサイズ調整 */
     height: auto;
