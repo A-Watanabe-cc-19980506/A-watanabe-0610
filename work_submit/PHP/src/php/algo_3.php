@@ -75,3 +75,92 @@ $info = [
 
 
 -->
+
+ <html>
+
+ <body>
+   <?php
+    // echo "<h2>アルゴリズム3</h2>";
+
+    $info = [
+      [
+        'name' => '米田',
+        'point' => [
+          '国語' => 40,
+          '数学' => 30,
+          '英語' => 30,
+          '理科' => 20,
+          '社会' => 30,
+        ]
+      ],
+      [
+        'name' => '麦田',
+        'point' => [
+          '国語' => 40,
+          '数学' => 20,
+          '英語' => 10,
+          '理科' => 100,
+          '社会' => 70,
+        ]
+      ],
+      [
+        'name' => '肉倉',
+        'point' => [
+          '国語' => 80,
+          '数学' => 90,
+          '英語' => 70,
+          '理科' => 100,
+          '社会' => 70,
+        ]
+      ]
+    ];
+
+    //テスト結果用
+    $result = "";
+    //不可カウント用
+    $fCount = 0;
+    //得点合計用
+    $totalScore =0; 
+
+    //全体の配列
+    foreach ($info as $nameAndPoint) { 
+      //不可カウントリセット
+      $fCount = 0;
+      //得点合計リセット
+      $totalScore =0;
+
+      echo "{$nameAndPoint["name"]}さんの試験結果は以下になります。";
+      //各教科得点配列のためのforEach文
+      foreach ($nameAndPoint["point"] as $subject => $value) {
+        if($value >= 80){
+          $result = '優';
+        } else if(80 > $value &&  $value >= 60){
+          $result = '良'; 
+        } else if(60 > $value &&  $value >= 30){
+          $result = '可'; 
+        } else{
+          $result = '不可'; 
+          $fCount++;
+        }
+        $totalScore = $totalScore + $value;
+        echo "<br/>";
+        echo "{$subject}は{$value}点で、成績は{$result}です。";
+      }
+      if($fCount >= 2){
+        echo "<br/>";
+        echo "不可が{$fCount}つあるので、落第です。";
+        echo "<br/>";
+      } else if($fCount <= 1 && $totalScore < 200){
+        echo "<br/>";
+        echo "合計点数が{$totalScore}点なので、落第です。";
+        echo "<br/>";
+      } else{
+        echo "<br/>";
+      }
+      echo "<br/>";
+    }
+
+    ?>
+ </body>
+
+ </html>
