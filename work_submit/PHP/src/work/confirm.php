@@ -9,11 +9,15 @@
     }
     if(mb_strlen($_POST['name']) > 30){
         $_SESSION['flash']['name'] = '30文字以内で入力してください。';
-    }
-      
+        header('Location:http://localhost:8080/work/input.php#contact');
+    } 
     if(empty($_POST['age'])) {
         $_SESSION['flash']['age'] = 'この項目は必須です。';
-      }
+    }
+    if (!isset($_POST['age']) || $_POST['age'] === "20歳未満") {
+        $_SESSION['flash']['name'] = "年齢を選択してください";
+    }
+    
     if(empty($_POST['gender'])) {
         $_SESSION['flash']['gender'] = 'この項目は必須です。';
       }
@@ -22,13 +26,12 @@
     }
     if(mb_strlen($_POST["message"]) > 1000) {
         $_SESSION['flash']['message'] = '1000文字以内で入力してください。';
+        header('Location:http://localhost:8080/work/input.php#contact');
     }
     if(empty($_POST['name']) || empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['message'])){
         header('Location:http://localhost:8080/work/input.php#contact');
     }
-    if((mb_strlen($_POST['name']) > 30) || (mb_strlen($_POST['message']) > 30)){
-        header('Location:http://localhost:8080/work/input.php#contact');
-    }
+    
 ?>
 <html>
     <head>

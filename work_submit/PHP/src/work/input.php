@@ -172,8 +172,8 @@
                         <div class="table-row">
                             <div class="form-text"><label for="age">ご年齢</label></div>
                             <div class="form-content">
-                                <select class="form-input" name="age" name="age"  required>
-                                    <?php
+                            <select class="form-input" name="age" id="age" required>
+                                <?php
                                     $age = array(
                                         "20歳未満",
                                         "20～29歳",
@@ -184,10 +184,10 @@
                                         "70歳以上"
                                     );
                                     foreach ($age as $value) {
-                                        echo '<option value"', $value, '">', $value, '</option>';
+                                        echo '<option value="', $value, '">', $value, '</option>';
                                     }
-                                    ?>
-                                </select>
+                                ?>
+                            </select>
                                 <div class="error-ms"><?php echo ($flash['age']) ?? null ?></div>
                             </div>
                         </div>
