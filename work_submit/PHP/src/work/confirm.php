@@ -14,10 +14,19 @@
     if(empty($_POST['age'])) {
         $_SESSION['flash']['age'] = 'この項目は必須です。';
     }
-    if (!isset($_POST['age']) || $_POST['age'] === "20歳未満") {
-        $_SESSION['flash']['name'] = "年齢を選択してください";
+    $age_list = array(
+        "20歳未満",
+        "20～29歳",
+        "30～39歳",
+        "40～49歳",
+        "50～59歳",
+        "60～69歳",
+        "70歳以上"
+    );
+    if(!in_array($_POST['age'], $age_list , true)) {
+        $_SESSION['flash']['age'] = '値が不正です。';
+        header('Location:http://localhost:8080/work/input.php#contact');
     }
-    
     if(empty($_POST['gender'])) {
         $_SESSION['flash']['gender'] = 'この項目は必須です。';
       }

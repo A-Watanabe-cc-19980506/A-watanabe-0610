@@ -184,7 +184,7 @@
                                         "70歳以上"
                                     );
                                     foreach ($age as $value) {
-                                        echo '<option value="', $value, '">', $value, '</option>';
+                                        echo '<option value="', $value, '" >', $value, '</option>';
                                     }
                                 ?>
                             </select>
