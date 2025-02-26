@@ -15,8 +15,19 @@ ul{
     padding: 0;
 }
 
-.hover:hover{
+.hover_HTML:hover{
     color: red;
+    width: 40px;
+}
+
+.hover_CSS:hover{
+    color: red;
+    width: 30px;
+}
+
+.hover_Javascript:hover{
+    color: red;
+    width: 60px;
 }
 
 .ul_gray{
@@ -83,4 +94,44 @@ ul{
     position: absolute;
     top: 0;
     left: 900;
+}
+
+.diamond_lefttop{
+    width: 72px;
+    height: 72px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 14;
+    left: 114;
+}
+
+.diamond_leftbottom{
+    width: 72px;
+    height: 72px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 314;
+    left: 14;
+}
+
+.diamond_righttop{
+    width: 72px;
+    height: 72px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 114;
+    left: 914;
+}
+
+.diamond_rightbottom{
+    width: 72px;
+    height: 72px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 414;
+    left: 814;
 }
