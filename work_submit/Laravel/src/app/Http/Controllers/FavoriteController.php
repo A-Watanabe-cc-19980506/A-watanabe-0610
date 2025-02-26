@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Auth;
 use App\Models\User; // ← Userモデルのuse宣言を追加
 use App\Models\Favorite;
@@ -9,28 +10,36 @@ use Illuminate\Http\Request;
 
 class FavoriteController extends Controller
 {
-    public function favorite(Request $request, Product $product){
-        // 認証済みユーザーを取得
-        $user = Auth::user();
+    public function store(Request $request)
+{
+    // 認証済みユーザーを取得
+    $user_id = $request->input('user_id');
+    $product_id = $request->input('product_id');
 
-        if ($user) {
-            // Userのid取得
-            $user_id = Auth::id();
+    // まだお気に入りに登録されていない場合は追加
+    $favorite = new Favorite();
+    $favorite->product_id = $product_id;
+    $favorite->user_id = $user_id;
+    $favorite->save();
 
-            // 既にいいねしているかチェック
-            $existingFavorite = Favorite::where('product_id', $product->id)
-                ->where('user_id', $user_id)
-                ->first();
+    return redirect()->route('productinfo', ['id' => $product_id]); // productinfo ページにリダイレクト
+}
 
-            // 既にいいねしている場合は何もせず、そうでない場合は新しいいいねを作成する
-            if (!$existingFavorite) {
-                $product = new Favorite();
-                $product->product_id = $product->id;
-                $product->user_id = $user_id;
-                $product->save();
-            }
-            }
 
-            return redirect()->route('admin.productinfo');
-            }
+public function destroy(Request $request)
+{
+    // 認証済みユーザーを取得
+    $user_id = $request->input('user_id');
+    $product_id = $request->input('product_id');
+
+    // お気に入りを削除
+    $existingFavorite = Favorite::where('product_id', $product_id)
+        ->where('user_id', $user_id)
+        ->first();
+
+        $existingFavorite->delete();
+
+    // 削除後、商品詳細ページにリダイレクト
+    return redirect()->route('productinfo', ['id' => $product_id]);
+}
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Notification;
@@ -9,6 +10,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests\RegistProductRequest;
 use App\Http\Requests\RegistNotificationRequest;
 use App\Models\Product;
+use App\Models\Favorite;
+
 
 class ProductController extends Controller
 {
@@ -141,8 +144,14 @@ class ProductController extends Controller
   }
 
   public function ProductInfo ($id) {
-    $products = Product::find($id); // IDで商品を取得
-    return view('productinfo', compact('products','id'));
+    $user_id = Auth::user()->id;
+    $products = Product::find($id);
+
+    // 既にお気に入りに登録されているか確認
+    $existingFavorite = Favorite::where('product_id', $products->id)
+                                ->where('user_id', $user_id)
+                                ->exists();
+    return view('productinfo', compact('products', 'existingFavorite'));
 }
 
 }
