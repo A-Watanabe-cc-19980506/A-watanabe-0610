@@ -42,13 +42,13 @@
         <div class="product_info_left">
 
             <img src="{{ asset('storage/' . str_replace('public/', '', $products->image_path)) }}" alt="{{ $products->name }}" class="info_img_info">
-            @auth
+            
 
         </div>
         <div class="product_info_right">
             <h2>{{ $products->name }}</h2>
             
-            
+            @auth
             @if($existingFavorite)
             <form action="{{ route('favorite.destroy', ['id' => $products->id]) }}" method="POST">
                 @csrf
@@ -72,9 +72,10 @@
                 <button type="submit" style="background: transparent; border: none; font-size:25px; color:red;">
                     <i class="bi bi-heart"></i>
                 </button>
-                @endif
+                
             </form>
             @endauth
+            @endif
 
             <p class="product_info_price">¥{{ number_format($products->price) }}<span class="tax">(税込)</span></p>
             <div class="attention">
