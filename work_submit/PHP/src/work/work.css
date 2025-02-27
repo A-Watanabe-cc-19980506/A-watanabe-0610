@@ -395,6 +395,7 @@ label{
     left: 0;
     margin: auto;
     padding: 10px 0;
+    word-break: break-all;
 }
 .confirm-txt{
     text-align: center;
