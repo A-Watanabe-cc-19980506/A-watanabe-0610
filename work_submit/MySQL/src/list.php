@@ -12,7 +12,7 @@
     </head>
     <body>
         <?php
-            $sql = "SELECT age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
+            $sql = "SELECT COALESCE(age, 0) AS age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
             $stmt = $pdo -> prepare($sql);
             $stmt -> execute();
             $total = $stmt -> rowCount();
@@ -25,7 +25,7 @@
                 <td class="text">
                     <p>
                         <?php
-                            $age = $row['age'];
+                            $age = intval($row['age']);
                             $array_age = [
                                 0 => '20歳未満',
                                 1 => '20~29歳',
@@ -35,7 +35,7 @@
                                 5 => '60~69歳',
                                 6 => '70歳以上'
                             ];
-                            echo $array_age[$age];
+                            echo isset($array_age[$age]) ? $array_age[$age] : '年齢不明';
                         ?>
                     </p>
                 </td>
@@ -53,7 +53,7 @@
                 </td>
                 <th>質問</th>
                 <td class="question">
-                    <p><?php echo $row['question']; ?></p>
+                    <p><?php echo htmlspecialchars ($row['question'], ENT_QUOTES, 'UTF-8'); ?></p>
                 </td>
             </tr>
         </table>
