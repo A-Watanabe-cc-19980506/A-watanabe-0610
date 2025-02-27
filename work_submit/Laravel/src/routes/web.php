@@ -58,4 +58,8 @@ Route::get('/product/productinfo/{id}', [ProductController::class, 'ProductInfo'
 Route::post('product/productinfo/{id}/favorite', [FavoriteController::class, 'store'])->name('favorite.store');
 Route::delete('product/productinfo/{id}/favorite', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
 
+Route::get('/category/fashion', [ProductController::class, 'fashion'])->name('category.fashion');
+Route::get('/category/hobby', [ProductController::class, 'hobby'])->name('category.hobby');
+Route::get('/category/book', [ProductController::class, 'book'])->name('category.books');
+
 

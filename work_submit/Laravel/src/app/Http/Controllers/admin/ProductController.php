@@ -156,20 +156,16 @@ class ProductController extends Controller
 
 public function fashion () {
   $ProductFashion = Product::where('category_id', '=', 1)->get();
- 
-  return view('',compact('ProductFashion'));
+  return view('category.fashion',compact('ProductFashion'));
 }
 
 public function hobby () {
   $ProductHobby = Product::where('category_id', '=', 2)->get();
-
- 
-  return view('',compact('ProductHobby'));
+  return view('category.hobby',compact('ProductHobby'));
 }
 
 public function book () {
-  $ProductBook = Product::where('category_id', '=', 2)->get();
-  return view('',compact('ProductBook'));
-
+  $ProductBook = Product::where('category_id', '=', 3)->get();
+  return view('category.books',compact('ProductBook'));
 }
 }
