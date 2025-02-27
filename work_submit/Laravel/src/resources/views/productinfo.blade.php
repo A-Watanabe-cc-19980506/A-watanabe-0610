@@ -13,7 +13,6 @@
     <header>
         <div class="header_list_info">
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
-            <div class="end_section">
                 <ul class="header_url_ul">
                     <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
 
@@ -36,7 +35,6 @@
                 </ul>
 
             </div>
-        </div>
     </header>
 
     <div class="product_info">
@@ -48,7 +46,7 @@
 
         </div>
         <div class="product_info_right">
-            <h1>{{ $products->name }}</h1>
+            <h2>{{ $products->name }}</h2>
             
             
             @if($existingFavorite)
@@ -78,7 +76,7 @@
             </form>
             @endauth
 
-            <p class="product_info_price">¥{{ $products->price }}<span class="tax">(税込)</span></p>
+            <p class="product_info_price">¥{{ number_format($products->price) }}<span class="tax">(税込)</span></p>
             <div class="attention">
             <h3>注意事項</h3>
             <p>発送にはご注文から最長で1週間かかります。<br>

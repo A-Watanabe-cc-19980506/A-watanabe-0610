@@ -159,7 +159,7 @@ font-family: "Arial Black", sans-serif;
 .content {
     display: none; 
     padding: 20px; 
-     border-top: none; 
+    border-top: none; 
 }
 
 .content.active {
@@ -192,8 +192,14 @@ font-family: "Arial Black", sans-serif;
 .header_list_info {
     display: flex;
     justify-content: space-between;
-    padding: 10px;
     border-bottom: 1px solid rgb(209, 209, 209);
+    height: 2.5vw;
+    font-size: 13px;
+    
+}
+
+.logo {
+    height: 40px;
 }
 
 .product_info {
@@ -207,7 +213,7 @@ font-family: "Arial Black", sans-serif;
     width: 45%;
     background-color: #f5f5f5;
     display: flex;
-    min-height: 80vh; /* 画面の80%の高さにする（調整可） */
+    min-height: 96vh; /* 画面の80%の高さにする（調整可） */
 }
 
 .product_info_right {
@@ -241,16 +247,18 @@ font-family: "Arial Black", sans-serif;
 }
 
 .buy_btn a {
-    padding: 10px;
+    padding: 7px;
     color: white;
     font-weight: bold;
-    font-size: 20px;
+    font-size: 17px;
 }
 
 .info_img_info {
-    height: 30%;
-    width: auto;
+    margin: auto;
+    width: 100%;      /* 横幅を100%に設定 */    /* 縦幅は自動で調整 */
+    display: block; 
     justify-content: center;
     align-items: center; 
-
+      /* 画像やコンテンツをブロック表示 */
 }
+
