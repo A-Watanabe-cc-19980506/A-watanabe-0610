@@ -8,30 +8,32 @@
   }
 
   //DBに接続
-  if($_SESSION){
+  if (!empty($_SESSION['name']) && !empty($_SESSION['message'])){
     require_once "db_connection.php";
   
     $name = $_SESSION['name'];
-    $age = $_SESSION['age'];
-    $gender = $_SESSION['gender'];
-    $question = $_SESSION['question'];
-    $flg = $_SESSION['flg'];
+    $age = intval($_SESSION['age']);
+    $gender = intval($_SESSION['gender']);
+    $message = $_SESSION['message'];
+    $flg = isset($_SESSION['flg']) ? intval($_SESSION['flg']) : 0;
     $request = $_SESSION['request'];
 
+    //SQL準備
     $stmt = $pdo->prepare("INSERT INTO contact_info(
       name, age, gender,question,display_flg,request
     )VALUES(
       :name, :age, :gender,:question,:display_flg,:request
     )");
-    $params = array (
-      ':name' => $name, 
-      ':age' => $age, 
-      ':gender' => $gender, 
-      ':question' => $message, 
-      ':display_flg' => $flg, 
-      ':request' => $request,
-    );
-    $stmt->execute($params);
+    
+    $stmt->bindParam(':name', $name, PDO::PARAM_STR);
+    $stmt->bindParam(':age', $age, PDO::PARAM_INT);
+    $stmt->bindParam(':gender', $gender, PDO::PARAM_INT);
+    $stmt->bindParam(':question', $message, PDO::PARAM_STR);
+    $stmt->bindParam(':display_flg', $flg, PDO::PARAM_INT);
+    $stmt->bindParam(':request', $request, PDO::PARAM_STR);
+
+    $stmt->execute();
+    session_unset();
     session_destroy();
   }
 ?>
