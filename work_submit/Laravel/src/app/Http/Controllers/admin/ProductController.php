@@ -143,29 +143,33 @@ class ProductController extends Controller
     }
   }
 
-  public function ProductInfo ($id) {
-    $user_id = Auth::user()->id;
+  public function ProductInfo($id)
+  {
+    $user_id = Auth::user();
     $products = Product::find($id);
 
     // 既にお気に入りに登録されているか確認
     $existingFavorite = Favorite::where('product_id', $products->id)
-                                ->where('user_id', $user_id)
-                                ->exists();
+      ->where('user_id', $user_id)
+      ->exists();
     return view('productinfo', compact('products', 'existingFavorite'));
-}
+  }
 
-public function fashion () {
-  $ProductFashion = Product::where('category_id', '=', 1)->get();
-  return view('category.fashion',compact('ProductFashion'));
-}
+  public function fashion()
+  {
+    $ProductFashion = Product::where('category_id', '=', 1)->get();
+    return view('category.fashion', compact('ProductFashion'));
+  }
 
-public function hobby () {
-  $ProductHobby = Product::where('category_id', '=', 2)->get();
-  return view('category.hobby',compact('ProductHobby'));
-}
+  public function hobby()
+  {
+    $ProductHobby = Product::where('category_id', '=', 2)->get();
+    return view('category.hobby', compact('ProductHobby'));
+  }
 
-public function book () {
-  $ProductBook = Product::where('category_id', '=', 3)->get();
-  return view('category.books',compact('ProductBook'));
-}
+  public function book()
+  {
+    $ProductBook = Product::where('category_id', '=', 3)->get();
+    return view('category.books', compact('ProductBook'));
+  }
 }

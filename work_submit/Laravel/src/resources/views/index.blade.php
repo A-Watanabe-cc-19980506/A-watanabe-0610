@@ -84,13 +84,13 @@
                 <p>ファッション</p>
             </div>
             <div class="product_view">
-            <a href="{{ route('category.hobby') }}">
+                <a href="{{ route('category.hobby') }}">
                     <img src="{{ asset('img/category/toys.jpg') }}" class="home_img">
                 </a>
                 <p>ホビー</p>
             </div>
             <div class="product_view">
-            <a href="{{ route('category.books') }}">
+                <a href="{{ route('category.books') }}">
                     <img src="{{ asset('img/category/books.jpg') }}" class="home_img">
                 </a>
                 <p>書籍</p>
