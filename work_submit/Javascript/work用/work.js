@@ -9,4 +9,4 @@ function doSomething() {
     }
 }
 
-text.addEventListener('scroll', doSomething)
+text.addEventListener('scroll', doSomething());
