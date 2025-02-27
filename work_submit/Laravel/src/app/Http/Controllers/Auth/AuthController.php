@@ -61,8 +61,16 @@ class AuthController extends Controller
 
     public function index()
     {
-        $products = Product::all();
-        return view('index',compact('products'));
+        $user_id = Auth::id();
+        $products = Product::all(); // 全ての商品を取得
+    
+        // お気に入りの商品だけを取得
+        $favoriteProducts = Product::whereIn('id', function ($query) use ($user_id) {
+            $query->select('product_id')
+                  ->from('favorites')
+                  ->where('user_id', $user_id);
+        })->get();
+        return view('index',compact('products','favoriteProducts'));
     }
 
 

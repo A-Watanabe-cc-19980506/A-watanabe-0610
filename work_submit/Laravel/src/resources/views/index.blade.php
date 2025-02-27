@@ -56,11 +56,7 @@
         </div>
     </div>
     <div class="content">
-        @guest
-        <p>お気に入り機能はログインするとご利用できます。</p>
-        @else
-        タブ2の内容
-        
+            @if(auth()->user() &&  $favoriteProducts)
 
 
 
@@ -68,9 +64,8 @@
 
 
 
-        @if ($favoriteProducts->isEmpty())
     <p>お気に入りの商品はありません。</p>
-@else
+
     @foreach ($favoriteProducts as $product)
         <div class="product_view">
             <a href="{{ route('productinfo', ['id' => $product->id]) }}">
@@ -84,10 +79,6 @@
 @endif
 
 
-
-
-
-        @endguest
     </div>
     <div class="content">
         <div class="product_list">
