@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS contact_info;
 
 CREATE TABLE contact_info (
     id INT NOT NULL AUTO_INCREMENT,
@@ -5,10 +6,10 @@ CREATE TABLE contact_info (
     age INT NOT NULL,
     gender INT NOT NULL,
     question TEXT NOT NULL,
-    display_flg BOOLEAN NOT NULL,
+    display_flg TINYINT(1) NOT NULL,
     request TEXT,
     PRIMARY KEY (id)
-)ENGINE = InnoDB AUTO_INCREMENT = 30 DEFAULT CHARSET = utf8mb4
+)ENGINE = InnoDB DEFAULT CHARSET = utf8mb4
 	COLLATE = utf8mb4_0900_ai_ci;
 
 
