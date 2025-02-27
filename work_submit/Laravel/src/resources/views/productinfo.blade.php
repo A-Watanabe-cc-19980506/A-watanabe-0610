@@ -79,7 +79,7 @@
             <p class="product_info_price">¥{{ number_format($products->price) }}<span class="tax">(税込)</span></p>
             <div class="attention">
             <h3>注意事項</h3>
-            <p>発送にはご注文から最長で1週間かかります。<br>
+            <p class="product_dtl">発送にはご注文から最長で1週間かかります。<br>
                 お住いの地域によっては、発送からご到着まで最長3日間かかります。<br>
                 離島への配送は、別途料金をいただく場合がございます。</p><br>
             </div>

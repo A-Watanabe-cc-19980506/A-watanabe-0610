@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="/css/style.css" rel="stylesheet">
+
     <title>No Name</title>
 </head>
 
@@ -50,48 +51,48 @@
                 <a href="{{ route('productinfo', ['id' => $product->id]) }}">
                     <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}" alt="{{ $product->name }}" class="home_img">
                 </a>
-                <p>{{ $product->name }} \{{ $product->price }}</p>
+                <p>{{ $product->name }} \{{ number_format($product->price) }}</p>
             </div>
             @endforeach
         </div>
     </div>
     <div class="content">
-            @if(auth()->user() &&  $favoriteProducts)
-
-
-
-
-
-
-
-    <p>お気に入りの商品はありません。</p>
-
-    @foreach ($favoriteProducts as $product)
-        <div class="product_view">
-            <a href="{{ route('productinfo', ['id' => $product->id]) }}">
-                <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}" 
-                     alt="{{ $product->name }}" class="home_img">
-            </a>
-            <p>{{ $product->name }} ¥{{ $product->price }}</p>
-            <p>★ お気に入り</p>
+        <div class="product_list">
+            @if(auth()->user() && $favoriteProducts)
+            @foreach ($favoriteProducts as $product)
+            <div class="product_view">
+                <a href="{{ route('productinfo', ['id' => $product->id]) }}">
+                    <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}"
+                        alt="{{ $product->name }}" class="home_img">
+                </a>
+                <p>{{ $product->name }} ¥{{ $product->price }}</p>
+            </div>
+            @endforeach
+            @else
+            <p>お気に入り機能はログインするとご利用できます。</p>
+            @endif
         </div>
-    @endforeach
-@endif
-
-
     </div>
+
+
     <div class="content">
         <div class="product_list">
             <div class="product_view">
-                <img src="{{ asset('img/category/fashion.jpg') }}" class="home_img">
+                <a href="#">
+                    <img src="{{ asset('img/category/fashion.jpg') }}" class="home_img">
+                </a>
                 <p>ファッション</p>
             </div>
             <div class="product_view">
-                <img src="{{ asset('img/category/toys.jpg') }}" class="home_img">
+                <a href="#">
+                    <img src="{{ asset('img/category/toys.jpg') }}" class="home_img">
+                </a>
                 <p>ホビー</p>
             </div>
             <div class="product_view">
-                <img src="{{ asset('img/category/books.jpg') }}" class="home_img">
+                <a href="#">
+                    <img src="{{ asset('img/category/books.jpg') }}" class="home_img">
+                </a>
                 <p>書籍</p>
             </div>
         </div>
