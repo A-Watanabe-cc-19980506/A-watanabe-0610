@@ -154,4 +154,22 @@ class ProductController extends Controller
     return view('productinfo', compact('products', 'existingFavorite'));
 }
 
+public function fashion () {
+  $ProductFashion = Product::where('category_id', '=', 1)->get();
+ 
+  return view('',compact('ProductFashion'));
+}
+
+public function hobby () {
+  $ProductHobby = Product::where('category_id', '=', 2)->get();
+
+ 
+  return view('',compact('ProductHobby'));
+}
+
+public function book () {
+  $ProductBook = Product::where('category_id', '=', 2)->get();
+  return view('',compact('ProductBook'));
+
+}
 }
