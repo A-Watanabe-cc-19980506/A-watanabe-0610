@@ -202,8 +202,8 @@
                         <th>ご年齢</th>
                         <td>
                             <select name="age" required>
-                                <?php foreach($array_age as $value) :?>
-                                    <option name="age" value=<?= $value; ?>><?php echo $value; ?></option>
+                                <?php foreach($array_age as $key => $value) :?>
+                                    <option value="<?= $key; ?>"><?= $value; ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <?php if(isset($error['age'])): ?>
