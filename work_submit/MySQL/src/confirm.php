@@ -11,13 +11,13 @@
       $error['name'] = '30文字以内で入力してください。';
     }
 
-    if(empty($_POST['age'])) {
+    if (!isset($_POST['age']) || $_POST['age'] === '') {
       $error['age'] = 'この項目は必須です。';
-    }
+  }
 
-    if(empty($_POST['gender'])) {
-      $error['gender'] = 'この項目は必須です。';
-    }
+  if (!isset($_POST['gender']) || $_POST['gender'] === '') {
+    $error['gender'] = 'この項目は必須です。';
+}
 
     if(empty($_POST['message'])) {
       $error['message'] = 'この項目は必須です。';
@@ -40,7 +40,13 @@
     exit();
   }
 
-  $_SESSION['flg'] = $_POST['flg'];
+  $_SESSION['name'] = $_POST['name'];
+  $_SESSION['age'] = intval($_POST['age']);
+  $_SESSION['gender'] = intval($_POST['gender']);
+  $_SESSION['message'] = $_POST['message'];
+  $_SESSION['flg'] = isset($_POST['flg']) ? intval($_POST['flg']) : 0;
+  $_SESSION['request'] = $_POST['request'];
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -56,20 +62,31 @@
         <tr>
           <th>お名前</th>
           <td>
-          <?php echo $_POST["name"]; ?>
+          <?php echo $_SESSION["name"]; ?>
           </td>
         </tr>
         <tr>
           <th>ご年齢</th>
           <td>
-          <?php echo $_POST["age"]; ?>
+          <?php 
+            $array_age = [
+              0 => '20歳未満',
+              1 => '20~29歳',
+              2 => '30~39歳',
+              3 => '40~49歳',
+              4 => '50~59歳',
+              5 => '60~69歳',
+              6 => '70歳以上'
+            ];
+            echo $array_age[$_SESSION["age"]];
+          ?>
           </td>
         </tr>
         <tr>
           <th>性別</th>
           <td>
             <?php
-              if ($_POST['gender'] === '1') {
+              if ($_SESSION['gender'] === 1) {
                 echo '男性';
               } else {
                 echo '女性';
@@ -80,19 +97,19 @@
         <tr>
           <th>お問い合わせ内容</th>
           <td>
-          <?php echo $_POST["message"]; ?>
+          <?php echo $_SESSION["message"]; ?>
           </td>
         </tr>
         <tr>
           <th>ご要望</th>
           <td>
-          <?php echo $_POST["request"]; ?>
+          <?php echo $_SESSION["request"]; ?>
           </td>
         </tr>
       </table>
 
       <div class="check">
-        <?php if (isset($_SESSION['flg']) && $_SESSION['flg'] === '1'): ?>
+        <?php if (isset($_SESSION['flg']) && $_SESSION['flg'] === 1): ?>
         <p style="color: red;">問い合わせを公開する</p>
         <?php else: ?>
         <p>問い合わせを公開しない</p>
