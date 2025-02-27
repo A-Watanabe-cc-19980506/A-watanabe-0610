@@ -11,7 +11,7 @@
 
 <body>
     <header>
-        <div class="header_list">
+        <div class="header_list_info">
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
             <div class="end_section">
                 <ul class="header_url_ul">
@@ -43,12 +43,14 @@
 
         <div class="product_info_left">
 
-            <img src="{{ asset('storage/' . str_replace('public/', '', $products->image_path)) }}" alt="{{ $products->name }}" class="info_img">
+            <img src="{{ asset('storage/' . str_replace('public/', '', $products->image_path)) }}" alt="{{ $products->name }}" class="info_img_info">
             @auth
 
         </div>
         <div class="product_info_right">
             <h1>{{ $products->name }}</h1>
+            
+            
             @if($existingFavorite)
             <form action="{{ route('favorite.destroy', ['id' => $products->id]) }}" method="POST">
                 @csrf
@@ -56,7 +58,7 @@
                 <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" required>
                 <input type="hidden" name="product_id" value="{{ $products->id }}" required>
 
-                <button type="submit" style="background: transparent; border: none; font-size:50px; color:gray;">
+                <button type="submit" style="background: transparent; border: none; font-size:25px; color:gray;">
                     <i class="bi bi-heart"></i>
                 </button>
 
@@ -69,12 +71,24 @@
                 <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" required>
                 <input type="hidden" name="product_id" value="{{ $products->id }}" required>
                 <!-- まだお気に入り登録されていない場合 -->
-                <button type="submit" style="background: transparent; border: none; font-size:50px; color:red;">
+                <button type="submit" style="background: transparent; border: none; font-size:25px; color:red;">
                     <i class="bi bi-heart"></i>
                 </button>
                 @endif
             </form>
             @endauth
+
+            <p class="product_info_price">¥{{ $products->price }}<span class="tax">(税込)</span></p>
+            <div class="attention">
+            <h3>注意事項</h3>
+            <p>発送にはご注文から最長で1週間かかります。<br>
+                お住いの地域によっては、発送からご到着まで最長3日間かかります。<br>
+                離島への配送は、別途料金をいただく場合がございます。</p><br>
+            </div>
+
+            <div class="buy_btn">
+            <a href="#" >購入に進む</a>
+            </div>
         </div>
     </div>
 
