@@ -11,7 +11,37 @@
 </head>
 
 <body>
-<div class="content active">
+    <header>
+        <div class="header_list">
+            <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
+            <div class="end_section">
+                <ul class="header_url_ul">
+                    <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
+
+                    @if(Auth::check())
+                    @if(Auth::user()->role === 1)
+                    <li class="header_url_li"><a href="/admin" class="li_link">管理画面</a></li>
+                    @endif
+                    <li class="header_url_li"><a href="/logout" class="li_link">
+                            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                                @csrf
+                                <button type="submit" class="li_link" style="background: none; border: none; cursor: pointer;">
+                                    ログアウト
+                                </button>
+                            </form>
+                        </a></li>
+                    @else
+                    <li class="header_url_li"><a href="/login" class="li_link">ログイン</a></li>
+                    <li class="header_url_li"><a href="/register" class="li_link">会員登録</a></li>
+                    @endif
+                </ul>
+
+            </div>
+        </div>
+    </header>
+
+    <div class="content active">
+        <h1 class="category_ttl">書籍</h1>
         <div class="product_list">
             @foreach ($ProductBook as $product)
             <div class="product_view">
@@ -21,7 +51,10 @@
                 <p>{{ $product->name }} \{{ number_format($product->price) }}</p>
             </div>
             @endforeach
+
+
         </div>
+    </div>
     </div>
 </body>
 
