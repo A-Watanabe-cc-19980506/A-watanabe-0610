@@ -97,41 +97,41 @@ ul{
 }
 
 .diamond_lefttop{
-    width: 72px;
-    height: 72px;
+    width: 71.5px;
+    height: 71.5px;
     background-color: lightgray;
     transform: rotate(45deg);
     position: absolute;
     top: 14;
-    left: 114;
+    left: 114.5;
 }
 
 .diamond_leftbottom{
-    width: 72px;
-    height: 72px;
+    width: 71.5px;
+    height: 71.5px;
     background-color: lightgray;
     transform: rotate(45deg);
     position: absolute;
     top: 314;
-    left: 14;
+    left: 14.5;
 }
 
 .diamond_righttop{
-    width: 72px;
-    height: 72px;
+    width: 71.5px;
+    height: 71.5px;
     background-color: lightgray;
     transform: rotate(45deg);
     position: absolute;
     top: 114;
-    left: 914;
+    left: 914.5;
 }
 
 .diamond_rightbottom{
-    width: 72px;
-    height: 72px;
+    width: 71.5px;
+    height: 71.5px;
     background-color: lightgray;
     transform: rotate(45deg);
     position: absolute;
     top: 414;
-    left: 814;
+    left: 814.5;
 }
