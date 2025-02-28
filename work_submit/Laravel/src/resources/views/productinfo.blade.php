@@ -13,28 +13,28 @@
     <header>
         <div class="header_list_info">
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
-                <ul class="header_url_ul">
-                    <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
+            <ul class="header_url_ul">
+                <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
 
-                    @if(Auth::check())
-                    @if(Auth::user()->role === 1)
-                    <li class="header_url_li"><a href="/admin" class="li_link">管理画面</a></li>
-                    @endif
-                    <li class="header_url_li"><a href="/logout" class="li_link">
-                            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
-                                @csrf
-                                <button type="submit" class="li_link" style="background: none; border: none; cursor: pointer;">
-                                    ログアウト
-                                </button>
-                            </form>
-                        </a></li>
-                    @else
-                    <li class="header_url_li"><a href="/login" class="li_link">ログイン</a></li>
-                    <li class="header_url_li"><a href="/register" class="li_link">会員登録</a></li>
-                    @endif
-                </ul>
+                @if(Auth::check())
+                @if(Auth::user()->role === 1)
+                <li class="header_url_li"><a href="/admin" class="li_link">管理画面</a></li>
+                @endif
+                <li class="header_url_li"><a href="/logout" class="li_link">
+                        <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                            @csrf
+                            <button type="submit" class="li_link" style="background: none; border: none; cursor: pointer;">
+                                ログアウト
+                            </button>
+                        </form>
+                    </a></li>
+                @else
+                <li class="header_url_li"><a href="/login" class="li_link">ログイン</a></li>
+                <li class="header_url_li"><a href="/register" class="li_link">会員登録</a></li>
+                @endif
+            </ul>
 
-            </div>
+        </div>
     </header>
 
     <div class="product_info">
@@ -42,12 +42,12 @@
         <div class="product_info_left">
 
             <img src="{{ asset('storage/' . str_replace('public/', '', $products->image_path)) }}" alt="{{ $products->name }}" class="info_img_info">
-            
+
 
         </div>
         <div class="product_info_right">
             <h2>{{ $products->name }}</h2>
-            
+
             @auth
             @if($existingFavorite)
             <form action="{{ route('favorite.destroy', ['id' => $products->id]) }}" method="POST">
@@ -72,25 +72,25 @@
                 <button type="submit" style="background: transparent; border: none; font-size:25px; color:gray;">
                     <i class="bi bi-heart"></i>
                 </button>
-                
+
             </form>
             @endauth
             @endif
 
             <p class="product_info_price">¥{{ number_format($products->price) }}<span class="tax">(税込)</span></p>
             <div class="attention">
-            <h3>注意事項</h3>
-            <p class="product_dtl">発送にはご注文から最長で1週間かかります。<br>
-                お住いの地域によっては、発送からご到着まで最長3日間かかります。<br>
-                離島への配送は、別途料金をいただく場合がございます。</p><br>
+                <h3>注意事項</h3>
+                <p class="product_dtl">発送にはご注文から最長で1週間かかります。<br>
+                    お住いの地域によっては、発送からご到着まで最長3日間かかります。<br>
+                    離島への配送は、別途料金をいただく場合がございます。</p><br>
             </div>
 
             <div class="buy_btn">
-            <a href="#" >購入に進む</a>
+                <a href="#">購入に進む</a>
             </div>
         </div>
     </div>
-    
+
 </body>
 
 </html>

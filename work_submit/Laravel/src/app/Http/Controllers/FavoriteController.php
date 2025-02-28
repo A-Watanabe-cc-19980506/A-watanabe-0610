@@ -11,22 +11,22 @@ use Illuminate\Http\Request;
 class FavoriteController extends Controller
 {
     public function store(Request $request)
-{
-    $user_id = $request->input('user_id');
-    $product_id = $request->input('product_id');
+    {
+        $user_id = $request->input('user_id');
+        $product_id = $request->input('product_id');
 
-    $existingFavorite = Favorite::where('product_id', $product_id)
-        ->where('user_id', $user_id)
-        ->first();
+        $existingFavorite = Favorite::where('product_id', $product_id)
+            ->where('user_id', $user_id)
+            ->first();
 
-    if (!$existingFavorite) {
-        $favorite = new Favorite();
-        $favorite->product_id = $product_id;
-        $favorite->user_id = $user_id;
-        $favorite->save();
+        if (!$existingFavorite) {
+            $favorite = new Favorite();
+            $favorite->product_id = $product_id;
+            $favorite->user_id = $user_id;
+            $favorite->save();
+        }
+        return redirect()->route('productinfo', ['id' => $product_id]); // 修正
     }
-    return redirect()->route('productinfo', ['id' => $product_id]); // 修正
-}
 
 
     public function destroy(Request $request)
@@ -34,16 +34,15 @@ class FavoriteController extends Controller
         // 認証済みユーザーを取得
         $user_id = $request->input('user_id');
         $product_id = $request->input('product_id');
-    
+
         // お気に入りを削除
         $existingFavorite = Favorite::where('product_id', $product_id)
             ->where('user_id', $user_id)
             ->first();
-    
-            $existingFavorite->delete();
-    
+
+        $existingFavorite->delete();
+
         // 削除後、商品詳細ページにリダイレクト
-        return redirect()->route('productinfo', ['id' => $product_id]); 
+        return redirect()->route('productinfo', ['id' => $product_id]);
     }
-        
 }
