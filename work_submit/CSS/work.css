@@ -1,0 +1,132 @@
+header{
+  background-color: lightgray;
+}
+tr{
+text-align: center;
+
+border-color: gray;
+}
+table{
+  border-collapse: collapse;
+  border:solid 1px gray;
+}
+tr+tr{
+  border:solid 1px gray;
+}
+th+th{
+  border:solid 1px gray;
+}
+td+td{
+  border:solid 1px gray;
+}
+
+.img-container p{
+text-align: center;
+}
+span{
+  color: red;
+  font-weight: bold;
+}
+img {
+  margin: auto;
+  display: block;
+  border-radius : 10%;
+}
+
+.ul-container{
+  background-color: lightgray;
+}
+ul{
+  padding-left:0;
+}
+li{
+  list-style: none;
+}
+li:hover{
+  color: red;
+}
+
+.figure-container{
+  width: 1000px;
+  height: 500px;
+  background-color:gray;
+  margin:auto;
+  position: relative;
+}
+.circle-top-left{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+}
+.diamond-top-left{
+  width: 70.7px;
+  height: 70.7px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+  position: absolute;
+  left: 114.65px;
+  top: 14.65px;
+}
+.circle-top-right{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+  right: 0px;
+}
+.diamond-top-right{
+  width: 70.7px;
+  height: 70.7px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+  position: absolute;
+  right: 14.65px;
+  top: 114.65px;
+}
+.circle-bottom-left{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+  bottom: 0px;
+}
+.diamond-bottom-left{
+  width: 70.7px;
+  height: 70.7px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+  position: absolute;
+  left: 14.65px;
+  bottom: 114.65px;
+}
+.circle-bottom-right{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+  right: 0px;
+  bottom: 0px;
+}
+.diamond-bottom-right{
+  width: 70.7px;
+  height: 70.7px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+  position: absolute;
+  right: 114.65px;
+  bottom: 14.65px;
+}
+.text-container{
+  position: absolute;
+  top: 200px;
+  left: 350px;
+}
+.text-container p{
+  color: white;
+  text-shadow: 2px 2px black;
+}
