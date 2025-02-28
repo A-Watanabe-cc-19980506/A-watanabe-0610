@@ -1,12 +1,17 @@
-const text = document.querySelector('.content_text');
+const text = document.querySelectorAll('.content_text_health');
 
 function doSomething() {
     const scroll = window.scrollY;
     const windowHeight = window.innerHeight;
-    const targetPos = text.getBoundingClientRect().top + scroll;
-    if (scroll > targetPos - windowHeight) {
-        text.classList.add('content_text_after');
+    for(let texts of text){
+        const targetPos = texts.getBoundingClientRect().top + scroll;
+        if (scroll > targetPos - windowHeight) {
+            texts.classList.add('content_text_health_after');
+        }
     }
+    
 }
 
-text.addEventListener('scroll', doSomething());
+window.addEventListener('scroll', () => {
+    doSomething();
+});
