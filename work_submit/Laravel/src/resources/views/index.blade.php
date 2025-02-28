@@ -65,7 +65,7 @@
                     <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}"
                         alt="{{ $product->name }}" class="home_img">
                 </a>
-                <p>{{ $product->name }} ¥{{ $product->price }}</p>
+                <p>{{ $product->name }} ¥{{ number_format($product->price) }}</p>
             </div>
             @endforeach
             @else
@@ -77,19 +77,19 @@
 
     <div class="content">
         <div class="product_list">
-            <div class="product_view">
+            <div class="product_view_category">
                 <a href="{{ route('category.fashion') }}">
                     <img src="{{ asset('img/category/fashion.jpg') }}" class="home_img">
                 </a>
                 <p>ファッション</p>
             </div>
-            <div class="product_view">
+            <div class="product_view_category">
                 <a href="{{ route('category.hobby') }}">
                     <img src="{{ asset('img/category/toys.jpg') }}" class="home_img">
                 </a>
                 <p>ホビー</p>
             </div>
-            <div class="product_view">
+            <div class="product_view_category">
                 <a href="{{ route('category.books') }}">
                     <img src="{{ asset('img/category/books.jpg') }}" class="home_img">
                 </a>

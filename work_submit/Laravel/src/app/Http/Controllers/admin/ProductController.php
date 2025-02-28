@@ -145,16 +145,19 @@ class ProductController extends Controller
 
   public function ProductInfo($id)
   {
-    $user_id = Auth::user();
-    $products = Product::find($id);
-
-    // 既にお気に入りに登録されているか確認
-    $existingFavorite = Favorite::where('product_id', $products->id)
-      ->where('user_id', $user_id)
-      ->exists();
-    return view('productinfo', compact('products', 'existingFavorite'));
+      $user_id = Auth::id(); // ✅ user() ではなく id() を使う
+      $products = Product::findOrFail($id); // ✅ データがなければエラーにする
+  
+      // 既にお気に入りに登録されているか確認
+      $existingFavorite = Favorite::where('product_id', $id)
+          ->where('user_id', $user_id)
+          ->exists(); // ✅ true/false を返す
+  
+      // デバッグ用
+  
+      return view('productinfo', compact('products', 'existingFavorite'));
   }
-
+  
   public function fashion()
   {
     $ProductFashion = Product::where('category_id', 1)->get();
@@ -175,6 +178,7 @@ class ProductController extends Controller
 
   public function information()
   {
+  
     return view('information');
   }
 }

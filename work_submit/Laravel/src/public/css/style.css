@@ -164,12 +164,12 @@
 
 .content.active {
     display: flex;
-    margin: 1vw 10vw;
+    margin: 1vw 5vw;
 }
 
 .product_list {
     display: flex; /* 商品ごとのまとまりを横並びに */
-    gap: 90px; /* 間隔調整 */
+    gap: 10px; /* 間隔調整 */
     flex-wrap: wrap;
 }
 
@@ -177,7 +177,7 @@
     display: flex;
     flex-direction: column; /* 画像と文字を縦並びに */
     margin: 1vw;
-    width: 25%;
+    width: 20%;
     background-color: #ffffff;
 }
 
@@ -187,7 +187,27 @@
 
 .product_view img {
     max-width: 100%; /* 画像のサイズ調整 */
+    border-top: #f5f5f5 solid 20px;
+    border-bottom: #f5f5f5 solid 20px;
     height: auto;
+}
+
+.product_view_category {
+    display: flex;
+    flex-direction: column; /* 画像と文字を縦並びに */
+    width: 27%;
+}
+
+.product_view_category img {
+    height: 100%;
+    width: 100%; /* 画像のサイズ調整 */
+    border-right: #f5f5f5 solid 35px;
+    border-left: #f5f5f5 solid 35px;
+    background-color: #ffffff;
+}
+
+.product_view_category:hover {
+    opacity: 0.7;
 }
 
 .header_list_info {

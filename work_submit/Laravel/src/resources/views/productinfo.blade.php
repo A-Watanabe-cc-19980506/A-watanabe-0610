@@ -56,7 +56,7 @@
                 <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" required>
                 <input type="hidden" name="product_id" value="{{ $products->id }}" required>
 
-                <button type="submit" style="background: transparent; border: none; font-size:25px; color:gray;">
+                <button type="submit" style="background: transparent; border: none; font-size:25px; color:red;">
                     <i class="bi bi-heart"></i>
                 </button>
 
@@ -69,7 +69,7 @@
                 <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" required>
                 <input type="hidden" name="product_id" value="{{ $products->id }}" required>
                 <!-- まだお気に入り登録されていない場合 -->
-                <button type="submit" style="background: transparent; border: none; font-size:25px; color:red;">
+                <button type="submit" style="background: transparent; border: none; font-size:25px; color:gray;">
                     <i class="bi bi-heart"></i>
                 </button>
                 
@@ -90,7 +90,7 @@
             </div>
         </div>
     </div>
-
+    
 </body>
 
 </html>
