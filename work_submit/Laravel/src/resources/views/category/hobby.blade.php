@@ -12,9 +12,8 @@
 
 <body>
     <header>
-        <div class="header_list">
+        <div class="header_list_info">
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
-            <div class="end_section">
                 <ul class="header_url_ul">
                     <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
 
@@ -35,13 +34,11 @@
                     <li class="header_url_li"><a href="/register" class="li_link">会員登録</a></li>
                     @endif
                 </ul>
-
-            </div>
         </div>
     </header>
-
+    <h1 class="category_ttl">ホビー</h1>
     <div class="content active">
-        <h1 class="category_ttl">ホビー</h1>
+
         <div class="product_list">
             @foreach ($ProductHobby as $product)
             <div class="product_view">
@@ -52,7 +49,7 @@
             </div>
             @endforeach
 
-            
+
         </div>
     </div>
     </div>

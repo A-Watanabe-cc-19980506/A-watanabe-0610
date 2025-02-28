@@ -121,6 +121,7 @@ font-family: "Arial Black", sans-serif;
 }
 
 .header_url_ul {
+    margin-top: 8px;
     display: flex;
 }
 
@@ -264,5 +265,14 @@ font-family: "Arial Black", sans-serif;
     justify-content: center;
     align-items: center; 
       /* 画像やコンテンツをブロック表示 */
+}
+
+
+.category_ttl {
+    margin: 3%;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    font-size: 35px;
 }
 

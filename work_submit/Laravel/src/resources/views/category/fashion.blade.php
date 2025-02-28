@@ -12,7 +12,7 @@
 
 <body>
     <header>
-        <div class="header_list">
+        <div class="header_list_info">
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
             <div class="end_section">
                 <ul class="header_url_ul">
@@ -39,9 +39,9 @@
             </div>
         </div>
     </header>
-
-    <div class="content active">
     <h1 class="category_ttl">ファッション</h1>
+    <div class="content active">
+
         <div class="product_list">
             @foreach ($ProductFashion as $product)
             <div class="product_view">
