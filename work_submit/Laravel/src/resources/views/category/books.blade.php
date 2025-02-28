@@ -39,9 +39,9 @@
             </div>
         </div>
     </header>
-<h1 class="category_ttl">書籍</h1>
+    <h1 class="category_ttl">書籍</h1>
     <div class="content active">
-        
+
         <div class="product_list">
             @foreach ($ProductBook as $product)
             <div class="product_view">

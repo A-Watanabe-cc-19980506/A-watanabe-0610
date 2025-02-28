@@ -37,7 +37,7 @@
       <td>{{ $products->category->name }}</td>
       <br>
       <div class="blank"></div>
-      <label class="input_label aaaaaaaaa" >商品画像</label>
+      <label class="input_label aaaaaaaaa">商品画像</label>
       <br>
 
 

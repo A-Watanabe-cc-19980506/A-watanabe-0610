@@ -12,12 +12,11 @@
 }
 
 .authentication_ttl {
-margin-top: 4%;
-font-size: 25px;
-font-weight: bold;
-font-family: "Arial Black", sans-serif;
+    margin-top: 4%;
+    font-size: 25px;
+    font-weight: bold;
+    font-family: "Arial Black", sans-serif;
 }
-
 
 .authentication_input {
     justify-content: left;
@@ -55,10 +54,10 @@ font-family: "Arial Black", sans-serif;
 }
 
 /* ラベルのスタイル */
-.form-group label, 
+.form-group label,
 .form-group_login label {
-    width: 100%; 
-    text-align: left; 
+    width: 100%;
+    text-align: left;
     font-weight: bold;
     margin: 20px 0 0;
 }
@@ -80,12 +79,12 @@ font-family: "Arial Black", sans-serif;
     font-weight: bold;
     border: none;
     cursor: pointer;
-    margin:  12.5px auto;
+    margin: 12.5px auto;
 }
 
 .link_register {
-    display: block; 
-    text-align: right; 
+    display: block;
+    text-align: right;
 }
 
 /*register*/
@@ -133,14 +132,14 @@ font-family: "Arial Black", sans-serif;
 .header_url_li {
     list-style: none;
     margin: 0 50px;
-} 
+}
 
-.tabs { 
+.tabs {
     display: flex;
     cursor: pointer;
     border-bottom: #d8d2d2 solid 1px;
 }
-.tab { 
+.tab {
     width: 200px;
     font-size: 17px;
     font-weight: bold;
@@ -149,7 +148,7 @@ font-family: "Arial Black", sans-serif;
     padding: 10px;
 }
 .tab.active {
-    font-weight: bold; 
+    font-weight: bold;
     padding: 10px;
     border-bottom: solid 2px #ff0000;
 }
@@ -158,9 +157,9 @@ font-family: "Arial Black", sans-serif;
     background-color: #d8d2d2;
 }
 .content {
-    display: none; 
-    padding: 20px; 
-    border-top: none; 
+    display: none;
+    padding: 20px;
+    border-top: none;
 }
 
 .content.active {
@@ -183,7 +182,7 @@ font-family: "Arial Black", sans-serif;
 }
 
 .product_view:hover {
-    opacity:0.7;
+    opacity: 0.7;
 }
 
 .product_view img {
@@ -248,7 +247,7 @@ font-family: "Arial Black", sans-serif;
     text-align: center;
     display: flex;
     justify-content: center;
-    align-items: center; 
+    align-items: center;
 }
 
 .buy_btn a {
@@ -260,13 +259,12 @@ font-family: "Arial Black", sans-serif;
 
 .info_img_info {
     margin: auto;
-    width: 100%;      /* 横幅を100%に設定 */    /* 縦幅は自動で調整 */
-    display: block; 
+    width: 100%; /* 横幅を100%に設定 */ /* 縦幅は自動で調整 */
+    display: block;
     justify-content: center;
-    align-items: center; 
-      /* 画像やコンテンツをブロック表示 */
+    align-items: center;
+    /* 画像やコンテンツをブロック表示 */
 }
-
 
 .category_ttl {
     margin: 3%;
@@ -275,4 +273,3 @@ font-family: "Arial Black", sans-serif;
     align-items: center;
     font-size: 35px;
 }
-
