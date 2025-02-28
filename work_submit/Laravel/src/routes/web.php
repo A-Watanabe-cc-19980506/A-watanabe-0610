@@ -53,6 +53,7 @@ Route::get('/register_complete', [AuthController::class, 'showRegisterComplete']
 
 Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 Route::get('/index', [AuthController::class, 'index'])->name('index');
+Route::get('/information', [ProductController::class, 'information'])->name('information');
 
 Route::get('/product/productinfo/{id}', [ProductController::class, 'ProductInfo'])->name('productinfo');
 Route::post('product/productinfo/{id}/favorite', [FavoriteController::class, 'store'])->name('favorite.store');

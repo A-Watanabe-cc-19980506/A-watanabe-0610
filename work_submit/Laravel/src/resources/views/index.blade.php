@@ -16,7 +16,7 @@
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
             <div class="end_section">
                 <ul class="header_url_ul">
-                    <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
+                    <li class="header_url_li"><a href="information" class="li_link">お知らせ</a></li>
 
                     @if(Auth::check())
                     @if(Auth::user()->role === 1)

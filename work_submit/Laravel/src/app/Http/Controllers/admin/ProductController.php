@@ -172,4 +172,9 @@ class ProductController extends Controller
     $ProductBook = Product::where('category_id', 3)->get();
     return view('category.books', compact('ProductBook'));
   }
+
+  public function information()
+  {
+    return view('information');
+  }
 }
