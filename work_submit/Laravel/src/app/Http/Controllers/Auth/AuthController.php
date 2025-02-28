@@ -107,10 +107,6 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'role' => $request->role ?? 0,
         ]);
-    }
-
-    public function showRegisterComplete()
-    {
         return view('auth.register_complete');
     }
 }

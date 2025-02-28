@@ -18,9 +18,7 @@
                 <button type="submit" onclick="history.back()">トップへ戻る</button>
             </div>
             <div class="return_back">
-                <form action="/login" method="get">
-                    <button type="submit">ログイン</button>
-                </form>
+                <a href="/login" class="return_back">ログイン</a>
             </div>
         </div>
 </body>
