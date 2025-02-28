@@ -1,0 +1,12 @@
+<?php
+
+    const DB_HOST = 'mysql:dbname=database;host=db;charset=utf8';
+    const DB_USER = 'user';
+    const DB_PASSWORD = 'password';
+
+    try{
+        $pdo = new PDO(DB_HOST, DB_USER, DB_PASSWORD,);
+        //echo '接続成功';
+    }catch(PDOException $e){
+        die('接続に失敗しました: ' . $e -> getMessage());
+    }

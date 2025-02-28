@@ -1,0 +1,38 @@
+html{
+  font-family: Serif;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,td{
+  height: 80px;
+  border: 1px solid silver;
+}
+
+th{
+  width: 3%;
+  padding: 10px;
+  vertical-align: top;
+  background-color: #d5ead8;
+}
+
+td{
+  width: 7%;
+}
+
+.question{
+  width: 80%;
+  padding: 13px;
+}
+
+.text{
+  text-align: center;
+}
+
+div{
+  text-align: center;
+  margin-top: 50px;
+}
