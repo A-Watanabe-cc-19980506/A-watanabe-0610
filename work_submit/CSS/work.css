@@ -1,14 +1,14 @@
 header{
   background-color: lightgray;
 }
-tr{
-text-align: center;
 
-border-color: gray;
-}
 table{
   border-collapse: collapse;
   border:solid 1px gray;
+}
+tr{
+  text-align: center;
+  border-color: gray;
 }
 tr+tr{
   border:solid 1px gray;
