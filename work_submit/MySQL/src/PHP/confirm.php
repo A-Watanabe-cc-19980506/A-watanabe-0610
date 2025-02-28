@@ -1,6 +1,13 @@
 <?php
 session_start(); //セッションスタート
 
+//トークン生成
+$token = uniqid('', true);
+
+//トークンをセッション変数にセット
+$_SESSION['token'] = $token;
+
+
 //お問い合わせ内容入力画面にリダイレクト：URLにPOST以外でアクセスした時
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     $_SESSION = [];
@@ -100,6 +107,9 @@ if (empty($_POST["display_flg"])) {
                 <p><?php
                     echo htmlspecialchars($_POST["name"]); ?>
                 </p>
+                <input type="hidden" name="name" value="<?php
+                    echo htmlspecialchars($_POST["name"]); 
+                    ?>">
             </div>
         </div>
 
@@ -115,6 +125,9 @@ if (empty($_POST["display_flg"])) {
                     $ages = ["20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上"];
                     echo $ages[$_POST["age"] - 1]; ?>
                 </p>
+                <input type="hidden" name="age" value="<?php
+                    echo htmlspecialchars($_POST["age"]); 
+                    ?>">
 
             </div>
         </div>
@@ -132,6 +145,9 @@ if (empty($_POST["display_flg"])) {
                     echo $gender[$_POST["gender"] - 1];
                     ?>
                 </p>
+                <input type="hidden" name="gender" value="<?php
+                    echo htmlspecialchars($_POST["gender"]); 
+                    ?>">
             </div>
         </div>
 
@@ -144,8 +160,14 @@ if (empty($_POST["display_flg"])) {
             <!-- 入力内容記載項目 -->
             <div class="form_content">
                 <p class="form_input_content">
-                    <?php echo htmlspecialchars($_POST["content"]); ?>
+                    <?php
+                    //確認画面の入力内容表示の際に受け取る"content"は完了画面の送る際には"question"になる
+                    echo htmlspecialchars($_POST["content"]); 
+                    ?>
                 </p>
+                <input type="hidden" name="question" value="<?php
+                    echo htmlspecialchars($_POST["content"]); 
+                    ?>">
             </div>
         </div>
 
@@ -162,6 +184,9 @@ if (empty($_POST["display_flg"])) {
                     echo htmlspecialchars($_POST["request"]);
                     ?>
                 </p>
+                <input type="hidden" name="request" value="<?php
+                    echo htmlspecialchars($_POST["request"]); 
+                    ?>">
             </div>
         </div>
 
@@ -169,7 +194,21 @@ if (empty($_POST["display_flg"])) {
             <p class="form_checkbox_label"><?php
             echo isset($_POST["display_flg"]) ? '<span style="color:red;">問い合わせ内容を公開する</span>' : "問い合わせ内容を公開しない";
             ?></p>
+            <input type="hidden" name="display_flg" value="<?php
+                    //$_POST["display_flg"]の値を操作。チェックボックスにチェックが入っていない場合は
+                    //NULLになるが、ここでそれを2に変更する。（データベースでNULLが禁止されているため。）
+                    if($_POST["display_flg"] == null){
+                        echo "2";
+                    } else {
+                        //以下は1の値。
+                        echo htmlspecialchars($_POST["display_flg"]); 
+                    }
+                    ?>">
         </div>
+
+        <!-- セッションを利用した2重登録防止 -->
+        <input type="hidden" name="token" value="<?php echo $token;?>">
+
 
         <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
