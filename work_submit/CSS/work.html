@@ -1,0 +1,74 @@
+<html>
+<head>
+    <link rel="stylesheet" href="work.css">
+    <title>HTMLをCSSで装飾してみよう！</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="このページでは、HTMLをCSSで装飾できる種類を見ることができます。">
+</head>   
+<body>
+    <section id="table_gray">
+        <p>
+            <h2>tableを装飾してみよう</h2>
+        </p>
+        <table border="1" style="border-collapse: collapse">
+            <tr>
+                <th>名前</th>
+                <th>年齢</th>
+                <th>出身</th>
+            </tr>
+            <tr>
+                <td>田中</td>
+                <td class="center">20</td>
+                <td>東京</td>
+            </tr>
+            <tr>
+                <td>山田</td>
+                <td class="center">30</td>
+                <td>大阪</td>
+            </tr>
+        </table>
+    </section>
+    <br>
+    <section>
+        <h2>imgを装飾してみよう</h2>
+        <p class="centerr">画像が表示されない場合の<strong><span style="color: red;">alt</span></strong>も設定してください。</p>
+        <div style="text-align: center;"><img class="kadomaru" src="img/code.jpg" alt="code.jpg"></div>
+    </section>
+    <br>
+    <section class="ul_gray">
+        <h2>ulを装飾してみよう</h2>
+        <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+        <ul>
+            <li class="hover_HTML">
+                HTML
+            </li>
+            <li class="hover_CSS">
+                CSS
+            </li>
+            <li class="hover_Javascript">
+                Javascript
+            </li>
+        </ul>
+        <br>
+    </section>
+    <section>
+        <h2>要素を配置してみよう</h2>
+        <div class="box" id="square">
+            <div class="circle_lefttop"></div>
+            <div class="circle_leftbottom"></div>
+            <div class="circle_righttop"></div>
+            <div class="circle_rightbottom"></div>
+            <div class="diamond_lefttop"></div>
+            <div class="diamond_leftbottom"></div>
+            <div class="diamond_righttop"></div>
+            <div class="diamond_rightbottom"></div>
+            <p class="left">
+                各要素のpxは自由に指定してください。<br>
+                一番大きいdivの横幅と円の直径は10:1です。
+            </p>
+        </div>
+        <br>
+        <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+    </section>
+</body> 
+</html>

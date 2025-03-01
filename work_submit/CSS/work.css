@@ -1,0 +1,137 @@
+#table_gray{
+    background-color:lightgrey;
+}
+
+.centerr{
+    text-align: center;
+}
+
+.kadomaru{
+    border-radius: 10%;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+.hover_HTML:hover{
+    color: red;
+    width: 40px;
+}
+
+.hover_CSS:hover{
+    color: red;
+    width: 30px;
+}
+
+.hover_Javascript:hover{
+    color: red;
+    width: 60px;
+}
+
+.ul_gray{
+    background-color: lightgray;
+}
+
+#square{
+    position:relative;
+    margin: auto;
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+}
+
+.box{
+    color: white;
+    text-shadow: 2px 2px 0px black;
+
+}
+
+.left{
+    position:absolute;
+    top:192;
+    left:350;
+    text-align: left;
+    line-height: 40px;
+}
+
+.center{
+    text-align: center;
+}
+
+.circle_lefttop{
+    width: 100;
+    height: 100;
+    background-color: lightgray;
+    border-radius: 100px;
+}
+
+.circle_leftbottom{
+    width: 100;
+    height: 100;
+    background-color: lightgray;
+    border-radius: 100px;
+    position: absolute;
+    top: 400;
+}
+
+.circle_rightbottom{
+    width: 100;
+    height: 100;
+    background-color: lightgray;
+    border-radius: 100px;
+    position: absolute;
+    top: 400;
+    left: 900;
+}
+
+.circle_righttop{
+    width: 100;
+    height: 100;
+    background-color: lightgray;
+    border-radius: 100px;
+    position: absolute;
+    top: 0;
+    left: 900;
+}
+
+.diamond_lefttop{
+    width: 71.5px;
+    height: 71.5px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 14;
+    left: 114.5;
+}
+
+.diamond_leftbottom{
+    width: 71.5px;
+    height: 71.5px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 314;
+    left: 14.5;
+}
+
+.diamond_righttop{
+    width: 71.5px;
+    height: 71.5px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 114;
+    left: 914.5;
+}
+
+.diamond_rightbottom{
+    width: 71.5px;
+    height: 71.5px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 414;
+    left: 814.5;
+}
