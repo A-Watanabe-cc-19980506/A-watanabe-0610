@@ -1,4 +1,4 @@
-<?php
+<?php 
 session_start();
 
 //エラーメッセージと入力内容を削除

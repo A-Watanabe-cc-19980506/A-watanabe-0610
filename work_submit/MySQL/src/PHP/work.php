@@ -1,4 +1,4 @@
-<?php
+<?php 
 session_start(); //セッションスタート
 $original = $_SESSION['original']; //セッション変数インプット内容取得
 $flash = $_SESSION["flash"]; //セッション変数エラーメッセージ内容取得
