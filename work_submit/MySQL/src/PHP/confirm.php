@@ -161,7 +161,7 @@ if (empty($_POST["display_flg"])) {
             <div class="form_content">
                 <p class="form_input_content">
                     <?php
-                    //確認画面の入力内容表示の際に受け取る"content"は完了画面の送る際には"question"になる
+                    //確認画面の入力内容表示の際に受け取る"content"は完了画面で送信する際には"question"になる
                     echo htmlspecialchars($_POST["content"]); 
                     ?>
                 </p>

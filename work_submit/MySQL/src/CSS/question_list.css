@@ -1,0 +1,90 @@
+.form_lists{ 
+    width: auto;
+    height: auto;
+}
+
+.form_list{
+    display: flex;
+    min-height: 80px;
+    width: 100%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    border-bottom: 1px solid silver;
+}
+
+.form_row{
+    display: flex;
+    height: auto;
+}
+
+/* 横方向の各rowの比率 */
+.form_row_age{
+    flex:1;
+}
+.form_row_gender{
+    flex:1;
+}
+.form_row_question{
+    flex:8;
+}
+
+.form_label{
+    padding-top: 10px;
+    width: 30%;
+    text-align: center;
+    border-right: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.form_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70%;
+    border-right: 1px solid silver;
+}
+
+.form_label.form_label_long{
+    width: 4%;
+    border-right: 1px solid silver;
+    text-align: center;
+    background-color: #D5EAD8;
+}
+
+.form_content.form_content_long{
+    width: 96%;
+    text-align: start;
+    padding: 5px;
+    justify-content: start;
+    align-items:  start;
+}
+
+.form_label_text{
+    font-family: Serif;
+    font-weight: bold;
+    margin: 0 auto;
+}
+
+.form_content_text{
+    text-align: center;
+    padding: 10px;
+}
+
+.form_content_text.form_content_text_long{
+    text-align: start;
+}
+
+.form_question{
+    width: 10%;
+} 
+
+.form_question_content{
+    width: 90%;
+}
+
+.back_to_mainpage_link_div{
+    text-align: center;
+    padding: 50px;
+}
+

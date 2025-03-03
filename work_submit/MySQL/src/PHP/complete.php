@@ -53,7 +53,7 @@ if ($token != "" && $token == $session_token) {
 
         echo "レコードが作成されました";
     } catch (PDOException $e) {
-        print('エラー:' . $e->getMessage());
+        // print('エラー:' . $e->getMessage());
         exit();
     }
 
