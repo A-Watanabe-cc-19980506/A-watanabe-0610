@@ -35,7 +35,7 @@ class ProductController extends Controller
     $product = Product::create([
       'category_id' => $request->category_id,
       'name' => $request->name,
-      'price' => $request->price,
+      'price' => $request->price * 1.10,
       'image_path' => $imagePath,
     ]);
     return redirect()->route('admin.product.product');
