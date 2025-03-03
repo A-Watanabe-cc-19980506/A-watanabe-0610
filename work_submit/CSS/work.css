@@ -22,16 +22,16 @@ td {
     text-align: center;
 }
 
-div.red {
+.red {
     text-align: center;
 
 }
 
-div.red span {
+.red span {
     color: red;
 }
 
-div.photo {
+.photo {
     text-align: center;
 
 }
@@ -41,7 +41,7 @@ img {
 
 }
 
-div.gray {
+.gray {
     background-color: #D3D3D3;
     padding-bottom: 25px;
     margin: 50px 1px;
@@ -59,7 +59,7 @@ ul {
     color: red;
 }
 
-div.pan {
+.pan {
     background-color: gray;
     margin: auto;
     position: relative;
@@ -68,22 +68,22 @@ div.pan {
     display: grid;
     place-content: center;
 }
-div.mizu {
+.mizu {
    color: white;  
     text-shadow:  2px 2px 0 black ;
 }
-div.kokin.sentai {
+.kokin.sentai {
     border-radius: 50%;
 }
 
-div.kokin {
+.kokin {
     position: absolute;
     width: 100px;
     height: 100px;
     background: lightgray;
 }
 
-div.dokin {
+.dokin {
     transform: rotate(45deg);
     top: 14.3;
     left: 114.3;
@@ -91,18 +91,18 @@ div.dokin {
     height: 70.7106;
 }
 
-div.batako {
+.batako {
     border-radius: 50%;
     top: 0;
     left: 900px;
 }
 
-div.baikin {
+.baikin {
     border-radius: 50%;
     bottom: 0;
 }
 
-div.hola {
+.hola {
     transform: rotate(45deg);
     bottom: 114.3;
     width: 70.7106;
@@ -110,7 +110,7 @@ div.hola {
     left: 14.3;
 }
 
-div.oji {
+.oji {
     transform: rotate(45deg);
     right: 14.3;
     bottom: 300;
@@ -119,7 +119,7 @@ div.oji {
     top: 114.3;
 }
 
-div.tizu {
+.tizu {
     border-radius: 50%;
     left: 900px;
     bottom: 0;
