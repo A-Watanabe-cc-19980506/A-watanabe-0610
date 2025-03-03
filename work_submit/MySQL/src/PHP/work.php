@@ -25,7 +25,7 @@ $flash = $_SESSION["flash"]; //セッション変数エラーメッセージ内�
                 <li class="grobal_link"><a href="#lwf_link" class="grobal_anchor">果物のある生活</a></li>
                 <li class="grobal_link"><a href="#introduction_link" class="grobal_anchor">果物紹介</a></li>
                 <li class="grobal_link"><a href="#inquiry_link" class="grobal_anchor">お問い合わせ</a></li>
-                <li class="grobal_link"><a href="#" class="grobal_anchor">お問い合わせ一覧</a></li>
+                <li class="grobal_link"><a href="question_list.php" class="grobal_anchor">お問い合わせ一覧</a></li>
             </ul>
         </div>
     </nav>
