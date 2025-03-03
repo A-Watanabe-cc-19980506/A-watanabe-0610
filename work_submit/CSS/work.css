@@ -1,0 +1,135 @@
+.title {
+    background-color: #D3D3D3;
+    font-family: Meiryo;
+    margin: 1px;
+    padding: 0;
+}
+
+table,
+th,
+td {
+    border: 1px solid gray;
+    border-collapse: collapse;
+    padding: 0;
+}
+
+th,
+td {
+    padding: 1px;
+}
+
+td {
+    text-align: center;
+}
+
+.red {
+    text-align: center;
+}
+
+.red span {
+    color: red;
+}
+
+.photo {
+    text-align: center;
+
+}
+
+img {
+    border-radius: 10%;
+
+}
+
+.gray {
+    background-color: #D3D3D3;
+    padding-bottom: 25px;
+    margin: 50px 1px;
+}
+
+ul.language_ul li {
+    list-style: none;
+}
+
+ul {
+    padding-left: 0;
+}
+
+.language_ul li:hover {
+    color: red;
+}
+
+.pan {
+    background-color: gray;
+    margin: auto;
+    position: relative;
+    width: 1000px;
+    height: 500px;
+    display: grid;
+    place-content: center;
+}
+
+.mizu {
+    color: white;
+    text-shadow: 2px 2px 0 black;
+}
+
+.sentai {
+    border-radius: 50%;
+}
+
+.kokin {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: lightgray;
+}
+
+.dokin {
+    transform: rotate(45deg);
+    top: 14.3;
+    left: 114.3;
+    width: 70.7106;
+    height: 70.7106;
+}
+
+.batako {
+    border-radius: 50%;
+    top: 0;
+    left: 900px;
+}
+
+.baikin {
+    border-radius: 50%;
+    bottom: 0;
+}
+
+.hola {
+    transform: rotate(45deg);
+    bottom: 114.3;
+    width: 70.7106;
+    height: 70.7106;
+    left: 14.3;
+}
+
+.oji {
+    transform: rotate(45deg);
+    right: 14.3;
+    bottom: 300;
+    width: 70.7106;
+    height: 70.7106;
+    top: 114.3;
+}
+
+.tizu {
+    border-radius: 50%;
+    left: 900px;
+    bottom: 0;
+}
+
+.roll {
+    transform: rotate(45deg);
+    bottom: 14.3;
+    right: 114.3;
+    width: 70.7106;
+    height: 70.7106;
+}
