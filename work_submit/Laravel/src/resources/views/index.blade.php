@@ -13,7 +13,9 @@
 <body>
     <header>
         <div class="header_list">
+            <a href="index">
             <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
+                </a>
             <div class="end_section">
                 <ul class="header_url_ul">
                     <li class="header_url_li"><a href="information" class="li_link">お知らせ</a></li>
