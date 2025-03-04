@@ -64,7 +64,7 @@ class ProductController extends Controller
     // 更新処理
     $products->update($validated);
     // 更新成功後、詳細ページにリダイレクト
-    return redirect()->route('admin.product.detail', $id);
+    return redirect()->route('admin.product.product', $id);
   }
 
   public function destroy(Request $request)
@@ -126,7 +126,7 @@ class ProductController extends Controller
     // 更新処理
     $notification->update($validated);
     // 更新成功後、詳細ページにリダイレクト
-    return redirect()->route('admin.product.notification.detail', $id);
+    return redirect()->route('admin.product.notification.index', $id);
   }
 
   public function destroyNotification(Request $request)
@@ -152,8 +152,6 @@ class ProductController extends Controller
     $existingFavorite = Favorite::where('product_id', $id)
       ->where('user_id', $user_id)
       ->exists(); // ✅ true/false を返す
-
-    // デバッグ用
 
     return view('productinfo', compact('products', 'existingFavorite'));
   }
