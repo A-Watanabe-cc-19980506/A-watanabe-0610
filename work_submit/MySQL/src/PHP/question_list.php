@@ -73,7 +73,6 @@
             $displayedIndex--; //ナンバーの降順用ディクリメント
         }
     } catch (PDOException $e) {
-        // print('エラー:' . $e->getMessage());
         exit();
     }
 

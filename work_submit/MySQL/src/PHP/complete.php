@@ -51,16 +51,13 @@ if ($token != "" && $token == $session_token) {
         //SQLを実行
         $stmt->execute();
 
-        // echo "レコードが作成されました";
     } catch (PDOException $e) {
-        // print('エラー:' . $e->getMessage());
         exit();
     }
 
     //データベース接続を切る
     $dbh = null;
 } else {
-    // echo "ERROR:不正な登録処理です";
 }
 
 ?>

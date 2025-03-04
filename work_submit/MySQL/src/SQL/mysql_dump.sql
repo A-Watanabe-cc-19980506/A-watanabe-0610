@@ -1,10 +1,7 @@
 -- テーブルダンプsql文を記載 --
 
--- データベースを作成
-CREATE DATABASE contact;
-
 -- データベースの使用を宣言
-USE contact; 
+USE database;
 
 -- テーブルを作成
 CREATE TABLE contact_info (
