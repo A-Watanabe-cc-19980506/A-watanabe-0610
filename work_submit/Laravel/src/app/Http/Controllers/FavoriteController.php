@@ -25,7 +25,10 @@ class FavoriteController extends Controller
             $favorite->user_id = $user_id;
             $favorite->save();
         }
-        return redirect()->route('productinfo', ['id' => $product_id]); // 修正
+        return response()->json([
+            'liked' => $post->likes()->where('user_id',$user->id)->exists(),
+
+        ]);
     }
 
 

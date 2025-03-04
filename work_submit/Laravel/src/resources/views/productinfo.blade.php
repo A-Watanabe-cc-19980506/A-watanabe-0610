@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <link href="/css/style.css" rel="stylesheet">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>No Name</title>
 </head>
 
@@ -49,33 +51,27 @@
             <h2>{{ $products->name }}</h2>
 
             @auth
-            @if($existingFavorite)
-            <form action="{{ route('favorite.destroy', ['id' => $products->id]) }}" method="POST">
+            @php
+            $isFavorite = $existingFavorite ? true : false;
+            $route = $isFavorite ? route('favorite.destroy', ['id' => $products->id]) : route('favorite.store', ['id' => $products->id]);
+            $method = $isFavorite ? 'DELETE' : 'POST';
+            $color = $isFavorite ? 'red' : 'gray';
+            @endphp
+
+            <form action="{{ $route }}" method="POST">
                 @csrf
-                @method('DELETE') <!-- DELETE メソッドを指定 -->
+                @if($isFavorite)
+                @method('DELETE')
+                @endif
                 <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" required>
                 <input type="hidden" name="product_id" value="{{ $products->id }}" required>
 
-                <button type="submit" style="background: transparent; border: none; font-size:25px; color:red;">
+                <button type="submit" style="background: transparent; border: none; font-size:25px; color:{{ $color }};">
                     <i class="bi bi-heart"></i>
                 </button>
-
-
-            </form>
-            @else
-
-            <form action="{{ route('favorite.store', ['id' => $products->id]) }}" method="POST">
-                @csrf
-                <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" required>
-                <input type="hidden" name="product_id" value="{{ $products->id }}" required>
-                <!-- まだお気に入り登録されていない場合 -->
-                <button type="submit" style="background: transparent; border: none; font-size:25px; color:gray;">
-                    <i class="bi bi-heart"></i>
-                </button>
-
             </form>
             @endauth
-            @endif
+
 
             <p class="product_info_price">¥{{ number_format($products->price) }}<span class="tax">(税込)</span></p>
             <div class="attention">
@@ -90,6 +86,34 @@
             </div>
         </div>
     </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#likeButton').on('click', function(e) {
+                e.preventDefault();
+
+                const button = $(this);
+                const likeUnlikeElement = $('#likeUnlike');
+                $.ajax({
+                    url: "{{ route('route('productinfo', ['id' => $product_id]) }}"
+                    method: 'POST'
+                    data: {},
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name=csrf-token]').attr('content')
+                    },
+                    success: function(data) {
+                        if (data.liked) {
+                            button.removeClass('あとでかいて').addClass('btn-danger');
+                            button.html('あとでかいて')
+                        } else {
+                            button.removeClass('あとでかいて').addClass('btn-danger');
+                            button.html('あとでかいて')
+                        }
+                    }
+                })
+            })
+        })
+    </script>
 
 </body>
 
