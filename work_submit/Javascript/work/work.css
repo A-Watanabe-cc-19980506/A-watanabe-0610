@@ -119,7 +119,7 @@ body{
     filter: opacity(80%);
     width: 100%;
     height: 38vw;
-    background-image: url(img/main.jpg);
+    background-image: url(../img/main.jpg);
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
@@ -312,7 +312,7 @@ body{
 }
 @media screen and (max-width: 400px){
     .orangetext{
-        background-image: url(img/orange.jpg);
+        background-image: url(../img/orange.jpg);
         width: 100%;
         background-size: cover;
     }
@@ -363,7 +363,7 @@ body{
 }
 @media screen and (max-width: 400px){
     .grapetext{
-        background-image: url(img/grape.jpg);
+        background-image: url(../img/grape.jpg);
         width: 100%;
         background-size: cover;
     }
@@ -378,7 +378,7 @@ body{
 }
 @media screen and (max-width: 400px){
     .strawberrytext{
-        background-image: url(img/strawberry.jpg);
+        background-image: url(../img/strawberry.jpg);
         width: 100%;
         background-size: cover;
     }

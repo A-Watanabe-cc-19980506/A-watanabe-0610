@@ -1,13 +1,15 @@
 const scroll = window.scrollY;
 const windowHeight = window.innerHeight;
-const active = document.querySelectorAll('.opacity');
+const height = document.getElementsByClassName('opacity')[0];
+const height2 = document.getElementsByClassName('opacity')[1];
+const height3 = document.getElementsByClassName('opacity')[2];
+const heightop = height.offsetTop;
 window.addEventListener('scroll', function(){
-    active.forEach(function(element) {
-        const content1text = element.offsetTop;
-        if(scrollY + windowHeight > content1text){
-            element.classList.add('opacity1');
-        }
-    });
+    if(scrollY + windowHeight > heightop){
+        height.classList.add('opacity1');
+        height2.classList.add('opacity1');
+        height3.classList.add('opacity1');
+    };
 });
 const btn1 = document.getElementById("button_1");
 const orange = document.getElementsByClassName("orange_i")[0];
