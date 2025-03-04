@@ -1,0 +1,143 @@
+/*フォントの指定*/
+body{
+    font-family: serif;
+}
+
+/*ヘッダーの中のデザイン*/
+#header {
+    width: 100%px;
+    height: 82px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 7px;
+    z-index: 999;
+    background-color: aliceblue;
+}
+
+.header_inner{
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /*要素を横並びにする*/
+    height: inherit; /*親の高さを継承*/
+}
+
+/*箇条書きの・をなくす*/
+li{
+    list-style: none;
+}
+
+/*メニューを横並びにする*/
+.menu{
+    display: flex;
+}
+
+/*ナビメニューのデザイン*/
+.menu ul{
+    top: 193%;
+    right: 0%;
+    color: black;
+    width: 100%;
+}
+.menu li{
+    width: 120px;
+    text-align: center;
+    
+}
+
+.menu li a{
+    text-decoration: none;
+    color: black;
+    font-size: 1.1vw;
+}
+
+
+/*会社名の位置調整*/
+.company_name{
+    font-size: 1.5vw;
+    display: grid;
+    place-items: center;
+}
+
+
+/*写真、「果物のある生活を」の処理*/
+.header_img{
+    position:relative;
+    filter: opacity(80%);
+    width:100%;
+    height:38vw;
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat : no-repeat;
+    z-index: -10;
+}
+
+.header_txt_parent{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: 1;
+}
+
+#header_txt{
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+}
+
+#header_txt{
+    animation: fadeIn 2s ease-in;
+    animation-fill-mode: forwards;
+}
+@keyframes fadeIn{
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+/*コラムのセクション*/
+
+/*全体の枠*/
+#explanation{
+    position: relative;
+    margin: 0 auto;
+    width: 85%;
+    background-color: gray;
+
+}
+
+#three_column{
+    
+}
+
+/*健康*/
+#health{
+    width: 25vw;
+    background-color: white;
+    border: solid 3px lightgray;
+    outline: 3px;
+
+
+}
+
+#explanation_title{
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center; 
+}
+
+.bold {
+    font-weight: bold;
+}
+
+
+
+
+
+
