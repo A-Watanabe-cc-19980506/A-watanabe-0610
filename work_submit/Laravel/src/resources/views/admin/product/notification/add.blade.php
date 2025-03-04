@@ -21,7 +21,9 @@
       </ul>
       <label class="input_label" for="price">お知らせ内容</label>
       <br>
-      <input class="text_input_w100" type="text" name="text" value="{{ old('text') }}" maxlength="255" required>
+      <textarea class="text_input_w100" type="text" name="text"  maxlength="255" required></textarea>
+        <input type="hidden" value="{{ old('text') }}">
+      
       <br>
       <ul>
         @error('text')
