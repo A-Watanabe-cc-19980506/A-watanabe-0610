@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <link href="/css/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>No Name</title>
 </head>
@@ -51,25 +52,10 @@
             <h2>{{ $products->name }}</h2>
 
             @auth
-            @php
-            $isFavorite = $existingFavorite ? true : false;
-            $route = $isFavorite ? route('favorite.destroy', ['id' => $products->id]) : route('favorite.store', ['id' => $products->id]);
-            $method = $isFavorite ? 'DELETE' : 'POST';
-            $color = $isFavorite ? 'red' : 'gray';
-            @endphp
+            <button id="likeButton" style="background: transparent; border: none; font-size:25px;">
+                <i class="bi bi-heart {{ !($existingFavorite ?? false) ? 'text-secondary' : 'text-danger' }}"></i>
+            </button>
 
-            <form action="{{ $route }}" method="POST">
-                @csrf
-                @if($isFavorite)
-                @method('DELETE')
-                @endif
-                <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" required>
-                <input type="hidden" name="product_id" value="{{ $products->id }}" required>
-
-                <button type="submit" style="background: transparent; border: none; font-size:25px; color:{{ $color }};">
-                    <i class="bi bi-heart"></i>
-                </button>
-            </form>
             @endauth
 
 
@@ -91,29 +77,29 @@
         $(document).ready(function() {
             $('#likeButton').on('click', function(e) {
                 e.preventDefault();
+                const heart = $(this).find('i');
 
-                const button = $(this);
-                const likeUnlikeElement = $('#likeUnlike');
                 $.ajax({
-                    url: "{{ route('route('productinfo', ['id' => $product_id]) }}"
-                    method: 'POST'
-                    data: {},
+                    url: "{{ route('favorite.toggle', ['id' => $product_id]) }}",
+                    method: 'POST',
+                    data: {
+                        product_id: "{{ $product_id }}"
+                    },
                     headers: {
-                        'X-CSRF-TOKEN': $('meta[name=csrf-token]').attr('content')
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(data) {
-                        if (data.liked) {
-                            button.removeClass('あとでかいて').addClass('btn-danger');
-                            button.html('あとでかいて')
+                        if (data.existingFavorite) {
+                            heart.removeClass('text-secondary').addClass('text-danger');
                         } else {
-                            button.removeClass('あとでかいて').addClass('btn-danger');
-                            button.html('あとでかいて')
+                            heart.removeClass('text-danger').addClass('text-secondary');
                         }
-                    }
-                })
-            })
-        })
+                    },
+                });
+            });
+        });
     </script>
+
 
 </body>
 

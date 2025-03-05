@@ -27,11 +27,10 @@ class ProductController extends Controller
       'category_id' => 'required|exists:categories,id',
       'name' => 'required|string|max:255',
       'price' => 'required|numeric',
-      'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // 画像のバリデーション
+      'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
     ]);
 
-    // 商品画像の保存処理
-    $imagePath = $request->file('image_path')->store('public/images'); // 必ず画像がある前提で保存
+    $imagePath = $request->file('image_path')->store('public/images');
     $product = Product::create([
       'category_id' => $request->category_id,
       'name' => $request->name,
@@ -145,15 +144,13 @@ class ProductController extends Controller
 
   public function ProductInfo($id)
   {
-    $user_id = Auth::id(); // ✅ user() ではなく id() を使う
-    $products = Product::findOrFail($id); // ✅ データがなければエラーにする
-
-    // 既にお気に入りに登録されているか確認
+    $user_id = Auth::id();
+    $products = Product::findOrFail($id);
     $existingFavorite = Favorite::where('product_id', $id)
       ->where('user_id', $user_id)
-      ->exists(); // ✅ true/false を返す
+      ->exists();
 
-    return view('productinfo', compact('products', 'existingFavorite'));
+    return view('productinfo', compact('products', 'existingFavorite'))->with('product_id', $id);
   }
 
   public function fashion()

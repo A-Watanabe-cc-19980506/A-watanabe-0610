@@ -10,42 +10,28 @@ use Illuminate\Http\Request;
 
 class FavoriteController extends Controller
 {
-    public function store(Request $request)
+    public function toggle(Request $request)
     {
-        $user_id = $request->input('user_id');
+        $user_id = Auth::id(); 
         $product_id = $request->input('product_id');
 
         $existingFavorite = Favorite::where('product_id', $product_id)
             ->where('user_id', $user_id)
             ->first();
 
-        if (!$existingFavorite) {
-            $favorite = new Favorite();
-            $favorite->product_id = $product_id;
-            $favorite->user_id = $user_id;
-            $favorite->save();
-        }
+            if (!$existingFavorite) {
+                $favorite = new Favorite();
+                $favorite->product_id = $product_id;
+                $favorite->user_id = $user_id;
+                $favorite->save();
+            } else {
+                // すでにお気に入りに追加されている場合、削除する場合の処理
+                $existingFavorite->delete();
+            }
         return response()->json([
-            'liked' => $post->likes()->where('user_id',$user->id)->exists(),
+            'existingFavorite' => !$existingFavorite,  // お気に入りの状態を返す
+            'product_id' => $product_id
+        ]);      
 
-        ]);
-    }
-
-
-    public function destroy(Request $request)
-    {
-        // 認証済みユーザーを取得
-        $user_id = $request->input('user_id');
-        $product_id = $request->input('product_id');
-
-        // お気に入りを削除
-        $existingFavorite = Favorite::where('product_id', $product_id)
-            ->where('user_id', $user_id)
-            ->first();
-
-        $existingFavorite->delete();
-
-        // 削除後、商品詳細ページにリダイレクト
-        return redirect()->route('productinfo', ['id' => $product_id]);
     }
 }
