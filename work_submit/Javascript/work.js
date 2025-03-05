@@ -46,3 +46,13 @@ buttons.forEach((button) =>{
   });
 });
 
+//ハンバーガーメニューで、メニュー名がクリックされたらチェックを外す
+const drawerLinks = document.getElementsByClassName("drawer-link");
+const drawerLinksArray = Array.from(drawerLinks);
+drawerLinksArray.forEach((drawerLink) => {
+  drawerLink.addEventListener("click", () =>{
+    const checkbox = document.getElementById("nav-input");
+    checkbox.checked = false;
+  });
+});
+
