@@ -11,6 +11,7 @@ use App\Http\Requests\RegistProductRequest;
 use App\Http\Requests\RegistNotificationRequest;
 use App\Models\Product;
 use App\Models\Favorite;
+use Carbon\Carbon;
 
 
 class ProductController extends Controller
@@ -173,7 +174,8 @@ class ProductController extends Controller
 
   public function information()
   {
+    $notifications = Notification::all();
 
-    return view('information');
+    return view('information',compact('notifications'));
   }
 }
