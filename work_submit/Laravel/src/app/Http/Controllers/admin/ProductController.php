@@ -178,4 +178,12 @@ class ProductController extends Controller
 
     return view('information',compact('notifications'));
   }
+
+  public function informationDetail($id)
+  {
+    $notifications = Notification::findOrFail($id);
+
+
+    return view('information_detail',compact('id', 'notifications'));
+  }
 }
