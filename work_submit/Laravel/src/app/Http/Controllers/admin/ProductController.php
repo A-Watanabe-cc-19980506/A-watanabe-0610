@@ -174,7 +174,8 @@ class ProductController extends Controller
 
   public function information()
   {
-    $notifications = Notification::all();
+    $notifications = Notification::where('start_at', '<', Carbon::today())
+    ->get();
 
     return view('information',compact('notifications'));
   }
