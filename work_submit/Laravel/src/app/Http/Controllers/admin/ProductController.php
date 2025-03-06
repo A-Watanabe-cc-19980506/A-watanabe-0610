@@ -175,9 +175,9 @@ class ProductController extends Controller
   public function information()
   {
     $notifications = Notification::where('start_at', '<', Carbon::today())
-    ->get();
+      ->get();
 
-    return view('information',compact('notifications'));
+    return view('information', compact('notifications'));
   }
 
   public function informationDetail($id)
@@ -185,6 +185,6 @@ class ProductController extends Controller
     $notifications = Notification::findOrFail($id);
 
 
-    return view('information_detail',compact('id', 'notifications'));
+    return view('information_detail', compact('id', 'notifications'));
   }
 }

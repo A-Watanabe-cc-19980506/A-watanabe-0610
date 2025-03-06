@@ -13,7 +13,7 @@
     <h1>お知らせ一覧</h1>
 
     @foreach ($notifications as $notification)
-    <p>{{ $notification->start_at->format('Y/m/d') }}  <a href="{{ route('information_detail',['id' => $notification->id]) }}">{{$notification->title}}</a></p>
+    <p>{{ $notification->start_at->format('Y/m/d') }} <a href="{{ route('information_detail',['id' => $notification->id]) }}">{{$notification->title}}</a></p>
     @endforeach
 
     <a href="index">トップへ戻る</a>
