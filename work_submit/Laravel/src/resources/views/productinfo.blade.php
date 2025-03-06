@@ -15,7 +15,9 @@
 <body>
     <header>
         <div class="header_list_info">
-            <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
+            <a href="{{ route('index') }}">
+                <img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo">
+            </a>
             <ul class="header_url_ul">
                 <li class="header_url_li"><a href="/information" class="li_link">お知らせ</a></li>
 
