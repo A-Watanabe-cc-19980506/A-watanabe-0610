@@ -11,8 +11,6 @@ html {
   display: flex;
   justify-content: space-between;
   background-color: aliceblue;
-  /* background-color: #e6e6fa; */
-  /* background-color: #dbedff; */
 }
 
 .logo_div {
@@ -51,27 +49,21 @@ html {
   font-size: 1.1vw;
 }
 
-/* ハンバーガー ここから */
-
 #nav-drawer {
   position: fixed;
 }
 
-/*チェックボックス等は非表示に*/
 .nav-unshown {
   display: none;
 }
 
-/*アイコンのスペース*/
 #nav-open {
   display: inline-block;
   width: 30px;
   height: 22px;
   vertical-align: middle;
-  /* background-color: #555; */
 }
 
-/*ハンバーガーの形をCSSで表現*/
 #nav-open span,
 #nav-open span:before,
 #nav-open span:after {
@@ -91,7 +83,6 @@ html {
   bottom: -16px;
 }
 
-/*閉じる用の薄黒箇所*/
 #nav-close {
   display: none;
   position: fixed;
@@ -105,7 +96,6 @@ html {
   transition: 0.3s ease-in-out;
 }
 
-/*メニューの中身*/
 #nav-content {
   overflow: auto;
   position: fixed;
@@ -116,13 +106,11 @@ html {
   height: 10%;
   background: #fff;
   transition: 0.3s ease-in-out;
-  /* -webkit-transform: translateX(-105%); */
   transform: translateX(-105%);
   display: flex;
   justify-content: center;
 }
 
-/*チェックがついたら表示させる*/
 #nav-input:checked ~ #nav-close {
   display: block;
   opacity: 0.5;
@@ -137,8 +125,6 @@ html {
 .transform_left {
   transform: translateX(500px);
 }
-
-/* ハンバーガー ここまで */
 
 .top_area {
   filter: opacity(80%);
