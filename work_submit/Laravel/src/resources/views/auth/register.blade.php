@@ -56,7 +56,7 @@
                 @enderror
                 <div class="form-group">
                     <label for="password">パスワード</label>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password" name="password" minlength="7" maxlength="30" required>
                 </div>
                 @error('password')
                 <p class="error">{{ $message }}</p>
