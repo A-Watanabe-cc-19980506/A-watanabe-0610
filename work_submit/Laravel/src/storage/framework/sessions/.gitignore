@@ -1,3 +1,6 @@
+!.gitignore
+!*.php
+!*.css
 compiled.php
 config.php
 down
@@ -7,4 +10,6 @@ routes.php
 routes.scanned.php
 schedule-*
 services.json
-storage/framework/session/
+!*storage/framework/session/
+
+
