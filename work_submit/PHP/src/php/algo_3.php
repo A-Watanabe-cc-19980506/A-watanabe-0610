@@ -112,7 +112,7 @@ $info = [
 foreach ($info as $key => $value){
   $total=0;
   $fail=0;
-  echo $value['name'].'さんの試験結果は以下になります 。</br>';
+  echo $value['name'].'さんの試験結果は以下になります。</br>';
   foreach ( $value['point'] as $subject => $score){
     if ( $score >= 80 ){
       $result = '優';
