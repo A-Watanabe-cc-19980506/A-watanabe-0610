@@ -18,14 +18,14 @@
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kana">セイ</label>
-                        <input type="text" name="last_name_kana" value="{{ session('form_data.last_name_kana', old('last_name_kana', '')) }}" maxlength="30" required>
+                        <input type="text" name="last_name_kana" value="{{ old('last_name_kana') }}" maxlength="30" required>
                         @error('last_name_kana')
                         <p class="error_fullname">{{ $message }}</p>
                         @enderror
                     </div>
                     <div class="name-field">
                         <label for="first_name_kana">メイ</label>
-                        <input type="text" id="first_name_kana" name="first_name_kana" value="{{ session('form_data.first_name_kana', old('last_name_kana', '')) }}" maxlength="30" required>
+                        <input type="text" id="first_name_kana" name="first_name_kana" value="{{ old('first_name_kana') }}" maxlength="30" required>
                         @error('first_name_kana')
                         <p class="error_fullname">{{ $message }}</p>
                         @enderror
@@ -34,14 +34,14 @@
                 <div class="form-group name-group">
                     <div class="name-field">
                         <label for="last_name_kanji">姓</label>
-                        <input type="text" id="last_name_kanji" name="last_name_kanji" value="{{ session('form_data.last_name_kanji', old('last_name_kanji', '')) }}" maxlength="30" required>
+                        <input type="text" id="last_name_kanji" name="last_name_kanji" value="{{ old('last_name_kanji') }}" maxlength="30" required>
                         @error('last_name_kanji')
                     <p class="error_fullname">{{ $message }}</p>
                     @enderror
                     </div>
                     <div class="name-field">
                         <label for="first_name_kanji">名</label>
-                        <input type="text" id="first_name" name="first_name_kanji" value="{{ session('form_data.first_name_kanji', old('first_name_kanji', '')) }}" maxlength="30" required>
+                        <input type="text" id="first_name" name="first_name_kanji" value="{{ old('first_name_kanji') }}" maxlength="30" required>
                         @error('first_name_kanji')
                     <p class="error_fullname">{{ $message }}</p>
                     @enderror
@@ -49,7 +49,7 @@
                 </div>
                 <div class="form-group">
                     <label for="email">メールアドレス</label>
-                    <input type="email" id="email" name="email" value="{{ session('form_data.email', old('email', '')) }}" required>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required>
                 </div>
                 @error('email')
                 <p class="error">{{ $message }}</p>
