@@ -1,18 +1,21 @@
-/* 共通 */
+/*------------- 
+   共通 
+---------------*/
 * {
     font-family: serif;
     text-decoration: none;
-    color: black;
 }
 
-/* 実装① */
-header {
+/*------------- 
+   実装① 
+---------------*/
+#header {
     position: fixed;
-    background-color: aliceblue;
     width: 100%;
     height: 10%;
     top: 0;
     z-index: 10000;
+    background-color: aliceblue;
     display: flex;
     justify-content: space-between;
 }
@@ -26,13 +29,13 @@ h1 {
 
 .inner_global_nav {
     margin: 10px 20px 0 0;
-
 }
 
 .link_collection {
     display: flex;
     align-items: center;
     list-style: none;
+    padding: 0;
 }
 
 .global_link {
@@ -41,15 +44,12 @@ h1 {
 
 .global_anchor {
     font-size: 1.1vw;
+    color: black;
 }
 
-/* 実装② */
-
-@media screen and (max-width:1024px) {
-    .top_main {
-        background-size: 100%;
-    }
-}
+/*------------- 
+   実装② 
+---------------*/
 
 .top_main {
     filter: opacity(80%);
@@ -59,6 +59,12 @@ h1 {
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
+}
+
+@media screen and (max-width:1024px) {
+    .top_main {
+        background-size: 100%;
+    }
 }
 
 .text_box {
@@ -72,8 +78,9 @@ h1 {
     color: white;
     font-weight: bold;
     font-size: 6vw;
-    animation: slideshow 3s 1s 1;
+    animation: slideshow 2s 1;
 }
+
 
 @keyframes slideshow {
     from {
@@ -85,145 +92,598 @@ h1 {
     }
 }
 
-/* 実装③ */
+/*------------- 
+   実装③ 
+---------------*/
 
-.sub_title{
-    height:1px;
-    padding-top:40px;
-    margin-top:-20px;
-    padding-bottom:35px;
-    text-align:center
+.sub_title {
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
 }
 
-.content_1{
-    width:85%;
-    margin:50px auto;
-    display:flex;
+.content_1 {
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
     justify-content: space-between;
 }
 
 @media screen and (max-width:1024px) {
-    .content_1{
-        display:block;
+    .content_1 {
+        display: block;
     }
 }
 
-.content_border{
-    width:33%;
+.content_border {
+    width: 33%;
     border-radius: 8%;
     margin-top: 50px;
-    border:3px solid silver;
+    border: solid 3px silver;
 }
 
 @media screen and (max-width:1024px) {
-    .content_border{
-        width:100%;
+    .content_border {
+        width: 100%;
     }
 }
 
-    /* (健康) */
+/* (健康) */
 
-.animation_health{
-    width:100px;
+.animation_health {
+    width: 100px;
     height: 100px;
     border-radius: 50%;
     text-align: center;
     background-color: #ff7f50;
     line-height: 100px;
-    margin:auto;
-    animation: health_slideshow  1s 1;
+    margin: auto;
+    animation: health_slideshow 1s 1;
 }
 
 @keyframes health_slideshow {
-    from{
+    from {
         opacity: 0;
     }
 
-    to{
+    to {
         opacity: 1;
     }
 }
 
-.text_health{
+.text_health {
     text-align: center;
 }
 
-.explain_health{
-    width:85%;
-    margin:auto;
+.explain_area {
+    width: 85%;
+    margin: auto;
 }
 
-.text1{
+.text1 {
     text-align: center;
 }
 
-.content_text_health{
-    opacity:0;
-    text-align: center;
+.content_text_health {
+    opacity: 0;
+    overflow-wrap: normal;
 }
 
-.content_text_health_after{
-    text-align: center;
-    animation: hero 3s 1;
+.content_text_health_after {
+    animation: hero1 3s 1 forwards;
 }
 
-@keyframes hero{
-    from{
+@keyframes hero1 {
+    from {
         opacity: 0;
     }
 
-    to{
+    to {
         opacity: 1;
     }
 }
 
 /* 美容 */
 
-.animation_beauty{
-    width:100px;
+.content_border:nth-child(2) {
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
+
+.animation_beauty {
+    width: 100px;
     height: 100px;
     border-radius: 50%;
     text-align: center;
     background-color: #e0c0c0;
     line-height: 100px;
-    margin:auto;
-    animation: beauty_slideshow  2s 1;
+    margin: auto;
+    animation: beauty_slideshow 2s 1;
 }
 
 @keyframes beauty_slideshow {
-    from{
+    from {
         opacity: 0;
     }
 
-    to{
+    to {
         opacity: 1;
     }
 }
 
-.text_beauty{
+.text_beauty {
     text-align: center;
 }
 
-.text2{
+.text2 {
     text-align: center;
 }
 
-.content_text_beauty{
-    opacity:0;
-    text-align: center;
+.content_text_beauty {
+    opacity: 0;
 }
 
-.content_text_health_after{
-    text-align: center;
-    animation: hero 3s 1;
+.content_text_beauty_after {
+    animation: hero2 3s 1 forwards;
 }
 
-@keyframes hero{
-    from{
+@keyframes hero2 {
+    from {
         opacity: 0;
     }
 
-    to{
+    to {
         opacity: 1;
+    }
+}
+
+/* 贈品 */
+
+.animation_gift {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    text-align: center;
+    background-color: #D5EAD8;
+    line-height: 100px;
+    margin: auto;
+    animation: gift_slideshow 3s 1;
+}
+
+@keyframes gift_slideshow {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.text_gift {
+    text-align: center;
+}
+
+.text3 {
+    text-align: center;
+}
+
+.content_text_gift {
+    opacity: 0;
+}
+
+.content_text_gift_after {
+    animation: hero3 3s 1 forwards;
+}
+
+@keyframes hero3 {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/*------------- 
+   実装④
+---------------*/
+
+/* 共通 */
+.gallery {
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+
+.slider_div {
+    width: 100%;
+    position: absolute;
+    display: flex;
+}
+
+.photo_div {
+    width: 50%;
+    height: 75vh;
+}
+
+.photo {
+    object-fit: cover;
+    width: 100%;
+    height: 75vh;
+}
+
+.slider_content {
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.content_title {
+    color: white;
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+
+.content_subtitle {
+    color: white;
+    font-size: 1.6vw;
+    margin: 0;
+
+}
+
+.content_ul {
+    list-style: none;
+    padding: 0;
+}
+
+.slider_text {
+    color: white;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+
+}
+
+.slider_div_hide {
+    display: none;
+}
+
+/* オレンジ */
+.slider_content_1 {
+    background-color: orange;
+}
+
+/* ブドウ */
+.slider_content_2 {
+    background-color: #ba55d3;
+}
+
+/* いちご */
+.slider_content_3 {
+    background-color: #dc143c;
+}
+
+/*------------- 
+   実装⑤
+---------------*/
+
+/* 共通 */
+.select_area {
+    display: flex;
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    justify-content: center;
+}
+
+.button_cover {
+    width: 90px;
+}
+
+.select_button {
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    margin: auto;
+
+}
+
+.select_button:hover {
+    position: relative;
+    top: -10px;
+    width: 40px;
+    height: 40px;
+}
+
+/* オレンジ */
+.select_1 {
+    background-color: orange;
+}
+
+/* ブドウ */
+.select_2 {
+    background-color: #ba55d3;
+}
+
+.select_3 {
+    background-color: #dc143c;
+}
+
+/*------------- 
+   実装⑥
+---------------*/
+
+/* 共通 */
+.inquiry {
+    width: 100%;
+    margin: auto;
+}
+
+#main_form {
+    margin: auto;
+    width: 90%;
+}
+
+.form_low {
+    display: flex;
+    height: 80px;
+}
+
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.form_content {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+/* 名前 */
+.form_input {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+    box-sizing: border-box;
+}
+
+.form_text {
+    font-size: 8px;
+}
+
+/* 年齢 */
+.form_select {
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+
+/* 性別 */
+.form_radio {
+    box-sizing: border-box;
+}
+
+/* お問い合わせ内容 */
+.form_textarea {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: 1px solid silver;
+    box-sizing: border-box;
+}
+
+.form_low:last-child {
+    border-bottom: 1px solid silver;
+}
+
+/* 送信ボタン */
+.confirm_text {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button {
+    border: 1px solid silver;
+    margin: auto;
+}
+
+.footer_text {
+    text-align: center;
+    line-height: 25px;
+}
+
+footer {
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+/*------------- 
+   実装⑧
+---------------*/
+
+@media screen and (max-width:400px) {
+    #header {
+        display: none;
+    }
+}
+
+@media screen and (max-width:400px) {
+    .animation_text {
+        font-size: 5.5vw;
+    }
+}
+
+/* 非アクティブ */
+#hum {
+    width: 30px;
+    height: 22px;
+    position: fixed;
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+@media screen and (max-width:400px) {
+    #hum {
+        z-index: 10002;
+    }
+}
+
+#hum span {
+    width: 25px;
+    height: 3px;
+    border-radius: 3px;
+    display: block;
+    position: absolute;
+    background-color: #555;
+    transition: .2s;
+}
+
+#hum span:first-child {
+    top: 0;
+}
+
+#hum span:nth-child(2) {
+    top: 8px;
+}
+
+#hum span:last-child {
+    top: 16px;
+}
+
+#nav-content {
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background-color: #fff;
+    transition: .3s ease-in-out;
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+}
+
+/* アクティブ */
+
+.active #nav-content {
+    transform: translateX(0);
+    z-index: 10003;
+}
+
+@media screen and (max-width:400px) {
+    .global_anchor {
+        font-size: 3vw;
+    }
+
+}
+
+.active #mask {
+    display: block;
+    position: fixed;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    background-color: black;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.5;
+}
+
+/*------------- 
+   実装⑨
+---------------*/
+
+@media screen and (max-width:1024px) {
+    .content_border:nth-child(2) {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+}
+
+/*------------- 
+   実装⑩
+---------------*/
+
+/* 共通 */
+@media screen and (max-width:400px) {
+    .photo_div {
+        display: none;
+    }
+}
+
+@media screen and (max-width:400px) {
+    .slider_content {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+}
+
+@media screen and (max-width:400px) {
+    .content_title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
+
+@media screen and (max-width:400px) {
+    .content_subtitle {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
+
+@media screen and (max-width:400px) {
+    .slider_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+}
+
+/* オレンジ */
+
+@media screen and (max-width:400px) {
+    .slider_content_1 {
+        background-image: url(/curriculum/code-strategy-work/work_submit/Javascript/img/orange.jpg);
+    }
+}
+
+/* ブドウ */
+
+@media screen and (max-width:400px) {
+    .slider_content_2 {
+        background-image: url(/curriculum/code-strategy-work/work_submit/Javascript/img/grape.jpg);
+    }
+}
+
+/* イチゴ */
+
+@media screen and (max-width:400px) {
+    .slider_content_3 {
+        background-image: url(/curriculum/code-strategy-work/work_submit/Javascript/img/strawberry.jpg);
     }
 }
