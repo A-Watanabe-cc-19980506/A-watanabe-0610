@@ -5,7 +5,7 @@ body{
 
 /*ヘッダーの中のデザイン*/
 #header {
-    width: 100%px;
+    width: 100%;
     height: 82px;
     position: fixed;
     top: 0;
@@ -56,13 +56,13 @@ li{
 /*会社名の位置調整*/
 .company_name{
     font-size: 1.5vw;
-    display: grid;
-    place-items: center;
+    position: relative;
+    left: -20px;
 }
 
 
 /*写真、「果物のある生活を」の処理*/
-.header_img{
+#header_img{
     position:relative;
     filter: opacity(80%);
     width:100%;
@@ -104,40 +104,370 @@ li{
 /*コラムのセクション*/
 
 /*全体の枠*/
-#explanation{
+#columun{
     position: relative;
     margin: 0 auto;
-    width: 85%;
-    background-color: gray;
-
+    width:85%;
 }
 
+/*3つのコラムを横並びにする*/
 #three_column{
-    
+    display: flex;
+    justify-content: center;
 }
 
-/*健康*/
+/*健康のまとまり*/
 #health{
-    width: 25vw;
+    width: 25.4vw;
     background-color: white;
     border: solid 3px lightgray;
     outline: 3px;
-
-
+    border-radius: 8%;
+    margin-right: 50px;
 }
 
 #explanation_title{
     font-size: 24px;
     font-weight: bold;
     text-align: center; 
+    margin-bottom: 96px;
 }
 
-.bold {
+/*健康の丸*/
+#health_topic{
+    background-color: coral;
+    width: 100px;
+    height: 100px;
+    font-size: 24px;
+    line-height: 100px;
+    text-align: center;
     font-weight: bold;
+    border-radius: 100%;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+#health_title{
+    font-weight: bold;
+    font-size: 18.6px;
+    text-align: center;
+    margin-top: 20px;
+}
+#health_explanation{
+    margin: 0 auto;
+    margin-left: 30px;
+    margin-right: 30px;
+    margin-bottom: 30px;
+}
+
+/*美容のまとまり*/
+#beauty{
+    width: 25.4vw;
+    background-color: white;
+    border: solid 3px lightgray;
+    outline: 3px;
+    border-radius: 8%;
+    margin-right: 50px;
+}
+/*美容の丸*/
+#beauty_topic{
+    background-color: rgba(206, 168, 168, 0.608);
+    width: 100px;
+    height: 100px;
+    font-size: 24px;
+    line-height: 100px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 100%;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+#beauty_title{
+    font-weight: bold;
+    font-size: 18.6px;
+    text-align: center;
+    margin-top: 20px;
+}
+#beauty_explanation{
+    margin: 0 auto;
+    margin-left: 30px;
+    margin-right: 30px;
+    margin-bottom: 30px;
+}
+
+/*贈品のまとまり*/
+#present{
+    width: 25.4vw;
+    background-color: white;
+    border: solid 3px lightgray;
+    outline: 3px;
+    border-radius: 8%;
+}
+/*贈品の丸*/
+#present_topic{
+    background-color: rgb(193, 242, 218);
+    width: 100px;
+    height: 100px;
+    font-size: 24px;
+    line-height: 100px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 100%;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+#present_title{
+    font-weight: bold;
+    font-size: 18.6px;
+    text-align: center;
+    margin-top: 20px;
+}
+#present_explanation{
+    margin: 0 auto;
+    margin-left: 30px;
+    margin-right: 30px;
+    margin-bottom: 30px;
+}
+
+/*フルーツを選ぶところ*/
+#selection_title{
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center;
+    margin-top: 75px;
+    margin-bottom: 20px;
+}
+/*オレンジの全体枠*/
+#fruit_orange{
+    position: relative;
+    width: 90%;
+    height: 75vh;
+    background-color: orange;
+    margin: auto;
+
+}
+/*オレンジの写真を枠の中に伸びないように*/
+#img_orange img{
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#orange_explanation{
+    position: absolute;
+    left: 50%;
+    color: white;
+}
+#orange_title{
+    margin: auto;
+    font-size: 2.6vw;
+    margin-top: 20px;
+    margin-left: 38.5%;
+}
+#kounou{
+    font-size: 1.6vw;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+#yoiorange{
+    font-size: 1.6vw;
+    margin-top: 30px;
+    margin-left: 20px;
+}
+.detail{
+    font-size: 1.3vw;
+    margin-left: 20px;
+    margin-top: -10px;
+}
+#orange_text{
+    margin-top: -20px;
+    margin-right: 20px;
+}
+.good_list{
+    margin-top: -14px;
+    margin-left: -20px;
+    margin-right: 20px;
+    font-size: 1.3vw;
+    text-align: left;
+    line-height: 40px;
+}
+/*ぶどうの全体枠*/
+#fruit_grape{
+    position: relative;
+    width: 90%;
+    height: 75vh;
+    background-color: rgb(190, 90, 190);
+    margin: auto;
+
+}
+/*ぶどうの写真を枠の中に伸びないように*/
+#img_grape img{
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#grape_explanation{
+    position: absolute;
+    left: 50%;
+    color: white;
+}
+#grape_title{
+    margin: auto;
+    font-size: 2.6vw;
+    margin-top: 20px;
+    margin-left: 38.5%;
+}
+#kounou{
+    font-size: 1.6vw;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+#yoiorange{
+    font-size: 1.6vw;
+    margin-top: 30px;
+    margin-left: 20px;
+}
+.detail{
+    font-size: 1.3vw;
+    margin-left: 20px;
+    margin-top: -10px;
+}
+#grape_text{
+    margin-top: -20px;
+    margin-right: 20px;
+}
+/*いちごの全体枠*/
+#fruit_strawberry{
+    position: relative;
+    width: 90%;
+    height: 75vh;
+    background-color: red;
+    margin: auto;
+
+}
+/*いちごの写真を枠の中に伸びないように*/
+#img_strawberry img{
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+}
+#strawberry_explanation{
+    position: absolute;
+    left: 50%;
+    color: white;
+}
+#strawberry_title{
+    margin: auto;
+    font-size: 2.6vw;
+    margin-top: 20px;
+    margin-left: 38.5%;
+}
+#kounou{
+    font-size: 1.6vw;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+#yoiorange{
+    font-size: 1.6vw;
+    margin-top: 30px;
+    margin-left: 20px;
+}
+.detail{
+    font-size: 1.3vw;
+    margin-left: 20px;
+    margin-top: -10px;
+}
+#strawberry_text{
+    margin-top: -20px;
+    margin-right: 20px;
 }
 
 
 
 
+/*お問い合わせ*/
+/*お問い合わせタイトル*/
+#contact_title{
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center; 
+}
+/*お問い合わせのフォーム*/
+table{
+    width: 90%;
+    margin: auto;
+    border: 0;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    border-color: silver;
+}
+td{
+    height: 59px;
+    font-family: 'Courier New', Courier, monospace;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    vertical-align: top;
+}
+th{
+    position: relative;
+    width: 30.6%;
+    background-color: rgb(223, 237, 223);
+    text-align: left;
+    vertical-align: top;
+    padding-top: 10px;
+    padding-left: 10px;
 
+}
+select{
+    border-color: silver;
+}
+textarea{
+    resize: none;
+    border-color: silver;
+}
+#yamada{
+    font-size: 8px;
+    margin-top: 3.5px;
+    letter-spacing: -1px;
 
+}
+#name{
+    width: 60vw;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+#age{
+    width: 100%;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+#message{
+    width: 60vw;
+    height: 90%;
+}
+#submit_guide{
+    text-align: center;
+    margin-bottom: 28px;
+}
+.submit_button{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/*フッターです！*/
+#footer{
+    width: 100%;
+    height: 50px;
+    text-align: center;
+}
+hr{
+    height: 1px;
+    width: 100%;
+    background-color: rgba(206, 168, 168, 0.608);
+    border: none;
+}
