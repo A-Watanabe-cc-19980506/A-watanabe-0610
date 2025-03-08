@@ -9,6 +9,7 @@
 </head>
 
 <body>
+    <!-- グローバルナビ -->
     <header id="header">
         <h1>株式会社LWF</h1>
         <nav class="inner_global_nav">
@@ -19,16 +20,14 @@
             </ul>
         </nav>
     </header>
-
+    <!-- ハンバーガーメニュー -->
     <div id="menu">
         <div id="mask"></div>
-
         <div id="hum">
             <span></span>
             <span></span>
             <span></span>
         </div>
-
         <nav id="nav-content">
             <ul class="link_collection">
                 <li class="global_link"><a href="#lwf_link" class="global_anchor">果物のある生活</a></li>
@@ -37,19 +36,18 @@
             </ul>
         </nav>
     </div>
-
-
     <main>
-        <section class="top_main">
+        <!-- トップ画像とテキスト -->
+        <section class="top_photo">
             <div class="text_box">
                 <p class="animation_text">果物のある生活を</p>
             </div>
         </section>
-
-        <section class="middle_main">
+        <!-- 目次1.果物のある生活 -->
+        <section class="top_main">
             <h2 id="lwf_link" class="sub_title">果物のある生活</h2>
             <div class="content_1">
-
+                <!-- 健康 -->
                 <div class="content_border">
                     <div class="animation_health">
                         <h2 class="text_health">健康</h2>
@@ -64,11 +62,10 @@
                                 <p>認知機能を向上させる<strong>プラム</strong>、がんを抑える<strong>柑橘類</strong>、胃腸の不快感を和らげる<strong>キウイ</strong>など挙げればきりがないほどです。
                                 </p>
                             </div>
-
                         </div>
                     </div>
                 </div>
-
+                <!-- 美容 -->
                 <div class="content_border">
                     <div class="animation_beauty">
                         <h2 class="text_beauty">美容</h2>
@@ -85,9 +82,8 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
-
+                <!-- 贈品 -->
                 <div class="content_border">
                     <div class="animation_gift">
                         <h2 class="text_gift">贈品</h2>
@@ -107,14 +103,14 @@
                 </div>
             </div>
         </section>
-
-        <section bottom_main>
+        <!--目次2.果物紹介-->
+        <section class="middle_main">
             <h2 id="introduction_link" class="sub_title">果物紹介</h2>
             <div class="gallery">
+                <!-- オレンジ -->
                 <div class="slider_div">
                     <div class="photo_div">
-                        <img class="photo" src="/curriculum/code-strategy-work/work_submit/Javascript/img/orange.jpg"
-                            alt="オレンジの写真">
+                        <img class="photo" src="../img/orange.jpg" alt="オレンジの写真">
                     </div>
                     <div class="slider_content slider_content_1">
                         <h3 class="content_title">オレンジ</h3>
@@ -132,11 +128,10 @@
                         </ul>
                     </div>
                 </div>
-
-                <div class="slider_div">
+                <!-- ブドウ -->
+                <div class="slider_div slider_div_hide">
                     <div class="photo_div">
-                        <img class="photo" src="/curriculum/code-strategy-work/work_submit/Javascript/img/grape.jpg"
-                            alt="ぶとうの写真">
+                        <img class="photo" src="../img/grape.jpg" alt="ぶとうの写真">
                     </div>
                     <div class="slider_content slider_content_2">
                         <h3 class="content_title">ブドウ</h3>
@@ -154,11 +149,10 @@
                         </ul>
                     </div>
                 </div>
-
-                <div class="slider_div">
+                <!-- イチゴ -->
+                <div class="slider_div slider_div_hide">
                     <div class="photo_div">
-                        <img class="photo"
-                            src="/curriculum/code-strategy-work/work_submit/Javascript/img/strawberry.jpg" alt="いちごの写真">
+                        <img class="photo" src="../img/strawberry.jpg" alt="いちごの写真">
                     </div>
                     <div class="slider_content slider_content_3">
                         <h3 class="content_title">イチゴ</h3>
@@ -177,6 +171,7 @@
                     </div>
                 </div>
             </div>
+            <!-- ギャラリーセレクト -->
             <div class="select_area">
                 <div class="button_cover">
                     <div class="select_button select_1"></div>
@@ -189,78 +184,79 @@
                 </div>
             </div>
         </section>
+        <!--目次3.お問い合わせ内容-->
+        <section class="bottom_main">
+            <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
+            <div class="inquiry">
+                <form id="main_form">
+                    <div class="form_contents">
+                        <!-- お名前 -->
+                        <div class="form_low">
+                            <div class="form_item">
+                                <strong class="form_item_text">お名前</strong>
+                            </div>
+                            <div class="form_content">
+                                <input class="form_input" type="text" name="name">
+                                <p class="form_text">例)山田 太郎</p>
+                            </div>
+                        </div>
+                        <!-- ご年齢 -->
+                        <div class="form_low">
+                            <div class="form_item">
+                                <strong class="form_item_text">ご年齢</strong>
+                            </div>
+                            <div class="form_content">
+                                <select name="age" class="form_select" type="select">
+                                    <option value="1">20歳未満</option>
+                                    <option value="2">20~29歳</option>
+                                    <option value="3">30~39歳</option>
+                                    <option value="4">40~49歳</option>
+                                    <option value="5">50~59歳</option>
+                                    <option value="6">60~69歳</option>
+                                    <option value="7">70歳以上</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- 性別 -->
+                        <div class="form_low">
+                            <div class="form_item">
+                                <strong class="form_item_text">性別</strong>
+                            </div>
+                            <div class="form_content">
+                                <div>
+                                    <input type="radio" class="form_radio" id="radio1" name="gender" value="1">
+                                    <label for="radio1">男性</label>
+                                </div>
+                                <div>
+                                    <input type="radio" class="form_radio" id="radio2" name="gender" value="2">
+                                    <label for="radio2">女性</label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- お問い合わせ内容 -->
+                        <div class="form_low">
+                            <div class="form_item">
+                                <strong class="form_item_text">お問い合わせ内容</strong>
+                            </div>
+                            <div class="form_content">
+                                <textarea name="content" class="form_textarea"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 送信ボタン -->
+                    <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                    <div class="button_div">
+                        <input type="button" class="form_button" value="送信">
+                    </div>
+                </form>
+            </div>
+        </section>
     </main>
-    <aside>
-        <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
-        <div class="inquiry">
-            <form id="main_form">
-                <div class="form_contents">
-
-                    <div class="form_low">
-                        <div class="form_item">
-                            <strong class="form_item_text">お名前</strong>
-                        </div>
-                        <div class="form_content">
-                            <input class="form_input" type="text" name="name">
-                            <p class="form_text">例)山田 太郎</p>
-                        </div>
-                    </div>
-
-                    <div class="form_low">
-                        <div class="form_item">
-                            <strong class="form_item_text">ご年齢</strong>
-                        </div>
-                        <div class="form_content">
-                            <select name="age" class="form_select" type="select">
-                                <option value="1">20歳未満</option>
-                                <option value="2">20~29歳</option>
-                                <option value="3">30~39歳</option>
-                                <option value="4">40~49歳</option>
-                                <option value="5">50~59歳</option>
-                                <option value="6">60~69歳</option>
-                                <option value="7">70歳以上</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form_low">
-                        <div class="form_item">
-                            <strong class="form_item_text">性別</strong>
-                        </div>
-                        <div class="form_content">
-                            <div>
-                                <input type="radio" class="form_radio" id="radio1" name="gender" value="1">
-                                <label for="radio1">男性</label>
-                            </div>
-                            <div>
-                                <input type="radio" class="form_radio" id="radio2" name="gender" value="2">
-                                <label for="radio2">女性</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form_low">
-                        <div class="form_item">
-                            <strong class="form_item_text">お問い合わせ内容</strong>
-                        </div>
-                        <div class="form_content">
-                            <textarea name="content" class="form_textarea"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                <div class="button_div">
-                    <input type="button" class="form_button" value="送信">
-                </div>
-            </form>
-        </div>
-    </aside>
-
+    <!-- コピーライト -->
     <footer>
         <p class="footer_text">2022 &copy;Carecon</p>
     </footer>
-
+    <!-- JSスクリプト -->
     <script src="work.js"></script>
 </body>
 

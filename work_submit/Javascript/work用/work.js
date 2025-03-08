@@ -60,31 +60,31 @@ window.addEventListener('scroll', () => {
 実装⑤
 ------------*/
 
-const All_btn = document.getElementsByClassName('select_button')
-const btn_1 = All_btn[0];
-const btn_2 = All_btn[1];
-const btn_3 = All_btn[2];
-const gallery_list = document.querySelectorAll('.slider_div');
+const allBtn = document.getElementsByClassName('select_button')
+const btn1 = allBtn[0];
+const btn2 = allBtn[1];
+const btn3 = allBtn[2];
+const galleryList = document.querySelectorAll('.slider_div');
 
-btn_1.addEventListener('click', () => {
-    gallery_list[0].classList.add('slider_div_hide');
-    gallery_list[0].classList.toggle('slider_div_hide');
-    gallery_list[1].classList.add('slider_div_hide');
-    gallery_list[2].classList.add('slider_div_hide');
+btn1.addEventListener('click', () => {
+    galleryList[0].classList.add('slider_div_hide');
+    galleryList[0].classList.toggle('slider_div_hide');
+    galleryList[1].classList.add('slider_div_hide');
+    galleryList[2].classList.add('slider_div_hide');
 });
 
-btn_2.addEventListener('click', () => {
-    gallery_list[1].classList.add('slider_div_hide');
-    gallery_list[1].classList.toggle('slider_div_hide');
-    gallery_list[0].classList.add('slider_div_hide');
-    gallery_list[2].classList.add('slider_div_hide');
+btn2.addEventListener('click', () => {
+    galleryList[1].classList.add('slider_div_hide');
+    galleryList[1].classList.toggle('slider_div_hide');
+    galleryList[0].classList.add('slider_div_hide');
+    galleryList[2].classList.add('slider_div_hide');
 });
 
-btn_3.addEventListener('click', () => {
-    gallery_list[2].classList.add('slider_div_hide');
-    gallery_list[2].classList.toggle('slider_div_hide');
-    gallery_list[0].classList.add('slider_div_hide');
-    gallery_list[1].classList.add('slider_div_hide');
+btn3.addEventListener('click', () => {
+    galleryList[2].classList.add('slider_div_hide');
+    galleryList[2].classList.toggle('slider_div_hide');
+    galleryList[0].classList.add('slider_div_hide');
+    galleryList[1].classList.add('slider_div_hide');
 });
 
 /*----------
@@ -92,29 +92,27 @@ btn_3.addEventListener('click', () => {
 ------------*/
 
 const humBtn = document.getElementById('hum');
-const Menu = document.getElementById('menu')
-const Msk = document.getElementById('mask');
-const Collection = document.getElementsByClassName('global_anchor');
-console.log(Collection);
+const menu = document.getElementById('menu')
+const msk = document.getElementById('mask');
+const collection = document.getElementsByClassName('global_anchor');
 
 humBtn.addEventListener('click', () => {
-    Menu.classList.toggle('active');
+    menu.classList.toggle('active');
 });
-
-Msk.addEventListener('click', () => {
-    Menu.classList.toggle('active');
+msk.addEventListener('click', () => {
+    menu.classList.toggle('active');
 })
 
-Collection[3].addEventListener('click', () => {
-    Menu.classList.toggle('active');
+collection[3].addEventListener('click', () => {
+    menu.classList.toggle('active');
 })
 
-Collection[4].addEventListener('click', () => {
-    Menu.classList.toggle('active');
+collection[4].addEventListener('click', () => {
+    menu.classList.toggle('active');
 })
 
-Collection[5].addEventListener('click', () => {
-    Menu.classList.toggle('active');
+collection[5].addEventListener('click', () => {
+    menu.classList.toggle('active');
 })
 
 

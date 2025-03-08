@@ -51,18 +51,18 @@ h1 {
    実装② 
 ---------------*/
 
-.top_main {
+.top_photo {
     filter: opacity(80%);
     width: 100%;
     height: 38vw;
-    background-image: url(/curriculum/code-strategy-work/work_submit/Javascript/img/main.jpg);
+    background-image: url(../img/main.jpg);
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
 }
 
 @media screen and (max-width:1024px) {
-    .top_main {
+    .top_photo {
         background-size: 100%;
     }
 }
@@ -78,7 +78,7 @@ h1 {
     color: white;
     font-weight: bold;
     font-size: 6vw;
-    animation: slideshow 2s 1;
+    animation: slideshow 3s 1;
 }
 
 
@@ -668,7 +668,7 @@ footer {
 
 @media screen and (max-width:400px) {
     .slider_content_1 {
-        background-image: url(/curriculum/code-strategy-work/work_submit/Javascript/img/orange.jpg);
+        background-image: url(../img/orange.jpg);
     }
 }
 
@@ -676,7 +676,7 @@ footer {
 
 @media screen and (max-width:400px) {
     .slider_content_2 {
-        background-image: url(/curriculum/code-strategy-work/work_submit/Javascript/img/grape.jpg);
+        background-image: url(../img/grape.jpg);
     }
 }
 
@@ -684,6 +684,6 @@ footer {
 
 @media screen and (max-width:400px) {
     .slider_content_3 {
-        background-image: url(/curriculum/code-strategy-work/work_submit/Javascript/img/strawberry.jpg);
+        background-image: url(../img/strawberry.jpg);
     }
 }
