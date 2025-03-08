@@ -6,18 +6,20 @@
     exit();
   }
 
-  $name = $_POST['name'];
-  $age = $_POST['age'];
-  $gender = $_POST['gender'];
-  $content = $_POST['content'];
+  $_SESSION['name'] = $_POST['name'];
+  $_SESSION['age'] = $_POST['age'];
+  $_SESSION['gender'] = $_POST['gender'];
+  $_SESSION['content'] = $_POST['content'];
+  $_SESSION['request'] = $_POST['request'];
+  $_SESSION['open'] = isset($_POST['content-open']) ? $_POST['content-open'] : '';
   
   $fields = ['name', 'age', 'gender', 'content'];
     
   foreach ($fields as $field) {
-    if (empty($_POST[$field])) {
-     $_SESSION[$field] = 'この項目は必須です。';
+    if (empty($_SESSION[$field])) {
+     $_SESSION["error_$field"] = 'この項目は必須です。';
     }else{
-      $_SESSION[$field] = '';
+      $_SESSION["error_$field"] = '';
     }
   }
 
@@ -28,7 +30,14 @@
     }
   }
 
- ?>
+  $name = $_SESSION["name"];
+  $age = $_SESSION["age"];
+  $gender = $_SESSION["gender"];
+  $content = $_SESSION["content"];
+  $request = $_SESSION["request"];
+  $open = $_SESSION["open"];
+
+?>
 <html>
   <head>
     <title>株式会社LWF</title>
@@ -38,11 +47,11 @@
   </head>
   <body>
 
-    <form method="post" action="complete.php" class="conform-area">
+    <form method="post" action="complete.php" class="confirm-area">
       <div class="form-area">
         <label for="name" class="form-name">お名前</label>
         <div class="input-area">
-          <div class="conform-name">
+          <div class="confirm-name">
             <?php echo $name ?>
           </div>
         </div>
@@ -50,13 +59,13 @@
       <div class="form-area">
         <label for="age" class="form-name">ご年齢</label>
         <div class="input-area">
-          <div class="conform-age"><?php echo $age ?></div>
+          <div class="confirm-age"><?php echo $age ?></div>
         </div>
        </div>
        <div class="form-area">
         <div class="form-name">性別</div>
         <div class="input-area input-gender">
-          <div class="conform-gender">
+          <div class="confirm-gender">
             <?php echo $gender ?>
           </div>
         </div>
@@ -64,14 +73,30 @@
        <div class="form-area">
         <div class="form-name">お問い合わせ内容</div>
         <div class="input-area">
-          <div class="conform-content">
+          <div class="confirm-content">
             <?php echo $content ?>
           </div>
         </div>
         </div>
+        <div class="form-area">
+        <div class="form-name">ご要望</div>
+        <div class="input-area">
+          <div class="confirm-request">
+            <?php echo $request ?>
+          </div>
+        </div>
+        </div>
+      </div>
+      <?php
+      if (empty($open)){
+        echo "<p class='confirm-close'>問い合わせ内容を公開しない</p>";
+      } else {
+        echo "<p class='confirm-open'>問い合わせ内容を公開する</p>";
+      }
+      ?>
        <br>
        <div class="form-submit-area">
-        <p class="conform-submit-content">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <p class="confirm-submit-content">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div>
         <input type="submit" value="送信" class="form-submit">
         <button type="button" onclick=history.back() class="form-submit">戻る</button>

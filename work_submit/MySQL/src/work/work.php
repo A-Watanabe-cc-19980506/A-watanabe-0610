@@ -15,6 +15,7 @@
         <li><a href="#merit-jump" class="header-link">果物のある生活</a></li>
         <li><a href="#fruit-jump" class="header-link">果物紹介</a></li>
         <li><a href="#form-jump" class="header-link">お問い合わせ</a></li>
+        <li><a href="inquiry.php" class="header-link">お問い合わせ一覧</a></li>
       </ul>
     </nav>
     <div class="nav-drawer">
@@ -82,7 +83,7 @@
       <div class="fruit-area">
         <div class="fruit" id="orange-area">
           <div class="fruit-img-area">
-            <img src="../../img/orange.jpg" alt="orange" class="fruit-img">
+            <img src="work_img/orange.jpg" alt="orange" class="fruit-img">
           </div>
           <div class="fruit-content orange-content">
             <h3 class="fruit-name">オレンジ</h3>
@@ -98,7 +99,7 @@
         </div>
         <div class="fruit" id="grape-area">
           <div class="fruit-img-area">
-            <img src="../../img/grape.jpg" alt="grape" class="fruit-img">
+            <img src="work_img/grape.jpg" alt="grape" class="fruit-img">
           </div>
           <div class="fruit-content grape-content">
             <h3 class="fruit-name">ブドウ</h3>
@@ -114,7 +115,7 @@
         </div>
         <div class="fruit" id="strawberry-area">
           <div class="fruit-img-area">
-            <img src="../../img/strawberry.jpg" alt="strawberry" class="fruit-img">
+            <img src="work_img/strawberry.jpg" alt="strawberry" class="fruit-img">
           </div>
           <div class="fruit-content strawberry-content">
             <h3 class="fruit-name">イチゴ</h3>
@@ -148,7 +149,7 @@
           <label for="name" class="form-name">お名前</label>
           <div class="input-area">
             <input type="text" name="name" id="name" required maxlength="30" class="input-name">
-            <span class="error-messages"><?php echo $_SESSION['name']?></span>
+            <span class="error-messages"><?php echo $_SESSION["error_$field"]?></span>
           </div>
         </div>
         <div class="form-area">
@@ -162,7 +163,7 @@
               }
               ?>
             </select>
-            <span class="error-messages"><?php echo $_SESSION['age']; ?></span>
+            <span class="error-messages"><?php echo $_SESSION["error_$field"]; ?></span>
           </div>
          </div>
          <div class="form-area">
@@ -174,21 +175,29 @@
             <div class="input-gender">
               <label><input type="radio" name="gender" id="gender" value="女性">女性</label>
             </div>
-            <span class="error-messages"><?php echo $_SESSION['gender'];?></span>
+            <span class="error-messages"><?php echo $_SESSION["error_$field"];?></span>
           </div>
          </div>
          <div class="form-area">
           <div class="form-name">お問い合わせ内容</div>
           <div class="input-area">
             <textarea name="content" id="content" required maxlength="1000" class="input-textarea"></textarea>
-            <span class="error-messages"><?php echo $_SESSION['content']; ?></span>
+            <span class="error-messages"><?php echo $_SESSION["error_$field"]; ?></span>
           </div>
           </div>
+         <div class="form-area">
+          <div class="form-name">ご要望</div>
+          <div class="input-area" >
+            <textarea name="request" id="request" maxlength="1000" class="input-textarea"></textarea>
+          </div>
+         </div>
+         <span><p class="checkbox"><input type="checkbox" name="content-open" id="content-open" >問い合わせ内容を公開する</p>
          <br>
          <div class="form-submit-area">
           <p class="form-submit-content">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
           <input type="submit" value="送信" class="form-submit">
          </div>
+         <br>
       </form>
       <footer>
         2022 ©Carecon

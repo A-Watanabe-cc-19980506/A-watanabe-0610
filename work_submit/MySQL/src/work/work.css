@@ -152,7 +152,7 @@ li{
 /*↓果物のある生活を*/
 .main-img-area{
   display: inline-block;
-  background-image: url(../../img/main.jpg);
+  background-image: url(work_img/main.jpg);
   background-size: auto;
   background-repeat: no-repeat;
   background-position: center;
@@ -584,6 +584,11 @@ h2{
   border: 1px solid #C0C0C0;
 }
 
+.checkbox{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .error-messages{
   color:red;
   font-family: sans-serif;
@@ -598,11 +603,11 @@ footer{
 }
 
 /* 確認画面 */
-.conform-area{
+.confirm-area{
   margin-top: 8px;
 }
 
-.conform-name, .conform-age, .conform-gender, .conform-content {
+.confirm-name, .confirm-age, .confirm-gender, .confirm-content .confirm-request{
   display: flex;
   align-items: center;
   height: 100%;
@@ -610,10 +615,19 @@ footer{
   font-family: sans-serif;
 }
 
-.conform-submit-content{
+.confirm-submit-content{
   font-size: 25px;
 }
 
+.confirm-open, .confirm-close{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.confirm-open{
+  color: red;
+}
 /* 完了画面 */
 .complete-message{
   height: 55px;
@@ -627,4 +641,60 @@ footer{
 
 .back-work{
   font-family: sans-serif;
+}
+
+/* お問い合わせ一覧 */
+.inquiry_body{
+  margin-top: 8px;
+}
+
+.inquiry_block{
+  display: flex;
+  width: 100%;
+  height: auto;
+  align-items: stretch; 
+}
+
+.inquiry_no{
+  font-family: sans-serif;
+}
+
+.inquiry_age_title, .inquiry_gender_title, .inquiry_content_title{
+  height: auto;
+  width: 3%;
+  background-color: #D5E9D7;
+  writing-mode: vertical-lr;
+  border: 1px solid #C0C0C0;
+  border-collapse: collapse;
+  letter-spacing: 8px;
+  font-weight: bold;
+  margin-left: -1px;
+  padding: 14px 10px 10px 8px ;
+}
+
+.inquiry_age_content, .inquiry_gender_content, .inquiry_content_content{
+  height: auto;
+  width: 7%;
+  border: 1px solid #C0C0C0;
+  border-collapse: collapse;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 8px;
+  margin-left: -1px;
+  font-family: sans-serif;
+}
+
+.inquiry_content_content{
+  height: auto;
+  width: 100%;
+  justify-content: left;
+  overflow-wrap: anywhere;
+}
+
+.back-main{
+  display: flex;
+  justify-content: center;
+  font-family: sans-serif;
+  margin: 50px;
 }
