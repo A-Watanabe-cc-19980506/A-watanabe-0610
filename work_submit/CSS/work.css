@@ -46,6 +46,9 @@
     list-style: none;
     padding-left: 0;
 }
+.language_li:hover {
+    color: red;
+}
 /*~~~~~~~~~~~~~~~~~~
    要素の配置
 ~~~~~~~~~~~~~~~~~~~*/
