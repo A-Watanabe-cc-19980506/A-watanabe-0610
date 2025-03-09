@@ -62,7 +62,7 @@
         <div class="product_list">
             @if(auth()->user() && $favoriteProducts)
             @foreach ($favoriteProducts as $product)
-            <div class="product_view">
+            <div class="product_view_category">
                 <a href="{{ route('productinfo', ['id' => $product->id]) }}">
                     <img src="{{ asset('storage/' . str_replace('public/', '', $product->image_path)) }}"
                         alt="{{ $product->name }}" class="home_img">
@@ -81,19 +81,19 @@
         <div class="product_list">
             <div class="product_view_category">
                 <a href="{{ route('category.fashion') }}">
-                    <img src="{{ asset('img/category/fashion.jpg') }}" class="home_img">
+                    <img src="{{ asset('img/category/fashion.jpg') }}" >
                 </a>
                 <p>ファッション</p>
             </div>
             <div class="product_view_category">
                 <a href="{{ route('category.hobby') }}">
-                    <img src="{{ asset('img/category/toys.jpg') }}" class="home_img">
+                    <img src="{{ asset('img/category/toys.jpg') }}" >
                 </a>
                 <p>ホビー</p>
             </div>
             <div class="product_view_category">
                 <a href="{{ route('category.books') }}">
-                    <img src="{{ asset('img/category/books.jpg') }}" class="home_img">
+                    <img src="{{ asset('img/category/books.jpg') }}">
                 </a>
                 <p>書籍</p>
             </div>
