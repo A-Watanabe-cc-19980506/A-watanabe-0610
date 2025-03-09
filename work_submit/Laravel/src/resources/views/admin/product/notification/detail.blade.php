@@ -16,7 +16,7 @@
       <input type="hidden" name="id" value="{{ $notifications->id }}">
       <label class="input_label" for="name">タイトル</label>
       <br>
-      <input class="text_input_w100" type="text" name="title" value="{{ $notifications->title }}" maxlength="255" required>
+      <input class="text_input_w100" type="text" name="title" value="{!! nl2br(htmlspecialchars($notifications->title)) !!}" maxlength="255" required>
       <br>
       <ul>
         @error('title')
