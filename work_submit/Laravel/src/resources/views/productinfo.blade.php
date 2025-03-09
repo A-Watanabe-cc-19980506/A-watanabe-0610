@@ -48,7 +48,6 @@
 
             <img src="{{ asset('storage/' . str_replace('public/', '', $products->image_path)) }}" alt="{{ $products->name }}" class="info_img_info">
 
-
         </div>
         <div class="product_info_right">
             <h2>{{ $products->name }}</h2>
@@ -80,6 +79,8 @@
             $('#likeButton').on('click', function(e) {
                 e.preventDefault();
                 const heart = $(this).find('i');
+                const isFavorite = heart.hasClass('text-danger');
+                heart.toggleClass('text-danger text-secondary');
 
                 $.ajax({
                     url: "{{ route('favorite.toggle', ['id' => $product_id]) }}",
@@ -89,13 +90,6 @@
                     },
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(data) {
-                        if (data.existingFavorite) {
-                            heart.removeClass('text-secondary').addClass('text-danger');
-                        } else {
-                            heart.removeClass('text-danger').addClass('text-secondary');
-                        }
                     },
                 });
             });
