@@ -23,7 +23,8 @@
     
         session_unset();
         session_destroy();
-    }catch (PDOException $e) {   
+    }catch (PDOException $e) { 
+        echo $e->getMessage();
     }
     if($_SERVER['REQUEST_METHOD']!='POST'){
         header("location:http://localhost:8080/input.php#contact");
