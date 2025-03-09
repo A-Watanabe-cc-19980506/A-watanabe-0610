@@ -101,7 +101,8 @@ class ProductController extends Controller
 
   public function notification()
   {
-    $notifications = Notification::all();
+    $notifications = Notification::latest('start_at')->get;
+
     return view('admin.product.notification.index', compact('notifications'));
   }
 
