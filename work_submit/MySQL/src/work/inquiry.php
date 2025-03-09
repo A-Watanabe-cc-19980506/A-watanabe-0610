@@ -1,7 +1,7 @@
 <?php
 require 'pdo.php';
 
-$sql = "SELECT * FROM contact_info WHERE display_fig = 1 ORDER BY id DESC";
+$sql = "SELECT * FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
 $stmt = $dbh->prepare($sql);
 $stmt -> execute();
 $rows = $stmt -> fetchAll(PDO::FETCH_ASSOC);

@@ -32,7 +32,7 @@ require 'pdo.php';
   $age = isset($age_num[$age]) ? $age_num[$age] : 0; 
 
   try{
-    $sql = ("INSERT INTO database.contact_info (name, age, gender, question, display_fig, request)
+    $sql = ("INSERT INTO database.contact_info (name, age, gender, question, display_flg, request)
                 VALUES (:name, :age, :gender, :content, :open, :request)");
 
     $stmt = $dbh->prepare($sql);
