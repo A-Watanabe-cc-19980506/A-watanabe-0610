@@ -16,3 +16,17 @@ $data = [
 ];
 
  -->
+<?php
+$data = [
+  ['name' => '中村', 'age' => 27],
+  ['name' => '田中', 'age' => 25],
+  ['name' => '高橋', 'age' => 29],
+  ['name' => '佐藤', 'age' => 21],
+  ['name' => '鈴木', 'age' => 31]
+];
+
+for ($index =0; $index<5; $index++){
+  echo '名前は'.$data[$index]['name'].'です。年齢は'.$data[$index]['age'].'歳です。<br>';
+}
+
+?>
