@@ -6,6 +6,10 @@ if (isset($_SESSION['errors'])){
   $errors = $_SESSION['errors'];
 }
 
+//変数の定義
+$name    = $_POST['name'];
+$content = $_POST['content'];
+
 session_destroy();
 
 ?>
@@ -248,7 +252,7 @@ session_destroy();
                 <strong>お名前</strong>
               </div>
               <div class="form_content"> 
-                <input type="text" class="input_form" name="name" value="<?php echo $_POST['name'] ?>" required maxlength="30">
+                <input type="text" class="input_form" name="name" value="<?php echo $name ?>" required maxlength="30">
                 <?php if(isset($errors['name']))
                  echo '<p class="errors">',$errors['name'],'</p>';
                 ?>
@@ -298,7 +302,7 @@ session_destroy();
                 <strong>お問い合わせ内容</strong>
               </div>
               <div class="form_content"> 
-                <textarea class="form_textarea" name="content" required maxlength="1000"><?php echo $_POST['content'] ?></textarea>
+                <textarea class="form_textarea" name="content" required maxlength="1000"><?php echo $content ?></textarea>
                 <?php if(isset($errors['content']))
                  echo '<p class="errors">',$errors['content'],'</p>';
                 ?>
