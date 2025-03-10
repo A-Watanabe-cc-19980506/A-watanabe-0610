@@ -2,9 +2,12 @@
 session_start();
 
 //セッションにerrorsがあれば、新たに変数errorsに格納
-$errors = isset($_SESSION[$errors]) ? $_SESSION[$errors] : [];
+if (isset($_SESSION['errors'])){
+  $errors = $_SESSION['errors'];
+}
 
-$_SESSION = array();
+session_destroy();
+
 ?>
 <html>
   <head>
@@ -246,7 +249,9 @@ $_SESSION = array();
               </div>
               <div class="form_content"> 
                 <input type="text" class="input_form" name="name" value="<?php echo $_POST['name'] ?>" required maxlength="30">
-                <p class="errors"><?php echo isset($errors['name']) ? $errors['name'] : null ?></p>
+                <?php if(isset($errors['name']))
+                 echo '<p class="errors">',$errors['name'],'</p>';
+                ?>
               </div>
             </div>
              <!--年齢-->
@@ -263,7 +268,9 @@ $_SESSION = array();
                     }
                   ?>
                 </select>
-                <p class="errors"><?php echo isset($errors['age']) ? $errors['age'] : null ?></p>
+                <?php if(isset($errors['age']))
+                 echo '<p class="errors">',$errors['age'],'</p>';
+                ?>
               </div>
             </div>
             <!--性別-->
@@ -280,7 +287,9 @@ $_SESSION = array();
                   <input type="radio" name="gender" id="radio2" value="女性">
                   <label for="radio2">女性</label>
                 </div>
-                <p class="errors"><?php echo isset($errors['gender']) ? $errors['gender'] : null ?></p>
+                <?php if(isset($errors['gender']))
+                 echo '<p class="errors">',$errors['gender'],'</p>';
+                ?>
               </div>
             </div>
              <!--お問い合わせ内容-->
@@ -290,7 +299,9 @@ $_SESSION = array();
               </div>
               <div class="form_content"> 
                 <textarea class="form_textarea" name="content" required maxlength="1000"><?php echo $_POST['content'] ?></textarea>
-                <p class="errors"><?php echo isset($errors['content']) ? $errors['content'] : null ?></p>
+                <?php if(isset($errors['content']))
+                 echo '<p class="errors">',$errors['content'],'</p>';
+                ?>
               </div>
             </div>
           </div>
