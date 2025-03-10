@@ -170,10 +170,10 @@
           <div class="form-name">性別</div>
           <div class="input-area input-gender">
             <div class="input-gender">
-              <label><input type="radio" name="gender" id="gender" value="男性" checked>男性</label>
+              <label><input type="radio" name="gender" id="gender-male" value="male" checked>男性</label>
             </div>
             <div class="input-gender">
-              <label><input type="radio" name="gender" id="gender" value="女性">女性</label>
+              <label><input type="radio" name="gender" id="gender-female" value="female">女性</label>
             </div>
             <span class="error-messages"><?php echo $_SESSION["error_$field"];?></span>
           </div>

@@ -29,6 +29,16 @@
     exit();
     }
   }
+  
+  if(!in_array($_SESSION['gender'], ['male','female'])){
+    header('Location:work.php#form-jump');
+    exit();
+  }
+
+  if( 1000 < mb_strlen($_SESSION['content'], 'UTF-8') ||  1000 < mb_strlen($_SESSION['request'], 'UTF-8')){
+    header('Location:work.php#form-jump');
+    exit();
+  }
 
   $name = $_SESSION["name"];
   $age = $_SESSION["age"];
