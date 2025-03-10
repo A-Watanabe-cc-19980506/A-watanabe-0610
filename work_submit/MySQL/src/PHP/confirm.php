@@ -107,7 +107,7 @@
                     </div>
                 </div>
                 <div class="check-box">
-                    <?php if (isset($display_flg) && $display_flg === '1'): ?>
+                    <?php if  ($display_flg == '1'): ?>
                         <p class="open">問い合わせを公開する</p>
                         <?php else: ?>
                         <p>問い合わせを公開しない</p>
