@@ -13,7 +13,7 @@
 <html>
     <head>
         <title>お問い合わせ-一覧</title>
-        <link rel = "stylesheet" href="list-css.css">
+        <link rel = "stylesheet" href="../CSS/list-css.css">
 </head>
     <body>
         <p>No.<?php echo $count?></p>
@@ -59,7 +59,7 @@
         </div>
         <?php endwhile;?>
         <div class="back">
-            <a href="input.php">メインページに戻る</a>
+            <a href="../PHP/input.php">メインページに戻る</a>
         </div>
     </body>
 </html>
