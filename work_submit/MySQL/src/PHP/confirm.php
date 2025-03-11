@@ -96,13 +96,13 @@
                     <div class="table-rows">
                         <div class="form-text"><label for="question">お問い合わせ内容</label></div>
                         <div class="form-content">
-                            <div class="confirm"><?php echo $question; ?></div> 
+                            <div class="confirm-area"><?php echo nl2br(htmlspecialchars($question, ENT_QUOTES, 'UTF-8')); ?></div> 
                         </div>
                     </div>
                     <div class="table-rows">
                         <div class="form-text"><label for="request">ご要望</label></div>
                         <div class="form-content">
-                            <div class="confirm"><?php echo $request; ?></div> 
+                            <div class="confirm-area"><?php echo nl2br(htmlspecialchars($request, ENT_QUOTES, 'UTF-8')); ?></div> 
                         </div>
                     </div>
                 </div>

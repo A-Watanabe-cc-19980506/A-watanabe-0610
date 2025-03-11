@@ -4,10 +4,14 @@
     try{
         $sql = "SELECT age,gender,question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
         $stmt = $pdo ->query($sql);
-        $count = $stmt ->rowCount();
+
+        $countSql = "SELECT COUNT(*) as total FROM contact_info WHERE display_flg = 1";
+        $countStmt = $pdo->query($countSql);
+        $total = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];
     }catch (PDOException $e) {  
         echo 'エラー' .$e->getMessage(); 
     }
+    $no = $total;
     while($row = $stmt -> fetch(PDO::FETCH_ASSOC)):
 ?>
 <html>
@@ -16,7 +20,7 @@
         <link rel = "stylesheet" href="../CSS/list-css.css">
 </head>
     <body>
-        <p>No.<?php echo $count?></p>
+        <p>No.<?php echo $no--; ?></p>
         <div class="row">
             <div class="item">
                 <div class="item-txt"><p class="item-title">年齢</p></div>
