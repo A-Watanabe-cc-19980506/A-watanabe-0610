@@ -58,39 +58,45 @@
   <body>
 
     <form method="post" action="complete.php" class="confirm-area">
-      <div class="form-area">
+      <div class="confirm-form-area">
         <label for="name" class="form-name">お名前</label>
-        <div class="input-area">
+        <div class="confirm-input-area">
           <div class="confirm-name">
             <?php echo $name ?>
           </div>
         </div>
       </div>
-      <div class="form-area">
+      <div class="confirm-form-area">
         <label for="age" class="form-name">ご年齢</label>
-        <div class="input-area">
+        <div class="confirm-input-area">
           <div class="confirm-age"><?php echo $age ?></div>
         </div>
        </div>
-       <div class="form-area">
+       <div class="confirm-form-area">
         <div class="form-name">性別</div>
-        <div class="input-area input-gender">
+        <div class="confirm-input-area input-gender">
           <div class="confirm-gender">
-            <?php echo $gender ?>
+            <?php 
+              if($gender == 'male'){
+                echo '男性';
+                } else {
+                echo '女性';
+                }
+                ?>
           </div>
         </div>
        </div>
-       <div class="form-area">
+       <div class="confirm-form-area">
         <div class="form-name">お問い合わせ内容</div>
-        <div class="input-area">
+        <div class="confirm-input-area">
           <div class="confirm-content">
             <?php echo $content ?>
           </div>
         </div>
         </div>
-        <div class="form-area">
+        <div class="confirm-form-area">
         <div class="form-name">ご要望</div>
-        <div class="input-area">
+        <div class="confirm-input-area">
           <div class="confirm-request">
             <?php echo $request ?>
           </div>

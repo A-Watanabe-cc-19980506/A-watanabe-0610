@@ -606,11 +606,26 @@ footer{
 .confirm-area{
   margin-top: 8px;
 }
+.confirm-form-area{
+  min-height: 80px;
+  max-height: auto;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  border-collapse: collapse;
+  border: 1px solid silver;
+  margin: 0 auto -1 auto;
+}
+.confirm-input-area{
+  width: 70%;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
 
 .confirm-name, .confirm-age, .confirm-gender, .confirm-content .confirm-request{
   display: flex;
   align-items: center;
-  height: 100%;
+  height: 50%;
   text-align: center;
   font-family: sans-serif;
 }
