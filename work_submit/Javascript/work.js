@@ -44,9 +44,22 @@ document.addEventListener('DOMContentLoaded', scrollAddClass);
 document.addEventListener('scroll', scrollAddClass);
 
 
-const ham = document.getElementsByClassName('hamburger_menu');
-const slide = document.getElementsByClassName('slider_menu');
-var slider = document.getElementsByClassName('slide');//step1
-slider.addEventListener("click", function() {//step3
-  ham.classList.toggle('.slide');//step4
+function hamburger_menu(){
+    document.getElementById('nav').classList.toggle('slide');
+    document.getElementById('gray').classList.toggle('remove');
+};
+document.getElementById('hamburger_menu').addEventListener('click',function(){
+    hamburger_menu();
+});
+document.getElementById('gray').addEventListener('click',function(){
+    hamburger_menu();
+});
+document.getElementById('link1').addEventListener('click',function(){
+    hamburger_menu();
+});
+document.getElementById('link2').addEventListener('click',function(){
+    hamburger_menu();
+});
+document.getElementById('link3').addEventListener('click',function(){
+    hamburger_menu();
 });

@@ -57,7 +57,7 @@ li{
 }
 
 /*ハンバーガーメニュー作り*/
-.hamburger_menu{
+#hamburger_menu{
     position: fixed;
     flex-direction: column;
     justify-content: center;
@@ -76,22 +76,36 @@ li{
 }
 
 /*メニューの実装*/
-#slide_menu{
+#nav{
     overflow: visible;
     position: fixed;
     width: 100%;
     height: 10%;
     background-color: white;
     vertical-align: middle;
-    z-index: 3;
+    z-index: 100;
     left: 0px;
     top: 0;
     transition: .3s ease-in-out;
-    transform: translateX(-105%);
+    left: -100%;
     display: flex;
 }
-#slide_menu.slide{
-    transform: translateX(0%);
+.slide{
+    transform: translateX(100%);
+}
+#gray{
+    position: fixed;
+    left: -100%;
+    top: 0;
+    bottom: 0;
+    background-color: black;
+    height: 100%;
+    width: 100%;
+    z-index: 99;
+    filter: opacity(50%);
+}
+.remove{
+    transform: translateX(100%);
 }
 
 .SP_menu{
@@ -483,8 +497,11 @@ li{
     margin: auto;
 }
 .change_hover div:hover{
-    transform: scale(2,2);
+    transform: scale(2.2);
+    position: relative
+
 }
+
 #orange_hover{
     background-color: orange; 
 }

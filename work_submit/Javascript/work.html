@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" id="html">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale-1.0">
@@ -7,14 +7,15 @@
         <link rel="stylesheet" href="work.css">
     </head>
 
-    <body>
+    <body id="body">
+        <div id="gray"></div>
         <header id="PC">
             <div class="header_inner">
                 <h4 class="company_name">
                     株式会社LWF
                 </h4>
                 <nav> 
-                    <ul class="menu">
+                    <ul>
                         <li><a href="#section1">果物のある生活</a></li>
                         <li><a href="#section2">果物紹介</a></li>
                         <li><a href="#form">お問い合わせ</a></li>
@@ -23,19 +24,19 @@
             </div>
         </header>
         <div id="SP">
-            <div class="hamburger_menu">
+            <div id="hamburger_menu">
                 <div class="hamburger_line"></div>
                 <div class="hamburger_line"></div>
                 <div class="hamburger_line"></div>
             </div>
             <div id="slide_menu">
-                <nav> 
+                <div id="nav"> 
                     <ul class="SP_menu">
-                        <li><a href="#section1">果物のある生活</a></li>
-                        <li><a href="#section2">果物紹介</a></li>
-                        <li><a href="#form">お問い合わせ</a></li>
+                        <li id="link1"><a href="#section1">果物のある生活</a></li>
+                        <li id="link2"><a href="#section2">果物紹介</a></li>
+                        <li ids="link3"><a href="#form">お問い合わせ</a></li>
                     </ul>
-                </nav>
+                </div>   
             </div>    
         </div>
         <div id="header_img">
@@ -214,7 +215,7 @@
             <hr>
             <p id="company">2022 ©Carecon</p>
         </footer>
-        <script src="work.js"></script>
+        <script src="work.js"></script>    
     </body>
 
 </html>
