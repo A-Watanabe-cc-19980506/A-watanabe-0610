@@ -1,0 +1,715 @@
+body{
+  font-family: serif;
+  margin-top: 0;
+}
+
+#header {
+  position: fixed;
+  z-index: 100;
+  height: 75px;
+  width: 100vw;
+  background-color: #EFF8FF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media screen and (max-width: 400px) {
+  #header {
+    display: none;
+  }
+}
+
+
+.header-title{
+  font-weight: bold;
+  font-size: 1.5vw;
+}
+
+ul{
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  margin-top: 20px;
+  margin-right: 20px;
+}
+
+li{
+  margin: 0 15px;
+  font-size: 1.1vw;
+}
+
+.header-link{
+  text-decoration: none;
+  color: #000;
+}
+
+.nav-drawer,.nav-content{
+  display: none;
+}
+.nav-content-hidden{
+  display: none;
+}
+/*ハンバーガーメニュー*/
+@media screen and (max-width: 400px){
+  .nav-drawer{
+    display: block;
+    position: fixed;
+    z-index: 1000;
+  }
+  .drawer-hidden{
+    display: none;
+  }
+
+  .drawer-open {
+    height: 30px;
+    width: 20px;
+    display: inline-block;
+    position: fixed;
+    margin-top: 10px;
+  }
+
+  .drawer-open span,
+  .drawer-open span::before,
+  .drawer-open span::after{
+    display: block;
+    height: 3px;
+    width: 25px;
+    background-color: black;
+    border-radius: 3px;
+    position: absolute;
+    content: '';
+  }
+
+  .drawer-open span::before{
+    top: 8px;
+  }
+
+  .drawer-open span::after{
+    top: 16px;
+  }
+
+
+  .nav-content{
+    height: 10%;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    background-color: white;
+    z-index: 1001;
+    display: block;
+    transform: translateX(-100%);
+  }
+  .nav-content-fade-in{
+    animation: fadeInLeft 0.3s forwards;
+  }
+  @keyframes fadeInLeft{
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .nav-content-fade-out{
+    animation: fadeOutLeft 0.3s forwards;
+  }
+  @keyframes fadeOutLeft{
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .nav-list{
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin: 22px 50px;
+    padding: 0;
+  }
+  
+  .nav-item{
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .drawer-shadow{
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    background-color: #000;
+    z-index: 99;
+    left: 0;
+    opacity: 50%;
+  }
+}
+
+/*↓果物のある生活を*/
+.main-img-area{
+  display: inline-block;
+  background-image: url(work_img/main.jpg);
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  top: 0;
+  bottom: 0;
+  height: 40vw;
+  width: 100%;
+  position: relative;
+  opacity: 0.8;
+}
+@media screen and (max-width: 1024px) {
+  .main-img-area {
+    background-size: 100%;
+  }
+}
+
+.main-img-content{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 6vw;
+  font-weight: bold;
+}
+
+.main-img-content{
+    animation: fadeUpAnimation 5s ;
+}
+  @keyframes fadeUpAnimation{
+    from{
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media screen and (max-width: 1024px) {
+    .main-img-content{
+      font-size: 5.5vw;
+    }
+  }
+
+/*↑果物のある生活を*/
+
+/*↓果物のある生活*/
+
+.jumped-title-merit{
+  padding-top: 110px;
+  margin-top: -160px;
+}
+
+.merit-area{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin: 50px 80px ;
+}
+
+
+.three-points{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 80px;
+}
+
+.frame {
+  border: solid 3px #C0C0C0 ;
+  text-align: center;
+  border-radius: 8%;
+  width: calc(100% / 3);
+  margin: 0 25px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .merit-area{
+      margin: 50px 0;
+    }
+    .three-points{ 
+      display: block;
+      padding-top: 30px;
+    }
+    .frame {
+      width: 85%;
+      margin: 0 auto;
+    }
+    .beauty{
+      margin-top: 50px;
+      margin-bottom: 50px;
+    }
+  }
+
+  @media screen and (max-width: 400px){
+    .merit-area{
+      margin: 68px 0;
+    }
+  }
+.three-circle{
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.wellness-circle{
+  background-color: #FF7F4F;
+}
+
+.beauty-circle{
+  background-color: #E0C0C0;
+}
+
+.gift-circle{
+  background-color: #D5E9D7;
+}
+.three-icon{
+  font-size: x-large;
+  font-weight: bold;
+  line-height: 100px;
+  margin: 20px 0;
+}
+
+
+.wellness-circle{
+  animation: fadeUpAnimation 3s ;
+}
+@keyframes fadeUpAnimation{
+  from{
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.beauty-circle{
+  animation: fadeUpAnimation 4s ;
+}
+@keyframes fadeUpAnimation{
+  from{
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.gift-circle {
+   animation: fadeUpAnimation 5s ;
+}
+@keyframes fadeUpAnimation{
+  from{
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.merit-content{
+  width: 85%;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 5s;
+  margin: auto;
+}
+
+.merit-content-paragraph{
+  text-align: left;
+}
+
+.active-content{
+  opacity: 1;
+  visibility: visible;
+}
+
+/*↑果物のある生活*/
+
+
+/*
+果物紹介
+*/
+.jumped-title-fruit{
+  padding-top: 110px;
+  margin-top: -80px;
+}
+
+.fruit-area{
+  height: 75vh;
+  width: 90%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.fruit{
+  display: flex;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  z-index: 0;
+} 
+
+.fruit-front{
+  z-index: 10;
+}
+
+#orange-area{
+  z-index: 1;
+}
+
+.fruit-img-area{
+  width: 50%;
+}
+
+.fruit-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fruit-content{
+  width: 50%;
+}
+
+.fruit-name{
+  text-align: center;
+  font-size: 2.6vw;
+  color: white;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.sub-title{
+  font-size: 1.6vw;
+  font-weight: bold;
+  color: white;
+  margin: 0 20px 16px 20px;
+}
+
+.sub-title-choice{
+  font-size: 1.6vw;
+  font-weight: bold;
+  color: white;
+  margin: 26px 20px 16px 20px;
+}
+
+.fruit-paragraph{
+  font-size: 1.3vw;
+  color: white;
+  margin: 10px 20px;
+}
+
+.orange-content{
+  background-color: orange;
+}
+
+.grape-content{
+  background-color: #B955D3;
+}
+
+.strawberry-content{
+  background-color: #DC143C;
+}
+
+@media screen and (max-width: 400px){
+  .fruit-area{
+    height: 450px;
+  }
+  .fruit-img{
+    height:  450px;
+    object-position: top;
+  }
+
+  .fruit-name{
+    width: 100%;
+    font-size: 8vw;
+    text-align: center;
+  }
+
+  .fruit-img-area{
+    width: 100%;
+    position: relative;
+  }
+
+  .fruit-content{
+    position: absolute;
+    width: 100%;
+    background-color: transparent;
+    margin: auto;
+    text-shadow: #000 1px 1px 3px;
+  }
+
+  .sub-title{
+    font-size: 5vw;
+    margin: 0 20px 15px 20px;
+  }
+  .sub-title-choice{
+    font-size: 5vw;
+    margin: 15px 20px;
+  }
+
+  .fruit-paragraph{
+    font-size: 4vw;
+    margin: 0 20px;
+  }
+}
+
+.fruit-btn-area{
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.fruit-btn{
+  height: 100px;
+  width: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.buttons{
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+}
+
+.buttons:hover{
+    height: 40px;
+    width: 40px;
+}
+
+#orange-btn{
+  background-color: orange;
+}
+
+#grape-btn{
+  background-color: #B955D3;
+}
+
+#strawberry-btn{
+  background-color: #DC143C;
+}
+
+@media screen and (max-width: 400px){
+
+  .fruit-btn{
+    width: 65px;
+
+  }
+}
+
+/*果物紹介*/
+
+/*↓お問い合わせ*/
+.jumped-title-form{
+  padding-top: 120px;
+  margin-top: -60px;
+}
+
+h2{
+  text-align: center;
+}
+
+.form-area{
+  height: 80px;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  border-collapse: collapse;
+  border: 1px solid silver;
+  margin: 0 auto -1 auto;
+}
+
+.form-name{
+  width: 30%;
+  background-color: #D5E9D7;
+  padding: 10px;
+  font-weight: bold;
+  border-right: 1px solid #C0C0C0;
+}
+
+.example-name{
+  font-size: 8px;
+}
+
+.input-area{
+  width: 70%;
+  padding: 10px;
+}
+
+.input-name, .input-age, .input-textarea{
+  height: auto;
+  width: 100%;
+  padding: 5px 0;
+  border: 1px solid #C0C0C0;
+}
+
+.input-name{
+  height: 30px;
+}
+
+.input-gender, .example-name{
+  font-family: sans-serif;
+}
+
+.input-textarea{
+  resize: none;
+}
+
+.form-submit-area{
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 auto;
+}
+.form-submit-content{
+  margin: 30px 0;
+  text-align: center;
+}
+
+.form-submit{
+  border: 1px solid #C0C0C0;
+}
+
+.checkbox{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.error-messages{
+  color:red;
+  font-family: sans-serif;
+
+}
+/*↑お問い合わせ*/
+
+footer{
+  text-align: center;
+  border-top: 1px solid #C0C0C0;
+  padding: 15px 0 10px 0;
+}
+
+/* 確認画面 */
+.confirm-area{
+  margin-top: 8px;
+}
+.confirm-form-area{
+  min-height: 80px;
+  max-height: auto;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  border-collapse: collapse;
+  border: 1px solid silver;
+  margin: 0 auto -1 auto;
+}
+.confirm-input-area{
+  width: 70%;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+
+.confirm-name, .confirm-age, .confirm-gender, .confirm-content .confirm-request{
+  display: flex;
+  align-items: center;
+  height: 50%;
+  text-align: center;
+  font-family: sans-serif;
+}
+
+.confirm-submit-content{
+  font-size: 25px;
+}
+
+.confirm-open, .confirm-close{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.confirm-open{
+  color: red;
+}
+/* 完了画面 */
+.complete-message{
+  height: 55px;
+  width: 100%;
+  font-weight: bold;
+  font-size: 24px;
+  margin-top: 90px;
+  display: flex;
+  justify-content: center;
+}
+
+.back-work{
+  font-family: sans-serif;
+}
+
+/* お問い合わせ一覧 */
+.inquiry_body{
+  margin-top: 8px;
+}
+
+.inquiry_block{
+  display: flex;
+  width: 100%;
+  height: auto;
+  align-items: stretch; 
+}
+
+.inquiry_no{
+  font-family: sans-serif;
+}
+
+.inquiry_age_title, .inquiry_gender_title, .inquiry_content_title{
+  height: auto;
+  width: 3%;
+  background-color: #D5E9D7;
+  writing-mode: vertical-lr;
+  border: 1px solid #C0C0C0;
+  border-collapse: collapse;
+  letter-spacing: 8px;
+  font-weight: bold;
+  margin-left: -1px;
+  padding: 14px 10px 10px 8px ;
+}
+
+.inquiry_age_content, .inquiry_gender_content, .inquiry_content_content{
+  height: auto;
+  width: 7%;
+  border: 1px solid #C0C0C0;
+  border-collapse: collapse;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 8px;
+  margin-left: -1px;
+  font-family: sans-serif;
+}
+
+.inquiry_content_content{
+  height: auto;
+  width: 100%;
+  justify-content: left;
+  overflow-wrap: anywhere;
+}
+
+.back-main{
+  display: flex;
+  justify-content: center;
+  font-family: sans-serif;
+  margin: 50px;
+}
