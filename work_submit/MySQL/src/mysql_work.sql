@@ -19,6 +19,18 @@
 CREATE DATABASE IF NOT EXISTS `database` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `database`;
 
+--contact_info のテーブル情報
+CREATE TABLE `contact_info` (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT 'ユーザーID',
+  `name` char(30) NOT NULL COMMENT '名前',
+  `age` int NOT NULL COMMENT '年齢',
+  `gender` int NOT NULL COMMENT '性別',
+  `question` text NOT NULL COMMENT '質問',
+  `display_flg` tinyint(1) NOT NULL COMMENT '公開フラグ',
+  `request` text COMMENT '要望',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='お問い合わせ情報';
+
 
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;

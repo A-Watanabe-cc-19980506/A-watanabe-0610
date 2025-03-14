@@ -378,7 +378,8 @@ header{
 
 .form_row{
   display: flex;
-  height: 80px;
+  min-height: 80px;
+  height: auto;
 }
 
 .form_row+.form_row{
@@ -420,6 +421,10 @@ header{
   resize: none;
 }
 
+.long_text{
+  word-break: break-all;
+}
+
 .confirm_text{
   text-align: center;
   margin-top: 50px;
@@ -452,7 +457,6 @@ footer{
   padding: 10px;
   width: 70%;
   font-family: none;
-  line-height: 60px;
 }
 
 .errors{

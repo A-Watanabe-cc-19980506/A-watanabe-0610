@@ -102,7 +102,7 @@ if (!empty($_SESSION['errors'])){
               <div class="form_content2"> 
                 <div class="confirm">
                   <?php
-                   echo $name; 
+                   echo "<p style='word-break: break-all;'>",$name,"</p>"; 
                   ?>
                 </div> 
               </div>
@@ -114,7 +114,7 @@ if (!empty($_SESSION['errors'])){
               </div>
               <div class="form_content2"> 
                 <?php
-                  echo $array_age[$age]; 
+                  echo "<p style='word-break: break-all;'>",$array_age[$age],"</p>"; 
                 ?>
               </div>
             </div>
@@ -125,7 +125,7 @@ if (!empty($_SESSION['errors'])){
               </div>
               <div class="form_content2"> 
               <?php
-                echo $array_gender[$gender]; 
+                echo "<p style='word-break: break-all;'>",$array_gender[$gender],"</p>"; 
               ?>
               </div>
             </div>
@@ -136,7 +136,7 @@ if (!empty($_SESSION['errors'])){
               </div>
               <div class="form_content2"> 
               <?php
-                echo nl2br($content); 
+                echo "<p style='word-break: break-all;'>",nl2br($content),"</p>";
               ?>
               </div>
             </div>
@@ -147,7 +147,7 @@ if (!empty($_SESSION['errors'])){
               </div>
               <div class="form_content2"> 
               <?php
-                echo nl2br($request); 
+                echo "<p style='word-break: break-all;'>",nl2br($request),"</p>";
               ?>
               </div>
             </div>
