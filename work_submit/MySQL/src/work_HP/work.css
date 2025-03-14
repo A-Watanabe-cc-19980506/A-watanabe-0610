@@ -459,6 +459,15 @@ footer{
   font-family: none;
 }
 
+.form_content3{
+  padding: 10px;
+  width: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
 .errors{
   color: red;
   margin: 0;

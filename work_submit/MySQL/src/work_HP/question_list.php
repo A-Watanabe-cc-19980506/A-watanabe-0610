@@ -33,11 +33,11 @@
     <!-- 枠内 -->
     <div style="display: flex; border: solid silver 1px; width: 100%;">
         <!-- 年齢 -->
-        <div class="form_row1" style="width: 10%; display: flex; height: 80px;">
+        <div class="form_row1" style="width: 10%; display: flex; min-height: 80px; height: auto;">
           <div class="form_item">
             <strong class="form_item_text">年齢</strong>
           </div>
-          <div class="form_content">
+          <div class="form_content3">
             <p>
              <?php
                $age = intval($row['age']);
@@ -48,11 +48,11 @@
         </div>
   
         <!-- 性別 -->
-        <div  style="border-left: solid silver 1px; width: 10%; display: flex; height: 80px;">
+        <div  style="border-left: solid silver 1px; width: 10%; display: flex; min-height: 80px; height: auto;">
           <div class="form_item">
             <strong class="form_item_text">性別</strong>
           </div>
-          <div class="form_content">
+          <div class="form_content3">
             <p>
              <?php
                if ($row['gender'] === 1) {
@@ -66,11 +66,11 @@
         </div>
 
       <!-- 質問 -->
-      <div class="form_row1" style="border-left: solid silver 1px; width: 80%; display: flex; height: 80px;">
+      <div style="border-left: solid silver 1px; width: 80%; display: flex; min-height: 80px; height: auto;">
         <div class="form_item" style="width:2.4%;">
           <strong class="form_item_text">質問</strong>
         </div>
-        <div class="form_content" style="width:100%;">
+        <div class="form_content3" style="width:100%;">
           <p class="long_text"><?php echo $row['question']; ?></p>
         </div>
       </div>
