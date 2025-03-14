@@ -70,7 +70,7 @@
         <div class="form_item" style="width:2.4%;">
           <strong class="form_item_text">質問</strong>
         </div>
-        <div class="form_content3" style="width:100%;">
+        <div class="form_content" style="width:100%;">
           <p class="long_text"><?php echo $row['question']; ?></p>
         </div>
       </div>
