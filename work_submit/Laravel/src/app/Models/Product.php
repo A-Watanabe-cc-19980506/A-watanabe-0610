@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Category;
+use App\Models\Favorite;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -17,24 +18,27 @@ class Product extends Model
         'price',
         'image_path',
         'category_id',
-        'description',
     ];
 
     protected $appends = [
         'category',
-        'taxed_price'
     ];
 
     public function category(){
-        return $this->belongsTo('App\Models\Category');
+        return $this->belongsTo(Category::class);
     }
 
+    // category属性を追加する
     public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+        return $this->category()->first(); // Categoryモデルのインスタンスを取得
     }
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
-    
+
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
+     
 }
