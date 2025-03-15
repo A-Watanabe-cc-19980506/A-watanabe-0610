@@ -5,6 +5,7 @@ $list1 = array(1,91,111,201);
 $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); -->
 <?php
+
 $list1 =[1,91,111,201];
 $sum1 = 0;
 foreach($list1 as $value1){

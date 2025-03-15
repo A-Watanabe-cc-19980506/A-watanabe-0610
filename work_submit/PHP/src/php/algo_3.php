@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -109,33 +109,33 @@ $info = [
   ]
 ];
 
-  foreach($info as $value){
-    foreach($value as $name1 => $name2){
+foreach ($info as $value) {
+  foreach ($value as $name1 => $name2) {
     $count = 0;
-    if($name1 == 'name'){
-    echo "{$name2}さんの試験結果は以下になります。<br>";
-    }else{
-      foreach($name2 as $subject => $point){
-      echo "{$subject}は{$point}点で、";
-    if ($point >= 80){
-      echo "成績は優です。<br>";
-  }elseif($point >= 60){
-      echo "成績は良です。<br>";
-  }elseif($point >= 30){
-      echo "成績は可です。<br>";
-  }else{
-    echo "成績は不可です。<br>";
-    $count++;
-  }
+    if ($name1 == 'name') {
+      echo "{$name2}さんの試験結果は以下になります。<br>";
+    } else {
+      foreach ($name2 as $subject => $point) {
+        echo "{$subject}は{$point}点で、";
+        if ($point >= 80) {
+          echo "成績は優です。<br>";
+        } elseif ($point >= 60) {
+          echo "成績は良です。<br>";
+        } elseif ($point >= 30) {
+          echo "成績は可です。<br>";
+        } else {
+          echo "成績は不可です。<br>";
+          $count++;
+        }
       }
       $sum = array_sum($name2);
-      if($sum < 200){
+      if ($sum < 200) {
         echo "合計点数が{$sum}点なので、落第です。<br><br>";
       }
-      if($count >= 2){
+      if ($count >= 2) {
         echo "不可が{$count}つあるので、落第です。<br><br>";
       }
-  }
+    }
   }
 }
 ?>

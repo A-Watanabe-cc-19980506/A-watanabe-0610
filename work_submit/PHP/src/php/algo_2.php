@@ -17,14 +17,22 @@ $data = [
 
  -->
  <?php
- $array = [
-    '中村' => 27,
-    '田中' => 25,
-    '高橋' => 29,
-    '佐藤' => 21,
-    '鈴木' => 31,
+ $data = [
+  ['name' => '中村', 'age' => 27],
+  ['name' => '田中', 'age' => 25],
+  ['name' => '高橋', 'age' => 29],
+  ['name' => '佐藤', 'age' => 21],
+  ['name' => '鈴木', 'age' => 31]
 ];
-  foreach($array as $key => $value){
-    echo "名前は{$key}です。年齢は{$value}歳です。<br>";
+
+foreach($data as $value){
+  foreach($value as $name1 => $name2){
+  if($name1 == 'name'){
+  echo "名前は{$name2}です。";
+  }
+  else{
+    echo "年齢は{$name2}歳です。<br>";
+  }
+}
   }
 ?>

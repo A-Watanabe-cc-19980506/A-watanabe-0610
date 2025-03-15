@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <html>
   <head>
     <link rel="stylesheet" href="work.css">
@@ -169,7 +172,12 @@
                 </div>
                 <div class="form_content">
                     <input class="form_input" type="text" maxlength="30" name="name" required>
-                    <p class="form_text">例)山田 太郎</p>
+                    <p class="error">
+                    <?php
+                    $error_name = $_SESSION['error_name'];
+                    echo $error_name;
+                    ?>
+                    </p>
                 </div>
             </div>
             <div class="form_row">
@@ -195,6 +203,12 @@
                         echo $age;
                         ?>
                     </select>
+                    <p class="error">
+                    <?php
+                    $error_age = $_SESSION['error_age'];
+                    echo $error_age;
+                    ?>
+                    </p>
                 </div>
             </div>
             <div class="form_row">
@@ -210,6 +224,12 @@
                     <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
                     <label for="radio2">女性</label>
                     </div>
+                    <p class="error">
+                    <?php
+                    $error_gender = $_SESSION['error_gender'];
+                    echo $error_gender;
+                    ?>
+                    </p>
                 </div>
             </div>
             <div class="form_row">
@@ -218,11 +238,17 @@
                 </div>
                 <div class="form_content_">
                     <textarea class="form_textarea" type="text" maxlength="1000" name="content" required></textarea>
+                    <p class="error">
+                    <?php
+                    $error_content = $_SESSION['error_content'];
+                    echo $error_content;
+                    ?>
+                    </p>
                 </div>
             </div>
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_confirm">
-                <input class="button_value" type="submit" value="送信">
+                <input class="button_value" type="submit" value="送信" name="btn_confirm">
             </div>
         </form>
         <footer>
@@ -231,3 +257,9 @@
     <script src="work.js"></script>
   </body>
 </html>
+<?php
+unset($_SESSION['error_name']);
+unset($_SESSION['error_age']);
+unset($_SESSION['error_gender']);
+unset($_SESSION['error_content']);
+?>

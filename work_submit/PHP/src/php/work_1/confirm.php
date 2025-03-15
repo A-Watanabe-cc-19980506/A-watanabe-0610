@@ -4,7 +4,29 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     header("Location: work.php");
     exit;
 }
+   
+if(empty($_POST["name"])){
+    $_SESSION['error_name'] = "この項目は必須です。";
+    $error_name = $_SESSION['error_name'];
+    header("Location: work.php");
+}
+if(empty($_POST["age"])){
+    $_SESSION['error_age'] = "この項目は必須です。";
+    $error_age = $_SESSION['error_age'];
+    header("Location: work.php");
+}
+if(empty($_POST["gender"])|| $_POST['gender'] === ''){
+    $_SESSION['error_gender'] = "この項目は必須です。";
+    $error_gender = $_SESSION['error_gender'];
+    header("Location: work.php");
+}
+if(empty($_POST["content"])){
+    $_SESSION['error_content'] = "この項目は必須です。";
+    $error_content = $_SESSION['error_content'];
+    header("Location: work.php");
+}
 ?>
+
 <html>
     <head>
         <title>お問い合わせ-確認</title>
