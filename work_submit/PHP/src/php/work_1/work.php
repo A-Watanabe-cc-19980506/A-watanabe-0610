@@ -176,6 +176,8 @@ session_start();
                     <?php
                     $error_name = $_SESSION['error_name'];
                     echo $error_name;
+                    $error_30 = $_SESSION['error_30'];
+                    echo $error_30;
                     ?>
                     </p>
                 </div>
@@ -207,6 +209,8 @@ session_start();
                     <?php
                     $error_age = $_SESSION['error_age'];
                     echo $error_age;
+                    $error_exists = $_SESSION['error_exists'];
+                    echo $error_exists;
                     ?>
                     </p>
                 </div>
@@ -242,6 +246,8 @@ session_start();
                     <?php
                     $error_content = $_SESSION['error_content'];
                     echo $error_content;
+                    $error_1000 = $_SESSION['error_1000'];
+                    echo $error_1000;
                     ?>
                     </p>
                 </div>
@@ -258,8 +264,5 @@ session_start();
   </body>
 </html>
 <?php
-unset($_SESSION['error_name']);
-unset($_SESSION['error_age']);
-unset($_SESSION['error_gender']);
-unset($_SESSION['error_content']);
+session_destroy();
 ?>

@@ -16,8 +16,8 @@ $data = [
 ];
 
  -->
- <?php
- $data = [
+<?php
+$data = [
   ['name' => '中村', 'age' => 27],
   ['name' => '田中', 'age' => 25],
   ['name' => '高橋', 'age' => 29],
@@ -26,13 +26,7 @@ $data = [
 ];
 
 foreach($data as $value){
-  foreach($value as $name1 => $name2){
-  if($name1 == 'name'){
-  echo "名前は{$name2}です。";
-  }
-  else{
-    echo "年齢は{$name2}歳です。<br>";
-  }
+  echo "名前は{$value['name']}です。";
+  echo "年齢は{$value['age']}歳です。<br>"; 
 }
-  }
 ?>
