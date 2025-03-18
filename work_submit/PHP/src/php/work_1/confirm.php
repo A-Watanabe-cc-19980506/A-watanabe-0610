@@ -81,11 +81,7 @@ if (mb_strlen($_POST['content']) > 1000) {
                                 6 => "60~69歳",
                                 7 => "70歳以上",
                             ];
-                            foreach($age as $key => $value){
-                                if($key == $_POST["age"]){
-                                    echo $value;
-                                }
-                            }
+                            echo $age[$_POST["age"]];
                             ?>
                         </p>
                     </div>
