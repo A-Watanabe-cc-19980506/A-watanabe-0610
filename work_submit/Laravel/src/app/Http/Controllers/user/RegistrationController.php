@@ -18,6 +18,7 @@ class RegistrationController extends Controller
     //新規登録・確認画面
     public function confirm(RegistUserRequest $request){
 
+       
         //セッションにリクエストの中身を全て保存
         session()->put([
             'last_name_kana'   => $_POST['last_name_kana'],
@@ -29,10 +30,15 @@ class RegistrationController extends Controller
         ]);
         //確認画面表示
         return view('user.registration.confirm');
+
     }
     //新規登録・完了画面
     public function completed(Request $request){
-        
+
+        //戻るボタンを押された時はリダイレクト
+        if ($request->input('back') === 'back') {
+            return redirect()->route('registration.index')->withInput();
+        }
        // セッション中の全データを取得する
         $user_data = $request->session()->all();
        //データベースに追加する
