@@ -339,12 +339,6 @@ input[type="checkbox" i] {
     line-height: 100px;
 }
 
-.slide_mikan {
-    width: 100%;
-    position: absolute;
-    display: flex;
-}
-
 .all_photo {
     width: 50%;
 }
@@ -362,7 +356,20 @@ input[type="checkbox" i] {
     padding: 0 20px;
     box-sizing: border-box;
 }
-
+.gra_setumei {
+    background-color: #ba55d3;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+.itigo_setumei {
+    background-color: #dc143c;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
 .content_title {
     color: white;
     font-family: Serif;
@@ -422,7 +429,11 @@ input[type="checkbox" i] {
     margin: auto;
     position: relative;
 }
-
+.slide_mikan {
+    width: 100%;
+    position: absolute;
+    display: flex;
+}
 .slide_budou {
     display: none;
     width: 100%;
@@ -434,7 +445,12 @@ input[type="checkbox" i] {
     width: 100%;
     position: absolute;
 }
-
+.slide {
+    display: none;
+}
+.slide.active {
+    display: flex;
+}
 .select_area {
     width: 50%;
     height: 50px;
