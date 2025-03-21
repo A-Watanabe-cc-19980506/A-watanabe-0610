@@ -4,6 +4,8 @@
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
+  <!-- ログインしていない状態で表示するページ -->
+  @if (!Auth::check())
   <body>
     <div id="container">
       <p class="title">ログイン</p>
@@ -36,5 +38,18 @@
       </form>
       <a class="regist_link" href="{{ route('registration.index')}}">会員登録がまだの方はコチラ</a>
     </div>  
- </body>
+  </body>
+  @endif
+  <!-- ログインした状態でアクセスしたとき表示するページ -->
+  @if( Auth::check() )
+  <body>
+    <div id="container">
+      <p class="title">ログアウト</p>
+      <form method="get" action="{{ route('logout') }}">
+       @csrf
+        <input class="submit_btn" type="submit" value="ログアウト">   
+      </form>
+    </div> 
+  </body>
+  @endif
 </html>
