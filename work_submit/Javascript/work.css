@@ -17,12 +17,10 @@
 }
 
 .company_name {
-    font-family: Serif;
     font-size: 1.5vw;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-weight: bold;
+    font-family: Serif;
+    display: inline;
 }
 
 .top3 {
@@ -100,15 +98,27 @@
     font-family: Serif;
     text-decoration: none;
 }
-
+.nav-unshown {
+    display: none;
+}
 #burger-drawer {
     position: fixed;
 }
-
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
 .barger-unshown {
     display: none;
 }
-
+input[type="checkbox" i] {
+    background-color: initial;
+    cursor: default;
+    appearance: auto;
+    box-sizing: border-box;
+    margin: 3px 3px 3px 4px;
+    padding: initial;
+    border: initial;
+}
 input[type="checkbox" i] {
     background-color: initial;
     cursor: default;
@@ -289,14 +299,15 @@ input[type="checkbox" i] {
     margin-inline-end: 0;
     font-weight: bold;
 }
-
+.naiyoubun {
+    opacity: 0;
+    }
 .naiyou {
     opacity: 1;
     transition: opacity 3s;
     overflow-wrap: nomal;
     font-family: Serif;
 }
-
 .p {
     display: block;
     margin-block-start: 1em;
@@ -304,7 +315,17 @@ input[type="checkbox" i] {
     margin-inline-start: 0;
     margin-inline-end: 0;
 }
-
+#pon {
+    animation: fadeIn 3s ease-in-out forwards;
+    }
+    @keyframes pon {
+        0%, 100% { 
+          opacity: 0;
+        }
+        50% { 
+          opacity: 1;
+        }
+      }
 .biyou_pink {
     background-color: #e0c0c0;
     transition: background-color 2s;
@@ -316,10 +337,11 @@ input[type="checkbox" i] {
 }
 
 .cicle_biyou_title {
-    opacity: 1;
+    opacity: 0;
     transition: opacity 3s;
     text-align: center;
     font-family: Serif;
+    animation: fadeIn 3s ease-in-out forwards;
 }
 
 .cicle_zou_title {
@@ -328,7 +350,6 @@ input[type="checkbox" i] {
     text-align: center;
     font-family: Serif;
 }
-
 .zou_green {
     background-color: #D5EAD8;
     transition: opacity 3s;
@@ -512,7 +533,7 @@ input[type="checkbox" i] {
     margin: auto;
 }
 
-.main_form {
+#main_form {
     margin: auto;
     width: 90%;
 }
