@@ -14,7 +14,6 @@ body{
     z-index: 1;
     background-color: aliceblue;
 }
-
 .header_inner{
     position: relative;
     padding: 0 20px;
@@ -28,21 +27,18 @@ body{
 li{
     list-style: none;
 }
+.header{
+
+}
 
 /*メニューを横並びにする*/
 .menu{
     display: flex;
-}
-/*ナビメニューのデザイン*/
-.menu ul{
-    top: 193%;
-    right: 0%;
     color: black;
-    width: 100%;
 }
+
 .menu li{
-    width: 120px;
-    text-align: center;
+    padding: 0 15px;
 }
 .menu li a{
     text-decoration: none;
@@ -313,7 +309,7 @@ li{
 /*フルーツを選ぶところ*/
 #fruit_selection{
     position: relative;
-    height:800px;
+    height:80vh;
     width: 100%;
     margin: auto;
 }
@@ -325,8 +321,7 @@ li{
     margin-bottom: 20px;
 }
 #fruit_img{
-    height: 660px;
-    margin-bottom: 0px;
+    height: 80vh;
 }
 /*オレンジの全体枠*/
 #fruit_orange{
@@ -337,6 +332,7 @@ li{
     left: 0;
     right: 0;
     margin: auto;
+    z-index: 0;
 }
 /*オレンジの写真を枠の中に伸びないように*/
 #img_orange img{
@@ -392,6 +388,7 @@ li{
     left: 0;
     right: 0;
     margin:auto;
+    z-index: -1;
 }
 /*ぶどうの写真を枠の中に伸びないように*/
 #img_grape img{
@@ -440,6 +437,7 @@ li{
     left: 0;
     right: 0;
     margin:auto;
+    z-index: -1;
 }
 /*いちごの写真を枠の中に伸びないように*/
 #img_strawberry img{
@@ -485,7 +483,7 @@ li{
     display: flex;
     justify-content: center;
     margin:50px auto;
-
+    margin-bottom: 50px;
 }
 .change_hover div{
     height: 20px;
@@ -515,6 +513,7 @@ li{
 
 
 /*お問い合わせ*/
+
 /*お問い合わせタイトル*/
 #contact_title{
     font-weight: bold;
@@ -642,6 +641,7 @@ hr{
     #present{
         width: 100%;
     }
+
 
 /*イチゴのレスポンシブデザイン*/
     #strawberry_explanation{

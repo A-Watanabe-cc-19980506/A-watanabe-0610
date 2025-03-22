@@ -14,14 +14,12 @@
                 <h4 class="company_name">
                     株式会社LWF
                 </h4>
-                <div>
-                    <nav> 
-                        <ul class="menu">
-                            <li><a href="#section1">果物のある生活</a></li>
-                            <li><a href="#section2">果物紹介</a></li>
-                            <li><a href="#form">お問い合わせ</a></li>
-                        </ul>
-                    </nav>
+                <div class="header"> 
+                    <ul class="menu">
+                        <li><a href="#section1">果物のある生活</a></li>
+                        <li><a href="#section2">果物紹介</a></li>
+                        <li><a href="#form">お問い合わせ</a></li>
+                    </ul>
                 </div>
             </div>
         </header>
@@ -156,12 +154,11 @@
                     </div>
                 </div>
             </div>
-            <div class="change_hover">
-                <div id="orange_hover" class="hover_button"></div>
-                <div id="grape_hover" class="hover_button"></div>
-                <div id="strawberry_hover" class="hover_button"></div>
-            </div>
-            
+        </div>
+        <div class="change_hover">
+            <div id="orange_hover" class="hover_button"></div>
+            <div id="grape_hover" class="hover_button"></div>
+            <div id="strawberry_hover" class="hover_button"></div>
         </div>
         
 
@@ -182,20 +179,20 @@
                         <td>
                             <select id="age" name="age">
                                 <option value="20歳未満">20歳未満</option>
-                                <option value="20~29歳"></option>
-                                <option value="30~39歳"></option>
-                                <option value="40~49歳"></option>
-                                <option value="50~59歳"></option>
-                                <option value="60~69歳"></option>
-                                <option value="70歳以上"></option>
+                                <option value="20~29歳">20~29歳</option>
+                                <option value="30~39歳">30~39歳</option>
+                                <option value="40~49歳">40~49歳</option>
+                                <option value="50~59歳">50~59歳</option>
+                                <option value="60~69歳">60~69歳</option>
+                                <option value="70歳以上">70歳以上</option>
                             </select>
                         </td>
                     </tr>
                     <tr>
                         <th>性別</th>
                         <td>
-                            <input type="radio" name="sex" value="man">男性<br>
-                            <input type="radio" name="sex" value="woman">女性
+                            <label><input type="radio" name="sex" value="man">男性<br></label>
+                            <label><input type="radio" name="sex" value="woman">女性</label>
                         </td>
                     </tr>
                     <tr>
