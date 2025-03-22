@@ -27,9 +27,6 @@ body{
 li{
     list-style: none;
 }
-.header{
-
-}
 
 /*メニューを横並びにする*/
 .menu{
@@ -615,7 +612,6 @@ hr{
     #three_column{
         display: flex;
     }
-
 }
 
 @media screen and (max-width: 400px){
@@ -716,49 +712,50 @@ hr{
         width: 100%;  
         
     }
-/*オレンジのレスポンシブデザイン*/
-#orange_explanation{
-    left: 0;
-    text-shadow:1px 1px 2px black;
-    background-image: url(img/orange.jpg);
-    background-repeat: no-repeat;
-    background-size: cover;
-    height: 100%;
-}
-#orange_title{
-    font-size: 8vw;
-    margin-left: 30vw;
-}
-#kounou{
-    font-size: 5vw;
-    margin-top: 20px;
-    
-}
-#yoiorange{
-    font-size: 5vw;
-    margin-top: 15px;
-    margin-left: 20px;
-}
-.detail{
-    font-size: 4vw;
-    margin-left: 20px;
-    margin-top: -10px;
-}
-.good_list{
-    font-size: 4vw;
-    line-height: 25px;
-}
-#img_orange img{
-    width: 100%;  
-    
-}
-#fruit_img{
-    height: 75%;
-}
+    /*オレンジのレスポンシブデザイン*/
+    #orange_explanation{
+        left: 0;
+        text-shadow:1px 1px 2px black;
+        background-image: url(img/orange.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 100%;
+    }
+    #orange_title{
+        font-size: 8vw;
+        margin-left: 30vw;
+    }
+    #kounou{
+        font-size: 5vw;
+        margin-top: 20px;
+        
+    }
+    #yoiorange{
+        font-size: 5vw;
+        margin-top: 15px;
+        margin-left: 20px;
+    }
+    .detail{
+        font-size: 4vw;
+        margin-left: 20px;
+        margin-top: -10px;
+    }
+    .good_list{
+        font-size: 4vw;
+        line-height: 25px;
+    }
+    #img_orange img{
+        width: 100%;  
+        
+    }
+    #fruit_img{
+        height: 75%;
+    }
 
-#orange_hover{
-    margin-right: 0px;
-}
-#grape_hover{
-    margin-right: 0px;
+    #orange_hover{
+        margin-right: 0px;
+    }
+    #grape_hover{
+        margin-right: 0px;
+    }
 }
