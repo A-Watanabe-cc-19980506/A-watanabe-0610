@@ -46,7 +46,7 @@ document.addEventListener('scroll', scrollAddClass);
 
 function hamburger_menu(){
     document.getElementById('nav').classList.toggle('slide');
-    document.getElementById('gray').classList.toggle('remove');
+    document.getElementById('gray').classList.toggle('slide');
 };
 document.getElementById('hamburger_menu').addEventListener('click',function(){
     hamburger_menu();

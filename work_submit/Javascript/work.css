@@ -16,6 +16,7 @@ body{
 }
 
 .header_inner{
+    position: relative;
     padding: 0 20px;
     display: flex;
     align-items: center;
@@ -42,7 +43,6 @@ li{
 .menu li{
     width: 120px;
     text-align: center;
-    
 }
 .menu li a{
     text-decoration: none;
@@ -103,9 +103,6 @@ li{
     width: 100%;
     z-index: 99;
     filter: opacity(50%);
-}
-.remove{
-    transform: translateX(100%);
 }
 
 .SP_menu{
@@ -329,7 +326,7 @@ li{
 }
 #fruit_img{
     height: 660px;
-    margin-bottom: 50px;
+    margin-bottom: 0px;
 }
 /*オレンジの全体枠*/
 #fruit_orange{
@@ -496,10 +493,12 @@ li{
     border-radius: 50%;
     margin: auto;
 }
-.change_hover div:hover{
+.change_hover :hover{
     transform: scale(2.2);
-    position: relative
-
+    position: relative;
+}
+.hover_button{
+    width: 90px;
 }
 
 #orange_hover{
