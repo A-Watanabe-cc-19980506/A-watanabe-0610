@@ -5,30 +5,30 @@ const hover1 = document.getElementById('orange_hover');
 const hover2 = document.getElementById('grape_hover');
 const hover3 = document.getElementById('strawberry_hover');
 
-    hover1.addEventListener('click', () => {
-        // 要素の表示状態を切り替える
-        if (orange.style.display === 'none' || orange.style.display === '') {
-            orange.style.display = 'block';
-            grape.style.display = 'none';
-            strawberry.style.display = 'none';
-        } 
-    });
+hover1.addEventListener('click', () => {
+    // 要素の表示状態を切り替える
+    if (orange.style.display === 'none' || orange.style.display === '') {
+        orange.style.display = 'block';
+        grape.style.display = 'none';
+        strawberry.style.display = 'none';
+    } 
+});
 
-    hover2.addEventListener('click', () => {
-        if (grape.style.display === 'none' || grape.style.display === '') {
-            grape.style.display = 'block';
-            orange.style.display = 'none';
-            strawberry.style.display = 'none';
-        }
-    });
+hover2.addEventListener('click', () => {
+    if (grape.style.display === 'none' || grape.style.display === '') {
+        grape.style.display = 'block';
+        orange.style.display = 'none';
+        strawberry.style.display = 'none';
+    }
+});
 
-    hover3.addEventListener('click', () => {
-        if (strawberry.style.display === 'none' || strawberry.style.display === '') {
-            strawberry.style.display = 'block';
-            orange.style.display = 'none';
-            grape.style.display = 'none';
-        }
-    });
+hover3.addEventListener('click', () => {
+    if (strawberry.style.display === 'none' || strawberry.style.display === '') {
+        strawberry.style.display = 'block';
+        orange.style.display = 'none';
+        grape.style.display = 'none';
+    }
+});
 
 function scrollAddClass() {
     const scrollEffect = document.querySelectorAll('.explanation');
