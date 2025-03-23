@@ -1,13 +1,10 @@
-document.addEventListener('click', (e) => {
-    const menu = document.querySelector('.berger_link_colle');
-    const hamburger = document.querySelector('.burger-drawer');
-  
-    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
-      menu.classList.remove('active');
-    }
-  });
+window.addEventListener('load', function(){})
+document.addEventListener('DOMContentLoaded', function() {
 
-
+    document.querySelector('.burger-drawer').addEventListener('click', function() {
+        document.querySelector('.burger_link_colle').classList.toggle('open');
+    });
+});
   
 window.addEventListener('scroll', function () {
     const scroll = window.scrollY;
@@ -36,6 +33,22 @@ function setupButtons(buttonSelector, contentSelector) {
             }
         });
     });
+}
+
+setupButtons('.ora_col_button', '.slide_mikan');
+setupButtons('.gra_col_button', '.slide_budou');
+setupButtons('.aka_col_button', '.slide_itigo');
+
+buttons.forEach((button) => {
+    button.addEventListener('click', function () {
+        contents.forEach(content => content.classList.remove('active'));
+
+        let targetContent = document.querySelector(contentSelector);
+        if (targetContent) {
+            targetContent.classList.add('alaska');
+        }
+    });
+});
 }
 
 setupButtons('.ora_col_button', '.slide_mikan');

@@ -87,7 +87,11 @@
     opacity: 0;
     animation: fadeIn 3s ease-in-out forwards;
 }
-
+@media screen and (max-width: 400px) {
+    .toptext {
+        font-size: 5.5vw;
+    }
+}
 @keyframes fadeIn {
 
     0%,
@@ -113,10 +117,10 @@
 .nav-unshown {
     display: none;
 }
-.berger_link_colle active {
+.burger_link_colle active {
     display: block;
     }
-#burger-drawer {
+.burger-drawer {
     position: fixed;
 }
 .grobal_link ul {
@@ -134,7 +138,7 @@
     }
 
 @media screen and (max-width: 400px) {
-    #burger-drawer {
+    .burger-drawer {
         z-index: 10002;
     }
 }
@@ -143,7 +147,7 @@ input:not([type="image" i]) {
     box-sizing: border-box;
 }
 
-.barger-unshown {
+.burger-unshown {
     display: none;
 }
 
@@ -161,14 +165,14 @@ input[type="checkbox" i] {
     border: initial;
 }
 
-#berger-open {
+#burger-open {
     display: inline-block;
     width: 30px;
     height: 22px;
     vertical-align: middle;
 }
 
-#berger-open span {
+#burger-open span {
     position: absolute;
     height: 3px;
     width: 25px;
@@ -179,16 +183,16 @@ input[type="checkbox" i] {
     cursor: pointer;
 }
 
-#berger-open span:before {
+#burger-open span:before {
     bottom: -8px;
 }
 
-#berger-open span:after {
+#burger-open span:after {
     bottom: -16px;
 }
 
-#berger-open span:before,
-#berger-open span:after {
+#burger-open span:before,
+#burger-open span:after {
     position: absolute;
     height: 3px;
     width: 25px;
@@ -199,7 +203,7 @@ input[type="checkbox" i] {
     cursor: pointer;
 }
 
-#berger-close {
+#burger-close {
     display: none;
     position: fixed;
     z-index: 99;
@@ -212,13 +216,13 @@ input[type="checkbox" i] {
     transition: .3s ease-in-out;
 }
 
-#berger-input:checked~#berger-content {
+#burger-input:checked~#burger-content {
     -webkit-transform: translateX(0%);
     transform: translateX(0%);
     box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
 }
 
-#berger-content {
+#burger-content {
     overflow: auto;
     position: fixed;
     top: 0;
@@ -234,13 +238,24 @@ input[type="checkbox" i] {
 }
 
 
-.berger_link_colle {
+.burger_link_colle {
     display: flex;
     align-items: center;
     list-style-type: none;
     padding: 0;
 }
-
+.burger_link_colle {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100vh;
+    background: #333;
+    transition: left 0.3s ease-in-out;
+}
+.burger_link_colle.open {
+    left:0;
+    } 
 .grobal_link {
     padding: 0 15px;
 }
@@ -251,7 +266,7 @@ li {
     unicode-bidi: isolate;
 }
 
-.berger_grobal {
+.burger_grobal {
     text-decoration: none;
     color: black;
     font-family: Serif;
