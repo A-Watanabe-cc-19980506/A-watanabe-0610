@@ -10,6 +10,12 @@
     unicode-bidi: isolate;
 }
 
+@media screen and (max-width: 400px) {
+    #top {
+        display: none;
+    }
+}
+
 .company_LOGO {
     display: flex;
     justify-content: left;
@@ -79,16 +85,21 @@
     font-weight: bold;
     font-family: Serif;
     opacity: 0;
-  animation: fadeIn 3s ease-in-out forwards;
+    animation: fadeIn 3s ease-in-out forwards;
 }
+
 @keyframes fadeIn {
-    0%, { 
-      opacity: 0;
-    }
-    100% { 
-      opacity: 1;
-    }
-  }
+
+    0%,
+    {
+    opacity: 0;
+}
+
+100% {
+    opacity: 1;
+}
+}
+
 .subtitle {
     height: 1px;
     padding-top: 40px;
@@ -98,27 +109,48 @@
     font-family: Serif;
     text-decoration: none;
 }
+
 .nav-unshown {
     display: none;
 }
+.berger_link_colle active {
+    display: block;
+    }
 #burger-drawer {
     position: fixed;
 }
+.grobal_link ul {
+    display: flex;
+    gap: 20px;
+    }
+.geobal_link li {
+    list-style: none;
+    }
+.grobal_link a {
+    text-decoration: none;
+    color: black;
+    font-family: Serif;
+    font-size: 1.1vw;
+    }
+
+@media screen and (max-width: 400px) {
+    #burger-drawer {
+        z-index: 10002;
+    }
+}
+
 input:not([type="image" i]) {
     box-sizing: border-box;
 }
+
 .barger-unshown {
     display: none;
 }
-input[type="checkbox" i] {
-    background-color: initial;
-    cursor: default;
-    appearance: auto;
+
+input:not([type="image" i]) {
     box-sizing: border-box;
-    margin: 3px 3px 3px 4px;
-    padding: initial;
-    border: initial;
 }
+
 input[type="checkbox" i] {
     background-color: initial;
     cursor: default;
@@ -151,6 +183,10 @@ input[type="checkbox" i] {
     bottom: -8px;
 }
 
+#berger-open span:after {
+    bottom: -16px;
+}
+
 #berger-open span:before,
 #berger-open span:after {
     position: absolute;
@@ -173,7 +209,13 @@ input[type="checkbox" i] {
     height: 100%;
     background: black;
     opacity: 0;
-    transition: .3sease-in-out;
+    transition: .3s ease-in-out;
+}
+
+#berger-input:checked~#berger-content {
+    -webkit-transform: translateX(0%);
+    transform: translateX(0%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
 }
 
 #berger-content {
@@ -185,12 +227,12 @@ input[type="checkbox" i] {
     width: 100%;
     height: 10%;
     background: #fff;
-    transition: .3sease-in-out;
-    /* -webkit-transform: translateX(-105%); */
+    transition: .3s ease-in-out;
     transform: translateX(-105%);
     display: flex;
     justify-content: center;
 }
+
 
 .berger_link_colle {
     display: flex;
@@ -201,6 +243,12 @@ input[type="checkbox" i] {
 
 .grobal_link {
     padding: 0 15px;
+}
+
+li {
+    display: list-item;
+    text-align: -webkit-match-parent;
+    unicode-bidi: isolate;
 }
 
 .berger_grobal {
@@ -216,6 +264,7 @@ input[type="checkbox" i] {
     display: flex;
     justify-content: space-between;
 }
+
 @media screen and (max-width: 1024px) {
     .content_1 {
         display: block;
@@ -243,17 +292,20 @@ input[type="checkbox" i] {
     margin-left: 50px;
     margin-right: 50px;
 }
+
 @media screen and (max-width: 1024px) {
     .kbz:nth-child(2) {
         margin-right: 0px;
         margin-left: 0px;
     }
 }
+
 @media screen and (max-width: 1024px) {
     .kbz {
         width: 100%;
     }
 }
+
 .kenkou_orange {
     background-color: #ff7f50;
     transition: background-color 1s;
@@ -262,6 +314,23 @@ input[type="checkbox" i] {
     margin: auto;
     text-align: center;
     line-height: 100px;
+    opacity: 0;
+}
+
+#ppp {
+    animation: fadeIn 3s ease-in-out forwards;
+}
+
+@keyframes ppp {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
 }
 
 .cicre_kenkou_title {
@@ -299,15 +368,18 @@ input[type="checkbox" i] {
     margin-inline-end: 0;
     font-weight: bold;
 }
+
 .naiyoubun {
     opacity: 0;
-    }
+}
+
 .naiyou {
     opacity: 1;
     transition: opacity 3s;
     overflow-wrap: nomal;
     font-family: Serif;
 }
+
 .p {
     display: block;
     margin-block-start: 1em;
@@ -315,17 +387,23 @@ input[type="checkbox" i] {
     margin-inline-start: 0;
     margin-inline-end: 0;
 }
+
 #pon {
     animation: fadeIn 3s ease-in-out forwards;
+}
+
+@keyframes pon {
+
+    0%,
+    100% {
+        opacity: 0;
     }
-    @keyframes pon {
-        0%, 100% { 
-          opacity: 0;
-        }
-        50% { 
-          opacity: 1;
-        }
-      }
+
+    50% {
+        opacity: 1;
+    }
+}
+
 .biyou_pink {
     background-color: #e0c0c0;
     transition: background-color 2s;
@@ -334,10 +412,11 @@ input[type="checkbox" i] {
     margin: auto;
     text-align: center;
     line-height: 100px;
+    opacity: 0;
 }
 
 .cicle_biyou_title {
-    opacity: 0;
+    opacity: 1;
     transition: opacity 3s;
     text-align: center;
     font-family: Serif;
@@ -350,6 +429,23 @@ input[type="checkbox" i] {
     text-align: center;
     font-family: Serif;
 }
+
+#popon {
+    animation: fadeIn 3s ease-in-out forwards;
+}
+
+@keyframes popon {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
 .zou_green {
     background-color: #D5EAD8;
     transition: opacity 3s;
@@ -358,12 +454,17 @@ input[type="checkbox" i] {
     margin: auto;
     text-align: center;
     line-height: 100px;
+    opacity: 0;
 }
 
 .all_photo {
     width: 50%;
 }
-
+@media screen and (max-width: 400px) {
+    .all_photo {
+        display: none;
+    }
+}
 .photo {
     width: 100%;
     height: 75vh;
@@ -377,6 +478,18 @@ input[type="checkbox" i] {
     padding: 0 20px;
     box-sizing: border-box;
 }
+@media screen and (max-width: 400px) {
+    .ora_setumei {
+        background-image: url(img/orange.jpg);
+    }
+}
+@media screen and (max-width: 400px) {
+    .ora_setumei {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+}
 .gra_setumei {
     background-color: #ba55d3;
     width: 50%;
@@ -384,6 +497,7 @@ input[type="checkbox" i] {
     padding: 0 20px;
     box-sizing: border-box;
 }
+
 .itigo_setumei {
     background-color: #dc143c;
     width: 50%;
@@ -391,6 +505,7 @@ input[type="checkbox" i] {
     padding: 0 20px;
     box-sizing: border-box;
 }
+
 .content_title {
     color: white;
     font-family: Serif;
@@ -398,21 +513,36 @@ input[type="checkbox" i] {
     font-size: 2.6vw;
     margin: 20px 0 0 0;
 }
-
+@media screen and (max-width: 400px) {
+    .content_title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
 .content_sub {
     color: white;
     font-family: Serif;
     font-size: 1.6vw;
     margin: 0;
 }
-
+@media screen and (max-width: 400px) {
+    .content_sub {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
 .content_subtitle {
     color: white;
     font-family: Serif;
     font-size: 1.1vw;
     margin: 0;
 }
-
+@media screen and (max-width: 400px) {
+    .content_subtitle {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
 .h4 {
     display: block;
     margin-block-start: 1.33em;
@@ -426,7 +556,12 @@ input[type="checkbox" i] {
     list-style-type: none;
     padding: 0;
 }
-
+@media screen and (max-width: 400px) {
+    .all_content {
+        list-style: none;
+        padding: 0;
+    }
+}
 .slide_text {
     color: white;
     font-family: Serif;
@@ -434,7 +569,13 @@ input[type="checkbox" i] {
     font-size: 1.3vw;
     padding-bottom: 10px;
 }
-
+@media screen and (max-width: 400px) {
+    .slide_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+}
 .ul {
     display: block;
     margin-block-start: 1em;
@@ -450,11 +591,13 @@ input[type="checkbox" i] {
     margin: auto;
     position: relative;
 }
+
 .slide_mikan {
     width: 100%;
     position: absolute;
     display: flex;
 }
+
 .slide_budou {
     display: none;
     width: 100%;
@@ -466,12 +609,15 @@ input[type="checkbox" i] {
     width: 100%;
     position: absolute;
 }
+
 .slide {
     display: none;
 }
+
 .slide.active {
     display: flex;
 }
+
 .select_area {
     width: 50%;
     height: 50px;
@@ -492,9 +638,10 @@ input[type="checkbox" i] {
     margin: auto;
     border: none;
 }
+
 .ora_col_button:hover {
-    transform: scale(2.2,2.2);
-    }
+    transform: scale(2.2, 2.2);
+}
 
 .gra_col_button {
     background-color: #ba55d3;
@@ -504,9 +651,11 @@ input[type="checkbox" i] {
     margin: auto;
     border-radius: 50%;
 }
+
 .gra_col_button:hover {
-    transform: scale(2.2,2.2);
-    }
+    transform: scale(2.2, 2.2);
+}
+
 .aka_col_button {
     background-color: #dc143c;
     width: 20px;
@@ -515,9 +664,10 @@ input[type="checkbox" i] {
     margin: auto;
     border-radius: 50%;
 }
+
 .aka_col_button:hover {
-    transform: scale(2.2,2.2);
-    }
+    transform: scale(2.2, 2.2);
+}
 
 .sub_title {
     height: 1px;

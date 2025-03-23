@@ -1,3 +1,14 @@
+document.addEventListener('click', (e) => {
+    const menu = document.querySelector('.berger_link_colle');
+    const hamburger = document.querySelector('.burger-drawer');
+  
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('active');
+    }
+  });
+
+
+  
 window.addEventListener('scroll', function () {
     const scroll = window.scrollY;
     const windowHeight = window.innerHeight;
