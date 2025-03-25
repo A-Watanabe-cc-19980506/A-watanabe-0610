@@ -151,7 +151,7 @@ session()->forget(['last_name_kana', 'first_name_kana', 'last_name_kanji', 'firs
 
       <div></div>
       <label class="input_label" for="password">パスワード</label>
-      <input class="text_input_w100" id="password" value="" type="password" name="password" required>
+      <input class="text_input_w100" id="password" value="" type="password" name="password" required maxlength="50" minlength="7" >
 
       {{-- エラーメッセージ --}}
       @if ($errors->has('password'))

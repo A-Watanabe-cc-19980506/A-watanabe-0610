@@ -1,7 +1,7 @@
 @php
 use Illuminate\Support\Facades\Auth;
 
-$old_email = old('email'); //リダイレクト元から取得したoldを変数に代入
+$old_email = old('email'); //oldセッションを変数に代入
 
 @endphp 
 
@@ -46,7 +46,7 @@ $old_email = old('email'); //リダイレクト元から取得したoldを変数
 
       <input class="submit_btn" type="submit" value="ログイン">
     </form>
-    <a class="regist_link" href="/authenticate/register">会員登録がまだの方はコチラ</a>
+    <a class="regist_link" href="/auth/register">会員登録がまだの方はコチラ</a>
   </div>
 </body>
 

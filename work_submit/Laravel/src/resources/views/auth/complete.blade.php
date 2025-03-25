@@ -10,12 +10,12 @@
     <div id="container">
         <p class="title">ユーザー登録が完了しました。</p>
         <div class="top_btn">
-            <a class="back_to_top_text_color" href="#">トップへ戻る</a>
+            <a class="back_to_top_text_color" href="/top">トップへ戻る</a>
         </div>
         <div class="padding"></div>
 
         <div class="login_btn">
-            <a class="login_text_color" href="#">ログイン</a>
+            <a class="login_text_color" href="/auth/login">ログイン</a>
         </div>
     </div>
 </body>

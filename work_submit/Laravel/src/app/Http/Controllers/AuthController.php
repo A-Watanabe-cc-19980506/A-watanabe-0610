@@ -22,7 +22,7 @@ class AuthController extends BaseController
     //会員登録
     public function confirm(RegistUserRequest $request)
     {
-        return view('authentication.confirm');
+        return view('auth.confirm');
     }
 
     //会員情報をテーブルに登録
@@ -37,7 +37,7 @@ class AuthController extends BaseController
         $user->password = Hash::make(session('password'));
         $user->role = 0; //一般ユーザー
         $user->save();
-        return view('authentication.complete');
+        return view('auth.complete');
     }
 
     //ログイン認証
