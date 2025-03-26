@@ -1,6 +1,6 @@
 <html>
   <head>
-    <title>新規会員登録</title>
+    <title>登録情報確認</title>
     <link rel="stylesheet" href="{{ asset('css/register.css') }}">
   </head>
   <body>
