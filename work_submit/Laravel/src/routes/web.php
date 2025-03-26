@@ -20,3 +20,26 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+// 新規登録/ログイン画面
+Route::group(['prefix' => '/register', 'as' => 'register.'], function(){
+  // ログイン画面
+  Route::get('/sign_in', 'register\SignInController@sign_in')->name('sign_in');
+  // 戻るボタン
+  Route::post('/back', 'register\SignUpController@back')->name('back');
+  // 新規登録画面
+  Route::get('/sign_up', 'register\SignUpController@sign_up')->name('sign_up');
+  // 確認画面
+  Route::post('/confirm', 'register\SignUpController@confirm')->name('confirm');
+  // 登録完了画面
+  Route::post('/complete', 'register\SignUpController@complete')->name('complete');
+});
+
+// 一般ユーザー画面
+Route::group(['prefix' => '/work', 'as' => 'work.'], function(){
+  // トップページ
+  Route::get('/index', 'work\ItemController@index')->name('index');
+  Route::post('/index', 'work\ItemController@index')->name('index.post');
+  // ログアウト
+  Route::post('/logout', 'work\ItemController@logout')->name('logout');
+});

@@ -1,0 +1,33 @@
+.header_top{
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid silver;
+  width: 100%;
+}
+
+.title{
+  font-size: 1.2em;
+}
+.header_lists{
+  display: flex;
+  justify-content: space-around;
+}
+
+.header_list{
+  list-style: none;
+}
+
+.header_list_link{
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  text-decoration: none;
+  color: black;
+}
+
+.header_bottoms{
+  display: flex;
+  justify-content: left;
+}

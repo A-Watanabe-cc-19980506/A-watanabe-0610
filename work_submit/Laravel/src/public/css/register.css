@@ -1,0 +1,162 @@
+/* 共通 */
+.register_wrap {
+  width: 50%; 
+  margin: 42px auto;
+  padding: 20px;
+  text-align: center;
+}
+h2{
+  margin: 20px auto 23px auto;
+}
+/* ログイン画面 */
+.sign_in_email, .sign_in_password, .sign_in_btn{
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: bold;
+}
+
+.sign_in_email_form, .sign_in_password_form{
+  height: 51px;
+  width: 100%;
+  border: solid 1px #D3D3D3;
+  margin-bottom: 20px;
+}
+
+.sign_in_btn{
+  height: 51px;
+  width: 100%;
+  font-size: 13px;
+  background-color: red;
+  color: white;
+  text-align: center;
+  border: 0px;
+  margin-top: 10px;
+}
+
+.jump_sign_up{
+  display: block;
+  text-align: right;
+  margin-top: -8px;
+}
+
+
+/* 新規登録画面 */
+.sign_up_kana_area, .sign_up_kanji_area{
+  display: flex;
+  justify-content: space-between;
+}
+
+.sign_up_kana_last_name, .sign_up_kana_first_name,
+.sign_up_kanji_last_name,.sign_up_kanji_first_name,
+.sign_up_email, .sign_up_password{
+  text-align: left;
+  font-weight: bold;
+  font-size: 14.5px;
+}
+
+.sign_up_kana_last_name_form, .sign_up_kana_first_name_form,
+.sign_up_kanji_last_name_form,.sign_up_kanji_first_name_form,
+.sign_up_email_form, .sign_up_password_form{
+  height: 40px;
+  width: 100%;
+  border: solid 1px #D3D3D3;
+  margin-bottom: 20px;
+  
+}
+
+.sign_up_kana_last_name_form, .sign_up_kana_first_name_form,
+.sign_up_kanji_last_name_form,.sign_up_kanji_first_name_form{
+  width: 340px;
+}
+
+.sign_up_email_form{
+  margin-bottom: 30px;
+}
+
+/* .register_btn{
+  height: 42px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: bold;
+  background-color: red;
+  color: white;
+  text-align: center;
+  border: 0px;
+  margin-top: 10px;
+} */
+
+
+/* 確認画面 */
+.sign_up_kana_last_name_confirm, .sign_up_kana_first_name_confirm,
+.sign_up_kanji_last_name_confirm,.sign_up_kanji_first_name_confirm,
+.sign_up_email_confirm{
+  height: 40.5px;
+  width: 334px;
+  border: solid 1px #D3D3D3;
+  margin-bottom: 18px;
+  text-align: left;
+  padding-left: 2px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+}
+
+.sign_up_email_confirm{
+  width: 100%;
+}
+
+.register_btn, .back_btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 42px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: bolder;
+  color: white;
+  text-align: center;
+  border: 0px;
+  margin-top: 10px;
+}
+
+.register_btn{
+  background-color: red;
+}
+
+.back_btn{
+  background-color: #0063FF;
+}
+
+
+/* 登録完了画面 */
+.register_btn_complete, .login_btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 42.8px;
+  width: 100%;
+  font-size: 13.5px;
+  font-weight: bolder;
+  color: white;
+  text-align: center;
+  border: 0px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.register_btn_complete{
+  background-color: red;
+}
+
+.login_btn{
+  background-color: #0063FF;
+}
+/* エラーメッセージ */
+
+
+.error-message {
+  text-align: left;
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
