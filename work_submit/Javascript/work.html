@@ -4,68 +4,66 @@
     <meta charset="utf-8">
     <title>株式会社LWF</title>
     <link rel="stylesheet" href="work.css">
-    <meta name="viewport" content="width=device-width,initial-scal=1.0,minimum-scale=1.0">
+    <!----- ビューポート---------->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
 <body>
-    <div id="top">
-        <div class="company_LOGO">
+    <!-- グローバルナビ -->
+    <div id="global_top">
+        <div class="global_logo">
             <p class="company_name">株式会社LWF</p>
         </div>
-        <div class="top3">
-            <ul class="top3_link">
-                <li class="top1">
-                    <a href="#link1" class="li_cho">果物のある生活</a>
+        <div class="choice_global_nav">
+            <ul class="link_collection">
+                <li class="global_link">
+                    <a href="#link1" class="global_li">果物のある生活</a>
                 </li>
-                <li class="top1">
-                    <a href="#link2" class="li_cho">果物紹介</a>
+                <li class="global_link">
+                    <a href="#link2" class="global_li">果物紹介</a>
                 </li>
-                <li class="top1">
-                    <a href="#link3" class="li_cho">お問い合わせ</a>
+                <li class="global_link">
+                    <a href="#link3" class="global_li">お問い合わせ</a>
                 </li>
             </ul>
         </div>
     </div>
-    <!--バーガー-->
-    <div class="burger-drawer">
-        <input id="burger-input" type="checkbox" class="burger-unshown">
-        <label id="burger-open" for="burger-input">
+    <!-- ハンバーガー -->
+    <div class="nav-drawer">
+        <input id="nav-input" type="checkbox" class="nav-unshown">
+        <label id="nav-open" for="nav-input">
             <span>
-            
+
             </span>
         </label>
-        <label class="burger-unshown" id="burger-close" for="burger-input"></label>
-        <div id="burger-content">
-            <ul class="burger_link_colle open">
-                <li class="grobal_link">
-                    <a href="#link1" class="burger_grobal">果物のある生活</a>
-                </li>
-                <li class="grobal_link">
-                    <a href="#link2" class="burger_grobal">果物紹介</a>
-                </li>
-                <li class="grobal_link">
-                    <a href="#link3" class="burger_groba">お問い合わせ</a>
-                </li>
+        <label class="nav-unshown" id="nav-close" for="nav-input"></label>
+        <div id="nav-content">
+            <ul class="link_collection">
+                <li class="global_link"><a href="#link1" class="global_li">果物のある生活</a></li>
+                <li class="global_link"><a href="#link2" class="global_li">果物紹介</a></li>
+                <li class="global_link"><a href="#link3" class="global_li">お問い合わせ</a></li>
             </ul>
         </div>
     </div>
+    <!-- メインコンテンツ -->
     <div id="main">
+        <!--画像 -->
         <div class="top_area">
-
             <div class="text_box">
-                <p class="toptext">果物のある生活を</p>
+                <p class="toptext after">果物のある生活を</p>
             </div>
         </div>
+        <!-- 健康・美容・贈品 -->
         <h2 id="link1" class="subtitle">果物のある生活</h2>
         <div class="content_1">
             <!--健康-->
-            <div class="kbz">
-                <div id="ppp" class="kenkou_orange">
-                    <h2 class="cicre_kenkou_title">健康</h2>
+            <div class="contentchild">
+                <div class="title_kbz kbz1">
+                    <h2 class="circle_title circle_title1">健康</h2>
                 </div>
                 <div>
                     <div class="kbz_bun">
-                        <h3 class="daimei">健康的な生活の助けに</h3>
+                        <h3 class="content_h3">健康的な生活の助けに</h3>
                         <div class="naiyoubun" class="naiyou">
                             <p>いつの時代も、健康の悩みは尽きないものです。</p>
                             <p>食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなか
@@ -85,12 +83,12 @@
                 </div>
             </div>
             <!--美容-->
-            <div class="kbz">
-                <div id="pon" class="biyou_pink">
-                    <h2 class="cicle_biyou_title">美容</h2>
+            <div class="contentchild">
+                <div class="title_kbz kbz2">
+                    <h2 class="circle_title circle_title2">美容</h2>
                 </div>
                 <div>
-                    <h3 class="daimei">内側からキレイに</h3>
+                    <h3 class="content_h3">内側からキレイに</h3>
                     <div class="kbz_bun">
                         <div class="naiyoubun" class="naiyou">
                             <p>果物には美容効果もあります。</p>
@@ -115,13 +113,13 @@
                 </div>
             </div>
             <!--贈品-->
-            <div class="kbz">
-                <div id="popon" class="zou_green">
-                    <h2 class="cicle_zou_title">贈品</h2>
+            <div class="contentchild">
+                <div class="title_kbz kbz3">
+                    <h2 class="circle_title circle_title3">贈品</h2>
                 </div>
                 <div>
                     <div class="kbz_bun">
-                        <h3 class="daimei">友達から大切な人まで</h3>
+                        <h3 class="content_h3">友達から大切な人まで</h3>
                         <div class="naiyoubun" class="naiyou">
                             <p>最近果物を食べましたか？</p>
                             <p>お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。</p>
@@ -133,14 +131,14 @@
                 </div>
             </div>
         </div>
-        <h2 id="link2" class="sub_title">果物紹介</h2>
+        <h2 id="link2" class="subtitle">果物紹介</h2>
         <div class="gallery">
             <!--オレンジ-->
-            <div class="slide_mikan slide active">
+            <div class="slide_contents slide_active">
                 <div class="all_photo">
                     <img class="photo" src="img/orange.jpg">
                 </div>
-                <div class="ora_setumei alaska">
+                <div class="slide_content slide_content1">
                     <h3 class="content_title">オレンジ</h3>
                     <h4 class="content_sub">効能</h4>
                     <ul class="all_content">
@@ -148,7 +146,7 @@
                         <li class="slide_text">ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</li>
                         <li class="slide_text">抗酸化作用のあるβカロテンを多く含み、がん予防がある</li>
                     </ul>
-                    <h4 class="content_subtitle">良いオレンジの選び方</h4>
+                    <h4 class="content_sub">良いオレンジの選び方</h4>
                     <ul class="all_content">
                         <li class="slide_text">濃いオレンジ色でツヤがある</li>
                         <li class="slide_text">持つと重量感がある</li>
@@ -157,11 +155,11 @@
                 </div>
             </div>
             <!--ぶどう-->
-            <div class="slide_budou slide">
+            <div class="slide_contents">
                 <div class="all_photo">
                     <img class="photo" src="img/grape.jpg">
                 </div>
-                <div class="gra_setumei">
+                <div class="slide_content slide_content2">
                     <h3 class="content_title">ブドウ</h3>
                     <h4 class="content_sub">効能</h4>
                     <ul class="all_content">
@@ -178,11 +176,11 @@
                 </div>
             </div>
             <!--イチゴ-->
-            <div class="slide_itigo slide">
+            <div class="slide_contents">
                 <div class="all_photo">
                     <img class="photo" src="img/strawberry.jpg">
                 </div>
-                <div class="itigo_setumei">
+                <div class="slide_content slide_content3">
                     <h3 class="content_title">イチゴ</h3>
                     <h4 class="content_sub">効能</h4>
                     <ul class="all_content">
@@ -212,14 +210,14 @@
             </div>
         </div>
         <!--フォーム-->
-        <h2 id="link3" class="sub_title">お問い合わせ</h2>
+        <h2 id="link3" class="subtitle">お問い合わせ</h2>
         <div class="all">
             <form id="main_form">
                 <div class="form_content">
                     <!--名前-->
                     <div class="form_low">
                         <div class="form_item">
-                            <strong class="form_IT_text">お名前</strong>
+                            <strong class="form_it_text">お名前</strong>
                         </div>
                         <div class="form_contents">
                             <input class="form_input" type="text" name="name">
@@ -229,7 +227,7 @@
                     <!--年齢-->
                     <div class="form_low">
                         <div class="form_item">
-                            <strong class="form_IT_text">ご年齢</strong>
+                            <strong class="form_it_text">ご年齢</strong>
                         </div>
                         <div class="form_contents">
                             <select class="form_select" type="select" name="age">
@@ -246,7 +244,7 @@
                     <!--性別-->
                     <div class="form_low">
                         <div class="form_item">
-                            <strong class="form_IT_text">性別</strong>
+                            <strong class="form_it_text">性別</strong>
                         </div>
                         <div class="form_contents">
                             <input class="form_radio" id="radio0" type="radio" name="gender" vaule="1">
@@ -257,29 +255,27 @@
                         </div>
                     </div>
                 </div>
+                <!--お問い合わせ-->
                 <div class="form_low">
                     <div class="form_item">
-                        <strong class="form_IT_text">お問い合わせ内容</strong>
+                        <strong class="form_it_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_contents">
                         <textarea class="form_textarea" name="comment"></textarea>
                     </div>
                 </div>
-        </div>
-        <p class="conform_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-        <div class="sousin">
-            <input class="form_button" type="button" value="送信">
-        </div>
 
-    </div>
-    </div>
-    </form>
-    </div>
-    <footer>
-        <p class="foter_text">2022 ©Carecon</p>
-    </footer>
-    </div>
-    <script src="work.js"></script>
+                <p class="conform_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                <div class="sousin">
+                    <input class="form_button" type="button" value="送信">
+                </div>
+            </form>
+
+            <footer>
+                <p class="foter_text">2022 ©Carecon</p>
+            </footer>
+        </div>
+        <script src="work.js"></script>
 </body>
 
 </html>
