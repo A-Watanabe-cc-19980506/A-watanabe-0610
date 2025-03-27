@@ -12,14 +12,14 @@
             @if (Auth::check())
               <li class="header_list"><a href="#" class="header_list_link">お知らせ</a></li>
               <li class="header_list">
-                <form action="{{ route('work.logout') }}" method="POST">
+                <form action="{{ route('auth.logout') }}" method="POST">
                   @csrf
                   <button class="header_list_link">ログアウト</button>
                 </form>
               </li>
             @else
               <li class="header_list"><a href="#" class="header_list_link">お知らせ</a></li>
-              <li class="header_list"><a href="{{ route('register.sign_in') }}" class="header_list_link">ログイン</a></li>
+              <li class="header_list"><a href="{{ route('auth.login') }}" class="header_list_link">ログイン</a></li>
               <li class="header_list"><a href="{{ route('register.sign_up') }}" class="header_list_link">会員登録</a></li>
             @endif
           </ul>

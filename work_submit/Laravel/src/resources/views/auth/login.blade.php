@@ -6,22 +6,24 @@
   <body>
     <div class="register_wrap">
       <h2>ログイン</h2>
-      @if ($errors->any())
-        <div class="error_messages">
-            @foreach ($errors->all() as $error)
-                <p class="error-message">{{ $error }}</p>
-            @endforeach
-        </div>
+      @if ($errors->has('auth_error'))
+        <p class="error-message">{{ $errors->first('auth_error') }}</p>
       @endif
-      <form action="{{ route('work.index') }}" method="POST">
+      <form action="{{ route('auth.login') }}" method="POST">
         @csrf
         <label>
           <div class="sign_in_email">メールアドレス</div>
-          <input type="text" name="email" required class="sign_in_email_form">
+          <input type="text" name="email" value="{{ old('email') }}" required class="sign_in_email_form">
+          @error('email')
+            <p class="error-message">{{ $message }}</p>
+          @enderror
         </label>
         <label>
           <div class="sign_in_password">パスワード</div>
           <input type="password" name="password" required class="sign_in_password_form">
+          @error('password')
+            <p class="error-message">{{ $message }}</p>
+          @enderror
         </label>
         <button class="sign_in_btn">ログイン</button>
       </form>

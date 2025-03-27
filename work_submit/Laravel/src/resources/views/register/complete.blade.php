@@ -7,7 +7,7 @@
     <div class="register_wrap">
       <h2>ユーザー登録が完了しました。</h2>
       <a href="{{ route('work.index') }}" class="register_btn_complete">トップへ戻る</a>
-      <a href="{{ route('register.sign_in') }}" class="login_btn">ログイン</a>
+      <a href="{{ route('auth.login') }}" class="login_btn">ログイン</a>
     </div>
   </body>
 </html>

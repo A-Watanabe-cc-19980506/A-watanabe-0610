@@ -21,10 +21,17 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
-// 新規登録/ログイン画面
-Route::group(['prefix' => '/register', 'as' => 'register.'], function(){
+Route::group(['prefix' => '/auth', 'as' => 'auth.'], function(){
   // ログイン画面
-  Route::get('/sign_in', 'register\SignInController@sign_in')->name('sign_in');
+  Route::get('/login', 'auth\AuthController@loginForm')->name('login');
+  // ログイン画面(処理)
+  Route::post('/login', 'auth\AuthController@login')->name('login.post');
+  // ログアウト
+  Route::post('/logout', 'auth\AuthController@logout')->name('logout');
+});
+
+// 新規登録
+Route::group(['prefix' => '/register', 'as' => 'register.'], function(){
   // 戻るボタン
   Route::post('/back', 'register\SignUpController@back')->name('back');
   // 新規登録画面
@@ -40,6 +47,4 @@ Route::group(['prefix' => '/work', 'as' => 'work.'], function(){
   // トップページ
   Route::get('/index', 'work\ItemController@index')->name('index');
   Route::post('/index', 'work\ItemController@index')->name('index.post');
-  // ログアウト
-  Route::post('/logout', 'work\ItemController@logout')->name('logout');
 });
