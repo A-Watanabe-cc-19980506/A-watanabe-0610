@@ -14,6 +14,12 @@ class AuthController extends Controller
 {   
     public function loginForm(Request $request)
     {
+        if(Auth::check()){
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return view('auth.logout');
+        }
         return view('auth.login');
     }
 
@@ -23,7 +29,7 @@ class AuthController extends Controller
         if (!$user || !Hash::check($request->password, $user->password)) {
             return back()->withErrors(['auth_error' => '入力された情報に誤りがあります。'])->withInput();
         }
-    
+        
         Auth::login($user);
         if($user->role == 1){
             return redirect()->route('admin.index');
@@ -37,6 +43,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return view('auth.logout');
+        return view('work.index');
     }
 }
