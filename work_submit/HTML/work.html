@@ -1,0 +1,92 @@
+<html lang="ja">
+  <head>
+    <title>HTMLを書いてみよう！</title>
+    <meta charset="utf-8">
+    <meta name="description" content="htmlのworkです">
+  </head>
+  <body> 
+    <p>よく使うタグをいくつか使ってみましょう</p>
+    <p>はじめはtableタグ</p>
+    <p>次にimgタグ</p>
+    <p>その次にulタグ</p>
+    <p>最後にformタグを使いましょう</p>
+    <ol>
+      <h3>
+        <li>
+          tableタグ
+        </li>
+      </h3>
+      <p>CSSを使えばtableの枠線をつけることができます。</p>
+      <table>
+        <tbody>
+          <tr>
+            <th>名前</th>
+            <th>年齢</th>
+            <th>出身</th>
+          </tr>
+          <tr>
+            <td>田中</td>
+            <td>20</td>
+            <td>東京</td>
+          </tr>
+          <tr>
+            <td>山田</td>
+            <td>30</td>
+            <td>大阪</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>
+        <li>
+          imgタグ
+        </li>
+      </h3>
+      <p>画像が表示されない場合のaltも設定してください</p>
+      <img src="code.jpg" alt="サンプル画像">
+      <h3>
+        <li>
+          ulタグ
+        </li>
+      </h3>
+      <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+      <ul type="circle">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Javascript</li>
+      </ul>
+      <h3>
+        <li>
+          formタグ
+        </li>
+      </h3>
+      <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
+      <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
+      <form method="get" action="#">
+        <label for="name">お名前：</label>
+        <input id="name" type="text" placeholder="田中 太郎"><br>
+        性別：
+        <label for="man">男性</label>
+        <input id="man" type="radio" name="gender">
+        <label for="woman">女性</label>
+        <input id="woman" type="radio" name="gender"><br>
+        <label for="age">年齢：</label>
+        <select id="age">
+          <option>20歳未満</option>
+          <option>20~29歳</option>
+          <option>30~39歳</option>
+          <option>40~49歳</option>
+          <option>50~59歳</option>
+          <option>60歳以上</option>
+        </select>
+        <br>
+        <label for="send">抱負：
+          <textarea id="send"></textarea><br>
+          <input type="submit" value="送信"><br>
+        </label>
+      </form>
+    </ol>
+    <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
+    <a href="#">トップへ戻る</a>
+    <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+  </body>
+</html>
