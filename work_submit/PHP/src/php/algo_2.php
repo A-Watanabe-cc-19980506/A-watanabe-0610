@@ -43,7 +43,7 @@ $title = 'PHP アルゴリズム2'
         $list2 = $value;
       }
     }
-    echo "名前は{$list1}です。年齢は{$list2}です。";
+    echo "名前は{$list1}です。年齢は{$list2}歳です。";
     echo "<br>";
   }
   ?>
