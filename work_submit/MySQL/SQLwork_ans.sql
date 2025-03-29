@@ -1,4 +1,21 @@
-ount」とします。
+問１
+問題）全生徒の生徒数を表示してください。
+    表示されるカラム名は「amount」とします。
+解答）SELECT COUNT(*) AS amount FROM students;
+
+問２
+問題）全生徒の中から同じnameを除いた総数を表示してください。
+    表示されるカラム名は「name_list」とします。
+解答）SELECT COUNT(DISTINCT name) AS name_list FROM students;
+
+問３
+問題）学年ごとの生徒数を表示してください。
+    表示されるカラム名は「grade」、「amount」とします。
+解答）SELECT grade AS grade, COUNT(*) AS amount FROM students GROUP BY grade;
+
+問4
+問題）全生徒のうち、女性と男性が何人ずつかを表示してください。
+    表示されるカラム名は「gend」、「amount」とします。
 解答）
 SELECT (CASE gender WHEN 0 THEN '女性' WHEN 1 THEN '男性' ELSE null END) AS gend, 
 COUNT(*) AS amount FROM students GROUP BY gender;
