@@ -1,4 +1,4 @@
-<html>
+<html lang="jp">
   <head>
     <title>HTMLを書いてみよう!</title>
   </head>
@@ -31,10 +31,10 @@
       </table>
       <h3><li>imgタグ</li></h3>
       <p>画像が表示されない場合のaltも設定してください。</p>
-      <img src="code.jpg">
+      <img src="code.jpg" alt="コードが羅列している写真">
       <h3><li>ulタグ</li></h3> 
       <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
-      <ul style="list-style-type:circle;">
+      <ul>
         <li>HTML</li>
         <li>CSS</li>
         <li>Javascript</li>
@@ -45,10 +45,10 @@
       <label for="yourname">お名前：</label> 
       <input type="text" name="yourname" placeholder="田中太郎" >
       <br>
-      性別 : <label for="male">男性</label> <input id="male" type="radio" name="gender" value="male">
-      <label for="female">女性</label><input id="female" type="radio" name="gender" value="female"> 
+      性別 : <label for="male">男性</label> <input for="male" type="radio" name="gender" value="male">
+      <label for="female">女性</label><input for="female" type="radio" name="gender" value="female"> 
       <br>
-      <label id="age">年齢：</label>
+      <label for="age">年齢：</label>
       <select id="age"> 
         <option>20歳未満</option>
         <option>20~29歳</option>
