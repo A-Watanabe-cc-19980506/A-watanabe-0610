@@ -1,0 +1,55 @@
+<html>
+  <head>
+    <title>HTMLを書いてみよう!</title>
+  </head>
+  <body>
+    <p>よく使うタグをいくつか使ってみましょう</p>
+    <p>はじめはtableタグ</p>
+    <p>次にimgタグ</p>
+    <p>その次にulタグ</p>
+    <p>最後にformタグを使いましょう</p>
+    <ol>
+      <h3><li>tabelタグ</li></h3>
+        <p>CSSを使えばtableの枠線をつけることができます。</p>
+        <p><b>名前 年齢 出身</b></p>
+        <p>田中 20　東京</p>
+        <p>山田 30　大阪</p>
+      <h3><li>imgタグ</li></h3>
+        <p>画像が表示されない場合のaltも設定してください。</p>
+        <img src="code.jpg">
+      <h3><li>ulタグ</li></h3>
+        <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+        <ul style="list-style-type:circle;">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>javascript</li>
+        </ul>
+        <h3><li>formタグ</li></h3>
+          <p>会員登録やお問い合わせなどでよく見る入力欄は、fromで実装します。</p>
+          <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
+          <label for="yourname">お名前:</label> <input type="text" name="yourname" </form>placeholder="山田太郎" >
+          <div></div>
+          性別 : "<label for="male">男性</label><input id="male" type="radio" name="sex" value="male">
+          <label for="female">女性</label><input id="female" type="radio" name="sex" value="female">
+          <div></div>
+          <label for="age">年齢：</label>
+          <select id="age">
+            <option>20歳未満</option>
+            <option>20~29歳</option>
+            <option>30~39歳</option>
+          　<option>40~49歳</option>
+            <option>50~59歳</option>
+            <option>60歳以上</option>
+          </select>
+            <div></div>
+          <label for="houhu">抱負</label>
+            <textarea id="houhu" name="houhu"></textarea>
+          <div></div>
+          <input type="submit" value="送信">
+          <div></div>
+          <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
+          <a href="#">トップへ戻る</a>
+          <p>他に使ってみたいタグがあったらこの下に書いてみてください。</p>
+      </section>
+  </body>
+</html>
