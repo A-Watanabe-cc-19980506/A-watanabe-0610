@@ -10,14 +10,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Product extends Model
 {
     use HasFactory;
-    use SoftDeletes;
+    use SoftDeletes; //論理削除
 
     protected $fillable = [
+        'id',
         'name',
         'price',
         'image_path',
         'category_id',
-        'description',
     ];
 
     protected $appends = [

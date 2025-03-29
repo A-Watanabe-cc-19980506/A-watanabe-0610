@@ -11,6 +11,7 @@ class Category extends Model
 
     protected $fillable = [
         'category',
+        'category_img_path'
     ];
 
     public function product(){
