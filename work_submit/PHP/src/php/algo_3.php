@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -75,3 +75,89 @@ $info = [
 
 
 -->
+
+<?php
+$title = 'PHP アルゴリズム3'
+  ?>
+
+<html lang="ja">
+
+<head>
+  <title><?php echo $title ?></title>
+</head>
+
+<body>
+  <?php
+  // 変数の定義
+  $info = [
+    [
+      'name' => '米田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 30,
+        '英語' => 30,
+        '理科' => 20,
+        '社会' => 30,
+      ]
+    ],
+    [
+      'name' => '麦田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 20,
+        '英語' => 10,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ],
+    [
+      'name' => '肉倉',
+      'point' => [
+        '国語' => 80,
+        '数学' => 90,
+        '英語' => 70,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ]
+  ];
+
+  for ($i = 0; $i < count($info); $i++) {
+    $gradeCount = 0; // 不可カウントの初期宣言
+    // 各個人ごとの試験結果
+    foreach ($info[$i] as $key => $value) {
+      switch ($key) {
+        case 'name':
+          echo "{$value}さんの試験結果は以下になります。<br>";
+          break;
+        case 'point':
+          foreach ($value as $subject => $score) {
+            $score = min(max($score, 1), 100);
+            if ($score >= 80) {
+              $grade = "優";
+            } elseif ($score >= 60 && $score < 80) {
+              $grade = "良";
+            } elseif ($score >= 30 && $score < 60) {
+              $grade = "可";
+            } else {
+              $grade = "不可";
+              $gradeCount++; // 不可の個数をカウント
+            }
+            $totalScore += $score; //点数の合計値
+            echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
+          }
+          break;
+      }
+      // 落第
+      if ($gradeCount >= 2) {
+        echo "不可が{$gradeCount}つあるので、落第です。<br>";
+      } elseif ($gradeCount >= 1 && $totalScore < 200) {
+        echo "合計点数が{$totalScore}点なので、落第です。<br>";
+      }
+    }
+    echo "<br>";
+  }
+  ?>
+</body>
+
+</html>
