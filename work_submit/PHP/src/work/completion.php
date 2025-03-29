@@ -1,4 +1,5 @@
 <?php
+//完了画面に直接アクセスしている場合には、入力画面にリダイレクト
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     header('Location: index.php');
     exit();
@@ -7,7 +8,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 

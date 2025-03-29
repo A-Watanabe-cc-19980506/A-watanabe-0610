@@ -6,15 +6,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['age'] = $_POST['age'];
     $_SESSION['gender'] = $_POST['gender'];
     $_SESSION['content'] = $_POST['content'];
+    
+    // 不正な入力を防ぐために、抽出したいVALUE値を配列に格納
+    $selection=["20歳未満", "20~29歳","30~39歳","40~49歳","50~59歳","70歳以上"];
+    $_SESSION['select']=$selection;
+   
+    // 各項目が空の場合には入力画面に戻る
     if (empty($_POST['name']) || empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['content'])) {
-        header('Location: index.php');
+        header('Location: index.php#inquiry_link');
         exit();
     }
-} else {
+    // 不正な値が入力されている場合には入力画面に戻る
+    if(!(in_array($_POST['age'], $selection))) {
+        header('Location: index.php#inquiry_link');
+        exit();
+    }
+    // 文字数の上限を超えている場合には入力画面に戻る
+    if(30 < mb_strlen($_POST['name'],'UTF-8') || 1000 < mb_strlen($_POST['content'],'UTF-8')) {
+        header('Location: index.php#inquiry_link');
+        exit();
+    } 
+} else { //確認画面に直接アクセスしている場合には、入力画面にリダイレクト
     header('Location: index.php');
     exit();
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -82,8 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </div>
 </body>
-
 </html>
+<!-- セッション関数の終了 -->
 <?php
 session_unset();
 ?>

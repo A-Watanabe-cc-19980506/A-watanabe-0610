@@ -1,11 +1,14 @@
 <?php
 session_start();
 
+// セッション関数
 $name = $_SESSION['name'];
 $age = $_SESSION['age'];
 $gender = $_SESSION['gender'];
 $content = $_SESSION['content'];
+$select=$_SESSION['select'];
 
+// 変数がnullではなく、空の場合
 if (isset($name) && $name == '') {
     $errors['name'] = 'blank';
 }
@@ -18,7 +21,17 @@ if (isset($gender) && $gender == '') {
 if (isset($content) && $content == '') {
     $errors['content'] = 'blank';
 }
-
+// 変数がnullではなく、抽出したいVALUE値が格納されているセレクトタグと一致するか
+if(isset($age)&& !(in_array($age,$select))){
+    $errors['age'] = 'iniquity';
+}
+// 変数の長さ(文字数）が上限を超えていないか
+if(mb_strlen($name)>30){
+$errors['name'] = 'word';
+}
+if(mb_strlen($content)>1000){
+$errors['content'] = 'word';
+}
 ?>
 
 <!DOCTYPE html>
@@ -211,7 +224,7 @@ if (isset($content) && $content == '') {
         <section class="bottom_main">
             <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
             <div class="inquiry">
-                <form id="main_form" action="confirm.php" method="POST" novalidate>
+                <form id="main_form" action="confirm.php" method="POST">
                     <div class="form_contents">
                         <!-- お名前 -->
                         <div class="form_low">
@@ -220,8 +233,13 @@ if (isset($content) && $content == '') {
                             </div>
                             <div class="form_content">
                                 <input class="form_input" type="text" name="name" required maxlength="30">
+                                <!-- 空の場合のバリデーション -->
                                 <?php if ($errors['name'] === 'blank'): ?>
                                     <p class="error_msg">この項目は必須です。</p>
+                                <?php endif; ?>
+                                <!-- 文字数のバリデーション -->
+                                <?php if ($errors['name'] === 'word'): ?>
+                                    <p class="error_msg">30文字以内で入力してください。</p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -232,6 +250,7 @@ if (isset($content) && $content == '') {
                             </div>
                             <div class="form_content">
                                 <select name="age" class="form_select" type="select" required>
+                                    <!-- 連想配列と繰り返し構文を用いたオプションタグ -->
                                     <?php
                                     $ageSelect = [0 => "20歳未満", 1 => "20~29歳", 2 => "30~39歳", 3 => "40~49歳", 4 => "50~59歳", 5 => "60~69歳", 6 => "70歳以上"];
                                     foreach ($ageSelect as $key => $value) {
@@ -240,8 +259,13 @@ if (isset($content) && $content == '') {
                                     }
                                     ?>
                                 </select>
+                                <!-- 空の場合のバリデーション -->
                                 <?php if ($errors['age'] === 'blank'): ?>
                                     <p class="error_msg">この項目は必須です。</p>
+                                <?php endif; ?>
+                                <!-- 文字数のバリデーション -->
+                                <?php if ($errors['age'] === 'iniquity'): ?>
+                                    <p class="error_msg">値が不正です。</p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -259,8 +283,10 @@ if (isset($content) && $content == '') {
                                 <div>
                                     <input type="radio" class="form_radio" id="radio2" name="gender" value="女性">
                                     <label for="radio2">女性</label>
+                                    <!-- 空のラジオボタン -->
                                     <input type="radio" id="radio3" name="gender" value="" checked="checked">
                                 </div>
+                                <!-- 空の場合のバリデーション -->
                                 <?php if ($errors['gender'] === 'blank'): ?>
                                     <p class="error_msg">この項目は必須です。</p>
                                 <?php endif; ?>
@@ -273,9 +299,14 @@ if (isset($content) && $content == '') {
                             </div>
                             <div class="form_content">
                                 <textarea name="content" class="form_textarea" required maxlength="1000"></textarea>
+                                <!-- 空のラジオボタン -->
                                 <?php if ($errors['content'] === 'blank'): ?>
                                     <p class="error_msg">この項目は必須です。</p>
                                 <?php endif; ?>
+                                <!-- 空の場合のバリデーション -->                                
+                                <?php if ($errors['content'] === 'word'): ?>
+                                    <p class="error_msg">1000文字以内で入力してください。</p>
+                                <?php endif; ?>                                
                             </div>
                         </div>
                     </div>
@@ -295,8 +326,8 @@ if (isset($content) && $content == '') {
     <!-- JSスクリプト -->
     <script src="work.js"></script>
 </body>
-
 </html>
+<!-- セッション関数の終了 -->
 <?php
 session_unset();
 ?>

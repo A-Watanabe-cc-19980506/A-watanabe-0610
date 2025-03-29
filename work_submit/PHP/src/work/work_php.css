@@ -445,7 +445,8 @@ h1 {
 
 .form_low {
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    height: auto;
 }
 
 .form_item {
@@ -467,7 +468,7 @@ h1 {
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
-    box-sizing: border-box;
+    box-sizing: border-box; 
 }
 
 /* 名前 */
