@@ -19,7 +19,8 @@ class CreatsProductsTable extends Migration
             $table->string('name')->comment('商品名');
             $table->integer('price')->comment('商品価格');
             $table->string('image_path')->comment('商品画像パス');
-            $table->foreignId('category_id')->constrained('categories')->comment('カテゴリid');
+            $table->unsignedInteger('category_id')->comment('カテゴリid');
+            $table->foreign('category_id')->references('id')->on('categories');
             $table->timestamps();
             $table->softDeletes();
         });
