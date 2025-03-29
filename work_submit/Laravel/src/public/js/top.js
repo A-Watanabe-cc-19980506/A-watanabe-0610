@@ -19,3 +19,27 @@ btnCategory.addEventListener('click', function(){
     contentFavorite.classList.remove('active');
     contentCategory.classList.add('active');
 });
+
+let elements = document.getElementsByName('tab_item');
+let len = elements.length;
+let checkValue = ' ';
+
+for (let i = 0; i < len ; i++){
+    if(elements.item(i).checked){
+        checkValue = elements.item(i).value;
+    }
+}
+
+if(checkValue = [1]){
+    contentAll.classList.remove('active');
+    contentFavorite.classList.remove('active');
+    contentCategory.classList.remove('active');
+}else if(checkValue = [2]){
+    contentAll.classList.add('active');
+    contentFavorite.classList.add('active');
+    contentCategory.classList.remove('active');
+}else if(checkValue = [3]){
+    contentAll.classList.add('active');
+    contentFavorite.classList.remove('active');
+    contentCategory.classList.add('active');
+}

@@ -71,6 +71,7 @@ h1 {
     display: flex;
     margin: auto;
     justify-content: flex-start;
+    flex-wrap: wrap;
 }
 
 .product {

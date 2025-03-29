@@ -46,7 +46,7 @@
         </ul>
     </div>
 
-    <div id="products">
+    <div class="products">
         <div id="product_all">
             <div class="products_list">
                 @foreach($products as $row => $value)
@@ -57,7 +57,7 @@
                                 <img src="{{asset ('storage/product_image'. $value->image_path)}}" alt="{{$value->image_path}}" class="product_img">
                             </div>
                             <div class="product_under">
-                                <span>{{$value['name']}}</span>
+                                <span>{{Str::limit($value['name'], 10, '…')}}</span>
                                 &nbsp;&nbsp;
                                 <span>¥{{ number_format($value['price']) }}</span>
                             </div>

@@ -80,7 +80,7 @@ input[name="tab_item"] {
     background: linear-gradient(transparent 95%, red 95%);
 }
 
-#products {
+.products {
     padding-top: 50px;
 }
 
@@ -113,6 +113,12 @@ input[name="tab_item"] {
 }
 
 #product_category.active {
+    opacity: 1;
+    width: 100%;
+    display: block;
+}
+
+.tub_list input:checked+.products {
     opacity: 1;
     width: 100%;
     display: block;

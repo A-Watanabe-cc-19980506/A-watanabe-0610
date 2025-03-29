@@ -19,7 +19,7 @@
         @foreach($products as $row => $value)
         <tr>
             <td>{{$value['id']}}</td>
-            <td>{{$value['name']}}</td>
+            <td>{{Str::limit($value['name'], 40, '…')}}</td>
             <td>{{$value['category']}}</td>
             <td>{{$value['price']}}</td>
             <td><a href="{{ route ('admin.product.detail',['id'=> $value['id'] ] ) }}">詳細</a></td>

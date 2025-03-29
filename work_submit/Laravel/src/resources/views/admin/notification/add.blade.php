@@ -12,7 +12,7 @@
             {{ csrf_field() }}
             <label class="input_label" for="title">タイトル</label>
             <br>
-            <input class="text_input_w100" type="text" name="title" maxlength="255" required>
+            <input class="text_input_w100" type="text" name="title" maxlength="255" value="{{old('title')}}" required>
             <div>
                 @if($errors->has('title'))
                 <li class=error_msg>{{$errors->first('title')}}</li>
@@ -21,7 +21,7 @@
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea class="textarea_input_w100" name="text" maxlength="255" required></textarea>
+            <textarea class="textarea_input_w100" name="text" maxlength="255" required>{{old('text')}}</textarea>
             <div>
                 @if($errors->has('text'))
                 <li class=error_msg>{{$errors->first('text')}}</li>
@@ -30,7 +30,7 @@
             <br>
             <label class="input_label" for="start_at">お知らせ開始日</label>
             <br>
-            <input class="text_input_w100" type="date" name="start_at" required>
+            <input class="text_input_w100" type="date" name="start_at" value="{{old('start_at')}}" required>
             <div>
                 @if($errors->has('start_at'))
                 <li class=error_msg>{{$errors->first('start_at')}}</li>
@@ -39,7 +39,7 @@
             <br>
             <label class="input_label" for="end_at">お知らせ終了日</label>
             <br>
-            <input class="text_input_w100" type="date" name="end_at" required>
+            <input class="text_input_w100" type="date" name="end_at" value="{{old('end_at')}}" required>
             <div>
                 @if($errors->has('end_at'))
                 <li class=error_msg>{{$errors->first('end_at')}}</li>
