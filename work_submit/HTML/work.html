@@ -1,89 +1,94 @@
 <html>
-    <head>
-        <title>HTMLを書いてみよう！</title>
-        <meta charset="utf-8">
-        
-    </head>
 
-    <body>
+<head>
+    <title>HTMLを書いてみよう！</title>
+    <meta charset="utf-8">
+</head>
+
+<body>
+    <section>
+        <p>よく使うタグをいくつか使ってみましょう</p>
+        <p>はじめはtableタグ</p>
+        <p>次にimgタグ</p>
+        <p>その次にulタグ</p>
+        <p>最後にformタグを使いましょう</p>
+    </section>
+    <ol>
         <section>
-            <p>よく使うタグをいくつか使ってみましょう</p>
-            <p>はじめはtableタグ</p>
-            <p>次にimgタグ</p>
-            <p>その次にulタグ</p>
-            <p>最後にformタグを使いましょう</p>
+            <h3>
+                <li>tableタグ</li>
+            </h3>
+            <p>CSSを使えばtableの枠線をつけることができます。</p>
+            <table>
+                <tr>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th>出身</th>
+                </tr>
+                <tr>
+                    <td>田中</td>
+                    <td>20</td>
+                    <td>東京</td>
+                </tr>
+                <tr>
+                    <td>山田</td>
+                    <td>30</td>
+                    <td>大阪</td>
+                </tr>
+            </table>
+            <h3>
+                <li>imgタグ</li>
+            </h3>
+            <p>画像が表示されない場合のaltも設定してください。</p>
+            <img src="./code.jpg">
         </section>
-        <ol>
         <section>
-                <h3><li>tableタグ</li></h3>  
-                <p>CSSを使えばtableの枠線をつけることができます。</p>
-                        <table>
-                            <tr>
-                                <th>名前</th>
-                                <th>年齢</th>
-                                <th>出身</th>
-                            </tr>
-                            <tr>
-                                <td>田中</td>
-                                <td>20</td>
-                                <td>東京</td>
-                            </tr>
-                            <tr>
-                                <td>山田</td>
-                                <td>30</td>
-                                <td>大阪</td>
-                            </tr>
-                        </table>
-                <h3><li>imgタグ</li></h3>   
-                <p>画像が表示されない場合のaltも設定してください。</p>
-                <img src="C:\Users\happy\OneDrive\デスクトップ\training\code-strategy-work\work_submit\HTML\code.jpg">
+            <h3>
+                <li>ulタグ</li>
+            </h3>
+            <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+            <ul type="circle">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Javascript</li>
+            </ul>
         </section>
         <section>
-                <h3><li>ulタグ</li></h3>
-                <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
-                <ul type="circle">
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>Javascript</li>
-                </ul>
+            <h3>
+                <li>formタグ</li>
+            </h3>
+            <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
+            <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
+            <form method="get" action="./work.html">
+                <label for="name">お名前：</label><input type="text" id="name" placeholder="田中 太郎">
+                <div></div>
+                性別：
+                <label for="male" class="radio01">男性</label><input type="radio" id="male" name="radio01">
+                <label for="woman" class="radio01">女性</label><input type="radio" id="woman" name="radio01">
+                <div></div>
+                <label for="age-select">年齢：</label>
+                <select name="age" id="age-select">
+                    <option value="">20歳未満</option>
+                    <option value="20~29">20~29歳</option>
+                    <option value="30~39">30~39歳</option>
+                    <option value="40~49">40~49歳</option>
+                    <option value="50~59">50~59歳</option>
+                    <option value="60~">60歳以上</option>
+                </select>
+                <div></div>
+                <label for="asp">抱負：</label>
+                <textarea id="asp" name="asp"></textarea>
+                <div></div>
+                <input type="submit" value="送信">
+            </form>
         </section>
-        <section>
-                <h3><li>formタグ</li></h3>
-                <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
-                <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
-                <form method="get" action="file:///C:/Users/happy/OneDrive/%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97/training/code-strategy-work/work_submit/HTML/work.html">                        
-                    <label for="name">お名前：</label
-                    ><input type="text" id="name" placeholder="田中 太郎">
-                    <div></div>
-                    性別：
-                        <label for="male" class="radio01">男性</label
-                        ><input type="radio" id="male" name="radio01">
-                        <label for="woman" class="radio01">女性</label
-                        ><input type="radio" id="woman" name="radio01">
-                        <div></div>
-                        <label for="age-select">年齢：</label>
-                        <select name="age" id="age-select">
-                            <option value="">20歳未満</option>
-                            <option value="20~29">20~29歳</option>
-                            <option value="30~39">30~39歳</option>
-                            <option value="40~49">40~49歳</option>
-                            <option value="50~59">50~59歳</option>
-                            <option value="60~">60歳以上</option>
-                        </select>
-                        <div></div>    
-                        <label for="asp">抱負：</label>
-                        <textarea id="asp" name="asp"></textarea>
-                        <div></div>
-                        <input type="submit" value="送信">                                                                               
-                </form>
-            </section>
-            </ol>
-        <section>
-            <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
-            <p><a href="file:///C:/Users/happy/OneDrive/%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97/training/code-strategy-work/work_submit/HTML/work.html">トップへ戻る</a></p>
-            <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
-        </section>
-        
-        
-    </body>
+    </ol>
+    <section>
+        <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
+        <p><a href="#">トップへ戻る</a>
+        </p>
+        <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+    </section>
+</body>
+
 </html>
