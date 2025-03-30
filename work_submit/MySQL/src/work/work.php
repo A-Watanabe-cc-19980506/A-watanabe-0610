@@ -95,7 +95,7 @@ session_start();
         <div class="fruits">
             <div class="orange_i">
                 <div class="photo">
-                    <img class="img" src="../img/orange.jpg">
+                    <img class="img" src="img/orange.jpg">
                 </div>
                 <div class="orangetext">
                     <h3 class="content2_title">オレンジ</h3>
@@ -115,7 +115,7 @@ session_start();
             </div>
             <div class="grape_i grape_c">
                 <div class="photo">
-                        <img class="img" src="../img/grape.jpg">
+                        <img class="img" src="img/grape.jpg">
                 </div>
                 <div class="grapetext">
                     <h3 class="content2_title">ブドウ</h3>
@@ -135,7 +135,7 @@ session_start();
             </div>
             <div class="strawberry_i strawberry_c">
                 <div class="photo">
-                        <img class="img" src="../img/strawberry.jpg">
+                        <img class="img" src="img/strawberry.jpg">
                 </div>
                 <div class="strawberrytext">
                     <h3 class="content2_title">イチゴ</h3>

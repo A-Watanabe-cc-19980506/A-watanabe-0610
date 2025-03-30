@@ -1,16 +1,16 @@
-問題１
+/*問題１*/
 SELECT
   COUNT(id) AS amount
 FROM
   students;
 
-問題２
+/*問題２*/
 SELECT
   COUNT(DISTINCT NAME) AS name_list
 FROM
   students;
 
-問題３
+/*問題３*/
 SELECT
   grade AS grade
   , COUNT(*) AS amount
@@ -19,7 +19,7 @@ FROM
 GROUP BY
   grade;
 
-問題４
+/*問題４*/
 SELECT
   gender AS gend
   , COUNT(*) AS amount
@@ -28,7 +28,7 @@ FROM
 GROUP BY
   gender;
 
-問題５
+/*問題５*/
 SELECT
   CONCAT(grade, '_', gender) "grade_gend"
   , COUNT(gender) AS amount
@@ -37,7 +37,7 @@ FROM
 GROUP BY
   CONCAT(grade, '_', gender);
 
-問題６
+/*問題６*/
 SELECT
   students.id AS student_id
   , students.NAME AS NAME
@@ -51,7 +51,7 @@ ON
 GROUP BY
   students.id;
 
-問題７
+/*問題７*/
 SELECT
   students.id AS student_id
   , students.NAME AS NAME
