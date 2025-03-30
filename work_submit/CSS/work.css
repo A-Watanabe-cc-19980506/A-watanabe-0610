@@ -1,0 +1,129 @@
+.text_align {
+    text-align: center;
+}
+
+.table_color {
+    background-color: lightgray;
+}
+
+.img_radius {
+    border-radius: 10%;
+}
+
+.text_color {
+    color: red;
+    font-weight: bold;
+}
+
+.img_align {
+    text-align: center;
+    margin: auto;
+}
+
+.hover:hover {
+    color: red;
+}
+
+.ul_align {
+    padding-left: 0;
+}
+
+.rectangle {
+    width: 1000px;
+    height: 500px;
+    margin: auto;
+    background-color: gray;
+    position:relative;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    background-color: lightgray;
+}
+
+.circle_right {
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    background-color: lightgray;
+    position: relative;
+    left: 900;
+    top: -340;
+}
+
+.circle_bottom {
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    background-color: lightgray;
+    position: relative;
+    top: 230;
+}
+
+.circle_rightBT {
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    background-color: lightgray;
+    position: relative;
+    left: 900;
+    top: -110;
+}
+
+.daiamondo_rightBT {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: relative;
+    left: 815;
+    top: -195;
+
+}
+
+.daiamondo {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: relative;
+    left: 115;
+    top: -85;
+
+}
+
+.daiamondo_right {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: relative;
+    left: 915;
+    top: -326;
+
+}
+
+.daiamondo_bottom {
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: relative;
+    top: 44;
+    left: 15;
+
+}
+
+.text_shadow {
+    color: white;
+    text-shadow: 2px 2px black;
+}
+
+.text_center {
+    position: absolute;
+    top: 200px;
+    left: 350px;
+
+}
