@@ -51,7 +51,7 @@ class RegistUserRequest extends FormRequest
             'email.unique'              => 'このメールアドレスはすでに使用されています。',
             'password.required'         => 'パスワードは必ず入力してください。',
             'password.min'              => 'パスワードは7~50文字で入力してください。',
-            'password.max'              => 'パスワードは7~50文字で入力してください。',
+            'password.max'              => 'パスワードは7~50文字で入力してください。'
         ];
     }
     
