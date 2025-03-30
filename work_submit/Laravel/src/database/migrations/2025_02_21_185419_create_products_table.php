@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use PhpParser\Comment;
 
-class CreatsProductsTable extends Migration
+class CreateProductsTable extends Migration
 {
     /**
      * Run the migrations.
