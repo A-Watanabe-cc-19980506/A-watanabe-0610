@@ -124,12 +124,21 @@ $session_request = $_SESSION['session_request'];
                     </div>
                 </div>
                 <div class="form_row">
-                    <div class="form_items">
+                    <div class="form_item">
                         <b>お問い合わせ内容</b>
                     </div>
-                    <div class="form_content_">
+                    <div class="form_content">
                         <input type="hidden" name="content" value="aaa">
                         <p class="long_text"><?php echo $_POST["content"] ?></p>
+                    </div>
+                </div>
+                <div class="form_row">
+                    <div class="form_items">
+                        <b>ご要望</b>
+                    </div>
+                    <div class="form_content_">
+                        <input type="hidden" name="content_" value="aaa">
+                        <p class="long_text"><?php echo $_POST["content_"] ?></p>
                     </div>
                 </div>
             </div>

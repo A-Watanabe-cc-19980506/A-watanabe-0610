@@ -47,24 +47,24 @@ $stmt->execute();
     }
     echo "<p>No.$id</p>
     <div class='list'>
-      <div class='row'>
-        <div class='item'>
-          <div class='item_text'>年齢</div>
+        <div class='row'>
+          <div class='item'>
+            <div class='item_text'>年齢</div>
+          </div>
+          <div class='content content_all'>{$age}</div>
         </div>
-        <div class='content content_all'>{$age}</div>
-      </div>
-      <div class='row'>
-        <div class='item'>
-          <div class='item_text'>性別</div>
+        <div class='row'>
+          <div class='item'>
+            <div class='item_text'>性別</div>
+          </div>
+          <div class='content content_all'>{$gender}</div>
         </div>
-        <div class='content content_all'>{$gender}</div>
-      </div>
-      <div class='row_question'>
-        <div class='item_question'>
-          <div class='item_text'>質問</div>
+        <div class='row_question'>
+          <div class='item_question'>
+            <div class='item_text'>質問</div>
+          </div>
+          <div class='content_question content_all_question'>{$question}</div>
         </div>
-        <div class='content_question content_all_question'>{$question}</div>
-      </div>
     </div>";
 }
 ?>

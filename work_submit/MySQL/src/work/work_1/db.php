@@ -5,5 +5,6 @@ try {
     $password = 'password';
     $pdo = new PDO($dsn, $username, $password);
 } catch (PDOException $e) {
+    echo "接続失敗". $e->getMessage();
 }
 ?>
