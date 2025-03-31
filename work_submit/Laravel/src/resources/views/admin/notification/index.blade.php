@@ -2,10 +2,8 @@
 
 use App\Models\Notification;
 
-// $notification = Notification::all();
-// $date = $notification[0]['start_at'];
-// dump(gettype($date));
-// dump($date);
+//お知らせを全て取得
+$notifications = Notification::all();
 
 @endphp
 
@@ -28,11 +26,10 @@ use App\Models\Notification;
       <th>削除</th>
     </tr>
 
-    {{-- componentsを使用して表示 --}}
-    @foreach (Notification::all() as $notification)
-    {{-- <x-notification-list-item :id="$notification->id" :title="$notification->title" :startAt="$notification->start_at" :endAt="$notification->end_at"/> --}}
-    {{-- アンダースコアは使えない。　そしてphpはハイフンも変数としては使えない。　<x-notification-list-item :id="$notification->id" :title="$notification->title" :start_at="{{ $notification->start_at }}" :end_at="{{ $notification->end_at }}"/> --}}
-    <x-notification-list-item :id="$notification->id" :title="$notification->title" :startAt="$notification->start_at" :endAt="$notification->end_at"/>
+    {{-- componentsを使用してお知らせを表示 --}}
+    @foreach ($notifications as $notification)
+    <x-notification-list-item :id="$notification->id" :title="$notification->title" :startAt="$notification->start_at"
+      :endAt="$notification->end_at" />
     @endforeach
 
   </table>

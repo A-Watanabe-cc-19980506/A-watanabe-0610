@@ -1,7 +1,25 @@
-<?php
-// use Illuminate\Support\Facades\Auth;
-// dump(Auth::user());
-?>
+@php
+use App\Models\Product;
+use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
+
+//認証ユーザー情報を取得
+$user = Auth::user();
+
+//商品を全て取得
+$products = Product::all();
+
+//ユーザーが認証済みの場合、お気に入り登録済み商品を取得
+if($user){
+    $favProducts = Product::where('favorites.user_id', $user->id)
+    ->join('favorites', 'products.id', '=', 'favorites.product_id')
+    ->get();
+}
+
+//カテゴリを全て取得
+$categories = Category::all();
+
+@endphp
 
 <html>
 
@@ -13,21 +31,9 @@
 
 <body>
     <header class="top_area">
-        <div class="header_list">
-            <div class="start-section">
-                <a href="https://work.code-strategy.app/work/laravel"><img
-                        src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
-            </div>
-            <div class="center-section">
-            </div>
-            <div class="end-section">
-                <ul class="header_ul">
-                    <li class="header_li"><a class="li_a"
-                            href="https://work.code-strategy.app/work/laravel/notification/list">お知らせ</a></li>
-                    <li class="header_li"><a class="li_a" href="/auth/logout">ログアウト</a></li>
-                </ul>
-            </div>
-        </div>
+        {{-- グローバルメニュー --}}
+        @include('shared.g-menu', ['style' => ''])
+        {{-- タブ項目 --}}
         <div class="products_tub_list">
             <input id="list" type="radio" name="tab_item" checked>
             <label class="tab_label" for="list">一覧</label>
@@ -38,64 +44,95 @@
         </div>
     </header>
     <div id="container">
-        <!-- 一覧 -->
+        <!-- 一覧タブ -->
         <div id="list_content">
+
+            {{-- 商品情報を一覧表示 --}}
+            @foreach ($products as $product)
+
+                {{-- 横一行の始まり triple_div_parentクラス開始タグ --}}
+                @if($loop->index%3 == 0)
+                    <div class="triple_div_parent">
+                @endif
+
+                {{-- 横一行の中身 商品表示 componentsを使用してtriple_div_childを表示 --}}
+                <x-top-product-list-item :id="$product->id" :name="$product->name" :imagePath="$product->image_path"
+                    :price="$product->getTaxedPriceAttribute()" />
+
+                {{-- 横一行の終わり triple_div_parentクラス終了タグ--}}
+                @if($loop->index%3 == 2 || $loop->last)
+                    </div>
+                @endif
+
+            @endforeach
+
         </div>
+
         <!-- お気に入り -->
         <div id="favorite_content">
+
+            @if($user)
+            {{-- 認証済ユーザー --}}
+
+                @if($favProducts->first())
+                {{-- お気に入り登録している商品がある場合 --}}
+
+                    {{-- お気に入り商品情報を一覧表示 --}}
+                    @foreach ($favProducts as $favProduct)
+
+                        {{-- 横一行の始まり triple_div_parentクラス開始タグ --}}
+                        @if($loop->index%3 == 0)
+                            <div class="triple_div_parent">
+                        @endif
+
+                        {{-- 横一行の中身 お気に入り商品表示 componentsを使用してtriple_div_childテンプレートを表示 --}}
+                        <x-top-product-fav-list-item :id="$favProduct->id" :name="$favProduct->name"
+                            :imagePath="$favProduct->image_path" :price="$favProduct->getTaxedPriceAttribute()" />
+
+                        {{-- 横一行の終わり triple_div_parentクラス終了タグ--}}
+                        @if($loop->index%3 == 2 || $loop->last)
+                            </div>
+                        @endif
+
+                    @endforeach
+                
+                @else
+                {{-- お気に入り登録している商品がない場合 --}}
+                    お気に入り登録されている商品はありません。
+                
+                @endif
+                    
+            @else
+            {{-- 未認証ユーザー --}}
+                お気に入り機能はログインするとご利用できます。
+            @endif
         </div>
+
         <!-- カテゴリ -->
         <div id="category_content">
-            <div class="triple_div_parent">
-                <div class="triple_div_child">
-                    <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/1">
-                        <div class="product_upper">
-                            <div class="img_space"></div>
-                            <img src="https://work.code-strategy.app/img/laravel_shopping/category/fashion.jpg"
-                                class="product_img">
-                            <div class="img_space"></div>
-                        </div>
-                        <div class="product_bottom">
-                            <div class="img_space"></div>
-                            <span>ファッション</span>&nbsp;&nbsp;
-                            <div class="img_space"></div>
-                        </div>
-                    </a>
-                </div>
-                <div class="triple_div_child">
-                    <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/2">
-                        <div class="product_upper">
-                            <div class="img_space"></div>
-                            <img src="https://work.code-strategy.app/img/laravel_shopping/category/toys.jpg"
-                                class="product_img">
-                            <div class="img_space"></div>
-                        </div>
-                        <div class="product_bottom">
-                            <div class="img_space"></div>
-                            <span>ホビー</span>&nbsp;&nbsp;
-                            <div class="img_space"></div>
-                        </div>
-                    </a>
-                </div>
-                <div class="triple_div_child">
-                    <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/3">
-                        <div class="product_upper">
-                            <div class="img_space"></div>
-                            <img src="https://work.code-strategy.app/img/laravel_shopping/category/books.jpg"
-                                class="product_img">
-                            <div class="img_space"></div>
-                        </div>
-                        <div class="product_bottom">
-                            <div class="img_space"></div>
-                            <span>書籍</span>&nbsp;&nbsp;
-                            <div class="img_space"></div>
-                        </div>
-                    </a>
-                </div>
-            </div>
+
+            {{-- カテゴリー情報を一覧表示 --}}
+            @foreach($categories as $category)
+
+                {{-- 横一行の始まり triple_div_parentクラス開始タグ --}}
+                @if($loop->index%3 == 0)
+                    <div class="triple_div_parent">
+                @endif
+
+                {{-- 横一行の中身 カテゴリ表示 componentsを使用してtriple_div_childテンプレートを表示 --}}
+                <x-top-product-cat-list-item :id="$category->id" :category="$category->category"
+                    :imagePath="$category->category_img_path" />
+
+                {{-- 横一行の終わり triple_div_parentクラス終了タグ--}}
+                @if($loop->index%3 == 2 || $loop->last)
+                    </div>
+                @endif
+
+            @endforeach
         </div>
+
     </div>
-    <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
+    <script type="text/javascript" src="{{ asset('/js/top.js') }}"></script>
 </body>
 
 </html>

@@ -81,6 +81,6 @@ class AuthController extends BaseController
 
         $request->session()->regenerateToken();
 
-        return view('top_logout');
+        return redirect()->intended('/top');
     }
 }

@@ -17,9 +17,7 @@ class Notification extends Model
         'text',
         'start_at',
         'end_at',
+        'created_at',
     ];
-
-    //以下2つはDateとして扱うことを再定義
-    protected $dates = ['start_at', 'end_at'];
 
 }
