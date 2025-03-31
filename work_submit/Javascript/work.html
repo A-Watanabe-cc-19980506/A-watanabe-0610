@@ -134,7 +134,7 @@
         <h2 id="link2" class="subtitle">果物紹介</h2>
         <div class="gallery">
             <!--オレンジ-->
-            <div class="slide_contents slide_active">
+            <div class="slide_contents slide_content1 slide_active">
                 <div class="all_photo">
                     <img class="photo" src="img/orange.jpg">
                 </div>
@@ -155,7 +155,7 @@
                 </div>
             </div>
             <!--ぶどう-->
-            <div class="slide_contents">
+            <div class="slide_contents slide_content2">
                 <div class="all_photo">
                     <img class="photo" src="img/grape.jpg">
                 </div>
@@ -176,7 +176,7 @@
                 </div>
             </div>
             <!--イチゴ-->
-            <div class="slide_contents">
+            <div class="slide_contents slide_content3">
                 <div class="all_photo">
                     <img class="photo" src="img/strawberry.jpg">
                 </div>
@@ -199,15 +199,12 @@
         </div>
         <!--選択エリア-->
         <div class="select_area">
-            <div class="button_color">
-                <div class="ora_col_button"></div>
-            </div>
-            <div class="button_color">
-                <div class="gra_col_button"></div>
-            </div>
-            <div class="button_color">
-                <div class="aka_col_button"></div>
-            </div>
+            <button class="slide_button ora_col_button" data-index="0"
+                onclick="setupButtons('slide_content1')"></button>
+            <button class="slide_button gra_col_button" data-index="1"
+                onclick="setupButtons('slide_content2')"></button>
+            <button class="slide_button aka_col_button" data-index="2"
+                onclick="setupButtons('slide_content3')"></button>
         </div>
         <!--フォーム-->
         <h2 id="link3" class="subtitle">お問い合わせ</h2>
