@@ -320,7 +320,17 @@ h2 {
         margin-left: 0px;
     }
 }
-
+#pon {
+    animation: fadeIn 3s ease-in-out forwards;
+    }
+    @keyframes pon {
+        0%, 100% { 
+          opacity: 0;
+        }
+        50% { 
+          opacity: 1;
+        }
+      }
 .title_kbz {
     width: 100px;
     height: 100px;
@@ -333,16 +343,19 @@ h2 {
 .kbz1 {
     background-color: #ff7f50;
     transition: background-color 1s;
+    opacity: 1;
 }
 
 .kbz2 {
     background-color: #e0c0c0;
     transition: background-color 2s;
+    opacity: 0;
 }
 
 .kbz3 {
     background-color: #D5EAD8;
     transition: background-color 3s;
+    opacity: 0;
 }
 
 
@@ -358,7 +371,7 @@ h2 {
 }
 
 .circle_title2 {
-    opacity: 1;
+    opacity:1;
     transition: opacity 3s;
 }
 
@@ -569,7 +582,7 @@ h4 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin: auto;
+    margin: 2px 25px 20px 45px;
     border: none;
     background-color: orange;
 }
@@ -582,7 +595,7 @@ h4 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin: auto;
+    margin:  2px 25px 20px 45px;
     border: none;
     background-color: #ba55d3;
 }
@@ -595,7 +608,7 @@ h4 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin: auto;
+    margin:  2px 25px 20px 45px;
     border: none;
     background-color: #dc143c;
 }
