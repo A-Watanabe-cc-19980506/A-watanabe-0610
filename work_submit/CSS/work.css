@@ -1,25 +1,29 @@
-.separate_section{
+.tableの装飾{
   width: 100%;
   background-color: lightgray;
   }
-#main_table {
+#図表 {
   border-collapse: collapse;
 }
-.justify_img{
+th,td{
+  border: solid 1px;
+  padding: 1px;
+}
+.img_body{
   text-align: center;
 }
-.text_decorate_red{
+.赤色にする{
   color: red;
   font-weight: bold;
 }
-.main_img{
+.写真{
   border-radius: 10%
 }
 .language_ul{
   list-style: none;
   padding-left: 0;
 }
-.separate_section{
+.UL_section{
   width: 100%;
   background-color: lightgray;
 }
@@ -40,13 +44,64 @@
   border-radius: 50%;
   background-color: lightgray;
 }
+
 .div_diamond_left_top{
-  position: absolute;top:0px; left: 100px;
+  position: absolute;top:15px; left: 115px;
+  width: 70px;
+  height: 70px;
+  background-color: lightgray;
+  transform: rotate(45deg);
+}
+
+.div_diamond_right_top{
+  position: absolute;top:115px; left: 915px;
+  width: 70px;
+  height: 70px;
+  background-color: lightgray;
+  transform: rotate(45deg);
+}
+
+.div_circle_right_top{
+  position: absolute;top:0px; left: 900px;
   width: 100px;
   height: 100px;
   border-radius: 50%;
   background-color: lightgray;
 }
+
+.div_circle_right_bottom{
+  position: absolute;top:400px; left: 900px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+
+.div_diamond_right_bottom{
+  position: absolute;top:415px; left: 815px;
+  width: 70px;
+  height: 70px;
+  background-color: lightgray;
+  transform: rotate(45deg);
+}
+
+.div_circle_left_bottom{
+  position: absolute;top:400px; left: 0px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+
+.div_diamond_left_bottom{
+  position: absolute;top:315px; left: 15px;
+  width: 70px;
+  height: 70px;
+  background-color: lightgray;
+  transform: rotate(45deg);
+}
+
+
 
 .position_text_div{
   width: 500px;
@@ -56,5 +111,5 @@
 }
 .position_text{
   color: white;
-  text-shadow: 10px 10px black;
+  text-shadow: 2px 2px black;
 }
