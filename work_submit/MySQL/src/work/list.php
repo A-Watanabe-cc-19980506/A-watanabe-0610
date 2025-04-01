@@ -2,6 +2,8 @@
 require_once('db.php');
 $sql = "SELECT id,age,gender,question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
 $stmt = $pdo->prepare($sql);
+$count ="SELECT * FROM contact_info WHERE display_flg = 1";
+$stmt2 = $pdo->query($count);
 $stmt->execute();
 ?>
 <html>
@@ -11,41 +13,42 @@ $stmt->execute();
     </head>
     <body>
     <?php
+    $num = $stmt2 -> rowCount();
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-    foreach ($row as $key => $value) {
-        if ($key == "id") {
-            $id = $value;
-        }if ($key == "age") {
-            $age = $value;{          
-            $age_list = [
-                1 => "20歳未満",
-                2 => "20~29歳",
-                3 => "30~39歳",
-                4 => "40~49歳",
-                5 => "50~59歳",
-                6 => "60~69歳",
-                7 => "70歳以上",
-            ];
-            foreach ($age_list as $k => $v) { 
-                if ($value == $k) {
-                    $age = $v;
-                }
+        foreach ($row as $key => $value) {
+            if ($key == "id") {
+                $id = $value;
+            }if ($key == "age") {
+                $age = $value;{          
+                $age_list = [
+                    1 => "20歳未満",
+                    2 => "20~29歳",
+                    3 => "30~39歳",
+                    4 => "40~49歳",
+                    5 => "50~59歳",
+                    6 => "60~69歳",
+                    7 => "70歳以上",
+                ];
+                foreach ($age_list as $k => $v) { 
+                    if ($value == $k) {
+                        $age = $v;
+                    }
+            }
         }
-    }
-        }if($key == "gender"){
-            $gender = $value;{
-                if ($gender === '1') {
-                    $gender = '男性';
-                }
-                if ($gender === '2') {
-                    $gender = '女性';
-                }
-            };
-        }if($key == "question"){
-            $question = $value;
+            }if($key == "gender"){
+                $gender = $value;{
+                    if ($gender === '1') {
+                        $gender = '男性';
+                    }
+                    if ($gender === '2') {
+                        $gender = '女性';
+                    }
+                };
+            }if($key == "question"){
+                $question = $value;
+            }
         }
-    }
-    echo "<p>No.$id</p>
+    echo "<p>No.$num</p>
     <div class='list'>
         <div class='row'>
           <div class='item'>
@@ -66,6 +69,7 @@ $stmt->execute();
           <div class='content_question content_all_question'>{$question}</div>
         </div>
     </div>";
+    $num--;
 }
 ?>
 <p class="mainpage"><a href="work.php">メインページへ戻る</a></p>
