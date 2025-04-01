@@ -1,8 +1,8 @@
-.tableの装飾{
+.table_decoration{
   width: 100%;
   background-color: lightgray;
   }
-#図表 {
+#graph {
   border-collapse: collapse;
 }
 th,td{
@@ -12,11 +12,11 @@ th,td{
 .img_body{
   text-align: center;
 }
-.赤色にする{
+.change_color_red{
   color: red;
   font-weight: bold;
 }
-.写真{
+.photo{
   border-radius: 10%
 }
 .language_ul{
@@ -34,9 +34,7 @@ th,td{
   margin: auto;
   position: relative;
 }
-.div_{
 
-}
 .div_circle_left_top{
   position: absolute;top:0px; left:0px;
   width: 100px;
