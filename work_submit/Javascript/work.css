@@ -582,7 +582,7 @@ h4 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin: 2px 25px 20px 45px;
+    margin: 0 20px 20px 20px;
     border: none;
     background-color: orange;
 }
@@ -595,11 +595,13 @@ h4 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin:  2px 25px 20px 45px;
+    margin:  0 20px 20px 20px;
     border: none;
     background-color: #ba55d3;
 }
-
+.po {
+    width: 90px;
+}
 .gra_col_button:hover {
     transform: scale(2.2, 2.2);
 }
@@ -608,7 +610,7 @@ h4 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    margin:  2px 25px 20px 45px;
+    margin:  0 20px 20px 20px;
     border: none;
     background-color: #dc143c;
 }
