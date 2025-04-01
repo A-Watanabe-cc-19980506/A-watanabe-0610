@@ -2,11 +2,6 @@ body{
   font-family: serif;
 }
 
-.office_name{
-  font-size: 1.5vw;
-  font-weight: bold;
-  
-}
 
 #top_section{
   display: flex;
@@ -17,6 +12,12 @@ body{
   top: 0;
   z-index: 100;
   background-color: aliceblue;
+}
+
+.office_name{
+  font-size: 1.5vw;
+  font-weight: bold;
+  
 }
 
 ul{
@@ -30,6 +31,9 @@ li{
   font-size: 1.1vw;
 }
 
+#main{
+  display: block;
+}
 
 .fruits_photo{
   background-size: 100%;
@@ -41,7 +45,26 @@ li{
   background-repeat: no-repeat;
 }
 
+.name_plate{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.photo_in_name{
+  font-size: 5.5vw;
+  color: white;
+  font-weight: bold;
+}
+
 
 .title{
   text-align: center
+
+}
+
+.helth{
+  border-radius: 8%;
+  border: solid 3px silver;
 }
