@@ -60,9 +60,8 @@ body{
     border-bottom: solid silver 1px;
 }
 .content_question{
-    border-right: none;
     display: flex;
-    text-align: center;
+    word-break: break-all;
 }
 .mainpage{
     text-align: center;
