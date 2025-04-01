@@ -1,0 +1,57 @@
+<html>
+
+<head>
+    <title>お知らせ追加</title>
+    <link rel="stylesheet" href="{{ asset('/css/admin_product.css') }}">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+</head>
+
+<body>
+    <div id="container">
+        <form method="post" action="{{ route('admin.notification.add.complete') }}" enctype="multipart/form-data">
+            {{ csrf_field() }}
+            <label class="input_label" for="title">タイトル</label>
+            <br>
+            <input class="text_input_w100" type="text" name="title" maxlength="255" value="{{old('title')}}" required>
+            <div>
+                @if($errors->has('title'))
+                <li class=error_msg>{{$errors->first('title')}}</li>
+                @endif
+            </div>
+            <br>
+            <label class="input_label" for="text">お知らせ内容</label>
+            <br>
+            <textarea class="textarea_input_w100" name="text" maxlength="255" required>{{old('text')}}</textarea>
+            <div>
+                @if($errors->has('text'))
+                <li class=error_msg>{{$errors->first('text')}}</li>
+                @endif
+            </div>
+            <br>
+            <label class="input_label" for="start_at">お知らせ開始日</label>
+            <br>
+            <input class="text_input_w100" type="date" name="start_at" value="{{old('start_at')}}" required>
+            <div>
+                @if($errors->has('start_at'))
+                <li class=error_msg>{{$errors->first('start_at')}}</li>
+                @endif
+            </div>
+            <br>
+            <label class="input_label" for="end_at">お知らせ終了日</label>
+            <br>
+            <input class="text_input_w100" type="date" name="end_at" value="{{old('end_at')}}" required>
+            <div>
+                @if($errors->has('end_at'))
+                <li class=error_msg>{{$errors->first('end_at')}}</li>
+                @endif
+            </div>
+            <br>
+            <input class="notification_submit_btn" type="submit" value="登録">
+        </form>
+        <div class="back_btn">
+            <a href="{{ route('admin.index') }}">戻る</a>
+        </div>
+    </div>
+</body>
+
+</html>

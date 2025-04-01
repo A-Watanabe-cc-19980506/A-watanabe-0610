@@ -24,5 +24,15 @@ class UserSeeder extends Seeder
       'password' => Hash::make('admin000'),
       'role' => 1,
     ]);
+
+    DB::table('users')->insert([
+      'last_name_kana' => 'イッパン',
+      'first_name_kana' => 'ハナコ',
+      'last_name_kanji' => '一般',
+      'first_name_kanji' => '花子',
+      'email' => 'user111@sample.com',
+      'password' => Hash::make('user111'),
+      'role' => 0,
+    ]);
   }
 }
