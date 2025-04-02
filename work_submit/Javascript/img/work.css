@@ -108,3 +108,27 @@ li{
 .present_circle{
   background-color: #D5EAD8;
 }
+
+.section_2{
+  margin: auto;
+  width: 90%;
+  height: 75Vh;
+  position: relative;
+}
+
+.fruit_presentation{
+  width: 100%;
+  display: flex;
+  position: absolute;
+}
+
+.photo_presentation{
+  display: none;
+  width: 50%;
+}
+
+.img{
+  width: 100%;
+  height: 75vh;
+  object-fit: cover;
+}
