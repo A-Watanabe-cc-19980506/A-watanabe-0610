@@ -13,8 +13,8 @@ class AdminController extends Controller
     $user = Auth::user();
 
     if(!$user || $user->role !== 1){
-      return view('work.index');
-  }
+      return redirect()->route('work.index');
+    }
   
     return view('admin.index');
   }

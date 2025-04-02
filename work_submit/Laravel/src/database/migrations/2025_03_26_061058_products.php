@@ -30,7 +30,11 @@ class Products extends Migration
      * @return void
      */
     public function down()
-    {
+    {   
+        Schema::table('products', function(Blueprint $table){
+            $table->dropSoftDelete();
+        });
+        
         Schema::dropIfExists('products');
     }
 }
