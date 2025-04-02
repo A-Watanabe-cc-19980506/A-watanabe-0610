@@ -402,13 +402,15 @@ h3 {
 }
 
 .naiyoubun {
+    opacity: 0;
     overflow-wrap: normal;
     font-family: Serif;
 }
 
 .naiyou {
     opacity: 1;
-    animation: fadeIn 3s ease-in-out forwards;
+    transition: opacity 3s;
+
 }
 
 strong {
