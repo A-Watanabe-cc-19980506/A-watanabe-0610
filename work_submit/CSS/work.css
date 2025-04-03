@@ -1,0 +1,130 @@
+.separate_section{
+    width: 100%;
+    background-color: lightgray;
+}
+#main_table{
+    border-collapse: collapse;
+}
+.table_th{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;  
+}
+  
+.table_td{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    text-align: center;
+}
+.table_right{
+    border-right: solid 1px gray;
+}
+.table_bottom{
+    border-bottom: solid 1px gray;
+}
+.text_red{
+    color: red;
+    font-weight: bold;
+}
+.img{
+    align-items: center;
+    text-align: center;
+}
+.main_img{
+    border-radius:10%; 
+}
+.ul{
+    width: 100%;
+    background-color: lightgray;
+}
+.main_ul{
+    list-style: none;
+    padding-left: 0%;
+}
+.li:hover{
+    color: red;
+}
+.main_square{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+.circle_left_top{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgrey;
+}
+.square_left_top{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 114.3px;
+    top: 14.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.circle_right_top{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    right: 0px;
+    top: 0px;
+}
+.square_right_top{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 14.3px;
+    top: 114.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.circle_left_bottom{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: 0px;
+    border-radius: 50%;
+    background-color: lightgrey;
+}
+.square_left_bottom{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 14.3px;
+    bottom: 114.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+  }
+.circle_right_bottom{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    right: 0px;
+    bottom: 0px;
+}
+.square_right_bottom{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 114.3px;
+    bottom: 14.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.main_text{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+.p_text{
+    color: white;
+    text-shadow: 2px 2px black;
+}
