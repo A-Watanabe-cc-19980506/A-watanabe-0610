@@ -28,7 +28,7 @@ $notifications = Notification::all();
 
     {{-- componentsを使用してお知らせを表示 --}}
     @foreach ($notifications as $notification)
-    <x-notification-list-item :id="$notification->id" :title="$notification->title" :startAt="$notification->start_at"
+    <x-admin.notification-list-item :id="$notification->id" :title="$notification->title" :startAt="$notification->start_at"
       :endAt="$notification->end_at" />
     @endforeach
 

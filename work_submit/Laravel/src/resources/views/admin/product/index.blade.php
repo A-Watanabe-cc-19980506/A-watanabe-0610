@@ -23,7 +23,7 @@ use App\Models\Product;
     
     {{-- componentsを使用して表示 --}}
     @foreach (Product::all() as $product)
-    <x-product-list-item :id="$product->id" :name="$product->name" :category="$product->getCategoryAttribute()" :price="$product->price"/>
+    <x-admin.product-list-item :id="$product->id" :name="$product->name" :category="$product->getCategoryAttribute()" :price="$product->price"/>
     @endforeach
 
   </table>
