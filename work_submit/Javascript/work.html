@@ -142,7 +142,6 @@
       <div class="last_section">
         <form id="main_form">
           <div class="form_box">
-          
             <div class="form_little_box">
               <div class="form_left_title">
                 <strong class="left_box_name">お名前</strong>
@@ -151,29 +150,50 @@
                 <input class="form_input" type="text" name="name">
                 <p>例）山田 太郎</p>
               </div>
-              <div class="form_little_box">
-                <div class="form_left_box">
-                  <strong class="left_box_name">ご年齢</strong>
-                </div>
-                <div class="righit_box">
-                  <select name=""
-                  <option value="20歳未満">
-                  </option>
-
-                </div>
-              </div>
-                
             </div>
 
-          </div>
+            <div class="form_little_box">
+              <div class="form_left_box">
+                <strong class="left_box_name">ご年齢</strong>
+              </div>
+              <div class="righit_box">
+                <select class="age">
+                  <option value="20歳未満"><option>
+                  <option value="20~29歳"></option>
+                  <option value="30~39歳"></option>
+                  <option value="40~49歳"></option>
+                  <option value="50~59歳"></option>
+                  <option value="60歳以上"></option>
+                </select>
+              </div>
+            </div>
 
+            <div class="form_little_box">
+              <div class="form_left_box">
+                <div class="left_box_name">性別</div>
+              </div>
+              <div class="righit_box">
+                <label for="male">男性</label>
+                <input id="male" type="radio" name="gender">
+                <label for="female">女性</label>
+                <input id="female" type="radio" name="gender">
+              </div>
+            </div>
+            <div class="form_little_box">
+              <div class="form_left_box">
+                <div class="left_box_name">お問い合わせ内容</div>
+              </div>
+              <div class="righit_box">
+                <textarea class="form_in"></textarea>
+              </div>
+            </div>
+          </div>
+          <p class="last_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+          <div class="button">
+            <input class="form_button" type="submit" value="送信">
+          </div>
         </form>
-        お名前
-        ご年齢
-        性別
-        お問い合わせ内容
-        
-        
+      </div>
     </div>
   </body>
 </html>
