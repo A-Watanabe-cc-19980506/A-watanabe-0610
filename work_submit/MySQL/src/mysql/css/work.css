@@ -1,0 +1,558 @@
+html {
+    scroll-padding-top: 72px;
+}
+
+.site_header{
+    position: fixed;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    z-index: 1000;  
+    display: flex;
+    justify-content: space-between;
+    background-color: aliceblue;
+}
+
+#logo_top{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.title1{
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+    font-family: serif;
+}
+
+#logo_name{
+    margin: 10px 20px 0 0;
+    font-family: serif;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.logo_box{
+    padding: 0 15px;
+}
+
+.logo li a{
+    font-size: 1.1vw;
+    text-decoration: none;
+    color: black;
+}
+
+/*ハンバーガー*/
+#hummenu {
+    position: fixed;
+    z-index: 99;
+}
+
+#hummenu input{
+    display: none;
+}
+
+#humopen {
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    vertical-align: middle;
+}
+
+#humOpen span,#humOpen span:before,#humOpen span:after {
+    display: block;
+    height: 3px;
+    width: 25px;
+    background-color: black;
+     /*無名の置換要素 無いとbefore・after表示せず*/
+    content: "";
+    position: absolute;
+    border-radius: 3px;
+}
+
+#hummenu span:before {
+    top: 8px;
+}
+
+#hummenu span:after {
+    top: 16px;
+}
+
+.inner_grobal{
+    text-decoration: none;
+    color: black;
+    list-style: none;
+    font-size: 3vw;
+}
+
+#inner_nav {
+    position: fixed;
+    top: 0%;
+    left: 0%;
+    width: 100%; 
+    height: 10%;
+    background-color: white;
+    transform: translateX(-105%);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    transition: .3s ease-in-out;
+}
+
+#humclose {
+    display: none;
+    position: fixed;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    transition: .3s ease-in-out;
+}
+
+#inner{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.inner_text{
+    padding: 15px;
+}
+
+#humcheck:checked ~ #inner_nav{
+    transform: translateX(0%);
+} 
+
+#humcheck:checked ~ #humclose{
+    opacity: 0.5;
+    display: block;
+}
+
+.top{
+    font-family: serif;
+}
+/*トップタイトル*/
+.top_titel_area{
+    filter: opacity(80%);
+    width:100%;
+    height:38vw;
+    background-image: url('../img/main.jpg');
+    background-position: center;
+    background-repeat : no-repeat;
+    position:relative;
+}
+
+.text_box{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.top_text{
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+    font-family: Serif;
+    animation-name: open-key-anime;
+    animation-duration: 3s;
+}
+
+/*果物のある生活*/
+.title2{
+    text-align: center;
+    height:1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+}
+
+/*フレーム*/
+#sp{
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content:space-between;
+}
+
+.frame{
+    width: 100%;
+    border-radius: 8%;
+    margin-top: 50px;
+    border: solid 3px silver;
+    position: relative;
+}
+
+.frame:nth-child(2){
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
+/*丸装飾*/
+.guide_title{
+    text-align: center;
+}
+
+.boll{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    line-height: 100px;
+    animation-name: open-key-anime ; 
+}
+
+@keyframes open-key-anime{
+    0% { 
+    opacity:0;
+    } 
+    100% {
+    opacity:1;
+    }
+}
+
+.or{
+    background-color:  rgb(255, 111, 0);
+    animation-duration: 1s;
+}
+
+.gr{
+    background-color:  #e0c4c0d8;
+    animation-duration: 2s; 
+}
+
+.st{
+    background-color: #d5ead8c3; 
+    animation-duration: 3s; 
+}
+
+/*説明欄*/
+.health{
+    text-align: center;
+    font-size: 23px;
+}
+
+.guide{
+    width: 85%;
+    margin: auto;
+    opacity: 0;
+}
+
+.guide.on{
+    animation: open-key-anime 3s forwards;
+}
+
+span{
+    font-weight: 500;
+}
+
+/*果物紹介*/
+.fruits{
+    font-family: serif;
+}
+.title3{
+    text-align: center;
+}
+
+.criterion{
+    position: relative;
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+}
+
+.contents{
+    width: 100%;
+    display: flex;
+    position: absolute;
+}
+
+.photo{
+    /*display: block;*/
+    width: 100%;
+    height: 75Vh;
+    object-fit: cover;
+}
+
+.photosize{
+    width: 50%;
+}
+
+.text{
+    color: white;
+    margin: auto;
+    height: 75vh;
+    width: 50%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+#orange_back{
+    background-color: orange;
+}
+
+#grape_back{
+    background-color: rgb(192, 0, 192);
+}
+
+#strawberry_back{
+    background-color: crimson;
+}
+
+.text h3{
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+
+.text h4{
+    font-size: 1.6vw;
+    margin: 0;
+}
+
+.text ul{   
+    list-style: none;
+    padding: 0;
+}
+
+.text li{
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+}
+
+/*ボタンエリア*/
+.select_area{
+    display: flex;
+    justify-content: center;
+    width: 50%;
+    height: 50px;
+    margin: 50px auto; 
+}
+
+/*3つのボタン空白エリア*/
+.bottan_blank{
+    width: 90px;
+}
+
+/*ボタンデザイン*/
+.btn{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+}
+
+/*カーソル乗った場合大きく*/
+.btn:hover{
+    transform: scale(2);
+}
+
+/*ボタン色*/
+#box_or{
+    background-color: orange;
+}
+
+#box_gr{
+    background-color: purple;
+}
+
+#box_st{
+    background-color: crimson;
+}
+
+.hidden{
+    display: none;
+}
+
+/*お問い合わせ*/
+.title4{
+    text-align: center;
+    padding-top: 38px;
+    font-family: serif;
+}
+
+.main{
+    width: 100%;
+    margin: auto;
+}
+
+#form_all{
+    width: 90%;
+    margin: auto;
+}
+
+.form_row{
+    display: flex;
+    height: 80px;
+    font-family: serif;
+}
+
+.form_frame{
+    padding: 10px;
+    width:30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.form_row:last-child{
+    border-bottom: 1px solid silver;
+}
+
+.contact_body {
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.contact_sex{
+    margin-top: -10px;
+}
+
+.from_input{
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+
+.from_text{
+    font-size: 8px;
+}
+
+.form_select{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.contact_item {
+    text-align: left; 
+    width: 50%; 
+    background-color: #D5EAD8;
+}
+
+.contact_body {
+    width: 70%; 
+}
+
+.form_textarea{
+    width: 100%;
+    height: 80%;
+    resize: none;
+    border: solid 1px silver;
+}
+
+.open_inquery{
+    width: 100%;
+    margin: 20px auto;
+    text-align:center;
+}
+
+.confirm{
+    text-align: center;
+    margin-top: 40px;
+    font-family: serif;
+}
+
+.Submit_button{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.Submit{
+    border: 1px solid silver;
+}
+
+footer{
+    border-top: 1px solid silver;
+    text-align: center;
+    font-family: serif;
+}
+
+@media screen and (max-width: 1024px){
+/*401～1024pxまでの画面幅で適用*/
+    .top_titel_area{
+        background-size: 100%;
+    }
+
+    #sp{
+        display: block;
+    }
+
+    .frame:nth-child(2){
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+/*400px以下の画面幅で適用*/
+    .site_header{
+        display: none;
+    }
+
+    .top_text{
+        font-size: 5.5vw;
+    }
+
+    #hummen{
+        z-index: 999;
+    }
+
+    .photosize{
+        display: none;
+    }
+
+    .photo{
+        display: none;
+    }
+
+    .text{
+        width: 100%;
+        background-repeat : no-repeat;
+        background-size: cover;
+    }
+
+    #orange_back{
+        background-image: url("../img/orange.jpg");
+    }
+
+    #grape_back{
+        background-image: url("../img/grape.jpg");
+    }
+
+    #strawberry_back{
+        background-image: url("../img/strawberry.jpg");
+    }
+
+    .text h3{
+        font-size: 7.5vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .text h4{
+        font-size: 4.5vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .text li{
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding: 0;
+    }
+    
+}

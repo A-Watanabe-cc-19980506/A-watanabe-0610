@@ -1,0 +1,110 @@
+html {
+    scroll-padding-top: 72px;
+}
+
+.inquiry_answer{
+    width: 100%;
+    margin: auto;
+}
+
+.answer{
+    word-break: break-all;
+}
+
+#form_all{
+    width: 90%;
+    margin: auto;
+}
+.form_row{
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+
+.form_frame{
+    padding: 10px;
+    width:30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+    font-family: serif;
+}
+
+.form_row:last-child{
+    border-bottom: 1px solid silver;
+}
+
+.contact_body {
+    padding: 10px;
+    width:70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.mit_contact_body{
+    border-right: none;
+    display:flex;
+    align-items: center;
+    justify-content:center;
+}
+
+.from_text{
+    font-size: 8px;
+}
+
+.form_select{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.contact_item {
+    text-align: left; 
+    width: 50%; 
+    background-color: #D5EAD8;
+}
+
+.contact_body {
+    width: 70%;
+}
+
+.form_textarea{
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: solid 1px silver;
+}
+.open_inquery{
+    width: 100%;
+    text-align:center;
+    font-family: serif;
+}
+
+.confirm{
+    text-align: center;
+    margin-top: 50px;
+    font-size: 25px; 
+    font-family: serif;
+}
+
+.button_div{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button{
+    margin: auto;
+    border: solid 1px silver;
+}
+
+/* 完成画面 */
+.thanks_coment{
+    height:1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+}
