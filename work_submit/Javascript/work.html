@@ -6,17 +6,19 @@
   </head>
   <body>
     <nav id="top_section">
-      <p class="office_name">株式会社LWF</p>
-        <div class="section">
-          <ul class="section_name">
-            <li class="top_3">果物のある生活</li>
-            </li>
-            <li class="top_3">果物紹介</li>
-            </li>
-            <li class="top_3">お問い合わせ</li>
-            </li>
-          </ul>
-        </div>
+      <div class="logo_div">
+        <p class="office_name">株式会社LWF</p>
+      </div>  
+      <div class="section">
+        <ul class="section_name">
+          <li class="top_3">果物のある生活</li>
+          </li>
+          <li class="top_3">果物紹介</li>
+          </li>
+          <li class="top_3">お問い合わせ</li>
+          </li>
+        </ul>
+      </div>
     </nav>
     
     <div id="main">
@@ -115,6 +117,7 @@
             </ul>
           </div>
         </div>
+        
 
         <div class="fruit_presentation">
           <div class="photo_presentation">
@@ -137,6 +140,18 @@
           </div>
         </div>
       </div>
+
+      <div class="three_circle">
+        <div class="circle">
+          <div class="orange_circle"></div>
+        </div>
+        <div class="circle">
+          <div class="grape_circle"></div>
+        </div>
+        <div class="circle">
+          <div class="red_circle"></div>
+        </div>
+      </div>
         
       <h2 class="title">お問い合わせ</h2>
       <div class="last_section">
@@ -146,18 +161,18 @@
               <div class="form_left_title">
                 <strong class="left_box_name">お名前</strong>
               </div>
-              <div class="righit_box">
+              <div class="right_box">
                 <input class="form_input" type="text" name="name">
-                <p>例）山田 太郎</p>
+                <p class="name_yamada">例)山田 太郎</p>
               </div>
             </div>
 
             <div class="form_little_box">
-              <div class="form_left_box">
+              <div class="form_left_title">
                 <strong class="left_box_name">ご年齢</strong>
               </div>
-              <div class="righit_box">
-                <select class="age">
+              <div class="right_box">
+                <select class="form_input age_select">
                   <option value="20歳未満"><option>
                   <option value="20~29歳"></option>
                   <option value="30~39歳"></option>
@@ -169,21 +184,23 @@
             </div>
 
             <div class="form_little_box">
-              <div class="form_left_box">
-                <div class="left_box_name">性別</div>
+              <div class="form_left_title">
+                <strong class="left_box_name">性別</strong>
               </div>
-              <div class="righit_box">
-                <label for="male">男性</label>
-                <input id="male" type="radio" name="gender">
-                <label for="female">女性</label>
-                <input id="female" type="radio" name="gender">
+              <div class="right_box">
+                <div>
+                  <input id="male" type="radio" name="gender"><label for="male">男性</label>
+                </div>
+                <div>
+                  <input id="female" type="radio" name="gender"><label for="female">女性</label>
+                </div>
               </div>
             </div>
             <div class="form_little_box">
-              <div class="form_left_box">
-                <div class="left_box_name">お問い合わせ内容</div>
+              <div class="form_left_title left_bottom">
+                <strong class="left_box_name">お問い合わせ内容</strong>
               </div>
-              <div class="righit_box">
+              <div class="right_box right_bottom">
                 <textarea class="form_in"></textarea>
               </div>
             </div>
@@ -194,6 +211,9 @@
           </div>
         </form>
       </div>
+      <footer>
+        <p class="footer_text">2022 ©Carecon</p>
+      </footer>
     </div>
   </body>
 </html>
