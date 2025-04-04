@@ -10,24 +10,17 @@ window.addEventListener('scroll', function () {
   });
 });
 
+
 document.addEventListener("DOMContentLoaded", function () {
-  document.querySelector(".nav-drawer");
-  const openMenu = document.getElementById("nav-open");
-  const closeMenu = document.getElementById("nav-close");
-  const sideMenu = document.querySelector(".link_collection");
+  const navInput = document.getElementById("nav-input");
+  const menuLinks = document.querySelectorAll(".global_li");
 
-  openMenu.addEventListener("click", () => {
-    sideMenu.classList.add("show");
-  });
-
-  closeMenu.addEventListener("click", () => {
-    sideMenu.classList.remove("show");
+  menuLinks.forEach(link => {
+    link.addEventListener("click", function () {
+      navInput.checked = false;
+    });
   });
 });
-
-
-
-
 function setupButtons(contentSelector) {
   document.getElementsByClassName("slide_content1")[0].classList.remove('slide_active');
   document.getElementsByClassName("slide_content2")[0].classList.remove('slide_active');
