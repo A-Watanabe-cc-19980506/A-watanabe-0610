@@ -1,3 +1,15 @@
+@php
+
+//エラー時に保持する値の用途としての変数に直前でリクエストした値（old session）を代入
+$old_category_id = old('category_id');
+$old_name = old('name');
+$old_price = old('price');
+
+//選択肢selectのoption用
+$option_value = [1 => 'ファッション', 2 => 'ホビー', 3 => '書籍'];
+
+@endphp
+
 <html>
 
 <head>
@@ -13,11 +25,27 @@
       
       {{-- カテゴリー --}}
       <label class="input_label" for="category_id">カテゴリ</label>
+
+      {{-- 通常時 --}}
+      @if(!$old_category_id)
       <select class="text_input_w100" name="category_id" required>
         <option value="1">ファッション</option>
         <option value="2">ホビー</option>
         <option value="3">書籍</option>
       </select>
+
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 --}}
+      @else
+      <select class="text_input_w100" name="category_id" required>
+        @for($i = 1; $i <=3; $i++)
+          @if($old_category_id == $i)
+          <option value="{{ $i }}" selected>{{ $option_value[$i] }}</option>
+          @else
+          <option value="{{ $i }}">{{ $option_value[$i] }}</option>
+          @endif
+        @endfor
+      </select>
+      @endif
 
       {{-- エラーメッセージ --}}
       @if ($errors->has('category_id'))
@@ -28,7 +56,9 @@
 
       {{-- 商品名 --}}
       <label class="input_label" for="name">商品名</label>
-      <input class="text_input_w100" type="text" name="name" required>
+
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 + 通常時 --}}
+      <input class="text_input_w100" type="text" name="name" value="{{ $old_name }}" required maxlength="255">
 
       {{-- エラーメッセージ --}}
       @if ($errors->has('name'))
@@ -39,7 +69,9 @@
 
       {{-- 価格 --}}
       <label class="input_label" for="price">価格</label>
-      <input class="text_input_w100" type="number" name="price" required min="0" max="999999999">
+
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 + 通常時 --}}
+      <input class="text_input_w100" type="number" name="price" value="{{ $old_price }}" required min="0" max="999999999">
 
       {{-- エラーメッセージ --}}
       @if ($errors->has('price'))
@@ -51,6 +83,8 @@
       {{-- 商品画像 --}}
       <label class="input_label" for="image_path">商品画像</label>
       <br>
+
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 + 通常時 --}}
       <input type="file" id="file" name="image_path" class="form-control" required>
 
       {{-- エラーメッセージ --}}

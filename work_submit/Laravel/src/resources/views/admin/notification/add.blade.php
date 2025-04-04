@@ -1,3 +1,13 @@
+@php
+
+//エラー時に保持する値の用途としての変数に直前でリクエストした値（old session）を代入
+$old_title = old('title');
+$old_text = old('text');
+$old_start_at = old('start_at');
+$old_end_at = old('end_at');
+
+@endphp
+
 <html>
 
 <head>
@@ -14,8 +24,10 @@
       
       {{-- タイトル --}}
       <label class="input_label" for="title">タイトル</label>
-      <input class="text_input_w100" type="text" name="title" required maxlength="255">
 
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 + 通常時 --}}
+      <input class="text_input_w100" type="text" name="title" value="{{ $old_title }}" required maxlength="255">
+      
       {{-- エラーメッセージ --}}
       @if ($errors->has('title'))
       <div class="error_msg">{{ $errors->first('title') }}</div>
@@ -25,7 +37,9 @@
 
       {{-- お知らせ内容 --}}
       <label class="input_label" for="text">お知らせ内容</label>
-      <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255"></textarea>
+
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 + 通常時  --}}
+      <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255">{{ $old_text }}</textarea>
 
       {{--エラーメッセージ --}}
       @if ($errors->has('text'))
@@ -36,7 +50,9 @@
       
       {{-- お知らせ開始日 --}}
       <label class="input_label" for="start_at">お知らせ開始日</label>
-      <input class="text_input_w100" type="date" name="start_at" required>
+
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 + 通常時 --}}
+      <input class="text_input_w100" type="date" name="start_at" value="{{ $old_start_at }}" required>
 
       {{-- エラーメッセージ --}}
       @if ($errors->has('start_at'))
@@ -47,7 +63,9 @@
 
       {{-- お知らせ終了日 --}}
       <label class="input_label" for="end_at">お知らせ終了日</label>
-      <input class="text_input_w100" type="date" name="end_at" required>
+
+      {{-- バリデーションエラー（空欄・条件に合わない値入力）発生時 + 通常時 --}}
+      <input class="text_input_w100" type="date" name="end_at" value="{{ $old_end_at }}" required>
 
       {{-- エラーメッセージ --}}
       @if ($errors->has('end_at'))

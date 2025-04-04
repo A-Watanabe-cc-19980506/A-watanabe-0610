@@ -1,7 +1,7 @@
 <div>
     <tr>
         <td>{{ $id }}</td>
-        <td>{{ $name }}</td>
+        <td>{{ Str::limit($name, 39, '...') }}</td>
         <td>{{ $category }}</td>
         <td>{{ $price }}</td>
         <td><a href="/admin/product/detail/{{ $id }}">詳細</a></td>
