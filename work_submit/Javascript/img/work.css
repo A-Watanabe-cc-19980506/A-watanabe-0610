@@ -175,3 +175,24 @@ body{
 .strawberry_box{
   background-color: #dc143c;
 }
+
+.last_section{
+  width: 100%;
+  margin: auto;
+}
+
+#main_form{
+  margin: auto;
+  width: 90%;
+}
+
+.form_little_box{
+  height: 80px;
+  display: flex;
+}
+
+.form_left_tittle{
+  background-color: #d5ead8;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+}
