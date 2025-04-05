@@ -83,4 +83,16 @@ class AuthController extends BaseController
 
         return redirect()->intended('/top');
     }
+
+    //ログイン画面
+    public function login(){
+
+        $user = Auth::user(); //認証ユーザー情報
+
+        if($user){ //既にログインしている場合はログアウト画面へ遷移
+            return view('auth.logout');
+        }
+        
+        return view('auth.login');
+    }
 }

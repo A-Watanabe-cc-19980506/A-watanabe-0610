@@ -71,7 +71,7 @@ Route::post('/auth/confirm', 'AuthController@confirm');
 Route::post('/auth/complete', 'AuthController@complete');
 
 //ログイン画面
-Route::view('/auth/login', 'auth.login');
+Route::get('/auth/login', 'AuthController@login');
 
 //ログイン認証
 Route::post('/auth/login', 'AuthController@authLogin');
