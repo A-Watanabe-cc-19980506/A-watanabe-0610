@@ -40,7 +40,7 @@
       <p class="label" style="margin-top:30px;">商品画像</p>
       <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" class="product_div">
 
-      {{-- 対象商品のIDをhidden埋め込みで送信 これ、実際にやったら他人に書き換えられて大変なので絶対やらないこと --}}
+      {{-- 対象商品のIDをhidden埋め込みで送信 --}}
       <input type="hidden" name="id" value="{{ $product->id }}">
       <input class="submit_btn" type="submit" value="更新">
     </form>

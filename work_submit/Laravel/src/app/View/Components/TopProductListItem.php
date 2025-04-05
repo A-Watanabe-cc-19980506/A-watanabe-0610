@@ -14,7 +14,6 @@ class TopProductListItem extends Component
     public function __construct(
         public int $id,
         public string $name,
-        // public string $category,
         public int $price,
         public string $imagePath,
     ) {}

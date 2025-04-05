@@ -4,7 +4,6 @@ use Illuminate\Support\Carbon;
 @endphp
 
 <div>
-    <!-- Waste no more time arguing what a good man should be, be one. - Marcus Aurelius -->
     <tr>
         <td>{{ $id }}</td>
         <td>{{ Str::limit($title, 21, '...') }}</td>

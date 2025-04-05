@@ -3,13 +3,10 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Category;
-use Illuminate\Http\Request;
 
 use App\Http\Requests\RegistProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
-use Illuminate\Foundation\Bootstrap\RegisterProviders;
 use Illuminate\Support\Facades\Storage;
 
 
@@ -18,8 +15,6 @@ class ProductController extends Controller
   //商品登録画面
   public function add()
   {
-    // $categories = Category::all()->toArray();
-    // return view('admin.product.add', compact('categories'));
     return view('admin.product.add');
   }
 
@@ -48,7 +43,6 @@ class ProductController extends Controller
     $product->image_path = $path;
     $product->category_id = $request->category_id;
     $product->save();
-    // return view('admin.product.index');
     return redirect('/admin/product');
   }
 
@@ -57,8 +51,6 @@ class ProductController extends Controller
   {
     $product = Product::find($id);
     $product->delete();
-    //再読み込み（リダイレクトとかのほうがいいかも）→　読み込みすると削除されるのでリダイレクト
-    // return view('admin.product.index');
     return redirect('/admin/product');
   }
 
@@ -78,7 +70,6 @@ class ProductController extends Controller
     $product->name = $request->name;
     $product->price = $request->price;
     $product->save();
-    // return view('admin.product.index');
     return redirect('/admin/product');
   }
   

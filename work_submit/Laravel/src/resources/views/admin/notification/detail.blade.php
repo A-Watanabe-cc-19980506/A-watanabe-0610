@@ -1,10 +1,6 @@
 @php
+
 use Illuminate\Support\Facades\Date;
-
-// dump($notification);
-// dump($notification->start_at);
-
-// dd(Date::parse($notification->start_at)->format("Y-m-d"));
 
 @endphp
 
@@ -49,9 +45,6 @@ use Illuminate\Support\Facades\Date;
       {{-- 開始日 --}}
       <br>
       <label class="input_label" for="start_at">開始日</label>
-      {{-- <input type="date" class="text_input_w100" name="start_at"
-        value="{{ Date::parse($notification->start_at)->format(" Y/m/d") }}"> --}}
-      {{-- <input type="date" class="text_input_w100" name="start_at" value="{{ $notification->start_at }}"> --}}
       <input type="date" class="text_input_w100" name="start_at" required
         value="{{ Date::parse($notification->start_at)->format("Y-m-d") }}">
       <br>
@@ -75,7 +68,7 @@ use Illuminate\Support\Facades\Date;
 
       <br>
 
-      {{-- 対象お知らせのIDをhidden埋め込みで送信 これ、実際にやったら他人に書き換えられて大変なので絶対やらないこと --}}
+      {{-- 対象お知らせのIDをhidden埋め込みで送信 --}}
       <input type="hidden" name="id" value="{{ $notification->id }}">
       <input class="submit_btn" type="submit" value="更新">
     </form>

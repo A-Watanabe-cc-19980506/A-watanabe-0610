@@ -19,7 +19,6 @@ class CreateFavoritesTable extends Migration
             $table->integer('product_id')->foreign('product_id')->references('id')->on('products')->nullable(false);
             $table->timestamp('created_at')->nullable(true);
             $table->timestamp('updated_at')->nullable(true);
-            // $table->timestamp('deleted_at')->nullable(true);
         });
     }
 
