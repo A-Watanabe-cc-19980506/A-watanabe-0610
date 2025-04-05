@@ -1,0 +1,74 @@
+<html lang="jp">
+
+<head>
+    <title>HTMLをCSSで装飾してみよう！</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="./work.css">
+</head>
+
+<body>
+    <section>
+        <div class="table_color">
+            <h2>tableを装飾してみよう</h2>
+            <table class="text_align" border="1" style="border-collapse:collapse">
+                <tr>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th>出身</th>
+                </tr>
+                <tr>
+                    <td>田中</td>
+                    <td>20</td>
+                    <td>東京</td>
+                </tr>
+                <tr>
+                    <td>山田</td>
+                    <td>30</td>
+                    <td>大阪</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+    <section>
+        <br>
+        <h2>imgを装飾してみよう</h2>
+        <div class="img_align">
+            <p>画像が表示されない場合は<span class="text_color">alt</span>も設定してください。</p>
+            <img class="img_radius" src="./img/code.jpg" alt="サンプル画像">
+        </div>
+        <br>
+    </section>
+    <section>
+        <div class="table_color">
+            <h2>ulを装飾してみよう</h2>
+            <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+            <ul class="ul_align" type="none">
+                <li><span class="hover">HTML</span></li>
+                <li><span class="hover">CSS</span></li>
+                <li><span class="hover">Javascript</span></li>
+            </ul>
+            <br>
+        </div>
+    </section>
+    <section>
+        <h2>要素を配置してみよう</h2>
+        <div class="rectangle">
+            <div class="circle"></div>
+            <div class="daiamondo"></div>
+            <div class="circle_bottom"></div>
+            <div class="daiamondo_bottom"></div>
+            <div class="circle_right"></div>
+            <div class="daiamondo_right"></div>
+            <div class="circle_rightBT"></div>
+            <div class="daiamondo_rightBT"></div>
+            <div class="text_center">
+                <p class="text_shadow">各要素のpxは自由に指定してください。</p>
+                <p class="text_shadow">一番大きいdivの横幅と円の直径は10:1です。</p>
+            </div>
+        </div>
+        <br>
+    </section>
+    <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+</body>
+
+</html>
