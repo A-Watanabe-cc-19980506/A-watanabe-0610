@@ -3,9 +3,22 @@
 }
 .list{border-collapse: collapse;
 }
-.center{
+.table-th{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;  
+  }
+  .table-td{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
     text-align: center;
-}
+  }
+  .table-down{
+    border-bottom: solid 1px gray;  
+  }
+  .table-right{
+    border-right: solid 1px gray;  
+  }
 .image{
     text-align:center;
 }
@@ -14,7 +27,7 @@
     font-weight: bold;
 }
 .circle{
-    border-radius: 50px 50px 50px 50px;
+    border-radius: 10%;
     justify-content: center;
 }
 .contents_ul{
@@ -45,12 +58,12 @@
 }
 .diamond_left_up{
     position: absolute;
-    width: 75px;
-    height: 75px;
+    width: 71.4px;
+    height: 71.4px;
     background-color:lightgray;
     transform: rotate(45deg);
-    top: 15px;
-    left: 115px;
+    top: 14.3px;
+    left: 114.3px;
 }
 .circle_right_up{
     position: absolute;
@@ -63,12 +76,12 @@
 }
 .diamond_right_up{
     position: absolute;
-    width: 75px;
-    height: 75px;
+    width: 71.4px;
+    height: 71.4px;
     background-color:lightgray;
     transform: rotate(45deg);
-    top: 115px;
-    right: 15px;
+    top: 114.3px;
+    right: 14.3px;
 }
 .circle_left_down{
     position: absolute;
@@ -81,12 +94,12 @@
 }
 .diamond_left_down{
     position: absolute;
-    width: 75px;
-    height: 75px;
+    width: 71.4px;
+    height: 71.4px;
     background-color:lightgray;
     transform: rotate(45deg);
-    bottom: 115px;
-    left: 15px;
+    bottom: 114.3px;
+    left: 14.3px;
 }
 .circle_right_doen{
     position: absolute;
@@ -99,12 +112,12 @@
 }
 .diamond_right_down{
     position: absolute;
-    width: 75px;
-    height: 75px;
+    width: 71.4px;
+    height: 71.4px;
     background-color:lightgray;
     transform: rotate(45deg);
-    bottom: 15px;
-    right: 115px;
+    bottom: 14.3px;
+    right: 114.3px;
 }
 .script{
     position:absolute;
