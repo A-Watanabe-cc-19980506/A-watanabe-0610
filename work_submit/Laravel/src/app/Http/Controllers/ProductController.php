@@ -35,13 +35,25 @@ class ProductController extends Controller
             $favorite->delete();
         } elseif ($request->favorite_status == 0) { //お気に入り登録していない場合
             //お気に入り情報をテーブルに登録（1つのお気に入りにつき、1つのレコードを作成）
-            $favorite = new Favorite();
-            $favorite->user_id = $user->id;
-            $favorite->product_id = $request->product_id;
-            $favorite->save();
+            if ($this->preventDoubleRequest($request)) {
+                $favorite = new Favorite();
+                $favorite->user_id = $user->id;
+                $favorite->product_id = $request->product_id;
+                $favorite->save();
+            }
         }
-
         return;
+    }
+
+    public function preventDoubleRequest(Request $request)
+    {
+        $user = Auth::user(); //認証ユーザー取得
+        $favorite = Favorite::where('user_id', $user->id)->where('product_id', $request->product_id)->first();
+        if ($favorite == null) { //データベースにお気に入り登録したレコードがない場合
+            return true;
+        } else {    //データベースにお気に入り登録したレコードがある場合
+            return false;
+        }
     }
 
     //カテゴリ商品一覧

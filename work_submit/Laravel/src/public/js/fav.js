@@ -1,13 +1,16 @@
 //お気に入り機能
 $(function ()
 {
+    //お気に入りボタン二重処理対策用フラッグ
+    var canAjax = true; 
+
     //お気に入りボタン押下時以下実行
     $('.material-symbols-outlined').on('click', function ()
     {
         product_id = $(this).attr("data-product-id");
         favorite_status = $(this).attr("data-favorite-status");
         $click_favorite = $(this);
-
+        
         if (favorite_status == 0)
             {
                 //クリックしたタグのステータスを変更(お気に入り登録済にする)
@@ -23,9 +26,17 @@ $(function ()
                 $click_favorite.removeClass("fav_on");
             }
 
+        if(canAjax){
+            canAjax = false;
+            ajax();
+        } else{
+            return;
+        }
+
         //非同期処理
-        $.ajax
-        ({
+        function ajax(){
+            $.ajax
+            ({
             headers: {
                 'X-CSRF-TOKEN': $("[name='csrf-token']").attr('content')
             },
@@ -34,11 +45,11 @@ $(function ()
             data: {'product_id': product_id, 'favorite_status': favorite_status}, 
             })
             .fail(function (data) //正常に処理が完了しなかった場合
-            {
-                alert('いいね処理が失敗しました');
-                alert(JSON.stringify(data));
-            }
-        );
+            {})
+            .always(function (data){ //実行の成否にかかわらず実行
+                canAjax = true;
+            });
+        }        
     }
     );
 

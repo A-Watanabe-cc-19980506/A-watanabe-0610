@@ -12,7 +12,7 @@ class TopProductFavListItem extends Component
      * @return void
      */
     public function __construct(
-        public int $id,
+        public int $productId,
         public string $name,
         public int $price,
         public string $imagePath,

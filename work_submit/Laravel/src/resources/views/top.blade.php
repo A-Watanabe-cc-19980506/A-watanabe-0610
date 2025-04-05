@@ -86,7 +86,7 @@ $categories = Category::all();
                         @endif
 
                         {{-- 横一行の中身 お気に入り商品表示 componentsを使用してtriple_div_childテンプレートを表示 --}}
-                        <x-top-product-fav-list-item :id="$favProduct->id" :name="$favProduct->name"
+                        <x-top-product-fav-list-item :productId="$favProduct->product_id" :name="$favProduct->name"
                             :imagePath="$favProduct->image_path" :price="$favProduct->getTaxedPriceAttribute()" />
 
                         {{-- 横一行の終わり triple_div_parentクラス終了タグ--}}
