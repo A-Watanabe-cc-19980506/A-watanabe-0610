@@ -5,7 +5,7 @@ window.addEventListener('scroll', function () {
   boxy.forEach(function (box) {
     const distanceToBox = box.offsetTop;
     if (scroll + windowHeight > distanceToBox) {
-      box.classList.add('naiyou');
+      box.classList.add('visible_naiyou');
     }
   });
 });
