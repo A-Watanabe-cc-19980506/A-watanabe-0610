@@ -14,7 +14,11 @@ body{
   background-color: aliceblue;
 }
 
-@media screen and (max)
+@media screen and (max-width: 400px){
+#top_section{
+  display: none;
+}
+}
 
 .logo_div{
   height: 100%;
@@ -81,6 +85,16 @@ body{
 .section_1{
   width: 85%;
   margin: 50px auto;
+}
+
+@media screen and(max-width: 1024px){
+.section_1{display: block;} 
+}
+
+@media screen and(max-width: 1024px){
+  .child{
+    width: 100%; 
+}
 }
 
 .child{
