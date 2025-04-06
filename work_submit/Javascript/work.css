@@ -308,7 +308,7 @@ h2 {
     }
 }
 
-#pon {
+.child_kbz {
     animation: fadeIn 3s ease-in-out forwards;
 }
 
@@ -400,7 +400,7 @@ h3 {
     font-family: Serif;
 }
 
-.naiyou {
+.visible_naiyou {
     opacity: 1;
     transition: opacity 3s;
 
@@ -595,7 +595,7 @@ h4 {
     background-color: #ba55d3;
 }
 
-.po {
+.choice_button {
     width: 90px;
 }
 

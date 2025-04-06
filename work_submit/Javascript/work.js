@@ -10,7 +10,6 @@ window.addEventListener('scroll', function () {
   });
 });
 
-
 document.addEventListener("DOMContentLoaded", function () {
   const navInput = document.getElementById("nav-input");
   const menuLinks = document.querySelectorAll(".global_li");
@@ -21,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
 function setupButtons(contentSelector) {
   document.getElementsByClassName("slide_content1")[0].classList.remove('slide_active');
   document.getElementsByClassName("slide_content2")[0].classList.remove('slide_active');
