@@ -2,12 +2,11 @@
   <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
-    <link rel="stylesheet" href="https://work.code-strategy.app/CSS/work_javascript.css">
-    <!----- ビューポート---------->
+    <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
-    <!-- グローバルナビ -->
+    
     <nav id="global_nav">
       <div class="logo_div">
         <p class="company_name">株式会社LWF</p>  
@@ -21,7 +20,7 @@
       </div>  
     </nav>
 
-    <!-- ハンバーガー -->
+   
     <div id="nav-drawer">
       <input id="nav-input" type="checkbox" class="nav-unshown">
       <label id="nav-open" for="nav-input"><span></span></label>
@@ -35,23 +34,21 @@
       </div>
     </div>
 
-    <!-- メインコンテンツ -->
+    
     <div id="main"> 
-      <!-- トップの画像とテキスト入るとこ -->
       <div class="top_area">
         <div class="text_box">
           <p class="top_text top_text_before">果物のある生活を</p>
         </div>
       </div>
 
-      <!-- 健康・美容・贈品のセクション -->
+     
 
       <h2 id="lwf_link" class="sub_title">果物のある生活</h2>
 
       <div class="content_1">
-        <!-- 健康 -->
         <div class="content_child">
-          <div class="title_bg">
+          <div class="title_bg bg_color_1">
             <h2 class="circle_title">健康</h2>
           </div>
           <div>
@@ -64,9 +61,9 @@
             </div>
           </div>
         </div>  
-        <!-- 美容 -->
+       
         <div class="content_child">
-          <div class="title_bg">
+          <div class="title_bg bg_color_2">
             <h2 class="circle_title">美容</h2>
           </div>
           <div>
@@ -80,9 +77,9 @@
             </div>
           </div>
         </div>
-        <!-- 贈品 -->
+        
         <div class="content_child">
-          <div class="title_bg">
+          <div class="title_bg bg_color_3">
             <h2 class="circle_title">贈品</h2>
           </div>
           <div>
@@ -102,10 +99,10 @@
 
       <div class="gallery">
 
-        <!-- オレンジ -->
+       
         <div class="slider_div">
           <div class="photo_div">
-            <img class="photo" src="https://work.code-strategy.app/img/orange.jpg">
+            <img class="photo" src="orange.jpg">
           </div>
           <div class="slider_content slider_content_1">
             <h3 class="content_title">オレンジ</h3>
@@ -124,10 +121,10 @@
           </div>
         </div>
 
-        <!-- ブドウ -->
-        <div class="slider_div slider_div_hide">
+        
+        <div class="slider_div">
           <div class="photo_div">
-            <img class="photo" src="https://work.code-strategy.app/img/grape.jpg">
+            <img class="photo" src="grape.jpg">
           </div>
           <div class="slider_content slider_content_2">
             <h3 class="content_title">ブドウ</h3>
@@ -146,10 +143,10 @@
           </div>
         </div>
 
-        <!-- いちご -->
-        <div class="slider_div slider_div_hide">
+        
+        <div class="slider_div">
           <div class="photo_div">
-            <img class="photo" src="https://work.code-strategy.app/img/strawberry.jpg">
+            <img class="photo" src="strawberry.jpg">
           </div>
           <div class="slider_content slider_content_3">
             <h3 class="content_title">イチゴ</h3>
@@ -169,9 +166,9 @@
         </div>
 
       </div>
-      <!-- ギャラリーここまで -->
+      
 
-      <!-- ギャラリー選択エリア -->
+      
       <div class="select_area">
         <div class="button_cover">
           <div class="select_button select_1"></div>
@@ -184,14 +181,14 @@
         </div>  
       </div>
 
-      <!-- お問い合わせハリボテ -->
-      <h2 id="inquiry_link" class="sub_title">お問い合わせ</h3>
+      
+      <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
 
       <div class="inquiry">
         <form id="main_form">
           <div class="form_contents">
 
-            <!-- 名前 -->
+           
             <div class="form_row">
               <div class="form_item">
                 <strong class="form_item_text">お名前</strong>
@@ -202,7 +199,7 @@
               </div>
             </div>
   
-            <!-- 年齢 -->
+           
             <div class="form_row">
               <div class="form_item">
                 <strong class="form_item_text">ご年齢</strong>
@@ -220,22 +217,22 @@
               </div>
             </div>
   
-            <!-- 性別 -->
+           
             <div class="form_row">
               <div class="form_item">
                 <strong class="form_item_text">性別</strong>
               </div>
               <div class="form_content">
                 <div>
-                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1"><label for="radio1">男性</label></radio>
+                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1"><label for="radio1">男性</label>
                 </div>
                 <div>
-                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label for="radio2">女性</label></radio>
+                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label for="radio2">女性</label>
                 </div>
               </div>
             </div>
   
-            <!-- 問い合わせ -->
+           
             <div class="form_row">
               <div class="form_item">
                 <strong class="form_item_text">お問い合わせ内容</strong>
@@ -258,7 +255,8 @@
         <p class="footer_text">2022 ©Carecon</p>
       </footer>
     </div>
+    
+    <script src="work.js" defer></script>
 
-    <script src="https://work.code-strategy.app/JS/difficult_to_read.js"></script>
   </body>
 </html>
