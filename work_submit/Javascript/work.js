@@ -50,7 +50,6 @@ function applyClasses() {
   }
 }
 
-window.onload = applyClasses;
 
 function textAppear() {
     const text = document.querySelector(".top_text");
