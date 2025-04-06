@@ -85,13 +85,18 @@ body{
 .section_1{
   width: 85%;
   margin: 50px auto;
+  display: flex;
+  justify-content: space-between;
 }
 
-@media screen and(max-width: 1024px){
-.section_1{display: block;} 
+@media screen and (max-width: 1024px){
+  .section_1{
+    display: block;
+  } 
 }
 
-@media screen and(max-width: 1024px){
+
+@media screen and (max-width: 1024px){
   .child{
     width: 100%; 
 }
@@ -101,6 +106,7 @@ body{
   border-radius: 8%;
   border: solid 3px silver;
   margin-top: 50px;
+  width: 33%;
 }
 
 .contents{
@@ -143,6 +149,26 @@ body{
   width: 90%;
   height: 75Vh;
   position: relative;
+}
+
+@media screen and (max-width: 400px) {
+  .photo_presentation{
+    display: none;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .presentation_box{
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+@media screen and (max-width: 400px){
+  .strawberry_box{
+    background-image: url(/img/strawberry.jpg);
+  }
 }
 
 .fruit_presentation{
@@ -212,8 +238,6 @@ body{
   display: flex;
   justify-content: center
 }
-
-.circle{width: 90px;}
 
 .orange_circle{
   background-color: orange;
