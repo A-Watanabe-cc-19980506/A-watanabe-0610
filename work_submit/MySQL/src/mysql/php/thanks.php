@@ -7,6 +7,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $age = $_SESSION["age"];
     $gender = $_SESSION["gender"];
     $inquery = $_SESSION["inquery"];
+    $request = $_SESSION["request"];
     $display_flg = $_SESSION["display_flg"];
 }else{
     header('Location: work.php');
@@ -33,9 +34,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             $PDO = new PDO($dsn, $user, $password); //PDOでMySQLのデータベースに接続
             $PDO->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); //PDOのエラーレポートを表示a
         
-            $sql = "INSERT INTO  contact_info(age, gender, inquery,display_flg ) VALUES (:age, :gender, :inquery, :display_flg)"; // テーブルに登録するINSERT INTO文を変数に格納　VALUESはプレースフォルダーで空の値を入れとく
+            $sql = "INSERT INTO  contact_info(name, age, gender, inquery, request, display_flg ) VALUES (:name, :age, :gender, :inquery, :request, :display_flg)"; // テーブルに登録するINSERT INTO文を変数に格納　VALUESはプレースフォルダーで空の値を入れとく
             $stmt = $PDO->prepare($sql); //値が空のままSQL文をセット
-            $params = array(':age' => $age, ':gender' => $gender, ':inquery' => $inquery, ':display_flg' =>$display_flg); // 挿入する値を配列に格納
+            $params = array(':name'=> $name, ':age' => $age, ':gender' => $gender, ':inquery' => $inquery, ':request' => $request, ':display_flg' =>$display_flg); // 挿入する値を配列に格納
             $stmt->execute($params); //挿入する値が入った変数をexecuteにセットしてSQLを実行
             // 接続不備メッセージ
             } catch (PDOException $e) {

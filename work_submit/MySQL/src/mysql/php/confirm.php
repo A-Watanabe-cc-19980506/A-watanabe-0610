@@ -6,6 +6,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $errors = [];
     $empty = 'この項目は必須です。';
     $mb = '文字以内で入力してください。';
+    $request = $_POST["request"];
     //emptyで$POST[key]の中身が無ければ$errorsに格納する。
     if(empty($_POST['name'])){
         $errors['name_err'] = $empty;
@@ -26,7 +27,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     }elseif(mb_strlen($_POST['inquery']) > 1000){
         $errors['inquery_err'] = "1000{$mb}";
     }
-    if(mb_strlen($POST['request']) > 1000){
+    if(mb_strlen($_POST['request']) > 1000){
         $errors['request_err'] = "1000{$mb}";
     }
     if ($_POST['display_flg'] == 1) {
@@ -110,7 +111,7 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                     <input class="form_button" type="submit" value="送信">
                     <input class="form_button" type="button" onclick="history.back(-1)" value="戻る">
                 </div> 
-            </from>
+            </form>
         </div>
     </body>
 </html>
