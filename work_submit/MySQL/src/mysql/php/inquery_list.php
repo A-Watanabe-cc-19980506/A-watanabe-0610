@@ -39,20 +39,19 @@
                                 echo '</div>';
                                 echo '<div class="contact_body mit_contact_body">';
                                     echo '<p class="answer" name="age">';
-                                        if ($row_age == 1){
-                                        echo '20歳未満';
-                                    }elseif ($row_age == 2){
-                                        echo '20~29歳';
-                                    }elseif ($row_age == 3){
-                                        echo '30~39歳';
-                                    }elseif ($row_age == 4){
-                                        echo '40~49歳';
-                                    }elseif ($row_age == 5){
-                                        echo '50~59歳';
-                                    }elseif ($row_age == 6){
-                                        echo '60~69歳';
-                                    }elseif ($row_age == 7){
-                                        echo '70歳以上';
+                                    $agelist = [
+                                        1 => '20歳未満',
+                                        2 => '20~29歳',
+                                        3 => '30~39歳',
+                                        4 => '40~49歳',
+                                        5 => '50~59歳',
+                                        6 => '60~69歳',
+                                        7 => '70歳以上'
+                                    ];
+                                    if (isset($row_age) && array_key_exists($row_age, $agelist)) {
+                                        echo $agelist[$row_age];
+                                    } else {
+                                        echo '無効な年齢範囲です';
                                     }
                                     echo '</p>';
                                 echo '</div>';

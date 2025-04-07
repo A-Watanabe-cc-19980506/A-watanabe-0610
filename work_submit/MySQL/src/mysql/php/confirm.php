@@ -55,6 +55,7 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
         <link rel="stylesheet" href="../css/php_work.css">
     </head>
     <body>
+        <!--<?php var_dump($_POST['age'])?>-->
         <div class="inquiry_answer">
             <form id="form_all" action="thanks.php" method="POST">
                 <div class="form_c">
@@ -74,20 +75,21 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                         </div>
                         <div class="contact_body">
                             <p class="answer" name="age">
-                                <?php if ($_POST["age"] == 1){
-                                    echo '20歳未満';
-                                }elseif ($_POST["age"] == 2){
-                                    echo '20~29歳';
-                                }elseif ($_POST["age"] == 3){
-                                    echo '30~39歳';
-                                }elseif ($_POST["age"] == 4){
-                                    echo '40~49歳';
-                                }elseif ($_POST["age"] == 5){
-                                    echo '50~59歳';
-                                }elseif ($_POST["age"] == 6){
-                                    echo '60~69歳';
-                                }elseif ($_POST["age"] == 7){
-                                    echo '70歳以上';
+                            <?php
+                                $agelist = [
+                                    1 => '20歳未満',
+                                    2 => '20~29歳',
+                                    3 => '30~39歳',
+                                    4 => '40~49歳',
+                                    5 => '50~59歳',
+                                    6 => '60~69歳',
+                                    7 => '70歳以上'
+                                ];
+                                // POSTデータが存在するかチェック
+                                if (isset($_POST["age"]) && array_key_exists($_POST["age"], $agelist)) {
+                                    echo $agelist[$_POST["age"]];
+                                } else {
+                                    echo '無効な年齢範囲です';
                                 }
                             ?>
                             </p>
