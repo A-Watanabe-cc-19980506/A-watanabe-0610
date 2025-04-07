@@ -1,47 +1,47 @@
 <?php
 session_start();
 //取得されたか確認
-if($_SERVER['REQUEST_METHOD'] === 'POST'){
+if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     //keyの中身に入っていない場合、$errorsに格納。
     $errors = [];
     $empty = 'この項目は必須です。';
     $mb = '文字以内で入力してください。';
     $request = $_POST["request"];
     //emptyで$POST[key]の中身が無ければ$errorsに格納する。
-    if(empty($_POST['name'])){
+    if (empty($_POST['name'])){
         $errors['name_err'] = $empty;
-    }elseif(mb_strlen($_POST['name']) > 30){
+    }elseif (mb_strlen($_POST['name']) > 30){
         $errors['name_err'] = "30{$mb}";
-    }else{
+    }else {
         $name = $_POST['name'];
     }
     //この方法でも同じ。
-    if($_POST['age'] === ''){
+    if ($_POST['age'] === ''){
         $errors['age_err'] = $empty;
     }
-    if(empty($_POST['gender'])){
+    if (empty($_POST['gender'])){
         $errors['gender_err'] = $empty;
     }
-    if(empty($_POST['inquery'])){
+    if (empty($_POST['inquery'])){
         $errors['inquery_err'] = $empty;
-    }elseif(mb_strlen($_POST['inquery']) > 1000){
+    }elseif (mb_strlen($_POST['inquery']) > 1000){
         $errors['inquery_err'] = "1000{$mb}";
     }
-    if(mb_strlen($_POST['request']) > 1000){
+    if (mb_strlen($_POST['request']) > 1000){
         $errors['request_err'] = "1000{$mb}";
     }
     if ($_POST['display_flg'] == 1) {
         $displqy_flg= "<span style='color:red;'>問い合わせを公開する</span>";
-        }else {
+    }else {
         $displqy_flg= "問い合わせを公開しない";
     }
     // 一つでもルール違反したら入力画面に戻る
-    if(count($errors) > 0){
+    if (count($errors) > 0){
         $_SESSION['errors'] = $errors; //エラーバリデーションコメントを保持。１セッション
         header('Location: work.php#form_link');
         exit();
     }
-}else{
+}else {
     header('Location: work.php');
     exit();
 }
@@ -73,7 +73,24 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                             <strong class="contact_item">ご年齢</strong>
                         </div>
                         <div class="contact_body">
-                            <p class="answer" name="age"> <?php echo $_POST["age"];?></p>
+                            <p class="answer" name="age">
+                                <?php if ($_POST["age"] == 1){
+                                    echo '20歳未満';
+                                }elseif ($_POST["age"] == 2){
+                                    echo '20~29歳';
+                                }elseif ($_POST["age"] == 3){
+                                    echo '30~39歳';
+                                }elseif ($_POST["age"] == 4){
+                                    echo '40~49歳';
+                                }elseif ($_POST["age"] == 5){
+                                    echo '50~59歳';
+                                }elseif ($_POST["age"] == 6){
+                                    echo '60~69歳';
+                                }elseif ($_POST["age"] == 7){
+                                    echo '70歳以上';
+                                }
+                            ?>
+                            </p>
                         </div>
                     </div>
                     <!-- 性別 -->
@@ -83,7 +100,13 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                         </div>
                         <div class="contact_body">
                             <label class="contact_sex"></label>
-                            <p class="answer" name="gender"><?php echo $_POST["gender"];?></p>
+                            <p class="answer" name="gender">
+                                <?php if ($_POST["gender"] == 1){
+                                    echo '男性';
+                                }elseif ($_POST["gender"] == 2){
+                                    echo '女性';
+                                }
+                            ?></p>
                         </div>
                     </div>
                     <!-- 問い合わせ内容 -->

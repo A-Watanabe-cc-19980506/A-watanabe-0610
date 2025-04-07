@@ -197,20 +197,13 @@
                     </div>
                     <div class="contact_body mit_contact_body">
                         <select class="form_select" name="age" required>
-                            <?php
-                                $age = [
-                                        '20歳未満',
-                                        '20~29歳',
-                                        '30~39歳',
-                                        '40~49歳',
-                                        '50~59歳',
-                                        '60~69歳',
-                                        '70歳以上'
-                                ];
-                                foreach($age as $value){
-                                    echo '<option value="' . $value . '">' . $value . '</option>';
-                                }
-                            ?>
+                            <option value="1">20歳未満</option>
+                            <option value="2">20~29歳</option>
+                            <option value="3">30~39歳</option>
+                            <option value="4">40~49歳</option>
+                            <option value="5">50~59歳</option>
+                            <option value="6">60~69歳</option>
+                            <option value="7">70歳以上</option>
                         </select>
                         <span style="color: red;"><?php echo $errors['age_err']; ?>
                     </div>
@@ -222,10 +215,10 @@
                     </div>
                     <div class="contact_body mit_contact_body">
                         <div>
-                            <label class="contact_sex"><input type="radio" value="男性" name="gender" required>男性</label>
+                            <label class="contact_sex"><input type="radio" value="1" name="gender" required>男性</label>
                         </div>
                         <div>
-                            <label class="contact_sex"><input type="radio" value="女性" name="gender">女性</label>
+                            <label class="contact_sex"><input type="radio" value="2" name="gender">女性</label>
                         </div>
                         <span style="color: red;"><?php echo $errors['gender_err']; ?>
                     </div>

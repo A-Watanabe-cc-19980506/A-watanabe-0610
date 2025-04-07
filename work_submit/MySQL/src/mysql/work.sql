@@ -1,6 +1,6 @@
 CREATE TABLE contact_info (
 id int auto_increment primary key,
-NAME char(30),
+name char(30),
 age TEXT NOT NULL,
 gender TEXT NOT NULL,
 inquery TEXT NOT NULL,

@@ -39,7 +39,22 @@
                                 echo '</div>';
                                 echo '<div class="contact_body mit_contact_body">';
                                     echo '<p class="answer" name="age">';
-                                    echo "$row_age</p>";
+                                        if ($row_age == 1){
+                                        echo '20歳未満';
+                                    }elseif ($row_age == 2){
+                                        echo '20~29歳';
+                                    }elseif ($row_age == 3){
+                                        echo '30~39歳';
+                                    }elseif ($row_age == 4){
+                                        echo '40~49歳';
+                                    }elseif ($row_age == 5){
+                                        echo '50~59歳';
+                                    }elseif ($row_age == 6){
+                                        echo '60~69歳';
+                                    }elseif ($row_age == 7){
+                                        echo '70歳以上';
+                                    }
+                                    echo '</p>';
                                 echo '</div>';
                             echo '</div>';
                             // 性別 
@@ -49,7 +64,12 @@
                                 echo '</div>';
                                 echo '<div class="contact_body mit_contact_body">';
                                     echo '<p class="answer" name="gender">';
-                                    echo "$row_gender</p>";
+                                        if ($row_gender == 1){
+                                        echo '男性';
+                                    }elseif ($row_gender == 2){
+                                        echo '女性';
+                                    }
+                                    echo '</p>';
                                 echo '</div>';
                             echo '</div>';
                             // 問い合わせ内容 
