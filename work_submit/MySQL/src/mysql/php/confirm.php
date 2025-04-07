@@ -76,7 +76,6 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
         <link rel="stylesheet" href="../css/php_work.css">
     </head>
     <body>
-        <!--<?php var_dump($_POST['age'])?>-->
         <div class="inquiry_answer">
             <form id="form_all" action="thanks.php" method="POST">
                 <div class="form_c">
