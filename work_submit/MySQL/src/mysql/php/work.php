@@ -198,10 +198,18 @@
                     <div class="contact_body mit_contact_body">
                         <select class="form_select" name="age" required>
                         <?php
-                            $age = ['20歳未満','20~29歳','30~39歳','40~49歳','50~59歳','60~69歳','70歳以上'];
-                                    foreach($age as $key => $value){
-                                        echo '<option value="' . ($key + 1) . '">' . $value . '</option>';
-                                    }
+                            $age = [
+                                '20歳未満',
+                                '20~29歳',
+                                '30~39歳',
+                                '40~49歳',
+                                '50~59歳',
+                                '60~69歳',
+                                '70歳以上'
+                            ];
+                            foreach($age as $key => $value){
+                                echo '<option value="' . ($key + 1) . '">' . $value . '</option>';
+                            }
                         ?>
                         </select>
                         <span style="color: red;"><?php echo $errors['age_err']; ?>

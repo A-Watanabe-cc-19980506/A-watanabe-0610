@@ -48,11 +48,7 @@
                                         6 => '60~69歳',
                                         7 => '70歳以上'
                                     ];
-                                    if (isset($row_age) && array_key_exists($row_age, $agelist)) {
-                                        echo $agelist[$row_age];
-                                    } else {
-                                        echo '無効な年齢範囲です';
-                                    }
+                                    echo $agelist[$row_age];
                                     echo '</p>';
                                 echo '</div>';
                             echo '</div>';

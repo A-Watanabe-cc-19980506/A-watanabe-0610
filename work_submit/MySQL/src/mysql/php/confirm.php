@@ -6,6 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $errors = [];
     $empty = 'この項目は必須です。';
     $mb = '文字以内で入力してください。';
+    $incorrect = '不正な値です。';
     $request = $_POST["request"];
     //emptyで$POST[key]の中身が無ければ$errorsに格納する。
     if (empty($_POST['name'])){
@@ -16,11 +17,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         $name = $_POST['name'];
     }
     //この方法でも同じ。
+    
     if ($_POST['age'] === ''){
         $errors['age_err'] = $empty;
     }
+    $kazu = [1,2,3,4,5,6,7];
+    if(!empty($_POST["age"]) && !array_key_exists($_POST["age"], $kazu)){
+        $errors['age_err'] = $incorrect;
+    }
     if (empty($_POST['gender'])){
         $errors['gender_err'] = $empty;
+    }
+    $sex = [1,2];
+    if(!empty($_POST["gender"]) && !array_key_exists($_POST["gender"], $sex)){
+        $errors['gender_err'] = $incorrect;
     }
     if (empty($_POST['inquery'])){
         $errors['inquery_err'] = $empty;
@@ -76,7 +86,7 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                         <div class="contact_body">
                             <p class="answer" name="age">
                             <?php
-                                $agelist = [
+                                $age_list = [
                                     1 => '20歳未満',
                                     2 => '20~29歳',
                                     3 => '30~39歳',
@@ -85,12 +95,7 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                                     6 => '60~69歳',
                                     7 => '70歳以上'
                                 ];
-                                // POSTデータが存在するかチェック
-                                if (isset($_POST["age"]) && array_key_exists($_POST["age"], $agelist)) {
-                                    echo $agelist[$_POST["age"]];
-                                } else {
-                                    echo '無効な年齢範囲です';
-                                }
+                                echo $age_list[$_POST["age"]];
                             ?>
                             </p>
                         </div>
