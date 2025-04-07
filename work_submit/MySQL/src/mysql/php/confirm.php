@@ -21,14 +21,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     if ($_POST['age'] === ''){
         $errors['age_err'] = $empty;
     }
-    $kazu = [1,2,3,4,5,6,7];
-    if(!empty($_POST["age"]) && !array_key_exists($_POST["age"], $kazu)){
+    $age_list = [
+        1 => '20歳未満',
+        2 => '20~29歳',
+        3 => '30~39歳',
+        4 => '40~49歳',
+        5 => '50~59歳',
+        6 => '60~69歳',
+        7 => '70歳以上'
+    ];
+    if(!empty($_POST["age"]) && !array_key_exists($_POST["age"], $age_list)){
         $errors['age_err'] = $incorrect;
     }
     if (empty($_POST['gender'])){
         $errors['gender_err'] = $empty;
     }
-    $sex = [1,2];
+    $sex = [
+        1 => '男性',
+        2 => '女性'
+    ];
     if(!empty($_POST["gender"]) && !array_key_exists($_POST["gender"], $sex)){
         $errors['gender_err'] = $incorrect;
     }
@@ -86,15 +97,6 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                         <div class="contact_body">
                             <p class="answer" name="age">
                             <?php
-                                $age_list = [
-                                    1 => '20歳未満',
-                                    2 => '20~29歳',
-                                    3 => '30~39歳',
-                                    4 => '40~49歳',
-                                    5 => '50~59歳',
-                                    6 => '60~69歳',
-                                    7 => '70歳以上'
-                                ];
                                 echo $age_list[$_POST["age"]];
                             ?>
                             </p>
@@ -108,12 +110,10 @@ $_SESSION = $_POST //SESSIONに$POSTデータを保持。１セッション
                         <div class="contact_body">
                             <label class="contact_sex"></label>
                             <p class="answer" name="gender">
-                                <?php if ($_POST["gender"] == 1){
-                                    echo '男性';
-                                }elseif ($_POST["gender"] == 2){
-                                    echo '女性';
-                                }
-                            ?></p>
+                                <?php
+                                    echo $sex[$_POST["gender"]]; 
+                                ?>
+                            </p>
                         </div>
                     </div>
                     <!-- 問い合わせ内容 -->
