@@ -1,0 +1,533 @@
+html{
+    scroll-padding-top: 72px;
+}
+
+/*グローバルナビ*/
+#global_nav{
+    position: fixed;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: space-between;
+    background-color: aliceblue;
+}
+
+.logo_div{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cp_name{
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+    font-family: serif;
+}
+
+.inner_global_nav{
+    margin: 10px 20px 0 0;
+}
+
+.link_ul{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.global_link{
+    padding: 0 15px;
+}
+
+.global_anchor{
+    text-decoration: none;
+    color: black;
+    font-family: serif;
+    font-size: 1.1vw;
+}
+
+/*ハンバーガーメニュー*/
+/*基本設定*/
+#global_hamburger{
+    position: fixed;
+}
+.ham_check_hidden{
+    display: none; /*チェックボックス削除*/
+}
+
+/*アイコンの範囲設定*/
+#ham_open{
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    position: relative;
+    vertical-align: middle;
+}
+
+/*アイコンのデザイン*/
+#ham_open span,#ham_open span::before,#ham_open span::after{
+    display: block;
+    position: absolute;
+    width: 25px;
+    height: 3px;
+    border-radius: 3px;
+    background: #555;
+    cursor: pointer;
+    content: '';
+}
+#ham_open span::before{
+    bottom: -8px;
+}
+#ham_open span::after{
+    bottom: -16px;
+}
+
+/*ハンバーガーメニューの中身*/
+#ham_content{
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background-color: #fff;
+    transition: .3s ease-in-out;/*0.3s後にメニューがスライドイン*/
+    transform: translateX(-105%);/*画面外へ隠す（非表示）*/
+    display: flex;
+    justify-content: center;
+}
+
+/*ハンバーガーメニュー開いた時の背景グレーアウト*/
+#overlay{
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black,0.5;
+    display: none;
+    
+    transition: .3s ease-in-out;
+    z-index: 9998;
+}
+
+/*ハンバーガーメニューのアイコンをクリックしたら起こるもの*/
+.active #ham_content{
+    transform: translateX(0);
+}
+.active #overlay{
+    display: block;
+}
+
+
+
+/*トップのタイトルと画像*/
+.top_image{
+    background-image: url(img/main.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    width: 100%;
+    height: 38vw;
+    filter: opacity(80%);
+}
+.title_box{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+.top_title{
+    color: white;
+    font-family: serif;
+    font-size: 6vw;
+    font-weight: bold;
+}
+.title_animetion{
+    animation-name: fadeIn3s;
+    animation-duration: 3s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+@keyframes fadeIn3s{
+    0%{
+    }
+    100%{
+        opacity: 1;
+    }
+}
+
+/*果物のある生活　メイン１*/
+h2{
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.sub_title{
+    font-family: serif;
+    text-align: center;
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+}
+.content_1{
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+.content_child{
+    width: 33%;
+    border-radius: 8%;
+    margin-top: 50px;
+    border: solid 3px silver;
+}
+.content_child:nth-of-type(2){
+    margin-right: 50px;
+    margin-left: 50px;
+}
+/*見出しタイトル部分*/
+/*図形*/
+.title_bg{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    line-height: 100px;
+}
+.bg_color1{
+    background-color: #ff7f50;
+    transition: background-color 1s;
+}
+.bg_color2{
+    background-color: #e0c0c0;
+    transition: background-color 2s;
+}
+.bg_color3{
+    background-color: #d5ead8;
+    transition: background-color 3s;
+}
+/*見出しタイトル*/
+.circle_title{
+    text-align: center;
+    font-family: serif;
+    opacity: 0;
+}
+.circle_title_after1{
+    opacity: 1;
+    transition: opacity 1s;
+}
+.circle_title_after2{
+    opacity: 1;
+    transition: opacity 3s;
+}
+.circle_title_after3{
+    opacity: 1;
+    transition: opacity 5s;
+}
+
+/*テキスト部分*/
+.explain_area{
+    width: 85%;
+    margin: auto;
+}
+.content_h3{
+    text-align: center;
+    font-family: serif;
+}
+.content_text{
+    font-family: serif;
+}
+.content_scroll{
+    opacity: 0;
+}
+.content_scroll_after{
+    opacity: 1;
+    transition: opacity 3s;
+}
+
+/*果物紹介　メイン2*/
+.content_2{
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+.slide_div{
+    width: 100%;
+    position: absolute;
+    display: flex;
+}
+.slide_div_hide{
+    display: none;
+}
+.image_div{
+    width: 50%;
+}
+.image_div1{
+    background-image: url(img/orange.jpg);/*オレンジの画像*/
+}
+.image_div2{
+    background-image: url(img/grape.jpg);/*ブドウの画像*/
+}
+.image_div3{
+    background-image: url(img/strawberry.jpg);/*イチゴの画像*/
+}
+.image{
+    width: 100%;
+    height: 75vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.slide_content{
+    width:50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+.slide_content1{
+    background-color: orange;
+}
+.slide_content2{
+    background-color: #ba55d3;
+}
+.slide_content3{
+    background-color: #dc143c;
+}
+.slide_title{
+    color: white;
+    font-family: serif;
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+.slide_subtitle{
+    color: white;
+    font-family: serif;
+    font-size: 1.6vw;
+    margin: 0;
+}
+.slide_ul{
+    list-style-type: none;
+    padding: 0;
+}
+.slide_text{
+    color: white;
+    font-family: serif;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+    overflow-wrap: normal;
+}
+
+/*スライド選択ボタン*/
+.select_area{
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+}
+.button{
+    width: 90px;
+}
+.select_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+}
+.select_button:hover{
+    position: relative;
+    top: -10px;
+    width: 40px;
+    height: 40px;
+}
+.select_1{
+    background-color: orange;
+}
+.select_2{
+    background-color: #ba55d3;
+}
+.select_3{
+    background-color: #dc143c;
+}
+
+/*お問い合わせ*/
+/*お問い合わせ全体*/
+#main_inquiry{
+    margin: auto;
+    width: 90%;
+}
+.inquiry{
+    width: 100%;
+    margin: auto;
+}
+.inquiry_content{
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    /*お問い合わせフォーム入力欄の枠線の作成*/
+}
+.inquiry_row{
+    display: flex;
+    min-height: 80px;
+    height: auto;
+    /*見出しと入力ボックスを横並びに*/
+}
+.inquiry_row:last-child{
+    border-bottom: 1px solid silver;
+}
+.inquiry_item{
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #d5EAD8;
+    /*見出し部分の枠線の作成*/
+}
+.inquiry_item_text{
+    font-family: serif;
+}
+.inquiry_input{
+    width: 100%;
+    height: 50%;
+    border: solid silver;
+}
+.inquiry_text{
+    font-size: 8px;
+}
+.inquiry_select{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+.inquiry_textarea{
+    width: 100%;
+    height: 80%;
+    resize: none;
+    border: solid 1px silver;
+}
+.confirm_text{
+    margin-top: 50px;
+    text-align: center;
+    font-family: serif;
+}
+/*送信ボタン*/
+.send_button{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.inquiry_button{
+    border: solid 1px silver;
+}
+
+/*フッター*/
+footer{
+    border-top: solid 1px silver;
+    height: 50px;
+}
+.footer_text{
+    font-family: serif;
+    text-align: center;
+    line-height: 25px;
+}
+
+/*問い合わせフォームの送信後の確認画面の追加装飾*/
+.to_complete{
+    margin-top: 50px;
+    text-align: center;
+    font-family: serif;
+    font-size: 25px;
+}
+/*送信完了時のページの追加装飾*/
+.margin_div{
+    margin-top: 50px;
+}
+.complete_text{
+    height: 1px;
+    padding-top: 40px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+    
+}
+
+/*フラッシュメッセージの装飾*/
+.error{
+    color: red;
+    margin: 0;
+}
+
+/*レスポンシブWEBデザインメディアクエリ*/
+@media screen and (max-width: 1024px){
+    /*401~1024pxまでの幅に適応*/
+    .top_image{
+        background-size: 100%;
+    }
+    .content_1{
+        display: block;
+    }
+    .content_child{
+        width: 100%;
+    }
+    .content_child:nth-of-type(2){
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+}
+/*レスポンシWEBブデザイン　モバイルファースト*/
+@media screen and (max-width: 400px) {
+    /*400px以下（スマホ用）の幅に適応*/
+    #global_nav{
+        display: none;  /*ナビ非表示*/
+    }
+    #global_hamburger{
+        z-index: 10002; /*一番上に表示*/
+    }
+    .top_title{
+        font-size: 5.5vw;
+    }
+    .global_anchor{
+        font-size: 3vw;
+    }
+    /*スマホ用スライドの装飾（写真のみを背景にする）*/
+    .image_div{
+        display: none;
+    }
+    .slide_content{
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .slide_content1{
+        background-image: url(img/orange.jpg);
+    }
+    .slide_content2{
+        background-image: url(img/grape.jpg);
+    }
+    .slide_content3{
+        background-image: url(img/strawberry.jpg);
+    }
+    /*スライドの説明文（ドロップシャドウ）*/
+    .slide_title{
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .slide_subtitle{
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .slide_text{
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
+
