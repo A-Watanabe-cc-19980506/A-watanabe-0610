@@ -18,7 +18,7 @@ class AuthController extends Controller
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            return view('auth.logout');
+            return redirect()->route('auth.logout');
         }
         return view('auth.login');
     }
@@ -43,6 +43,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return view('work.index');
+        return redirect()->route('work.index');
     }
 }

@@ -52,6 +52,13 @@ Route::prefix('admin')->name('admin.')->group(function(){
   Route::delete('notification/delete/{id}', [NotificationController::class, 'notificationDelete'])->name('notification.delete');
 });
 
+Route::prefix('notification')->name('notification.')->group(function(){
+  // ユーザーお知らせ一覧画面
+  Route::get('/list', [NotificationController::class, 'list'])->name('list');
+  // ユーザーお知らせ詳細お知らせ画面
+  Route::get('/detail/{id}', [NotificationController::class, 'notification_detail'])->name('detail');
+});
+
 Route::prefix('auth')->name('auth.')->group(function(){
   // ログイン画面
   Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
@@ -78,4 +85,10 @@ Route::prefix('work')->name('work.')->group(function(){
   // トップページ
   Route::get('/index', [ItemController::class, 'index'])->name('index');
   Route::post('/index', [ItemController::class, 'index'])->name('index.post');
+  // ユーザー商品詳細画面
+  Route::get('/detail/{id}', [ItemController::class, 'detail'])->name('detail');
+  // お気に入り機能
+  Route::post('/favorites', [ItemController::class, 'favorites'])->name('favorites');
+  // カテゴリページ
+  Route::get('/category/{id}', [ItemController::class, 'category'])->name('category');
 });

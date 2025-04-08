@@ -13,7 +13,7 @@
         <select class="text_input_w100" name="category_id" required>
         @foreach($categories as $category)
             <option value="{{ $category['id'] }}">{{ $category['category'] }}</option>
-          @endforeach
+        @endforeach
         </select>
         @error('category_id')
           <p class="error-message">・{{ $message }}</p>

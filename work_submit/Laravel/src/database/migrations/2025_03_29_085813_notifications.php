@@ -32,7 +32,7 @@ class Notifications extends Migration
     public function down()
     {
         Schema::table('notifications', function(Blueprint $table){
-            $table->dropSoftDelete();
+            $table->dropSoftDeletes();
         });
         Schema::dropIfExists('notifications');
     }

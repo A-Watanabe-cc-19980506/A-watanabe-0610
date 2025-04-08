@@ -36,5 +36,9 @@ class Product extends Model
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
+
+    public function favoritedBy(){
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
     
 }

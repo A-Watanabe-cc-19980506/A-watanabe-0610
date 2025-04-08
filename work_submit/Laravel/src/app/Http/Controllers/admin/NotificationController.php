@@ -7,6 +7,7 @@ use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Http\Requests\NotificationRequest;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 
 class NotificationController extends Controller
@@ -78,4 +79,16 @@ class NotificationController extends Controller
         
         return redirect()->route('admin.notification.index');
     }
+    public function list() {
+        $today = Carbon::today();
+        $notifications = Notification::whereDate('start_at','<=', $today)->whereDate('end_at', '>=', $today)->get();
+        // after_today $user = User::where('id', 1)->where('score', 100)->get();
+        return view('work.notification.list', compact('notifications'));
+    }
+
+    public function notification_detail($id){
+        $notification = Notification::findOrFail($id);
+        return view('work.notification.detail', compact('notification'));
+    }
+
 }

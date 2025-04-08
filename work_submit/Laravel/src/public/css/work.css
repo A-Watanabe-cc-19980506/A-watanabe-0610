@@ -1,16 +1,28 @@
+header{
+  border-bottom: solid 1px #D3D3D3;
+  height: 96px;
+}
+
 .header_top{
   display: flex;
   justify-content: space-between;
-  border: 1px solid silver;
   width: 100%;
+  height: 48px;
 }
 
 .title{
-  font-size: 1.2em;
+  font-size: 2em;
+  text-decoration: none;
+  color: black;
+  font-family: 'Courier New';
+  margin: 5px 0 0 10px;
 }
+
 .header_lists{
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly;
+  margin-right: 34px;
+  margin-top: 12px;
 }
 
 .header_list{
@@ -18,6 +30,7 @@
 }
 
 .header_list_link{
+  display: inline-block;
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -25,9 +38,335 @@
   appearance: none;
   text-decoration: none;
   color: black;
+  font-size: 13px;
+  padding: 3px 34px;
 }
 
 .header_bottoms{
+  width: 100%;
   display: flex;
   justify-content: left;
+}
+
+.bottom_index, .bottom_fav, .bottom_category{
+  width: 11.7%;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: bold;
+  color: gray;
+  cursor: default;
+}
+
+.gray_area{
+  background-color: rgba(191,191,191,0.7);
+}
+
+.underline{
+  /* border-bottom: solid 3px red ; */
+  background: linear-gradient(transparent 95%, red 95%);
+}
+
+/* 商品一覧 */
+.product_container{
+  margin-top: 50px;
+}
+
+.product_link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product_list{
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+  margin: 0 20px 0 100px;
+}
+
+.products_parent{
+  height: 300px;
+  width: 30%;
+}
+
+
+.product_area{
+  background-color: #F5F5F5;
+  height: 240px;
+  width: 75%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 40px;
+}
+
+.product_div{
+  width: 100%;
+  display: block;
+  max-height: 90%;
+  max-width: 100%;
+  object-fit: contain; 
+}
+
+.product_contents{
+  display: flex;
+  width: 70%;
+  margin-left: 40px;
+}
+
+.product_name{
+  margin-right: 10px;
+}
+
+.product_link:hover .product_div{
+  opacity: 0.8;
+}
+
+/* お気に入り一覧 */
+.favorite_list{
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+  margin: 0 10px 0 70px ;
+}
+
+.favorite_product_link{
+  text-decoration: none;
+  color: inherit;
+}
+
+.favorite_parent{
+  width: 30%;
+  height: 300px;
+  margin: 0 10px;
+}
+
+.favorite_product_area{
+  background-color: #F5F5F5;
+  height: 240px;
+
+}
+.favorite_product_div{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.favorite_product_contents{
+  display: flex;
+}
+
+.favorite_product_link:hover .favorite_product_div{
+  opacity: 0.8;
+}
+
+.fav_content{
+  margin-left: -70px;
+}
+
+/* カテゴリ別一覧 */
+.category_lists{
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+  margin: 0 10px 0 71px ;
+}
+
+
+.category_link{
+  display: block;
+  width: 30%;
+  height: 300px;
+  margin: 0 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category_list_background{
+  background-color: #F5F5F5;
+  width: 100%;
+  height: 240px;
+}
+
+.category_img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.category_name{
+  text-decoration: none;
+  color: inherit;
+}
+
+.category_link:hover .category_img {
+  opacity: 0.8;
+}
+
+/* ユーザー商品詳細画面 */
+.detail_header{
+  height: 40px;
+}
+
+.detail_header_top{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.detail_title{
+  font-size: 2em;
+  text-decoration: none;
+  color: black;
+  font-family: 'Courier New';
+}
+
+.detail_header_lists{
+  display: flex;
+  justify-content: space-evenly;
+  margin:0 25px;
+
+}
+
+.detail_container{
+  display: flex;
+  height: 100vh;
+  margin: 0 65px;
+}
+
+.detail_left{
+  background-color: #F5F5F5;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.detail_img{
+  display: block;
+  width: 100%;
+}
+
+.detail_right{
+  width: 50%;
+  padding: 10px;
+}
+
+.detail_product_name{
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.detail_product_price{
+  font-size: 24px;
+  color: red;
+}
+
+.detail_text{
+  margin-top: 50px;
+}
+.submit_btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top:34px;
+  width: 100%;
+  border:none;
+  background-color:red;
+  color:white;
+  font-weight: bold;
+  height:6%;
+  font-size: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.button_color_change_before {
+  animation: colorChangeToDark 1s forwards;
+}
+@keyframes colorChangeToDark {
+  from {
+    background-color: red;
+  }  to {
+    background-color: darkred;
+  }
+}
+
+.button_color_change_after {
+  animation: colorChangeToRed 1s forwards;
+}
+@keyframes colorChangeToRed {
+  from {
+    background-color: darkred;
+  }  to {
+    background-color: red;
+  }
+}
+
+.favorite {
+  color: black;
+  cursor: pointer;
+}
+
+.favorite.liked {
+  color: red;
+}
+
+
+/* カテゴリ */
+.category_header{
+  height: 48px;
+}
+
+.category_nav{
+  padding: 8px 14px;
+}
+
+.category_title{
+  margin-top: 70px;
+  text-align: center;
+}
+
+
+.category_title{
+  text-align: center;
+}
+
+
+.category_product_list{
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+  margin: 0 10px 0 70px ;
+}
+
+.category_product_link{
+text-decoration: none;
+color: inherit;
+}
+
+.category_parent{
+width: 30%;
+height: 300px;
+margin: 0 10px;
+}
+
+.category_product_area{
+background-color: #F5F5F5;
+height: 240px;
+
+}
+.category_product_div{
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+.category_product_contents{
+display: flex;
+}
+
+.category_product_link:hover .category_product_div{
+opacity: 0.8;
 }
