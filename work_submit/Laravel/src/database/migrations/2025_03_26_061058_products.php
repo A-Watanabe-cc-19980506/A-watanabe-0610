@@ -14,7 +14,7 @@ class Products extends Migration
     public function up()
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->string('name')->notNull();
             $table->integer('price')->unsigned()->notNull();
             $table->string('image_path')->notNull();
