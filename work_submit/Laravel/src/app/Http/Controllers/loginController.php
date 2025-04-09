@@ -46,7 +46,6 @@ class loginController extends Controller
           return redirect()->route('top');  
         }
       } else {
-        dd('認証失敗', $credentials);
         return redirect()->back()->withErrors([
          'credentials' => '入力された情報に誤りがあります。',
         ])->withInput();

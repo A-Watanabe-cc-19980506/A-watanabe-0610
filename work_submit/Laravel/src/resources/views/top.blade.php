@@ -23,7 +23,7 @@
             </div>
             <div class="product">
                 <label class="product-item list" for="list">一覧</label>
-                <label class="product-item favorite" for="favotrite">お気に入り</label>
+                <label class="product-item favorite" for="favorite">お気に入り</label>
                 <label class="product-item category" for="category">カテゴリ別</label>
             </div>
         </div>

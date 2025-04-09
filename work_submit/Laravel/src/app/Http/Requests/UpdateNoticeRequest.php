@@ -27,7 +27,7 @@ class UpdateNoticeRequest extends FormRequest
             'title' => 'required|max:255',
             'content' => 'required|max:255',
             'start' => 'required|date',
-            'end' => 'required|date|after_or_equal:start_date',
+            'end' => 'required|date|after:start',
         ];
     }
     public function messages(): array
