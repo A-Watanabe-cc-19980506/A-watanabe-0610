@@ -15,12 +15,21 @@ class User extends Authenticatable
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @va
+     * r array<int, string>
      */
+    const ROLE_ADMIN = 1;
+    const ROLE_USER = 0;
     protected $fillable = [
-        'name',
+        'last_name_kana',
+        'first_name_kana',
+        'last_name_kanji',
+        'first_name_kanji',
         'email',
+        'email_verified_at',
         'password',
+        'remember_token',
+        'role'
     ];
 
     /**
