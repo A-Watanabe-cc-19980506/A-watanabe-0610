@@ -8,7 +8,7 @@
 <h1>お知らせ一覧</h1>
 <div>
   @foreach($notifications as $notification)
-  <p>{{$notification->start_at}}
+  <p class="notification_list_title">{{$notification->start_at}}
     <a href="{{ route('notification.detail', $notification->id) }}">{{$notification->title}}</a>
   </p>
   @endforeach

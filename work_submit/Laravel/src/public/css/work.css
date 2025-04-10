@@ -375,3 +375,10 @@ header{
 .category_product_link:hover .category_product_div{
   opacity: 0.8;
 }
+
+.notification_list_title{
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
