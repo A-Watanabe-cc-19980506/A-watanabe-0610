@@ -33,6 +33,7 @@ class ItemController extends Controller
     public function detail($id){
         $user = Auth::user();
         $product = Product::with('category')->findOrFail($id);
+        
         return view('work.detail', compact('user', 'product'));
     }
 

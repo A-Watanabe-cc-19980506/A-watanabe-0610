@@ -1,8 +1,12 @@
   const favoriteBtn = document.getElementById('favorite');
+  let  isBtnLoading = false;
 
   if(favoriteBtn){
     favorite.addEventListener('click', () => {
       const productId = favoriteBtn.dataset.productId;
+      
+      if (isBtnLoading)return;
+      isBtnLoading = true;
 
       fetch('/work/favorites', {
         method: 'POST',
@@ -22,6 +26,9 @@
       })
       .catch(error => {
         console.error('通信エラー：', error);
+      })
+      .finally(() =>{
+        isBtnLoading = false;
       });
     });
   }

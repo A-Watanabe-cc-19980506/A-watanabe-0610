@@ -73,19 +73,6 @@ h2{
   margin-bottom: 30px;
 }
 
-/* .register_btn{
-  height: 42px;
-  width: 100%;
-  font-size: 13px;
-  font-weight: bold;
-  background-color: red;
-  color: white;
-  text-align: center;
-  border: 0px;
-  margin-top: 10px;
-} */
-
-
 /* 確認画面 */
 .sign_up_kana_last_name_confirm, .sign_up_kana_first_name_confirm,
 .sign_up_kanji_last_name_confirm,.sign_up_kanji_first_name_confirm,

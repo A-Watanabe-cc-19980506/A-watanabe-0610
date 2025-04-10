@@ -18,7 +18,7 @@ class AuthController extends Controller
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            return redirect()->route('auth.logout');
+            return view('auth.logout');
         }
         return view('auth.login');
     }

@@ -66,6 +66,7 @@ Route::prefix('auth')->name('auth.')->group(function(){
   Route::post('/login', [AuthController::class, 'login'])->name('login.post');
   // ログアウト
   Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+  Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
 // 新規登録

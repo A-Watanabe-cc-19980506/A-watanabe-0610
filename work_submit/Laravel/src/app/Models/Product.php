@@ -40,5 +40,4 @@ class Product extends Model
     public function favoritedBy(){
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
-    
 }
