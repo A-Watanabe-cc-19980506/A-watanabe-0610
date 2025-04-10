@@ -5,7 +5,7 @@
     <body>
         <div>
             <h1>{{$notice['title']}}</h1>
-            <p>{{$notice['content']}}</p>
+            <p>{!! nl2br($notice['content'])!!}</p>
         </div>
         <a href="{{route('notice')}}">お知らせ一覧に戻る</a>
     </body>

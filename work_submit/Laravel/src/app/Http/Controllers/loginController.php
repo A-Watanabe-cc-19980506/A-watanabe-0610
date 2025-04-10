@@ -19,7 +19,7 @@ class loginController extends Controller
       if (Auth::check()) {
         return redirect()->route('screen');
       }
-      return view('login');
+      return view('Auth.login');
     }
     //ログイン実施
     public function postlogin(Request $request)
@@ -62,7 +62,7 @@ class loginController extends Controller
     }
     public function screen()
     {
-      return view('logout');
+      return view('Auth.logout');
     }
 
    
