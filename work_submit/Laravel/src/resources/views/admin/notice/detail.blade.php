@@ -4,13 +4,12 @@
         <link rel="stylesheet" href="{{ asset('/css/admin_detail.css') }}">
     </head>
     <body>
-    <div id="container">
+        <div id="container">
             <form method="post" action="{{route('admin.notice.update', ['id' => $notice->id])}}" enctype="multipart/form-data">
                 @csrf
                 <label class="input_label" for="title">タイトル</label>
                 <br>
                 <input class="text_input_w100" name="title" value="{{$notice['title']}}" required maxlength="255">
-            
                 @error('title')
                 <div class="error-msg">{{$message}}</div>
                 @enderror
@@ -31,8 +30,7 @@
                 <br>
                 <label class="input_label" for="end">お知らせ終了日</label>
                 <br>
-                <input class="text_input_w100" type="date" name="end" value="{{ $notice ->end->format('Y-m-d')}}" required>
-                
+                <input class="text_input_w100" type="date" name="end" value="{{ $notice ->end->format('Y-m-d')}}" required>            
                 @error('end')
                 <div class="error-msg">{{$message}}</div>
                 @enderror
@@ -40,7 +38,7 @@
                 <input class="submit_btn" type="submit" value="更新">
             </form>
             <div class="back_btn">
-            <a href="{{route('admin.notice.list')}}">戻る</a>
+                <a href="{{route('admin.notice.list')}}">戻る</a>
             </div> 
         </div>
          

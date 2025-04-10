@@ -17,7 +17,7 @@
             @foreach($notice as $notice)
             <tr>
                 <td>{{ $notice ->id }}</td>
-                <td>{{ $notice ->title }}</td>
+                <td>{{ Str::limit($notice->title, 20, '...') }}</td>
                 <td>{{ $notice ->start->format('Y-m-d')}}</td>
                 <td>{{ $notice ->end->format('Y-m-d') }}</td>
                 <td><a href="{{ route('admin.notice.detail', $notice['id']) }}">詳細</a></td>

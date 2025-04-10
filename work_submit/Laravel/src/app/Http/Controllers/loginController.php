@@ -15,7 +15,10 @@ class loginController extends Controller
 {
     //ログイン画面表示
     public function login()
-    {
+    { 
+      if (Auth::check()) {
+        return redirect()->route('logout');
+      }
       return view('login');
     }
     //ログイン実施

@@ -18,7 +18,7 @@
                 <br>
                 <label class="input_label" for="content">お知らせ内容</label>
                 <br>
-                <input class="text_input_w100" type="text" name="content" required maxlength="255">
+                <textarea class="text_input_w100" type="text" name="content" required maxlength="255"></textarea>
                 @error('content')
                 <div class="error-msg">{{$message}}</div>
                 @enderror

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Notice;
+use Illuminate\Support\Carbon;
 
 class TopController extends Controller
 {
@@ -15,9 +17,21 @@ class TopController extends Controller
     {
         return view('top');
     }
-    public function information()
+    public function notice()
     {
-        return view('information');
+        $now = Carbon::now();
+        $now->toDateString(); 
+
+        $notice = Notice::where('start', '>=', $now)
+                        ->where('end', '>=', $now)
+                        ->get();
+
+        return view('notice',compact('notice'));
+    }
+    public function detail($id)
+    {
+        $notice = Notice::find($id);
+        return view('notice-detail',compact('notice'));   
     }
     public function authenticated(Request $request, $user)
     {

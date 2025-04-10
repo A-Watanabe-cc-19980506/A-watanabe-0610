@@ -10,15 +10,22 @@
             <div class="top-area">
                 <div class="header-logo"><img src="{{asset('/img/Logo.jpg')}}" alt="NoName"></div>
                 <ul class="header-list">
-                    <li class="list-item"><a href="{{route('information')}}">お知らせ</a></li>
+                    <li class="list-item"><a href="{{route('notice')}}">お知らせ</a></li>
                     @guest
-                    <li class="list-item"><a href="{{route('login')}}">ログイン</a></li>
-                    <li class="list-item"><a href="{{route('registration')}}">会員登録</a></li>
+                        <li class="list-item"><a href="{{route('login')}}">ログイン</a></li>
+                        <li class="list-item"><a href="{{route('registration')}}">会員登録</a></li>
                     @endguest
+
                     @auth
-                    <li class="list-item"><a href="{{route('logout')}}">ログアウト</a></li>
+                    @php $user = Auth::user(); @endphp
+
+                        @if($user->role === 1)
+                        <li class="list-item"><a href="{{route('admin.index')}}">管理画面</a></li>
+                        <li class="list-item"><a href="{{route('logout')}}">ログアウト</a></li>
+                        @else
+                        <li class="list-item"><a href="{{route('logout')}}">ログアウト</a></li>
+                        @endif
                     @endauth
-                    
                 </ul>
             </div>
             <div class="product">

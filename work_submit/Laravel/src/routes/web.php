@@ -45,11 +45,11 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware'=>['auth','admi
 Route::get('/login', [loginController::class, 'login'])->name('login');
 Route::post('/login', [loginController::class, 'postlogin'])->name('postlogin');
 Route::get('/logout',[loginController::class,'logout'])->name('logout');
-
+//トップ画面
 Route::get('/top', [TopController::class, 'top'])->name('top');
 Route::post('/top', [TopController::class, 'top'])->name('toppost');
-Route::get('/information',[TopController::class,'information'])->name('information');
-
+Route::get('/notice',[TopController::class,'notice'])->name('notice');
+Route::get('/detail/{id}',[TopController::class,'detail'])->name('notice.detail');
 
 //会員登録
 Route::get('/membership-registration', [RegistrationController::class, 'registration'])->name('registration');

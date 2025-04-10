@@ -11,7 +11,7 @@
                 <p class="title">ログイン</p>
                 <div class="txt-row">
                     <p class="sub-title">メールアドレス</p>
-                    <input class="input-txt" type="text" name="email" value="{{old('email')}}" required>
+                    <input class="input-txt" type="email" name="email" value="{{old('email')}}" required>
                     @error('email')
                         <div class="error-ms">{{$message}}</div>
                     @enderror

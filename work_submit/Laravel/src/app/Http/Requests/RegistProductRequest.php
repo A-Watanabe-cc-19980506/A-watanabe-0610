@@ -27,7 +27,7 @@ class RegistProductRequest extends FormRequest
         return [
             'category_id' => ['required', new CheckCategoryIdRule()],
             'name' => 'required|max:255',
-            'price' => 'required|digits_between:1,9',
+            'price' => 'required|max:999999999',
             'image_path' => 'required',
         ];
     }
