@@ -17,7 +17,7 @@ class loginController extends Controller
     public function login()
     { 
       if (Auth::check()) {
-        return redirect()->route('logout');
+        return redirect()->route('screen');
       }
       return view('login');
     }
@@ -59,6 +59,10 @@ class loginController extends Controller
     {
         Auth::logout();
         return redirect()->route('top');
+    }
+    public function screen()
+    {
+      return view('logout');
     }
 
    

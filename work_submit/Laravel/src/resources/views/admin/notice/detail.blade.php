@@ -21,14 +21,14 @@
                 <div class="error-msg">{{$message}}</div>
                 @enderror
                 <br>
-                <label class="input_label" for="start">お知らせ開始日</label>
+                <label class="input_label" for="start">開始日</label>
                 <br>
                 <input class="text_input_w100" type="date" name="start" value="{{ $notice ->start->format('Y-m-d')}}" required>
                 @error('start')
                 <div class="error-msg">{{$message}}</div>
                 @enderror
                 <br>
-                <label class="input_label" for="end">お知らせ終了日</label>
+                <label class="input_label" for="end">終了日</label>
                 <br>
                 <input class="text_input_w100" type="date" name="end" value="{{ $notice ->end->format('Y-m-d')}}" required>            
                 @error('end')

@@ -44,6 +44,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware'=>['auth','admi
 //ログイン
 Route::get('/login', [loginController::class, 'login'])->name('login');
 Route::post('/login', [loginController::class, 'postlogin'])->name('postlogin');
+Route::get('/logout-screen',[loginController::class,'screen'])->name('screen');
 Route::get('/logout',[loginController::class,'logout'])->name('logout');
 //トップ画面
 Route::get('/top', [TopController::class, 'top'])->name('top');

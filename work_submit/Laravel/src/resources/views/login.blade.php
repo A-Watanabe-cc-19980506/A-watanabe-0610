@@ -9,6 +9,9 @@
             @csrf
             <div class="content">
                 <p class="title">ログイン</p>
+                @if($errors->has('credentials'))
+                    <div class="error-ms">{{ $errors->first('credentials') }}</div>
+                @endif
                 <div class="txt-row">
                     <p class="sub-title">メールアドレス</p>
                     <input class="input-txt" type="email" name="email" value="{{old('email')}}" required>
@@ -18,7 +21,7 @@
                 </div>
                 <div class="txt-row">
                     <p class="sub-title">パスワード</p>
-                    <input class="input-txt" type="password" name="password" value="{{old('password')}}" required>
+                    <input class="input-txt" type="password" name="password"  required>
                     @error('password')
                         <div class="error-ms">{{$message}}</div>
                     @enderror
