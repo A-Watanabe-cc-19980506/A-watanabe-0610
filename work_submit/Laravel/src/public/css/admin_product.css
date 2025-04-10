@@ -79,6 +79,13 @@ p{
     padding-right: 40px;
 }
 
+.product_table_name{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 310px;
+}
+
 .product_delete{
     all: unset;
     background-color: transparent;
