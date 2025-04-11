@@ -7,7 +7,7 @@
         @foreach($notice as $notice)
         <div class="notice-item">
             <p>{{$notice->start->format('Y-m-d')}}
-                <a href="{{route('notice.detail',$notice['id'])}}">{{$notice['title']}}</a>
+                <a href="{{route('notice.detail',$notice['id'])}}">{{Str::limit($notice->title, 20, '...') }}</a>
             </p>
         </div>
         @endforeach
