@@ -382,3 +382,9 @@ header{
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* お知らせ詳細 */
+.notification_title, .notification_text{
+  width: 100%;
+  overflow-wrap: anywhere;
+}
