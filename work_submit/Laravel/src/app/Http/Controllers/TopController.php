@@ -19,11 +19,11 @@ class TopController extends Controller
     }
     public function notice()
     {
-        $now = Carbon::now();
-        $now->toDateString(); 
+        $today = Carbon::today();
+        $today->toDateString(); 
 
-        $notice = Notice::where('start', '>=', $now)
-                        ->where('end', '>=', $now)
+        $notice = Notice::whereDate('start', '<=', $today)
+                        ->whereDate('end', '>=', $today)
                         ->get();
 
         return view('notice',compact('notice'));
