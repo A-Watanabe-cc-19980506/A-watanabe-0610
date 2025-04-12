@@ -100,3 +100,15 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("scroll", fadeInOnScroll);
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+    const navInput = document.getElementById("nav-input");
+    const navLinks = document.querySelectorAll("#nav-content .grobal_anchor");
+  
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+    
+        navInput.checked = false;
+      });
+    });
+  });
+
