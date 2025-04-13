@@ -2,7 +2,7 @@ html {
   scroll-padding-top: 72px;
 }
 
-#global_nav{
+#grobal_nav{
   position: fixed;
   width: 100%;
   height: 10%;
@@ -49,24 +49,19 @@ html {
   font-size: 1.1vw;
 }
 
-
-
 #nav-drawer {
   position: fixed;
 }
 
-
 .nav-unshown {
-  display:none;
+  display: none;
 }
-
 
 #nav-open {
   display: block !important;
   width: 30px;
   height: 22px;
 }
-
 
 #nav-open span, #nav-open span:before, #nav-open span:after {
   position: absolute;
@@ -85,7 +80,6 @@ html {
   bottom: -16px;
 }
 
-
 #nav-close {
   display: none;
   position: fixed;
@@ -98,7 +92,6 @@ html {
   opacity: 0;
   transition: .3s ease-in-out;
 }
-
 
 #nav-content {
   overflow: auto;
@@ -115,7 +108,6 @@ html {
   justify-content: center;
 }
 
-
 #nav-input:checked ~ #nav-close {
   display: block;
   opacity: .5;
@@ -128,12 +120,12 @@ html {
 
 .top_area{
   filter: opacity(80%);
-  width:100%;
-  height:38vw;
+  width: 100%;
+  height: 38vw;
   background-image: url('img/main.jpg');
   background-position: center;
   background-repeat : no-repeat;
-  position:relative;
+  position: relative;
 }
 
 .text_box{
@@ -150,7 +142,6 @@ html {
   font-family: serif;
 }
 
-
 .top_text_before{
   opacity: 0;
 }
@@ -164,7 +155,7 @@ html {
   width: 85%;
   margin: 50px auto;
   display: flex;
-  justify-content:space-between;
+  justify-content: space-between;
 }
 
 .content_child:nth-child(2){
@@ -190,7 +181,6 @@ html {
   opacity: 0;
 }
 
-
 .test{
   opacity: 1;
   transition: opacity 1s;
@@ -208,7 +198,7 @@ html {
   background-color: #D5EAD8;
 }
 
-.circle_title::after {
+.circle_title_after {
   content: ''; 
   display: block; 
   width: 50px; 
@@ -218,7 +208,6 @@ html {
   border-radius: 50%;
   opacity: 0; 
 }
-
 
 .explain_area{
   width: 85%;
@@ -239,7 +228,6 @@ html {
   opacity: 1;
   transition: opacity 2s;
 }
-
 
 .content_text_after{
   opacity: 1;
@@ -394,7 +382,7 @@ html {
 }
 
 .sub_title{
-  height:1px;
+  height: 1px;
   padding-top: 40px;
   margin-top: -20px;
   padding-bottom: 35px;
@@ -419,7 +407,7 @@ html {
 
 .form_item{
   padding: 10px;
-  width:30%;
+  width: 30%;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   background-color: #D5EAD8;
@@ -435,7 +423,7 @@ html {
 
 .form_content{
   padding: 10px;
-  width:70%;
+  width: 70%;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   border-right: 1px solid silver;
@@ -491,7 +479,7 @@ footer{
 
 .footer_text{
   font-family: serif;
-  text-align:center;
+  text-align: center;
   line-height: 25px;
 }
 
@@ -536,7 +524,7 @@ footer{
 
   .slider_content{
     width: 100%;
-    background-repeat : no-repeat;  
+    background-repeat: no-repeat;  
     background-size: cover;
   }
 

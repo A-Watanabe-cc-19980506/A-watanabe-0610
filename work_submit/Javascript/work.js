@@ -1,19 +1,10 @@
-document.addEventListener("DOMContentLoaded", function(){
-    textAppear(); 
-    applyClasses();
-} );
-
-
-window.addEventListener("scroll", explainAppear);
 
 const buttons = document.querySelectorAll(".select_button"); 
 const galleryList = document.querySelectorAll(".slider_div"); 
 
-
 if (galleryList.length > 0) {
     galleryList[0].classList.add("active"); 
 }
-
 
 if (buttons.length > 0 && galleryList.length > 0) {
     buttons.forEach((button, index) => {
@@ -31,10 +22,8 @@ function toggleGallery(index) {
     }
 }
 
-
 const circles = document.querySelectorAll(".title_bg, .bg_color");
 const circleTitles = document.querySelectorAll(".circle_title_after");
-
 
 function applyClasses() {
   if (circles.length >= 3) {
@@ -50,7 +39,6 @@ function applyClasses() {
   }
 }
 
-
 function textAppear() {
     const text = document.querySelector(".top_text");
     if (text) {
@@ -59,6 +47,10 @@ function textAppear() {
     }
 }
 
+document.addEventListener("DOMContentLoaded", function(){
+    textAppear(); 
+    applyClasses();
+} );
 
 function explainAppear() {
     const contentTexts = document.querySelectorAll(".content_text,.content_text1");
@@ -69,17 +61,16 @@ function explainAppear() {
             contentText.classList.add("content_text_after");
         }
     });
+
+    explainAppear();
+    window.addEventListener("scroll", explainAppear);
 }
 
-
-
 const elements = document.querySelectorAll(".title_bg");
-
 
 for (let i = 0; i < elements.length; i++) {
     elements[i].classList.add("test");
 }
-
 
 document.addEventListener("DOMContentLoaded", function () {
     const texts = document.querySelectorAll(".content_text");
@@ -94,9 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
     fadeInOnScroll();
-
     window.addEventListener("scroll", fadeInOnScroll);
 });
 
@@ -110,5 +99,4 @@ document.addEventListener("DOMContentLoaded", function () {
         navInput.checked = false;
       });
     });
-  });
-
+});  
