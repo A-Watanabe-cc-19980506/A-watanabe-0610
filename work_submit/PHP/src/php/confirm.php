@@ -14,10 +14,11 @@
         $_SESSION['flash']['message'] = 'この項目は必須です。';
     }
     if(!$_POST){
-      header('Location: http://localhost:8080/php/work.php');
+      header('Location: /php/work.php');
+      exit();
     }
     if(empty($_POST['name']) || empty($_POST['age']) || empty($_POST['sex']) || empty($_POST['message'])){
-      header('Location: http://localhost:8080/php/work.php#form');
+      header('Location: /php/work.php#form');
     }
 ?>
 
