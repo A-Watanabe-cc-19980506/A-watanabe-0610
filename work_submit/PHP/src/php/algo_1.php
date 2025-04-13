@@ -28,10 +28,7 @@ function sumforeach($list) {
     }
     return $sum;
 }
-$list1 = array(1,91,111,201);
-$list2 = array(1,100,101,301);
-$list3 = array(2000,2010,2030,2040);
-echo sumfor($list1);"<br>";
-echo sumwhile($list2);"<br>";
-echo sumforeach($list3);
+echo sumfor($list1)."<br>";
+echo sumwhile($list2)."<br>";
+echo sumforeach($list3)."<br>";
 ?>

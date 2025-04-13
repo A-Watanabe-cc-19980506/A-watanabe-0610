@@ -122,20 +122,21 @@ foreach ($info as $student) {
     $points = $student['point'];
     $totalScore = 0;
     $failCount = 0;
-    echo "$nameさんの試験結果は以下になります。<br>";
+    echo $name."さんの試験結果は以下になります。<br>";
     foreach($points as $subject => $score) {
         $grade = getGrade($score);
-        echo "$subjectは$score点で、成績は$gradeです。<br>";
+        echo $subject."は".$score."点で、成績は".$grade."です。<br>";
         $totalScore += $score;
         if ($grade === '不可') {
             $failCount++;
         }
     }
     if ($failCount >= 2) {
-        echo "不可が$failCountつあるので、落第です。<br>";
+        echo "不可が".$failCount."つあるので、落第です。<br>";
     } elseif ($totalScore < 200) {
-        echo "合計点数が$totalScore点なので、落第です。<br>";
+        echo "合計点数が".$totalScore."点なので、落第です。<br>";
     } else {
         echo "合格です。<br>";
     }
-}
+    }
+?>
