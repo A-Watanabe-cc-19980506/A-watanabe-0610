@@ -768,6 +768,13 @@ textarea {
     font-family: Serif;
     font-size: 25px;
 }
+.sub_title {
+    height: 1px;
+    padding-top: 40px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: Serif;
+    }
 footer {
     border-top: solid 1px silver;
     height: 50px;

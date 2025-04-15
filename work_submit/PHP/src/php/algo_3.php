@@ -84,6 +84,7 @@ $info = [
       '社会' => 30,
     ]
   ],
+
   [
     'name' => '麦田',
     'point' => [
@@ -94,6 +95,7 @@ $info = [
       '社会' => 70,
     ]
   ],
+
   [
     'name' => '肉倉',
     'point' => [
@@ -122,6 +124,8 @@ foreach ($info as $student) {
     $points = $student['point'];
     $totalScore = 0;
     $failCount = 0;
+    
+    echo "<p>";
     echo $name."さんの試験結果は以下になります。<br>";
     foreach($points as $subject => $score) {
         $grade = getGrade($score);
@@ -135,8 +139,8 @@ foreach ($info as $student) {
         echo "不可が".$failCount."つあるので、落第です。<br>";
     } elseif ($totalScore < 200) {
         echo "合計点数が".$totalScore."点なので、落第です。<br>";
-    } else {
-        echo "合格です。<br>";
+        echo "</p>";
+  
     }
     }
 ?>

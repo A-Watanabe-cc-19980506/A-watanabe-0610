@@ -214,7 +214,7 @@
          <!--フォーム-->
         <h2 id="link3" class="subtitle">お問い合わせ</h2>
         <div class="all">
-            <form id="main_form" method="post" action="./confilm.php">
+            <form id="main_form" method="post" action="./confirm.php">
                 <input type="hidden" name="_token" value="csrf_token_value">
                 <div class="form_contents">
                     <!--名前-->
