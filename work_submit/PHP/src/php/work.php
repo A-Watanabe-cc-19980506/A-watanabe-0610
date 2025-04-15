@@ -1,5 +1,4 @@
 <html>
-
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
@@ -7,7 +6,6 @@
     <!----- ビューポート---------->
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
-
 <body>
     <!-- グローバルナビ -->
     <div id="global_top">
@@ -33,7 +31,6 @@
         <input id="nav-input" type="checkbox" class="nav-unshown">
         <label id="nav-open" for="nav-input">
             <span>
-
             </span>
         </label>
         <label class="nav-unshown" id="nav-close" for="nav-input"></label>
@@ -214,7 +211,7 @@
          <!--フォーム-->
         <h2 id="link3" class="subtitle">お問い合わせ</h2>
         <div class="all">
-            <form id="main_form" method="post" action="./confirm.php">
+        <form id="main_form" method="post" action="./confirm.php">
                 <input type="hidden" name="_token" value="csrf_token_value">
                 <div class="form_contents">
                     <!--名前-->
@@ -281,14 +278,11 @@
                     <input class="form_button" type="submit" value="送信">
                 </div>
             </form>
-
             <footer>
                 <p class="foter_text">2022 ©Carecon</p>
             </footer>
         </div>
         <script src="work.js"></script>
     </div>
-
 </body>
-
 </html>

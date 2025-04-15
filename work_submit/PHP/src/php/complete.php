@@ -1,9 +1,17 @@
 <?php
 session_start();
+
 if($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: work.php");
     exit();
 }
+
+if(!isset($_SESSION["form"])) {
+    header("Location: work.php");
+    exit();
+}
+
+unset($_SESSION["form"]);
 ?>
 <html>
     <head>
