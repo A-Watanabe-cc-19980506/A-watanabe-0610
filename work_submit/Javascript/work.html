@@ -2,7 +2,7 @@
   <head>
     <meta charset="utf=8">
     <title>株式会社LWF</title>
-    <link rel="stylesheet" href="img/work.css">
+    <link rel="stylesheet" href="work.css">
   </head>
   <body>
     <nav id="top_section">
@@ -11,24 +11,62 @@
       </div>  
       <div class="section">
         <ul class="section_name">
-          <li class="top_3">果物のある生活</li>
+          <li class="top_3">
+            <a href=#title_1 class="link_3">果物のある生活</a>
           </li>
-          <li class="top_3">果物紹介</li>
+          <li class="top_3">
+            <a href=#3_fruit class="link_3">果物紹介</a>
           </li>
-          <li class="top_3">お問い合わせ</li>
+          <li class="top_3">
+            <a href=#form_id class="link_3">お問い合わせ</a>
           </li>
         </ul>
       </div>
     </nav>
+     
+     <!-- ハンバーガーメニュー部分 -->
+    <class class="nav">
+    
+      <!-- ハンバーガーメニューの表示・非表示を切り替えるチェックボックス -->
+      <input id="drawer_input" class="drawer_hidden" type="checkbox">
+  
+      <!-- ハンバーガーアイコン -->
+      <label for="drawer_input" class="drawer_open"><span></span></label>
+  
+      <!-- メニュー -->
+      <nav class="nav_content">
+        <ul class="nav_list">
+          <li class="nav_item"><a href="">TOP</a></li>
+          <li class="nav_item"><a href="">ABOUT</a></li>
+          <li class="nav_item"><a href="">SERVICE</a></li>
+        </ul>
+      </nav>
+
+    <div class="hamburger_menu">
+      <ul class="menu_3">
+        <li class="menu">
+          <a href=#title_1 class="menu_link_3">果物のある生活</a>
+        </li>
+        <li class="menu">
+          <a href=#3_fruit class="menu_link_3">果物紹介</a>
+        </li>
+        <li class="menu">
+          <a href=#form_id class="menu_link_3">お問い合わせ</a>
+        </li>
+      </ul>
+    </div>
+    <div class="clear_brack"></div>
+    </class>
+    
     
     <div id="main">
       <div class="fruits_photo">
         <div class="name_plate">
-          <p class="photo_in_name">果物のある生活を</p>
+          <p class="photo_in_name photo_in_name_after">果物のある生活を</p>
         </div>
       </div>
 
-      <h2 class="title">果物のある生活</h2>
+      <h2 id="title_1" class="title">果物のある生活</h2>
 
       <div class="section_1">
         <div class="child">
@@ -85,10 +123,10 @@
         </div>
       </div>
 
-      <h2 class="title">果物紹介</h2>
+      <h2 id="3_fruit" class="title">果物紹介</h2>
 
       <div class="section_2">
-        <div class="fruit_presentation">
+        <div class="fruit_presentation orange_photo">
           <div class="photo_presentation">
             <img class="img orange_img" src="img/orange.jpg">
           </div>
@@ -109,7 +147,7 @@
           </div>
         </div>
       
-        <div class="fruit_presentation">
+        <div class="fruit_presentation grape_photo ">
           <div class="photo_presentation">
             <img class="img grape_img" src="img/grape.jpg">
           </div>
@@ -131,7 +169,7 @@
         </div>
         
 
-        <div class="fruit_presentation">
+        <div class="fruit_presentation starawberry_photo ">
           <div class="photo_presentation">
             <img class="img strawberry_img" src="img/strawberry.jpg">
           </div>
@@ -154,29 +192,29 @@
       </div>
 
       <div class="three_circle">
-        <div class="circle">
-          <div class="orange_circle"></div>
+        <div class="little_circle">
+          <div class="select_circle orange_circle"></div>
         </div>
-        <div class="circle">
-          <div class="grape_circle"></div>
+        <div class="littli_circle">
+          <div class="select_circle grape_circle"></div>
         </div>
-        <div class="circle">
-          <div class="red_circle"></div>
+        <div class="little_circle">
+          <div class="select_circle strawberry_circle"></div>
         </div>
       </div>
         
-      <h2 class="title">お問い合わせ</h2>
+      <h2 id="form_id" class="title">お問い合わせ</h2>
       <div class="last_section">
         <form id="main_form">
           <div class="form_box">
-            <div class="form_little_box">
+            <div class="form_little_box"> 
               <div class="form_left_title">
                 <strong class="left_box_name">お名前</strong>
               </div>
               <div class="right_box">
                 <input class="form_input" type="text" name="name">
                 <p class="name_yamada">例)山田 太郎</p>
-              </div>
+              </div>  
             </div>
 
             <div class="form_little_box">
@@ -185,12 +223,13 @@
               </div>
               <div class="right_box">
                 <select class="form_input age_select">
-                  <option value="20歳未満"><option>
-                  <option value="20~29歳"></option>
-                  <option value="30~39歳"></option>
-                  <option value="40~49歳"></option>
-                  <option value="50~59歳"></option>
-                  <option value="60歳以上"></option>
+                  <option value="20歳未満">20歳未満<option>
+                  <option value="20~29歳">20~29歳</option>
+                  <option value="30~39歳">30~39歳</option>
+                  <option value="40~49歳">40~49歳</option>
+                  <option value="50~59歳">50~59歳</option>
+                  <option value="60~69歳">60~69歳以上</option>
+                  <option value="70歳以上">70歳以上</option>
                 </select>
               </div>
             </div>
@@ -227,5 +266,6 @@
         <p class="footer_text">2022 ©Carecon</p>
       </footer>
     </div>
+    <script src="work.js"></script>
   </body>
 </html>

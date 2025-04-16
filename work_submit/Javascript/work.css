@@ -1,0 +1,544 @@
+body{
+  font-family: serif;
+}
+
+
+#top_section{
+  display: flex;
+  position: fixed;
+  justify-content: space-between;
+  width: 100%;
+  height: 10%;
+  top: 0;
+  z-index: 100;
+  background-color: aliceblue;
+}
+
+.link_3{
+  color: black;
+  text-decoration: none;
+  font-size: 1.1vw;
+}
+
+
+
+@media screen and (max-width: 400px){
+#top_section{
+  display: none;
+}
+}
+
+
+.logo_div{
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.office_name{
+  font-size: 1.5vw;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+}
+
+.section{
+  margin: 10px 20px 0 0;
+}
+
+.section_name{
+  list-style: none;
+  display: flex;
+  color: black;
+}
+
+.top_3{
+  padding: 0 15px;
+  font-size: 1.1vw;
+}
+
+
+
+/* チェックボックスを非表示にする */
+.drawer_hidden {
+  display: none;
+}
+
+/* ハンバーガーアイコンの設置スペース */
+.drawer_open {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  z-index: 100;/* 重なり順を一番上にする */
+  cursor: pointer;
+  margin: 8px 0px 0px 12px;
+}
+
+/* ハンバーガーメニューのアイコン */
+.drawer_open span,
+.drawer_open span:before,
+.drawer_open span:after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 25px;
+  border-radius: 3px;
+  background: #555;
+  position: absolute;
+  cursor: pointer;
+}
+
+/* 三本線の一番上の棒の位置調整 */
+.drawer_open span:before {
+  bottom: 8px;
+}
+
+/* 三本線の一番下の棒の位置調整 */
+.drawer_open span:after {
+  top: 8px;
+}
+
+/* アイコンがクリックされたら真ん中の線を透明にする */
+#drawer_input:checked ~ .drawer_open span {
+  background: rgba(255, 255, 255, 0);
+}
+
+/* アイコンがクリックされたらアイコンが×印になように上下の線を回転 */
+#drawer_input:checked ~ .drawer_open span::before {
+  bottom: 0;
+  transform: rotate(45deg);
+}
+
+#drawer_input:checked ~ .drawer_open span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+  
+/* メニューのデザイン*/
+.nav_content {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  bottom: 100%;
+  left: 0%; /* メニューを画面の外に飛ばす */
+  z-index: 99;
+  background: rgb(110, 110, 110);
+  transition: .5s;
+  text-align: center;
+  padding-top: 20px;
+}
+
+/* メニュー黒ポチを消す */
+.nav_list {
+  list-style: none;
+}
+
+.nav_item a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.hamburger_menu{
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 10%;
+  background-color: #fff;
+  display: flex;
+  display: none;
+}
+
+.menu_3{
+  display: flex;
+  list-style: none;
+  align-items: center;
+}
+
+.menu{
+  padding: 0 15px;
+  
+}
+
+.menu_link_3{
+  text-decoration: none;
+  color: black;
+  font-size: 3vw;
+}
+
+.clear_brack{
+  background-color: black;
+  z-index: 300;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  position: fixed;
+  display: none;
+}
+
+.clear_brack_after{
+  display: block;
+}
+
+@media screen and (min-width: 400px){
+  .nav{
+    display: none;
+  }
+  }
+
+
+
+#main{
+  display: block;
+}
+
+.fruits_photo{
+  background-size: 100%;
+  filter: opacity(80%);
+  width: 100%;
+  height: 38vw;
+  background-image: url(main.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: auto;
+}
+
+.name_plate{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+}
+
+
+
+.photo_in_name{
+  font-size: 5.5vw;
+  color: white;
+  font-weight: bold;
+  display: none;
+}
+
+.photo_in_name_after{
+  display: flex;
+}
+
+.title{
+  text-align: center
+  
+}
+
+.section_1{
+  width: 85%;
+  margin: 50px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media screen and (max-width: 1024px){
+  .section_1{
+    display: block;
+  } 
+}
+
+
+.child{
+  border-radius: 8%;
+  border: solid 3px silver;
+  margin-top: 50px;
+  width: 33%;
+}
+
+.contents{
+  opacity: 0;
+  transition: opacity 3s;
+}
+
+.show{
+  opacity: 100;
+}
+
+.circle{
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: auto;
+  text-align: center;
+  line-height: 100px;
+}
+.content{
+  width: 85%;
+  margin: auto;
+}
+
+.in_title{
+  text-align: center;
+}
+
+.helth_circle{
+  background-color: hsl(16, 100%, 66%);
+}
+
+.beauty_circre{
+  background-color: #e0c0c0;
+}
+
+.present_circle{
+  background-color: #D5EAD8;
+}
+
+@media screen and (max-width: 1024px){
+  .child{
+    width: 100%;
+  }
+  
+  .section_1{
+    display: block;
+  }
+}
+
+.section_2{
+  margin: auto;
+  width: 90%;
+  height: 75Vh;
+  position: relative;
+}
+
+
+
+.fruit_presentation{
+  width: 100%;
+  display: none;
+  position: absolute;
+}
+
+
+
+.orange_photo{
+  display: flex;
+}
+
+
+.see{
+  display: flex;
+}
+
+
+
+.photo_presentation{
+  width: 50%;
+}
+
+.img{
+  width: 100%;
+  height: 75vh;
+  object-fit: cover;
+}
+
+.presentation_box{
+  height: 75vh;
+  padding: 0 20px;
+  box-sizing: border-box;
+  width: 50%;
+}
+
+.fruit_name{
+  font-size: 2.6vw;
+  color: white;
+ text-align: center;
+ margin: 20px 0 0 0;
+}
+
+.little_title{
+  color: white;
+  font-size: 1.6vw;
+  margin: 0;
+}
+
+.ul_effect_content{
+  list-style: none;
+  padding: 0;
+}
+
+.li_effect_content{
+  color: white;
+  overflow-wrap: normal;
+  font-size: 1.3vw;
+  padding-bottom: 10px;
+}
+
+.orange_box{
+  background-color: orange;
+}
+
+.grape_box{
+ background-color: #ba55d3;
+}
+
+.strawberry_box{
+  background-color: #dc143c;
+}
+
+.three_circle{
+  width: 50%;
+  height: 50px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center
+}
+
+.select_circle{
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: auto;
+  border: none;
+}
+
+.select_circle:hover{
+  width: 40px;
+  height: 40px;
+  top: -10px;
+  position: relative;
+}
+
+.little_circle{
+  width: 90px;
+}
+
+.orange_circle{
+  background-color: orange;
+}
+
+
+
+.grape_circle{
+  background-color: #ba55d3;
+
+}
+
+.strawberry_circle{
+  background-color: #dc143c;
+}
+
+@media screen and (max-width: 400px) {
+  .photo_presentation{
+    display: none;
+  }
+
+  .presentation_box{
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .orange_box{
+    background-image: url(img/orange.jpg);
+  }
+
+  .grape_box{
+    background-image: url(img/grape.jpg);
+  }
+
+  .strawberry_box{
+    background-image: url(img/strawberry.jpg);
+  }
+
+  .fruit_name{
+    font-size: 8vw;
+    text-shadow: 1px 1px 2px black;
+  }
+
+  .little_title{
+    font-size: 4.9vw;
+    text-shadow: 1px 1px 2px black;
+  }
+
+  .li_effect_content{
+    font-size: 4vw;
+    text-shadow: 1px 1px 2px black;
+  }
+}
+
+.last_section{
+  width: 100%;
+  margin: auto;
+}
+
+#main_form{
+  margin: auto;
+  width: 90%;
+}
+
+.form_little_box{
+  height: 80px;
+  display: flex;
+}
+
+
+.form_left_title{
+  background-color: #d5ead8;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  padding: 10px;
+  width: 30%;
+}
+
+.left_bottom{
+  border-bottom: 1px solid silver;
+}
+
+.right_box{
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-right: 1px solid silver;
+  font-family:"Yu Gothic;"
+}
+
+.right_bottom{
+  border-bottom: 1px solid silver;
+}
+
+.form_input {
+  width: 100%;
+  height: 50%;
+  border: 1px solid silver;
+}
+
+.name_yamada{
+  font-size: 8px;
+}
+
+.form_in{
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 1px solid silver;
+}
+
+.last_text{
+  margin-top: 50px;
+  text-align: center;
+}
+
+.button{
+  text-align: center;
+  margin: 30px auto;
+}
+
+.footer{
+  border-top: 1px solid silver;
+  height: 50px;
+  width: 50%;
+}
+
+.footer_text{
+  width: 100%;
+  text-align: center;
+  line-height: 50px;
+  border-top: 1px solid silver;
+  height: 40px;
+}
