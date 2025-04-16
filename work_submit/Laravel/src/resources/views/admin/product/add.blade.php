@@ -12,9 +12,8 @@
         <br>
         <select class="text_input_w100" name="category_id" required>
         @foreach($categories as $category)
-          
-            <option value="{{$category->id}}"{{ old ('category_id') == $category->id ? 'selected' : '' }} >{{ $category->name }}</option>
-          @endforeach
+          <option value="{{$category->id}}"{{ old ('category_id') == $category->id ? 'selected' : '' }} >{{ $category->name }}</option>
+        @endforeach
         </select>
         @error('category_id')
         <div class="error-msg">{{$message}}</div>

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    //
+    
     public function add(Request $request)
     {
         $user = Auth::user();
