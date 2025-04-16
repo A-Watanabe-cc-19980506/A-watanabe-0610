@@ -2,7 +2,9 @@ const favoritebtn = document.getElementById('favorite-icon');
 const productId = favoritebtn.dataset.productId;
 
 favoritebtn.addEventListener('click',function(){
-    
+    if (favoritebtn.classList.contains('processing')) return; 
+
+    favoritebtn.classList.add('processing');
     fetch('/favorite',{
         method:'POST',
         headers:{
