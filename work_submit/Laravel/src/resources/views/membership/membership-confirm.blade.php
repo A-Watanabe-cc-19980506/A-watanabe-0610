@@ -7,7 +7,7 @@
     <body>
         <p class="title">以下の内容で登録します。お間違いないですか？</p>
             <form method="post" action="{{route('done')}}">
-               @csrf
+                @csrf
                 <div class="content">
                     <div class="input-row">
                         <div class="input-item lastname">

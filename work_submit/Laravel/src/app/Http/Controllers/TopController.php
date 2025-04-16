@@ -11,7 +11,7 @@ use Illuminate\Support\Carbon;
 
 class TopController extends Controller
 {
-    //
+    
     public function top()
     {
         $product = Product::all();
