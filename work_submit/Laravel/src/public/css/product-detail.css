@@ -1,0 +1,90 @@
+li{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+.top-area{
+    width: 100%;
+    height: 50px;
+    display: flex;
+    position: relative;
+    border-bottom: solid 1px lightgray;
+}
+.header-logo{
+    width: 15%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: contain;
+}
+.header-list{
+    display: flex;
+    align-items: center;
+    margin: 0 0 0 auto;
+}
+.list-item{
+    padding: 0 40px;
+    font-size: 13px;
+}
+.container{
+    width: 90%;  
+    height: 100%;
+    margin: 0 auto; 
+    display: flex;
+}
+.img-area{
+    width: 50%;
+    position: relative;
+    background-color: rgb(211, 211, 211);
+}
+.img{
+    position: absolute;
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.detail-area{
+    width: 50%;
+    background-color: white;
+    padding-left: 10px;
+}
+.product-name{
+    font-size: 25px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+#favorite-icon{
+    font-size: 25px;
+    padding-bottom: 40px;
+}
+#favorite-icon.active{
+    color: red;
+}
+span{
+    color: red;
+    font-size: 25px;
+}
+.note{
+    margin-top: 50px;
+}
+
+.buy-btn{
+    width: 100%;
+    height: 5%;
+    margin-top: 3vw;
+    color: white;
+    font-weight: bold;
+    background-color: red;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.buy-btn:hover{
+    background-color: darkred;
+}
