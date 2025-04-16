@@ -21,5 +21,8 @@ favoritebtn.addEventListener('click',function(){
             favoritebtn.classList.remove('active');
         }
     })
+    .finally(() => {
+        favoritebtn.classList.remove('processing');
+    })
     .catch(error => console.error('エラー:',error));
 });

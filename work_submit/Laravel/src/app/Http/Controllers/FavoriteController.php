@@ -20,7 +20,7 @@ class FavoriteController extends Controller
             $favorite->delete();
             return response()->json(['status'=>'removed']);
         }else{
-            Favorite::create([
+            Favorite::firstOrCreate([
                 'user_id'=>$user->id,
                 'product_id'=>$productId
             ]);
