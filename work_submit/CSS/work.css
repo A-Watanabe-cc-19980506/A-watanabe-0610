@@ -19,7 +19,7 @@ th,td{
     font-weight: bold;
 }
 .img-style{
-    border-radius: 55px;
+    border-radius: 10%;
 }
 .no-dot{
     list-style: none;
@@ -33,6 +33,7 @@ th,td{
     height: 500px;
     background-color: grey;
     position: relative;
+    margin: auto;
 }
 .text{
     position: absolute;
