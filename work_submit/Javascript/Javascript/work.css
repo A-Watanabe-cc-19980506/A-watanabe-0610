@@ -20,11 +20,14 @@ body{
   font-size: 1.1vw;
 }
 
+
+
 @media screen and (max-width: 400px){
 #top_section{
   display: none;
 }
 }
+
 
 .logo_div{
   height: 100%;
@@ -54,6 +57,138 @@ body{
   font-size: 1.1vw;
 }
 
+
+
+/* チェックボックスを非表示にする */
+.drawer_hidden {
+  display: none;
+}
+
+/* ハンバーガーアイコンの設置スペース */
+.drawer_open {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  z-index: 100;/* 重なり順を一番上にする */
+  cursor: pointer;
+  margin: 8px 0px 0px 12px;
+}
+
+/* ハンバーガーメニューのアイコン */
+.drawer_open span,
+.drawer_open span:before,
+.drawer_open span:after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 25px;
+  border-radius: 3px;
+  background: #555;
+  position: absolute;
+  cursor: pointer;
+}
+
+/* 三本線の一番上の棒の位置調整 */
+.drawer_open span:before {
+  bottom: 8px;
+}
+
+/* 三本線の一番下の棒の位置調整 */
+.drawer_open span:after {
+  top: 8px;
+}
+
+/* アイコンがクリックされたら真ん中の線を透明にする */
+#drawer_input:checked ~ .drawer_open span {
+  background: rgba(255, 255, 255, 0);
+}
+
+/* アイコンがクリックされたらアイコンが×印になように上下の線を回転 */
+#drawer_input:checked ~ .drawer_open span::before {
+  bottom: 0;
+  transform: rotate(45deg);
+}
+
+#drawer_input:checked ~ .drawer_open span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+  
+/* メニューのデザイン*/
+.nav_content {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  bottom: 100%;
+  left: 0%; /* メニューを画面の外に飛ばす */
+  z-index: 99;
+  background: rgb(110, 110, 110);
+  transition: .5s;
+  text-align: center;
+  padding-top: 20px;
+}
+
+/* メニュー黒ポチを消す */
+.nav_list {
+  list-style: none;
+}
+
+.nav_item a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.hamburger_menu{
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 10%;
+  background-color: #fff;
+  display: flex;
+  display: none;
+}
+
+.menu_3{
+  display: flex;
+  list-style: none;
+  align-items: center;
+}
+
+.menu{
+  padding: 0 15px;
+  
+}
+
+.menu_link_3{
+  text-decoration: none;
+  color: black;
+  font-size: 3vw;
+}
+
+.clear_brack{
+  background-color: black;
+  z-index: 300;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  position: fixed;
+  display: none;
+}
+
+.clear_brack_after{
+  display: block;
+}
+
+@media screen and (min-width: 400px){
+  .nav{
+    display: none;
+  }
+  }
+
+
+
 #main{
   display: block;
 }
@@ -79,14 +214,15 @@ body{
 
 
 .photo_in_name{
-  font-size: 6vw;
+  font-size: 5.5vw;
   color: white;
   font-weight: bold;
+  opacity: 0;
 }
 
 .photo_in_name_after{
   opacity: 1;
-  transition: 3s;
+  transition: opacity 3s;
 }
 
 .title{
@@ -117,8 +253,11 @@ body{
 
 .contents{
   opacity: 0;
-  visibility: hidden;
   transition: opacity 3s;
+}
+
+.show{
+  opacity: 100;
 }
 
 .circle{
@@ -128,7 +267,14 @@ body{
   margin: auto;
   text-align: center;
   line-height: 100px;
+  opacity: 0;
 }
+
+.circle_after{
+  opacity: 1;
+  transition: opacity 3s;
+}
+
 .content{
   width: 85%;
   margin: auto;
@@ -173,6 +319,12 @@ body{
   width: 100%;
   display: none;
   position: absolute;
+}
+
+
+
+.orange_photo{
+  display: flex;
 }
 
 
