@@ -12,26 +12,26 @@
                     <div class="input-row">
                         <div class="input-item lastname">
                             <p class="sub-title">セイ</p>
-                            <input type="text" class="input-name" name="last_name_kana" value="{{$validated['last_name_kana']??''}}" readonly>
+                            <p class="input-name">{{$validated['last_name_kana']??''}}</p>
                         </div>
                         <div class="input-item">
                             <p class="sub-title">メイ</p>
-                            <input type="text" class="input-name" name="first_name_kana" value="{{$validated['first_name_kana']??''}}" readonly>
+                            <p class="input-name"> {{$validated['first_name_kana']??''}}</p>
                         </div>
                     </div>
                     <div class="input-row kanji">
                         <div class="input-item lastname">
                             <p class="sub-title">姓</p>
-                            <input type="text" class="input-name" name="last_name_kanji" value="{{ $validated['last_name_kanji']??''}}" readonly>
+                            <p class="input-name"> {{ $validated['last_name_kanji']??''}}</p>
                         </div>
                         <div class="input-item">
                             <p class="sub-title">名</p>
-                            <input type="text" class="input-name" name="first_name_kanji" value="{{$validated['first_name_kanji']??''}}" readonly>
+                            <p class="input-name">{{$validated['first_name_kanji']??''}}</p>
                         </div>
                     </div>
                     <div class="txt-row">
                         <p class="sub-title">メールアドレス</p>
-                        <input type="text" class="input-txt" name="email" value="{{$validated['email']??''}}" readonly>
+                        <p class="input-name">{{$validated['email']??''}}</p>
                     </div>
                     <button class="submit-btn" type="submit" value="done" name="done">登録</button>
                     <button class="back-btn" type="submit" value="back" name="back">戻る</button>
