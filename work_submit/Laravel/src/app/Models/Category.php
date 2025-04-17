@@ -10,7 +10,10 @@ class Category extends Model
     use HasFactory;
 
     protected $fillable = [
+        'id',
         'category',
+        'name',
+        'category_img_path',
     ];
 
     public function product(){

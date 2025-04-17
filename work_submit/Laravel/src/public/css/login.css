@@ -1,0 +1,87 @@
+.content{
+    margin: auto;
+    width: 50%;
+    padding-top: 50px;
+}
+.title{
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.sub-title{
+    font-weight: bold;
+    margin-bottom: 0;
+}
+/*姓名*/
+.input-row{
+    display: flex;
+    width: 100%;
+    height: 7%;
+    margin-bottom: 40px;
+}
+.lastname{
+    padding-right: 5%;
+}
+.input-item{
+    width: 50%;
+    height: 95%;
+}
+.input-name{
+    border: solid 1px rgb(194, 192, 192);
+    width: 100%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+}
+.kanji{
+    margin-bottom: 50px;
+}
+/*メールとパスワード*/
+.txt-row{
+    width: 100%;
+    height: 7%;
+    margin-bottom: 50px;
+}
+.input-txt{
+    width: 100%;
+    height: 80%;
+    border: solid 1px rgb(194, 192, 192);
+    display: flex;
+    align-items: center;
+}
+/*ボタン*/
+.submit-btn{
+    width: 100%;
+    height: 7%;
+    margin-top: 1.5vw;
+    color: white;
+    font-weight: bold;
+    background-color: red;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.back-btn{
+    width: 100%;
+    height: 7%;
+    margin-top: 1.5vw;
+    color: white;
+    font-weight: bold;
+    background-color: rgb(10, 127, 245);
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.submit-btn a,.back-btn a{
+    color: white;
+}
+.membership{
+    margin-top: 1.5vw;
+    text-align: right   ;
+}
+.error-ms{
+    color: red;
+}

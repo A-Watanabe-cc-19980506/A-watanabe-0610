@@ -12,6 +12,7 @@ class Product extends Model
     use HasFactory;
     use SoftDeletes;
 
+    protected $table = 'products';
     protected $fillable = [
         'name',
         'price',
@@ -25,16 +26,32 @@ class Product extends Model
         'taxed_price'
     ];
 
+    
+    public function findAllProduct()
+    {
+        return Product::all();
+    }
+    public function InsertProduct($request)
+    {
+        return $this->create([
+            'product_name' => $request->product_name,
+        ]);
+    }
+    
     public function category(){
         return $this->belongsTo('App\Models\Category');
     }
 
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+    public function getCategoryAttribute()
+    {
+        return Category::find($this->category_id)->name;
     }
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
+    }
+    public function favorite() {
+        return $this->belongsTo(Favorite::class);
     }
     
 }
