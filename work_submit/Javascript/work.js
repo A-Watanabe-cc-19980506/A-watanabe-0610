@@ -61,10 +61,14 @@ function explainAppear() {
             contentText.classList.add("content_text_after");
         }
     });
-
-    explainAppear();
-    window.addEventListener("scroll", explainAppear);
 }
+
+document.addEventListener("DOMContentLoaded",function () {
+    explainAppear();
+ })
+
+window.addEventListener("scroll",explainAppear);
+
 
 const elements = document.querySelectorAll(".title_bg");
 
@@ -72,7 +76,6 @@ for (let i = 0; i < elements.length; i++) {
     elements[i].classList.add("test");
 }
 
-document.addEventListener("DOMContentLoaded", function () {
     const texts = document.querySelectorAll(".content_text");
 
     function fadeInOnScroll() {
@@ -85,9 +88,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+ 
+document.addEventListener("DOMContentLoaded",function () {
     fadeInOnScroll();
-    window.addEventListener("scroll", fadeInOnScroll);
-});
+ })
+
+window.addEventListener("scroll",fadeInOnScroll);
+
 
 document.addEventListener("DOMContentLoaded", function () {
     const navInput = document.getElementById("nav-input");
