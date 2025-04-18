@@ -1,0 +1,127 @@
+.main_box{
+    width: 100%;
+    background-color: lightgray;
+}
+#main_table{
+    border-collapse: collapse;
+}
+.table_th{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;
+}
+.table_td{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    text-align: center;
+}
+.table_td_bottom{
+    border-bottom: solid 1px grey;
+}
+.table_td_right{
+    border-right: solid 1px gray;
+}
+.altled{
+    color: red;
+    font-weight: bold;
+}
+.img{
+    margin: auto;
+    text-align: center;
+}
+.img2{
+    border-radius: 10%;
+    margin: auto;
+}
+.ulcolor{
+    list-style: none;
+    padding-left: 0;
+}
+.licolor:hover{
+     color: red;
+}
+.main_box2{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;   
+}
+.left_up1{
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+.left_up2{
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 62px;
+    top: 10px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.right_up1{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: 10px;
+    border-radius: 50%;
+    background-color: lightgrey;
+}
+.right_up2{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: 26px;
+    top: 120px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.left_down1{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: 150px;
+    left: 45px;
+    background-color: lightgrey;
+    transform: rotate(45deg);
+}
+.left_down2{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: 30px;
+    left: 30px;
+    background-color: lightgray;
+    border-radius: 50%;
+}
+.right_down1{
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    bottom: 50px;
+    right: 30px;
+    background-color: lightgrey;
+    border-radius: 50%;
+}
+.right_down2{
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    bottom: 50px;
+    right: 120px;
+    background-color: lightgrey;
+    transform: rotate(45deg);
+}
+.text_top{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+.text{
+    color: white;
+    text-shadow: 2px 2px black;
+}
