@@ -49,17 +49,17 @@
 }
 .left_up1{
     position: absolute;
-    width: 50px;
-    height: 50px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     background-color: lightgray;
 }
 .left_up2{
     position: absolute;
-    width: 50px;
-    height: 50px;
-    left: 62px;
-    top: 10px;
+    width: 71.4px;
+    height: 71.4px;
+    left: 114.3px;
+    top: 14.3px;
     transform: rotate(45deg);
     background-color: lightgray;
 }
@@ -67,25 +67,25 @@
     position: absolute;
     width: 100px;
     height: 100px;
-    right: 10px;
+    right: 0px;
     border-radius: 50%;
     background-color: lightgrey;
 }
 .right_up2{
     position: absolute;
-    width: 100px;
-    height: 100px;
-    right: 26px;
-    top: 120px;
+    width: 71.4px;
+    height: 71.4px;
+    right: 14.3px;
+    top: 114.3px;
     transform: rotate(45deg);
     background-color: lightgray;
 }
 .left_down1{
     position: absolute;
-    width: 100px;
-    height: 100px;
-    bottom: 150px;
-    left: 45px;
+    width: 71.4px;
+    height: 71.4px;
+    bottom: 114.3px;
+    left: 14.3px;
     background-color: lightgrey;
     transform: rotate(45deg);
 }
@@ -93,26 +93,26 @@
     position: absolute;
     width: 100px;
     height: 100px;
-    bottom: 30px;
-    left: 30px;
+    bottom: 0px;
+    left: 0px;
     background-color: lightgray;
     border-radius: 50%;
 }
 .right_down1{
     position: absolute;
-    width: 50px;
-    height: 50px;
-    bottom: 50px;
-    right: 30px;
+    width: 100px;
+    height: 100px;
+    bottom: 0px;
+    right: 0px;
     background-color: lightgrey;
     border-radius: 50%;
 }
 .right_down2{
     position: absolute;
-    width: 70px;
-    height: 70px;
-    bottom: 50px;
-    right: 120px;
+    width: 71.4px;
+    height: 71.4px;
+    bottom: 14.3px;
+    right: 114.3px;
     background-color: lightgrey;
     transform: rotate(45deg);
 }
