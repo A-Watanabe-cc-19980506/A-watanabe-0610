@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,3 +21,17 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+Route::get('/', function(){
+  return view('admin/login');
+});
+
+Route::get('/regist', function(){
+  return view('admin/regist');
+});
+
+Route::post('/confirm', 'PostController@post');
+Route::post('/complete', 'PostController@create');
+
+Route::post('/user', 'UsersController@login');
+?>
