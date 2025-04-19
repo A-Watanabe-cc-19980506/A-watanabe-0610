@@ -6,6 +6,12 @@ html {
     position: fixed;
 }
 
+@media screen and (max-width: 400px) {
+    #nav_drawer {
+        z-index: 10002;
+    }
+}
+
 #nav_open {
     display: inline-block;
     width: 30px;
@@ -85,6 +91,12 @@ html {
     background-color: aliceblue;
 }
 
+@media screen and (max-width: 400px) {
+    #nav_background {
+        display: none;
+    }
+}
+
 #main_form {
     margin: auto;
     width: 90%;
@@ -129,7 +141,11 @@ html {
     font-size: 1.1vw;
     color: black;
 }
-
+@media screen and (max-width: 400px) {
+    .tab_t{
+        font-size: 3vw;
+    }
+}
 .img_background {
     filter: opacity(80%);
     width: 100%;
@@ -140,7 +156,7 @@ html {
     position: relative;
 }
 
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 400px) {
     .img_background {
         background-size: 100%;
     }
@@ -159,7 +175,11 @@ html {
     font-weight: bold;
     font-family: Serif;
 }
-
+@media screen and (max-width: 400px){
+    .fadeIn_text{
+        font-size: 5.5vw;
+    }
+}
 .sub_title {
     height: 1px;
     padding-top: 40px;
@@ -273,6 +293,12 @@ html {
     width: 50%;
 }
 
+@media screen and (max-width: 400px) {
+    .photo_div {
+        display: none;
+    }
+}
+
 .photo {
     width: 100%;
     height: 75vh;
@@ -283,12 +309,30 @@ html {
     background-color: orange;
 }
 
+@media screen and (max-width: 400px) {
+    .slider_content_1 {
+        background-image: url(./img/orange.jpg);
+    }
+}
+
 .slider_content_2 {
     background-color: #ba55d3;
 }
 
+@media screen and (max-width: 400px) {
+    .slider_content_2 {
+        background-image: url(./img/grape.jpg);
+    }
+}
+
 .slider_content_3 {
     background-color: #dc143c;
+}
+
+@media screen and (max-width: 400px) {
+    .slider_content_3 {
+        background-image: url(./img/strawberry.jpg);
+    }
 }
 
 .slider_content {
@@ -296,6 +340,14 @@ html {
     height: 75vh;
     padding: 0 20px;
     box-sizing: border-box;
+}
+
+@media screen and (max-width: 400px) {
+    .slider_content {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
 }
 
 .content_title {
@@ -306,6 +358,13 @@ html {
     margin: 20px 0 0 0;
 }
 
+@media screen and (max-width: 400px) {
+    .content_title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
+
 .content_Subtitle {
     color: white;
     font-family: serif;
@@ -313,9 +372,23 @@ html {
     margin: 0;
 }
 
+@media screen and (max-width: 400px) {
+    .content_Subtitle {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
+
 .content_ul {
     list-style: none;
     padding: 0;
+}
+
+@media screen and (max-width: 400px) {
+    .content_ul {
+        list-style: none;
+        padding: 0;
+    }
 }
 
 .slider_text {
@@ -324,6 +397,14 @@ html {
     overflow-wrap: normal;
     font-size: 1.3vw;
     padding-bottom: 10px;
+}
+
+@media screen and (max-width: 400px) {
+    .slider_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
 }
 
 .select_area {
