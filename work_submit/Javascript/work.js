@@ -8,7 +8,7 @@ let input_check = document.getElementById('nav_input')
 const anker = document.getElementsByClassName('tab_t')
 //フェードインテキストにCSSを付与
 fadein_t.classList.add('fadeIn_text')
-
+//初期値
 function Initial() {
     //初期状態で要素を透明にする
     fadein_t.style.opacity = "0";
