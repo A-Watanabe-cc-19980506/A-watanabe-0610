@@ -9,7 +9,7 @@ const anker = document.getElementsByClassName('tab_t')
 //フェードインテキストにCSSを付与
 fadein_t.classList.add('fadeIn_text')
 //初期値
-function Initial() {
+function initial() {
     //初期状態で要素を透明にする
     fadein_t.style.opacity = "0";
     //フェードインのアニメーションを設定
@@ -43,7 +43,7 @@ function Initial() {
     }
 }
 
-Initial();
+initial();
 //ページが読み込まれたらアニメーション開始
 window.addEventListener("load", function () {
     fadein_t.style.opacity = "1";
