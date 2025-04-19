@@ -4,11 +4,16 @@ const logo = document.getElementsByClassName('logo_bg')
 const fadein_t = document.getElementById('fadeIn_text')
 const button = document.getElementsByClassName('button')
 const slide = document.getElementsByClassName('slide')
+let input_check = document.getElementById('nav_input')
+const anker = document.getElementsByClassName('tab_t')
 //フェードインテキストにCSSを付与
 fadein_t.classList.add('fadeIn_text')
-//初期状態で要素を透明にする
-fadein_t.style.opacity = "0";
-function test() {
+
+function Initial() {
+    //初期状態で要素を透明にする
+    fadein_t.style.opacity = "0";
+    //フェードインのアニメーションを設定
+    fadein_t.style.transition = "opacity 1s ease-in-out"
     for (var i = 0; i < content.length; i++) {
         content[i].style.opacity = "0";
         if (i == 0) {
@@ -37,9 +42,8 @@ function test() {
         }
     }
 }
-//フェードインのアニメーションを設定
-fadein_t.style.transition = "opacity 1s ease-in-out"
-test();
+
+Initial();
 //ページが読み込まれたらアニメーション開始
 window.addEventListener("load", function () {
     fadein_t.style.opacity = "1";
@@ -67,5 +71,9 @@ button[2].addEventListener('click', function () {
     slide[1].classList.add('slider_div_hide')
     slide[0].classList.add('slider_div_hide')
 });
-
-
+//リンクへ遷移するとハンバーガーメニューを閉じる
+for (var i = 0; i < anker.length; i++) {
+    anker[i].addEventListener('click', function () {
+        input_check.checked = false;
+    });
+}

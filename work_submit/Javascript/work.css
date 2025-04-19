@@ -141,11 +141,13 @@ html {
     font-size: 1.1vw;
     color: black;
 }
+
 @media screen and (max-width: 400px) {
-    .tab_t{
+    .tab_t {
         font-size: 3vw;
     }
 }
+
 .img_background {
     filter: opacity(80%);
     width: 100%;
@@ -175,11 +177,13 @@ html {
     font-weight: bold;
     font-family: Serif;
 }
-@media screen and (max-width: 400px){
-    .fadeIn_text{
+
+@media screen and (max-width: 400px) {
+    .fadeIn_text {
         font-size: 5.5vw;
     }
 }
+
 .sub_title {
     height: 1px;
     padding-top: 40px;
