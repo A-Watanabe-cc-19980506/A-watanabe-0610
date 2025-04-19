@@ -222,13 +222,20 @@ $_SESSION['csrf_token'] = $csrf_token;
                         <tr>
                             <th>お問い合わせ内容</th>
                             <td>
-                                <textarea id="message" name="message" maxlength="1000" required></textarea>
+                                <textarea class="message" name="message" maxlength="1000" required></textarea>
                                 <div class="error_message"><?php echo isset($flash['message']) ? $flash['message'] : null ?></div>
                             </td>
                         </tr>
+                        <tr>
+                            <th>ご要望</th>
+                            <td>
+                                <textarea class="message" name="request" maxlength="1000"></textarea>
+                            </td>
                 </table>
-                <div>
+                <div class="center"><input type="checkbox" name='agreement' value='1'/>お問い合わせ内容を公開する</div>
+                <div id="submit">
                     <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>" />
+
                     <p id="submit_guide">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                     <div class="submit_button">
                         <button type="submit">送信</button>

@@ -14,11 +14,11 @@
         $_SESSION['flash']['message'] = 'この項目は必須です。';
     }
     if(!$_POST){
-      header('Location: /php/work.php');
+      header('Location: /HP/work.php');
       exit();
     }
     if(empty($_POST['name']) || empty($_POST['age']) || empty($_POST['sex']) || empty($_POST['message'])){
-      header('Location: /php/work.php#form');
+      header('Location: /HP/work.php#form');
     }
 ?>
 
@@ -45,7 +45,20 @@
                     <th>お問い合わせ内容</th>
                     <td style="font-family: Meiryo;"><?php echo $_POST['message']?></td>
                 </tr>
+                <tr>
+                    <th>ご要望</th>
+                    <td style="font-family: Meiriyo;"><?php echo $_POST['request']?></td>
+                </tr>
             </table>
+            <div>
+                <?php 
+                if (isset($_POST['agreement'])){
+                    echo '<div class="judge"  id="judge_ok">問い合わせを公開する</div>';
+                }else{
+                    echo '<div class="judge">問い合わせを公開しない</div>';
+                }
+                ?>
+             </div>
             <div id="last_check">上記の内容でお間違いなければ、送信ボタンを押してください。</div>
             <form action="complete.php" method="POST">
                 <input type="hidden" name="name" value="<?php echo $_POST['name']; ?>">
