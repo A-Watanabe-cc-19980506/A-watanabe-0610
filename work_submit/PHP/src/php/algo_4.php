@@ -6,7 +6,8 @@
 */
 $fib = [0,1];
 for($i = 2; $i < 100; $i++) {
-    $fib[$i] = $fib[$i-1] + $fib[$i-2];
+    $fib[$i] = $fib[$i - 1] + $fib[$i - 2];
 }
 $sum = array_sum($fib);
-echo "フィボナッチ数列の最初の100個の合計は、".number_format($sum,0,'','')."です。";
+printf("%.13E", $sum);
+?>
