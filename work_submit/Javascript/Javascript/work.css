@@ -21,14 +21,6 @@ body{
 }
 
 
-
-@media screen and (max-width: 400px){
-#top_section{
-  display: none;
-}
-}
-
-
 .logo_div{
   height: 100%;
   display: flex;
@@ -43,7 +35,7 @@ body{
 }
 
 .section{
-  margin: 10px 20px 0 0;
+  margin: 12px 20px 0 0;
 }
 
 .section_name{
@@ -64,96 +56,83 @@ body{
   display: none;
 }
 
+#nav{
+position: fixed;
+z-index: 100;
+}
+
 /* ハンバーガーアイコンの設置スペース */
 .drawer_open {
-  display: flex;
-  justify-content: center;
+  display: inline-block;
+  width: 30px;
+  height: 22px;
+  vertical-align: middle;
   position: absolute;
-  z-index: 100;/* 重なり順を一番上にする */
-  cursor: pointer;
-  margin: 8px 0px 0px 12px;
 }
 
 /* ハンバーガーメニューのアイコン */
 .drawer_open span,
 .drawer_open span:before,
 .drawer_open span:after {
+  position: absolute;
   content: '';
   display: block;
   height: 3px;
   width: 25px;
   border-radius: 3px;
   background: #555;
-  position: absolute;
   cursor: pointer;
+
 }
 
 /* 三本線の一番上の棒の位置調整 */
 .drawer_open span:before {
-  bottom: 8px;
+  bottom: -8px;
 }
 
 /* 三本線の一番下の棒の位置調整 */
 .drawer_open span:after {
-  top: 8px;
-}
-
-/* アイコンがクリックされたら真ん中の線を透明にする */
-#drawer_input:checked ~ .drawer_open span {
-  background: rgba(255, 255, 255, 0);
-}
-
-/* アイコンがクリックされたらアイコンが×印になように上下の線を回転 */
-#drawer_input:checked ~ .drawer_open span::before {
-  bottom: 0;
-  transform: rotate(45deg);
-}
-
-#drawer_input:checked ~ .drawer_open span::after {
-  top: 0;
-  transform: rotate(-45deg);
-}
+  bottom: -16px;
   
-/* メニューのデザイン*/
-.nav_content {
-  width: 100%;
-  height: 100%;
-  position: fixed;
-  bottom: 100%;
-  left: 0%; /* メニューを画面の外に飛ばす */
-  z-index: 99;
-  background: rgb(110, 110, 110);
-  transition: .5s;
-  text-align: center;
-  padding-top: 20px;
 }
 
+.
+  
 /* メニュー黒ポチを消す */
 .nav_list {
   list-style: none;
 }
 
-.nav_item a {
-  color: #fff;
-  text-decoration: none;
+.drawer_close{
+  display: none;
+  position: fixed;
+  z-index: 200;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  opacity: 0;
+  transition: 3s ease-in-out;
 }
 
 .hamburger_menu{
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
+  z-index: 10000;
   width: 100%;
   height: 10%;
   background-color: #fff;
   display: flex;
-  display: none;
+  justify-content: center;
 }
 
 .menu_3{
   display: flex;
   list-style: none;
   align-items: center;
+  padding: 0;
 }
 
 .menu{
@@ -167,25 +146,14 @@ body{
   font-size: 3vw;
 }
 
-.clear_brack{
-  background-color: black;
-  z-index: 300;
-  width: 100%;
-  height: 100%;
-  opacity: 0.5;
-  position: fixed;
-  display: none;
-}
-
-.clear_brack_after{
+#drawer_input:checked ~ .drawer_close {
   display: block;
+  opacity: 0.5;
+}
+#drawer_input ~ .hamburger_menu{
+
 }
 
-@media screen and (min-width: 400px){
-  .nav{
-    display: none;
-  }
-  }
 
 
 
@@ -194,13 +162,13 @@ body{
 }
 
 .fruits_photo{
-  background-size: 100%;
   filter: opacity(80%);
   width: 100%;
   height: 38vw;
   background-image: url(main.jpg);
   background-position: center;
   background-repeat: no-repeat;
+  position: relative;
   margin: auto;
 }
 
@@ -214,7 +182,7 @@ body{
 
 
 .photo_in_name{
-  font-size: 5.5vw;
+  font-size: 6vw;
   color: white;
   font-weight: bold;
   opacity: 0;
@@ -226,7 +194,7 @@ body{
 }
 
 .title{
-  text-align: center
+  text-align: center;
   
 }
 
@@ -237,11 +205,6 @@ body{
   justify-content: space-between;
 }
 
-@media screen and (max-width: 1024px){
-  .section_1{
-    display: block;
-  } 
-}
 
 
 .child{
@@ -249,6 +212,11 @@ body{
   border: solid 3px silver;
   margin-top: 50px;
   width: 33%;
+}
+
+.center-child{
+  margin-right: 50px;
+  margin-left: 50px;
 }
 
 .contents{
@@ -296,15 +264,6 @@ body{
   background-color: #D5EAD8;
 }
 
-@media screen and (max-width: 1024px){
-  .child{
-    width: 100%;
-  }
-  
-  .section_1{
-    display: block;
-  }
-}
 
 .section_2{
   margin: auto;
@@ -430,44 +389,6 @@ body{
   background-color: #dc143c;
 }
 
-@media screen and (max-width: 400px) {
-  .photo_presentation{
-    display: none;
-  }
-
-  .presentation_box{
-    width: 100%;
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
-
-  .orange_box{
-    background-image: url(img/orange.jpg);
-  }
-
-  .grape_box{
-    background-image: url(img/grape.jpg);
-  }
-
-  .strawberry_box{
-    background-image: url(img/strawberry.jpg);
-  }
-
-  .fruit_name{
-    font-size: 8vw;
-    text-shadow: 1px 1px 2px black;
-  }
-
-  .little_title{
-    font-size: 4.9vw;
-    text-shadow: 1px 1px 2px black;
-  }
-
-  .li_effect_content{
-    font-size: 4vw;
-    text-shadow: 1px 1px 2px black;
-  }
-}
 
 .last_section{
   width: 100%;
@@ -550,3 +471,84 @@ body{
   border-top: 1px solid silver;
   height: 40px;
 }
+
+
+
+  @media screen and (max-width: 1024px){
+    .section_1{
+      display: block;
+    } 
+    .fruits_photo{
+      background-size: 100%;
+    } 
+  
+  .child{
+    width: 100%;
+  }
+  
+  .section_1{
+    display: block;
+  }
+
+  .center-child{
+    margin-right: 0px;
+    margin-left: 0px;
+    }
+  }
+
+  @media screen and (max-width: 400px) {
+    .photo_presentation{
+      display: none;
+    }
+  
+    .photo_in_name{
+      font-size: 5.5vw;
+    }
+    #top_section{
+      display: none;
+    }
+
+    .presentation_box{
+      width: 100%;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  
+    .orange_box{
+      background-image: url(img/orange.jpg);
+    }
+  
+    .grape_box{
+      background-image: url(img/grape.jpg);
+    }
+  
+    .strawberry_box{
+      background-image: url(img/strawberry.jpg);
+    }
+  
+    .fruit_name{
+      font-size: 8vw;
+      text-shadow: 1px 1px 2px black;
+    }
+  
+    .little_title{
+      font-size: 4.9vw;
+      text-shadow: 1px 1px 2px black;
+    }
+  
+    .li_effect_content{
+      font-size: 4vw;
+      text-shadow: 1px 1px 2px black;
+    }
+  }
+  
+  
+@media screen and (min-width: 400px){
+  #nav{
+    display: none;
+  }
+  }
+
+  @media screen and (max-width: 1024px){
+    
+  }

@@ -29,23 +29,17 @@ function toggleDisplay_orange() {
 }
 
 
-
-  window.addEventListener('onload', function(){
+/*画面を開けたときに表示される*/ 
     const circle_opacity = document.querySelectorAll('.circle');
     for(let i = 0; i < circle_opacity.length; i++){
       circle_opacity.item(i).classList.add('circle_after');
-      }
-    })
-
-    window.addEventListener('onload',function(){
-      const photo_name_opacity = document.querySelectorAll('.photo_in_name');
+    }
+    const photo_name_opacity = document.querySelectorAll('.photo_in_name');
       for(let i = 0; i < photo_name_opacity.length; i++){
         photo_name_opacity.item(i).classList.add('photo_in_name_after');
         }
-      })
-
-
-
+  
+/*スクロールしたときに文字が浮かび上がる*/
 window.addEventListener('scroll', function(){
   const explanation = document.querySelectorAll('.contents');
   for(let i = 0; i < explanation.length; i++){
@@ -54,19 +48,7 @@ window.addEventListener('scroll', function(){
   }
 )
 
-const hamburger_button = document.querySelectorAll(".nav");
-hamburger_button.item(0).addEventListener('click',toggleDisplay_clear_brack);
-function toggleDisplay_clear_brack() {
-  const back_brack = document.querySelectorAll(".clear_brack")
-  for(let i = 0;i < back_brack.length;i++){
-  back_brack.item(i).classList.add('clear_brack_after')
-  }}
+const hamburger_button = addEventListener('.nav');
+(function(click,.nav)
 
-  const before_button = document.querySelectorAll(".clear_brack");
-  before_button.item(0).addEventListener('click',toggleDisplay_before_button);
-function toggleDisplay_before_button() {
-  const back_brack2 = document.querySelectorAll(".clear_brack")
-  for(let i = 0;i < back_brack2.length;i++){
-  back_brack2.item(i).classList.remove('clear_brack')
-  }
-}
+)
