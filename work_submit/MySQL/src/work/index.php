@@ -16,14 +16,16 @@ if (isset($name) && $name == '') {
     $nameBlank = 'お名前は必ず入力してください。';
 }
 if (isset($age) && $age == '') {
-    $ageBlank ='ご年齢は必ず入力してください。';
+    $ageBlank = 'ご年齢は必ず入力してください。';
 }
 if (isset($gender) && $gender == '') {
-    $genderBlank ='性別は必ず入力してください。';
+    $genderBlank = '性別は必ず入力してください。';
 }
 if (isset($content) && $content == '') {
     $contentBlank = 'お問い合わせ内容は必ず入力してください。';
 }
+
+
 
 ?>
 
@@ -46,6 +48,7 @@ if (isset($content) && $content == '') {
                 <li class="global_link"><a href="#lwf_link" class="global_anchor">果物のある生活</a></li>
                 <li class="global_link"><a href="#introduction_link" class="global_anchor">果物紹介</a></li>
                 <li class="global_link"><a href="#inquiry_link" class="global_anchor">お問い合わせ</a></li>
+                <li class="global_link"><a href="question_list.php" class="question_item">お問い合わせ一覧</a></li>
             </ul>
         </nav>
     </header>
@@ -299,14 +302,15 @@ if (isset($content) && $content == '') {
                                 <p class="error_msg"><?php echo $requestWord; ?></p>
                             </div>
                         </div>
+
                         <!-- 問い合わせ公開 -->
                         <div class="public">
-                            <input type="hidden" name="display_flag" value="0">
+                            <input id='confirm' type="hidden" name="display_flag" value="0">
                             <div class="public_item">
-                                <input class="public_request" type="checkbox" name="display_flag" value="1">
+                                <input id="check" class="public_request" type="checkbox" name="display_flag" value="1">
                                 <p class="public_text">問い合わせ内容を公開する</p>
                             </div>
-                        </div> 
+                        </div>
                     </div>
                     <!-- 送信ボタン -->
                     <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>

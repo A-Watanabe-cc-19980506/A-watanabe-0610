@@ -468,7 +468,7 @@ h1 {
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
-    box-sizing: border-box;
+    /* box-sizing: border-box; */
 }
 
 /* 名前 */
@@ -759,4 +759,24 @@ footer {
 .public_text {
     font-family: serif;
     display: inline;
+}
+.disclosure_item{
+    font-family: serif;
+    text-align: center;
+}
+.changeColor{
+    color:red;
+}
+.question_item{
+    font-size: 1.1vw;
+    text-decoration: none;
+    font-family: serif;
+    color: black;   
+}
+
+.small_form_content{
+    border-right: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

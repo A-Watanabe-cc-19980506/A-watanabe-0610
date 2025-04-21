@@ -8,7 +8,9 @@ $_SESSION['name'] = $_POST['name'];
 $_SESSION['age'] = $_POST['age'];
 $_SESSION['gender'] = $_POST['gender'];
 $_SESSION['content'] = $_POST['content'];
+$_SESSION['display_flag'] = $_POST['display_flag'];
 $_SESSION['request'] = $_POST['request'];
+
 
 // 不正な入力を防ぐために、抽出したいVALUE値を配列に格納
 $selection = ["20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "70歳以上"];
@@ -44,12 +46,22 @@ if (1000 < mb_strlen($_POST['request'], 'UTF-8')) {
 }
 
 // 取得したい値を配列で格納
-$result = ['post', 'empty', 'text', 'nameCount', 'contentCount','requestCount'];
+$result = ['post', 'empty', 'text', 'nameCount', 'contentCount', 'requestCount'];
 
 if (in_array($validation, $result)) {
     header('Location: index.php#inquiry_link');
     exit();
 }
+
+// 公開の可否
+$confirm = [];
+
+if ($_POST['display_flag'] == 0) {
+    $confirm = '問い合わせ内容を公開しない';
+} else {
+    $confirm = '問い合わせ内容を公開する';
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -107,8 +119,8 @@ if (in_array($validation, $result)) {
                         <p class="long_text"><?php echo $_POST['content'] ?></p>
                     </div>
                 </div>
-                <!-- お問い合わせ内容 -->
-                <div class="form_low">
+                <!-- ご要望 -->
+                <div class="form_low" style="border-bottom:1px solid silver;">
                     <div class="form_item">
                         <strong class="form_item_text">ご要望</strong>
                     </div>
@@ -117,6 +129,8 @@ if (in_array($validation, $result)) {
                         <p class="long_text"><?php echo $_POST['request'] ?></p>
                     </div>
                 </div>
+                <!-- 公開 -->
+                <p id="disclosure" class="disclosure_item"><?php echo $confirm; ?></p>
             </div>
             <!-- 送信ボタン -->
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
@@ -126,10 +140,7 @@ if (in_array($validation, $result)) {
             </div>
         </form>
     </div>
+    <!-- JSスクリプト -->
+    <script src="MySQL_confirm.js"></script>
 </body>
-
 </html>
-<!-- セッション関数の終了 -->
-<?php
-session_unset();
-?>
