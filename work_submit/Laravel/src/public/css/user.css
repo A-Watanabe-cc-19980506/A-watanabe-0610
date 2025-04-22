@@ -1,38 +1,70 @@
-.login{
-    padding-top: 50px;
+.header{
+    width: 100%;
+    height: 6rem;
+    max-height: 200px;
+    border-bottom: solid 1px lightgray;    
+}
+.header_list{
+    width: 100%;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.top_left{
+    display: inline-flex;
+    height: 100%;
+    width: 15%;
+    align-items: center;
+}
+.top_center{
+    display: inline-flex;
+    height: 100%;
     width: 50%;
-    margin: auto;
-    position: relative;
+    align-items: center;
 }
-.title{
-    text-align: center;
-    font-size: 1.5rem;
+.td{
+    width: 60%;
 }
-.label{
-    font-size: 0.9rem;
+.top_right{
+    display: inline-flex;
+    height: 100%;
+    width: 35%;
+    align-items: center;
 }
-.email_text{
+.header_ul{
+    display: flex;
+    height: 100%;
     width: 100%;
-    height: 7%;
-    border: solid 1px lightgray;
-    margin-bottom: 20px;
+    list-style: none;
+    align-items: center;
+    justify-content: space-evenly;
 }
-.password_text{
-    width: 100%;
-    height: 7%;
-    border: solid 1px lightgray;
+.header_li{
+    text-decoration: none;
+    color: black;
+    font-size: 0.8rem;
 }
-.btn{
-    margin-top: 30px;
-    width: 100%;
-    color: white;
-    background-color: red;
-    border: none;
-    height: 7%;
+.li_left{
+    margin-left: 20px;
+}
+.tab{
+    height: 50%;
+    width: 35%;
+    display: flex;
+}
+.input{
+    display: none;
+}
+.tab input:checked + .tab_label{
+    background: linear-gradient(transparent 95%, red 95%);
+}
+.tab_label{
+    color: gray;
     font-weight: bold;
-}
-.link{
-    position: absolute;
-    bottom: -2rem;
-    right: 0px;
+    width: calc(100%/3);
+    height: 100%;
+    line-height: 300%;
+    text-align: center;
+    display: block;
 }

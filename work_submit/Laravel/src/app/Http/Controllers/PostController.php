@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\Validation;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Session;
 
 class PostController extends Controller
@@ -39,24 +40,23 @@ public function post(Validation $request){
 
 }
 public function create(Request $request){
-    dd($request->session());
+    if($request->input('back') == 'back'){
+        return redirect('/regist')
+        ->withInput();
+}
     $param = [
         'sei_kana' => $request->session()->get('sei_kana'),
         'mei_kana' => $request->session()->get('mei_kana'),
         'sei_kanji' => $request->session()->get('sei_kanji'),
         'mei_kanji' => $request->session()->get('mei_kanji'),
         'email' => $request->session()->get('email'),
-        'password' => $request->session()->get('password'),
+        'password' => Hash::make($request->session()->get('password')),
         ];
         DB::insert(
             'insert into users 
             (last_name_kana, first_name_kana, last_name_kanji, first_name_kanji, email, password, role) 
             values
             (:sei_kana, :mei_kana, :sei_kanji, :mei_kanji, :email, :password, 0)', $param);
-            if($request->input('back') == 'back'){
-                return redirect('/regist')
-                ->withInput();
-        }
     return view('admin/complete');
 }
 } 

@@ -67,7 +67,7 @@
                             @error('email')
                             {{ $message }}
                             @enderror
-                            </div>
+                </div>
                 <b><label class="label" for="password">パスワード</label></b>
                 <input class="mail_pass_input" type="password" name="password" required>
                 <div class="error">

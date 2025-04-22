@@ -4,22 +4,56 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\Http\Requests\Validation;
+
 use Illuminate\Support\Facades\Auth;
+use Validator;
 
 class UsersController extends Controller
 {
+    public function showLoginForm()
+    {
+        if(Auth::check()){
+        return redirect()->route('user_logout');
+    }
+    return view('admin.login');
+    }
     public function login(Request $request)
 {
-    $credentials = $request->only('email', 'password');
-
-    if (Auth::attempt($credentials)) {
-        // 認証成功
-        return view('admin/user');
+    Auth::logout();
+    $email = $request->email;
+    $password = $request->password;
+    
+    $validator=Validator::make($request->all(),["email"=> ["required","email"],"password"=> ["required"]],
+    ['email.required' => 'メールアドレスは必ず入力してください。',
+     'email.email'=> 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
+     'password.required' => 'パスワードは必ず入力してください。']);
+    if($validator->fails()){
+        return redirect('/')->withErrors($validator);
+    }
+    
+    if (Auth::attempt(['email' => $email, 'password' => $password])) {
+        $request->session()->regenerate();
+        $user = Auth::user();
+        if($user->role === 1){
+            return redirect()->route('admin.index');
+        }else{
+        return redirect('/user');
+        }
     }
 
-    // 認証失敗
     return back()->withErrors([
-        'email' => '入力された情報に誤りがあります。',
+        'login_error' => '入力された情報に誤りがあります。'
     ]);
 }
+
+
+    public function logout(Request $request){
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/no_user');
+    }
 }

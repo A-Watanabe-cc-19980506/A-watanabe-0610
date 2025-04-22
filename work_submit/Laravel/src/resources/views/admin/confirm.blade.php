@@ -61,7 +61,7 @@
                 <input type="hidden" name="password" value="{{ $password }}">
                 <input class="btn" type="submit" value="登録">
                 <div class="white"></div>
-                <button class="btn_back" type="submit" name='back' value="back">戻る</button>
+                <button class="btn_back" type="back" name='back' value="back">戻る</button>
             </form>
         </div>
     </body>

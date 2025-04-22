@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\UsersController;
+use App\Http\Middleware\Authenticate;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,9 +23,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
-Route::get('/', function(){
-  return view('admin/login');
-});
+Route::get('/', [UsersController::class, 'showLoginForm'])->name('login');
 
 Route::get('/regist', function(){
   return view('admin/regist');
@@ -33,5 +32,19 @@ Route::get('/regist', function(){
 Route::post('/confirm', 'PostController@post');
 Route::post('/complete', 'PostController@create');
 
-Route::post('/user', 'UsersController@login');
+Route::post('/', [UsersController::class, 'login']);
+Route::get('/logout', [UsersController::class, 'logout']);
+
+
+Route::get('/user', function(){
+  return view('admin/user');
+});
+
+Route::get('/no_user', function(){
+  return view('admin/no_user');
+});
+
+Route::get('/user_logout', function(){
+  return view('admin/user_logout');
+})->name('user_logout');
 ?>

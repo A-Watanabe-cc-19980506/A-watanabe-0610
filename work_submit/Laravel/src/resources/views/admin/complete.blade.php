@@ -8,7 +8,7 @@
         <div class="complete">
             <p class="title"><b>ユーザー登録が完了しました。</b></p>
             <div class="btn_top">
-                <a href="http://localhost:8081/top">トップへ戻る</a>
+                <a href="http://localhost:8081/no_user">トップへ戻る</a>
             </div>
             <div class="btn_login">
                 <a href="http://localhost:8081/">ログイン</a>
