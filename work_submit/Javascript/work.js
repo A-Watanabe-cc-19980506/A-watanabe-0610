@@ -51,3 +51,14 @@ window.addEventListener('scroll', function() {
         });
     };
 });
+
+const nav = document.getElementsByClassName('grobal_anchor');
+
+const link = document.querySelectorAll('.grobal_link');
+const input = document.getElementById('nav-input');
+
+link.forEach( element => {
+    element.addEventListener('click',() => {
+        input.checked = false;
+    });
+});
