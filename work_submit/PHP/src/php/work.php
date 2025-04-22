@@ -192,7 +192,7 @@ unset($_SESSION["errors"],$_SESSION["old"]);
             <form action="confirm.php" method="post" id="main_inquiry">
 
                     <!--名前-->
-                    <div class="inquiry_row">
+                    <div class="inquiry_row" id="error_return">
                         <div class="inquiry_item">
                             <strong class="inquiry_item_text">お名前</strong>
                         </div>

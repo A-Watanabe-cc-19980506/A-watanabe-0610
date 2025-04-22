@@ -23,7 +23,7 @@ if(empty($_POST["name"])){
     $name = htmlspecialchars($_POST["name"],ENT_QUOTES);
 }
 
-//年齢のバリデーション実装「必須」
+//年齢のバリデーション実装「必須、値が不正」
 $ages = [
     "20歳未満",
     "20～29歳",
@@ -33,8 +33,10 @@ $ages = [
     "60～69歳",
     "70歳以上"
 ];
-if(empty($_POST["age"]) || !in_array($_POST["age"],$ages,true)){
+if(!isset($_POST["age"]) || $_POST["age"] === ''){
     $errors["age"] = "この項目は必須です。";
+}elseif(!in_array($_POST["age"],$ages)){
+    $errors["age"] = "値が不正です。";
 }else{
     $age = htmlspecialchars($_POST["age"],ENT_QUOTES);
 }
@@ -62,7 +64,7 @@ if(!empty($errors)){
     session_start();
     $_SESSION["errors"] = $errors;
     $_SESSION["old"] = $_POST; //入力内容を保持
-    header("location: work.php");
+    header("location: work.php#error_return");
     exit();
 }
 
@@ -93,7 +95,7 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST') {
                     <strong class="inquiry_item_text">お名前</strong>
                 </div>
                 <div class="inquiry_content">
-                    <?php echo $name; ?>
+                    <p><?php echo $name; ?></p>
                 </div>
             </div>
             <!--年齢-->
@@ -102,7 +104,7 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST') {
                     <strong class="inquiry_item_text">ご年齢</strong>
                 </div>
                 <div class="inquiry_content">
-                    <?php echo $age; ?>
+                    <p><?php echo $age; ?></p>
                 </div>
             </div>
             <!--性別-->
@@ -111,7 +113,7 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST') {
                     <strong class="inquiry_item_text">性別</strong>
                 </div>
                 <div class="inquiry_content">
-                    <?php echo $gender; ?>
+                    <p><?php echo $gender; ?></p>
                 </div>
             </div>
             <!--お問い合わせ内容-->
@@ -120,7 +122,7 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST') {
                     <strong class="inquiry_item_text">お問い合わせ内容</strong>
                 </div>
                 <div class="inquiry_content">
-                    <?php echo $content; ?>
+                    <p class="text_long"><?php echo $content; ?></p>
                 </div>
             </div>
         </div>
@@ -135,7 +137,7 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST') {
         <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="send_button">
             <input type="submit" value="送信" class="inquiry_button">
-            <input type="button" value="戻る" onclick="history.back();" class="inquiry_button">
+            <input type="button" value="戻る" onclick="history.back()" class="inquiry_button">
         </div>
     </form>
 </body>

@@ -41,8 +41,7 @@ $list3 = array(2000,2010,2030,2040);
 function sumlist3($list3){
     $sum3 = 0;
     foreach($list3 as $num){
-        $sum3
-    += $num;
+        $sum3 += $num;
     }
     return $sum3;
 }

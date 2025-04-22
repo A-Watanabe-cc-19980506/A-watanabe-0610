@@ -34,6 +34,6 @@ session_destroy();
     <div class="margin_div">
     <h2 class="complete_text">お問い合わせいただき、誠にありがとうございました。</h2>
     </div>
-    <a href="http://localhost:8080/php/work.php">トップへ戻る</a>
+    <a href="work.php">トップへ戻る</a>
 </body>
 </html>

@@ -447,6 +447,14 @@ footer{
     font-family: serif;
     font-size: 25px;
 }
+
+/*確認画面のレイアウト修正*/
+.text_long{
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+
 /*送信完了時のページの追加装飾*/
 .margin_div{
     margin-top: 50px;
