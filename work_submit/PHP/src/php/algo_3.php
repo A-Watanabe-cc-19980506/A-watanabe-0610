@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -75,3 +75,73 @@ $info = [
 
 
 -->
+
+<?php
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+
+function pointGrade($score){
+  if ($score >= 80) {
+    return "優";
+  } elseif ($score >= 60) {
+    return "良";
+  } elseif ($score >= 30) {
+    return "可";
+  } else {
+    return "不可";
+  }
+}
+
+foreach ($info as $student) {
+  $failedCount = 0;
+  $scoreTotal = 0;
+
+  echo "{$student['name']}さんの試験結果は以下になります。" . "<br>";
+  foreach ($student['point'] as $subject => $score) {
+    $grade = pointGrade($score);
+    if($grade == "不可"){
+      $failedCount ++;
+    }
+    $scoreTotal += $score;
+    echo "{$subject}は{$score}点で、成績は{$grade}です。" . "<br>";
+  }
+  if($failedCount >=2){
+    echo "不可が{$failedCount}つあるので、落第です。"."<br>";
+  }
+  if($scoreTotal < 200){
+    echo "合計点数が{$scoreTotal}点なので、落第です。"."<br>";
+  }
+  echo "<br>";
+}
+
+?>
