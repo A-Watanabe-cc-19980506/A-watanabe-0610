@@ -106,7 +106,6 @@ html{
     background: white;
     transition: .3s ease-in-out;
     transform: translateX(-105%);
-    -webkit-transform: translateX(-105%);
     display: flex;
     justify-content: center;
 }
@@ -117,7 +116,6 @@ html{
 }
 
 #nav-input:checked ~ #nav-content {
-    -webkit-transform: translateX(0%);
     transform: translateX(0%);
     box-shadow: 6px 0 25px rgba(0,0,0,.15);
 }
