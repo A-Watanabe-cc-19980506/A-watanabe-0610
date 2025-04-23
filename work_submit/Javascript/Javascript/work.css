@@ -2,7 +2,6 @@ body{
   font-family: serif;
 }
 
-
 #top_section{
   display: flex;
   position: fixed;
@@ -19,7 +18,6 @@ body{
   text-decoration: none;
   font-size: 1.1vw;
 }
-
 
 .logo_div{
   height: 100%;
@@ -48,9 +46,6 @@ body{
   padding: 0 15px;
   font-size: 1.1vw;
 }
-
-
-
 /* チェックボックスを非表示にする */
 .drawer_hidden {
   display: none;
@@ -96,13 +91,6 @@ z-index: 100;
   
 }
 
-.
-  
-/* メニュー黒ポチを消す */
-.nav_list {
-  list-style: none;
-}
-
 .drawer_close{
   display: none;
   position: fixed;
@@ -113,10 +101,10 @@ z-index: 100;
   height: 100%;
   background-color: black;
   opacity: 0;
-  transition: 3s ease-in-out;
 }
 
 .hamburger_menu{
+  overflow: auto;
   position: fixed;
   top: 0;
   left: 0;
@@ -124,8 +112,9 @@ z-index: 100;
   width: 100%;
   height: 10%;
   background-color: #fff;
-  display: flex;
   justify-content: center;
+  transform: translateX(-105%); 
+  transition:transform 0.3s
 }
 
 .menu_3{
@@ -137,7 +126,6 @@ z-index: 100;
 
 .menu{
   padding: 0 15px;
-  
 }
 
 .menu_link_3{
@@ -150,12 +138,11 @@ z-index: 100;
   display: block;
   opacity: 0.5;
 }
-#drawer_input ~ .hamburger_menu{
-
+#drawer_input:checked ~ .hamburger_menu{
+  display: flex;
+  opacity: 1;
+  transform: translateX(0%);
 }
-
-
-
 
 #main{
   display: block;
@@ -179,8 +166,6 @@ z-index: 100;
   transform: translate(-50%,-50%);
 }
 
-
-
 .photo_in_name{
   font-size: 6vw;
   color: white;
@@ -195,7 +180,6 @@ z-index: 100;
 
 .title{
   text-align: center;
-  
 }
 
 .section_1{
@@ -204,8 +188,6 @@ z-index: 100;
   display: flex;
   justify-content: space-between;
 }
-
-
 
 .child{
   border-radius: 8%;
@@ -264,7 +246,6 @@ z-index: 100;
   background-color: #D5EAD8;
 }
 
-
 .section_2{
   margin: auto;
   width: 90%;
@@ -272,26 +253,19 @@ z-index: 100;
   position: relative;
 }
 
-
-
 .fruit_presentation{
   width: 100%;
   display: none;
   position: absolute;
 }
 
-
-
 .orange_photo{
   display: flex;
 }
 
-
 .see{
   display: flex;
 }
-
-
 
 .photo_presentation{
   width: 50%;
@@ -378,11 +352,8 @@ z-index: 100;
   background-color: orange;
 }
 
-
-
 .grape_circle{
   background-color: #ba55d3;
-
 }
 
 .strawberry_circle{
@@ -404,7 +375,6 @@ z-index: 100;
   height: 80px;
   display: flex;
 }
-
 
 .form_left_title{
   background-color: #d5ead8;
@@ -474,13 +444,13 @@ z-index: 100;
 
 
 
-  @media screen and (max-width: 1024px){
-    .section_1{
-      display: block;
-    } 
-    .fruits_photo{
-      background-size: 100%;
-    } 
+@media screen and (max-width: 1024px){
+  .section_1{
+    display: block;
+  } 
+  .fruits_photo{
+    background-size: 100%;
+  } 
   
   .child{
     width: 100%;
@@ -493,62 +463,58 @@ z-index: 100;
   .center-child{
     margin-right: 0px;
     margin-left: 0px;
-    }
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .photo_presentation{
+    display: none;
+  }
+  
+  .photo_in_name{
+    font-size: 5.5vw;
+  }
+  #top_section{
+    display: none;
   }
 
-  @media screen and (max-width: 400px) {
-    .photo_presentation{
-      display: none;
-    }
-  
-    .photo_in_name{
-      font-size: 5.5vw;
-    }
-    #top_section{
-      display: none;
-    }
-
-    .presentation_box{
-      width: 100%;
-      background-repeat: no-repeat;
-      background-size: cover;
-    }
-  
-    .orange_box{
-      background-image: url(img/orange.jpg);
-    }
-  
-    .grape_box{
-      background-image: url(img/grape.jpg);
-    }
-  
-    .strawberry_box{
-      background-image: url(img/strawberry.jpg);
-    }
-  
-    .fruit_name{
-      font-size: 8vw;
-      text-shadow: 1px 1px 2px black;
-    }
-  
-    .little_title{
-      font-size: 4.9vw;
-      text-shadow: 1px 1px 2px black;
-    }
-  
-    .li_effect_content{
-      font-size: 4vw;
-      text-shadow: 1px 1px 2px black;
-    }
+  .presentation_box{
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
   }
+  
+  .orange_box{
+    background-image: url(img/orange.jpg);
+  }
+  
+  .grape_box{
+    background-image: url(img/grape.jpg);
+  }
+  
+  .strawberry_box{
+    background-image: url(img/strawberry.jpg);
+  }
+  
+  .fruit_name{
+    font-size: 8vw;
+    text-shadow: 1px 1px 2px black;
+  }
+  
+  .little_title{
+    font-size: 4.9vw;
+    text-shadow: 1px 1px 2px black;
+  }
+  
+  .li_effect_content{
+    font-size: 4vw;
+    text-shadow: 1px 1px 2px black;
+  }  
+}
   
   
 @media screen and (min-width: 400px){
   #nav{
     display: none;
   }
-  }
-
-  @media screen and (max-width: 1024px){
-    
-  }
+}

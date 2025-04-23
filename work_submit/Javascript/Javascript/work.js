@@ -5,7 +5,8 @@ function toggleDisplay() {
   photo.item(0).classList.add('see')
   const change_photo = document.querySelectorAll(".grape_photo,.orange_photo");
   for(let i = 0;i < change_photo.length;i++){
-  change_photo.item(0).classList.remove('see')}
+    change_photo.item(0).classList.remove('see')
+  }
 }
 
 const button2 = document.querySelectorAll(".grape_circle");
@@ -15,7 +16,8 @@ function toggleDisplay_grape() {
   photo.item(0).classList.add('see')
   const change_photo = document.querySelectorAll(".starawberry_photo,.orange_photo");
   for(let i = 0;i < change_photo.length;i++){
-  change_photo.item(i).classList.remove('see')}
+    change_photo.item(i).classList.remove('see')
+  }
 }
 
 const button3 = document.querySelectorAll(".orange_circle");
@@ -25,19 +27,20 @@ function toggleDisplay_orange() {
   photo.item(0).classList.add('see')
   const change_photo = document.querySelectorAll(".starawberry_photo,.grape_photo")
   for(let i = 0;i < change_photo.length;i++){
-  change_photo.item(i).classList.remove('see')}
+    change_photo.item(i).classList.remove('see')
+  }
 }
 
 
-/*画面を開けたときに表示される*/ 
-    const circle_opacity = document.querySelectorAll('.circle');
-    for(let i = 0; i < circle_opacity.length; i++){
-      circle_opacity.item(i).classList.add('circle_after');
-    }
-    const photo_name_opacity = document.querySelectorAll('.photo_in_name');
-      for(let i = 0; i < photo_name_opacity.length; i++){
-        photo_name_opacity.item(i).classList.add('photo_in_name_after');
-        }
+/*画面を開けたときに表示される*/
+const circle_opacity = document.querySelectorAll('.circle');
+for(let i = 0; i < circle_opacity.length; i++){
+  circle_opacity.item(i).classList.add('circle_after');
+  }
+const photo_name_opacity = document.querySelectorAll('.photo_in_name');
+for(let i = 0; i < photo_name_opacity.length; i++){
+  photo_name_opacity.item(i).classList.add('photo_in_name_after');
+  }
   
 /*スクロールしたときに文字が浮かび上がる*/
 window.addEventListener('scroll', function(){
@@ -48,7 +51,4 @@ window.addEventListener('scroll', function(){
   }
 )
 
-const hamburger_button = addEventListener('.nav');
-(function(click,.nav)
 
-)
