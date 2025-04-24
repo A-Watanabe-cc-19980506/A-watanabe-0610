@@ -42,7 +42,13 @@ public function post(Validation $request){
 public function create(Request $request){
     if($request->input('back') == 'back'){
         return redirect('/regist')
-        ->withInput();
+        ->withInput([
+            'sei_kana' => $request->session()->get('sei_kana'),
+            'mei_kana' => $request->session()->get('mei_kana'),
+            'sei_kanji' => $request->session()->get('sei_kanji'),
+            'mei_kanji' => $request->session()->get('mei_kanji'),
+            'email' => $request->session()->get('email'),
+        ]);
 }
     $param = [
         'sei_kana' => $request->session()->get('sei_kana'),

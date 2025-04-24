@@ -23,7 +23,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
-Route::get('/', [UsersController::class, 'showLoginForm'])->name('login');
+Route::get('/login', [UsersController::class, 'showLoginForm'])
+->middleware('guest')
+->name('login');
 
 Route::get('/regist', function(){
   return view('admin/regist');
@@ -32,7 +34,7 @@ Route::get('/regist', function(){
 Route::post('/confirm', 'PostController@post');
 Route::post('/complete', 'PostController@create');
 
-Route::post('/', [UsersController::class, 'login']);
+Route::post('/login', [UsersController::class, 'login']);
 Route::get('/logout', [UsersController::class, 'logout']);
 
 
@@ -40,9 +42,9 @@ Route::get('/user', function(){
   return view('admin/user');
 });
 
-Route::get('/no_user', function(){
+Route::get('/', function(){
   return view('admin/no_user');
-});
+})->name('top');
 
 Route::get('/user_logout', function(){
   return view('admin/user_logout');

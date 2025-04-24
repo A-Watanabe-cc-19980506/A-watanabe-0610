@@ -19,7 +19,7 @@
                             <a class="header_li" href="news">お知らせ</a>
                         </li>
                         <li>
-                            <a class="header_li" href="/">ログイン</a>
+                            <a class="header_li" href="/login">ログイン</a>
                         </li>
                         <li>
                             <a class="header_li" href="/regist">会員登録</a>

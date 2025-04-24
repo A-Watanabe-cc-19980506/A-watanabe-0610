@@ -20,7 +20,6 @@ class UsersController extends Controller
     }
     public function login(Request $request)
 {
-    Auth::logout();
     $email = $request->email;
     $password = $request->password;
     
@@ -29,7 +28,7 @@ class UsersController extends Controller
      'email.email'=> 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
      'password.required' => 'パスワードは必ず入力してください。']);
     if($validator->fails()){
-        return redirect('/')->withErrors($validator);
+        return redirect('/login')->withErrors($validator);
     }
     
     if (Auth::attempt(['email' => $email, 'password' => $password])) {
@@ -54,6 +53,6 @@ class UsersController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/no_user');
+        return redirect('/');
     }
 }
