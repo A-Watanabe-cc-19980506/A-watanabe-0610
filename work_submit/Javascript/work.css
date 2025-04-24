@@ -11,8 +11,6 @@ html {
     display: flex;
     justify-content: space-between;
     background-color: aliceblue;
-    /* background-color: #e6e6fa; */
-    /* background-color: #dbedff; */
   }
 
 .logo_div {
@@ -57,23 +55,19 @@ html {
     position: fixed;
   }
 
-/* チェックボックス等は非表示に */
 .nav-unshown {
     display: none;
   }
 
-/* アイコンのスペース */
 #nav-open {
     width: 30px;
     height: 22px;
     display: inline-block;
     position: relative;
     cursor: pointer;
-    /* background-color: #555; */
   }
 
-/* 真ん中の線 */
-.humburger {
+.hamburger {
     position: absolute;
     width: 100%;
     height: 3px;
@@ -83,7 +77,6 @@ html {
     background: #555;
   }
 
-/* 上の線 */
 .hamburger::before {
     content: "";
     position: absolute;
@@ -94,8 +87,7 @@ html {
     background: #555;
   }
   
-  /* 下の線 */
-  .hamburger::after {
+.hamburger::after {
     content: "";
     position: absolute;
     top: 8px;
@@ -105,7 +97,6 @@ html {
     background: #555;
   }
 
-/* 閉じる用の薄黒箇所 */
 #nav-close {
     position: fixed;
     width: 100%;
@@ -119,7 +110,6 @@ html {
     transition: .3s ease-in-out;
   }
 
-/* メニューの中身 */
 #nav-content {
     position: fixed;
     width: 100%;
@@ -129,14 +119,13 @@ html {
     z-index: 9999;
     display: flex;
     justify-content: center;
+    align-items: center;
     background: #fff;
     overflow: auto;
     transition: .3s ease-in-out;
     transform: translateX(-105%);
-    /* -webkit-transform: translateX(-105%); */
   }
 
-/* チェックがついたら表示させる */
 #nav-input:checked ~ #nav-close {
     display: block;
     opacity: .5;
@@ -146,6 +135,24 @@ html {
     -webkit-transform: translateX(0%);
     transform: translateX(0%);
     box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+  }
+
+#nav-content ul {
+  max-width: fit-content;
+  gap: 35px;
+  padding: 0;
+  margin: 0 auto;
+  display: flex;
+  list-style: none;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  }
+
+#nav-content li {
+  margin: 0;
+  padding: 0;
   }
 
 /* ハンバーガーここまで */
@@ -374,7 +381,6 @@ html {
     text-align: center;
     font-family: serif;
     font-size: 2.6vw;
-    /* font-size: 40px; */
     margin: 0;
   }
 
@@ -423,7 +429,6 @@ html {
     height: 40px;
     top: -10px;
     transform: scale(1.4);
-    /* scale: 2; */
   }
 
 .button_cover {
@@ -588,7 +593,6 @@ html {
   }
 
 @media screen and (max-width: 1024px) {
-    /* 401~1024pxまでの幅の場合に適応される */
     .top_area {
         background-size: 100%;
     }
@@ -609,7 +613,6 @@ html {
   }
 
 @media screen and (max-width: 400px) {
-    /* 400px以下の幅の場合に適応される */
 
     #nav-drawer {
         z-index: 100002;
@@ -664,6 +667,16 @@ html {
     .content_ul {
         list-style: none;
         padding: 0;
+    }
+
+    #nav-content {
+      flex-direction: row;
+    }
+
+    #nav-content a {
+      padding: 0 0 0 20px;
+      margin: 0 -25px;
+      font-size: 12px;
     }
 
 }
