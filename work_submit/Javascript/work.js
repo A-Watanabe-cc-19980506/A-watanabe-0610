@@ -41,3 +41,13 @@ window.addEventListener('load', () => {
     });
   });
 });
+window.addEventListener('load', () => {
+  const menuLinks = document.querySelectorAll('#nav-content a');
+  const navInput = document.getElementById('nav-input');
+
+  menuLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navInput.checked = false;
+    });
+  });
+});

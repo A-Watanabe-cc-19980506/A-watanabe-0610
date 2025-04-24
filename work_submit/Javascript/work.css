@@ -28,7 +28,7 @@ html {
   }
 
 .inner_grobal_nav {
-    margin: 10px 35px 0 0;
+    margin: 10px 20px 0 0;
   }
 
 .link_collection {
@@ -39,7 +39,7 @@ html {
   }
 
 .grobal_link {
-    padding: 0 30px;
+    padding: 0 15px;
   }
 
 .grobal_anchor {
@@ -69,31 +69,34 @@ html {
 
 .hamburger {
     position: absolute;
-    width: 100%;
+    width: 25px;
     height: 3px;
     top: 50%;
     left: 0;
     transform: translateY(-50%);
+    border-radius: 3px;
     background: #555;
   }
 
 .hamburger::before {
     content: "";
     position: absolute;
+    width: 25px;
+    height: 3px;
     top: -8px;
     left: 0;
-    width: 100%;
-    height: 3px;
+    border-radius: 3px;
     background: #555;
   }
   
 .hamburger::after {
     content: "";
     position: absolute;
+    width: 25px;
+    height: 3px;
     top: 8px;
     left: 0;
-    width: 100%;
-    height: 3px;
+    border-radius: 3px;
     background: #555;
   }
 
@@ -139,7 +142,6 @@ html {
 
 #nav-content ul {
   max-width: fit-content;
-  gap: 35px;
   padding: 0;
   margin: 0 auto;
   display: flex;
@@ -152,7 +154,7 @@ html {
 
 #nav-content li {
   margin: 0;
-  padding: 0;
+  padding: 0 15px;
   }
 
 /* ハンバーガーここまで */
@@ -419,15 +421,16 @@ html {
     border-radius: 50%;
     margin: auto;
     cursor: pointer;
-    transition: transform 0.2s ease;
   }
 
 .select_button:hover {
     position: relative;
     width: 40px;
     height: 40px;
-    top: -10px;
-    transform: scale(1.4);
+    top: 0px;
+    transform: scale(1.0);
+    transform-origin: center center;
+    transition: none;
   }
 
 .button_cover {
@@ -456,7 +459,7 @@ html {
     padding-top: 40px;
     padding-bottom: 35px;
     margin-top: -20px;
-    margin-bottom: -3px;
+    margin-bottom: 19.902px;
   }
 
 .sub_title_2 {
@@ -614,7 +617,7 @@ html {
 @media screen and (max-width: 400px) {
 
     #nav-drawer {
-        z-index: 100002;
+        z-index: 10002;
     }
 
     .top_text {
@@ -673,8 +676,6 @@ html {
     }
 
     #nav-content a {
-      padding: 0 0 0 20px;
-      margin: 0 -25px;
       font-size: 12px;
     }
 
