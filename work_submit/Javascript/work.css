@@ -54,6 +54,7 @@ body{
 #nav{
 position: fixed;
 z-index: 100;
+display: none;
 }
 
 /* ハンバーガーアイコンの設置スペース */
@@ -484,6 +485,10 @@ z-index: 100;
     background-size: cover;
   }
   
+  #nav{
+    display: flex;
+  }
+
   .orange_box{
     background-image: url(img/orange.jpg);
   }
@@ -512,10 +517,3 @@ z-index: 100;
   }  
 }
   
-
-  
-@media screen and (min-width: 400px){
-  #nav{
-    display: none;
-  }
-}
