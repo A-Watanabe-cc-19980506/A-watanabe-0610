@@ -24,9 +24,6 @@ if (isset($gender) && $gender == '') {
 if (isset($content) && $content == '') {
     $contentBlank = 'お問い合わせ内容は必ず入力してください。';
 }
-
-
-
 ?>
 
 <!DOCTYPE html>

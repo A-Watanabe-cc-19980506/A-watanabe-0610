@@ -8,15 +8,15 @@ try {
     $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     //接続状況の確認
     $msg = "MySQL への接続確認が取れました。";
-    $sql = 'INSERT INTO question_content(age,gender,question) SELECT age,gender,question FROM contact_info WHERE display_flg=1 ORDER BY id DESC';
+    $sql = 'SELECT * FROM contact_info WHERE display_flg=1 ORDER BY id DESC';
     $stmt = $dbh->query($sql);
     $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     $isConnect = false;
     $msg = "MySQL への接続に失敗しました。<br>(" . $e->getMessage() . ")";
 }
-
 ?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -28,8 +28,7 @@ try {
 
 <body>
     <?php foreach ($result as $key => $column): ?>
-        <?php $number = $key + 1; ?>
-        <p>NO.<?php echo $number ?></p>
+        <p>NO.<?php echo $column['id'] ?></p>
         <!-- 年齢 -->
         <div style="display:flex; width:100%;">
             <div class="form_low" style="border-bottom: solid silver 1px; width: 10%;">

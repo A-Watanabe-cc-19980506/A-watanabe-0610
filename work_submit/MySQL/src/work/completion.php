@@ -7,25 +7,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     exit();
 }
 
-if(isset($_SESSION['name']) || isset($_SESSION['age']) || isset($_SESSION['gender'])|| isset($_SESSION['content'])|| isset($_SESSION['display_flag'])|| isset($_SESSION['request'])){
+if (isset($_SESSION['name']) || isset($_SESSION['age']) || isset($_SESSION['gender']) || isset($_SESSION['content']) || isset($_SESSION['display_flag']) || isset($_SESSION['request'])) {
     //POSTの中身があれば、中身を変数に代入
-	$name = $_SESSION['name'];
+    $name = $_SESSION['name'];
     $age = $_SESSION['age'];
     $gender = $_SESSION['gender'];
     $content = $_SESSION['content'];
     $display_flag = $_SESSION['display_flag'];
-    $request= $_SESSION['request'];
-}
-else{
+    $request = $_SESSION['request'];
+} else {
     $name = 0;
     $age = 0;
-    $gender =0;
+    $gender = 0;
     $content = 0;
     $display_flag = 0;
-    $request= 0;
+    $request = 0;
 }
 
-if($name !=0 || $age != 0|| $gender != 0|| $content != 0) {
+if ($name != 0 || $age != 0 || $gender != 0 || $content != 0) {
     require_once('db_connect.php');
 
     try {
@@ -39,29 +38,21 @@ if($name !=0 || $age != 0|| $gender != 0|| $content != 0) {
         $isConnect = false;
         $msg = "MySQL への接続に失敗しました。<br>(" . $e->getMessage() . ")";
     }
-     // データベースにデータを挿入するためのSQLクエリを作成
-     $sql = "INSERT INTO contact_info (name, age, gender, question,display_flg,request)
+    // データベースにデータを挿入するためのSQLクエリを作成
+    $sql = "INSERT INTO contact_info (name, age, gender, question,display_flg,request)
      VALUES (:name, :age, :gender, :content,:display_flg,:request)";
     // 挿入する値は空のまま、SQL実行の準備をする
     $stmt = $dbh->prepare($sql);
-    
+
     // 挿入する値を配列に格納する
-    $params = array(':name' => $name, ':age' => $age,':gender' => $gender, ':content' => $content ,':display_flg' => $display_flag, ':request' => $request );
-    
+    $params = array(':name' => $name, ':age' => $age, ':gender' => $gender, ':content' => $content, ':display_flg' => $display_flag, ':request' => $request);
+
     // 挿入する値が入った変数をexecuteにセットしてSQLを実行
     $stmt->execute($params);
-    
+
     //データベース接続を閉じる
     $pdo = null;
 }
-
-// //⑥ページリクエストがPOSTだった場合
-// if($_SERVER['REQUEST_METHOD'] == 'POST'){
-// 	//⑦同じページに直接ジャンプ
-// 	header('Location: ./');
-// 	exit();
-// }
-
 ?>
 
 <!DOCTYPE html>

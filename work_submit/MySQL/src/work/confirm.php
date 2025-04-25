@@ -11,7 +11,6 @@ $_SESSION['content'] = $_POST['content'];
 $_SESSION['display_flag'] = $_POST['display_flag'];
 $_SESSION['request'] = $_POST['request'];
 
-
 // 不正な入力を防ぐために、抽出したいVALUE値を配列に格納
 $selection = ["20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "70歳以上"];
 
@@ -61,7 +60,6 @@ if ($_POST['display_flag'] == 0) {
 } else {
     $confirm = '問い合わせ内容を公開する';
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -143,4 +141,5 @@ if ($_POST['display_flag'] == 0) {
     <!-- JSスクリプト -->
     <script src="MySQL_confirm.js"></script>
 </body>
+
 </html>
