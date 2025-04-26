@@ -54,7 +54,7 @@ try {
                     <strong class="form_item_text">質問</strong>
                 </div>
                 <div class="form_content" style="width: 100%;">
-                    <p><?php echo $column['question'] ?></p>
+                    <p class="long_text"><?php echo $column['question'] ?></p>
                 </div>
             </div>
         </div>
