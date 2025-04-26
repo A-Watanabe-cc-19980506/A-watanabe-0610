@@ -1,20 +1,10 @@
 <?php
 require_once('db_connect.php');
 
-try {
-    // データベースに接続
-    $dbh = db_connect();
-    //例外処理を投げるようにする（throw）
-    $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    //接続状況の確認
-    $msg = "MySQL への接続確認が取れました。";
-    $sql = 'SELECT * FROM contact_info WHERE display_flg=1 ORDER BY id DESC';
-    $stmt = $dbh->query($sql);
-    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    $isConnect = false;
-    $msg = "MySQL への接続に失敗しました。<br>(" . $e->getMessage() . ")";
-}
+$dbh = db_connect();
+$sql = 'SELECT * FROM contact_info WHERE display_flg=1 ORDER BY id DESC';
+$stmt = $dbh->query($sql);
+$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>

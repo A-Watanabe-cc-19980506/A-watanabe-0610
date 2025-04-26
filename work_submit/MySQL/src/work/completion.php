@@ -1,14 +1,15 @@
 <?php
 session_start();
 
+$error = [];
+
 //完了画面に直接アクセスしている場合には、入力画面にリダイレクト
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    header('Location: index.php');
-    exit();
+    $error = 'redirect';
 }
 
 if (isset($_SESSION['name']) || isset($_SESSION['age']) || isset($_SESSION['gender']) || isset($_SESSION['content']) || isset($_SESSION['display_flag']) || isset($_SESSION['request'])) {
-    //POSTの中身があれば、中身を変数に代入
+    //セッションの中身があれば、中身を変数に代入
     $name = $_SESSION['name'];
     $age = $_SESSION['age'];
     $gender = $_SESSION['gender'];
@@ -16,28 +17,19 @@ if (isset($_SESSION['name']) || isset($_SESSION['age']) || isset($_SESSION['gend
     $display_flag = $_SESSION['display_flag'];
     $request = $_SESSION['request'];
 } else {
-    $name = 0;
-    $age = 0;
-    $gender = 0;
-    $content = 0;
-    $display_flag = 0;
-    $request = 0;
+    $error = 'redirect';
+}
+
+if ($error == 'redirect') {
+    header('Location: index.php');
+    exit();
 }
 
 if ($name != 0 || $age != 0 || $gender != 0 || $content != 0) {
     require_once('db_connect.php');
 
-    try {
-        // データベースに接続
-        $dbh = db_connect();
-        //例外処理を投げるようにする（throw）
-        $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        //接続状況の確認
-        $msg = "MySQL への接続確認が取れました。";
-    } catch (PDOException $e) {
-        $isConnect = false;
-        $msg = "MySQL への接続に失敗しました。<br>(" . $e->getMessage() . ")";
-    }
+    $dbh = db_connect();
+
     // データベースにデータを挿入するためのSQLクエリを作成
     $sql = "INSERT INTO contact_info (name, age, gender, question,display_flg,request)
      VALUES (:name, :age, :gender, :content,:display_flg,:request)";
