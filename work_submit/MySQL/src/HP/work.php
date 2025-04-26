@@ -33,6 +33,7 @@ $_SESSION['csrf_token'] = $csrf_token;
                         <li><a href="#section1">果物のある生活</a></li>
                         <li><a href="#section2">果物紹介</a></li>
                         <li><a href="#form">お問い合わせ</a></li>
+                        <li><a href='http://localhost:8080/HP/database.php'>お問い合わせ一覧</a></li>
                     </ul>
                 </div>
             </div>
@@ -214,16 +215,16 @@ $_SESSION['csrf_token'] = $csrf_token;
                         <tr>
                             <th>性別</th>
                             <td>
-                                <label><input type="radio" name="sex" value="男性" required>男性<br></label>
-                                <label><input type="radio" name="sex" value="女性">女性</label>
+                                <label><input type="radio" name="sex" value="1" required>男性<br></label>
+                                <label><input type="radio" name="sex" value="2">女性</label>
                                 <div class="error_message"><?php echo isset($flash['sex']) ? $flash['sex'] : null ?></div>
                             </td>
                         </tr>
                         <tr>
                             <th>お問い合わせ内容</th>
                             <td>
-                                <textarea class="message" name="message" maxlength="1000" required></textarea>
-                                <div class="error_message"><?php echo isset($flash['message']) ? $flash['message'] : null ?></div>
+                                <textarea class="message" name="question" maxlength="1000" required></textarea>
+                                <div class="error_message"><?php echo isset($flash['question']) ? $flash['question'] : null ?></div>
                             </td>
                         </tr>
                         <tr>

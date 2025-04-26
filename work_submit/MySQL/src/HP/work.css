@@ -540,8 +540,42 @@ li{
 #table2 tr td{
     vertical-align: middle;
 }
+#datable {
+    width: 100%;
+    height: 100px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+#datable tr{
+    width: 100%;
+}
+.datable_th{
+    width: 3%;
+    position: relative;
+    background-color: rgb(223, 237, 223);
+    text-align: left;
+    font-family: serif;
+    vertical-align: top;
+    padding-top: 10px;
+    padding-left: 10px;
+}
+.No{
+    font-family: 'Meiryo';
+}
+.datable_td{
+    font-family: 'Meiryo';
+    width: 5.5%;
+    text-align: center;
+    padding: 10px;
+}
+#datable_td{
+    width: 65%;
+    word-break: break-all;
+    font-family: 'Meiryo';
+    padding: 10px;
+}
 
-td{
+#table1 td{
     height: 59px;
     font-family: 'Courier New', Courier, monospace;
     padding-top: 10px;
@@ -550,7 +584,17 @@ td{
     padding-bottom: 10px;
     vertical-align: top;
 }
-th{
+#table1 th{
+    position: relative;
+    width: 30.6%;
+    background-color: rgb(223, 237, 223);
+    text-align: left;
+    vertical-align: top;
+    padding-top: 10px;
+    padding-left: 10px;
+
+}
+#table2 th{
     position: relative;
     width: 30.6%;
     background-color: rgb(223, 237, 223);
@@ -617,8 +661,10 @@ hr{
     margin-top: 90px;
     text-align: center;
 }
-#return_top{
+#top{
     font-family: 'Meiryo';
+    text-align: center;
+    margin: 50px auto;
 }
 #last_check{
     text-align: center;
