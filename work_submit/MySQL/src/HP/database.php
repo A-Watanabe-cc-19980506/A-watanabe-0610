@@ -31,8 +31,7 @@
         }
     }
     $pdo = dbConnect();
-    $sql = "SELECT id, gender, age, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC ";
-    $result = $pdo->query($sql);
+    $sql = "SELECT id, gender, age, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
     try {
         $result = $pdo->query($sql);
         if ($result && $result->rowCount() > 0) { // エラー防止のために $result が null でないことを確認

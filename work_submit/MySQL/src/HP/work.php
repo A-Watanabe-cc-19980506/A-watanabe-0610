@@ -233,7 +233,7 @@ $_SESSION['csrf_token'] = $csrf_token;
                                 <textarea class="message" name="request" maxlength="1000"></textarea>
                             </td>
                 </table>
-                <div class="center"><input type="checkbox" name='agreement' value='1'/>お問い合わせ内容を公開する</div>
+                <div class="center"><input type="checkbox" name='display_flg' value='1'/>お問い合わせ内容を公開する</div>
                 <div id="submit">
                     <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>" />
 
