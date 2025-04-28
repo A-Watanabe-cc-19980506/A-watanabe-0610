@@ -288,8 +288,8 @@ display: none;
 .fruit_name{
   font-size: 2.6vw;
   color: white;
- text-align: center;
- margin: 20px 0 0 0;
+  text-align: center;
+  margin: 20px 0 0 0;
 }
 
 .little_title{
@@ -315,7 +315,7 @@ display: none;
 }
 
 .grape_box{
- background-color: #ba55d3;
+  background-color: #ba55d3;
 }
 
 .strawberry_box{
