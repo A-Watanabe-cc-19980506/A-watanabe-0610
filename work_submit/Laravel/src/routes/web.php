@@ -1,22 +1,56 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+//読み込み
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\ProductController;
 
-// 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+//管理画面
+Route::prefix('admin')->name('admin.')->group(function () {
+    //トップページ
+    Route::get('/', [\App\Http\Controllers\Admin\AdminController::class, 'index'])->name('index');
+    // 商品追加画面
+    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+    //商品追加フォーム送信
+    Route::post('/product/add', [ProductController::class, 'store']);
+    //商品一覧表示
+    Route::get('/product/list', [ProductController::class, 'list'])->name('product.list');
+    //詳細ページ
+    Route::get('/product/detail/{id}', [ProductController::class, 'detail'])->name('product.detail');
+    //削除
+    Route::get('/product/delete/{id}', [ProductController::class, 'delete'])->name('product.delete');
+    //更新
+    Route::post('/product/update/{id}', [ProductController::class, 'update'])->name('product.update');
 });
+
+// ログイン
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.process');
+});
+
+//ログアウト
+Route::post('/logout', function () {
+    Auth::logout();
+    return redirect('/home');
+})->name('logout');
+
+//会員登録
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');
+Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
+Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
+Route::post('/register/submit', [RegisterController::class, 'submit'])->name('register.submit');
+Route::get('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
+
+// 通知
+Route::get('/notification', [NotificationController::class, 'index'])->name('notification');
+
+// ログイン後のホーム
+//Route::middleware('auth')->group(function () {
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+//});

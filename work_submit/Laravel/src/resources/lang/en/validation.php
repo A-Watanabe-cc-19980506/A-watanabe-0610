@@ -142,8 +142,11 @@ return [
     */
 
     'custom' => [
-        'attribute-name' => [
-            'rule-name' => 'custom-message',
+        'last_name_kana' => [
+            'regex' => 'セイは全角カタカナで入力してください。',
+        ],
+        'first_name_kana' => [
+            'regex' => 'メイは全角カタカナで入力してください。',
         ],
     ],
 
