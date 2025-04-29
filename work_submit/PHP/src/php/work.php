@@ -1,11 +1,23 @@
 <?php
 session_start();
-$errors = $errors["name_error"]?? [];
+
+// Sessionのエラーメッセージをセット
+$errors = $_SESSION["errors"];
+$name_error = $errors['name_error'] ? $errors['name_error'] : null;
+$age_error = $errors['age_error'] ? $errors['age_error'] : null;
+$gender_error = $errors['gender_error'] ? $errors['gender_error'] : null;
+$content_error = $errors['content_error'] ? $errors['content_error'] : null;
+
+// Sessionのフォーム値をセット
 $form = $_SESSION['form'] ?? [];
-$show_errors = !empty($errors);
- ?>
-                                 
+
+// Sessionをリセット
+$_SESSION = [];
+session_destroy();
+?>
+
 <html>
+
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
@@ -13,6 +25,7 @@ $show_errors = !empty($errors);
     <!----- ビューポート---------->
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
+
 <body>
     <!-- グローバルナビ -->
     <div id="global_top">
@@ -33,8 +46,8 @@ $show_errors = !empty($errors);
             </ul>
         </div>
     </div>
-<!-- ハンバーガー -->
-<div class="nav-drawer">
+    <!-- ハンバーガー -->
+    <div class="nav-drawer">
         <input id="nav-input" type="checkbox" class="nav-unshown">
         <label id="nav-open" for="nav-input">
             <span>
@@ -49,19 +62,19 @@ $show_errors = !empty($errors);
             </ul>
         </div>
     </div>
-<!-- メインコンテンツ -->
-<div id="main">
+    <!-- メインコンテンツ -->
+    <div id="main">
         <!--画像 -->
         <div class="top_area">
             <div class="text_box">
                 <p class="toptext after">果物のある生活を</p>
             </div>
         </div>
-         <!-- 健康・美容・贈品 -->
-         <h2 id="link1" class="subtitle">果物のある生活</h2>
+        <!-- 健康・美容・贈品 -->
+        <h2 id="link1" class="subtitle">果物のある生活</h2>
         <div class="content_1">
-           <!--健康-->
-           <div class="contentchild">
+            <!--健康-->
+            <div class="contentchild">
                 <div class="child_kbz title_kbz kbz1">
                     <h2 class="circle_title circle_title1">健康</h2>
                 </div>
@@ -115,8 +128,8 @@ $show_errors = !empty($errors);
                     </div>
                 </div>
             </div>
-              <!--贈品-->
-              <div class="contentchild">
+            <!--贈品-->
+            <div class="contentchild">
                 <div class="child_kbz title_kbz kbz3">
                     <h2 class="circle_title circle_title3">贈品</h2>
                 </div>
@@ -157,8 +170,8 @@ $show_errors = !empty($errors);
                     </ul>
                 </div>
             </div>
-              <!--ぶどう-->
-              <div class="slide_contents slide_content2">
+            <!--ぶどう-->
+            <div class="slide_contents slide_content2">
                 <div class="all_photo">
                     <img class="photo" src="img/grape.jpg">
                 </div>
@@ -215,10 +228,10 @@ $show_errors = !empty($errors);
                     onclick="setupButtons('slide_content3')"></button>
             </div>
         </div>
-         <!--フォーム-->
+        <!--フォーム-->
         <h2 id="link3" class="subtitle">お問い合わせ</h2>
         <div class="all">
-        <form id="main_form" method="post" action="./confirm.php">
+            <form id="main_form" method="post" action="./confirm.php">
                 <input type="hidden" name="_token" value="csrf_token_value">
                 <div class="form_contents">
                     <!--名前-->
@@ -228,65 +241,74 @@ $show_errors = !empty($errors);
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" required maxlength="30">
-                            <?php if (!empty($errors['name_error'])): ?>
-                           <p class="error_msg"><?= htmlspecialchars($errors['name_error'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php if (!empty($name_error)): ?>
+                                <p class="error_msg"><?= htmlspecialchars($name_error, ENT_QUOTES, 'UTF-8') ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
                     <!--年齢-->
                     <div class="form_name">
-                    <div class="form_name_green">
-                    <strong class="form_name_text">ご年齢</strong>
+                        <div class="form_name_green">
+                            <strong class="form_name_text">ご年齢</strong>
+                        </div>
+                        <div class="form_content">
+                            <select class="form_select" type="select" name="age" required>
+                                <?php
+                                $ages = [
+                                    0 => "20歳未満",
+                                    1 => "20~29歳",
+                                    2 => "30~39歳",
+                                    3 => "40~49歳",
+                                    4 => "50~59歳",
+                                    5 => "60~69歳",
+                                    6 => "70歳以上"
+                                ];
+                                foreach ($ages as $key => $age) {
+                                    $selected = ($_SESSION["form"]["age"] == $key) ? "selected" : "";
+                                    echo "<option value=\"$key\"$selected>" . htmlspecialchars($age) . "</option>";
+                                }
+                                ?>
+                            </select>
+                            <?php if (!empty($age_error)): ?>
+                                <p class="error_msg"><?= htmlspecialchars($age_error, ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                    <div class="form_content">
-                        <select class="form_select" type="select" name="age" required>
-                       <?php
-                    $ages = [
-                    0 =>"20歳未満", 
-                    1 =>"20~29歳",
-                    2 =>"30~39歳",
-                    3 =>"40~49歳",
-                    4 =>"50~59歳",
-                    5 =>"60~69歳",
-                    6 =>"70歳以上"
-                    ];
-                    foreach ($ages as $key => $age) {
-                       $selected = ($_SESSION["form"]["age"] == $key) ? "selected" : "";
-                            echo "<option value=\"$key\"$selected>" .htmlspecialchars($age). "</option>";
-                        }
-                    ?>
-                   </select>
-                    </div>
-                </div>
                     <!--性別-->
                     <div class="form_name">
-                    <div class="form_name_green">
-                    <strong class="form_name_text">性別</strong>
-                    </div>
-                    <div class="form_content">
-                        <div>
-                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>
-                            <label for="radio1">男性</label>
+                        <div class="form_name_green">
+                            <strong class="form_name_text">性別</strong>
+                        </div>
+                        <div class="form_content">
+                            <div>
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>
+                                <label for="radio1">男性</label>
                             </div>
                             <div>
                                 <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
                                 <label for="radio2">女性</label>
                             </div>
-                            </div>
+                            <?php if (!empty($gender_error)): ?>
+                                <p class="error_msg"><?= htmlspecialchars($gender_error, ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
                         </div>
+                    </div>
                     <!--問い合わせ-->
                     <div class="form_name">
-                    <div class="form_name_green">
-                    <strong class="form_name_text">お問い合わせ内容</strong>
+                        <div class="form_name_green">
+                            <strong class="form_name_text">お問い合わせ内容</strong>
+                        </div>
+                        <div class="form_content">
+                            <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+                            <?php if (!empty($content_error)): ?>
+                                <p class="error_msg"><?= htmlspecialchars($content_error, ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                    <div class="form_content">
-                        <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+                    <p class="conform_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                    <div class="sousin">
+                        <input class="form_button" type="submit" value="送信">
                     </div>
-                </div>
-                <p class="conform_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                <div class="sousin">
-                    <input class="form_button" type="submit" value="送信">
-                </div>
             </form>
             <footer>
                 <p class="foter_text">2022 ©Carecon</p>
@@ -295,4 +317,5 @@ $show_errors = !empty($errors);
         <script src="work.js"></script>
     </div>
 </body>
+
 </html>
