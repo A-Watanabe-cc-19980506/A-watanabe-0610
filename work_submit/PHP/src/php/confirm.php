@@ -2,17 +2,31 @@
 session_start();
 $errors = [];
 
+$ages = [
+    0 => "20歳未満",
+    1 => "20~29歳",
+    2 => "30~39歳",
+    3 => "40~49歳",
+    4 => "50~59歳",
+    5 => "60~69歳",
+    6 => "70歳以上",
+];
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($_POST["name"])) {
         $errors["name_error"] = "この項目は必須です。";
     } elseif (mb_strlen($_POST["name"]) > 30) {
         $errors["name_error"] = "30文字以内で入力してください。";
     }
-    if ($_POST["age"] === '') {
+    if (empty($_POST["age"]) && $_POST["age"] != 0) {
         $errors["age_error"] = "この項目は必須です。";
+    } elseif (!array_key_exists($_POST["age"], $ages)) {
+        $errors["age_error"] = "不正な値です。";
     }
     if (empty($_POST["gender"])) {
         $errors["gender_error"] = "この項目は必須です。";
+    } elseif (!in_array($_POST["gender"], [1, 2])) {
+        $errors["gender_error"] = "不正な値です。";
     }
     if (empty($_POST["content"])) {
         $errors["content_error"] = "この項目は必須です。";
@@ -58,23 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
                     <div class="form_content">
                         <input type="hidden" name="age" value="<?php echo htmlspecialchars($_SESSION["form"]["age"]); ?>">
-                        <?php
-                        $ages = [
-                            0 => "20歳未満",
-                            1 => "20~29歳",
-                            2 => "30~39歳",
-                            3 => "40~49歳",
-                            4 => "50~59歳",
-                            5 => "60~69歳",
-                            6 => "70歳以上",
-                        ];
-                        $age_key = $_SESSION["form"]["age"] ?? null;
-                        if (isset($ages[$age_key])) {
-                            echo htmlspecialchars($ages[$age_key]);
-                        } else {
-                            echo "年齢が選択されていません。";
-                        }
-                        ?>
+                        <?php echo htmlspecialchars($ages[$_SESSION["form"]["age"]]); ?>
                     </div>
                 </div>
                 <!--性別-->
