@@ -1,4 +1,5 @@
 <?php
+include 'const.php';
 session_start();
 
 // Sessionのエラーメッセージをセット
@@ -254,15 +255,6 @@ session_destroy();
                         <div class="form_content">
                             <select class="form_select" type="select" name="age" required>
                                 <?php
-                                $ages = [
-                                    0 => "20歳未満",
-                                    1 => "20~29歳",
-                                    2 => "30~39歳",
-                                    3 => "40~49歳",
-                                    4 => "50~59歳",
-                                    5 => "60~69歳",
-                                    6 => "70歳以上"
-                                ];
                                 foreach ($ages as $key => $age) {
                                     $selected = ($_SESSION["form"]["age"] == $key) ? "selected" : "";
                                     echo "<option value=\"$key\"$selected>" . htmlspecialchars($age) . "</option>";
