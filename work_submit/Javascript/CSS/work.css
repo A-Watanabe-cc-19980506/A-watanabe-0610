@@ -1,8 +1,3 @@
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 html {
   scroll-padding-top: 72px;
 }
@@ -62,6 +57,7 @@ html {
     height: 22px;
     vertical-align: middle;
   }
+  /*ハンバーガーアイコン*/
   #nav-open span, 
   #nav-open span:before, 
   #nav-open span:after {
