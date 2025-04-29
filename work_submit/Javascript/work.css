@@ -78,7 +78,6 @@ display: none;
   border-radius: 3px;
   background: #555;
   cursor: pointer;
-
 }
 
 /* 三本線の一番上の棒の位置調整 */
@@ -89,7 +88,6 @@ display: none;
 /* 三本線の一番下の棒の位置調整 */
 .drawer_open span:after {
   bottom: -16px;
-  
 }
 
 .drawer_close{
@@ -115,8 +113,10 @@ display: none;
   background-color: #fff;
   justify-content: center;
   transform: translateX(-105%); 
-  transition:transform 0.3s
+  transition:transform 0.3s;
+  display: flex;
 }
+
 
 .menu_3{
   display: flex;
@@ -139,6 +139,7 @@ display: none;
   display: block;
   opacity: 0.5;
 }
+
 #drawer_input:checked ~ .hamburger_menu{
   display: flex;
   opacity: 1;
