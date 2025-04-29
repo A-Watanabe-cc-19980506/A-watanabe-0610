@@ -1,5 +1,8 @@
 <?php
 session_start();
+$errors = $errors["name_error"]?? [];
+$form = $_SESSION['form'] ?? [];
+$show_errors = !empty($errors);
  ?>
                                  
 <html>
@@ -225,7 +228,9 @@ session_start();
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" required maxlength="30">
-                        <p class="error_msg">               
+                            <?php if (!empty($errors['name_error'])): ?>
+                           <p class="error_msg"><?= htmlspecialchars($errors['name_error'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <!--年齢-->

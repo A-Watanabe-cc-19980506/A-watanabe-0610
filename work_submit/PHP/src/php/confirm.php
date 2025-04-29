@@ -3,7 +3,6 @@ session_start();
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $_SESSION = [];
  if(empty($_POST["name"])) {
     $errors["name_error"] = "この項目は必須です。";
   }
@@ -30,8 +29,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     else {
         $_SESSION["form"] = $_POST;
         $_SESSION["token"] = bin2hex(random_bytes(32));
-        header("Location: confirm.php");
-        exit();
     }}
 ?>
 <html>
