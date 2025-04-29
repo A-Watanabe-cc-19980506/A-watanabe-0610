@@ -785,3 +785,7 @@ footer {
     text-align: center;
     line-height: 25px;
 }
+.error_msg {
+    margin: 0;
+    color: red;
+}

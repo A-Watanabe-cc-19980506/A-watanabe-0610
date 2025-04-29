@@ -22,7 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     elseif(mb_strlen($_POST["content"]) > 1000) {
         $errors["content_error"] = "1000文字以内で入力してください。";
     }
-
     if(count($errors) > 0) {
         $_SESSION["errors"] = $errors;
         header("Location: work.php");
@@ -30,6 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     else {
         $_SESSION["form"] = $_POST;
+        $_SESSION["token"] = bin2hex(random_bytes(32));
         header("Location: confirm.php");
         exit();
     }}
@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <body>
         <div class="inquiry">
             <form id ="main_form" method="post" action="complete.php">
-            <input type="hidden" name="_token" value="<?php echo htmlspecialchars($_SESSION["form"]["name"]); ?>">
+            <input type="hidden" name="_token" value="<?php echo htmlspecialchars($_SESSION["token"]); ?>">
             <div class="form_contents">
                 <!--名前-->
                 <div class="form_name">
@@ -50,13 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <strong class="form_name_text">お名前</strong>
                 </div>
                 <div class="form_content">
-                    <input type="hidden" name="name" required>
-                    <?php
-                    session_start();
-                    ?>
-                    <p><?php
-                    echo htmlspecialchars($_SESSION["form"]["name"] ?? "");
-                    ?></p>
+                    <input type="hidden" name="name" value="<?php echo htmlspecialchars($_SESSION["form"]["name"]); ?>">
+                    <p><?php echo htmlspecialchars($_SESSION["form"]["name"] ); ?></p>
                     </div>
                 </div>
                 <!--年齢-->
@@ -77,14 +72,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     6 => "70歳以上",
                     ];
                     $age_key = $_SESSION["form"]["age"] ?? null;
-
                     if(isset($ages[$age_key])) {
                         echo htmlspecialchars($ages[$age_key]);
                     } else {
                         echo "年齢が選択されていません。";
                     }
                     ?>
-
                     </div>
                 </div>
                 <!--性別-->
@@ -93,11 +86,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <strong class="form_name_text">性別</strong>
                 </div>
                 <div class="form_content">
-                    <input type="hidden" name="gender" required>
-                    <p>
-                    <p><?php
-                    echo htmlspecialchars($_SESSION["form"]["gender"] == 1) ? "男性" : "女性";
-                    ?>
+                    <input type="hidden" name="gender" value="<?php echo htmlspecialchars($_SESSION["form"]["gender"]); ?>">
+                    <p><?php echo ($_SESSION["form"]["gender"] == 1) ? "男性" : "女性"; ?>
                     </p>
                     </div>
                 </div>

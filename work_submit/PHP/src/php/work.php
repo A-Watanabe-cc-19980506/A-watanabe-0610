@@ -1,3 +1,7 @@
+<?php
+session_start();
+ ?>
+                                 
 <html>
 <head>
     <meta charset="utf-8">
@@ -221,6 +225,7 @@
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" required maxlength="30">
+                        <p class="error_msg">               
                         </div>
                     </div>
                     <!--年齢-->

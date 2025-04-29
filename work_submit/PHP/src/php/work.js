@@ -31,3 +31,5 @@ window.addEventListener('scroll', function () {
     targetContent[0].classList.add('slide_active');
   }
   
+ 
+  
