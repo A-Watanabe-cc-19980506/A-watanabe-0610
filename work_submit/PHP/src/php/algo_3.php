@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -75,3 +75,110 @@ $info = [
 
 
 -->
+<html>
+<header>
+  <title>アルゴリズム３</title>
+</header>
+
+<body>
+  <?php
+  function Scoring($score)
+  {
+    if ($score < 30) {
+      $text = "不可";
+    }
+    if (30 <= $score && $score < 60) {
+      $text = "可";
+    }
+    if (60 <= $score && $score < 80) {
+      $text = "良";
+    }
+    if (80 <= $score) {
+      $text = "優";
+    }
+    return $text;
+  }
+  function Failed($kokugo, $suugaku, $eigo, $rika, $syakai, $cnt = 0)
+  {
+    if (Scoring($kokugo) == "不可") {
+      $cnt++;
+    }
+    if (Scoring($suugaku) == "不可") {
+      $cnt++;
+    }
+    if (Scoring($eigo) == "不可") {
+      $cnt++;
+    }
+    if (Scoring($rika) == "不可") {
+      $cnt++;
+    }
+    if (Scoring($syakai) == "不可") {
+      $cnt++;
+    }
+
+    if ($cnt >= 2) {
+      $text = "不可が" . $cnt . "つあるので、落第です。";
+    }
+    if ($cnt <= 1) {
+      $total = $kokugo + $suugaku + $eigo + $rika + $syakai;
+      if ($total < 200) {
+        $text = "合計点数が" . $total . "点なので、落第です。";
+      }
+    }
+    return $text;
+  }
+  function judg()
+  {
+    $textA = "さんの試験結果は以下になります。";
+    $info = [
+      [
+        'name' => '米田',
+        'point' => [
+          '国語' => 40,
+          '数学' => 30,
+          '英語' => 30,
+          '理科' => 20,
+          '社会' => 30,
+        ]
+      ],
+      [
+        'name' => '麦田',
+        'point' => [
+          '国語' => 40,
+          '数学' => 20,
+          '英語' => 10,
+          '理科' => 100,
+          '社会' => 70,
+        ]
+      ],
+      [
+        'name' => '肉倉',
+        'point' => [
+          '国語' => 80,
+          '数学' => 90,
+          '英語' => 70,
+          '理科' => 100,
+          '社会' => 70,
+        ]
+      ]
+    ];
+    for ($i = 0; $i < count($info); $i++) {
+      $kokugo = $info[$i]['point']['国語'];
+      $suugaku = $info[$i]['point']['数学'];
+      $eigo = $info[$i]['point']['英語'];
+      $rika = $info[$i]['point']['理科'];
+      $syakai = $info[$i]['point']['社会'];
+      echo $info[$i]['name'] . $textA . '<br>';
+      echo "国語は" . $kokugo . "点で、成績は" . Scoring($kokugo) . "です。" . '<br>';
+      echo "数学は" . $suugaku . "点で、成績は" . Scoring($suugaku) . "です。" . '<br>';
+      echo "英語は" . $eigo . "点で、成績は" . Scoring($eigo) . "です。" . '<br>';
+      echo "理科は" . $rika . "点で、成績は" . Scoring($rika) . "です。" . '<br>';
+      echo "社会は" . $syakai . "点で、成績は" . Scoring($syakai) . "です。" . '<br>';
+      echo Failed($kokugo, $suugaku, $eigo, $rika, $syakai) . '<br>' . '<br>';
+    }
+  }
+  judg();
+  ?>
+</body>
+
+</html>
