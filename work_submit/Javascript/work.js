@@ -57,9 +57,7 @@ for (let i = 0; i < menu_button.length; i++){
   menu_button.item(i).addEventListener('click',remove_menu);
   function remove_menu(){
     const rem_menu = document.querySelectorAll("#drawer_input");
-    for (let i = 0; i < rem_menu.length; i++){
-    rem_menu.item(i).checked = false
-    }
+    rem_menu.item(0).checked = false
   }
 }
 
