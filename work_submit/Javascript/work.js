@@ -54,10 +54,9 @@ window.addEventListener('scroll', function(){
 /* メニューを押したら白ドロワーが消える*/
 const menu_button = document.querySelectorAll(".menu_link_3");
 for (let i = 0; i < menu_button.length; i++){
-  menu_button.item(i).addEventListener('click',remove_menu);
-  function remove_menu(){
-    const rem_menu = document.querySelectorAll("#drawer_input");
-    rem_menu.item(0).checked = false
-  }
+  menu_button.item(i).addEventListener('click',remove_menu);}
+function remove_menu(){
+  const rem_menu = document.querySelectorAll("#drawer_input");
+  rem_menu.item(0).checked = false
 }
 
