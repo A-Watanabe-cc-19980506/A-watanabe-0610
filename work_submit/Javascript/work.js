@@ -1,4 +1,12 @@
 window.onload = function() {
+    const hamLinks = document.querySelectorAll('#ham a');
+    const hamInput = document.getElementById('ham_input');
+
+    hamLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            hamInput.checked = false; 
+        });
+    });
 
     document.querySelector('.white_before').classList.add('white_after');
 
