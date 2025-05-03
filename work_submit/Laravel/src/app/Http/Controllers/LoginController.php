@@ -65,6 +65,8 @@ class LoginController extends Controller
       if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
         $favorite = Favorite::all()->where('user_id',Auth::user()->id)->pluck('product_id')->toArray();
       }
+      //dd($Product_info['id_data']);
+      //dd($favorite);
       
       return view('users',['Product_info' => $Product_info],['favorite' => $favorite]);
     }

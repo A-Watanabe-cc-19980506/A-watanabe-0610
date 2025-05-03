@@ -4,6 +4,8 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Favorite;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -26,10 +28,15 @@ class AdminController extends Controller
     $Product_info = [];
     $Product_info['id_data'] = $id_data;
     $Product_info['name_data'] = $name_data;
-    $Product_info['price_data'] = $price_data;
+    $Product_info['price_data'] = round($price_data*1.1);
     $Product_info['image_data'] = $image_data;
-    session()->put('credential',2);
+
+    //各ユーザーのお気に入り情報を取得
+    $favorite = [];
+    if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+      $favorite = Favorite::all()->where('user_id',Auth::user()->id)->pluck('product_id')->toArray();
+    }
     
-    return view('users',['Product_info' => $Product_info]);
+    return view('users',['Product_info' => $Product_info],['favorite' => $favorite]);
   }
 }

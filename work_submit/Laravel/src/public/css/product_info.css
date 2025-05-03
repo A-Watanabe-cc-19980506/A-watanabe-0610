@@ -227,8 +227,12 @@ body{
     direction: ltr;
 }
 
-.fav_on{
-    color: red;
+#fav_icon {
+    color: black;
+}
+
+#fav_icon.active {
+    color:red;
 }
 
 .product_name{

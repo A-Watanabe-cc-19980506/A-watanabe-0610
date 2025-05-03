@@ -48,7 +48,7 @@ Route::group(['prefix' => '/notification', 'as' => 'admin.' ],function(){
 // 管理画面
 Route::group(['prefix' => '/', 'as' => 'admin.'], function(){
   //各画面から管理者画面トップに戻る
-  Route::get('/back', 'admin\AdminController@back')->name('back');
+  Route::get('/admin.back', 'admin\AdminController@back')->name('back');
   //ログイン画面から管理者画面へ
   Route::post('/index', 'admin\AdminController@index')->name('index')->middleware('login');
   //管理者画面から一般ユーザー画面へ
@@ -71,7 +71,7 @@ Route::group(['prefix' => '/', 'as' => 'admin.'], function(){
   //お知らせ一覧画面から各お知らせ詳細へ
   Route::get('/announcement.detail', 'UserController@announcement_detail')->name('announcement_detail');
   //お知らせ一覧画面からユーザートップへ
-  Route::get('/back', 'UserController@back')->name('back');
+  Route::get('/users.back', 'UserController@back')->name('back');
 
   //カテゴリ別から各カテゴリ画面へ
   Route::get('/fashion', 'UserController@fashion')->name('fashion');

@@ -21,3 +21,11 @@ $(document).ready(function() {
     });
   });
 });
+
+const fav_icon = document.getElementById('fav_icon');
+
+function fav_change() {
+  fav_icon.classList.toggle("active");
+};
+
+fav_icon.addEventListener("click",fav_change,false);

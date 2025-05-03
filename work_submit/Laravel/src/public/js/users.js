@@ -1,4 +1,4 @@
-//ボタンで切り替える部分
+//*ボタンで切り替える部分*
 
 //ボタン情報
 const product_button = document.getElementById('list');
@@ -41,3 +41,13 @@ favorite_button.addEventListener("click",change_favo_area,false);
 category_button.addEventListener("click",change_category_area,false);
 
 product_list.classList.add('active');
+
+//*値段の表示切り替え*
+
+//価格情報
+const price = document.getElementsByClassName('product_price');
+
+price.toLocaleString();
+
+console.log('¥', price);
+

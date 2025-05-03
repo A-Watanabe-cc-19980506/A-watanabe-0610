@@ -64,7 +64,7 @@
                                 </div>
                                 <div class="product_bottom">
                                     <span class="product_name"><?php echo $Product_info['name_data'][$i]; ?></span>
-                                    <span class="product_price"><?php echo $Product_info['price_data'][$i] * 1.1; ?></span>
+                                    <span class="product_price"><?php echo number_format($Product_info['price_data'][$i]) ?></span>
                                 </div>
                             </div>
                         </a>
@@ -74,13 +74,33 @@
         </div>
       <!-- お気に入り -->
         <div id="favorite_content">
-        
+            <?php 
+                if (Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0) {
+                    for($i = 0; $i < count($Product_info['id_data']); $i++): 
+                        if(in_array($Product_info['id_data'][$i],$favorite)){?>
+                            <div class="triple_div_parent">
+                                <div class="triple_div_child" style="">
+                                    <a class="product_link" href="{{ route('product_info',"id=$i")}}">
+                                        <div class="product_list_div">
+                                            <div class="product_upper">
+                                                <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i])}}" class="product_img">
+                                            </div>
+                                            <div class="product_bottom">
+                                                <span class="product_name"><?php echo $Product_info['name_data'][$i]; ?></span>
+                                                <span class="product_price"><?php echo $Product_info['price_data'][$i] * 1.1; ?></span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        <?php 
+                        }
+                    endfor;
+                    ?>
             <?php
-            if (Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0) {
-                
-            }else{
-                echo 'お気に入り機能はログインするとご利用できます。';
-            }
+                }else{
+                    echo 'お気に入り機能はログインするとご利用できます。';
+                }
             ?>
         </div>
       <!-- カテゴリ -->
