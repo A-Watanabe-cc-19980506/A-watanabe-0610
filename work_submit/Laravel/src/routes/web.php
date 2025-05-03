@@ -65,8 +65,6 @@ Route::group(['prefix' => '/', 'as' => 'admin.'], function(){
   //ユーザートップから商品一覧へ
   Route::get('/product_info', 'UserController@product_info')->name('product_info');
   //ユーザートップからお知らせ一覧画面へ
-  Route::get('/notification', 'LoginController@notification')->name('notification');
-  //ユーザートップからお知らせ一覧画面へ
   Route::get('/announcement.list', 'UserController@announcement_list')->name('announcement_list');
   //お知らせ一覧画面から各お知らせ詳細へ
   Route::get('/announcement.detail', 'UserController@announcement_detail')->name('announcement_detail');

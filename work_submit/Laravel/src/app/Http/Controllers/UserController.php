@@ -15,13 +15,10 @@ class UserController extends Controller
         $id = $request -> input('id');
         $id_data = Product::all()->pluck('id')->toArray();
         $product_id = $id_data["$id"];
-        //dd($product_id);
 
         //連想配列定義
         $id_data = Product::where('id',$product_id)->first();
-        $id_data['price'] = round($id_data['price']*1.1,0);
-
-        dd($id_data);
+        $id_data['price'] = number_format($id_data['price']*1.1);
 
         return view('product_info',['id_data' => $id_data]);
     }
@@ -38,7 +35,6 @@ class UserController extends Controller
         $Product_info['name_data'] = $name_data;
         $Product_info['price_data'] = $price_data;
         $Product_info['image_data'] = $image_data;
-        session()->put('credential',2);
 
         return view('users',['Product_info' => $Product_info]);
     }
@@ -63,6 +59,8 @@ class UserController extends Controller
 
         $active_anc = $start_day -> intersect($end_day);
 
+        $created_at = [];
+
         for($i = 0;$i < count($active_anc) ;$i++){
             $created_at[] = $active_anc[$i]['created_at'] -> format('Y/m/d');
             $active_anc[$i]['auth'] = $request -> input('auth');
@@ -70,9 +68,6 @@ class UserController extends Controller
 
         $Notification_info = $active_anc;
         $Notification_info['created_at'] = $created_at;
-        $Notification_info['auth'] = $request -> input('auth');
-
-        //dd($Notification_info);
 
         return view('announcement',['Notification_info' => $Notification_info]);
     }
@@ -87,8 +82,6 @@ class UserController extends Controller
         $active_anc = $start_day -> intersect($end_day);
 
         $Notification_info = $active_anc[$id];
-        $Notification_info['auth'] = $request -> input('auth');
-        //dd($Notification_info);
         
         return view('anc_detail',['Notification_info' => $Notification_info]);
     }

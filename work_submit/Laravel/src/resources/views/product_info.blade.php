@@ -3,7 +3,7 @@
 ?>
 <html>
     <head>
-        <title></title>
+        <title><?php echo $id_data['name'] ?></title>
         <!-- ajax用にjQuery読み込み -->
         <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
         <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -20,7 +20,7 @@
             </div>
             <div class="end-section">
                 <ul class="header_ul">
-                    <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{route('announcement_list')}}">お知らせ</a></li>
                     <li class="header_li">
                       <a class="li_a" href="{{ route('logout')}}">
                         <?php
@@ -55,7 +55,7 @@
             <div class="right_div">
               <p class="product_name"><?php echo $id_data['name'] ?></p>
                 <span class="material-symbols-outlined fav_on" id="fav_icon">favorite</span>
-                <p><span class="price">&yen;<?php echo $id_data['price']*1.1 ?></span>(税込)</p>
+                <p><span class="price">&yen;<?php echo $id_data['price'] ?></span>(税込)</p>
               <div class="note">
                 <p><strong>注意事項</strong></p>
                 <p>発送にはご注文から最長で1週間かかります。</p>

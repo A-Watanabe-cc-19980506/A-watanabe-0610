@@ -10,6 +10,6 @@
         <div>
             <p><?php echo $Notification_info['text']; ?></p>
         </div>
-        <a href="{{route('announcement_list',['auth' => $Notification_info['auth']])}}">お知らせ一覧へ戻る</a>
+        <a href="{{route('announcement_list')}}">お知らせ一覧へ戻る</a>
     </body>
 </html>

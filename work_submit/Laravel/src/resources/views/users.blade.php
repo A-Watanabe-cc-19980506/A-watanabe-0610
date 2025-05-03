@@ -19,24 +19,26 @@
             <div class="end-section">
                 <ul class="header_ul">
                     <li class="header_li"><a class="li_a" href="{{route('announcement_list')}}">お知らせ</a></li>
-                    <li class="header_li"><a class="li_a" href="{{ route('logout')}}">
-                        <?php
-                            if (Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0) {
-                                echo 'ログアウト';
-                            }else{
-                                echo 'ログイン';
-                            }
-                        ?>
-                    </a></li>
+                    <li class="header_li">
+                        <a class="li_a" href="{{ route('logout')}}">
+                            <?php
+                                if (Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0) {
+                                    echo 'ログアウト';
+                                }else{
+                                    echo 'ログイン';
+                                }
+                            ?>
+                        </a>
+                    </li>
                     <li class="header_li">
                         <a class="li_a" href="{{ route('filter')}}">
-                        <?php
-                            if (Auth::id() != NULL && Auth::user()->role == 1) {
-                                echo '管理画面';
-                            }else{
-                                echo '会員登録';
-                            }
-                        ?>
+                            <?php
+                                if (Auth::id() != NULL && Auth::user()->role == 1) {
+                                    echo '管理画面';
+                                }else{
+                                    echo '会員登録';
+                                }
+                            ?>
                         </a>
                     </li>
                 </ul>  
