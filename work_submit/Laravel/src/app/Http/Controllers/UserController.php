@@ -19,6 +19,9 @@ class UserController extends Controller
 
         //連想配列定義
         $id_data = Product::where('id',$product_id)->first();
+        $id_data['price'] = round($id_data['price']*1.1,0);
+
+        dd($id_data);
 
         return view('product_info',['id_data' => $id_data]);
     }

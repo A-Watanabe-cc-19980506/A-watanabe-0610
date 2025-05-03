@@ -64,7 +64,7 @@
                                 </div>
                                 <div class="product_bottom">
                                     <span class="product_name"><?php echo $Product_info['name_data'][$i]; ?></span>
-                                    <span class="product_price"><?php echo number_format($Product_info['price_data'][$i]) ?></span>
+                                    <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
                                 </div>
                             </div>
                         </a>
@@ -87,7 +87,7 @@
                                             </div>
                                             <div class="product_bottom">
                                                 <span class="product_name"><?php echo $Product_info['name_data'][$i]; ?></span>
-                                                <span class="product_price"><?php echo $Product_info['price_data'][$i] * 1.1; ?></span>
+                                                <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
                                             </div>
                                         </div>
                                     </a>
