@@ -1,18 +1,18 @@
-/*   トップテキスト   */
+//トップテキスト
 const topText = document.getElementsByClassName('top_text');
 topText[0].classList.add('top_text_after');
-/*   果物のある生活   */
-/*タイトル */
+//果物のある生活
+//タイトル
 const circleTitle = document.getElementsByClassName('circle_title');
 circleTitle[0].classList.add('circle_title_after1');
 circleTitle[1].classList.add('circle_title_after2');
 circleTitle[2].classList.add('circle_title_after3');
-/*まる*/
+//まる
 const titleBg = document.getElementsByClassName('title_bg');
 titleBg[0].classList.add('bg_color_1')
 titleBg[1].classList.add('bg_color_2')
 titleBg[2].classList.add('bg_color_3')
-/*文章*/
+//文章
 window.addEventListener('scroll', function(){
   const scroll = window.scrollY;
   const windowHeight = window.innerHeight;
@@ -24,8 +24,8 @@ window.addEventListener('scroll', function(){
     }
   });
 });
-/*果物紹介*/
-/*ボタン*/
+//果物紹介
+//ボタン
 //オレンジ
 window.addEventListener('DOMContentLoaded', () => {
   const buttons1 = document.querySelectorAll('.select_1');

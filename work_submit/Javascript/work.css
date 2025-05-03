@@ -1,4 +1,4 @@
-html {
+html{
     scroll-padding-top: 72px;
 }
 /*グローバルナビ*/
@@ -72,7 +72,7 @@ html {
 #nav-open span:after {
     bottom: -16px;
 }
-/*閉じる用*/
+/*閉じる*/
 #nav-close {
     display: none;
     position: fixed;
@@ -100,11 +100,11 @@ html {
     display: flex;
     justify-content: center;
 }
-#nav-input:checked  #nav-close {
+#nav-input:checked ~ #nav-close {
     display: block;
     opacity: .5;
 }
-#nav-input:checked  #nav-content {
+#nav-input:checked ~ #nav-content {
     -webkit-transform: translateX(0%);
     transform: translateX(0%);
     box-shadow: 6px 0 25px rgba(0,0,0,.15);
