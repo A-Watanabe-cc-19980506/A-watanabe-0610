@@ -15,11 +15,11 @@
         <input class="text_input_w100" type="text" name="price" id="price" required minlength="1" maxlength="9" value="{{ $product['price'] }}">
 
         <p class="label">カテゴリ</p>
-        <span>{{ $product['category'] }}</span>
+        <span>{{ $product->category->category }}</span>
 
         <p class="label" style="margin-top: 30px;">商品画像</p>
         <img src="{{ asset($product['image_path']) }}" class="product_div">
-        
+      
         <input class="submit_btn" type="submit" value="更新">
       </form>
       <div class="back_btn">
