@@ -13,15 +13,14 @@
     if(empty($_POST['question'])){
         $_SESSION['flash']['question'] = 'この項目は必須です。';
     }
-    if(!$_POST){
-      header('Location: /HP/work.php');
-      exit();
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: /HP/work.php');
+        exit();
     }
     if(empty($_POST['name']) || empty($_POST['age']) || empty($_POST['sex']) || empty($_POST['question'])){
         $_SESSION['flash']['error'] = '必須項目が未入力です。';
         header('Location: /HP/work.php#form');
         exit();
-      header('Location: /HP/work.php#form');
     }
 
     $form_data_to_save = $_POST; // まずPOSTデータをコピー

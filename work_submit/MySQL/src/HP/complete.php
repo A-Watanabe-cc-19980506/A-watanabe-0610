@@ -2,8 +2,9 @@
 session_start();
 require_once 'db_connect.php'; // DB接続
 
-if(!$_POST){
-    header('Location: /HP/work.php'); 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: /HP/work.php');
+    exit();
 }
 
 // 完了画面用トークンを取得
