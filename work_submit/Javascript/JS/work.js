@@ -1,18 +1,3 @@
-/*ハンバーガー */
-window.onload = function () {
-  var nav = document.getElementsById('nav-content');
-  var hamburger = document.getElementsById('.nav-input:checked');
-  var blackBg = document.getElementsById('.nav-close')
-
-  hamburger.addEventListener('click', function () {
-    nav.classList.toggle('.nav-open');
-  });
-  blackBg.addEventListener('click', function () {
-    nav.classList.toggle('.nav-open');
-  });
-};
-console.log(window)
-
 /*   トップテキスト   */
 const topText = document.getElementsByClassName('top_text');
 topText[0].classList.add('top_text_after');
