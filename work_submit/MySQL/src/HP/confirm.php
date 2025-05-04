@@ -1,37 +1,44 @@
 <?php
     session_start();
-
+    $is_valid = true;
+    $ageRange = ["20歳未満","20~29歳","30~39歳","40~49歳","50~59歳","60~69歳","70歳以上"];
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Location: /HP/work.php');
         exit();
     }
     if(empty($_POST['name'])){
-        $_SESSION['flash']['name'] = 'この項目は必須です。';
-        $redirect = true;
+        $_SESSION['flash']['name'] = 'お名前は必ず入力してください。';
+        $is_valid = false;
     }elseif(mb_strlen($_POST['name'], 'UTF-8') > 30){
         $_SESSION['flash']['name'] = 'お名前は30文字以内で入力してください。'; 
-        $redirect = true;
+        $is_valid = false;
     }
     if(empty($_POST['age'])){
-        $_SESSION['flash']['age'] = 'この項目は必須です。';
-        $redirect = true;
+        $_SESSION['flash']['age'] = 'ご年齢は必ず入力してください。';
+        $is_valid = false;
+    }elseif (!in_array($_POST['age'], $ageRange, true)) {
+        $_SESSION['flash']['age'] = '選択されたご年齢の値が無効です。';
+        $is_valid = false;
     }
     if(empty($_POST['sex'])){
-        $_SESSION['flash']['sex'] = 'この項目は必須です。';
-        $redirect = true;
+        $_SESSION['flash']['sex'] = '性別は必ず入力してください。';
+        $is_valid = false;
+    }elseif ($_POST['sex'] !== '1' && $_POST['sex'] !== '2') {
+        $_SESSION['flash']['sex'] = '選択された性別の値が無効です。';
+        $is_valid = false;
     }
     if(empty($_POST['question'])){
-        $_SESSION['flash']['question'] = 'この項目は必須です。';
-        $redirect = true;
+        $_SESSION['flash']['question'] = 'お問い合わせ内容は必ず入力してください。';
+        $is_valid = false;
     }elseif(mb_strlen($_POST['question'], 'UTF-8') > 1000){
         $_SESSION['flash']['question'] = 'お問い合わせ内容は1000文字以内で入力してください。'; 
-        $redirect = true;
+        $is_valid = false;
     }
     if(mb_strlen($_POST['request'], 'UTF-8') > 1000){
         $_SESSION['flash']['request'] = 'ご要望は1000文字以内で入力してください。';
-        $redirect = true;
+        $is_valid = false;
     }
-    if($redirect == true){
+    if($is_valid == false){
         header('Location: /HP/work.php#form');
         exit();
     }
