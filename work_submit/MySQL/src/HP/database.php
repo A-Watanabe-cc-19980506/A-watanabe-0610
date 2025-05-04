@@ -8,28 +8,8 @@
         <link rel="stylesheet" href="work.css">
     </head>
 
-    <?php
-    function dbConnect() {
-        $host = 'db'; // DockerComposeのサービス名をホスト名として使う
-        $db = 'database';
-        $charset = 'utf8mb4';
-        $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
-        $user = 'user';
-        $pass = 'password';
-
-        $options = [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ];
-
-        try {
-            $pdo = new PDO($dsn, $user, $pass, $options);
-            return $pdo;
-        } catch (PDOException $e) {
-            die("データベース接続エラー: " . $e->getMessage());
-        }
-    }
+<?php
+    require_once 'db_connect.php';
     $pdo = dbConnect();
     $sql = "SELECT id, gender, age, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
     try {

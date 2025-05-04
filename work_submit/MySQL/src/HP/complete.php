@@ -2,6 +2,10 @@
 session_start();
 require_once 'db_connect.php'; // DB接続
 
+if(!$_POST){
+    header('Location: /HP/work.php'); 
+}
+
 // 完了画面用トークンを取得
 $session_token_complete = isset($_SESSION['csrf_token_complete']) ? $_SESSION['csrf_token_complete'] : null;
 // トークンがない場合

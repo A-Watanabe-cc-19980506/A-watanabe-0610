@@ -86,7 +86,7 @@
                 ?>
              </div>
             <div id="last_check">上記の内容でお間違いなければ、送信ボタンを押してください。</div>
-            <form action="complete.php" method="GET">
+            <form action="complete.php" method="POST">
                 <div id="confirm_button">
                     <button class="form_button">送信</button><button class="form_button" type="button" onclick="history.back(-1)">戻る</button>
                 </div>
