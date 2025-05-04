@@ -17,3 +17,12 @@ JOIN scores ON students.id = scores.student_id
 JOIN subjects ON scores.subject_id = subjects.id
 GROUP BY students.id, students.`name`
 ORDER BY students.id;
+
+
+
+-- mysql　hp3
+CREATE TABLE contact_info (id INT PRIMARY KEY, NAME CHAR(30), age INT(1), gender INT(1), question TEXT,
+display_flg BOOLEAN, repuest TEXT);
+show full columns from contact_info;
+
+ALTER TABLE contact_info MODIFY COLUMN id NOT NULL;
