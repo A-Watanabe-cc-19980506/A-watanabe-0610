@@ -231,6 +231,7 @@ $_SESSION['csrf_token'] = $csrf_token;
                             <th>ご要望</th>
                             <td>
                                 <textarea class="message" name="request" maxlength="1000"></textarea>
+                                <div class="error_message"><?php echo isset($flash['request']) ? $flash['request'] : null ?></div>
                             </td>
                 </table>
                 <div class="center"><input type="checkbox" name='display_flg' value='1'/>お問い合わせ内容を公開する</div>

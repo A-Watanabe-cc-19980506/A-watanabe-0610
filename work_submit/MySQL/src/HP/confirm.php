@@ -1,24 +1,37 @@
 <?php
     session_start();
 
-    if(empty($_POST['name'])){
-        $_SESSION['flash']['name'] = 'この項目は必須です。';
-    }
-    if(empty($_POST['age'])){
-        $_SESSION['flash']['age'] = 'この項目は必須です。';
-    }
-    if(empty($_POST['sex'])){
-        $_SESSION['flash']['sex'] = 'この項目は必須です。';
-    }
-    if(empty($_POST['question'])){
-        $_SESSION['flash']['question'] = 'この項目は必須です。';
-    }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Location: /HP/work.php');
         exit();
     }
-    if(empty($_POST['name']) || empty($_POST['age']) || empty($_POST['sex']) || empty($_POST['question'])){
-        $_SESSION['flash']['error'] = '必須項目が未入力です。';
+    if(empty($_POST['name'])){
+        $_SESSION['flash']['name'] = 'この項目は必須です。';
+        $redirect = true;
+    }elseif(mb_strlen($_POST['name'], 'UTF-8') > 30){
+        $_SESSION['flash']['name'] = 'お名前は30文字以内で入力してください。'; 
+        $redirect = true;
+    }
+    if(empty($_POST['age'])){
+        $_SESSION['flash']['age'] = 'この項目は必須です。';
+        $redirect = true;
+    }
+    if(empty($_POST['sex'])){
+        $_SESSION['flash']['sex'] = 'この項目は必須です。';
+        $redirect = true;
+    }
+    if(empty($_POST['question'])){
+        $_SESSION['flash']['question'] = 'この項目は必須です。';
+        $redirect = true;
+    }elseif(mb_strlen($_POST['question'], 'UTF-8') > 1000){
+        $_SESSION['flash']['question'] = 'お問い合わせ内容は1000文字以内で入力してください。'; 
+        $redirect = true;
+    }
+    if(mb_strlen($_POST['request'], 'UTF-8') > 1000){
+        $_SESSION['flash']['request'] = 'ご要望は1000文字以内で入力してください。';
+        $redirect = true;
+    }
+    if($redirect == true){
         header('Location: /HP/work.php#form');
         exit();
     }
