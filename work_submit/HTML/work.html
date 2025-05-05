@@ -1,13 +1,14 @@
 <html>
     <head>
+        <title>HTMLを書いてみよう！</title>
+        <meta charset="utf-8">
+        <meta name="description" content="HTMLでよく使うタグについて学べます。">
     </head>
     <body>
-        <heder>
-            <h1>
-                <font size="5">  よく使うタグをいくつか使ってみましょう </font>
-            </h1>
-        </heder>
-        <dive>
+        <h1>
+            よく使うタグをいくつか使ってみましょう
+        </h1>
+        <div>
             <section>
                 <p>はじめはtableタグ</p>
                 <p>次にimgタグ</p>
@@ -16,70 +17,68 @@
             </section>
             <br>
             <section>
-                <section>
-                    <p style="margin-left:25;">1.tableタグ</p>
-                    <p style="margin-left:40;">CSSを使えばtableの枠線をつけることができます。</p>
-                    <table style="margin:40;">
-                        <tr><th>名前</th><th>年齢</th><th>出身</th></tr>
-                        <tr><td>田中</td><td>20</td><td>東京</td></tr>
-                        <tr><td>山田</td><td>30</td><td>大阪</td></tr>
-                    </table>
-                </section>
-                <section>
-                    <p style="margin-left:25;">2.imgタグ</p>
-                    <p style="margin-left:40;">画像が表示されない場合のaltも設定して下さい。</p>
-                    <img src="code.jpg" alt="サンプル" hspace="31" vspace="10">
-                </section>
-                <section>
-                    <p style="margin-left:25;">3.ulタグ</p>
-                    <p style="margin-left:40;">CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
-                    
-                    <ul type="circle" style="margin-left:30;">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>Javascript</li>
-                    </ul>
-                </section>
-                <section>
-                    <p style="margin-left:25;">4.formタグ</p>
-                    <p style="margin-left: 40;">会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p> 
-                    <p style="margin-left: 40;">HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
-                    <form action="/form.php" method="post" style="margin-left:40;">
-                        <div>
-                            <lanel for="name">お名前</lanel>：
-                            <input type="text" name="name" id="name" placeholder="田中 太郎">
-                        </div>
-                        <div>
-                            <label for="gender">性別</label>：
-                            男性<input type="radio" name="gender" id="gender">
-                            女性<input type="radio" name="gender" id="gender">
-                        </div>
-                        <div>
-                            <label for="age">年齢</label>：
-                            <select name="age" id="age">
-                                <option value="20歳未満">20歳未満</option>
-                                <option value="20-29歳">20-29歳</option>
-                                <option value="30-39歳">30-39歳</option>
-                                <option value="40-49歳">40-49歳</option>
-                                <option value="50-59歳">50-59歳</option>
-                                <option value="60歳以上">60歳以上</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="massage">抱負</label>：
-                            <textarea nema="massage" id="massage"></textarea>
-                        </div>
-                        <div>
-                            <button type="submit">送信</button>
-                        </div>
-                    </form>
-                </section>
-                <section>
-                    <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
-                    <a href="#">トップへ戻る</a>
-                    <p>他に使ってみたいタグがあったらこちらの下に書いてみてください！</p>
-                </section>
+                <h2>1.tableタグ</h2>
+                <p>CSSを使えばtableの枠線をつけることができます。</p>
+                <table>
+                    <tr><th>名前</th><th>年齢</th><th>出身</th></tr>
+                    <tr><td>田中</td><td>20</td><td>東京</td></tr>
+                    <tr><td>山田</td><td>30</td><td>大阪</td></tr>
+                </table>
             </section>
-        </dive>
+            <section>
+                <h2>2.imgタグ</h2>
+                <p>画像が表示されない場合のaltも設定して下さい。</p>
+                <img src="code.jpg" alt="サンプル">
+            </section>
+            <section>
+                <h2>3.ulタグ</h2>
+                <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+                    
+                <ul type="circle">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>Javascript</li>
+                </ul>
+            </section>
+            <section>
+                <h2>4.formタグ</h2>
+                <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p> 
+                <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
+                <form action="/form.php" method="post">
+                    <div>
+                        <label for="name">お名前</label>：
+                        <input type="text" name="name" id="name" placeholder="田中 太郎">
+                    </div>
+                    <div>
+                        <label for="gender">性別</label>：
+                        男性<input type="radio" name="gender" id="gender">
+                        女性<input type="radio" name="gender" id="gender">
+                    </div>
+                    <div>
+                        <label for="age">年齢</label>：
+                        <select name="age" id="age">
+                            <option value="20歳未満">20歳未満</option>
+                            <option value="20-29歳">20-29歳</option>
+                            <option value="30-39歳">30-39歳</option>
+                            <option value="40-49歳">40-49歳</option>
+                            <option value="50-59歳">50-59歳</option>
+                            <option value="60歳以上">60歳以上</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="massage">抱負</label>：
+                        <textarea nama="massage" id="massage"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit">送信</button>
+                    </div>
+                </form>
+            </section>
+            <section>
+                <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
+                <a href="#">トップへ戻る</a>
+                <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+            </section>
+        </div>
     </body>
 </html>
