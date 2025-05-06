@@ -120,10 +120,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                  <!--公開/非公開-->
                  <p>
                  </p>
-                 <?php $display_flg = $_SESSION["form"]["display_flg"] ?? "2"; ?>
-                <input type="hidden" name="display_flg" value="<?php echo htmlspecialchars($display_flg); ?>">
+                 <?php
+                  $display_flg = isset($_POST['display_flg']) ? 1 : 0; ?>
+                <input type="hidden" name="display_flg" value="<?php echo $display_flg; ?>">
                 <p style="font-family: serif; text-align: center; color: <?php echo $display_flg == "1" ? 'red' : 'black'; ?>;">
-             <?php echo $display_flg == "1" ? "公開する" : "公開しない"; ?>
+                <?php echo $display_flg == "1" ? "公開する" : "公開しない"; ?>
                 </p>
                 </div>
                 </div>

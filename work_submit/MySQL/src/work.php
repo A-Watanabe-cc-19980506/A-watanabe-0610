@@ -298,16 +298,8 @@ $show_errors = !empty($errors);
                     <!--公開/非公開-->
                     <div class="form_name" style="width: 100%; height: 50px; text-align: center;">
                         <div style="width: 500px; margin: 20px auto;">
-                        <input type="hidden" name="display_flg" value="2"> 
                             <input style="transform: scale(1);" type="checkbox" name="display_flg" value="1">
                             <p style="font-family: Serif; display: inline;">問い合わせ内容を公開する</p>
-                            <?php $display_flg = $_SESSION["hidden"]["display_flg"] ?? null; ?>
-                    <p><?php if ($display_flg == 1) {
-                        echo '<p style="font-family: serif; color: red; text-align: center;">公開する</p>';
-                    } elseif ($display_flg == 2) {
-                        echo '<p style="font-family: serif; color: red; text-align: center;">公開しない</p>';
-                    } 
-                    ?>
                         </div>
                     </div>
                 </div>
