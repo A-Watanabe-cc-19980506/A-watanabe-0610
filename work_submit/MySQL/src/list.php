@@ -49,7 +49,7 @@ $data = [
                 </tr>
             </thead>
             <tbody>
-            G
+            
                 <?php foreach ($data as $entry): ?>
             <tr>
                 <td><?= htmlspecialchars($entry['id']) ?></td>
