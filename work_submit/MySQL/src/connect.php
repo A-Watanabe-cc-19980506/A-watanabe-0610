@@ -1,15 +1,15 @@
 <?php
- $dbuser = "user";
- $dbpass = "password";
- $server = "db";
- $db = "database";
- $dsn = "mysql:host=$server;dbname=$db;charset=utf8mb4";
+$dbuser = "user";
+$dbpass = "password";
+$server = "db";
+$dbname = "database";
+$dsn = "mysql:host=$server;dbname=$dbname;charset=utf8mb4";
+
 try {
-    $dbh = new PDO($dsn, $dbuser, $dbpass);
-    echo "接続成功!";
-    }
-    catch (PDOException $e) {
-        echo "接続失敗: " . $e->getMessage() . "<br>";
-        exit;
-    }
+    $pdo = new PDO($dsn, $dbuser, $dbpass, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, 
+    ]);
+} catch (PDOException $e) {
+    exit('DB接続エラー: ' . $e->getMessage());
+}
 ?>
