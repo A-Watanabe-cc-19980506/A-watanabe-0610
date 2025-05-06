@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $gender = $_POST['gender'];
         $question =$_POST['content'];
         $request = $_POST['request'];
-        $display_flg = isset($_POST['display_flg']) ? 1 : 0;
+        $display_flg = empty($_POST['display_flg']) ? 0: 1;
   
     $sql = "INSERT INTO contact_info (name, age, gender, question, request, display_flg)
             VALUES (:name, :age, :gender, :question, :request, :display_flg)";

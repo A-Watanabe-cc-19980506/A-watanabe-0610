@@ -30,7 +30,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["form"] = $_POST;
         $_SESSION["token"] = bin2hex(random_bytes(32));
     }}
-
 ?>
 <html>
     <head>
@@ -121,7 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                  <p>
                  </p>
                  <?php
-                  $display_flg = isset($_POST['display_flg']) ? 1 : 0; ?>
+                  $display_flg = empty($_POST['display_flg']) ? 0 : 1; ?>
                 <input type="hidden" name="display_flg" value="<?php echo $display_flg; ?>">
                 <p style="font-family: serif; text-align: center; color: <?php echo $display_flg == "1" ? 'red' : 'black'; ?>;">
                 <?php echo $display_flg == "1" ? "公開する" : "公開しない"; ?>
