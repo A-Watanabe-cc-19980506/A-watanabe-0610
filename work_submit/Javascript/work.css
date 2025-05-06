@@ -626,75 +626,131 @@ h4 {
     width: 90%;
 }
 
-form {
-    display: block;
-    margin-top: 0em;
-    unicode-bidi: isolate;
-    margin-block-end: 1em;
-}
-
-.form_low {
+.form_name {
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    height: auto;
 }
 
-.form_item {
+.form_name_text {
     padding: 10px;
     width: 30%;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     background-color: #D5EAD8;
 }
-
-.form_it_text {
-    font-family: Serif;
+.form_name_green {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
 }
-
-.form_contents {
+.form_name_text {
+    font-family: serif;
+    text-align: center;
+}
+.form_content {
     padding: 10px;
     width: 70%;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
-    border-bottom: 1px solid silver;
 }
-
 .form_input {
     width: 100%;
     height: 50%;
     border: solid 1px silver;
 }
-
 input:not([type="image" i]) {
     box-sizing: border-box;
 }
-
 input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
     overflow-clip-margin: 0px !important;
     overflow: clip !important;
 }
-
 input[type="text" i] {
     padding-block: 1px;
     padding-inline: 2px;
 }
-
-.form_text {
-    font-size: 8px;
-}
-
 .form_select {
     width: 100%;
     height: 50%;
     border: solid 1px silver;
 }
-
+select:not(:-internal-list-box) {
+    overflow: visible !important;
+}
+select:not(:-internal-list-box):not([multiple]) option {
+    min-inline-size: 24px;
+    min-block-size: max(24px, 1lh);
+    font-weight: -internal-auto-base(normal, inherit);
+    padding-block-end: -internal-auto-base(1px, 0);
+    display: -internal-auto-base(block, flex);
+    align-items: center;
+    padding-inline: -internal-auto-base(2px, 0.5em);
+    gap: 0.5em;
+}
+input[type="radio" i] {
+    background-color: initial;
+    cursor: default;
+    appearance: auto;
+    box-sizing: border-box;
+    margin: 3px 3px 0px 5px;
+    padding: initial;
+    border: initial;
+}
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+input {
+text-rendering: auto;
+color: fieldtext;
+letter-spacing: normal;
+word-spacing: normal;
+line-height: normal;
+text-transform: none;
+text-indent: 0px;
+text-shadow: none;
+display: inline-block;
+text-align: start;
+}
+label {
+    cursor: default;
+}
 .form_textarea {
     width: 100%;
-    height: 100%;
+    height: 80%;
     resize: none;
     border: solid 1px silver;
 }
+textarea {
+    font-family: monospace;
+    text-rendering: auto;
+    color: fieldtext;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: normal;
+    text-transform: none;
+    text-indent: 0px;
+    text-shadow: none;
+    display: inline-block;
+    text-align: start;
+    appearance: auto;
+    -webkit-rtl-ordering: logical;
+    cursor: text;
+    overflow-wrap: break-word;
+    background-color: field;
+    column-count: initial !important;
+    box-sizing: border-box;
+    margin: 0em;
+    padding: 2px;
+    white-space: pre-wrap;
+        }
+
+
+
+
 
 .conform_text {
     margin-top: 50px;

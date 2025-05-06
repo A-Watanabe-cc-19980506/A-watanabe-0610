@@ -192,7 +192,7 @@ input {
     filter: opacity(80%);
     width: 100%;
     height: 38vw;
-    background-image: url(../php/img/main.jpg);
+    background-image: url(main.jpg);
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
@@ -788,4 +788,20 @@ footer {
 .error_msg {
     margin: 0;
     color: red;
+}
+
+
+.inquiry_list {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    border: solid 1px silver;
+}
+.inquiry_list th{
+    background-color: #D5EAD8;    
+    border: solid 1px silver;
+}
+.inquiry_list td{
+    padding: 8px;
+    border: solid 1px silver;
 }
