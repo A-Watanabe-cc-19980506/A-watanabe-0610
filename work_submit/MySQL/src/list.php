@@ -7,29 +7,6 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute();
 
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-// // DB取得結果のダミー
-// $data = [
-//     [
-//         'id' => 1,
-//         'age' => 1, // 20~29歳
-//         'gender' => 1, // 男性
-//         'question' => 'PHPの使い方を教えてください。'
-//     ],
-//     [
-//         'id' => 2,
-//         'age' => 2, // 30~39歳
-//         'gender' => 2, // 女性
-//         'question' => 'MySQLとの連携がうまくいきません。'
-//     ],
-//     [
-//         'id' => 3,
-//         'age' => 0, // 20歳未満
-//         'gender' => 1, // 男性
-//         'question' => 'HTMLとCSSの勉強方法を教えてほしいです。'
-//     ]
-// ];
-
 ?>
 
 <html>
