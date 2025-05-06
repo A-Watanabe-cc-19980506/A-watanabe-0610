@@ -21,8 +21,6 @@ ORDER BY students.id;
 
 
 -- mysql　hp3
-CREATE TABLE contact_info (id INT PRIMARY KEY, NAME CHAR(30), age INT(1), gender INT(1), question TEXT,
-display_flg BOOLEAN, repuest TEXT);
-show full columns from contact_info;
+CREATE TABLE contact_info (id INT PRIMARY KEY auto_increment, name CHAR(30) NOT NULL, age INT(1) NOT NULL, gender INT(1) NOT NULL, question TEXT NOT NULL, display_flg BOOLEAN NOT NULL, request TEXT);
 
-ALTER TABLE contact_info MODIFY COLUMN id NOT NULL;
+
