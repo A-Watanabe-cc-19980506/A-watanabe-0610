@@ -60,21 +60,21 @@
                 <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
                 <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
                 <form action="" method="post">
-                    <label for="name">
+                    <label>
                         お名前：
-                        <input id="name" type="name" name="name" placeholder="田中 太郎">
+                        <input type="text" id="name" name="name" placeholder="田中 太郎">
                     </label>
                     <div></div>
                     性別：
-                    <label for="male">
-                        男性<input id="male" type="radio" name="sex" value="male">
+                    <label>
+                        男性<input type="radio" id="male" name="sex" value="male">
                     </label>
-                    <label for="female">
-                        女性<input id="female" type="radio" name="sex" value="female">
+                    <label>
+                        女性<input type="radio" id="female" name="sex" value="female">
                     </label>
                     <div></div>
                     <label>年齢：
-                        <select name="age">
+                        <select id="age" name="age">
                             <option value="20歳未満">20歳未満</option>
                             <option value="20～29歳">20～29歳</option>
                             <option value="30～39歳">30～39歳</option>
@@ -84,14 +84,12 @@
                         </select>
                     </label>
                     <div></div>
-                    <label for="amb">
+                    <label>
                         抱負：
                         <textarea id="amb" name="amb"></textarea>
                     </label>
                     <div></div>
-                    <label for="send">
-                        <button id="send" type="submit">送信</button>
-                    </label>
+                        <button type="submit" id="send">送信</button>
                 </form>
             </li>
         </ol>
