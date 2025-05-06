@@ -2,7 +2,7 @@
 include_once("const.php");
 require_once("connect.php");
 
-$sql = "SELECT * FROM contact_info WHERE display_flg = {$display_flg_on}";
+$sql = "SELECT id, age, gender, question FROM contact_info WHERE display_flg = {$display_flg_on}";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
