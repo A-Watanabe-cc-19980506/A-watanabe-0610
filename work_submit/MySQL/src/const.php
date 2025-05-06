@@ -12,3 +12,5 @@ $genders = [
     1 => "男性",
     2 => "女性"
 ];
+$display_flg_on = 1;
+$display_flg_off = 0;
