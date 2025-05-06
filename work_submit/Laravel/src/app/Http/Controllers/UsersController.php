@@ -35,9 +35,9 @@ class UsersController extends Controller
         $request->session()->regenerate();
         $user = Auth::user();
         if($user->role === 1){
-            return redirect()->route('admin.index');
+            return view('admin.index');
         }else{
-        return redirect('/user');
+            return view('admin.user');
         }
     }
 
