@@ -789,3 +789,19 @@ footer {
     margin: 0;
     color: red;
 }
+
+
+.inquiry_list {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    border: solid 1px silver;
+}
+.inquiry_list th{
+    background-color: #D5EAD8;    
+    border: solid 1px silver;
+}
+.inquiry_list td{
+    padding: 8px;
+    border: solid 1px silver;
+}

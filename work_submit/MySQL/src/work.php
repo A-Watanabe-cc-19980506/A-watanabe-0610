@@ -3,7 +3,7 @@ session_start();
 $errors = $errors["name_error"]?? [];
 $form = $_SESSION['form'] ?? [];
 $show_errors = !empty($errors);
- ?>
+?>
                                  
 <html>
 <head>
@@ -31,7 +31,7 @@ $show_errors = !empty($errors);
                     <a href="#link3" class="global_li">お問い合わせ</a>
                 </li>
                 <li class="global_link">
-                    <a href="connect.php" class="global_li">お問い合わせ一覧</a>
+                    <a href="list.php" class="global_li">お問い合わせ一覧</a>
                 </li>
             </ul>
         </div>
