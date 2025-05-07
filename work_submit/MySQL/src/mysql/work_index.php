@@ -24,6 +24,7 @@
                                 <li class="area-li"><a class="area" href="#area-1">果物のある生活</a></li>
                                 <li class="area-li"><a class="area" href="#area-2">果物紹介</a></li>
                                 <li class="area-li"><a class="area" href="#area-3">お問い合わせ</a></li>
+                                <li class="area-li"><a class="area" href="work_list.php">お問い合わせ一覧</a></li>
                             </ul>
                         </div>
                     </nav>
@@ -40,6 +41,7 @@
                                     <li class="area-li"><a class="area" href="#area-1">果物のある生活</a></li>
                                     <li class="area-li"><a class="area" href="#area-2">果物紹介</a></li>
                                     <li class="area-li"><a class="area" href="#area-3">お問い合わせ</a></li>
+                                    <li class="area-li"><a class="area" href="work_list.php">お問い合わせ一覧</a></li>
                                 </ul>
                             </div>
                     </div>

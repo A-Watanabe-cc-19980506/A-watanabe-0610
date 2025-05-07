@@ -11,21 +11,23 @@
         header('Location: work_index.php');
         exit();
     }
-
+    
     //DB接続専用ファイルを読み込む
     require_once 'db.php';
+    $PDO = getDbConnection();
     
     //トークンの取得と削除
     $token = isset($_POST["token"]) ? $_POST["token"] : "";
     $session_token = isset($_SESSION["token"]) ? $_SESSION["token"] : "";
-    unset($_SESSION["token"]);
     
     //二重登録防止
-    if($token === "" && $token == $session_token){
-        //テーブルにデータ登録
+    if($token != "" && $token == $session_token){
+    //テーブルにデータ登録
         $sql = "INSERT INTO contact_info (name,age,gender,question,display_flg,request) 
         VALUES ('$name', '$age', '$gender', '$question','$display_flg','$request')";
-    }    
+        $PDO->query($sql);
+    }  
+    unset($_SESSION["token"]);
 ?>
 <html>
     <head>
