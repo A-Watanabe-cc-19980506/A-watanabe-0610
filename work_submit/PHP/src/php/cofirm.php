@@ -1,17 +1,29 @@
 <?php
 session_start();
-function flash($name)
+function error_msg($key, $message)
 {
-    if (empty($_POST[$name])) {
-        $_SESSION[$name] = TRUE;
+    if (empty($_POST[$key])) {
+        $_SESSION["error"][$key] = $message;
     }
+}
+function value($key, $value)
+{
+    $_SESSION["value"][$key] = $value;
+}
+function del()
+{
+    unset($_SESSION["value"]["name"]);
+    unset($_SESSION["value"]["age"]);
+    unset($_SESSION["value"]["gender"]);
+    unset($_SESSION["value"]["content"]);
 }
 function age($age)
 {
     $text = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上");
     $post_age = $text[$age - 1];
     if (!isset($text[$age - 1])) {
-        $_SESSION['error_age'] = TRUE;
+        $_SESSION["error"]["age"] = "値が不正です。";
+        del();
         header("Location:work.php#inquiry_link");
         exit;
     }
@@ -19,19 +31,20 @@ function age($age)
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $_POST["name"];
-    $age = age($_POST["age"]);
-    $gender = $_POST["gender"];
-    $content = $_POST["content"];
+    value("name", $_POST["name"]);
+    value("age", $_POST["age"]);
+    value("gender", $_POST["gender"]);
+    value("content", $_POST["content"]);
 } else {
     header("Location:work.php");
     exit;
 }
+error_msg("name", "この項目は必須です。");
+error_msg("age", "この項目は必須です。");
+error_msg("gender", "この項目は必須です。");
+error_msg("content", "この項目は必須です。");
 if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"]) || empty($_POST["age"])) {
-    flash("name");
-    flash("age");
-    flash("gender");
-    flash("content");
+    del();
     header("Location:work.php#inquiry_link");
     exit;
 }
@@ -54,7 +67,7 @@ if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"])
                     </div>
                     <div class="form_content">
                         <input type="hidden" name="name">
-                        <?php echo '<p class="long_text">' . $name . '</p>'; ?>
+                        <?php echo '<p class="long_text">' . $_SESSION["value"]["name"] . '</p>'; ?>
                     </div>
                 </div>
                 <div class="form_row">
@@ -63,7 +76,7 @@ if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"])
                     </div>
                     <div class="form_content">
                         <input type="hidden" name="age">
-                        <?php echo '<p>' . $age . '</p>'; ?>
+                        <?php echo '<p>' . age($_POST["age"]) . '</p>'; ?>
                     </div>
                 </div>
                 <div class="form_row">
@@ -72,7 +85,7 @@ if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"])
                     </div>
                     <div class="form_content">
                         <input type="hidden" name="gender">
-                        <?php echo '<p>' . $gender . '</p>'; ?>
+                        <?php echo '<p>' . $_SESSION["value"]["gender"] . '</p>'; ?>
                     </div>
                 </div>
                 <div class="form_row">
@@ -81,7 +94,7 @@ if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"])
                     </div>
                     <div class="form_content">
                         <input type="hidden" name="content">
-                        <?php echo '<p class="long_text">' . $content . '</p>'; ?>
+                        <?php echo '<p class="long_text">' . $_SESSION["value"]["content"] . '</p>'; ?>
                     </div>
                 </div>
             </div>

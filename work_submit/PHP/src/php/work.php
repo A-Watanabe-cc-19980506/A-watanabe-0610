@@ -9,16 +9,6 @@
 </head>
 
 <body>
-    <!--セッションの開始-->
-    <?php
-    $flash = array(isset($_SESSION['name']), isset($_SESSION['age']), isset($_SESSION['gender']), isset($_SESSION['content']), isset($_SESSION['error_age']));
-    unset($_SESSION['name']);
-    unset($_SESSION['age']);
-    unset($_SESSION['gender']);
-    unset($_SESSION['content']);
-    unset($_SESSION['error_age']);
-    ?>
-
     <!--グローバルナビ-->
     <nav id="nav_background">
         <div class="logo">
@@ -204,10 +194,11 @@
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" maxlength="30">
-                            <?php if ($flash[0]) {
-                                echo '<p class="error_msg">この項目は必須です。</p>';
-                            } ?>
+                            <input class="form_input" type="text" name="name" maxlength="30" required value=<?php echo $_SESSION["value"]["name"] ?>>
+                            <?php
+                            echo '<p class="error_msg">' . $_SESSION["error"]["name"] . '</p>';
+                            unset($_SESSION["error"]["name"]);
+                            ?>
                         </div>
                     </div>
                     <div class="form_row">
@@ -218,18 +209,25 @@
                             <select class="form_select" type="select" name="age" required>
                                 <?php
                                 $text = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上");
+                                function test($i){
+                                    $text="";
+                                    if ($_SESSION["value"]["age"] ==$i ){
+                                        $text= "selected";
+                                    }
+                                    else{
+                                        $text= "";
+                                    }
+                                        return $text;
+                                }
                                 for ($i = 1; $i < count($text); $i++) {
-                                    echo '<option value="' . $i . '">' . $text[$i - 1] . '</option>';
+
+                                    echo '<option '.test($i).' value="' . $i . '">' . $text[$i - 1] . '</option>';
                                 }
                                 ?>
                             </select>
                             <?php
-                            if ($flash[1]) {
-                                echo '<p class="error_msg">この項目は必須です。</p>';
-                            }
-                            if ($flash[4]) {
-                                echo '<p class="error_msg">値が不正です。</p>';
-                            }
+                            echo '<p class="error_msg">' . $_SESSION["error"]["age"] . '</p>';
+                            unset($_SESSION["error"]["age"]);
                             ?>
                         </div>
                     </div>
@@ -239,16 +237,20 @@
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" required value="男性">
-                                <label for="radio1">男性</label>
-                            </div>
-                            <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性">
-                                <label for="radio2">女性</label>
-                            </div>
-                            <?php if ($flash[2]) {
-                                echo '<p class="error_msg">この項目は必須です。</p>';
-                            } ?>
+                                <input class="form_radio" id="radio1" type="radio" name="gender" required value="男性"
+                                    <?php if ($_SESSION["value"]["gender"] == "男性")
+                                        echo "checked" ?>>
+                                    <label for="radio1">男性</label>
+                                </div>
+                                <div>
+                                    <input class="form_radio" id="radio2" type="radio" name="gender" value="女性" <?php if ($_SESSION["value"]["gender"] == "女性")
+                                        echo "checked" ?>>
+                                    <label for="radio2">女性</label>
+                                </div>
+                                <?php
+                                    echo '<p class="error_msg">' . $_SESSION["error"]["gender"] . '</p>';
+                                    unset($_SESSION["error"]["gender"]);
+                                    ?>
                         </div>
                     </div>
                     <div class="form_row">
@@ -256,10 +258,11 @@
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" required maxlength="1000" name="content"></textarea>
-                            <?php if ($flash[3]) {
-                                echo '<p class="error_msg">この項目は必須です。</p>';
-                            } ?>
+                            <textarea class="form_textarea" required maxlength="1000" name="content"><?php  echo $_SESSION["value"]["content"] ?></textarea>
+                            <?php
+                            echo '<p class="error_msg">' . $_SESSION["error"]["content"] . '</p>';
+                            unset($_SESSION["error"]["content"]);
+                            ?>
                         </div>
                     </div>
                 </div>
