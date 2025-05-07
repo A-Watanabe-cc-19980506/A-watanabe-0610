@@ -113,7 +113,6 @@ html {
     transform: translateX(0%);
     box-shadow: 6px 0 25px rgba(0,0,0,.15);
   }
-  
   /* メインコンテンツ */
   .top_area{
     filter: opacity(80%);
@@ -373,8 +372,7 @@ html {
   .sub_title{
     height:1px;
     padding-top: 40px;
-    margin-top: 16px;
-    margin-bottom: 16px;
+    margin-top: -20px;
     padding-bottom: 35px;
     text-align: center;
     font-family: Serif;

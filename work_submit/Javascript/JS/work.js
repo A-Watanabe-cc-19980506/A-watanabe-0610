@@ -1,7 +1,12 @@
 /*   トップテキスト   */
 const topText = document.getElementsByClassName('top_text');
 topText[0].classList.add('top_text_after');
-
+/**/
+document.querySelectorAll('#nav-content a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('nav-input').checked = false;
+  });
+});
 /*   果物のある生活   */
 /*タイトル */
 const circleTitle = document.getElementsByClassName('circle_title');
