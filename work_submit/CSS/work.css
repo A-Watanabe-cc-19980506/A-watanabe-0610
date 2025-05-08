@@ -1,0 +1,92 @@
+/*general*/
+.bg-gray {
+    background-color: rgb(210, 210, 210); /*背景色*/
+}
+.text-center{
+    text-align: center; /*文字の中央揃え*/
+}
+
+/* table section */
+.table-section{
+    margin-bottom: 44px;
+}
+.table-section table,td,th{
+    border-collapse: collapse; /*tableの枠組み*/
+    border: 1px black solid; 
+}
+/*img section*/
+.image-section{
+    margin-bottom: 43px;
+}
+.image-section span{
+    color: red;
+    font-weight: bold; /*太文字*/
+}
+.image-section img{
+    border-radius: 10%; /*角の丸み*/
+    display: block;
+    margin: 0 auto; /*中央揃え*/
+}
+/*ul section*/
+.ul-section{
+    padding-bottom: 23px;
+}
+.ul-section ul{
+    list-style: none; /*リストの・削除*/
+    padding-left: 0px;
+}
+.list-color-red:hover{ /*カーソルをあわせる*/
+    color: red;
+}
+.match-width{
+    width: fit-content;
+}
+/*element section*/
+.element-section {
+    background-color: grey;
+    width: 1000px;
+    height: 500px;
+    margin: auto;
+    margin-bottom: 40px;
+    position: relative;
+    
+}
+.document {
+    color: white;
+    text-shadow: 2px 2px 0 black; /*文字の影*/
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translateY(-50%) translateX(-50%);
+}
+.circle { 
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /*丸*/
+}
+.square {
+    width: 72px ;
+    height: 72px;
+    transform: rotate(45deg) ; /*角度変更*/
+    position: absolute;
+    top: 14px;
+    left: 115px;
+}
+.upper-right-shapes {
+    transform: rotate(90deg);
+    position: absolute;
+    top:0px;
+    right: 0px;
+}
+.lower-left-shapes {
+    transform: rotate(-90deg);
+    position: absolute;
+    bottom:0px;
+    left: 0px;
+}
+.lower-right-shapes {
+    transform: rotate(180deg);
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
