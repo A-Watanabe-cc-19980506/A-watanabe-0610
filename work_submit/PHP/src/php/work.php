@@ -209,19 +209,19 @@
                             <select class="form_select" type="select" name="age" required>
                                 <?php
                                 $text = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上");
-                                function test($i){
-                                    $text="";
-                                    if ($_SESSION["value"]["age"] ==$i ){
-                                        $text= "selected";
+                                function sec($i)
+                                {
+                                    $sec = "";
+                                    if ($_SESSION["value"]["age"] == $i) {
+                                        $sec = "selected";
+                                    } else {
+                                        $sec = "";
                                     }
-                                    else{
-                                        $text= "";
-                                    }
-                                        return $text;
+                                    return $sec;
                                 }
                                 for ($i = 1; $i < count($text); $i++) {
 
-                                    echo '<option '.test($i).' value="' . $i . '">' . $text[$i - 1] . '</option>';
+                                    echo '<option ' . sec($i) . ' value="' . $i . '">' . $text[$i - 1] . '</option>';
                                 }
                                 ?>
                             </select>
@@ -258,7 +258,8 @@
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" required maxlength="1000" name="content"><?php  echo $_SESSION["value"]["content"] ?></textarea>
+                            <textarea class="form_textarea" required maxlength="1000"
+                                name="content"><?php echo $_SESSION["value"]["content"] ?></textarea>
                             <?php
                             echo '<p class="error_msg">' . $_SESSION["error"]["content"] . '</p>';
                             unset($_SESSION["error"]["content"]);
