@@ -24,7 +24,11 @@
                     <td><a href="{{ route('admin.product.detail', $val->id) }}">詳細</a>
                     </td>
                     <td>
-                        <a href="{{ route('admin.product.softdelete', $val->id) }}" onclick="return confirm('削除しますか？')">削除</a>
+                        <form action="{{ route('admin.product.softdelete', $val->id) }}" method="POST" onsubmit="return confirm('削除しますか？')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn">削除</button>
+                        </form>
                     </td>
                 </tr>
                     @endforeach

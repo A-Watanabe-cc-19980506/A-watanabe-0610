@@ -33,14 +33,14 @@ class ProductController extends Controller
 
     $data = Product::all();
  
-    return view('admin.product.regist_list', ['data' => $data]);
+    return view('admin.product.list_p', ['data' => $data]);
 }
 
 public function softdelete(int $id)
 {
   $softdelete = Product::find($id);
   $softdelete->delete();
-  return redirect()->route('admin.product.regist_list.redirect');
+  return redirect()->route('admin.product.list_p.redirect');
 }
 
 public function redirect(){
@@ -48,7 +48,7 @@ public function redirect(){
                  ->join('categories', 'products.category_id', '=', 'categories.id')
                  ->get();
   $data = Product::all();
-  return view('admin.product.regist_list', ['data' => $data]);
+  return view('admin.product.list_p', ['data' => $data]);
 }
 
 public function detail($id)
@@ -56,15 +56,15 @@ public function detail($id)
         DB::table('products')
                  ->join('categories', 'products.category_id', '=', 'categories.id')
                  ->get();
-        $data2 = Product::find($id);
+        $data = Product::find($id);
 
-                 return view('admin.product.detail', ['data2' => $data2]);
+                 return view('admin.product.detail', ['data' => $data]);
 }
 
 public function update(RegistProductRequest $request, $id)
     {
-      $data2 = Product::find($id);
-      $data2->update($request->all());
-      return redirect()->route('admin.product.regist_list.redirect');
+      $data = Product::find($id);
+      $data->update($request->all());
+      return redirect()->route('admin.product.list_p.redirect');
     }
 }

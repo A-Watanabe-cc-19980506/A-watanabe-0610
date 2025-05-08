@@ -22,7 +22,10 @@
                             <a class="header_li" href="{{ route('admin.index') }}">管理画面</a>
                         </li>
                         <li>
-                        <a class="header_li" href="/logout">ログアウト</a>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button class="logout">ログアウト</button>
+                        </form>
                         </li>
                     </ul>
                 </div>

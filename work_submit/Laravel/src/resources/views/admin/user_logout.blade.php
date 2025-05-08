@@ -7,9 +7,10 @@
     <body>
         <div id="container">
             <b><p class="title">ログアウト</p></b>
-            <form method="get" action="/logout">
-                <input class="btn" type="submit" value="ログアウト">
-            </form>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button class="btn">ログアウト</button>
+        </form>
         </div>
     </body>
 </html>

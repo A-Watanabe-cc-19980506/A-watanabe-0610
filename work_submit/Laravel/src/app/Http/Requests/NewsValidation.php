@@ -26,8 +26,8 @@ class NewsValidation extends FormRequest
         return [
             "title" => ["required","max:255"],
             "text"=> ["required","max:255"],
-            "start"=> ["required","date"],
-            "end"=> ["required","date","after:start"],
+            "start"=> ["required","date","after:yesterday"],
+            "end"=> ["required","date","after_or_equal:start"],
         ];
     }
 
@@ -40,9 +40,10 @@ class NewsValidation extends FormRequest
             'text.max' => 'お知らせ内容は:max文字以内で入力してください。',
             'start.required' => 'お知らせ開始日は必ず入力してください。',
             'start.date' => 'お知らせ開始日は日付形式で入力してください。',
+            'start.after' => 'お知らせ開始日は今日以降の日付を指定してください。',
             'end.required' => 'お知らせ終了日は必ず入力してください。',
             'end.date' => 'お知らせ終了日は日付形式で入力してください。',
-            'end.after' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
+            'end.after_or_equal' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
         ];
     }
 }

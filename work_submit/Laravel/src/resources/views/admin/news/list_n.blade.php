@@ -24,7 +24,11 @@
                     <td><a href="{{ route('admin.news.detail', $val->id) }}">詳細</a>
                     </td>
                     <td>
-                        <a href="{{ route('admin.news.softdelete', $val->id) }}">削除</a>
+                        <form action="{{ route('admin.news.softdelete', $val->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn">削除</button>
+                        </form>
                     </td>
                 </tr>
                     @endforeach

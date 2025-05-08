@@ -68,3 +68,15 @@
     text-align: center;
     display: block;
 }
+.logout{
+    background-color: transparent;
+        border: none;
+        cursor: pointer;
+        outline: none;
+        font-size: 13px;
+        appearance: none;
+        position: relative;
+        top: 10px;
+        right: 5px;
+        color: black;
+}

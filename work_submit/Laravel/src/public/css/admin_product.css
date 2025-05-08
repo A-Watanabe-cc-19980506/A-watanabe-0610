@@ -63,3 +63,17 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.btn{
+    background-color: transparent;
+        border: none;
+        cursor: pointer;
+        outline: none;
+        font-size: 16px;
+        appearance: none;
+        position: relative;
+        top: 8px;
+        right: 5px;
+        color: blue;
+        text-decoration: underline;
+}

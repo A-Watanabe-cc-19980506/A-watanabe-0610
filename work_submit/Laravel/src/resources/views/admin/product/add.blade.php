@@ -6,7 +6,7 @@
   </head>
   <body>
     <div class="container">
-      <form method="post" action="{{route('admin.product.regist_list')}}" enctype="multipart/form-data">
+      <form method="post" action="{{route('admin.product.list_p')}}" enctype="multipart/form-data">
         @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
