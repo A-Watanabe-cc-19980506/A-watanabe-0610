@@ -10,8 +10,9 @@
 .table-section{
     margin-bottom: 44px;
 }
-.table-section table{
+.table-section table,td,th{
     border-collapse: collapse; /*tableの枠組み*/
+    border: 1px black solid; 
 }
 /*img section*/
 .image-section{
@@ -36,7 +37,9 @@
 }
 .list-color-red:hover{ /*カーソルをあわせる*/
     color: red;
-    display: inline;
+}
+.match-width{
+    width: fit-content;
 }
 /*element section*/
 .element-section {
