@@ -81,7 +81,4 @@ window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
         location.reload();
     }
-    if (performance.getEntriesByType("navigation")[0].type === "reload") {
-        fetch("clear_session.php", { method: "POST" });
-    }
 });

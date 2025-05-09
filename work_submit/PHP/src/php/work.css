@@ -457,7 +457,8 @@ html {
 
 .form_row {
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    height: auto;
 }
 
 .form_row:last-child {

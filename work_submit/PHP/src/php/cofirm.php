@@ -29,6 +29,25 @@ function age($age)
     }
     return $post_age;
 }
+function long_text()
+{
+    $retern = false;
+    if (mb_strlen($_POST["name"], 'UTF-8') > 30) {
+        $_SESSION["error"]["name"] = "30文字以内で入力してください。";
+        $retern = true;
+    }
+    if (mb_strlen($_POST["content"], 'UTF-8') > 1000) {
+        $_SESSION["error"]["content"] = "1000文字以内で入力してください。";
+        $retern = true;
+    }
+    if ($retern) {
+        del();
+        header("Location:work.php#inquiry_link");
+        exit;
+    }
+}
+long_text();
+age($_POST["age"]);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     value("name", $_POST["name"]);
@@ -43,6 +62,7 @@ error_msg("name", "この項目は必須です。");
 error_msg("age", "この項目は必須です。");
 error_msg("gender", "この項目は必須です。");
 error_msg("content", "この項目は必須です。");
+
 if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"]) || empty($_POST["age"])) {
     del();
     header("Location:work.php#inquiry_link");
@@ -93,7 +113,7 @@ if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"])
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="content">
+                        <input type="hidden" name="content" value=<?php echo $_SESSION["value"]["content"] ?>>
                         <?php echo '<p class="long_text">' . $_SESSION["value"]["content"] . '</p>'; ?>
                     </div>
                 </div>

@@ -87,13 +87,13 @@ $info = [
     if ($score < 30) {
       $text = "不可";
     }
-    if (30 <= $score && $score < 60) {
+    elseif (30 <= $score && $score < 60) {
       $text = "可";
     }
-    if (60 <= $score && $score < 80) {
+    elseif (60 <= $score && $score < 80) {
       $text = "良";
     }
-    if (80 <= $score) {
+    else  {
       $text = "優";
     }
     return $text;
@@ -115,15 +115,14 @@ $info = [
     if (Scoring($syakai) == "不可") {
       $cnt++;
     }
-
-    if ($cnt >= 2) {
-      $text = "不可が" . $cnt . "つあるので、落第です。";
-    }
     if ($cnt <= 1) {
       $total = $kokugo + $suugaku + $eigo + $rika + $syakai;
       if ($total < 200) {
         $text = "合計点数が" . $total . "点なので、落第です。";
       }
+    }
+    else {
+      $text = "不可が" . $cnt . "つあるので、落第です。";
     }
     return $text;
   }

@@ -9,6 +9,19 @@
 </head>
 
 <body>
+    <?php
+    function del()
+    {
+        unset($_SESSION["value"]["name"]);
+        unset($_SESSION["value"]["age"]);
+        unset($_SESSION["value"]["gender"]);
+        unset($_SESSION["value"]["content"]);
+        unset($_SESSION["error"]["name"]);
+        unset($_SESSION["error"]["age"]);
+        unset($_SESSION["error"]["gender"]);
+        unset($_SESSION["error"]["content"]);
+    }
+    ?>
     <!--グローバルナビ-->
     <nav id="nav_background">
         <div class="logo">
@@ -277,6 +290,7 @@
     <footer>
         <p class="footer_text">2022 ©Carecon</p>
     </footer>
+    <?php del(); ?>
     </div>
     <script src="./work.js"></script>
 </body>
