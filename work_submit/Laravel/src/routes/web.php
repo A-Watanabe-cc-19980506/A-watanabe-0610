@@ -28,7 +28,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>'admin'], fu
   Route::post('/product/list_p', 'admin\ProductController@addvalidation')->name('product.list_p');
   Route::get('/product/list_p', 'admin\ProductController@redirect')->name('product.list_p.redirect');
 
-  Route::delete('/product/softdelete/{id}', 'admin\ProductController@softdelete')->name('product.softdelete');
+  Route::delete('/product/softdelete', 'admin\ProductController@softdelete')->name('product.softdelete');
 
   Route::get('product/detail/{id}','admin\ProductController@detail')->name('product.detail');
 
@@ -39,7 +39,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>'admin'], fu
   Route::post('/news/list_n', 'admin\NewsController@addvalidation')->name('news.list_n');
   Route::get('/news/list_n', 'admin\NewsController@redirect')->name('news.list_n.redirect');
   
-  Route::delete('/news/softdelete/{id}', 'admin\NewsController@softdelete')->name('news.softdelete');
+  Route::delete('/news/softdelete', 'admin\NewsController@softdelete')->name('news.softdelete');
 
   Route::get('news/detail/{id}','admin\NewsController@detail')->name('news.detail');
   
@@ -67,13 +67,14 @@ Route::get('/user', function(){
   return view('admin/user');
 })->name('user');
 
-Route::get('/', function(){
-  return view('admin/no_user');
-})->name('top');
+Route::get('/', 'UsersController@top')->name('top');
 
 Route::get('/user_logout', function(){
   return view('admin/user_logout');
 })->name('user_logout');
+
+Route::get('/product_detail', 'UsersController@product_detail')->name('product_detail');
+
 
 
 ?>

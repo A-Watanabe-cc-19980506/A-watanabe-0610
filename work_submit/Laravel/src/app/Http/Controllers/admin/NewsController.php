@@ -30,10 +30,9 @@ class NewsController extends Controller
         return view('admin.news.list_n', ['data' => $data]);
     }
 
-    public function softdelete(int $id)
+    public function softdelete(request $request)
     {
-        $softdelete = Notification::find($id);
-        $softdelete->delete();
+        Notification::where('id',$request->n_id)->delete();
         return redirect()->route('admin.news.list_n.redirect');
     }
 

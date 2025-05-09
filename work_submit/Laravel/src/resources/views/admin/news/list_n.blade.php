@@ -18,13 +18,14 @@
                 @foreach($data as $val)
                 <tr>
                     <td>{{ $val->id }}</td>
-                    <td>{{ $val->title }}</td>
+                    <td>{{ Str::limit($val->title, 7) }}</td>
                     <td>{{ $val->start_at }}</td>
                     <td>{{ $val->end_at }}</td>
                     <td><a href="{{ route('admin.news.detail', $val->id) }}">詳細</a>
                     </td>
                     <td>
-                        <form action="{{ route('admin.news.softdelete', $val->id) }}" method="POST">
+                        <form action="{{ route('admin.news.softdelete') }}" method="POST">
+                        <input type="hidden" name="n_id" value="{{ $val->id }}">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn">削除</button>

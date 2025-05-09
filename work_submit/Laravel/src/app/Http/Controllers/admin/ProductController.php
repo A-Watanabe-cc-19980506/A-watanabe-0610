@@ -36,10 +36,9 @@ class ProductController extends Controller
     return view('admin.product.list_p', ['data' => $data]);
 }
 
-public function softdelete(int $id)
+public function softdelete(request $request)
 {
-  $softdelete = Product::find($id);
-  $softdelete->delete();
+  Product::where('id',$request->p_id)->delete();
   return redirect()->route('admin.product.list_p.redirect');
 }
 
