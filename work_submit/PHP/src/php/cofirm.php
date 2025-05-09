@@ -46,8 +46,7 @@ function long_text()
         exit;
     }
 }
-long_text();
-age($_POST["age"]);
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     value("name", $_POST["name"]);
@@ -62,7 +61,8 @@ error_msg("name", "この項目は必須です。");
 error_msg("age", "この項目は必須です。");
 error_msg("gender", "この項目は必須です。");
 error_msg("content", "この項目は必須です。");
-
+long_text();
+age($_POST["age"]);
 if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"]) || empty($_POST["age"])) {
     del();
     header("Location:work.php#inquiry_link");
