@@ -18,6 +18,16 @@ const titleBg = document.getElementsByClassName('title_bg');
 titleBg[0].classList.add('bg_color_1')
 titleBg[1].classList.add('bg_color_2')
 titleBg[2].classList.add('bg_color_3')
+
+window.onload = () => {
+  const circles = document.querySelectorAll('.circle_title');
+
+  circles.forEach((circle, index) => {
+    setTimeout(() => {
+      circle.classList.add('show');
+    }, index * 3000); 
+  });
+};
 /*文章*/
 window.addEventListener('scroll', function(){
   const scroll = window.scrollY;
