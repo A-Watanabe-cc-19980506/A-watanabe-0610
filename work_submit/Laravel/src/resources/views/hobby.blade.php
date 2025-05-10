@@ -58,7 +58,7 @@
                         <div class="product_bottom">
                             <div class="img_space"></div>
                                 <span><?php echo $Product_info['name_data'][$i]['name']; ?></span>&nbsp;&nbsp;
-                                <span class="product_price">&yen;<?php echo $Product_info['price_data'][$i]['price'] * 1.1; ?></span>
+                                <span class="product_price">&yen;<?php echo $Product_info['price_data'][$i]; ?></span>
                             <div class="img_space"></div>
                         </div>
                     </a>

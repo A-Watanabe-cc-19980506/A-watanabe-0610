@@ -88,10 +88,14 @@ class UserController extends Controller
 
     public function fashion (Request $request){
         //商品情報
-        $id_data = Product::select('id')->where('category_id',0)->get();
-        $name_data = Product::select('name')->where('category_id',0)->get();
-        $price_data = Product::select('price')->where('category_id',0)->get();
-        $image_data = Product::select('image_path')->where('category_id',0)->get();
+        $id_data = Product::select('id')->where('category_id',1)->get();
+        $name_data = Product::select('name')->where('category_id',1)->get();
+        $price_data = Product::select('price')->where('category_id',1)->get();
+        //税金の計算
+        for( $i = 0 ;$i < count($id_data) ;$i++){
+            $price_data[$i] = round($price_data[$i]['price']*1.1);
+        }
+        $image_data = Product::select('image_path')->where('category_id',1)->get();
 
         $Product_info = [];
         $Product_info['id_data'] = $id_data;
@@ -104,10 +108,14 @@ class UserController extends Controller
 
     public function hobby (Request $request){
         //商品情報
-        $id_data = Product::select('id')->where('category_id',1)->get();
-        $name_data = Product::select('name')->where('category_id',1)->get();
-        $price_data = Product::select('price')->where('category_id',1)->get();
-        $image_data = Product::select('image_path')->where('category_id',1)->get();
+        $id_data = Product::select('id')->where('category_id',2)->get();
+        $name_data = Product::select('name')->where('category_id',2)->get();
+        $price_data = Product::select('price')->where('category_id',2)->get();
+        //税金の計算
+        for( $i = 0 ;$i < count($id_data) ;$i++){
+            $price_data[$i] = round($price_data[$i]['price']*1.1);
+        }
+        $image_data = Product::select('image_path')->where('category_id',2)->get();
 
         $Product_info = [];
         $Product_info['id_data'] = $id_data;
@@ -121,10 +129,14 @@ class UserController extends Controller
 
     public function book (Request $request){
         //商品情報
-        $id_data = Product::select('id')->where('category_id',2)->get();
-        $name_data = Product::select('name')->where('category_id',2)->get();
-        $price_data = Product::select('price')->where('category_id',2)->get();
-        $image_data = Product::select('image_path')->where('category_id',2)->get();
+        $id_data = Product::select('id')->where('category_id',3)->get();
+        $name_data = Product::select('name')->where('category_id',3)->get();
+        $price_data = Product::select('price')->where('category_id',3)->get();
+        //税金の計算
+        for( $i = 0 ;$i < count($id_data) ;$i++){
+            $price_data[$i] = round($price_data[$i]['price']*1.1);
+        }
+        $image_data = Product::select('image_path')->where('category_id',3)->get();
 
         $Product_info = [];
         $Product_info['id_data'] = $id_data;

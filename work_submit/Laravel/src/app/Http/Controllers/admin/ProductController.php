@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use Illuminate\Support\Facades\DB;
 use App\Models\Product;
 use Facade\Ignition\QueryRecorder\Query;
 use Illuminate\Http\Request;
@@ -19,31 +20,27 @@ class ProductController extends Controller
   public function regist(ProductaddRequest $request){
     //イメージパス
     $image = $request -> file('image_path') -> getClientOriginalName();
-    //ポストされたカテゴリーIDに応じて番号を割り振る
-    $category = ['ファッション' => '0','ホビー' => '1','書籍' => '2'];
-    $post_category = $request -> get('category_id');
-    $category_list = ['ファッション','ホビー','書籍'];
-    $category_id = $category["$post_category"];
+    $category = Category::all()->where('category',$request -> category_id)->first();
+    //dd($category['id']);
 
-    if(in_array($post_category,$category_list)){
-      $category_id = $category["$post_category"];
+    if(isset($category)){
       Product::create([
         "name" =>  $request -> get('name'),
         "price" => $request -> get('price'),
         "image_path" => $image,
-        "category_id" => $category_id
+        "category_id" => $category['id']
       ]);
 
-      //商品情報
+      //データベースの商品情報をまとめて取得
       $id_data = Product::all()->pluck('id')->toArray();
       $name_data = Product::all()->pluck('name')->toArray();
       $price_data = Product::all()->pluck('price')->toArray();
-      $category_data = Product::all()->pluck('category_id')->toArray();
-  
+
+      $category_name = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
       for( $i = 0 ;$i < count($id_data) ;$i++){
-        $category_name[] = array_keys($category, $category_data[$i]);
+        $category_name[$i] = (array)$category_name[$i];
       }
-  
+
       $Product_info = [];
       $Product_info['id_data'] = $id_data;
       $Product_info['name_data'] = $name_data;
@@ -63,13 +60,12 @@ class ProductController extends Controller
     $id_data = Product::all()->pluck('id')->toArray();
     $name_data = Product::all()->pluck('name')->toArray();
     $price_data = Product::all()->pluck('price')->toArray();
-    $category_data = Product::all()->pluck('category_id')->toArray();
-    $category = ['ファッション' => '0','ホビー' => '1','書籍' => '2'];
-    
-    for( $i = 0 ;$i < count($id_data) ;$i++){
-      $category_name[] = array_keys($category, $category_data[$i]);
-    }
 
+    $category_name = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
+      for( $i = 0 ;$i < count($id_data) ;$i++){
+        $category_name[$i] = (array)$category_name[$i];
+      }
+    
     $Product_info = [];
     $Product_info['id_data'] = $id_data;
     $Product_info['name_data'] = $name_data;
@@ -80,39 +76,42 @@ class ProductController extends Controller
   }
 
   public function detail(Request $request){
-    $id = $request -> input('id');
-    //dd($id);
-    $id_data = Product::all()->pluck('id')->toArray();
-    $product_id = $id_data["$id"];
-    //dd($product_id);
-    $record_info = Product::where('id',$product_id)->first();
-    $category = ['ファッション' => '0','ホビー' => '1','書籍' => '2'];
-    $record_info['category_id'] = array_keys($category,$id);
-    //dd($record_info['category_id']);
-    return view('admin.product.detail',['record_info' => $record_info]);
+      //パラメータを取得する
+      $id = $request -> input('id'); 
+      //全てのIDデータを取得する
+      $id_data = Product::all()->pluck('id')->toArray(); 
+      //製品IDを定義
+      $product_id = $id_data["$id"];
+      //製品IDからレコードを取得
+      $record_info = Product::where('id',$product_id)->first();
+      //カテゴリ情報を取得
+      $category_name = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
+      for( $i = 0 ;$i < count($id_data) ;$i++){
+        $category_name[$i] = (array)$category_name[$i];
+      }
+      //レコードのカテゴリーを数字から文字列へ変換
+      $record_info['category_id'] = $category_name[$id]['category'];
+      
+      return view('admin.product.detail',['record_info' => $record_info]);
   }
 
   public function update(ProductdetailRequest $request){
-    //dd($request);
+    //リクエストから変更したいレコード取得
     $product = Product::where('id',$request->id)->first();
-    //dd($product);
+    //リクエストの内容をレコードに挿入
     $product->update([  
         "name" => $request->name,  
         "price" => $request->price,  
     ]);
 
-    //ポストされたカテゴリーIDに応じて番号を割り振る
-    $category = ['ファッション' => '0','ホビー' => '1','書籍' => '2'];
-
     //連想配列定義
     $id_data = Product::all()->pluck('id')->toArray();
     $name_data = Product::all()->pluck('name')->toArray();
     $price_data = Product::all()->pluck('price')->toArray();
-    $category_data = Product::all()->pluck('category_id')->toArray();
-
-    //数字のカテゴリIDを文字列に戻す
+    //カテゴリ情報を取得
+    $category_name = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
     for( $i = 0 ;$i < count($id_data) ;$i++){
-      $category_name[] = array_keys($category, $category_data[$i]);
+      $category_name[$i] = (array)$category_name[$i];
     }
 
     $Product_info = [];
@@ -132,19 +131,16 @@ class ProductController extends Controller
     $record_info = Product::where('id',$product_id)->first();
     $record_info->forceDelete();
 
-    //ポストされたカテゴリーIDに応じて番号を割り振る
-    $category = ['ファッション' => '0','ホビー' => '1','書籍' => '2'];
-
     //連想配列定義
     $id_data = Product::all()->pluck('id')->toArray();
     $name_data = Product::all()->pluck('name')->toArray();
     $price_data = Product::all()->pluck('price')->toArray();
-    $category_data = Product::all()->pluck('category_id')->toArray();
-
-    //数字のカテゴリIDを文字列に戻す
+    //カテゴリ情報を取得
+    $category_name = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
     for( $i = 0 ;$i < count($id_data) ;$i++){
-      $category_name[] = array_keys($category, $category_data[$i]);
+      $category_name[$i] = (array)$category_name[$i];
     }
+    
 
     $Product_info = [];
     $Product_info['id_data'] = $id_data;

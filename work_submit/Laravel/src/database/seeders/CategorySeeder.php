@@ -15,17 +15,17 @@ class CategorySeeder extends Seeder
     public function run()
     {
         //
-        DB::table('category')->insert([
+        DB::table('categories')->insert([
             'category' => 'ファッション',
             'category_img_path' => 'storage/img/category/fashion.jpg',
           ]);
-        DB::table('category')->insert([
-            'category' => '書籍',
-            'category_img_path' => 'storage/img/category/books.jpg',
-        ]);
-        DB::table('category')->insert([
+        DB::table('categories')->insert([
             'category' => 'ホビー',
             'category_img_path' => 'storage/img/category/toys.jpg',
+            ]);
+        DB::table('categories')->insert([
+            'category' => '書籍',
+            'category_img_path' => 'storage/img/category/books.jpg',
         ]);
     }
 }

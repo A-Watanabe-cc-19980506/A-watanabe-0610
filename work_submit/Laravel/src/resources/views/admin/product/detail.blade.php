@@ -24,8 +24,8 @@
             <div class="error_msg"><?php echo $errors->first('price') ?></div>
         </div>
         <br>
-        <p class="label"></p>
-        <span><?php echo $record_info['category_id']['0']; ?></span>
+        <p class="label">カテゴリ</p>
+        <span><?php echo $record_info['category_id']; ?></span>
         <br>
         <p class="label" style="margin-top:30px;">商品画像</p>
         <img src="{{asset('storage/img/category/'.$record_info['image_path'])}}" alt="test" class="product_div">
