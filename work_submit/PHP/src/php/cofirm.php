@@ -124,6 +124,7 @@ if (empty($_POST["name"]) || empty($_POST["gender"]) || empty($_POST["content"])
                 <input class="form_button" type="button" onclick="history.back()" value="戻る">
             </div>
         </form>
+    </div>
 </body>
 
 </html>

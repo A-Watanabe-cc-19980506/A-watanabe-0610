@@ -291,7 +291,6 @@
         <p class="footer_text">2022 ©Carecon</p>
     </footer>
     <?php del(); ?>
-    </div>
     <script src="./work.js"></script>
 </body>
 
