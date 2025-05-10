@@ -25,7 +25,12 @@ $(document).ready(function() {
 const fav_icon = document.getElementById('fav_icon');
 
 function fav_change() {
-  fav_icon.classList.toggle("active");
+  //連続クリック防止の実装
+    fav_icon.disabled = true;
+  //ボタンを押した時の処理を記載する
+    fav_icon.classList.toggle("active");
+  //処理が完了したらボタンを活性状態に戻す
+    fav_icon.disabled = false;
 };
 
 fav_icon.addEventListener("click",fav_change,false);
