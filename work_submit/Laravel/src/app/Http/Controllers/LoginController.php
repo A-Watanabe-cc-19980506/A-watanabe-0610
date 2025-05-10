@@ -52,6 +52,10 @@ class LoginController extends Controller
       $id_data = Product::all()->pluck('id')->toArray();
       $name_data = Product::all()->pluck('name')->toArray();
       $price_data = Product::all()->pluck('price')->toArray();
+      //税金の計算
+      for( $i = 0 ;$i < count($id_data) ;$i++){
+        $price_data[$i] = round($price_data[$i]*1.1);
+      }
       $image_data = Product::all()->pluck('image_path')->toArray();
 
       $Product_info = [];

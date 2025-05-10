@@ -7,11 +7,12 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Product;
 use App\Models\Notification;
 use Carbon\Carbon;
+use App\Models\Favorite;
 
 class UserController extends Controller
 {
     public function product_info (Request $request){
-        //製品IDを定義
+        //パラメータから製品IDを定義
         $id = $request -> input('id');
         $id_data = Product::all()->pluck('id')->toArray();
         $product_id = $id_data["$id"];
@@ -20,7 +21,13 @@ class UserController extends Controller
         $id_data = Product::where('id',$product_id)->first();
         $id_data['price'] = number_format($id_data['price']*1.1);
 
-        return view('product_info',['id_data' => $id_data]);
+        //各ユーザーのお気に入り情報を取得
+        $favorite = [];
+        if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+            $favorite = Favorite::all()->where('user_id',Auth::user()->id)->pluck('product_id')->toArray();
+        }
+
+        return view('product_info',['id_data' => $id_data],['favorite' => $favorite]);
     }
 
     public function getAccess (){
@@ -73,7 +80,7 @@ class UserController extends Controller
     }
 
     public function announcement_detail (Request $request){
-        //どのお知らせか識別する番号
+        //パラメータ取得
         $id = $request -> input('id');
         //お知らせ一覧を取得
         $today = Carbon::today();
