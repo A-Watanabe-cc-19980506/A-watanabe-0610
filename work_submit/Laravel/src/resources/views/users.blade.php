@@ -1,7 +1,3 @@
-<?php
-//dd($favorite);
-//dd($Product_info['id_data']);
-?>
 <html>
   <head>
     <title>No Name</title>

@@ -13,7 +13,6 @@ use Illuminate\Auth\Middleware\Authenticate;
 
 class LoginController extends Controller
 {
-    //
     public function logout(){
       if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
         Auth::logout();
@@ -30,7 +29,6 @@ class LoginController extends Controller
       if($auth){
         //管理者かどうかチェック
         if (Auth::user()->role == 1) {
-          //dd(Auth::user());
           return redirect()->route('admin.index');
         }else{
           return redirect()->route('users');

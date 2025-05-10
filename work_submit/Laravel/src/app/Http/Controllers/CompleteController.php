@@ -10,11 +10,8 @@ use Illuminate\Support\Facades\Log;
 
 class CompleteController extends Controller
 {
-    //
-
     public function complete()
     {    
-      //dd(session() -> get('password'));
       User::create([
         "last_name_kana" =>  session() -> get('last_name_kana'),
         "first_name_kana" => session() -> get('first_name_kana'),

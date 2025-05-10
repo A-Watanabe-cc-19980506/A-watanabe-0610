@@ -60,17 +60,14 @@ class NotificationController extends Controller
 
     public function detail(Request $request){
       $id = $request -> input('id');
-      //dd($id);
       $id_data = Notification::all()->pluck('id')->toArray();
       $notification_id = $id_data[$id];
-      //dd($notification_id);
       $record_info = Notification::where('id',$notification_id)->first();
-      //dd($record_info);
+      
       return view('admin.notification.detail',['record_info' => $record_info]);
     }
 
     public function update(NotificationRequest $request){
-      //dd($request);
       $notification = Notification::where('id',$request->id)->first();
       $notification->update([  
           "text" => $request->text,  
@@ -98,7 +95,6 @@ class NotificationController extends Controller
   
     public function delete(Request $request){
       $id = $request -> input('id');
-      //dd($id);
       $id_data = Notification::all()->pluck('id')->toArray();
       $notification_id = $id_data["$id"];
       $record_info = Notification::where('id',$notification_id)->first();

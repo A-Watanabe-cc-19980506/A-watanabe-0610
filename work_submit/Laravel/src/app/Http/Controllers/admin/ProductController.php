@@ -21,7 +21,6 @@ class ProductController extends Controller
     //イメージパス
     $image = $request -> file('image_path') -> getClientOriginalName();
     $category = Category::all()->where('category',$request -> category_id)->first();
-    //dd($category['id']);
 
     if(isset($category)){
       Product::create([
@@ -125,7 +124,6 @@ class ProductController extends Controller
 
   public function delete(Request $request){
     $id = $request -> input('id');
-    //dd($id);
     $id_data = Product::all()->pluck('id')->toArray();
     $product_id = $id_data["$id"];
     $record_info = Product::where('id',$product_id)->first();

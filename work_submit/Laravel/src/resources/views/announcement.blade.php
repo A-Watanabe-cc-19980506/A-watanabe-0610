@@ -1,6 +1,3 @@
-<?php
-//dd($Notification_info);
-?>
 <html>
     <head>
         <title>お知らせ一覧</title>

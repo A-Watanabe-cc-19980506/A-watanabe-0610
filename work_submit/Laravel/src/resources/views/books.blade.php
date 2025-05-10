@@ -1,6 +1,3 @@
-<?php
-//dd($Product_info);
-?>
 <html>
     <head>
         <title>No Name</title>

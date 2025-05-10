@@ -1,6 +1,3 @@
-<?php
-//dd(session());
-?>
 <html>
     <head>
         <title>ログイン</title>

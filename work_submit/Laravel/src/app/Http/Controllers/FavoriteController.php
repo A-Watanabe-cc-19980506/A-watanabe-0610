@@ -33,7 +33,6 @@ class FavoriteController extends Controller {
                 return response()->json(['result' => 'true']);
             } catch (\Exception $e) {
                 $error_message = $e->getMessage();
-                dd($error_message);
                 $this->sendErrorResponse($error_message);
                 return response()->json(['result' => 'false']);
             }

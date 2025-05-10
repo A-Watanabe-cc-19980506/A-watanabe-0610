@@ -1,6 +1,3 @@
-<?php
-//dd($id_data['name']);
-?>
 <html>
     <head>
         <title><?php echo $id_data['name'] ?></title>
@@ -54,7 +51,8 @@
             </div>
             <div class="right_div">
               <p class="product_name"><?php echo $id_data['name'] ?></p>
-                <span class="material-symbols-outlined fav_on" id="fav_icon">favorite</span>
+                <span class="material-symbols-outlined fav_on" id="fav_icon"
+                >favorite</span>
                 <p><span class="price">&yen;<?php echo $id_data['price'] ?></span>(税込)</p>
               <div class="note">
                 <p><strong>注意事項</strong></p>
@@ -76,5 +74,10 @@
           const container = document.getElementById("container");
           container.style.height = 'calc(100% - ' + elementHeight + 'px)';
         </script>
+        <?php if($favorite['toggle'] == 'true'){?>
+          <script>
+            fav_change();
+          </script>
+        <?php }?>
     </body>
 </html>
