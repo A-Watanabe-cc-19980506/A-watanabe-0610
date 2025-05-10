@@ -36,7 +36,6 @@ window.addEventListener('DOMContentLoaded', () => {
     but.addEventListener('click', () => {
       buttons1.forEach( but => but.classList.remove('slider_div_1'));
       sliders1.forEach(slider  => slider.classList.remove('slider_div_1'));
-      console.log(sliders1);
       but.classList.add('select_1');
       sliders1[index].classList.add('slider_div_1_on');
       sliders2[index].classList.add('slider_div_2');
