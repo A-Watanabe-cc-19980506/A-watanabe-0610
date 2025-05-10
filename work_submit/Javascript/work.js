@@ -1,17 +1,17 @@
 //トップテキスト
 const topText = document.getElementsByClassName('top_text');
-topText[0].classList.add('top_text_after');
+  topText[0].classList.add('top_text_after');
 //果物のある生活
 //タイトル
 const circleTitle = document.getElementsByClassName('circle_title');
-circleTitle[0].classList.add('circle_title_after1');
-circleTitle[1].classList.add('circle_title_after2');
-circleTitle[2].classList.add('circle_title_after3');
-//まる
+  circleTitle[0].classList.add('circle_title_after1');
+  circleTitle[1].classList.add('circle_title_after2');
+  circleTitle[2].classList.add('circle_title_after3');
+//title_bg
 const titleBg = document.getElementsByClassName('title_bg');
-titleBg[0].classList.add('bg_color_1')
-titleBg[1].classList.add('bg_color_2')
-titleBg[2].classList.add('bg_color_3')
+  titleBg[0].classList.add('bg_color_1');
+  titleBg[1].classList.add('bg_color_2');
+  titleBg[2].classList.add('bg_color_3'); 
 //文章
 window.addEventListener('scroll', function(){
   const scroll = window.scrollY;
@@ -72,3 +72,15 @@ window.addEventListener('DOMContentLoaded', () => {
     })
   })
 });  
+  const nav=document.getElementById('nav-input');
+  nav.checked=false;
+  document.querySelectorAll(".grobal_anchor")[0].addEventListener('click', () => {
+    console.log('test');
+    nav.checked=false;
+  });   
+  document.getElementsByClassName("grobal_anchor")[1].addEventListener("click", function() {
+    nav.checked=false;
+  });
+  document.getElementsByClassName("grobal_anchor")[2].addEventListener("click", function() {
+    nav.checked=false;
+  });
