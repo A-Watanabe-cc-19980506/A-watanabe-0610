@@ -17,14 +17,14 @@ class EnsureAdmin
      */
     public function handle(Request $request, Closure $next)
     {
-        if (! Auth::check()) {
+        if (!Auth::check()) {
             return redirect()->route('top');   // 🌟 一般ユーザーは /top へ
         }
-        if(Auth::user()->role == '0'){
+        if (Auth::user()->role == '0') {
             return redirect()->route('user');
         }
         return $next($request);
 
-        
+
     }
 }

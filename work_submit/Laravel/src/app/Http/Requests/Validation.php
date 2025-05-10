@@ -24,12 +24,12 @@ class Validation extends FormRequest
     public function rules()
     {
         return [
-            "sei_kana" => ["required","max:30","katakana"],
-            "mei_kana"=> ["required","max:30","katakana"],
-            "sei_kanji"=> ["required","max:30"],
-            "mei_kanji"=> ["required","max:30"],
-            "email"=> ["required","email","unique:users,email"],
-            "password"=> ["required","between:7,50"],
+            "sei_kana" => ["required", "max:30", "katakana"],
+            "mei_kana" => ["required", "max:30", "katakana"],
+            "sei_kanji" => ["required", "max:30"],
+            "mei_kanji" => ["required", "max:30"],
+            "email" => ["required", "email", "unique:users,email"],
+            "password" => ["required", "between:7,50"],
         ];
     }
 
@@ -47,7 +47,7 @@ class Validation extends FormRequest
             'mei_kanji.required' => '名は必ず入力してください。',
             'mei_kanji.max' => '名は:max文字以内で入力してください。',
             'email.required' => 'メールアドレスは必ず入力してください。',
-            'email.email'=> 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
+            'email.email' => 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
             'email.unique' => 'このメールアドレスはすでに使用されています。',
             'password.required' => 'パスワードは必ず入力してください。',
             'password.between' => 'パスワードは7~50文字で入力してください。',

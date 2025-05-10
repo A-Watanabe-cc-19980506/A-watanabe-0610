@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>'admin'], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], function () {
   // 管理画面トップ
   Route::get('/', 'admin\AdminController@index')->name('index');
   // 商品登録画面
@@ -30,7 +30,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>'admin'], fu
 
   Route::delete('/product/softdelete', 'admin\ProductController@softdelete')->name('product.softdelete');
 
-  Route::get('product/detail/{id}','admin\ProductController@detail')->name('product.detail');
+  Route::get('product/detail/{id}', 'admin\ProductController@detail')->name('product.detail');
 
   Route::post('/update/{id}', 'admin\ProductController@update')->name('product.update');
 
@@ -38,23 +38,24 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' =>'admin'], fu
 
   Route::post('/news/list_n', 'admin\NewsController@addvalidation')->name('news.list_n');
   Route::get('/news/list_n', 'admin\NewsController@redirect')->name('news.list_n.redirect');
-  
+
   Route::delete('/news/softdelete', 'admin\NewsController@softdelete')->name('news.softdelete');
 
-  Route::get('news/detail/{id}','admin\NewsController@detail')->name('news.detail');
-  
+  Route::get('news/detail/{id}', 'admin\NewsController@detail')->name('news.detail');
+
   Route::post('/update_n/{id}', 'admin\NewsController@update')->name('news.update');
 
-  Route::get('/admin_user', function(){return view('admin.admin_user');})->name('admin_user');
+  Route::get('/admin_user', function () {
+    return view('admin.admin_user'); })->name('admin_user');
 });
 
 Route::get('/login', [UsersController::class, 'showLoginForm'])
-->middleware('guest')
-->name('login');
+  ->middleware('guest')
+  ->name('login');
 
-Route::get('/regist', function(){
+Route::get('/regist', function () {
   return view('admin/regist');
-});
+})->name('regist');
 
 Route::post('/confirm', [PostController::class, 'post']);
 Route::post('/complete', [PostController::class, 'create']);
@@ -63,17 +64,18 @@ Route::post('/login', [UsersController::class, 'login']);
 Route::post('/logout', [UsersController::class, 'logout'])->name('logout');
 
 
-Route::get('/user', function(){
-  return view('admin/user');
-})->name('user');
+Route::get('/user', 'UsersController@user')->name('user');
 
 Route::get('/', 'UsersController@top')->name('top');
 
-Route::get('/user_logout', function(){
+Route::get('/user_logout', function () {
   return view('admin/user_logout');
 })->name('user_logout');
 
-Route::get('/product_detail', 'UsersController@product_detail')->name('product_detail');
+Route::get('/product_detail/{id}', 'UsersController@product_detail')->name('product_detail');
+
+Route::get('/u_product_detail/{id}', 'UsersController@u_product_detail')->name('u_product_detail');
+
 
 
 

@@ -24,10 +24,10 @@ class NewsValidation extends FormRequest
     public function rules()
     {
         return [
-            "title" => ["required","max:255"],
-            "text"=> ["required","max:255"],
-            "start"=> ["required","date","after:yesterday"],
-            "end"=> ["required","date","after_or_equal:start"],
+            "title" => ["required", "max:255"],
+            "text" => ["required", "max:255"],
+            "start" => ["required", "date", "after:yesterday"],
+            "end" => ["required", "date", "after_or_equal:start"],
         ];
     }
 

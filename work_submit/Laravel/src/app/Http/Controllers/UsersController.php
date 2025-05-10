@@ -75,7 +75,29 @@ class UsersController extends Controller
         return view('admin/no_user', ['data' => $data]);
     }
 
-    public function product_detail(){
-            return view('admin.product_detail');
+    public function product_detail($id)
+    {
+        DB::table('products')
+            ->join('categories', 'products.category_id', '=', 'categories.id')
+            ->get();
+        $data = Product::find($id);
+        return view('admin.product_detail', ['data' => $data]);
+    }
+
+    public function user()
+    {
+        DB::table('products')
+            ->join('categories', 'products.category_id', '=', 'categories.id')
+            ->get();
+        $data = Product::all();
+        return view('admin/user', ['data' => $data]);
+    }
+    public function u_product_detail($id)
+    {
+        DB::table('products')
+            ->join('categories', 'products.category_id', '=', 'categories.id')
+            ->get();
+        $data = Product::find($id);
+        return view('admin.u_product_detail', ['data' => $data]);
     }
 }

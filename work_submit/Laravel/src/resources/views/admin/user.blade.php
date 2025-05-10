@@ -38,6 +38,34 @@
             <label class="tab_label" for="category">カテゴリ別</label>
         </div>
     </header>
+    <div class="container">
+        <div class="list_content">
+            @foreach ($data as $val)
+                    @if($loop->index % 3 === 0)
+                        <div class="div_parent">
+                    @endif
+                        <div class="div_child">
+                            <a class="product_detail" href="{{ route('u_product_detail',($val->id)) }}">
+                                <div class="product_side">
+                                    <div class="product_list">
+                                        <img src="{{ Storage::url($val->image_path) }}" class="product_img">
+                                    </div>
+                                    <div class="product_title">
+                                        <span>{{ $val->name }}</span>
+                                        &nbsp;&nbsp;
+                                        <span>¥{{ number_format($val->price) }}</span>
+                                    </div>
+                                </div>
+                            </a>
+                        @if($loop->index % 3 === 2)
+                            </div>
+                        @endif
+                    @if(count($data) % 3 !== 2)
+                        </div>
+                    @endif
+            @endforeach
+    </div>
+    </div>
 </body>
 
 </html>

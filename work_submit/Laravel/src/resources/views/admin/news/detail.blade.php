@@ -11,8 +11,8 @@
         <form method="post" action="{{route('admin.news.update', ($data->id)) }}">
             @csrf
             <label class="input_label" for="title">タイトル</label>
-            <input type="text" class="text_input_w100" name="title" id="title" value="{{ old(('title'),$data['title']) }}" required
-                maxlength="255">
+            <input type="text" class="text_input_w100" name="title" id="title"
+                value="{{ old(('title'), $data['title']) }}" required maxlength="255">
             <li class="error">
                 @error('title')
                     {{ $message }}
@@ -21,27 +21,29 @@
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea class="notification_textarea" name="text" required maxlength="255">{{ old(('text'),$data['text']) }}</textarea>
+            <textarea class="notification_textarea" name="text" required
+                maxlength="255">{{ old(('text'), $data['text']) }}</textarea>
             <li class="error">
-            @error('text')
-                {{ $message }}
-            @enderror
+                @error('text')
+                    {{ $message }}
+                @enderror
             </li>
             <br>
             <label class="input_label" for="start">開始日</label>
-            <input type="date" class="text_input_w100" name="start" value="{{ old(('start'),$data['start_at']) }}" required>
+            <input type="date" class="text_input_w100" name="start" value="{{ old(('start'), $data['start_at']) }}"
+                required>
             <li class="error">
-            @error('start')
-                {{ $message }}
-            @enderror
+                @error('start')
+                    {{ $message }}
+                @enderror
             </li>
             <br>
             <label class="input_label" for="end">終了日</label>
-            <input type="date" class="text_input_w100" name="end" value="{{ old(('end'),$data['end_at']) }}" required>
+            <input type="date" class="text_input_w100" name="end" value="{{ old(('end'), $data['end_at']) }}" required>
             <li class="error">
-            @error('end')
-                {{ $message }}
-            @enderror
+                @error('end')
+                    {{ $message }}
+                @enderror
             </li>
             <br>
             <input class="submit_btn" type="submit" value="更新">

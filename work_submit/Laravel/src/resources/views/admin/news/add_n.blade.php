@@ -14,36 +14,37 @@
             <br>
             <input class="text_input_w100" type="text" name="title" required maxlength="255" value="{{ old('title') }}">
             <li class="error">
-            @error('title')
-                {{ $message }}
-            @enderror
+                @error('title')
+                    {{ $message }}
+                @enderror
             </li>
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255">{{ old('text') }}</textarea>
+            <textarea style="height: 11.2%" class="text_input_w100" name="text" required
+                maxlength="255">{{ old('text') }}</textarea>
             <li class="error">
-            @error('text')
-                {{ $message }}
-            @enderror
+                @error('text')
+                    {{ $message }}
+                @enderror
             </li>
             <br>
             <label class="input_label" for="start">お知らせ開始日</label>
             <br>
             <input class="text_input_w100" type="date" name="start" required value="{{ old('start') }}">
             <li class="error">
-            @error('start')
-                {{ $message }}
-            @enderror
+                @error('start')
+                    {{ $message }}
+                @enderror
             </li>
             <br>
             <label class="input_label" for="end">お知らせ終了日</label>
             <br>
             <input class="text_input_w100" type="date" name="end" required value="{{ old('end') }}">
             <li class="error">
-            @error('end')
-                {{ $message }}
-            @enderror
+                @error('end')
+                    {{ $message }}
+                @enderror
             </li>
             <br>
             <input class="submit_btn" type="submit" value="登録">
