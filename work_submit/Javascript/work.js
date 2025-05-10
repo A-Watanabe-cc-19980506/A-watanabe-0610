@@ -72,15 +72,12 @@ window.addEventListener('DOMContentLoaded', () => {
     })
   })
 });  
-  const nav=document.getElementById('nav-input');
-  nav.checked=false;
-  document.querySelectorAll(".grobal_anchor")[0].addEventListener('click', () => {
-    console.log('test');
-    nav.checked=false;
-  });   
-  document.getElementsByClassName("grobal_anchor")[1].addEventListener("click", function() {
-    nav.checked=false;
-  });
-  document.getElementsByClassName("grobal_anchor")[2].addEventListener("click", function() {
-    nav.checked=false;
-  });
+ window.addEventListener('DOMContentLoaded', () => {
+  const nav = document.getElementById('nav-input');
+  const anchors = document.querySelectorAll(".grobal_anchor");
+  anchors.forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      nav.checked=false;
+    })
+  })
+});
