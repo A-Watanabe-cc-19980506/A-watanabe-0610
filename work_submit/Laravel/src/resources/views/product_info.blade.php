@@ -62,7 +62,10 @@
                 <p>離島への配送は、別途料金をいただく場合がございます。</p>
               </div>
               <div class="buy_btn">
-    	        <a href="#">購入に進む</a>
+    	        <a href="" <?php 
+              if(!(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0)){ ?>
+                onclick="return alert('購入するにはログインが必要です。')"
+              <?php }?>>購入に進む</a>
               </div>
             </div>
           </div>
