@@ -16,7 +16,7 @@ class NewsController extends Controller
         return view('admin.news.add_n');
     }
 
-    public function addvalidation(NewsValidation $request)
+    public function addValidation(NewsValidation $request)
     {
         $notifications = new Notification();
         $notifications->title = $request->title;

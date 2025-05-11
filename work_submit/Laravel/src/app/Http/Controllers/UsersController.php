@@ -75,7 +75,7 @@ class UsersController extends Controller
         return view('admin/no_user', ['data' => $data]);
     }
 
-    public function product_detail($id)
+    public function productDetail($id)
     {
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
@@ -92,7 +92,7 @@ class UsersController extends Controller
         $data = Product::all();
         return view('admin/user', ['data' => $data]);
     }
-    public function u_product_detail($id)
+    public function uProductDetail($id)
     {
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
