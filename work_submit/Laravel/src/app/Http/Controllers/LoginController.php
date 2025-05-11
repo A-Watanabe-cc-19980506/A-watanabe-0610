@@ -13,6 +13,7 @@ use Illuminate\Auth\Middleware\Authenticate;
 
 class LoginController extends Controller
 {
+
     public function logout(){
       if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
         Auth::logout();

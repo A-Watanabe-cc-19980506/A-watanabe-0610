@@ -54,7 +54,7 @@
         <div id="list_content">
             <?php for($i = 0; $i < count($Product_info['id_data']); $i++): ?>
                 <div class="triple_div_parent">
-                    <div class="triple_div_child" style="">
+                    <div class="triple_div_child">
                         <a class="product_link" href="{{ route('product_info',"id=$i")}}">
                             <div class="product_list_div">
                                 <div class="product_upper">
@@ -66,6 +66,12 @@
                                 </div>
                             </div>
                         </a>
+                    </div>
+                </div>
+            <?php endfor;?>
+            <?php for($i = 0; $i < 3-count($Product_info['id_data'])%3; $i++): ?>
+                <div class="triple_div_parent">
+                    <div class="triple_div_child">
                     </div>
                 </div>
             <?php endfor;?>
@@ -95,6 +101,12 @@
                         }
                     endfor;
                     ?>
+                    <?php for($i = 0; $i < 3-count($Product_info['id_data'])%3; $i++): ?>
+                        <div class="triple_div_parent">
+                            <div class="triple_div_child">
+                            </div>
+                        </div>
+                    <?php endfor;?>
             <?php
                 }else{
                     echo 'お気に入り機能はログインするとご利用できます。';

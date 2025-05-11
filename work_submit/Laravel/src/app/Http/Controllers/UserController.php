@@ -30,6 +30,8 @@ class UserController extends Controller
         //お気に入りリストに今見ようとしてる商品があればハートを赤にする
         if(in_array("$product_id",$favorite)){
             $favorite['toggle'] = true;
+        }else{
+            $favorite['toggle'] = false;
         }
 
         return view('product_info',['id_data' => $id_data],['favorite' => $favorite]);
@@ -94,6 +96,7 @@ class UserController extends Controller
         $active_anc = $start_day -> intersect($end_day);
 
         $Notification_info = $active_anc[$id];
+        $Notification_info['text'] = wordwrap($Notification_info['text'],1,'<br/>');
         
         return view('anc_detail',['Notification_info' => $Notification_info]);
     }

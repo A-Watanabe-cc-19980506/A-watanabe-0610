@@ -74,7 +74,7 @@
           const container = document.getElementById("container");
           container.style.height = 'calc(100% - ' + elementHeight + 'px)';
         </script>
-        <?php if($favorite['toggle'] == 'true'){?>
+        <?php if($favorite['toggle'] != NULL && $favorite['toggle'] == 'true'){?>
           <script>
             fav_change();
           </script>

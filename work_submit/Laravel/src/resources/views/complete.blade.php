@@ -13,7 +13,7 @@
                     <a href="{{ route('admin.users')}}"><input class="button" id="users" type="submit" value="トップへ戻る"></a>
                 </div>
                 <div class="box">
-                    <a href="{{ route('getLogin')}}"><input class="button" id="login" type="submit" value="ログイン"></a>
+                    <a href="{{ route('logout')}}"><input class="button" id="login" type="submit" value="ログイン"></a>
                 </div>
             </div>
         </div>
