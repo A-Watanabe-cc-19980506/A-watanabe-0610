@@ -45,9 +45,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], 
 
     Route::post('/update_n/{id}', 'admin\NewsController@update')->name('news.update');
 
-    Route::get('/admin_user', function () {
-        return view('admin.admin_user');
-    })->name('admin_user');
+    Route::get('/admin_user', 'UsersController@adminUser')->name('admin_user');
 });
 
 Route::get('/login', [UsersController::class, 'showLoginForm'])
@@ -77,7 +75,9 @@ Route::get('/product_detail/{id}', 'UsersController@productDetail')->name('produ
 
 Route::get('/u_product_detail/{id}', 'UsersController@uProductDetail')->name('u_product_detail');
 
-
+Route::get('/news', function () {
+    return view('admin/news/news');
+})->name('news');
 
 
 ?>

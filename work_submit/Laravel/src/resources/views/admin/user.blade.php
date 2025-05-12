@@ -18,7 +18,7 @@
             <div class="top_right">
                 <ul class="header_ul">
                     <li class="li_left">
-                        <a class="header_li" href="news">お知らせ</a>
+                        <a class="header_li" href="{{ route('news') }}">お知らせ</a>
                     </li>
                     <li>
                         <form action="{{ route('logout') }}" method="POST">

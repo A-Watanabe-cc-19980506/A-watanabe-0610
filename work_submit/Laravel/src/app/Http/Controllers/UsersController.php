@@ -100,4 +100,13 @@ class UsersController extends Controller
         $data = Product::find($id);
         return view('admin.u_product_detail', ['data' => $data]);
     }
+
+    public function adminUser()
+    {
+        DB::table('products')
+            ->join('categories', 'products.category_id', '=', 'categories.id')
+            ->get();
+        $data = Product::all();
+        return view('admin.admin_user', ['data' => $data]);
+    }
 }

@@ -53,7 +53,11 @@ class NewsController extends Controller
     {
 
         $data = Notification::find($id);
-        $data->update($request->all());
+        $data->title = $request->title;
+        $data->text = $request->text;
+        $data->start_at = $request->start;
+        $data->end_at = $request->end;
+        $data->save();
         return redirect()->route('admin.news.list_n.redirect');
     }
 }
