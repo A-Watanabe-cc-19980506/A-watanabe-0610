@@ -1,0 +1,331 @@
+.font-serif {
+    font-family: serif;
+}
+.text-bold{
+    font-weight: bold;
+    margin: 0;
+}
+
+/*header*/
+.header-div {
+    background-color: aliceblue;
+    display: flex;
+    justify-content: space-between;
+    position: fixed;
+    top:0;
+    width: 100%;
+    height: 10%;
+    z-index: 100;
+}
+.header-div p{
+    font-size: 1.5vw;
+}
+.upper-right-text {
+    width: 30%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 20px 0 0 ;
+}
+.upper-right-text a{
+    text-decoration: none;
+    color: black;
+    font-size: 1.1vw;
+}
+
+/*main*/
+.width-85{
+    width: 85%;
+    margin: auto;
+}
+.text-center{
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+}
+
+/*small-topic*/
+.small-topic {
+    background-size: 100%;
+    width: 100%;
+    height: 38vw;
+    background-image: url(img/main.jpg);
+    filter: opacity(80%);
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.text-format {
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+    height: 100%;
+    animation: fadeIn 2.5s ease-out;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    margin-top: 0;
+}
+@keyframes fadeIn{
+    0%{
+    }
+    100%{
+        opacity: 1;
+    }
+}
+/*果物のある生活*/
+.section1-title {
+    font-size: 6vw;
+}
+.section1-margin{
+    margin-top: 50px;
+}
+.section1-text-font{
+    font-size: 1.2vw;
+}
+.frame {
+    border: solid 3px rgb(210, 210, 210);
+    border-radius: 8%;
+}
+.circle{
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    text-align:center;
+    line-height: 80px;
+  }
+.color-coral{
+    background-color: coral;
+}
+.color-pale-red{
+    background-color: #e0c0c0;
+}
+.color-green{
+    background-color: #D5EAD8;
+}
+.equal-space {
+    display: flex;
+    justify-content: space-between;
+}
+.width-33{
+    width: 33%;
+}
+.margin-3{
+    margin-left: 50px;
+    margin-right: 50px;
+}
+.fadeIn {
+    opacity: 0;
+}
+/*果物紹介*/
+.width-90{
+    width: 90%;
+    margin: auto;
+    position: relative;  
+}
+.height-75vh {
+    height: 75vh;
+}
+.width-100{
+    width: 100%;
+    margin: auto;
+}
+.introduction {
+    position: absolute;
+    display: flex;
+}
+.img-format{
+    width: 50%;
+    height: 75vh;
+    object-fit: cover;
+}
+.content-format{
+    color:white;
+    width: 50%;
+    height: 75vh;
+    padding: 2%;
+    box-sizing: border-box;
+}
+.color-orange{
+    background-color: orange;
+}
+.color-purple{
+    background-color: purple;
+}
+.color-crimson{
+    background-color: crimson;
+}
+.display-none{
+    display: none;
+}
+.btn-section{
+    width: 20%;
+    display: flex;
+    justify-content: space-around;
+    margin:30px auto; 
+}
+.btn-format{
+    width:20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    margin: auto;
+}
+.btn-hover:hover{
+    transform: scale(1.5);
+}
+
+/*お問い合わせ*/
+.width-70 {
+    width: 70%;
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+.width-30 {
+    width: 30%;
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+}
+.border-bottom {
+    border-bottom: 1px solid silver;
+}
+.form-display{
+    display: flex;
+    height: 80px;
+}
+.input-field-50 {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+.gender {
+    display: block;
+}
+.input-field-100 {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: solid 1px silver;
+}
+.form-text {
+    font-size: 8px;
+}
+.height-30px {
+    margin: 30px;
+}
+.inf-content{
+    width: 90%;
+    margin: 50px auto 10px auto;
+    text-align: center;
+}
+/*footer*/
+.line{
+    border-top: 1px solid silver ;
+}
+.padding-top-5 {
+    padding-top: 5%;
+}
+
+/*レスポンシブ対応*/
+@media screen and (max-width:400px) {
+    .header-div p{
+      display: none;
+    }
+    .header-div {
+        position: fixed;
+        top: 0px;
+        left: -100%;
+        background-color: white;
+    }
+    .header-div-open {
+        position: fixed;
+        top: 0px;
+        left: 0px;
+    }
+    .upper-right-text{
+        width: 75%;
+        margin: auto;
+        padding: 0px;
+    }
+    .upper-right-text a{
+        font-size: 3vw;
+    }
+    .hamburger {
+        position: fixed;
+        top: 2px;
+        z-index: 50;
+    }
+    .checkbox {
+        display: none;
+    }
+    .hamburger span{
+        height: 4px;
+        width: 25px;
+        margin: 5px 0px;
+        border-radius: 3px;
+        background: #555;
+        display: block;
+    }
+    .checkbox-close {
+        z-index: 90;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        display: none;
+        background: black;
+        opacity: 0.5;
+    }
+    .checkbox-open {
+        display: block;
+    }
+    .equal-space{
+        display: block;
+    }
+    .width-33{
+        width: 100%;
+        height: 100%;
+        margin: auto;
+    }
+    .section1-text-font {
+        font-size: 4vw;
+    }
+    .frame{
+        margin-top: 50px;
+    }
+    .img-format{
+        width: 100%;
+        z-index: 0;
+        position: absolute;
+    }
+    .content-format{
+        width: 100%;
+        z-index: 10;
+        background-color: transparent;
+        text-shadow: 1px 1px 2px black;
+        padding: 0 20px;
+    }
+    .content-format h3 {
+        margin: 10px auto;
+        font-size:8vw;
+    }
+    .content-format h4 {
+        margin: 10px;
+        font-size: 4.9vw;
+    }
+    .content-format p {
+        margin: 5px;
+        font-size: 4vw;
+    }
+    .btn-section{
+        width: 50%;
+        margin: 50px auto;
+    }
+    .btn-hover:hover{
+        transform: scale(2);
+    }
+  }
