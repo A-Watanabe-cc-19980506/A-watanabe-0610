@@ -16,7 +16,9 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         // 各テーブルへのデータの流し込みを呼び出す
-        $this->call('UserSeeder::class');
-        $this->call('CategorySeeder::class');
+        $this->call([
+            UserSeeder::class,
+            CategorySeeder::class,
+        ]);
     }
 }
