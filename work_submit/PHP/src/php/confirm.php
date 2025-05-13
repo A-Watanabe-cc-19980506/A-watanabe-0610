@@ -15,14 +15,16 @@ $message = htmlspecialchars($_POST['$message'], ENT_QUOTES, 'UTF-8');
   <body>
       <div class="last_section">
         <form id="main_form" method="post" action="complete.php">
-          <input type="hidden" name="token" value="">
+          <input type="hidden" name="token" value="work.php.form">
           <div class="form_box">
             <div class="form_little_box"> 
               <div class="form_left_title">
                 <strong class="left_box_name">お名前</strong>
               </div>
               <div class="right_box">
-              <?php echo $name; ?>
+                <input type="hidden" name="name" value="<?php echo htmlspecialchars($name); ?>">
+                <p class="name_text"><?php echo $age; ?>
+                </p>
               </div>  
             </div>
 
@@ -31,7 +33,9 @@ $message = htmlspecialchars($_POST['$message'], ENT_QUOTES, 'UTF-8');
                 <strong class="left_box_name">ご年齢</strong>
               </div>
               <div class="right_box">
-                <?php echo $age; ?>
+                <input type="hidden" name="age" value="<?php echo htmlspecialchars($age); ?>">
+                <p class="name_text"><?php echo $age; ?>
+                </p>
               </div>
             </div>
 
@@ -57,7 +61,7 @@ $message = htmlspecialchars($_POST['$message'], ENT_QUOTES, 'UTF-8');
               </div>
             </div>
           </div>
-          <p class="last_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+          <p class="confirm_last_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
           <div class="button">
             <input class="form_button" type="submit" value="送信">
           </div>

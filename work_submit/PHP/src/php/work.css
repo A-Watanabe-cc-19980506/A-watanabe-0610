@@ -54,6 +54,7 @@ body{
 #nav{
 position: fixed;
 z-index: 100;
+display: none;
 }
 
 /* ハンバーガーアイコンの設置スペース */
@@ -366,6 +367,7 @@ z-index: 100;
   margin: auto;
 }
 
+
 #main_form{
   margin: auto;
   width: 90%;
@@ -394,11 +396,8 @@ z-index: 100;
   width: 70%;
   border-top: 1px solid silver;
   border-right: 1px solid silver;
+  border-left: 1px solid silver;
   font-family:"Yu Gothic;"
-}
-
-.right_bottom{
-  border-bottom: 1px solid silver;
 }
 
 .form_input {
@@ -442,6 +441,14 @@ z-index: 100;
   height: 40px;
 }
 
+/* ここからconfirm.php */
+
+.confirm_last_text{
+  margin-top: 50px;
+  text-align: center;
+  font-family: serif;
+  font-size: 25px;
+}
 
 
 @media screen and (max-width: 1024px){
@@ -483,6 +490,10 @@ z-index: 100;
     background-repeat: no-repeat;
     background-size: cover;
   }
+
+  #nav{
+    display: flex;
+  }
   
   .orange_box{
     background-image: url(img/orange.jpg);
@@ -511,10 +522,6 @@ z-index: 100;
     text-shadow: 1px 1px 2px black;
   }  
 }
+
   
   
-@media screen and (min-width: 400px){
-  #nav{
-    display: none;
-  }
-}

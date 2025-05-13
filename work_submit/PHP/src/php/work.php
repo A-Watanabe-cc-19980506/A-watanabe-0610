@@ -3,6 +3,7 @@
     <meta charset="utf=8">
     <title>株式会社LWF</title>
     <link rel="stylesheet" href="work.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1.0">
   </head>
   <body>
     <nav id="top_section">
@@ -194,7 +195,7 @@
       <h2 id="form_id" class="title">お問い合わせ</h2>
       <div class="last_section">
         <form id="main_form" method="post" action="confirm.php">
-          <input type="hidden" name="token" value="">
+          <input type="hidden" name="token" value="work.php.form">
           <div class="form_box">
             <div class="form_little_box"> 
               <div class="form_left_title">
@@ -202,7 +203,6 @@
               </div>
               <div class="right_box">
                 <input class="form_input" type="text" name="name" required maxlength="50">
-                <p class="name_yamada">例)山田 太郎</p>
               </div>  
             </div>
 
@@ -212,13 +212,13 @@
               </div>
               <div class="right_box">
                 <select class="form_input age_select" type ="select" name ="age" required>
-                  <option value="20歳未満">20歳未満<option>
-                  <option value="20~29歳">20~29歳</option>
-                  <option value="30~39歳">30~39歳</option>
-                  <option value="40~49歳">40~49歳</option>
-                  <option value="50~59歳">50~59歳</option>
-                  <option value="60~69歳">60~69歳以上</option>
-                  <option value="70歳以上">70歳以上</option>
+                  <option value="1"=>20歳未満</option>
+                  <option value="2"=>20~29歳</option>
+                  <option value="3"=>30~39歳</option>
+                  <option value="4"=>40~49歳</option>
+                  <option value="5"=>50~59歳</option>
+                  <option value="6"=>60~69歳以上</option>
+                  <option value="7"=>70歳以上</option>
                 </select>
               </div>
             </div>
