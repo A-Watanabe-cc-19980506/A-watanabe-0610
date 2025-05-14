@@ -10,6 +10,7 @@ $message = htmlspecialchars($_POST['message'], ENT_QUOTES, 'UTF-8');
 <html>
   <head>
     <meta charset="utf=8">
+    <title>お問い合わせ-確認</title>
     <link rel="stylesheet" href="work.css">
   </head>
   <body>
