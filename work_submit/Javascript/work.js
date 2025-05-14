@@ -97,7 +97,6 @@ const closeMenu = document.getElementsByClassName("checkbox-close")[0];
 const closeBtn = document.getElementById("close");
 //クリックでメニューオープン
 openBtn.addEventListener("click",()=>{
-    console.log(headerDiv)
     headerDiv.classList.toggle("header-div-open");
 });
 openBtn.addEventListener("click",()=>{
