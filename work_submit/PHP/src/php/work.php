@@ -118,7 +118,7 @@
       <div class="section_2">
         <div class="fruit_presentation orange_photo">
           <div class="photo_presentation">
-            <img class="img orange_img" src="img/orange.jpg">
+            <img class="img orange_img" src="/img/orange.jpg">
           </div>
           <div class="presentation_box orange_box">
             <h3 class="fruit_name">オレンジ</h3>
@@ -139,7 +139,7 @@
       
         <div class="fruit_presentation grape_photo ">
           <div class="photo_presentation">
-            <img class="img grape_img" src="img/grape.jpg">
+            <img class="img grape_img" src="/img/grape.jpg">
           </div>
           <div class="presentation_box grape_box">
             <h3 class="fruit_name">ブドウ</h3>
@@ -160,7 +160,7 @@
         
         <div class="fruit_presentation starawberry_photo ">
           <div class="photo_presentation">
-            <img class="img strawberry_img" src="img/strawberry.jpg">
+            <img class="img strawberry_img" src="/img/strawberry.jpg">
           </div>
           <div class="presentation_box strawberry_box">
             <h3 class="fruit_name">イチゴ</h3>
@@ -212,13 +212,13 @@
               </div>
               <div class="right_box">
                 <select class="form_input age_select" type ="select" name ="age" required>
-                  <option value="1"=>20歳未満</option>
-                  <option value="2"=>20~29歳</option>
-                  <option value="3"=>30~39歳</option>
-                  <option value="4"=>40~49歳</option>
-                  <option value="5"=>50~59歳</option>
-                  <option value="6"=>60~69歳以上</option>
-                  <option value="7"=>70歳以上</option>
+                  <option value="1">20歳未満</option>
+                  <option value="2">20~29歳</option>
+                  <option value="3">30~39歳</option>
+                  <option value="4">40~49歳</option>
+                  <option value="5">50~59歳</option>
+                  <option value="6">60~69歳以上</option>
+                  <option value="7">70歳以上</option>
                 </select>
               </div>
             </div>
@@ -241,8 +241,7 @@
                 <strong class="left_box_name">お問い合わせ内容</strong>
               </div>
               <div class="right_box right_bottom">
-                <textarea class="form_in" name="content" required maxlength="1000">
-                </textarea>
+                <textarea class="form_in" type="text" name="message" required maxlength="1000"></textarea>
               </div>
             </div>
           </div>
