@@ -33,7 +33,7 @@
                 </section>
             </div>
             <div>
-                <section>
+                <section class="margin-bottom-4">
                     <h2 id=section1 class="section1-titele text-center padding-top-5">果物のある生活</h3>
                     <div class="equal-space width-85 section1-margin">
                         <div class="frame width-33">
@@ -76,7 +76,7 @@
                         </div>
                     </div>
                 </section>
-                <section>
+                <section class="margin-bottom-4">
                     <h2 id="section2" class="text-center padding-top-5">果物紹介</h2>
                     <div class="width-90 height-75vh">
                         <div class="width-100 introduction">
@@ -128,7 +128,7 @@
                         <button class="btn-format btn-hover color-crimson"></button>
                     </div>
                 </section>
-                <section>
+                <section class="margin-bottom-4">
                     <div class="width-100">
                         <h2 id="section3" class="text-center padding-top-5">お問い合わせ</h2>
                         <form action="/form.php" method="post"></form>
@@ -166,8 +166,14 @@
                                         <p class="text-bold">性別</p>
                                     </div>
                                     <div class="width-70 gender">
-                                        <div><input type="radio" name="gender" value="male">男性</div>
-                                        <div><input type="radio" name="gender" value="female">女性 </div>
+                                        <div>
+                                            <input type="radio" name="gender" value="male" id="male">
+                                            <label for="male">男性</label>
+                                        </div>
+                                        <div>
+                                            <input type="radio" name="gender" value="female" id="female">
+                                            <label for="female">女性</label>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-display">
