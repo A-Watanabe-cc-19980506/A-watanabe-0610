@@ -14,94 +14,98 @@ $message = htmlspecialchars($_POST['message'], ENT_QUOTES, 'UTF-8');
     <link rel="stylesheet" href="work.css">
   </head>
   <body>
-      <div class="last_section">
-        <form id="main_form" method="post" action="complete.php">
-          <input type="hidden" name="token" value="work.php.form">
-          <div class="form_box">
-            <div class="form_little_box"> 
-              <div class="form_left_title">
-                <strong class="left_box_name">お名前</strong>
-              </div>
-              <div class="right_box">
-                <input type="hidden" name="name" value="<?php echo htmlspecialchars($name); ?>">
-                <p class="name_text"><?php echo $name; ?>
-                </p>
-              </div>  
+    <div class="last_section">
+      <form id="main_form" method="post" action="complete.php">
+        <input type="hidden" name="token" value="work.php.form">
+        <div class="form_box">
+          <div class="form_little_box"> 
+            <div class="form_left_title">
+              <strong class="left_box_name">お名前</strong>
             </div>
+            <div class="right_box">
+              <input type="hidden" name="name" value="<?php echo htmlspecialchars($name); ?>">
+              <p class="name_text"><?php echo $name; ?>
+              </p>
+            </div>  
+          </div>
 
-            <div class="form_little_box">
-              <div class="form_left_title">
-                <strong class="left_box_name">ご年齢</strong>
-              </div>
-              <div class="right_box">
-                <input type="hidden" name="age" value="<?php echo htmlspecialchars($age); ?>">
+          <div class="form_little_box">
+            <div class="form_left_title">
+              <strong class="left_box_name">ご年齢</strong>
+            </div>
+            <div class="right_box">
+              <input type="hidden" name="age" value="<?php echo htmlspecialchars($age); ?>">
 
-                <?php
-                switch($age){
-                  case "1":
-                    $age = "20歳未満";
-                    break;
-                  case "2":
-                    $age = "20~29歳";
-                    break;
-                  case "3":
-                    $age = "30~39歳";
-                    break;
-                  case "4":
-                    $age = "40~49歳";
-                    break;
-                  case "5":
-                    $age = "50~59歳";
-                    break;
-                  case "6":
-                    $age = "60~69歳";
-                    break;
-                  case "7":
-                    $age = "70歳以上";
-                    break;
+              <?php
+              switch($age){
+                case "1":
+                  $age = "20歳未満";
+                  break;
+                case "2":
+                  $age = "20~29歳";
+                  break;
+                case "3":
+                  $age = "30~39歳";
+                  break;
+                case "4":
+                  $age = "40~49歳";
+                  break;
+                case "5":
+                  $age = "50~59歳";
+                  break;
+                case "6":
+                  $age = "60~69歳";
+                  break;
+                case "7":
+                  $age = "70歳以上";
+                  break;
+              }
+              ?>
+
+              <p class><?php echo $age; ?>
+              </p>
+            </div>
+          </div>
+
+          <div class="form_little_box">
+            <div class="form_left_title">
+              <strong class="left_box_name">性別</strong>
+            </div>
+            <div class="right_box">
+              <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender); ?>">
+
+              <?php
+              switch($gender){
+                case "1":
+                  $gender = "男性";
+                  break;
+                case "2":
+                  $gender = "女性";
+                  break;
                 }
                 ?>
 
-                <p class><?php echo $age; ?>
-                </p>
-              </div>
-            </div>
-
-            <div class="form_little_box">
-              <div class="form_left_title">
-                <strong class="left_box_name">性別</strong>
-              </div>
-              <div class="right_box">
-                 <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender); ?>">
-
-                 <?php
-                switch($gender){
-                  case "1":
-                    $gender = "男性";
-                    break;
-                  case "2":
-                    $gender = "女性";
-                    break;
-                  }
-                  ?>
-
-                <p class><?php echo $gender; ?>
-                </p>
-              </div>
-            </div>
-            <div class="form_little_box">
-              <div class="form_left_title left_bottom">
-                <strong class="left_box_name">お問い合わせ内容</strong>
-              </div>
-              <div class="right_box right_bottom">
-                <input type="hidden" name="message" value="<?php echo htmlspecialchars($message); ?>">
-                <p class="long_text"><?php echo $message; ?>
-                </p>
-              </div>
+              <p class><?php echo $gender; ?>
+              </p>
             </div>
           </div>
-          <p class="confirm_last_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-          <div class="button">
-            <input class="form_button" type="submit" value="送信">
-            <input class="form_button" type="button" onclick="history.back()" value="戻る">
+          <div class="form_little_box">
+            <div class="form_left_title left_bottom">
+              <strong class="left_box_name">お問い合わせ内容</strong>
+            </div>
+            <div class="right_box right_bottom">
+              <input type="hidden" name="message" value="<?php echo htmlspecialchars($message); ?>">
+              <p class="long_text"><?php echo $message; ?>
+              </p>
+            </div>
           </div>
+        </div>
+        <p class="confirm_last_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <div class="button">
+          <input class="form_button" type="submit" value="送信">
+          <input class="form_button" type="button" onclick="history.back()" value="戻る">
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

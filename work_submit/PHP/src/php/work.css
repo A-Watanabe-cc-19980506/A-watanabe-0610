@@ -374,8 +374,9 @@ display: none;
 }
 
 .form_little_box{
-  height: 80px;
+  min-height: 80px;
   display: flex;
+  height: auto;
 }
 
 .form_left_title{
@@ -514,15 +515,15 @@ display: none;
   }
   
   .orange_box{
-    background-image: url(img/orange.jpg);
+    background-image: url(/img/orange.jpg);
   }
   
   .grape_box{
-    background-image: url(img/grape.jpg);
+    background-image: url(/img/grape.jpg);
   }
   
   .strawberry_box{
-    background-image: url(img/strawberry.jpg);
+    background-image: url(/img/strawberry.jpg);
   }
   
   .fruit_name{
