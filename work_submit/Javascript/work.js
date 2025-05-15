@@ -88,13 +88,15 @@ btnClick2.addEventListener("click",()=>{
 
 //ハンバーガーメニューオープン
 //オープンボタンの要素取得
-const openBtn = document.getElementsByClassName("checkbox")[0];
+const openBtn = document.getElementsByClassName("menu-open")[0];
 //header-divを取得
 const headerDiv = document.getElementsByClassName("header-div")[0];
 //マスク要素取得
-const closeMenu = document.getElementsByClassName("checkbox-close")[0];
+const closeMenu = document.getElementsByClassName("menu-close")[0];
 //リンク要素を取得
 const closeBtn = document.getElementById("close");
+//スライドアニメーションを追加
+headerDiv.style.transition = "0.5s ease";
 //クリックでメニューオープン
 openBtn.addEventListener("click",()=>{
     headerDiv.classList.toggle("header-div-open");
