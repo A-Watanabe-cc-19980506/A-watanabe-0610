@@ -10,14 +10,25 @@ $list3 = array(2000,2010,2030,2040); -->
     $list2 = array(1,100,101,301);
     $list3 = array(2000,2010,2030,2040);
 
-    function sum($list){
-        $total=0;
-        for($i=0; $i<count($list);$i++){
-            $total += $list[$i];
-        }
-        return $total;
+    $total=0;
+    for($i=0; $i<count($list1);$i++){
+        $total += $list1[$i];
     }
-    echo sum($list1)."<br>";
-    echo sum($list2)."<br>";
-    echo sum($list3)."<br>";
+
+    echo "{$total}<br>";
+
+    $total = 0;
+    $i = 0;
+    while ($i < count($list2)){
+        $total +=$list2[$i];
+        $i++;
+    }
+    echo "{$total}<br>";
+
+    $total = 0;
+    foreach($list3 as $num){
+        $total += $num;
+    }
+
+    echo "{$total}<br>";
 ?>
