@@ -14,12 +14,21 @@ window.onload = function() {
     document.querySelector('.circle2').classList.add('circle2_after2');
     document.querySelector('.circle3').classList.add('circle3_after3');
 
-    setTimeout(function(){
+    // setTimeout(function(){
+    //     const textElements = document.querySelectorAll('.circle_text');
+    //     textElements.forEach(function(element) {
+    //     element.classList.add('circle_text_after');
+    //     });
+    // },100);
+    addEventListener('scroll', function() {
         const textElements = document.querySelectorAll('.circle_text');
         textElements.forEach(function(element) {
-        element.classList.add('circle_text_after');
+          const rect = element.getBoundingClientRect();
+          if (rect.top < window.innerHeight) {
+            element.classList.add('circle_text_after');
+          }
         });
-    },100);
+    });
 
     const switches = document.querySelectorAll('.switch');
     const btns = document.querySelectorAll('.btn');
