@@ -7,27 +7,34 @@ $list3 = array(2000,2010,2030,2040); -->
 
 <?php
     $list1 = array(1,91,111,201);
-    $total=0;
-
-    for($i=0; $i<count($list1);$i++){
-        $total += $list1[$i];
-    }
-    echo "{$total}<br>";
-
     $list2 = array(1,100,101,301);
-    $total = 0;
-    $i = 0;
-
-    while ($i < count($list2)){
-        $total +=$list2[$i];
-        $i++;
-    }
-    echo "{$total}<br>";
-
     $list3 = array(2000,2010,2030,2040);
-    $total = 0;
-    foreach($list3 as $num){
-        $total += $num;
+
+    function sumFor($array){
+        $sum=0;
+        for($i=0; $i<count($array);$i++){
+            $sum += $array[$i];
+        }
+        return $sum;
     }
-    echo "{$total}<br>";
+    echo sumFor($list1)."<br>";
+    
+    function sumWhile($array){
+        $sum=0;
+        while ($i < count($array)){
+            $sum +=$array[$i];
+            $i++;
+        }
+        return $sum;
+    }
+        echo sumWhile($list2)."<br>";
+
+    function sumForeach($array){
+        $sum=0;
+        foreach($array as $num){
+            $sum += $num;
+        }
+        return $sum;
+    }
+    echo sumForeach($list3)."<br>";
 ?>
