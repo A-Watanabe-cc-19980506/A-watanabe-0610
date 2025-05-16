@@ -3,9 +3,9 @@ session_start();
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location:work.php");
 }
-require_once 'pdo.php';
+
 if ($_SESSION['Registration']) {
-    $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    require_once 'pdo.php';
     $stmt = $dbh->query("SHOW TABLES LIKE 'contact_info'");
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
     //テーブルが存在しなかったら作成する。
@@ -20,6 +20,7 @@ if ($_SESSION['Registration']) {
         request text
     )";
     }
+    $dbh->exec($create_table_query);
     $_SESSION["value"]["name"] = $_POST["name"];
     $_SESSION["value"]["age"] = $_POST["age"];
     $_SESSION["value"]["gender"] = $_POST["gender"];
@@ -32,11 +33,8 @@ if ($_SESSION['Registration']) {
     $question = $_SESSION["value"]["content"];
     $display_flg = $_SESSION["value"]["display_flg"];
     $request = $_SESSION["value"]["request"];
-
-
     $sql = "INSERT INTO contact_info(name,age,gender,question,display_flg,request)
     VALUES ('$name','$age','$gender','$question','$display_flg','$request')";
-
     $stmt = $dbh->prepare($sql);
     $stmt->execute();
     $_SESSION['Registration'] = false;
