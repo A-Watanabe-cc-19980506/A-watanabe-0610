@@ -1,0 +1,149 @@
+body {
+  font-family: "Helvetica Neue", sans-serif;
+  background-color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+#container {
+  padding-top: 50px;
+  width: 50%;
+  margin: auto;
+  position: relative;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.text_input {
+    width: 100%;
+    border: solid 1px lightgray;
+    height: 80%;
+}
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+input[type="hidden" i] {
+    display: none !important;
+}
+input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
+    overflow-clip-margin: 0px !important;
+    overflow: clip !important;
+}
+input[type="hidden" i] {
+    appearance: none;
+    background-color: initial;
+    cursor: default;
+    padding: initial;
+    border: initial;
+}
+input:not([type="file" i], [type="image" i], [type="checkbox" i], [type="radio" i]) {}
+
+input {
+   text-rendering: auto;
+    color: fieldtext;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: normal;
+    text-transform: none;
+    text-indent: 0px;
+    text-shadow: none;
+    text-align: start;
+    -webkit-rtl-ordering: logical;
+    margin: 0em;
+    padding-block: 1px;
+    padding-inline: 2px;
+}
+
+.input_low {
+    width: 100%;
+    display: flex;
+    height: 7%;
+    margin-bottom: 30px;
+}
+
+.input_part {
+    width: 50%;
+    height: 100%;
+    display: flex;
+}
+
+.div_w_95 {
+    width: 95%;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.text_input {
+    width: 100%;
+    border: solid 1px lightgray;
+    height: 80%;
+}
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
+    overflow-clip-margin: 0px !important;
+    overflow: clip !important;
+}
+input[type="text" i] {
+    padding-block: 1px;
+    padding-inline: 2px;
+}
+.div_w_5 {
+    width: 5%;
+}
+.text_input_w100 {
+    width: 100%;
+    border: solid 1px lightgray;
+    margin-bottom: 30px;
+    height: 5.6%;
+}
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
+    overflow-clip-margin: 0px !important;
+    overflow: clip !important;
+}
+input[type="email" i] {
+    padding-block: 1px;
+    padding-inline: 2px;
+}
+input:not([type="file" i], [type="image" i], [type="checkbox" i], [type="radio" i]) {}
+
+.submit_btn {
+    width: 100%;
+    color: white;
+    background-color: red;
+    border: none;
+    height: 5.6%;
+    font-weight: bold;
+}
+input[type="submit" i] {
+    appearance: auto;
+    user-select: none;
+    text-align: center;
+    cursor: default;
+    white-space: pre;
+    padding-block: 1px;
+    padding-inline: 6px;
+}
+.back_btn a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0, 100, 255);
+    height: 5.6%;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
