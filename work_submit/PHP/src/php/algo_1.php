@@ -27,7 +27,7 @@ $list3 = array(2000,2010,2030,2040); -->
         }
         return $sum;
     }
-        echo sumWhile($list2)."<br>";
+    echo sumWhile($list2)."<br>";
 
     function sumForeach($array){
         $sum=0;
