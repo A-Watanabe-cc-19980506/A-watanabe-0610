@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS `scores` (
   CONSTRAINT `scores_subject_id_foreign` FOREIGN KEY (`subject_id`) REFERENCES `subjects` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=166 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- テーブル database.scores: ~165 rows (約) のデータをダンプしています
+-- テーブル database.scores: ~1`database`65 rows (約) のデータをダンプしています
 INSERT INTO `scores` (`id`, `student_id`, `subject_id`, `score`, `created_at`, `updated_at`) VALUES
 	(1, 1, 1, 45, NULL, NULL),
 	(2, 1, 2, 17, NULL, NULL),
