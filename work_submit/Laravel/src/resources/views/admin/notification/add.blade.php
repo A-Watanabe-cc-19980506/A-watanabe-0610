@@ -8,30 +8,30 @@
     <div id="container">
       <form method="post" action="{{ route('admin.notification.regist')}}">
         @csrf
-        <label class="input_label" for="title">タイトル</label>
+        <label class="input_label" for="title" >タイトル</label>
         <br>
-        <input class="text_input_w100" type="text" name="title" required maxlength="255">
+        <input class="text_input_w100" type="text" name="title" value = "{{ old('title') }}" required maxlength="255">
         <div style="color:red;">
             <div class="error_msg"><?php echo $errors->first('title') ?></div>
         </div>
         <br>
         <label class="input_label" for="text">お知らせ内容</label>
         <br>
-        <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255"></textarea>
+        <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255">{{ old('text') }}"</textarea>
         <div style="color:red;">
             <div class="error_msg"><?php echo $errors->first('text') ?></div>
         </div>
         <br>
         <label class="input_label" for="start_at">お知らせ開始日</label>
         <br>
-        <input class="text_input_w100" type="date" name="start_at" required>
+        <input class="text_input_w100" type="date" name="start_at" value = "{{ old('start_at') }}" required>
         <div style="color:red;">
             <div class="error_msg"><?php echo $errors->first('start_at') ?></div>
         </div>
         <br>
         <label class="input_label" for="end_at">お知らせ終了日</label>
         <br>
-        <input class="text_input_w100" type="date" name="end_at" required>
+        <input class="text_input_w100" type="date" name="end_at" value = "{{ old('end_at') }}" required>
         <div style="color:red;">
             <div class="error_msg"><?php echo $errors->first('end_at') ?></div>
         </div>
