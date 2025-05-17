@@ -9,11 +9,23 @@
 <body>
     <?php
     require_once 'pdo.php';
-    $sql = 'SELECT *, ROW_NUMBER() OVER(ORDER BY id ASC) AS Num FROM contact_info WHERE display_flg=true ORDER BY Num DESC';
-    $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $stmt = $dbh->query($sql);
-    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    try {
+        $sql = 'SELECT *, ROW_NUMBER() OVER(ORDER BY id ASC) AS Num FROM contact_info WHERE display_flg=true ORDER BY Num DESC';
+        $stmt = $dbh->query($sql);
+        $find_sql = "SELECT * FROM contact_info";
+        $stmt2 = $pdo->query($find_sql);
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    } catch (PDOException $e) {
+        echo "<h2 class=\"sub_title\" style=\"margin-top:50px\">テーブルが存在しません。</h2>";
+        echo "<div style=\"width: 150px; margin: 50px auto;\">";
+        echo "<a href=\"./work.php\">メインページに戻る</a>";
+        echo "</div>";
+        exit();
+    }
     ?>
+
+
     <?php foreach ($result as $colum):
         $text_age = array("20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上");
         $text_gender = array("男性", "女性");
