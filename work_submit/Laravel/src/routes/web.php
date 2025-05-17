@@ -26,7 +26,7 @@ Route::group(['prefix' => '/product', 'as' => 'admin.' ],function(){
   //商品情報更新
   Route::post('/update', 'admin\ProductController@update')->name('product.update');
   //商品削除
-  Route::get('/delete', 'admin\ProductController@delete')->name('product.delete');
+  Route::post('/delete', 'admin\ProductController@delete')->name('product.delete');
 });
 
 //お知らせ情報関連
@@ -42,7 +42,7 @@ Route::group(['prefix' => '/notification', 'as' => 'admin.' ],function(){
   //お知らせ更新
   Route::post('/update', 'admin\NotificationController@update')->name('notification.update');
   //お知らせ削除
-  Route::get('/delete', 'admin\NotificationController@delete')->name('notification.delete');
+  Route::post('/delete', 'admin\NotificationController@delete')->name('notification.delete');
 });
 
 // 管理画面

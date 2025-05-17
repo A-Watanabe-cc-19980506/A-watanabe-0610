@@ -96,7 +96,6 @@ class UserController extends Controller
         $active_anc = $start_day -> intersect($end_day);
 
         $Notification_info = $active_anc[$id];
-        $Notification_info['text'] = wordwrap($Notification_info['text'],1,'<br/>');
         
         return view('anc_detail',['Notification_info' => $Notification_info]);
     }

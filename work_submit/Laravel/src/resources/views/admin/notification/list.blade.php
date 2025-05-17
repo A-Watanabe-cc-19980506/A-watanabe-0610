@@ -1,6 +1,3 @@
-<?php
-//dd($Notification_info);
-?>
 <html>
   <head>
     <title>お知らせ一覧</title>
@@ -20,7 +17,12 @@
       <?php for($i = 0; $i < count($Notification_info['id_data']); $i++): ?>
         <tr>
           <td><?php echo $Notification_info['id_data'][$i]; ?></td>
-          <td><?php echo $Notification_info['title_data'][$i]; ?></td>
+          <td><?php 
+          if(mb_strlen($Notification_info['title_data'][$i]) > 7){
+            $title = mb_substr($Notification_info['title_data'][$i],0,7);
+            echo $title.'…' ;
+          }
+          ?></td>
           <td><?php echo $Notification_info['start_list'][$i]; ?></td>
           <td><?php echo $Notification_info['end_list'][$i]; ?></td>
           <td><a href="{{ route('admin.notification.detail',"id=$i")}}">詳細</a></td>

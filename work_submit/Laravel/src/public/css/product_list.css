@@ -67,6 +67,15 @@ p{
 .error_msg{
     color:red;
 }
+
 .detail {
     display: none;
+}
+
+input[type="submit"]{
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    background-color: transparent;
 }
