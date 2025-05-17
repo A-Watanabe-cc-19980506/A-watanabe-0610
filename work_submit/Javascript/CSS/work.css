@@ -267,10 +267,12 @@ html {
 .slider_div_1,.slider_div_2,.slider_div_3{
   display: none;
 }
+.slider_div_1.on, .slider_div_2.on, .slider_div_3.on {
+  display: flex;
+}
 .opacity_0{
   opacity: 0;
 }
-
 .photo_div{
   width: 50%;
 }

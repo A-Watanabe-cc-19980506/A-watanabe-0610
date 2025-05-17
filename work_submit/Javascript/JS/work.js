@@ -45,7 +45,9 @@ window.addEventListener('scroll', function(){
 
 /*   果物紹介   */
 /*ボタン*/
-//オレンジ
+
+
+   //オレンジ//
 window.addEventListener('DOMContentLoaded', () => {
   const buttons1 = document.querySelectorAll('.select_1');
   const sliders1 = document.querySelectorAll('.slider_div_1_on');
@@ -57,8 +59,6 @@ window.addEventListener('DOMContentLoaded', () => {
     but.addEventListener('click', () => {
       buttons1.forEach( but => but.classList.remove('slider_div_1'));
       sliders1.forEach(slider  => slider.classList.remove('slider_div_1'));
-
-      console.log(sliders1);
 
       but.classList.add('select_1');
       sliders1[index].classList.add('slider_div_1_on');
@@ -104,3 +104,49 @@ window.addEventListener('DOMContentLoaded', () => {
     })
   })
 });
+/*
+window.addEventListener('DOMContentLoaded', () => {
+  // 初期設定。サイトが表示されたときにオレンジだけが見えるようクラス名を付ける
+  document.querySelectorAll('.slider_div_1').forEach(slider => slider.classList.add('on'));
+  document.querySelectorAll('.slider_div_2').forEach(slider => slider.classList.remove('on'));
+  document.querySelectorAll('.slider_div_3').forEach(slider => slider.classList.remove('on'));
+  });
+
+
+window.addEventListener('DOMContentLoaded', () => {
+  // オレンジのボタン
+  const orangeButtons = document.querySelectorAll('.select_1');
+  orangeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // 自分含めすべてのスライダーから「on」クラスを削除
+      document.querySelectorAll('.slider_div_1, .slider_div_2, .slider_div_3').forEach(
+        slider => slider.classList.remove('on')
+      );
+      // 自分のスライダーだけに「on」クラスを追加
+      document.querySelectorAll('.slider_div_1').forEach(slider => slider.classList.add('on'));
+    });
+  }); 
+
+  const grapeButtons = document.querySelectorAll('.select_2');
+  grapeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.slider_div_1, .slider_div_2, .slider_div_3').forEach(
+        slider => slider.classList.remove('on')
+      );
+
+      document.querySelectorAll('.slider_div_2').forEach(slider => slider.classList.add('on'));
+    });
+  }); 
+
+  const strawberryButtons = document.querySelectorAll('.select_3');
+  strawberryButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.slider_div_1, .slider_div_2, .slider_div_3').forEach(
+        slider => slider.classList.remove('on')
+      );
+
+      document.querySelectorAll('.slider_div_3').forEach(slider => slider.classList.add('on'));
+    });
+  });
+});
+*/
