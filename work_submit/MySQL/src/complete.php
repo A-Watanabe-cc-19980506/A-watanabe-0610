@@ -6,21 +6,6 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 
 if ($_SESSION['Registration']) {
     require_once 'pdo.php';
-    $stmt = $dbh->query("SHOW TABLES LIKE 'contact_info'");
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    //テーブルが存在しなかったら作成する。
-    if (!$result) {
-        $create_table_query = "CREATE TABLE contact_info (
-        id int AUTO_INCREMENT NOT NULL PRIMARY KEY,
-        name char(30) NOT NULL,
-        age int(1) NOT NULL,
-        gender int(1) NOT NULL,
-        question text NOT NULL,
-        display_flg boolean NOT NULL,
-        request text
-    )";
-    }
-    $dbh->exec($create_table_query);
     $_SESSION["value"]["name"] = $_POST["name"];
     $_SESSION["value"]["age"] = $_POST["age"];
     $_SESSION["value"]["gender"] = $_POST["gender"];
