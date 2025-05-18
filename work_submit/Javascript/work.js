@@ -3,10 +3,13 @@ title[0].classList.add('top_text_after');
 
  const btn = document.getElementById('nav-input');
  const nav = document.getElementById('nav-content');
+ const link = document.querySelectorAll('.grobal_anchor.nav-link');
 
- btn.addEventListener('click', () => {
-    nav.classList.toggle('checked');
- });
+  link.forEach(function(link) {
+   link.addEventListener('click', () => {
+    btn.checked = false
+  });
+  })
 
 window.addEventListener('scroll', function(){
   const scroll = window.scrollY;

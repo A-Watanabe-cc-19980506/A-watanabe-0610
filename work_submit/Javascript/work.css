@@ -106,7 +106,7 @@ html{
     height: 10%;
     background: #fff;
     transition: .3s ease-in-out;
-    transform: translate(-105%);
+    transform: translateX(-105%);
     display: flex;
     justify-content: center;
 }
