@@ -14,22 +14,27 @@ class LoginController extends Controller
         return view('auth.login'); 
     }
 
-    public function login(Request $request)
+   public function login(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|min:6',
-        ]);
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|min:6',
+    ]);
 
-        if (Auth::attempt($request->only('email', 'password'))) {
-            return redirect()->intended('/admin'); 
+    if (Auth::attempt($request->only('email', 'password'))) {
+        if (Auth::user()->is_admin == 1) {
+            return redirect('/admin');
+        } else {
+            return redirect('/');
         }
-        return back()->withErrors(['email' => '違う'])->withInput();
     }
+    return back()->withErrors(['email' => '違う'])->withInput();
+  }
+
 
     public function logout()
     {
         Auth::logout();
-        return redirect('/login'); 
+        return redirect('/'); 
     }
 }

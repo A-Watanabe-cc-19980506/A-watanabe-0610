@@ -12,9 +12,13 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+// ユーザートップ
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
 // 会員登録
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
+Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
 // ログイン
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');

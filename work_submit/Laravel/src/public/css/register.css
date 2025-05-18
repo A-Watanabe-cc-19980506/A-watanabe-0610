@@ -135,7 +135,7 @@ input[type="submit" i] {
     padding-block: 1px;
     padding-inline: 6px;
 }
-.back_btn a {
+.back_btn {
     position: relative;
     display: flex;
     justify-content: space-around;

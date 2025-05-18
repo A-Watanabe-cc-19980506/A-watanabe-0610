@@ -7,8 +7,16 @@
  <body>
   <div id="container">
     <p class="title">ログイン</p>
-  <form method="POST" action="/login">
-    <input type="hidden" name="_token" value="">
+    @if ($errors->any())
+    <div style="color:red;">
+        @foreach ($errors->all() as $error)
+            <div>{{ $error }}</div>
+        @endforeach
+    </div>
+@endif
+  <form method="POST" action="{{ route('login') }}">
+    @csrf
+    <!-- <input type="hidden" name="_token" value=""> -->
     <label class="input_label" for="email">メールアドレス</label>
     <br>
     <input class="input_label" id="email" type="email" name="email" value required>
