@@ -1,0 +1,128 @@
+@charset "utf-8";
+
+.separate_section {
+  background-color:lightgray;
+}
+
+table, th, td {
+  border:1px solid gray;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.justify_img {
+  text-align: center;
+}
+.text_decorate_red {
+  color: red;
+  font-weight: bold;
+}
+.main_img {
+  border-radius: 10%;
+}
+
+.language_ul {
+  padding-left:0;
+  list-style: none;
+}
+.language_li:hover {
+  color: red;
+}
+
+.top_div {
+  height: 500px;
+  width: 1000px;
+  background-color: gray;
+  margin:auto;
+  position: relative;
+}
+.div_circle_left_top {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+  top: 0px;
+  left:0px;
+}
+.div_diamond_left_top {
+	width: 70.7px;
+	height: 70.7px;
+  background-color: lightgray;
+  position: absolute;
+  top: 15px;
+  left:114.5px;
+  transform: rotate(45deg);
+}
+.div_diamond_right_top {
+	width: 70.7px;
+	height: 70.7px;
+  background-color: lightgray;
+  position: absolute;
+  top: 115px;
+  right:15px;
+  transform: rotate(45deg);
+}
+.div_circle_right_top {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+  top: 0px;
+  right:0px;
+}
+.div_diamond_left_bottom {
+	width: 70.7px;
+	height: 70.7px;
+  background-color: lightgray;
+  position: absolute;
+  bottom: 115px;
+  left:15px;
+  transform: rotate(45deg);
+}
+.div_circle_left_bottom {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+  bottom: 0px;
+  left:0px;
+}
+.div_diamond_right_bottom {
+	width: 70.7px;
+	height: 70.7px;
+  background-color: lightgray;
+  position: absolute;
+  bottom: 15px;
+  right:115px;
+  transform: rotate(45deg);
+}
+.div_circle_right_bottom {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+  background-color: lightgray;
+  position: absolute;
+  bottom: 0px;
+  right:0px;
+}
+.position_text_div {
+  position: absolute;
+  top: 200px;
+  left: 350px;
+}
+.position_text {
+  color: white;
+  text-shadow: 2px 2px black;
+}
+
+/* 使ってみたいCSS */
+.position_text_div_center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #333;
+}
