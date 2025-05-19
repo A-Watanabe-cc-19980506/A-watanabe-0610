@@ -34,7 +34,7 @@
                                 <div class="product_title">
                                     <span>{{ $val->name }}</span>
                                     &nbsp;&nbsp;
-                                    <span>¥{{ number_format($val->price) }}</span>
+                                    <span>¥{{ number_format(floor($val->price*1.1)) }}</span>
                                 </div>
                             </div>
                         </a>

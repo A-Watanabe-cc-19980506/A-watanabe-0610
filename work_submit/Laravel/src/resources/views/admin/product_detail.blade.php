@@ -32,7 +32,7 @@
                         data-favorite-id="{{$data['id']}}">favorite</span>
                 @endif
                 <p>
-                    <span class="price">¥{{ number_format($data['price']) }}</span>
+                    <span class="price">¥{{ number_format(floor($data['price']*1.1)) }}</span>
                     (税込)
                 </p>
                 <div class="note">

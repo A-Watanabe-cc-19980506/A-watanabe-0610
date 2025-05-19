@@ -32,9 +32,9 @@
                                             <img src="{{ Storage::url($val->image_path) }}" class="product_img">
                                         </div>
                                         <div class="product_title">
-                                            <span>{{ $val->name }}</span>
+                                            <span>{{ Str::limit($val->name, 7) }}</span>
                                             &nbsp;&nbsp;
-                                            <span>¥{{ number_format($val->price) }}</span>
+                                            <span>¥{{ number_format(floor($val->price*1.1)) }}</span>
                                         </div>
                                     </div>
                                 </a>
@@ -47,66 +47,64 @@
                         </div>
                     @endif
             @endif
-        </div>    
-
+        </div></div>
         <div id="category_content" class="display_c category_content_n">
-                <div class="div_parent">
-                    <div class="div_child">
-                        <a class="product_detail" href="{{ route('category', [($data4[0]) => 1]) }}">
-                            <div class="product_list">
-                                <div class="img_space"></div>
-                                <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_title">
-                                <div class="img_space"></div>
-                                <span>ファッション</span>
-                                &nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="div_child">
-                        <a class="product_detail" href="{{ route('category', [($data4[1]) => 2]) }}">
-                            <div class="product_list">
-                                <div class="img_space"></div>
-                                <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_title">
-                                <div class="img_space"></div>
-                                <span>ホビー</span>
-                                &nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="div_child">
-                        <a class="product_detail" href="{{ route('category', [($data4[2]) => 3]) }}">
-                            <div class="product_list">
-                                <div class="img_space"></div>
-                                <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_title">
-                                <div class="img_space"></div>
-                                <span>書籍</span>
-                                &nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
+            <div class="div_parent">
+                <div class="div_child">
+                    <a class="product_detail" href="{{ route('category', [($data4[0]) => 1]) }}">
+                        <div class="product_list">
+                            <div class="img_space"></div>
+                            <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
+                            <div class="img_space"></div>
+                        </div>
+                        <div class="product_title">
+                            <div class="img_space"></div>
+                            <span>ファッション</span>
+                            &nbsp;&nbsp;
+                            <div class="img_space"></div>
+                        </div>
+                    </a>
                 </div>
+                <div class="div_child">
+                    <a class="product_detail" href="{{ route('category', [($data4[1]) => 2]) }}">
+                        <div class="product_list">
+                            <div class="img_space"></div>
+                            <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
+                            <div class="img_space"></div>
+                        </div>
+                        <div class="product_title">
+                            <div class="img_space"></div>
+                            <span>ホビー</span>
+                            &nbsp;&nbsp;
+                            <div class="img_space"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="div_child">
+                    <a class="product_detail" href="{{ route('category', [($data4[2]) => 3]) }}">
+                        <div class="product_list">
+                            <div class="img_space"></div>
+                            <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
+                            <div class="img_space"></div>
+                        </div>
+                        <div class="product_title">
+                            <div class="img_space"></div>
+                            <span>書籍</span>
+                            &nbsp;&nbsp;
+                            <div class="img_space"></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
         </div>
             
 
-        <div id="favorite_content" class="favorite_content_n">
+        <div id="favorite_content" class="favorite_content_n display">
             @if(auth()->user())
                 @if(!in_array(Auth::id(), $data3))
                     <div>お気に入り登録されている商品はありません。</div>
                 @endif
                 @if($data->isNotEmpty())
-                    <div class="display">
                         @php
                             $count = 0
                         @endphp
@@ -147,7 +145,7 @@
             @endif
         </div>
     </div>
-    <script src="{{ asset('/tab.js') }}"></script>
+    <script src="{{ asset('tab.js') }}"></script>
 </body>
 
 </html>
