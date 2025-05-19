@@ -21,11 +21,9 @@
 .table_td_bottom{
   border-bottom: solid 1px gray;  
 }
-
 .table_td_right{
   border-right: solid 1px gray;  
 }
-
 .text_decorate_red{
   color: red;
   font-weight: bold;
@@ -57,7 +55,6 @@
   margin: auto;
   position: relative;
 }
-
 .div_circle_left_top{
   position: absolute;
   width: 100px;
@@ -130,6 +127,7 @@
   right: 0px;
   background-color: lightgray;    
 }
+
 .position_text_div{
   position: absolute;
   top: 200px;
