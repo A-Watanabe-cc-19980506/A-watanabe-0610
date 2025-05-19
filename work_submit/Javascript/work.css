@@ -35,7 +35,7 @@ html{
     display: flex;
     align-items: center;
     list-style-type: none;
-    padding: 0;
+    padding: 10px 20px 0 0
 }
 
 .grobal_link {
