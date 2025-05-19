@@ -73,11 +73,11 @@ Route::get('/user_logout', function () {
 
 Route::get('/product_detail/{id}', 'UsersController@productDetail')->name('product_detail');
 
-Route::get('/u_product_detail/{id}', 'UsersController@uProductDetail')->name('u_product_detail');
+Route::get('/news', 'UsersController@news')->name('news');
+Route::get('/content/{id}', 'UsersController@newsContent')->name('content');
 
-Route::get('/news', function () {
-    return view('admin/news/news');
-})->name('news');
+Route::post('favorite', 'admin\ProductController@favorite')->name('favorite');
 
+Route::get('/category/{category_id}', 'admin\ProductController@category')->name('category');
 
 ?>

@@ -1,28 +1,33 @@
-.login{
+.login {
     padding-top: 50px;
     width: 50%;
     margin: auto;
     position: relative;
 }
-.title{
+
+.title {
     text-align: center;
     font-size: 1.5rem;
 }
-.label{
+
+.label {
     font-size: 0.9rem;
 }
-.email_text{
+
+.email_text {
     width: 100%;
     height: 7%;
     border: solid 1px lightgray;
     margin-bottom: 20px;
 }
-.password_text{
+
+.password_text {
     width: 100%;
     height: 7%;
     border: solid 1px lightgray;
 }
-.btn{
+
+.btn {
     margin-top: 30px;
     width: 100%;
     color: white;
@@ -31,12 +36,14 @@
     height: 7%;
     font-weight: bold;
 }
-.link{
+
+.link {
     position: absolute;
     bottom: -2rem;
     right: 0px;
 }
-#container{
+
+#container {
     padding-top: 50px;
     width: 50%;
     margin: auto;

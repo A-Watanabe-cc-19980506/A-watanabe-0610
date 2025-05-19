@@ -1,20 +1,23 @@
-.container{
+.container {
     padding-top: 50px;
     width: 50%;
     margin: auto;
     position: relative;
 }
-.input_label{
+
+.input_label {
     font-size: 0.9rem;
     font-weight: bold;
 }
-.text_input_w100{
+
+.text_input_w100 {
     width: 100%;
     border: solid 1px lightgray;
     margin-bottom: 30px;
     height: 5.6%;
 }
-.submit_btn{
+
+.submit_btn {
     width: 100%;
     color: white;
     background-color: red;
@@ -22,7 +25,8 @@
     height: 5.6%;
     font-weight: bold;
 }
-.back_btn a{
+
+.back_btn a {
     position: relative;
     display: flex;
     justify-content: space-around;
@@ -34,33 +38,35 @@
     font-weight: bold;
     font-size: 0.85rem;
 }
-.error{
+
+.error {
     color: red;
     list-style: none;
     font-size: 12px;
 }
 
-.notification_table th{
+.notification_table th {
     text-align: left;
     padding-right: 40px;
 }
-.notification_textarea{
+
+.notification_textarea {
     width: 100%;
     border: solid 1px lightgray;
     resize: none;
     height: 200px;
 }
 
-.btn{
+.btn {
     background-color: transparent;
-        border: none;
-        cursor: pointer;
-        outline: none;
-        font-size: 16px;
-        appearance: none;
-        position: relative;
-        top: 8px;
-        right: 5px;
-        color: blue;
-        text-decoration: underline;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    font-size: 16px;
+    appearance: none;
+    position: relative;
+    top: 8px;
+    right: 5px;
+    color: blue;
+    text-decoration: underline;
 }

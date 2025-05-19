@@ -1,14 +1,16 @@
-.complete{
+.complete {
     padding-top: 50px;
     width: 50%;
     margin: auto;
     position: relative;
 }
-.title{
+
+.title {
     text-align: center;
     font-size: 1.5rem;
 }
-.btn_top a{
+
+.btn_top a {
     position: relative;
     display: flex;
     justify-content: space-around;
@@ -21,7 +23,8 @@
     font-size: 0.85rem;
     margin-bottom: 30px;
 }
-.btn_login a{
+
+.btn_login a {
     position: relative;
     display: flex;
     justify-content: space-around;

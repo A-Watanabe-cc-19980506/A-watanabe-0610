@@ -8,27 +8,7 @@
 
 <body>
     <header class="header">
-        <div class="header_list">
-            <div class="top_left">
-                <a href="/user">
-                    <img src="{{ asset('img/category/td_img.jpg') }}" alt="ロゴ画像" class="td">
-                </a>
-            </div>
-            <div class="top_center"></div>
-            <div class="top_right">
-                <ul class="header_ul">
-                    <li class="li_left">
-                        <a class="header_li" href="{{ route('news') }}">お知らせ</a>
-                    </li>
-                    <li>
-                        <form action="{{ route('logout') }}" method="POST">
-                            @csrf
-                            <button class="logout">ログアウト</button>
-                        </form>
-                    </li>
-                </ul>
-            </div>
-        </div>
+        @include('admin.header')
         <div class="tab">
             <input id="list" class="input" type="radio" name="tab_item" checked>
             <label class="tab_label" for="list">一覧</label>
@@ -39,33 +19,135 @@
         </div>
     </header>
     <div class="container">
-        <div class="list_content">
-            @foreach ($data as $val)
-                @if($loop->index % 3 === 0)
-                    <div class="div_parent">
-                @endif
-                    <div class="div_child">
-                        <a class="product_detail" href="{{ route('u_product_detail', ($val->id)) }}">
-                            <div class="product_side">
-                                <div class="product_list">
-                                    <img src="{{ Storage::url($val->image_path) }}" class="product_img">
-                                </div>
-                                <div class="product_title">
-                                    <span>{{ $val->name }}</span>
-                                    &nbsp;&nbsp;
-                                    <span>¥{{ number_format($val->price) }}</span>
-                                </div>
+        <div id="list_content" class="display">
+            @if($data->isNotEmpty())
+                @foreach ($data as $val)
+                    @if($loop->index % 3 === 0)
+                        <div class="div_parent">
+                    @endif
+                            <div class="div_child">
+                                <a class="product_detail" href="{{ route('product_detail', ($val->id)) }}">
+                                    <div class="product_side">
+                                        <div class="product_list">
+                                            <img src="{{ Storage::url($val->image_path) }}" class="product_img">
+                                        </div>
+                                        <div class="product_title">
+                                            <span>{{ $val->name }}</span>
+                                            &nbsp;&nbsp;
+                                            <span>¥{{ number_format($val->price) }}</span>
+                                        </div>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                        @if($loop->index % 3 === 2)
-                            </div>
-                        @endif
+                    @if($loop->index % 3 === 2)
+                        </div>
+                    @endif
+                @endforeach
                     @if(count($data) % 3 !== 2)
                         </div>
                     @endif
-            @endforeach
+            @endif
+        </div>    
+
+        <div id="category_content" class="display_c category_content_n">
+                <div class="div_parent">
+                    <div class="div_child">
+                        <a class="product_detail" href="{{ route('category', [($data4[0]) => 1]) }}">
+                            <div class="product_list">
+                                <div class="img_space"></div>
+                                <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
+                                <div class="img_space"></div>
+                            </div>
+                            <div class="product_title">
+                                <div class="img_space"></div>
+                                <span>ファッション</span>
+                                &nbsp;&nbsp;
+                                <div class="img_space"></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="div_child">
+                        <a class="product_detail" href="{{ route('category', [($data4[1]) => 2]) }}">
+                            <div class="product_list">
+                                <div class="img_space"></div>
+                                <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
+                                <div class="img_space"></div>
+                            </div>
+                            <div class="product_title">
+                                <div class="img_space"></div>
+                                <span>ホビー</span>
+                                &nbsp;&nbsp;
+                                <div class="img_space"></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="div_child">
+                        <a class="product_detail" href="{{ route('category', [($data4[2]) => 3]) }}">
+                            <div class="product_list">
+                                <div class="img_space"></div>
+                                <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
+                                <div class="img_space"></div>
+                            </div>
+                            <div class="product_title">
+                                <div class="img_space"></div>
+                                <span>書籍</span>
+                                &nbsp;&nbsp;
+                                <div class="img_space"></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+        </div>
+            
+
+        <div id="favorite_content" class="favorite_content_n">
+            @if(auth()->user())
+                @if(!in_array(Auth::id(), $data3))
+                    <div>お気に入り登録されている商品はありません。</div>
+                @endif
+                @if($data->isNotEmpty())
+                    <div class="display">
+                        @php
+                            $count = 0
+                        @endphp
+                        @foreach ($data as $val)
+                            @if(in_array($val->id, $data2))
+                                @if($count % 3 === 0)
+                                    <div class="div_parent">
+                                @endif
+                                        <div class="div_child">
+                                            <a class="product_detail" href="{{ route('product_detail', ($val->id)) }}">
+                                                <div class="product_side">
+                                                    <div class="product_list">
+                                                        <img src="{{ Storage::url($val->image_path) }}" class="product_img">
+                                                    </div>
+                                                    <div class="product_title">
+                                                        <span>{{ $val->name }}</span>
+                                                            &nbsp;&nbsp;
+                                                        <span>¥{{ number_format($val->price) }}</span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                @if($count % 3 === 2)
+                                    </div>
+                                @endif
+                                @php
+                                    $count++;
+                                @endphp
+                            @endif
+                        @endforeach
+                                @if(count($data) % 3 !== 2)
+                                    </div>
+                                @endif
+                    </div>
+                @endif    
+            @else    
+                <div>お気に入り機能はログインするとご利用できます。</div>
+            @endif
         </div>
     </div>
+    <script src="{{ asset('/tab.js') }}"></script>
 </body>
 
 </html>

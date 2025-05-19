@@ -17,9 +17,7 @@
                 <div class="input_part">
                     <div class="w95">
                         <b><label class="label" for="sei_kana">セイ</label></b>
-                        <div class="name_input">
-                            <p>{{ $sei_kana }}</p>
-                        </div>
+                        <input class="name_input" value="{{ $sei_kana }}" type="text" name="sei_kana" readonly>
                     </div>
                     <div class="w5"></div>
                 </div>
@@ -27,9 +25,7 @@
                     <div class="w5"></div>
                     <div class="w95">
                         <b><label class="label" for="mei_kana">メイ</label></b>
-                        <div class="name_input">
-                            <p>{{ $mei_kana }}</p>
-                        </div>
+                        <input class="name_input" value="{{ $mei_kana }}" type="text" name="mei_kana" readonly>
                     </div>
                 </div>
             </div>
@@ -37,9 +33,7 @@
                 <div class="input_part">
                     <div class="w95">
                         <b><label class="label" for="sei_kanji">姓</label></b>
-                        <div class="name_input">
-                            <p>{{ $sei_kanji }}</p>
-                        </div>
+                        <input class="name_input" value="{{ $sei_kanji }}" type="text" name="sei_kanji" readonly>
                     </div>
                     <div class="w5"></div>
                 </div>
@@ -47,16 +41,12 @@
                     <div class="w5"></div>
                     <div class="w95">
                         <b><label class="label" for="mei_kanji">名</label></b>
-                        <div class="name_input">
-                            <p>{{ $mei_kanji }}</p>
-                        </div>
+                        <input class="name_input" value="{{ $mei_kanji }}" type="text" name="mei_kanji" readonly>
                     </div>
                 </div>
             </div>
             <b><label class="label" for="email">メールアドレス</label></b>
-            <div class="mail_pass_input">
-                <p>{{ $email }}</p>
-            </div>
+            <input class="mail_pass_input" value="{{ $email }}" type="text" name="email" readonly>
             <input class="btn" type="submit" value="登録">
             <div class="white"></div>
             <button class="btn_back" type="submit" name='back' value="back">戻る</button>
