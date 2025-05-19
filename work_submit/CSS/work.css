@@ -60,24 +60,24 @@
 .zentai{
     position: relative;
     background-color: gray;
-    width: 1200px;
-    height: 650px;
+    width: 1000px;
+    height: 500px;
     margin: auto;
 }
   
 .maru_lt{
     position: absolute;
     background-color: lightgray;
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     border-radius: 100%;
 }
 
 .maru_rt{
     position: absolute;
     background-color: lightgray;
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     border-radius: 100%;
     right: 0px;
 }
@@ -85,8 +85,8 @@
 .maru_lb{
     position: absolute;
     background-color: lightgray;
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     border-radius: 100%;
     bottom: 0px;
 }
@@ -94,8 +94,8 @@
 .maru_rb{
     position: absolute;
     background-color: lightgray;    
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     border-radius: 100%;
     bottom: 0px;
     right: 0px;
@@ -104,47 +104,47 @@
 .hishigata_lt{
     position: absolute;
     background-color: lightgray;
-    width: 84.9px;
-    height: 84.9px;
-    left: 137px;
-    top: 17px;
+    width: 70.7px;
+    height: 70.7px;
+    left: 115px;
+    top: 15px;
     transform: rotate(45deg);
 }
   
 .hishigata_rt{
     position: absolute;
     background-color: lightgray;
-    width: 84.9px;
-    height: 84.9px;
-    right: 17px;
-    top: 137px;
+    width: 70.7px;
+    height: 70.7px;
+    right: 15px;
+    top: 115px;
     transform: rotate(45deg);
 }
   
 .hishigata_lb{
     position: absolute;
     background-color: lightgray;
-    width: 84.9px;
-    height: 84.9px;
-    bottom: 137px;
-    left: 17px;
+    width: 70.7px;
+    height: 70.7px;
+    bottom: 115px;
+    left: 15px;
     transform: rotate(45deg);
 }
   
 .hishigata_rb{
     position: absolute;
     background-color: lightgray;
-    width: 84.9px;
-    height: 84.9px;
-    bottom: 17px;
-    right: 137px;
+    width: 70.7px;
+    height: 70.7px;
+    bottom: 15px;
+    right: 115px;
     transform: rotate(45deg);    
 }
   
 .text_zentai{
     position: absolute;
-    top: 280px;
-    left: 440px;
+    top: 200px;
+    left: 350px;
 }
   
 .text{
