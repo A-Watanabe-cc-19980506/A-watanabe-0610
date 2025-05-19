@@ -1,0 +1,154 @@
+.lightgray_back{
+    width: 100%;
+    background-color: lightgray;  
+  }
+
+.wakusen_zentai{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;
+    border-bottom: solid 1px gray;
+    border-collapse: collapse;
+}
+
+.wakusen_rb{
+    border-right: solid 1px gray;
+    border-bottom: solid 1px gray;
+}
+
+.wakusen_b{
+    border-bottom: solid 1px gray;
+}
+
+.wakusen_r{
+    border-right: solid 1px gray;
+}
+
+.wakusen_rb_center{
+    border-right: solid 1px gray;
+    border-bottom: solid 1px gray;
+    text-align: center;
+}
+
+.wakusen_r_center{
+    border-right: solid 1px gray;
+    text-align: center;
+}
+
+.center{
+    text-align: center;
+}
+
+.alt_red{
+    color: red;
+    font-weight: bold;
+}
+
+.img_circle{
+    border-radius: 10%;
+}
+
+.Hidari-Tsume{
+    list-style: none;
+    padding: 0;
+}
+
+.cursor_color:hover{
+    color:red;
+}
+
+.zentai{
+    position: relative;
+    background-color: gray;
+    width: 1200px;
+    height: 650px;
+    margin: auto;
+}
+  
+.maru_lt{
+    position: absolute;
+    background-color: lightgray;
+    width: 120px;
+    height: 120px;
+    border-radius: 100%;
+}
+
+.maru_rt{
+    position: absolute;
+    background-color: lightgray;
+    width: 120px;
+    height: 120px;
+    border-radius: 100%;
+    right: 0px;
+}
+
+.maru_lb{
+    position: absolute;
+    background-color: lightgray;
+    width: 120px;
+    height: 120px;
+    border-radius: 100%;
+    bottom: 0px;
+}
+
+.maru_rb{
+    position: absolute;
+    background-color: lightgray;    
+    width: 120px;
+    height: 120px;
+    border-radius: 100%;
+    bottom: 0px;
+    right: 0px;
+}
+
+.hishigata_lt{
+    position: absolute;
+    background-color: lightgray;
+    width: 84.9px;
+    height: 84.9px;
+    left: 137px;
+    top: 17px;
+    transform: rotate(45deg);
+}
+  
+.hishigata_rt{
+    position: absolute;
+    background-color: lightgray;
+    width: 84.9px;
+    height: 84.9px;
+    right: 17px;
+    top: 137px;
+    transform: rotate(45deg);
+}
+  
+.hishigata_lb{
+    position: absolute;
+    background-color: lightgray;
+    width: 84.9px;
+    height: 84.9px;
+    bottom: 137px;
+    left: 17px;
+    transform: rotate(45deg);
+}
+  
+.hishigata_rb{
+    position: absolute;
+    background-color: lightgray;
+    width: 84.9px;
+    height: 84.9px;
+    bottom: 17px;
+    right: 137px;
+    transform: rotate(45deg);    
+}
+  
+.text_zentai{
+    position: absolute;
+    top: 280px;
+    left: 440px;
+}
+  
+.text{
+    color: white;
+    text-shadow: 2px 1px black;
+    top: 300px;
+}

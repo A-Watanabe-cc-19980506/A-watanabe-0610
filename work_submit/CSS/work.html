@@ -1,0 +1,63 @@
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>HTMLでCSSを装飾してみよう！</title>
+    <link rel="stylesheet" href="work.css">
+  </head>
+  <body>
+    <div class="lightgray_back">
+      <h2>tableを装飾してみよう</h2>
+      <table class="wakusen_zentai">
+          <tr>
+            <th class="wakusen_rb">名前</th>
+            <th class="wakusen_rb">年齢</th>
+            <th class="wakusen_b">出身</th>
+          </tr>
+          <tr>
+            <td class="wakusen_rb">田中</td>
+            <td class="wakusen_rb_center">20</td>
+            <td class="wakusen_b">東京</td>
+          </tr>
+          <tr>
+            <td class="wakusen_r">山田</td>
+            <td class="wakusen_r_center">30</td>
+            <td>大阪</td>
+          </tr>
+      </table>
+    </div>
+    <br>
+    <h2>imgを装飾してみよう</h2>
+    <div class="center">
+      <p>画像が表示されない場合の<span class="alt_red">alt</span>も設定してください。</p>
+      <img class="img_circle" src="img/code.jpg" alt="abc">
+    </div>
+    <br>
+    <div class="lightgray_back">
+      <h2>ulを装飾してみよう</h2>
+      <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+      <ul class="Hidari-Tsume">
+        <li><span class="cursor_color">HTML</span></li>
+        <li><span class="cursor_color">CSS</span></li>
+        <li><span class="cursor_color">Javascript</span></li>
+      </ul>
+      <br>
+    </div>
+    <h2>要素を配置してみよう</h2>
+    <div class="zentai">
+      <div class="maru_lt"></div>
+      <div class="maru_rt"></div>
+      <div class="maru_lb"></div>
+      <div class="maru_rb"></div>
+      <div class="hishigata_lt"></div>
+      <div class="hishigata_rt"></div>
+      <div class="hishigata_lb"></div>
+      <div class="hishigata_rb"></div>
+      <div class="text_zentai">
+        <p class="text">各要素のpxは自由に指定してください。</p>
+        <p class="text">一番大きいdivの横幅と円の直径は10:1です。</p>
+      </div>
+    </div>
+    <br>
+    <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+  </body>
+</html>
