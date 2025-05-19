@@ -1,4 +1,9 @@
 /* table用 */
+
+th,td {
+    border:1px solid black;
+}
+
 .tables {
     background-color: silver;
 }
@@ -59,7 +64,7 @@ ul {
 }
 
 /* 円 */
-#circle {
+.circle {
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -91,8 +96,7 @@ ul {
 }
 
 /* ひし形 */
-
-#diamond {
+.diamond {
     width: 71px;
     height: 71px;
     background-color: silver;
