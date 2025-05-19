@@ -4,16 +4,22 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\admin\ProductController;
+
+// ユーザートップ
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+Route::get('/', 'admin\AdminController@index')->name('index');
   // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  // 商品一覧画面
+Route::get('/product/list', 'admin\ProductController@list')->name('list');
+
 });
-// ユーザートップ
-Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // 会員登録
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
