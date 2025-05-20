@@ -17,17 +17,17 @@
                 <th>詳細</th>
                 <th>削除</th>
             </tr>
-            @foreach($notification as $val)
+            @foreach($notifications as $notification)
                 <tr>
-                    <td>{{ $val->id }}</td>
-                    <td>{{ Str::limit($val->title, 7) }}</td>
-                    <td>{{ $val->start_at }}</td>
-                    <td>{{ $val->end_at }}</td>
-                    <td><a href="{{ route('admin.news.detail', $val->id) }}">詳細</a>
+                    <td>{{ $notification->id }}</td>
+                    <td>{{ Str::limit($notification->title, 7) }}</td>
+                    <td>{{ $notification->start_at }}</td>
+                    <td>{{ $notification->end_at }}</td>
+                    <td><a href="{{ route('admin.news.detail', $notification->id) }}">詳細</a>
                     </td>
                     <td>
                         <form action="{{ route('admin.news.softdelete') }}" method="POST">
-                            <input type="hidden" name="n_id" value="{{ $val->id }}">
+                            <input type="hidden" name="n_id" value="{{ $notification->id }}">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn">削除</button>

@@ -36,9 +36,9 @@ class ProductController extends Controller
         $products->category_id = $request->category_id;
         $products->save();
 
-        $product = Product::all();
+        $productsAll = Product::all();
 
-        return view('admin.product.list_p', ['product' => $product]);
+        return view('admin.product.list_p', ['products' => $productsAll]);
     }
 
     public function softdelete(request $request)
@@ -52,8 +52,8 @@ class ProductController extends Controller
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
             ->get();
-        $product = Product::all();
-        return view('admin.product.list_p', ['product' => $product]);
+        $productsAll = Product::all();
+        return view('admin.product.list_p', ['products' => $productsAll]);
     }
 
     public function detail($id)
@@ -61,15 +61,15 @@ class ProductController extends Controller
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
             ->get();
-        $product = Product::find($id);
+        $products = Product::find($id);
 
-        return view('admin.product.detail', ['product' => $product]);
+        return view('admin.product.detail', ['products' => $products]);
     }
 
     public function update(RegistProductRequest $request, $id)
     {
-        $product = Product::find($id);
-        $product->update($request->all());
+        $products = Product::find($id);
+        $products->update($request->all());
         return redirect()->route('admin.product.list_p.redirect');
     }
 
@@ -92,8 +92,8 @@ class ProductController extends Controller
 
     public function category($category_id)
     {
-        $product = Product::where('category_id', $category_id)->get();
+        $products = Product::where('category_id', $category_id)->get();
 
-        return view('admin.category', ['product' => $product, 'category_id' => $category_id]);
+        return view('admin.category', ['products' => $products, 'category_id' => $category_id]);
     }
 }

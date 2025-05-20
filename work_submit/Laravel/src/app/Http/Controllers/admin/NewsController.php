@@ -25,9 +25,9 @@ class NewsController extends Controller
         $notifications->end_at = $request->end;
         $notifications->save();
 
-        $notification = Notification::all();
+        $notificationsAll = Notification::all();
 
-        return view('admin.news.list_n', ['notification' => $notification]);
+        return view('admin.news.list_n', ['notifications' => $notificationsAll]);
     }
 
     public function softdelete(request $request)
@@ -38,15 +38,15 @@ class NewsController extends Controller
 
     public function redirect()
     {
-        $notification = Notification::all();
-        return view('admin.news.list_n', ['notification' => $notification]);
+        $notifications = Notification::all();
+        return view('admin.news.list_n', ['notifications' => $notifications]);
     }
 
     public function detail($id)
     {
-        $notification = Notification::find($id);
+        $notifications = Notification::find($id);
 
-        return view('admin.news.detail', ['notification' => $notification]);
+        return view('admin.news.detail', ['notifications' => $notifications]);
     }
 
     public function update(NewsValidation $request, $id)

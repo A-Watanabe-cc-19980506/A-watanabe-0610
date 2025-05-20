@@ -20,21 +20,21 @@
     </header>
     <div class="container">
         <div id="list_content" class="display">
-            @if($product->isNotEmpty())
-                @foreach ($product as $val)
+            @if($products->isNotEmpty())
+                @foreach ($products as $product)
                     @if($loop->index % 3 === 0)
                         <div class="div_parent">
                     @endif
                             <div class="div_child">
-                                <a class="product_detail" href="{{ route('product_detail', ($val->id)) }}">
+                                <a class="product_detail" href="{{ route('product_detail', ($product->id)) }}">
                                     <div class="product_side">
                                         <div class="product_list">
-                                            <img src="{{ Storage::url($val->image_path) }}" class="product_img">
+                                            <img src="{{ Storage::url($product->image_path) }}" class="product_img">
                                         </div>
                                         <div class="product_title">
-                                            <span>{{ Str::limit($val->name, 7) }}</span>
+                                            <span>{{ Str::limit($product->name, 7) }}</span>
                                             &nbsp;&nbsp;
-                                            <span>¥{{ number_format(floor($val->price*1.1)) }}</span>
+                                            <span>¥{{ number_format(floor($product->price*1.1)) }}</span>
                                         </div>
                                     </div>
                                 </a>
@@ -43,15 +43,15 @@
                         </div>
                     @endif
                 @endforeach
-                    @if(count($product) % 3 !== 2)
+                    @if(count($products) % 3 !== 2)
                         </div>
                     @endif
             @endif
-        </div>
+        </div></div>
         <div id="category_content" class="display_c category_content_n">
             <div class="div_parent">
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($category[0]) => 1]) }}">
+                    <a class="product_detail" href="{{ route('category', [($categories[0]) => 1]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
@@ -66,7 +66,7 @@
                     </a>
                 </div>
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($category[1]) => 2]) }}">
+                    <a class="product_detail" href="{{ route('category', [($categories[1]) => 2]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
@@ -81,7 +81,7 @@
                     </a>
                 </div>
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($category[2]) => 3]) }}">
+                    <a class="product_detail" href="{{ route('category', [($categories[2]) => 3]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
@@ -99,28 +99,28 @@
         </div>
         <div id="favorite_content" class="favorite_content_n display">
             @if(auth()->user())
-                @if(!in_array(Auth::id(), $favorite))
+                @if(!in_array(Auth::id(), $favorites))
                     <div>お気に入り登録されている商品はありません。</div>
                 @endif
-                @if($product->isNotEmpty())
+                @if($products->isNotEmpty())
                         @php
                             $count = 0
                         @endphp
-                        @foreach ($product as $val)
-                            @if(in_array($val->id, $favorite))
+                        @foreach ($products as $product)
+                            @if(in_array($product->id, $favorites))
                                 @if($count % 3 === 0)
                                     <div class="div_parent">
                                 @endif
                                         <div class="div_child">
-                                            <a class="product_detail" href="{{ route('product_detail', ($val->id)) }}">
+                                            <a class="product_detail" href="{{ route('product_detail', ($product->id)) }}">
                                                 <div class="product_side">
                                                     <div class="product_list">
-                                                        <img src="{{ Storage::url($val->image_path) }}" class="product_img">
+                                                        <img src="{{ Storage::url($product->image_path) }}" class="product_img">
                                                     </div>
                                                     <div class="product_title">
-                                                        <span>{{ Str::limit($val->name, 7) }}</span>
+                                                        <span>{{ Str::limit($product->name, 7) }}</span>
                                                             &nbsp;&nbsp;
-                                                        <span>¥{{ number_format(floor($val->price*1.1)) }}</span>
+                                                        <span>¥{{ number_format(floor($product->price*1.1)) }}</span>
                                                     </div>
                                                 </div>
                                             </a>
@@ -133,10 +133,10 @@
                                 @endphp
                             @endif
                         @endforeach
-                                @if(count($product) % 3 !== 2)
+                                @if(count($products) % 3 !== 2)
                                     </div>
                                 @endif
-                        @if ((count($product) == 0))
+                        @if ((count($products) == 0))
                             <div>お気に入り登録されている商品はありません。</div>                     
                         @endif
                     </div>
