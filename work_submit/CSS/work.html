@@ -1,0 +1,63 @@
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>HTMLでCSSを装飾してみよう！</title>
+    <link rel="stylesheet" href="work.css">
+  </head>
+  <body>
+    <div class="lightgray_back">
+      <h2>tableを装飾してみよう</h2>
+      <table class="outside_frame_line_whole">
+          <tr>
+            <th class="outside_frame_line_right_bottom">名前</th>
+            <th class="outside_frame_line_right_bottom">年齢</th>
+            <th class="outside_frame_line_bottom">出身</th>
+          </tr>
+          <tr>
+            <td class="outside_frame_line_right_bottom">田中</td>
+            <td class="outside_frame_line_right_bottom_center">20</td>
+            <td class="outside_frame_line_bottom">東京</td>
+          </tr>
+          <tr>
+            <td class="outside_frame_line_right">山田</td>
+            <td class="outside_frame_line_right_center">30</td>
+            <td>大阪</td>
+          </tr>
+      </table>
+    </div>
+    <br>
+    <h2>imgを装飾してみよう</h2>
+    <div class="center">
+      <p>画像が表示されない場合の<span class="alt_red">alt</span>も設定してください。</p>
+      <img class="img_circle" src="img/code.jpg" alt="abc">
+    </div>
+    <br>
+    <div class="lightgray_back">
+      <h2>ulを装飾してみよう</h2>
+      <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+      <ul class="left_aligned">
+        <li><span class="cursor_color">HTML</span></li>
+        <li><span class="cursor_color">CSS</span></li>
+        <li><span class="cursor_color">Javascript</span></li>
+      </ul>
+      <br>
+    </div>
+    <h2>要素を配置してみよう</h2>
+    <div class="element_whole">
+      <div class="circle_left_top"></div>
+      <div class="circle_right_top"></div>
+      <div class="circle_left_bottom"></div>
+      <div class="circle_right_bottom"></div>
+      <div class="diamond_left_top"></div>
+      <div class="diamond_right_top"></div>
+      <div class="diamond_left_bottom"></div>
+      <div class="diamond_right_bottom"></div>
+      <div class="text_whole">
+        <p class="text">各要素のpxは自由に指定してください。</p>
+        <p class="text">一番大きいdivの横幅と円の直径は10:1です。</p>
+      </div>
+    </div>
+    <br>
+    <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+.lightgray_back{
+    width: 100%;
+    background-color: lightgray;  
+}
+
+.outside_frame_line_whole{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;
+    border-bottom: solid 1px gray;
+    border-collapse: collapse;
+}
+
+.outside_frame_line_right_bottom{
+    border-right: solid 1px gray;
+    border-bottom: solid 1px gray;
+}
+
+.outside_frame_line_bottom{
+    border-bottom: solid 1px gray;
+}
+
+.outside_frame_line_right{
+    border-right: solid 1px gray;
+}
+
+.outside_frame_line_right_bottom_center{
+    border-right: solid 1px gray;
+    border-bottom: solid 1px gray;
+    text-align: center;
+}
+
+.outside_frame_line_right_center{
+    border-right: solid 1px gray;
+    text-align: center;
+}
+
+.center{
+    text-align: center;
+}
+
+.alt_red{
+    color: red;
+    font-weight: bold;
+}
+
+.img_circle{
+    border-radius: 10%;
+}
+
+.left_aligned{
+    list-style: none;
+    padding: 0;
+}
+
+.cursor_color:hover{
+    color:red;
+}
+
+.element_whole{
+    position: relative;
+    background-color: gray;
+    width: 1000px;
+    height: 500px;
+    margin: auto;
+}
+  
+.circle_left_top{
+    position: absolute;
+    background-color: lightgray;
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+}
+
+.circle_right_top{
+    position: absolute;
+    background-color: lightgray;
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    right: 0px;
+}
+
+.circle_left_bottom{
+    position: absolute;
+    background-color: lightgray;
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    bottom: 0px;
+}
+
+.circle_right_bottom{
+    position: absolute;
+    background-color: lightgray;    
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+    bottom: 0px;
+    right: 0px;
+}
+
+.diamond_left_top{
+    position: absolute;
+    background-color: lightgray;
+    width: 70.7px;
+    height: 70.7px;
+    left: 115px;
+    top: 15px;
+    transform: rotate(45deg);
+}
+  
+.diamond_right_top{
+    position: absolute;
+    background-color: lightgray;
+    width: 70.7px;
+    height: 70.7px;
+    right: 15px;
+    top: 115px;
+    transform: rotate(45deg);
+}
+  
+.diamond_left_bottom{
+    position: absolute;
+    background-color: lightgray;
+    width: 70.7px;
+    height: 70.7px;
+    bottom: 115px;
+    left: 15px;
+    transform: rotate(45deg);
+}
+  
+.diamond_right_bottom{
+    position: absolute;
+    background-color: lightgray;
+    width: 70.7px;
+    height: 70.7px;
+    bottom: 15px;
+    right: 115px;
+    transform: rotate(45deg);    
+}
+  
+.text_whole{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+  
+.text{
+    color: white;
+    text-shadow: 2px 1px black;
+    top: 300px;
+}
