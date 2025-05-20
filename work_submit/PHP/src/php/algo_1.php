@@ -9,13 +9,13 @@ $list3 = array(2000,2010,2030,2040); -->
 $list1 = array(1, 91, 111, 201);
 $sum = 0;
 
-function forlist(){
+function forList(){
     global $list1, $sum;
     for ($i = 0; $i < count($list1); $i++) {
     $sum += $list1[$i];
  }
 }
-forlist();
+forList();
 echo "{$sum}<br>";
 ?>
 
@@ -24,14 +24,14 @@ $list2 = array(1, 100, 101, 301);
 $i = 0;
 $total = 0;
 
-function whilelist(){
+function whileList(){
     global $list2,$i,$total;
     while ($i < count($list2)) {
     $total += $list2[$i];
     $i++;
 }
 }
-whilelist();
+whileList();
 echo $total. "<br>";
 ?>
 
@@ -39,13 +39,13 @@ echo $total. "<br>";
 $list3 = array(2000, 2010, 2030, 2040);
 $sum = 0;
 
-function foreachlist(){
+function foreachList(){
     global $list3,$sum;
     foreach ($list3 as $value) {
     $sum += $value;
 }
 }
 
-foreachlist();
+foreachList();
 echo "$sum<br>";
 ?>
