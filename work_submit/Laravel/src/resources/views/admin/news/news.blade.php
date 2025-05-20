@@ -10,7 +10,7 @@
         @foreach ($data as $val)
             <div>
                 <p>{{ $val->start_at }}&nbsp;&nbsp;
-                    <a href="{{ route('content', ($val->id)) }}">{{ $val->title }}</a>
+                    <a href="{{ route('content', ($val->id)) }}">{{ Str::limit($val->title, 7) }}</a>
                 </p>
             </div>
         @endforeach

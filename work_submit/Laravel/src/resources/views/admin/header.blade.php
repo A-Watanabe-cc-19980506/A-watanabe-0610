@@ -1,8 +1,6 @@
 <div class="header_list">
     <div class="top_left">
-        <a href="/user">
-            <img src="{{ asset('img/category/td_img.jpg') }}" alt="ロゴ画像" class="td">
-        </a>
+        <a href="/user"><img src="{{ asset('img/category/td_img.jpg') }}" alt="ロゴ画像" class="td"></a>
     </div>
     <div class="top_center"></div>
     <div class="top_right">

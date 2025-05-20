@@ -51,7 +51,7 @@
         <div id="category_content" class="display_c category_content_n">
             <div class="div_parent">
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($data4[0]) => 1]) }}">
+                    <a class="product_detail" href="{{ route('category', [($data3[0]) => 1]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
@@ -66,7 +66,7 @@
                     </a>
                 </div>
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($data4[1]) => 2]) }}">
+                    <a class="product_detail" href="{{ route('category', [($data3[1]) => 2]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
@@ -81,7 +81,7 @@
                     </a>
                 </div>
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($data4[2]) => 3]) }}">
+                    <a class="product_detail" href="{{ route('category', [($data3[2]) => 3]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
@@ -101,7 +101,7 @@
 
         <div id="favorite_content" class="favorite_content_n display">
             @if(auth()->user())
-                @if(!in_array(Auth::id(), $data3))
+                @if(!in_array(Auth::id(), $data2))
                     <div>お気に入り登録されている商品はありません。</div>
                 @endif
                 @if($data->isNotEmpty())
@@ -120,9 +120,9 @@
                                                         <img src="{{ Storage::url($val->image_path) }}" class="product_img">
                                                     </div>
                                                     <div class="product_title">
-                                                        <span>{{ $val->name }}</span>
+                                                        <span>{{ Str::limit($val->name, 7) }}</span>
                                                             &nbsp;&nbsp;
-                                                        <span>¥{{ number_format($val->price) }}</span>
+                                                        <span>¥{{ number_format(floor($val->price*1.1)) }}</span>
                                                     </div>
                                                 </div>
                                             </a>
@@ -138,6 +138,9 @@
                                 @if(count($data) % 3 !== 2)
                                     </div>
                                 @endif
+                        @if ((count($data) == 0))
+                            <div>お気に入り登録されている商品はありません。</div>                     
+                        @endif
                     </div>
                 @endif    
             @else    

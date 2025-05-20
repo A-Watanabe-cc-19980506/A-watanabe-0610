@@ -80,11 +80,9 @@ class UsersController extends Controller
             $data2 = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
         }
 
-        $data3 = Favorite::all()->pluck('user_id')->toArray();
+        $data3 = Category::all()->pluck('id')->toArray();
 
-        $data4 = Category::all()->pluck('id')->toArray();
-
-        return view('admin.user', ['data' => $data, 'data2' => $data2, 'data3' => $data3, 'data4' => $data4]);
+        return view('admin.user', ['data' => $data, 'data2' => $data2, 'data3' => $data3]);
 
     }
 
@@ -108,11 +106,9 @@ class UsersController extends Controller
             $data2 = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
         }
 
-        $data3 = Favorite::all()->pluck('user_id')->toArray();
+        $data3 = Category::all()->pluck('id')->toArray();
 
-        $data4 = Category::all()->pluck('id')->toArray();
-
-        return view('admin.user', ['data' => $data, 'data2' => $data2, 'data3' => $data3, 'data4' => $data4]);
+        return view('admin.user', ['data' => $data, 'data2' => $data2, 'data3' => $data3]);
     }
 
     public function adminUser()
@@ -124,11 +120,9 @@ class UsersController extends Controller
             $data2 = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
         }
 
-        $data3 = Favorite::all()->pluck('user_id')->toArray();
+        $data3 = Category::all()->pluck('id')->toArray();
 
-        $data4 = Category::all()->pluck('id')->toArray();
-
-        return view('admin.user', ['data' => $data, 'data2' => $data2, 'data3' => $data3, 'data4' => $data4]);
+        return view('admin.user', ['data' => $data, 'data2' => $data2, 'data3' => $data3]);
     }
 
     public function news()
