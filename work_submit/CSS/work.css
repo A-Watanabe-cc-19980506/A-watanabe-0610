@@ -1,9 +1,9 @@
 .lightgray_back{
     width: 100%;
     background-color: lightgray;  
-  }
+}
 
-.wakusen_zentai{
+.outside_frame_line_whole{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     border-right: solid 1px gray;
@@ -11,26 +11,26 @@
     border-collapse: collapse;
 }
 
-.wakusen_rb{
+.outside_frame_line_right_bottom{
     border-right: solid 1px gray;
     border-bottom: solid 1px gray;
 }
 
-.wakusen_b{
+.outside_frame_line_bottom{
     border-bottom: solid 1px gray;
 }
 
-.wakusen_r{
+.outside_frame_line_right{
     border-right: solid 1px gray;
 }
 
-.wakusen_rb_center{
+.outside_frame_line_right_bottom_center{
     border-right: solid 1px gray;
     border-bottom: solid 1px gray;
     text-align: center;
 }
 
-.wakusen_r_center{
+.outside_frame_line_right_center{
     border-right: solid 1px gray;
     text-align: center;
 }
@@ -48,7 +48,7 @@
     border-radius: 10%;
 }
 
-.Hidari-Tsume{
+.left_aligned{
     list-style: none;
     padding: 0;
 }
@@ -57,7 +57,7 @@
     color:red;
 }
 
-.zentai{
+.element_whole{
     position: relative;
     background-color: gray;
     width: 1000px;
@@ -65,7 +65,7 @@
     margin: auto;
 }
   
-.maru_lt{
+.circle_left_top{
     position: absolute;
     background-color: lightgray;
     width: 100px;
@@ -73,7 +73,7 @@
     border-radius: 100%;
 }
 
-.maru_rt{
+.circle_right_top{
     position: absolute;
     background-color: lightgray;
     width: 100px;
@@ -82,7 +82,7 @@
     right: 0px;
 }
 
-.maru_lb{
+.circle_left_bottom{
     position: absolute;
     background-color: lightgray;
     width: 100px;
@@ -91,7 +91,7 @@
     bottom: 0px;
 }
 
-.maru_rb{
+.circle_right_bottom{
     position: absolute;
     background-color: lightgray;    
     width: 100px;
@@ -101,7 +101,7 @@
     right: 0px;
 }
 
-.hishigata_lt{
+.diamond_left_top{
     position: absolute;
     background-color: lightgray;
     width: 70.7px;
@@ -111,7 +111,7 @@
     transform: rotate(45deg);
 }
   
-.hishigata_rt{
+.diamond_right_top{
     position: absolute;
     background-color: lightgray;
     width: 70.7px;
@@ -121,7 +121,7 @@
     transform: rotate(45deg);
 }
   
-.hishigata_lb{
+.diamond_left_bottom{
     position: absolute;
     background-color: lightgray;
     width: 70.7px;
@@ -131,7 +131,7 @@
     transform: rotate(45deg);
 }
   
-.hishigata_rb{
+.diamond_right_bottom{
     position: absolute;
     background-color: lightgray;
     width: 70.7px;
@@ -141,7 +141,7 @@
     transform: rotate(45deg);    
 }
   
-.text_zentai{
+.text_whole{
     position: absolute;
     top: 200px;
     left: 350px;
