@@ -45,4 +45,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public const ROLE_ADMIN = 1;
+    public const ROLE_USER = 0;
 }

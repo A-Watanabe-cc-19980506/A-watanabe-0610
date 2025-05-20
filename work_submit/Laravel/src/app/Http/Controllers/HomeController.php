@@ -4,14 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
 
     /**
      * Show the application dashboard.
@@ -21,6 +17,7 @@ class HomeController extends Controller
     public function index()
     {
         $categories = Category::all();
-        return view('home', compact('categories')); 
+        $user = Auth::user();
+        return view('home', compact('categories','user')); 
     }
 }

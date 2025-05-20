@@ -27,7 +27,7 @@ class ProductController extends Controller
         'image_path' => 'required|image|mimes:jpeg,png,jpg|max:2048',
     ],[], $this->attributes());
 
-    // 画像アップロード処理
+    // 画像アップロード
     if ($request->hasFile('image_path')) {
         $imagePath = $request->file('image_path')->store('public/images');
         $imagePath = str_replace('public/', 'storage/', $imagePath);
@@ -67,6 +67,20 @@ class ProductController extends Controller
   {
     $product = Product::with('category')->findOrFail($id);
     return view('admin.product_detail', compact('product'));
+  }
+
+  // 商品削除 
+  public function delete($id)
+  {
+    $product = Product::findOrFail($id);
+
+    if ($product->image_path && Storage::exists(str_replace('storage/', 'public/', $product->image_path))) {
+        Storage::delete(str_replace('storage/', 'public/', $product->image_path));
+    }
+
+    $product->delete();
+
+    return redirect()->route('admin.product.list')->with('success', '商品を削除しました。');
   }
 }
 

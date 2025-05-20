@@ -2,18 +2,34 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\Controller;
+use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use App\Models\User;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller; 
+use Illuminate\Support\Facades\Auth;
 
 
 class AuthController extends Controller
 {
+    use AuthenticatesUsers;
+
+    protected function redirectTo()
+    {
+        // 管理者なら /admin へ
+        if (auth()->user()->role === User::ROLE_ADMIN) {
+            return '/admin';
+        }
+        // それ以外は /home へ
+        return '/';
+    }
+
+    public function __construct()
+    {
+        $this->middleware('guest')->except('logout');
+    }
+
     public function showLoginForm()
     {
-        return view('auth.login'); 
-    }
-    public function login(Request $request)
-    {
-        // ログイン処理
+        return view('auth.login');
     }
 }
