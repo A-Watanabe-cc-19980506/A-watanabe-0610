@@ -23,16 +23,16 @@
     <div class="container">
         <div class="product_div">
             <div class="left_div">
-                <img class="product_image" src="{{ Storage::url($data->image_path) }}">
+                <img class="product_image" src="{{ Storage::url($product->image_path) }}">
             </div>
             <div class="right_div">
-                <p class="product_name">{{ $data['name'] }}</p>
+                <p class="product_name">{{ $product['name'] }}</p>
                 @if(auth()->user())
                     <span class="material-symbols-outlined visibility {{ $favorited ? 'favorite_on' : '' }}"
-                        data-favorite-id="{{$data['id']}}">favorite</span>
+                        data-favorite-id="{{$product['id']}}">favorite</span>
                 @endif
                 <p>
-                    <span class="price">¥{{ number_format(floor($data['price']*1.1)) }}</span>
+                    <span class="price">¥{{ number_format(floor($product['price']*1.1)) }}</span>
                     (税込)
                 </p>
                 <div class="note">

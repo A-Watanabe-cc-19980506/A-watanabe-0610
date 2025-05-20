@@ -20,8 +20,8 @@
     </header>
     <div class="container">
         <div id="list_content" class="display">
-            @if($data->isNotEmpty())
-                @foreach ($data as $val)
+            @if($product->isNotEmpty())
+                @foreach ($product as $val)
                     @if($loop->index % 3 === 0)
                         <div class="div_parent">
                     @endif
@@ -43,15 +43,15 @@
                         </div>
                     @endif
                 @endforeach
-                    @if(count($data) % 3 !== 2)
+                    @if(count($product) % 3 !== 2)
                         </div>
                     @endif
             @endif
-        </div></div>
+        </div>
         <div id="category_content" class="display_c category_content_n">
             <div class="div_parent">
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($data3[0]) => 1]) }}">
+                    <a class="product_detail" href="{{ route('category', [($category[0]) => 1]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
@@ -66,7 +66,7 @@
                     </a>
                 </div>
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($data3[1]) => 2]) }}">
+                    <a class="product_detail" href="{{ route('category', [($category[1]) => 2]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
@@ -81,7 +81,7 @@
                     </a>
                 </div>
                 <div class="div_child">
-                    <a class="product_detail" href="{{ route('category', [($data3[2]) => 3]) }}">
+                    <a class="product_detail" href="{{ route('category', [($category[2]) => 3]) }}">
                         <div class="product_list">
                             <div class="img_space"></div>
                             <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
@@ -97,19 +97,17 @@
                 </div>
             </div>
         </div>
-            
-
         <div id="favorite_content" class="favorite_content_n display">
             @if(auth()->user())
-                @if(!in_array(Auth::id(), $data2))
+                @if(!in_array(Auth::id(), $favorite))
                     <div>お気に入り登録されている商品はありません。</div>
                 @endif
-                @if($data->isNotEmpty())
+                @if($product->isNotEmpty())
                         @php
                             $count = 0
                         @endphp
-                        @foreach ($data as $val)
-                            @if(in_array($val->id, $data2))
+                        @foreach ($product as $val)
+                            @if(in_array($val->id, $favorite))
                                 @if($count % 3 === 0)
                                     <div class="div_parent">
                                 @endif
@@ -135,10 +133,10 @@
                                 @endphp
                             @endif
                         @endforeach
-                                @if(count($data) % 3 !== 2)
+                                @if(count($product) % 3 !== 2)
                                     </div>
                                 @endif
-                        @if ((count($data) == 0))
+                        @if ((count($product) == 0))
                             <div>お気に入り登録されている商品はありません。</div>                     
                         @endif
                     </div>

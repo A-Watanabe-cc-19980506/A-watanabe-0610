@@ -17,7 +17,7 @@
                 <th>詳細</th>
                 <th>削除</th>
             </tr>
-            @foreach($data as $val)
+            @foreach($product as $val)
                 <tr>
                     <td>{{ $val->id }}</td>
                     <td>{{ Str::limit($val->name, 7) }}</td>

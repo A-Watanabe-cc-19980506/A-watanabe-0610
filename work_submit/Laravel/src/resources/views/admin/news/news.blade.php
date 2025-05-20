@@ -7,7 +7,7 @@
 <body>
     <h1>お知らせ一覧</h1>
     <div>
-        @foreach ($data as $val)
+        @foreach ($notification as $val)
             <div>
                 <p>{{ $val->start_at }}&nbsp;&nbsp;
                     <a href="{{ route('content', ($val->id)) }}">{{ Str::limit($val->title, 7) }}</a>

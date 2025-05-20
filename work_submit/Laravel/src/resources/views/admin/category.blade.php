@@ -18,11 +18,11 @@
         @else($category_id == 3)
             <h1 style="text-align: center;">書籍</h1>
         @endif
-        @if($data->isNotEmpty())
+        @if($product->isNotEmpty())
             @php
                 $count = 0;
             @endphp
-            @foreach ($data as $val)
+            @foreach ($product as $val)
                 @if($count % 3 === 0)
                     <div class="div_parent">
                 @endif
@@ -51,7 +51,7 @@
                     </div>
                 @endif
         @else
-        <div>登録されている商品はありません。</div>
+            <div>登録されている商品はありません。</div>
         @endif
     </div>
 </body>

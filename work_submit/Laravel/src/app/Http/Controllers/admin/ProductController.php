@@ -36,9 +36,9 @@ class ProductController extends Controller
         $products->category_id = $request->category_id;
         $products->save();
 
-        $data = Product::all();
+        $product = Product::all();
 
-        return view('admin.product.list_p', ['data' => $data]);
+        return view('admin.product.list_p', ['product' => $product]);
     }
 
     public function softdelete(request $request)
@@ -52,8 +52,8 @@ class ProductController extends Controller
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
             ->get();
-        $data = Product::all();
-        return view('admin.product.list_p', ['data' => $data]);
+        $product = Product::all();
+        return view('admin.product.list_p', ['product' => $product]);
     }
 
     public function detail($id)
@@ -61,15 +61,15 @@ class ProductController extends Controller
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
             ->get();
-        $data = Product::find($id);
+        $product = Product::find($id);
 
-        return view('admin.product.detail', ['data' => $data]);
+        return view('admin.product.detail', ['product' => $product]);
     }
 
     public function update(RegistProductRequest $request, $id)
     {
-        $data = Product::find($id);
-        $data->update($request->all());
+        $product = Product::find($id);
+        $product->update($request->all());
         return redirect()->route('admin.product.list_p.redirect');
     }
 
@@ -92,8 +92,8 @@ class ProductController extends Controller
 
     public function category($category_id)
     {
-        $data = Product::where('category_id', $category_id)->get();
+        $product = Product::where('category_id', $category_id)->get();
 
-        return view('admin.category', ['data' => $data, 'category_id' => $category_id]);
+        return view('admin.category', ['product' => $product, 'category_id' => $category_id]);
     }
 }

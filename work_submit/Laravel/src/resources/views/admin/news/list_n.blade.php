@@ -17,7 +17,7 @@
                 <th>詳細</th>
                 <th>削除</th>
             </tr>
-            @foreach($data as $val)
+            @foreach($notification as $val)
                 <tr>
                     <td>{{ $val->id }}</td>
                     <td>{{ Str::limit($val->title, 7) }}</td>
