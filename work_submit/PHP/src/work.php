@@ -3,6 +3,7 @@ session_start();
 $toke_byte = random_bytes(16);
 $token = bin2hex($toke_byte);
 $_SESSION['token'] = $token;
+
 $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
 unset($_SESSION['flash']);
 
@@ -171,12 +172,8 @@ unset($_SESSION['flash']);
                                     </div>
                                 </div>
                                 <div class="width-70">
-                                    <div>
-                                        <input type="text" name="name" maxlength="30" required class="input-field-50">
-                                    </div>
-                                    <div>
-                                        <p class="form-text font-none">例)山田 太郎</p>
-                                    </div>
+                                    <input type="text" name="name" maxlength="30" required class="input-field-50">
+                                    <p class=flash><?php echo isset($flash['name']) ? $flash['name'] : null ?></p>
                                 </div>
                             </div>
                             <div class="form-display">
@@ -200,6 +197,7 @@ unset($_SESSION['flash']);
                                         }
                                         echo $age;
                                         ?>
+                                        <p class=flash><?php echo isset($flash['age']) ? $flash['age'] : null ?></p>
                                     </select>
                                 </div>
                             </div>
@@ -215,7 +213,9 @@ unset($_SESSION['flash']);
                                     <div>
                                         <input type="radio" name="gender" value="female" id="female">
                                         <label for="female">女性</label>
+                                        <?php echo isset($flash['gender']) ? $flash['gender'] : null ?>
                                     </div>
+                                    <p class=flash><?php echo isset($flash['gender']) ? $flash['gender'] : null ?></p>
                                 </div>
                             </div>
                             <div class="form-display">
@@ -224,6 +224,7 @@ unset($_SESSION['flash']);
                                 </div>
                                 <div class="width-70 border-bottom">
                                     <textarea name="contact" maxlength="1000" required class="input-field-100"></textarea>
+                                    <?php echo isset($flash['contact']) ? $flash['contact'] : null ?>
                                 </div>
                             </div>
                             <p class="inf-content">上記の内容でお間違いなければ、送信ボタンを押してください。</p>

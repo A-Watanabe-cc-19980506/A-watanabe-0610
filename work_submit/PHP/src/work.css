@@ -437,3 +437,9 @@
 .long-text {
     word-break: break-all;
 }
+.flash {
+    color: red;
+    font-family: none;
+    z-index: 100;
+    margin: 0;
+}

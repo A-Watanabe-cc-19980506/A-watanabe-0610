@@ -4,21 +4,20 @@ if (!isset($_POST['token']) || $_POST['token'] !== $_SESSION['token']) {
     die('お問い合わせの送信に失敗しました');
 }
 if (empty($_POST['name']) || empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['contact'])) {
-    header('Location:http://localhost:8080/work.php?');
+    header("Location:http://localhost:8080/work.php?id='section3'");
 }
 if (empty($_POST['name'])) {
-    $_SESSION['flash']['name'] = '名前は必須項目です';
+    $_SESSION['flash']['name'] = 'この項目は必須です';
 }
 if (empty($_POST['age'])) {
-    $_SESSION['flash']['age'] = '年齢は必須項目です';
+    $_SESSION['flash']['age'] = 'この項目は必須です';
 }
 if (empty($_POST['gender'])) {
-    $_SESSION['flash']['gender'] = '性別は必須項目です';
+    $_SESSION['flash']['gender'] = 'この項目は必須です';
 }
 if (empty($_POST['contact'])) {
-    $_SESSION['flash']['contact'] = 'お問い合わせ内容は必須項目です';
+    $_SESSION['flash']['contact'] = 'この項目は必須です';
 }
-
 ?>
 <html>
 
