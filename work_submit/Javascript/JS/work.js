@@ -46,72 +46,12 @@ window.addEventListener('scroll', function(){
 /*   果物紹介   */
 /*ボタン*/
 
-
-   //オレンジ//
-window.addEventListener('DOMContentLoaded', () => {
-  const buttons1 = document.querySelectorAll('.select_1');
-  const sliders1 = document.querySelectorAll('.slider_div_1_on');
-  const sliders2 = document.querySelectorAll('.slider_div_2');
-  const sliders3 = document.querySelectorAll('.slider_div_3');
-  
-
-  buttons1.forEach((but, index) => {
-    but.addEventListener('click', () => {
-      buttons1.forEach( but => but.classList.remove('slider_div_1'));
-      sliders1.forEach(slider  => slider.classList.remove('slider_div_1'));
-
-      but.classList.add('select_1');
-      sliders1[index].classList.add('slider_div_1_on');
-      sliders2[index].classList.add('slider_div_2');
-      sliders3[index].classList.add('slider_div_3');
-    });
-  });
-});
-
-
-
-//ブドウ
-window.addEventListener('DOMContentLoaded', () => {
-  const buttons = document.querySelectorAll('.select_2');
-  const sliders = document.querySelectorAll('.slider_div_2');
-  const sliders3 = document.querySelectorAll('.slider_div_3');
-
-  buttons.forEach((but, index) => {
-    but.addEventListener('click', () => {
-      buttons.forEach( but => but.classList.remove('slider_div_2'));
-      sliders.forEach(slider => slider.classList.remove('slider_div_2'));
-      
-      but.classList.add('select_2');
-      sliders[index].classList.add('slider_div_2_on');
-      sliders3[index].classList.add('slider_div_3');
-    });
-  });
-});
-
-//イチゴ
-window.addEventListener('DOMContentLoaded', () => {
-  const buttons = document.querySelectorAll('.select_3');
-  const sliders = document.querySelectorAll('.slider_div_3');
-
-  buttons.forEach((but, index) => {
-    but.addEventListener('click', () => {
-      buttons.forEach( but => but.classList.remove('slider_div_3'));
-
-      sliders.forEach(slider => slider.classList.remove('slider_div_3'));
-      
-      but.classList.add('select_3');
-      sliders[index].classList.add('slider_div_3_on');
-    })
-  })
-});
-/*
 window.addEventListener('DOMContentLoaded', () => {
   // 初期設定。サイトが表示されたときにオレンジだけが見えるようクラス名を付ける
   document.querySelectorAll('.slider_div_1').forEach(slider => slider.classList.add('on'));
   document.querySelectorAll('.slider_div_2').forEach(slider => slider.classList.remove('on'));
   document.querySelectorAll('.slider_div_3').forEach(slider => slider.classList.remove('on'));
-  });
-
+});
 
 window.addEventListener('DOMContentLoaded', () => {
   // オレンジのボタン
@@ -149,4 +89,3 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
-*/
