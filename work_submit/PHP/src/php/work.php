@@ -1,6 +1,15 @@
+<?php
+session_start();
+
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+
+$_SESSION['errors'] = [];
+$_SESSION['old'] = [];
+
+?>
 <html>
   <head>
-    <meta charset="utf=8">
     <title>株式会社LWF</title>
     <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1.0">
@@ -202,8 +211,13 @@
                 <strong class="left_box_name">お名前</strong>
               </div>
               <div class="right_box">
-                <input class="form_input" type="text" name="name" required maxlength="50">
-              </div>  
+                <input class="form_input" type="text" name="name" required maxlength="30" >
+                <?php if (!empty($errors['name'])): ?>
+                  <div style="color:red;">
+                    <?= htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8') ?>
+                  </div>
+                <?php endif; ?>
+              </div>
             </div>
 
             <div class="form_little_box">
@@ -220,6 +234,10 @@
                   <option value="6">60~69歳以上</option>
                   <option value="7">70歳以上</option>
                 </select>
+                <?php if (!empty($errors['age'])): ?>
+                  <div style="color: red;"><?= htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8') ?>
+                  </div>
+                <?php endif; ?>
               </div>
             </div>
 
@@ -234,6 +252,10 @@
                 <div>
                   <input id="female" type="radio" name="gender" value="2" required><label for="female">女性</label>
                 </div>
+                <?php if (!empty($errors['gender'])): ?>
+                  <div style="color: red;"><?= htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8') ?>
+                  </div>
+                <?php endif; ?>
               </div>
             </div>
             <div class="form_little_box">
@@ -242,6 +264,10 @@
               </div>
               <div class="right_box right_bottom">
                 <textarea class="form_in" type="text" name="message" required maxlength="1000"></textarea>
+                <?php if (!empty($errors['message'])): ?>
+                  <div style="color: red;"><?= htmlspecialchars($errors['message'], ENT_QUOTES, 'UTF-8') ?>
+                  </div>
+                <?php endif; ?>
               </div>
             </div>
           </div>

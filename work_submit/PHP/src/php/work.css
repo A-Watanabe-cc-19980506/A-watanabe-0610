@@ -423,6 +423,10 @@ display: none;
   text-align: center;
 }
 
+.long_text{
+  word-break: break-all;
+}
+
 .form_button{
   margin: auto;
   border: solid 1px silver;
@@ -469,6 +473,10 @@ display: none;
   font-family: sans-serif;
 }
 
+.error_echo{
+  color: red;
+  margin: 0;
+}
 
 @media screen and (max-width: 1024px){
   .section_1{

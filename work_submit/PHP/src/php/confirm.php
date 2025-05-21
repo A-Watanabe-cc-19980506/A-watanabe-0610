@@ -1,10 +1,52 @@
 <?php
+session_start();
+
 if ($_SERVER["REQUEST_METHOD"] == "POST")
 // POST データを受け取る
 $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
 $age = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
 $gender = htmlspecialchars($_POST['gender'], ENT_QUOTES, 'UTF-8');
 $message = htmlspecialchars($_POST['message'], ENT_QUOTES, 'UTF-8');
+
+// バリデーションチェック
+$_SESSION = ['errors'];
+$old = $_SESSION['old'] ?? [];
+
+// 名前のバリデーションチェック
+if(empty($_POST['name'])) {
+  $_SESSION['errors']['name'] = 'この項目は必須です。';
+}elseif (mb_strlen($_POST['name']) > 30) {
+  $_SESSION['errors']['name'] = '30文字以内で入力してください。';
+}
+
+// 年齢のバリデーションチェック
+$valid_age_values = ['1', '2', '3', '4', '5', '6', '7'];
+if(empty($_POST['age'])) {
+  $_SESSION['errors']['age'] = 'この項目は必須です。';
+}elseif (!in_array($_POST['age'], $valid_age_values, true)) {
+  $_SESSION['errors']['age'] = '値が不正です。';
+}
+
+// 性別のバリデーションチェック
+$valid_age_values = ['1', '2'];
+if(empty($_POST['gender'])) {
+  $_SESSION['errors']['gender'] = 'この項目は必須です。';
+}elseif (!in_array($_POST['gender'], $valid_age_values, true)) {
+  $_SESSION['errors']['gender'] = '値が不正です。';
+}
+
+// お問い合わせ内容のバリデーションチェック
+if(empty($_POST['message'])) {
+  $_SESSION['errors']['message'] = 'この項目は必須です。';
+}elseif (mb_strlen($_POST['message']) > 1000) {
+  $_SESSION['errors']['message'] = '1000文字以内で入力してください。';
+}
+
+// エラーがあったら戻るよ
+if (!empty($_SESSION['errors'])) {
+  header('Location: work.php');
+  exit;
+}
 ?>
 
 <html>
