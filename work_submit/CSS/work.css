@@ -1,11 +1,11 @@
 /* table用 */
 
 th,td {
-    border:1px solid black;
+    border:1px solid gray;
 }
 
 .tables {
-    background-color: silver;
+    background-color: lightgray;
 }
 
 /* img用 */
@@ -28,17 +28,14 @@ th,td {
 
 ul {
     list-style: none;
-}
-
-ul {
     padding-left: 0;
 }
 
 .lists {
-    background-color: silver;
+    background-color: lightgray;
 }
 
-.over_color_cahnge:hover {
+.over_color_change:hover {
     color: red;
 }
 
@@ -68,7 +65,7 @@ ul {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    background-color: silver;
+    background-color: lightgray;
 }
 
 .elements1_A1 {
@@ -99,7 +96,7 @@ ul {
 .diamond {
     width: 71px;
     height: 71px;
-    background-color: silver;
+    background-color: lightgray;
     transform: rotate(45deg);
 }
 
