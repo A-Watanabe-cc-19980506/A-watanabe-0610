@@ -77,12 +77,14 @@ class UsersController extends Controller
 
         $favorites = [];
         if (Auth::check()) {
-            $data2 = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
+            $favorites = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
         }
+
+        $favoritesUser = Favorite::all()->pluck('user_id')->toArray();
 
         $categories = Category::all()->pluck('id')->toArray();
 
-        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'categories' => $categories]);
+        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'favoritesUser' => $favoritesUser,'categories' => $categories]);
 
     }
 
@@ -103,12 +105,14 @@ class UsersController extends Controller
 
         $favorites = [];
         if (Auth::check()) {
-            $data2 = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
+            $favorites = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
         }
+
+        $favoritesUser = Favorite::all()->pluck('user_id')->toArray();
 
         $categories = Category::all()->pluck('id')->toArray();
 
-        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'categories' => $categories]);
+        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'favoritesUser' => $favoritesUser, 'categories' => $categories]);
     }
 
     public function adminUser()
@@ -117,12 +121,14 @@ class UsersController extends Controller
 
         $favorites = [];
         if (Auth::check()) {
-            $data2 = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
+            $favorites = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
         }
+
+        $favoritesUser = Favorite::all()->pluck('user_id')->toArray();
 
         $categories = Category::all()->pluck('id')->toArray();
 
-        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'categories' => $categories]);
+        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'favoritesUser' => $favoritesUser, 'categories' => $categories]);
     }
 
     public function news()

@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    <header class="header" style="height: 3rem;">
+    <header class="headerCategory">
         @include('admin.header')
     </header>
     <div class="container">

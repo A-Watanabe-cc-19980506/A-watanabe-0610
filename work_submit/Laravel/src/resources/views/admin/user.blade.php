@@ -99,7 +99,7 @@
         </div>
         <div id="favorite_content" class="favorite_content_n display">
             @if(auth()->user())
-                @if(!in_array(Auth::id(), $favorites))
+                @if(!in_array(Auth::id(), $favoritesUser))
                     <div>お気に入り登録されている商品はありません。</div>
                 @endif
                 @if($products->isNotEmpty())

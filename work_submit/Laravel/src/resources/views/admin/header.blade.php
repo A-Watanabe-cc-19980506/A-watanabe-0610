@@ -6,7 +6,7 @@
     <div class="top_right">
         <ul class="header_ul">
             @if(auth()->check())
-                @if(auth()->user()->role == 1)
+                @if(auth()->user()->role == \App\Models\User::ROLE_ADMIN)
                     <li class="li_left">
                         <a class="header_li" href="{{ route('news') }}">お知らせ</a>
                     </li>
