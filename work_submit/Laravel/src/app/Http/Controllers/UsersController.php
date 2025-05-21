@@ -48,7 +48,7 @@ class UsersController extends Controller
         if (Auth::attempt(['email' => $email, 'password' => $password])) {
             $request->session()->regenerate();
             $user = Auth::user();
-            if ($user->role === 1) {
+            if ($user->role == \App\Models\User::ROLE_ADMIN) {
                 return redirect()->route('admin.index');
             } else {
                 return redirect()->route('user');

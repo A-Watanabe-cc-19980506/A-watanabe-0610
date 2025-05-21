@@ -20,7 +20,7 @@ class EnsureAdmin
         if (!Auth::check()) {
             return redirect()->route('top');   // 🌟 一般ユーザーは /top へ
         }
-        if (Auth::user()->role == '0') {
+        if (Auth::user()->role == \App\Models\User::ROLE_USER) {
             return redirect()->route('user');
         }
         return $next($request);
