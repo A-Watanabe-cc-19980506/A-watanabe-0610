@@ -1,3 +1,4 @@
+
 window.onload = function() {
     const navLinks = document.querySelectorAll('#nav');
     const navInput = document.getElementById('nav-input');
