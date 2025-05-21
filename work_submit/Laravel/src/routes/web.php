@@ -17,7 +17,17 @@ Route::get('/', 'admin\AdminController@index')->name('index');
   // 商品登録画面
 Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
   // 商品一覧画面
-Route::get('/product/list', 'admin\ProductController@list')->name('list');
+Route::get('/product/home', 'admin\ProductController@home')->name('product.home');
+Route::get('/product/list', 'admin\ProductController@list')->name('product.list');
+route::get('/product/{id}', 'admin\ProductController@details')->name('product.details');
+// お知らせ登録
+Route::get('/notice/add', 'admin\NoticeController@add')->name('notice.add');
+route::post('/notice/add', 'admin\NoticeController@store')->name('notice.store');
+// お知らせ詳細
+Route::get('/notice/details/{id}', 'admin\NoticeController@details')->name('notice.details');
+Route::post('/notice/delete/{id}', 'admin\NoticeController@delete')->name('notice.delete');
+// お知らせ一覧
+Route::get('/notice/list', 'admin\NoticeController@list')->name('notice.list');
 
 });
 

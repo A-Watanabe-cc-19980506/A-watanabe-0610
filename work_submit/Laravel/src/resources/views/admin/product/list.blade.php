@@ -1,95 +1,37 @@
 <html>
     <head>
         <title>商品一覧</title>
-        <link rel="stylesheet" href="{{ asset('css/categories.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/product.css') }}">
     </head>
     <body>
         <table class="products_table">
             <tbody>
                 <tr>
-                    <th>商品id</th>
-                    <th>商品名</th>
-                    <th>カテゴリ</th>
-                    <th>価格</th>
-                    <th>詳細</th>
-                    <th>削除</th>
+                    <th style="text-align: left; padding-right: 40px;">商品id</th>
+                    <th style="text-align: left; padding-right: 40px;">商品名</th>
+                    <th style="text-align: left; padding-right: 40px;">カテゴリ</th>
+                    <th style="text-align: left; padding-right: 40px;">価格</th>
+                    <th style="text-align: left; padding-right: 40px;">詳細</th>
+                    <th style="text-align: left; padding-right: 40px;">削除</th>
                 </tr>
+                @foreach($products as $product)
                 <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>{{ $product->id }}</td>
+                    <td>{{ $product->name }}</td>
                     <td>
-                        <a href="">詳細</a>
+                        {{ $product->category->category ?? '未設定' }}
+                    </td>
+                    <td>{{ $product->price }}</td>
+                    <td>
+                        <a href="{{ route('admin.product.show', $product->id) }}">詳細</a>
                     </td>
                     <td>
-                        <a href="">削除</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
-                        <a href="">詳細</a>
-                    </td>
-                    <td>
-                        <a href="">削除</a>
+                        <a href="{{ route('admin.product.delete', $product->id) }}">削除</a>
                     </td>
                 </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
-                        <a href="">詳細</a>
-                    </td>
-                    <td>
-                        <a href="">削除</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
-                        <a href="">詳細</a>
-                    </td>
-                    <td>
-                        <a href="">削除</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
-                        <a href="">詳細</a>
-                    </td>
-                    <td>
-                        <a href="">削除</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
-                        <a href="">詳細</a>
-                    </td>
-                    <td>
-                        <a href="">削除</a>
-                    </td>
-                </tr>
+                @endforeach
             </tbody>
         </table>
         <a href="/admin">戻る</a>
     </body>
 </html>
-
-          
