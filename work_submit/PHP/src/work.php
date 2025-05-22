@@ -1,11 +1,19 @@
 <?php
 session_start();
+
+
 $toke_byte = random_bytes(16);
 $token = bin2hex($toke_byte);
 $_SESSION['token'] = $token;
 
-$flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
-unset($_SESSION['flash']);
+$error_name = $_SESSION['name_error'];
+$error_age = $_SESSION['age_error'];
+$error_gender = $_SESSION['gender_error'];
+$error_contact = $_SESSION['contact_error'];
+$name = $_SESSION['name'];
+$age = $_SESSION['age'];
+$gender = $_SESSION['gender'];
+$contact = $_SESSION['contact'];
 
 
 ?>
@@ -53,7 +61,7 @@ unset($_SESSION['flash']);
         </div>
         <div>
             <section>
-                <h2 id=section1 class="section1-titele sub-title">果物のある生活</h3>
+                <h2 id=section1 class="sub-title">果物のある生活</h3>
                     <div class="equal-space width-85 section1-margin">
                         <div class="frame width-33">
                             <h2 class="text-center circle color-coral fadeIn"> 健康</h2>
@@ -172,8 +180,8 @@ unset($_SESSION['flash']);
                                     </div>
                                 </div>
                                 <div class="width-70">
-                                    <input type="text" name="name" maxlength="30" required class="input-field-50">
-                                    <p class=flash><?php echo isset($flash['name']) ? $flash['name'] : null ?></p>
+                                    <input type="text" name="name" maxlength="30" value="<?php echo $name; ?>" required class="input-field-50">
+                                    <p class=error><?php echo $error_name; ?></p>
                                 </div>
                             </div>
                             <div class="form-display">
@@ -184,20 +192,24 @@ unset($_SESSION['flash']);
                                     <select name="age" required class="input-field-50">
                                         <?php
                                         $age_data = [
-                                            '1' => "20歳未満",
-                                            '2' => "20-29歳",
-                                            '3' => "30-39歳",
-                                            '4' => "40-49歳",
-                                            '5' => "50-59歳",
-                                            '6' => "60-69歳",
-                                            '7' => "70歳以上"
+                                            '20歳未満' => "20歳未満",
+                                            '20-29歳' => "20-29歳",
+                                            '30-39歳' => "30-39歳",
+                                            '40-49歳' => "40-49歳",
+                                            '50-59歳' => "50-59歳",
+                                            '60-69歳' => "60-69歳",
+                                            '70歳以上' => "70歳以上"
                                         ];
                                         foreach ($age_data as $key => $age_data_val) {
-                                            $age .= "<option value='" . $key . "'>" . $age_data_val . "</option>";
+                                            if ($age == $key) {
+                                                $age_val .= "<option value='" . $key . "' selected>" . $age_data_val . "</option>";
+                                            } else {
+                                                $age_val .= "<option value='" . $key . "'>" . $age_data_val . "</option>";
+                                            }
                                         }
-                                        echo $age;
+                                        echo $age_val;
                                         ?>
-                                        <p class=flash><?php echo isset($flash['age']) ? $flash['age'] : null ?></p>
+                                        <p class=error><?php echo $error_age; ?></p>
                                     </select>
                                 </div>
                             </div>
@@ -207,15 +219,21 @@ unset($_SESSION['flash']);
                                 </div>
                                 <div class="width-70 gender font-none">
                                     <div>
-                                        <input type="radio" name="gender" value="male" id="male" required>
+                                        <?php
+                                        if ($gender == 1) {
+                                            $check1 = 'checked';
+                                        } elseif ($gender == 2) {
+                                            $check2 = 'checked';
+                                        }
+                                        ?>
+                                        <input type="radio" name="gender" value="1" id="male" required <?php echo $check1 ?>>
                                         <label for="male">男性</label>
                                     </div>
                                     <div>
-                                        <input type="radio" name="gender" value="female" id="female">
+                                        <input type="radio" name="gender" value="2" id="female" <?php echo $check2 ?>>
                                         <label for="female">女性</label>
-                                        <?php echo isset($flash['gender']) ? $flash['gender'] : null ?>
                                     </div>
-                                    <p class=flash><?php echo isset($flash['gender']) ? $flash['gender'] : null ?></p>
+                                    <p class=error><?php echo $error_gender; ?></p>
                                 </div>
                             </div>
                             <div class="form-display">
@@ -223,12 +241,14 @@ unset($_SESSION['flash']);
                                     <p class="text-bold">お問い合わせ内容</p>
                                 </div>
                                 <div class="width-70 border-bottom">
-                                    <textarea name="contact" maxlength="1000" required class="input-field-100"></textarea>
-                                    <?php echo isset($flash['contact']) ? $flash['contact'] : null ?>
+                                    <textarea name="contact" maxlength="1000" required class="input-field-80"><?php echo $contact ?></textarea>
+                                    <p class=error><?php echo $error_contact; ?></p>
                                 </div>
                             </div>
                             <p class="inf-content">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                             <div class="form-btn"><input type="submit" value="送信"></div>
+                            <?php
+                            ?>
                         </div>
                     </form>
                 </div>
@@ -239,8 +259,17 @@ unset($_SESSION['flash']);
         <p>2022 ©Carecon</p>
     </footer>
     <script src="work.js"></script>
+
 </body>
 
 </html>
 <?php
+unset($_SESSION['name_error']);
+unset($_SESSION['age_error']);
+unset($_SESSION['gender_error']);
+unset($_SESSION['contact_error']);
+unset($_SESSION['name']);
+unset($_SESSION['age']);
+unset($_SESSION['gender']);
+unset($_SESSION['contact']);
 ?>
