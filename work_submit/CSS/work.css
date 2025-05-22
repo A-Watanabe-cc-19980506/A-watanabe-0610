@@ -2,6 +2,7 @@
 
 th,td {
     border:1px solid gray;
+    text-align: center;
 }
 
 .tables {
@@ -15,7 +16,7 @@ th,td {
 }
 
 .img1 {
-    border-radius: 50px/40px;
+    border-radius: 10%;
     overflow: hidden;
 }
 
