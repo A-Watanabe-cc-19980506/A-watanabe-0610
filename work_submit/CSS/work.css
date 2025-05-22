@@ -1,0 +1,130 @@
+/* table用 */
+
+th,td {
+    border:1px solid gray;
+    text-align: center;
+}
+
+.tables {
+    background-color: lightgray;
+}
+
+.table1{
+     border-collapse: collapse;
+}
+
+/* img用 */
+
+.img_center {
+    text-align: center;
+}
+
+.img1 {
+    border-radius: 10%;
+    overflow: hidden;
+}
+
+.text_bold_red {
+    font-weight: bold;
+    color: red;
+}
+
+/* li用 */
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lists {
+    background-color: lightgray;
+}
+
+.over_color_change:hover {
+    color: red;
+}
+
+/* 要素配置 */
+
+.elements1 {
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+
+}
+
+.elements1_text {
+    /* text-align: center; */
+    color: white;
+    text-shadow: 2px 2px 0px black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 円 */
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+
+.elements1_A1 {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+.elements1_J1 {
+    position: absolute;
+    top: 0px;
+    left: 900px;
+}
+
+.elements1_J5 {
+    position: absolute;
+    top: 400px;
+    left: 900px;
+}
+
+.elements1_A5 {
+    position: absolute;
+    top: 400px;
+    left: 0px;
+}
+
+/* ひし形 */
+.diamond {
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+}
+
+.elements1_B1 {
+    position: absolute;
+    top: 14.5px;
+    left: 114.5px;
+}
+
+.elements1_J2 {
+    position: absolute;
+    top: 114.5px;
+    left: 914.5px;
+}
+
+.elements1_I5 {
+    position: absolute;
+    top: 414.5px;
+    left: 814.5px;
+}
+
+.elements1_A4 {
+    position: absolute;
+    top: 314.5px;
+    left: 14.5px;
+}
