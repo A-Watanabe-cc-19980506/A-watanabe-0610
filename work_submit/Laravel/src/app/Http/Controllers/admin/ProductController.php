@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RegistProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Favorite;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\DB;
 use Session;
 
 use Illuminate\Support\Facades\Auth;
+
+use Log;
 
 class ProductController extends Controller
 {
@@ -33,9 +36,9 @@ class ProductController extends Controller
         $products->category_id = $request->category_id;
         $products->save();
 
-        $data = Product::all();
+        $productsAll = Product::all();
 
-        return view('admin.product.list_p', ['data' => $data]);
+        return view('admin.product.list_p', ['products' => $productsAll]);
     }
 
     public function softdelete(request $request)
@@ -49,8 +52,8 @@ class ProductController extends Controller
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
             ->get();
-        $data = Product::all();
-        return view('admin.product.list_p', ['data' => $data]);
+        $productsAll = Product::all();
+        return view('admin.product.list_p', ['products' => $productsAll]);
     }
 
     public function detail($id)
@@ -58,15 +61,39 @@ class ProductController extends Controller
         DB::table('products')
             ->join('categories', 'products.category_id', '=', 'categories.id')
             ->get();
-        $data = Product::find($id);
+        $products = Product::find($id);
 
-        return view('admin.product.detail', ['data' => $data]);
+        return view('admin.product.detail', ['products' => $products]);
     }
 
     public function update(RegistProductRequest $request, $id)
     {
-        $data = Product::find($id);
-        $data->update($request->all());
+        $products = Product::find($id);
+        $products->update($request->all());
         return redirect()->route('admin.product.list_p.redirect');
+    }
+
+    public function favorite(Request $request)
+    {
+        $user_id = Auth::user()->id;
+        $product_id = $request->product_id;
+        $already_liked = Favorite::where('user_id', $user_id)->where('product_id', $product_id)->first();
+
+        if (!$already_liked) {
+            $favorites = new Favorite;
+            $favorites->product_id = $product_id;
+            $favorites->user_id = $user_id;
+            $favorites->save();
+        } else {
+            Favorite::where('product_id', $product_id)->where('user_id', $user_id)->delete();
+        }
+        return response()->json();
+    }
+
+    public function category($category_id)
+    {
+        $products = Product::where('category_id', $category_id)->get();
+
+        return view('admin.category', ['products' => $products, 'category_id' => $category_id]);
     }
 }

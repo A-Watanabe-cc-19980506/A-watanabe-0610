@@ -7,11 +7,16 @@ use Illuminate\Http\Request;
 use App\Http\Requests\Validation;
 
 use App\Models\Product;
+use App\Models\Favorite;
+use App\Models\Notification;
+use App\Models\Category;
 
 use Illuminate\Support\Facades\DB;
 
 use Illuminate\Support\Facades\Auth;
 use Validator;
+
+use Carbon\Carbon;
 
 class UsersController extends Controller
 {
@@ -43,7 +48,7 @@ class UsersController extends Controller
         if (Auth::attempt(['email' => $email, 'password' => $password])) {
             $request->session()->regenerate();
             $user = Auth::user();
-            if ($user->role === 1) {
+            if ($user->role == \App\Models\User::ROLE_ADMIN) {
                 return redirect()->route('admin.index');
             } else {
                 return redirect()->route('user');
@@ -68,45 +73,74 @@ class UsersController extends Controller
 
     public function top()
     {
-        DB::table('products')
-            ->join('categories', 'products.category_id', '=', 'categories.id')
-            ->get();
-        $data = Product::all();
-        return view('admin/no_user', ['data' => $data]);
+        $products = Product::all();
+
+        $favorites = [];
+        if (Auth::check()) {
+            $favorites = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
+        }
+
+        $favoritesUser = Favorite::all()->pluck('user_id')->toArray();
+
+        $categories = Category::all()->pluck('id')->toArray();
+
+        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'favoritesUser' => $favoritesUser,'categories' => $categories]);
+
     }
 
     public function productDetail($id)
     {
-        DB::table('products')
-            ->join('categories', 'products.category_id', '=', 'categories.id')
-            ->get();
-        $data = Product::find($id);
-        return view('admin.product_detail', ['data' => $data]);
+        $products = Product::findOrFail($id);
+
+        $favorited = false;
+        if (Auth::check()) {
+            $favorited = Favorite::where('user_id', Auth::id())->where('product_id', $products->id)->exists();
+        }
+        return view('admin.product_detail', ['products' => $products, 'favorited' => $favorited]);
     }
 
     public function user()
     {
-        DB::table('products')
-            ->join('categories', 'products.category_id', '=', 'categories.id')
-            ->get();
-        $data = Product::all();
-        return view('admin/user', ['data' => $data]);
-    }
-    public function uProductDetail($id)
-    {
-        DB::table('products')
-            ->join('categories', 'products.category_id', '=', 'categories.id')
-            ->get();
-        $data = Product::find($id);
-        return view('admin.u_product_detail', ['data' => $data]);
+        $products = Product::all();
+
+        $favorites = [];
+        if (Auth::check()) {
+            $favorites = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
+        }
+
+        $favoritesUser = Favorite::all()->pluck('user_id')->toArray();
+
+        $categories = Category::all()->pluck('id')->toArray();
+
+        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'favoritesUser' => $favoritesUser, 'categories' => $categories]);
     }
 
     public function adminUser()
     {
-        DB::table('products')
-            ->join('categories', 'products.category_id', '=', 'categories.id')
-            ->get();
-        $data = Product::all();
-        return view('admin.admin_user', ['data' => $data]);
+        $products = Product::all();
+
+        $favorites = [];
+        if (Auth::check()) {
+            $favorites = Favorite::where('user_id', Auth::id())->pluck('product_id')->toArray();
+        }
+
+        $favoritesUser = Favorite::all()->pluck('user_id')->toArray();
+
+        $categories = Category::all()->pluck('id')->toArray();
+
+        return view('admin.user', ['products' => $products, 'favorites' => $favorites, 'favoritesUser' => $favoritesUser, 'categories' => $categories]);
+    }
+
+    public function news()
+    {
+        $today = Carbon::today();
+        $notifications = Notification::whereDate('start_at', '<=', $today)->whereDate('end_at', '>=', $today)->get();
+        return view('admin/news/news', ['notifications' => $notifications]);
+    }
+
+    public function newsContent($id)
+    {
+        $notifications = Notification::find($id);
+        return view('admin.news.content', ['notifications' => $notifications]);
     }
 }

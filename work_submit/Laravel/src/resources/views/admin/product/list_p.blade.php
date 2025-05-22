@@ -17,18 +17,18 @@
                 <th>詳細</th>
                 <th>削除</th>
             </tr>
-            @foreach($data as $val)
+            @foreach($products as $product)
                 <tr>
-                    <td>{{ $val->id }}</td>
-                    <td>{{ Str::limit($val->name, 7) }}</td>
-                    <td>{{ $val->category }}</td>
-                    <td>{{ $val->price }}</td>
-                    <td><a href="{{ route('admin.product.detail', $val->id) }}">詳細</a>
+                    <td>{{ $product->id }}</td>
+                    <td>{{ Str::limit($product->name, 7) }}</td>
+                    <td>{{ $product->category }}</td>
+                    <td>{{ $product->price }}</td>
+                    <td><a href="{{ route('admin.product.detail', $product->id) }}">詳細</a>
                     </td>
                     <td>
                         <form action="{{ route('admin.product.softdelete') }}" method="POST"
                             onsubmit="return confirm('削除しますか？')">
-                            <input type="hidden" name="p_id" value="{{ $val->id }}">
+                            <input type="hidden" name="p_id" value="{{ $product->id }}">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn">削除</button>
