@@ -37,8 +37,8 @@ section {
 
 .box {
     width: 1000px;
-    height: 400px;
-    background: rgb(135, 135, 136);
+    height: 500px;
+    background: gray;
     margin: 0 auto;
     font-size: 0;
     position: relative;
@@ -54,8 +54,8 @@ section {
 
 .round2 {
     position: absolute;
-    width: 77px;
-    height: 77px;
+    width: 76px;
+    height: 76px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     left: 116px;
@@ -74,8 +74,8 @@ section {
 
 .round4 {
     position: absolute;
-    width: 77px;
-    height: 77px;
+    width: 76px;
+    height: 76px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     right: 17px;
@@ -104,8 +104,8 @@ section {
 
 .round7 {
     position: absolute;
-    width: 77px;
-    height: 77px;
+    width: 76px;
+    height: 76px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     left: 17px;
