@@ -1,31 +1,44 @@
 <?php
 session_start();
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    header("Location:http://localhost:8080/work.php?id=#section3");
+}
 if (!isset($_POST['token']) || $_POST['token'] !== $_SESSION['token']) {
     die('お問い合わせの送信に失敗しました');
 }
 
-if (empty($_POST['name']) || empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['contact']) || $_SERVER["REQUEST_METHOD"] != "POST") {
-    header("Location:http://localhost:8080/work.php?id=#section3");
-}
-
 if (empty($_POST['name'])) {
     $_SESSION['name_error'] = 'この項目は必須です。';
+} elseif (30 < mb_strlen($_POST['name'])) {
+    $_SESSION['name_error'] = '30文字以内で入力してください。';
 }
 if (empty($_POST['age'])) {
     $_SESSION['age_error'] = 'この項目は必須です。';
+} elseif ($_POST['age'] < 1 || 7 < $_POST['age']) {
+    $_SESSION['age_error'] = '値が不正です。';
 }
 if (empty($_POST['gender'])) {
     $_SESSION['gender_error'] = 'この項目は必須です。';
+} elseif ($_POST['gender']  !== '1' && $_POST['gender'] !== '2') {
+    $_SESSION['gender_error'] = '値が不正です。';
 }
 if (empty($_POST['contact'])) {
     $_SESSION['contact_error'] = 'この項目は必須です。';
+} elseif (1000 < mb_strlen($_POST['contact'])) {
+    $_SESSION['contact_error'] = '1000文字以内で入力してください。';
 }
 
 
-$_SESSION['name'] = $_POST['name'];
-$_SESSION['age'] = $_POST['age'];
-$_SESSION['gender'] = $_POST['gender'];
-$_SESSION['contact'] = $_POST['contact'];
+if (isset($_SESSION['name_error']) || isset($_SESSION['age_error']) || isset($_SESSION['gender_error']) || isset($_SESSION['contact_error'])) {
+    header("Location:http://localhost:8080/work.php?id=#section3");
+}
+
+if (!isset($_SESSION['name_error']) && !isset($_SESSION['age_error']) && !isset($_SESSION['gender_error']) && !isset($_SESSION['contact_error'])) {
+    $_SESSION['name'] = $_POST['name'];
+    $_SESSION['age'] = $_POST['age'];
+    $_SESSION['gender'] = $_POST['gender'];
+    $_SESSION['contact'] = $_POST['contact'];
+}
 ?>
 
 
@@ -57,7 +70,19 @@ $_SESSION['contact'] = $_POST['contact'];
                 </div>
                 <div class="width-70">
                     <input type="hidden" name="age" value="<?php $age ?>">
-                    <p class="font-none"><?php echo $_POST['age']; ?></p>
+                    <?php
+                    $age_data = [
+                        '1' => "20歳未満",
+                        '2' => "20-29歳",
+                        '3' => "30-39歳",
+                        '4' => "40-49歳",
+                        '5' => "50-59歳",
+                        '6' => "60-69歳",
+                        '7' => "70歳以上"
+                    ];
+                    $age_val = $age_data[$_POST['age']];
+                    ?>
+                    <p class="font-none"><?php echo $age_val; ?></p>
                 </div>
             </div>
             <div class="form-display">

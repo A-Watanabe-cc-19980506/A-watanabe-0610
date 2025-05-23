@@ -181,7 +181,7 @@ $contact = $_SESSION['contact'];
                                 </div>
                                 <div class="width-70">
                                     <input type="text" name="name" maxlength="30" value="<?php echo $name; ?>" required class="input-field-50">
-                                    <p class=error><?php echo $error_name; ?></p>
+                                    <p class=error><?php echo $error_name ?></p>
                                 </div>
                             </div>
                             <div class="form-display">
@@ -192,13 +192,13 @@ $contact = $_SESSION['contact'];
                                     <select name="age" required class="input-field-50">
                                         <?php
                                         $age_data = [
-                                            '20歳未満' => "20歳未満",
-                                            '20-29歳' => "20-29歳",
-                                            '30-39歳' => "30-39歳",
-                                            '40-49歳' => "40-49歳",
-                                            '50-59歳' => "50-59歳",
-                                            '60-69歳' => "60-69歳",
-                                            '70歳以上' => "70歳以上"
+                                            '1' => "20歳未満",
+                                            '2' => "20-29歳",
+                                            '3' => "30-39歳",
+                                            '4' => "40-49歳",
+                                            '5' => "50-59歳",
+                                            '6' => "60-69歳",
+                                            '7' => "70歳以上"
                                         ];
                                         foreach ($age_data as $key => $age_data_val) {
                                             if ($age == $key) {
@@ -209,8 +209,8 @@ $contact = $_SESSION['contact'];
                                         }
                                         echo $age_val;
                                         ?>
-                                        <p class=error><?php echo $error_age; ?></p>
                                     </select>
+                                    <p class="error"><?php echo $error_age ?></p>
                                 </div>
                             </div>
                             <div class="form-display">
@@ -226,11 +226,11 @@ $contact = $_SESSION['contact'];
                                             $check2 = 'checked';
                                         }
                                         ?>
-                                        <input type="radio" name="gender" value="1" id="male" required <?php echo $check1 ?>>
+                                        <input type="radio" name="gender" value=1 id="male" required <?php echo $check1 ?>>
                                         <label for="male">男性</label>
                                     </div>
                                     <div>
-                                        <input type="radio" name="gender" value="2" id="female" <?php echo $check2 ?>>
+                                        <input type="radio" name="gender" value=2 id="female" <?php echo $check2 ?>>
                                         <label for="female">女性</label>
                                     </div>
                                     <p class=error><?php echo $error_gender; ?></p>
