@@ -114,7 +114,7 @@ foreach ($info as $information){
   $sum = 0;
   $ng_count=0;
 
-  echo "{$name}さんの試験結果は以下になります。<br><br>";
+  echo "{$name}さんの試験結果は以下になります。<br>";
 
   foreach ($subject_score as $subject => $score) {
     $sum += $score;
@@ -133,9 +133,9 @@ foreach ($info as $information){
   }
 
   if ($ng_count >= 2) {
-    echo "不可が{$ng_count}つあるので、落第です。<br>";
+    echo "不可が{$ng_count}つあるので、落第です。<br><br>";
   } elseif ($sum < 200) {
-    echo "合計点数が{$sum}点なので、落第です。<br>";
+    echo "合計点数が{$sum}点なので、落第です。<br><br>";
   }
 }
 ?>

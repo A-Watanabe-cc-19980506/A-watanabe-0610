@@ -231,7 +231,7 @@ $_SESSION['old'] = [];
                   <option value="3">30~39歳</option>
                   <option value="4">40~49歳</option>
                   <option value="5">50~59歳</option>
-                  <option value="6">60~69歳以上</option>
+                  <option value="6">60~69歳</option>
                   <option value="7">70歳以上</option>
                 </select>
                 <?php if (!empty($errors['age'])): ?>
