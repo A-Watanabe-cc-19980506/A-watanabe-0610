@@ -1,0 +1,126 @@
+div {
+    width: 100%;
+    background-color: rgb(211, 211, 214);
+}
+
+.ul_a {
+    list-style: none;
+    padding-left: 0%;
+}
+
+ul {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+    unicode-bidi: isolate;
+}       
+
+.front_test {
+    font-weight: bold;
+    color: red;
+}
+
+section {
+    text-align: center;
+}
+
+
+.kadomaru {
+    border-top-left-radius: 65px 42px;
+    border-top-right-radius: 65px 42px;
+    border-bottom-right-radius: 65px 42px;
+    border-bottom-left-radius: 65px 42px;
+}
+
+
+
+.box {
+    width: 1000px;
+    height: 500px;
+    background: gray;
+    margin: 0 auto;
+    font-size: 0;
+    position: relative;
+}
+
+.round {
+    width: 100px;
+    height: 100px;
+    background: rgb(234, 234, 234);
+    border-radius: 50px;
+
+}
+
+.round2 {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    background: rgb(234, 234, 234);
+    transform: rotate(45deg);
+    left: 116px;
+    top: 17px;
+}
+
+.round3 {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgb(234, 234, 234);
+    border-radius: 50px;
+    right: 0px;
+    top: 0px;
+}
+
+.round4 {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    background: rgb(234, 234, 234);
+    transform: rotate(45deg);
+    right: 17px;
+    top: 115px;
+}
+
+.round5 {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgb(234, 234, 234);
+    border-radius: 50px;
+    left: 0px;
+    bottom: 0px;
+}
+
+.round6 {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgb(234, 234, 234);
+    border-radius: 50px;
+    right: 0px;
+    bottom: 0px;
+}
+
+.round7 {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    background: rgb(234, 234, 234);
+    transform: rotate(45deg);
+    left: 17px;
+    bottom: 115px;
+}
+
+
+
+.round8 {
+    position: absolute;
+    width: 77px;
+    height: 77px;
+    background: rgb(234, 234, 234);
+    transform: rotate(45deg);
+    right: 116px;
+    bottom: 17px;
+}
+
