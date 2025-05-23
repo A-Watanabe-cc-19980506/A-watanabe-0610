@@ -213,7 +213,7 @@ $_SESSION['old'] = [];
               <div class="right_box">
                 <input class="form_input" type="text" name="name" required maxlength="30" >
                 <?php if (!empty($errors['name'])): ?>
-                  <div style="color:red;">
+                  <div class="warning">
                     <?= htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8') ?>
                   </div>
                 <?php endif; ?>
@@ -235,7 +235,7 @@ $_SESSION['old'] = [];
                   <option value="7">70歳以上</option>
                 </select>
                 <?php if (!empty($errors['age'])): ?>
-                  <div style="color: red;"><?= htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8') ?>
+                  <div class="warning"><?= htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8') ?>
                   </div>
                 <?php endif; ?>
               </div>
@@ -253,7 +253,7 @@ $_SESSION['old'] = [];
                   <input id="female" type="radio" name="gender" value="2" required><label for="female">女性</label>
                 </div>
                 <?php if (!empty($errors['gender'])): ?>
-                  <div style="color: red;"><?= htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8') ?>
+                  <div class="warning"><?= htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8') ?>
                   </div>
                 <?php endif; ?>
               </div>
@@ -265,7 +265,7 @@ $_SESSION['old'] = [];
               <div class="right_box right_bottom">
                 <textarea class="form_in" type="text" name="message" required maxlength="1000"></textarea>
                 <?php if (!empty($errors['message'])): ?>
-                  <div style="color: red;"><?= htmlspecialchars($errors['message'], ENT_QUOTES, 'UTF-8') ?>
+                  <div class="warning"><?= htmlspecialchars($errors['message'], ENT_QUOTES, 'UTF-8') ?>
                   </div>
                 <?php endif; ?>
               </div>

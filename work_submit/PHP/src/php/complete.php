@@ -17,7 +17,7 @@ unset($_SESSION['form_completed']);
     <link rel="stylesheet" href=work.css>
   </head>
   <body>
-    <h2 class="thanks" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+    <h2 class="thanks">お問い合わせいただき、誠にありがとうございました。</h2>
     <a href="work.php" class="top">トップへ戻る</a>
   </body>
 </html>
