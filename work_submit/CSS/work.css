@@ -1,6 +1,20 @@
 div {
+    width: 100%;
     background-color: rgb(211, 211, 214);
 }
+
+.ul_a {
+    list-style: none;
+    padding-left: 0%;
+}
+
+ul {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+    unicode-bidi: isolate;
+}       
 
 .front_test {
     font-weight: bold;
