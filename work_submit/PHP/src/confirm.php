@@ -1,11 +1,21 @@
 <?php
 session_start();
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-    header("Location:http://localhost:8080/work.php?id=#section3");
+    header('Location: work.php?id=#section3');
 }
 if (!isset($_POST['token']) || $_POST['token'] !== $_SESSION['token']) {
     die('お問い合わせの送信に失敗しました');
 }
+
+$age_data = [
+    '1' => "20歳未満",
+    '2' => "20-29歳",
+    '3' => "30-39歳",
+    '4' => "40-49歳",
+    '5' => "50-59歳",
+    '6' => "60-69歳",
+    '7' => "70歳以上"
+];
 
 if (empty($_POST['name'])) {
     $_SESSION['name_error'] = 'この項目は必須です。';
@@ -14,7 +24,7 @@ if (empty($_POST['name'])) {
 }
 if (empty($_POST['age'])) {
     $_SESSION['age_error'] = 'この項目は必須です。';
-} elseif ($_POST['age'] < 1 || 7 < $_POST['age']) {
+} elseif (!array_key_exists($_POST['age'], $age_data)) {
     $_SESSION['age_error'] = '値が不正です。';
 }
 if (empty($_POST['gender'])) {
@@ -30,7 +40,7 @@ if (empty($_POST['contact'])) {
 
 
 if (isset($_SESSION['name_error']) || isset($_SESSION['age_error']) || isset($_SESSION['gender_error']) || isset($_SESSION['contact_error'])) {
-    header("Location:http://localhost:8080/work.php?id=#section3");
+    header('Location: work.php?id=#section3');
 }
 
 if (!isset($_SESSION['name_error']) && !isset($_SESSION['age_error']) && !isset($_SESSION['gender_error']) && !isset($_SESSION['contact_error'])) {
@@ -40,8 +50,6 @@ if (!isset($_SESSION['name_error']) && !isset($_SESSION['age_error']) && !isset(
     $_SESSION['contact'] = $_POST['contact'];
 }
 ?>
-
-
 <html>
 
 <head>
@@ -55,9 +63,7 @@ if (!isset($_SESSION['name_error']) && !isset($_SESSION['age_error']) && !isset(
         <form action="complete.php" method="post" class="width-90">
             <div class="form-display">
                 <div class="width-30 color-green">
-                    <div>
-                        <p class="text-bold">お名前</p>
-                    </div>
+                    <p class="text-bold">お名前</p>
                 </div>
                 <div class="width-70">
                     <input type="hidden" name="name" value="<?php $name; ?>">
@@ -71,15 +77,6 @@ if (!isset($_SESSION['name_error']) && !isset($_SESSION['age_error']) && !isset(
                 <div class="width-70">
                     <input type="hidden" name="age" value="<?php $age ?>">
                     <?php
-                    $age_data = [
-                        '1' => "20歳未満",
-                        '2' => "20-29歳",
-                        '3' => "30-39歳",
-                        '4' => "40-49歳",
-                        '5' => "50-59歳",
-                        '6' => "60-69歳",
-                        '7' => "70歳以上"
-                    ];
                     $age_val = $age_data[$_POST['age']];
                     ?>
                     <p class="font-none"><?php echo $age_val; ?></p>
@@ -111,18 +108,13 @@ if (!isset($_SESSION['name_error']) && !isset($_SESSION['age_error']) && !isset(
                     <p class="font-none long-text"><?php echo $_POST['contact']; ?></p>
                 </div>
             </div>
-
             <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="form-btn">
                 <input type="submit" value="送信">
-                <input type="button" onclick="location.href='work.php?id=#section3'" value="戻る">
+                <input type="button" onclick="location.href='./work.php?id=#section3'" value="戻る">
             </div>
         </form>
     </div>
 </body>
-<?php
-?>
 
 </html>
-<?php
-?>

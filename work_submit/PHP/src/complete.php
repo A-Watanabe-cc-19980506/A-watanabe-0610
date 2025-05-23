@@ -1,7 +1,7 @@
 <?php
 session_start();
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-    header("Location:http://localhost:8080/work.php?id=#section3");
+    header('Location: work.php?id=#section3');
 }
 ?>
 <html>

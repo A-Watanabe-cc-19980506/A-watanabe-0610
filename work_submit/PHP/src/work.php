@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-
 $toke_byte = random_bytes(16);
 $token = bin2hex($toke_byte);
 $_SESSION['token'] = $token;
@@ -15,10 +14,17 @@ $age = $_SESSION['age'];
 $gender = $_SESSION['gender'];
 $contact = $_SESSION['contact'];
 
-
+$age_data = [
+    '1' => "20歳未満",
+    '2' => "20-29歳",
+    '3' => "30-39歳",
+    '4' => "40-49歳",
+    '5' => "50-59歳",
+    '6' => "60-69歳",
+    '7' => "70歳以上"
+];
 ?>
 <html>
-
 <head>
     <title>株式会社LWF</title>
     <meta charset="utf-8">
@@ -26,7 +32,6 @@ $contact = $_SESSION['contact'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="work.css">
 </head>
-
 <body class="font-serif">
     <header>
         <div class="header-div">
@@ -191,15 +196,6 @@ $contact = $_SESSION['contact'];
                                 <div class="width-70">
                                     <select name="age" required class="input-field-50">
                                         <?php
-                                        $age_data = [
-                                            '1' => "20歳未満",
-                                            '2' => "20-29歳",
-                                            '3' => "30-39歳",
-                                            '4' => "40-49歳",
-                                            '5' => "50-59歳",
-                                            '6' => "60-69歳",
-                                            '7' => "70歳以上"
-                                        ];
                                         foreach ($age_data as $key => $age_data_val) {
                                             if ($age == $key) {
                                                 $age_val .= "<option value='" . $key . "' selected>" . $age_data_val . "</option>";
@@ -220,9 +216,9 @@ $contact = $_SESSION['contact'];
                                 <div class="width-70 gender font-none">
                                     <div>
                                         <?php
-                                        if ($gender == 1) {
+                                        if ($gender == '1') {
                                             $check1 = 'checked';
-                                        } elseif ($gender == 2) {
+                                        } elseif ($gender == '2') {
                                             $check2 = 'checked';
                                         }
                                         ?>
@@ -259,9 +255,7 @@ $contact = $_SESSION['contact'];
         <p>2022 ©Carecon</p>
     </footer>
     <script src="work.js"></script>
-
 </body>
-
 </html>
 <?php
 unset($_SESSION['name_error']);
