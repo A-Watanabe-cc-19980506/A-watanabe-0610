@@ -1,5 +1,3 @@
-<?php
-?>
 <html>
   <head>
     <title>商品一覧</title>
@@ -23,7 +21,7 @@
           <td><?php echo $Product_info['price_data'][$i]; ?></td>
           <td><?php echo $Product_info['category_name'][$i]['category']; ?></td>
           <td><a href="{{ route('admin.product.detail',"id=$i")}}">詳細</a></td>
-          <td><a href="{{ route('admin.product.delete',"id=$i")}}" onclick="return confirm('削除しますか?')">削除</a></td>
+          <td><a href="#" onclick="return confirm('削除しますか?')">削除</a></td>
         </tr>
       <?php endfor;?>
     </table>

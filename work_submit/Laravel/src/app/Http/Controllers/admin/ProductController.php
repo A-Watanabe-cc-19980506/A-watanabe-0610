@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Support\Facades\DB;
 use App\Models\Product;
-use Facade\Ignition\QueryRecorder\Query;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Http\Requests\ProductaddRequest;
 use App\Http\Requests\ProductdetailRequest;
@@ -19,14 +19,15 @@ class ProductController extends Controller
 
   public function regist(ProductaddRequest $request){
     //イメージパス
-    $image = $request -> file('image_path') -> getClientOriginalName();
+    $dir = 'img/category';
+    $request->file('image_path')->store('public/' . $dir);
     $category = Category::all()->where('category',$request -> category_id)->first();
 
     if(isset($category)){
       Product::create([
         "name" =>  $request -> get('name'),
         "price" => $request -> get('price'),
-        "image_path" => $image,
+        "image_path" => $request->file('image_path') -> hashName(),
         "category_id" => $category['id']
       ]);
 

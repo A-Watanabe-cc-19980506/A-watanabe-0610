@@ -8,7 +8,7 @@
     <header class="top_area">
         <div class="header_list">
             <div class="start-section">
-            <a><img src="{{asset('storage/img/logo/No name.png')}}" alt="ロゴ画像" class="logo"></a>
+            <a><img src="{{asset('storage/img/category/No_name.png')}}" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
             </div>
