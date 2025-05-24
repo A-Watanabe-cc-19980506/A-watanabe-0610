@@ -1,8 +1,8 @@
 -- 問題1
-SELECT id as amount FROM database.students;
+SELECT COUNT(id) as amount FROM database.students;
 
 -- 問題2
-SELECT DISTINCT name as name_list FROM database.students;
+SELECT COUNT(DISTINCT name) as name_list FROM database.students;
 
 -- 問題3
 SELECT 
@@ -43,24 +43,24 @@ ORDER BY grade_gend ASC;
 
 -- 問題6
 SELECT 
-  database.scores.student_id,
+  database.students.id AS student_id,
   database.students.name,
   SUM(score) AS sum_all
-FROM database.scores
-INNER JOIN database.students
-ON database.scores.student_id = database.students.id
+FROM database.students
+INNER JOIN database.scores
+ON database.students.id = database.scores.student_id
 GROUP BY student_id;
 
 -- 問題7
 SELECT 
-  database.scores.student_id,
+  database.students.id AS student_id,
   database.students.name,
   SUM(CASE WHEN category =1 THEN score ELSE null END) AS bun,
   SUM(CASE WHEN category =2 THEN score ELSE null END) AS ri,
   SUM(score) AS sum_all
-FROM database.scores
-INNER JOIN database.students
-ON database.scores.student_id = database.students.id
+FROM database.students
+INNER JOIN database.scores
+ON database.students.id = database.scores.student_id
 INNER JOIN database.subjects
 ON database.scores.subject_id = database.subjects.id
 GROUP BY student_id;
