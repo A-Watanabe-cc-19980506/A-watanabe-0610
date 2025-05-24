@@ -1,0 +1,39 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.top_btn a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(255, 0, 0);
+    height: 5.6%;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 30px;
+}
+
+.login_btn a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0, 100, 255);
+    height: 5.6%;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
