@@ -17,11 +17,17 @@
       <?php for($i = 0; $i < count($Product_info['id_data']); $i++): ?>
         <tr>
           <td><?php echo $Product_info['id_data'][$i]; ?></td>
-          <td><?php echo $Product_info['name_data'][$i]; ?></td>
+          <td><?php 
+          if(mb_strlen($Product_info['name_data'][$i],'SJIS') > 7){
+            $title = mb_substr($Product_info['name_data'][$i],0,7);
+            echo $title.'…' ;
+          }else{
+            echo  $Product_info['name_data'][$i];}
+          ?></td>
           <td><?php echo $Product_info['price_data'][$i]; ?></td>
           <td><?php echo $Product_info['category_name'][$i]['category']; ?></td>
           <td><a href="{{ route('admin.product.detail',"id=$i")}}">詳細</a></td>
-          <td><a href="#" onclick="return confirm('削除しますか?')">削除</a></td>
+          <td><a href="{{ route('admin.product.delete',"id=$i")}}" onclick="return confirm('削除しますか?')">削除</a></td>
         </tr>
       <?php endfor;?>
     </table>

@@ -13,9 +13,7 @@ class UserController extends Controller
 {
     public function product_info (Request $request){
         //パラメータから製品IDを定義
-        $id = $request -> input('id');
-        $id_data = Product::all()->pluck('id')->toArray();
-        $product_id = $id_data["$id"];
+        $product_id = $request -> input('id');
 
         //連想配列定義
         $id_data = Product::where('id',$product_id)->first();

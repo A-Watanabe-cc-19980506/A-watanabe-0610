@@ -18,10 +18,11 @@
         <tr>
           <td><?php echo $Notification_info['id_data'][$i]; ?></td>
           <td><?php 
-          if(mb_strlen($Notification_info['title_data'][$i]) > 7){
+          if(mb_strlen($Notification_info['title_data'][$i],'SJIS') > 7){
             $title = mb_substr($Notification_info['title_data'][$i],0,7);
             echo $title.'…' ;
-          }
+          }else{
+            echo $Notification_info['title_data'][$i] ;}
           ?></td>
           <td><?php echo $Notification_info['start_list'][$i]; ?></td>
           <td><?php echo $Notification_info['end_list'][$i]; ?></td>

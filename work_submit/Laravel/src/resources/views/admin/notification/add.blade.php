@@ -17,7 +17,7 @@
         <br>
         <label class="input_label" for="text">お知らせ内容</label>
         <br>
-        <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255">{{ old('text') }}"</textarea>
+        <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255">{{ old('text') }}</textarea>
         <div style="color:red;">
             <div class="error_msg"><?php echo $errors->first('text') ?></div>
         </div>

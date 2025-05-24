@@ -58,7 +58,6 @@ Route::group(['prefix' => '/', 'as' => 'admin.'], function(){
 //ユーザー画面全般
   //ログイン画面からの情報を精査しリダイレクト
   Route::post('/auth', 'LoginController@auth')->name('auth');
-  //ログイン認証後ユーザー画面へ
   Route::get('/users', 'LoginController@users')->name('users');
   //ユーザートップから管理画面もしくは会員登録画面へ
   Route::get('/filter', 'UserController@filter')->name('filter');

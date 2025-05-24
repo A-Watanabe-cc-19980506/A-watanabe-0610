@@ -26,7 +26,7 @@ class NotificationRequest extends FormRequest
         return [
             'title' => 'required|max:255',
             'text' => 'required|max:255',
-            'start_at' => 'required|date|after_or_equal:today',
+            'start_at' => 'required|date',
             'end_at' => 'required|date|after_or_equal:start_at'
         ];
     }
@@ -42,7 +42,6 @@ class NotificationRequest extends FormRequest
 
             'start_at.required' => 'お知らせ開始日は必ず入力してください。',
             'start_at.date' => 'お知らせ開始日は日付形式で入力してください。',
-            'start_at.after_or_equal' => 'お知らせ開始日は本日以降の日付を指定してください。',
 
             'end_at.required' => 'お知らせ終了日は必ず入力してください。',
             'end_at.date' => 'お知らせ終了日は日付形式で入力してください。',

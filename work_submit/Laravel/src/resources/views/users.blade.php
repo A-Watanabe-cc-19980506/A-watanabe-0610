@@ -8,7 +8,7 @@
     <header class="top_area">
         <div class="header_list">
             <div class="start-section">
-            <a><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
+            <a href="{{ route('users')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
             </div>
@@ -52,16 +52,25 @@
     <div id="container">
       <!-- 一覧 -->
         <div id="list_content">
-            <?php for($i = 0; $i < count($Product_info['id_data']); $i++): ?>
+            <?php for($i = 0; $i < count($Product_info['id_data']); $i++): 
+                $id = $Product_info['id_data'][$i]?>
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
-                        <a class="product_link" href="{{ route('product_info',"id=$i")}}">
+                        <a class="product_link" href="{{ route('product_info',"id=$id")}}">
                             <div class="product_list_div">
                                 <div class="product_upper">
                                     <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i])}}" class="product_img">
                                 </div>
                                 <div class="product_bottom">
-                                    <span class="product_name"><?php echo $Product_info['name_data'][$i]; ?></span>
+                                    <span class="product_name">
+                                        <?php 
+                                            if(mb_strlen($Product_info['name_data'][$i],'SJIS') > 7){
+                                                $title = mb_substr($Product_info['name_data'][$i],0,7);
+                                                echo $title.'…' ;
+                                            }else{
+                                                echo $title ;}
+                                        ?>
+                                    </span>
                                     <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
                                 </div>
                             </div>
@@ -90,7 +99,15 @@
                                                 <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i])}}" class="product_img">
                                             </div>
                                             <div class="product_bottom">
-                                                <span class="product_name"><?php echo $Product_info['name_data'][$i]; ?></span>
+                                                <span class="product_name">
+                                                <?php 
+                                                    if(mb_strlen($Product_info['name_data'][$i],'SJIS') > 7){
+                                                        $title = mb_substr($Product_info['name_data'][$i],0,7);
+                                                        echo $title.'…' ;
+                                                    }else{
+                                                        echo $title ;}
+                                                ?>
+                                                </span>
                                                 <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
                                             </div>
                                         </div>

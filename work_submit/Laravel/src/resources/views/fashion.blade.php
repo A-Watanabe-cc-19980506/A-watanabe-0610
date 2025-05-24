@@ -8,7 +8,7 @@
         <header class="top_area" style="height: 3rem;">
             <div class="header_list" style="padding-top: 8px;">
                 <div class="start-section">
-                    <a href="https://work.code-strategy.app/work/laravel"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
+                    <a href="{{ route('users')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
                 </div>
                 <div class="center-section">
                 </div>
@@ -43,10 +43,11 @@
         </header>
         <h1 style="text-align:center;">ファッション</h1>
         <div id="container">
-            <?php for($i = 0; $i < count($Product_info['id_data']); $i++): ?>
+            <?php for($i = 0; $i < count($Product_info['id_data']); $i++): 
+                $id = $Product_info['id_data'][$i]['id'];?>
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
-                        <a class="product_link" href="">
+                        <a class="product_link" href="{{ route('product_info',"id=$id")}}">
                             <div class="product_upper">
                                 <div class="img_space"></div>
                                 <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i]['image_path'])}}" class="product_img">
@@ -54,7 +55,15 @@
                             </div>
                             <div class="product_bottom">
                                 <div class="img_space"></div>
-                                    <span><?php echo $Product_info['name_data'][$i]['name']; ?></span>&nbsp;&nbsp;
+                                    <span>
+                                        <?php 
+                                            if(mb_strlen($Product_info['name_data'][$i]['name'],'SJIS') > 7){
+                                                $title = mb_substr($Product_info['name_data'][$i]['name'],0,7);
+                                                echo $title.'…' ;
+                                            }else{
+                                                echo  $Product_info['name_data'][$i]['name'];}
+                                        ?>
+                                    </span>&nbsp;&nbsp;
                                     <span class="product_price">&yen;<?php echo $Product_info['price_data'][$i]; ?></span>
                                 <div class="img_space"></div>
                             </div>
