@@ -1,58 +1,58 @@
 .separate_section{
     background-color: lightgray;  
-  }
+}
   
-  table{
+table{
     border-collapse: collapse;
-  }
+}
   
-  th,td{
+th,td{
     border: solid 1px gray;
     border-collapse: collapse;
     text-align: center;
-  }
+}
 
-  .image{
+.image{
     margin: auto;
     text-align: center;
-  }
+}
 
-  .highlight_red{
+.highlight_red{
     color: red;
     font-weight: bold;
-  }
+}
   
-  .main_img{
+.main_img{
     border-radius: 10%;
     margin: auto;  
-  }
+}
   
-  .language_ul{
+.language_ul{
     list-style: none;  
     padding-left: 0;
-  }
+}
   
-  .language_li:hover{
+.language_li:hover{
     color: red;  
-  }
+}
   
-  .main_area{
+.main_area{
     width: 1000px;
     height: 500px;
     background-color: gray;
     margin: auto;
     position: relative;
-  }
+}
   
-  .circle_left_top{
+.circle_left_top{
     position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background-color: lightgray;
-  }
+}
   
-  .diamond_left_top{
+.diamond_left_top{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -60,18 +60,18 @@
     top: 14.3px;
     transform: rotate(45deg);
     background-color: lightgray;
-  }
+}
   
-  .diamond_right_top{
+.diamond_right_top{
     position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background-color: lightgray;
     right: 0px;
-  }
+}
   
-  .circle_right_top{
+.circle_right_top{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -79,9 +79,9 @@
     top: 114.3px;
     transform: rotate(45deg);
     background-color: lightgray;
-  }
+}
   
-  .diamond_left_bottom{
+.diamond_left_bottom{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -89,18 +89,18 @@
     bottom: 114.3px;
     left: 14.3px;
     transform: rotate(45deg);
-  }
+}
     
-  .circle_left_bottom{
+.circle_left_bottom{
     position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50%;
     bottom: 0px;
     background-color: lightgray;
-  }
+}
   
-  .diamond_right_bottom{
+.diamond_right_bottom{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -108,9 +108,9 @@
     bottom: 14.3px;
     right: 114.3px;
     transform: rotate(45deg);    
-  }
+}
   
-  .circle_right_bottom{
+.circle_right_bottom{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -118,15 +118,15 @@
     bottom: 0px;
     right: 0px;
     background-color: lightgray;    
-  }
+}
   
-  .main_text{
+.main_text{
     position: absolute;
     top: 200px;
     left: 350px;
-  }
+}
   
-  .position_text{
+.position_text{
     color: white;
     text-shadow: 2px 2px black;
 }
