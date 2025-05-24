@@ -19,11 +19,27 @@ section {
     border-bottom-left-radius: 65px 42px;
 }
 
+.ul_a {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+    unicode-bidi: isolate;
+}
+
+.li_a:hover{
+  color: red; 
+}
 
 
 .box {
     width: 1000px;
-    height: 400px;
+    height: 500px;
     background: rgb(135, 135, 136);
     margin: 0 auto;
     font-size: 0;
@@ -40,8 +56,8 @@ section {
 
 .round2 {
     position: absolute;
-    width: 77px;
-    height: 77px;
+    width: 76px;
+    height: 76px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     left: 116px;
@@ -60,8 +76,8 @@ section {
 
 .round4 {
     position: absolute;
-    width: 77px;
-    height: 77px;
+    width: 76px;
+    height: 76px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     right: 17px;
@@ -90,8 +106,8 @@ section {
 
 .round7 {
     position: absolute;
-    width: 77px;
-    height: 77px;
+    width: 76px;
+    height: 76px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     left: 17px;
@@ -100,8 +116,8 @@ section {
 
 .round8 {
     position: absolute;
-    width: 77px;
-    height: 77px;
+    width: 76px;
+    height: 76px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     right: 116px;
