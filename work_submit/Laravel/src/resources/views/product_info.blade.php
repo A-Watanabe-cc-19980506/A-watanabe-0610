@@ -11,7 +11,7 @@
         <header class="top_area" style="height: 3rem;">
           <div class="header_list" style="padding-top: 8px;">
             <div class="start-section">
-              <a href=""><img src="{{asset('storage/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
+              <a href=""><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
             </div>
