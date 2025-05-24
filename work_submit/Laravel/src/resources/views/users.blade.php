@@ -8,7 +8,7 @@
     <header class="top_area">
         <div class="header_list">
             <div class="start-section">
-            <a><img src="{{asset('storage/img/category/No_name.png')}}" alt="ロゴ画像" class="logo"></a>
+            <a><img src="{{asset('storage/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
             </div>
@@ -120,7 +120,7 @@
                     <a class="product_link" href="{{ route('fashion')}}">
                         <div class="product_upper">
                             <div class="img_space"></div>
-                                <img src="{{asset('storage/img/category/fashion.jpg')}}" class="product_img">
+                                <img src="{{asset('public/img/category/fashion.jpg')}}" class="product_img">
                             <div class="img_space"></div>
                         </div>
                         <div class="product_bottom">
@@ -134,7 +134,7 @@
                 <a class="product_link" href="{{ route('hobby')}}">
                     <div class="product_upper">
                         <div class="img_space"></div>
-                            <img src="{{asset('storage/img/category/toys.jpg')}}" class="product_img">
+                            <img src="{{asset('public/img/category/toys.jpg')}}" class="product_img">
                         <div class="img_space"></div>
                     </div>
                     <div class="product_bottom">
@@ -148,7 +148,7 @@
                 <a class="product_link" href="{{ route('book')}}">
                     <div class="product_upper">
                         <div class="img_space"></div>
-                            <img src="{{asset('storage/img/category/books.jpg')}}" class="product_img">
+                            <img src="{{asset('public/img/category/books.jpg')}}" class="product_img">
                         <div class="img_space"></div>
                     </div>
                     <div class="product_bottom">
