@@ -12,7 +12,9 @@
                 <?php 
                     if(mb_strlen($Notification_info[$i]['title']) > 50){
                         $title = mb_substr($Notification_info[$i]['title'],0,50);
-                        echo $title.'…' ;
+                        echo $Notification_info[$i]['title'].'…' ;
+                    }else{
+                        echo $Notification_info[$i]['title'];
                     }
                 ;?></a></p>
             </div>
