@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Location: work.php');
+  exit;
+}
+
 $errors = [];
 $old = [];
 
@@ -48,6 +53,7 @@ if (!empty($errors)) {
   header('Location: work.php#inquiry_link');
   exit;
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -86,7 +92,8 @@ if (!empty($errors)) {
           <input type="hidden" name="content" value="<?= htmlspecialchars($content, ENT_QUOTES) ?>">
           <button type="submit" class="finish_button">送信</button>
         </form>
-        <form action="work.php" method="get">
+        <?php $_SESSION['old'] = $old; ?>
+        <form action="work.php#inquiry_link" method="get">
           <button type="submit" class="finish_button">戻る</button>
         </form>
       </div>

@@ -501,7 +501,7 @@ html {
   }
 
 .form_row {
-    height: 79px;
+    min-height: 79px;
     display: flex;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
@@ -556,9 +556,12 @@ html {
 .form_content_2 {
     width: 100%;
     padding: 10px;
-    display: flex;
+    display: block;
     align-items: center;
     vertical-align: middle;
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: pre-wrap;
 }
 
 .form_input {

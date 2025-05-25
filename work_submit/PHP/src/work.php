@@ -2,7 +2,8 @@
 session_start();
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
-session_unset();
+unset($_SESSION['errors']);
+unset($_SESSION['old']);
 ?>
 <html>
   <head>
@@ -210,7 +211,7 @@ session_unset();
                 <strong class="form_item_text">お名前</strong>
               </div>
               <div class="form_content">
-                <input id="name" class="form_input" type="text" name="name" maxlength="30" required value="<?php echo isset($_POST['name']) ? htmlspecialchars($_POST['name']) : ''; ?>">
+                <input id="name" class="form_input" type="text" name="name" maxlength="30" required value="<?= htmlspecialchars($old['name'] ?? '') ?>">
                 <p id="name_error" class="form_text" style="color:red;"></p>
                 <?php if (!empty($errors['name'])):?>
                   <p class="form_text" style="color:red;"><?= $errors['name'] ?></p>

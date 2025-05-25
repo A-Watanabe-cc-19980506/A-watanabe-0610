@@ -1,7 +1,15 @@
+<?php
+session_start();
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Location: work.php');
+  exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <meta charset="UFT-8">
+    <meta charset="UTF-8">
     <title>お問い合わせ完了</title>
     <link rel="stylesheet" href="work.css">
   </head>
