@@ -68,7 +68,7 @@
                                                 $title = mb_substr($Product_info['name_data'][$i],0,7);
                                                 echo $title.'…' ;
                                             }else{
-                                                echo $title ;}
+                                                echo $Product_info['name_data'][$i] ;}
                                         ?>
                                     </span>
                                     <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
@@ -105,7 +105,7 @@
                                                         $title = mb_substr($Product_info['name_data'][$i],0,7);
                                                         echo $title.'…' ;
                                                     }else{
-                                                        echo $title ;}
+                                                        echo  $Product_info['name_data'][$i];}
                                                 ?>
                                                 </span>
                                                 <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
