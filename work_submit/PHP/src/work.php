@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (empty($_SESSION['token'])) {
+  $_SESSION['token'] = bin2hex(random_bytes(32));
+}
+$token = $_SESSION['token'];
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 unset($_SESSION['errors']);
@@ -204,6 +208,7 @@ unset($_SESSION['old']);
       <h2 id="inquiry_link" class="sub_title_3">お問い合わせ</h2>
       <div class="inquiry">
         <form id="main_form" action="confirm.php" method="post">
+          <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES) ?>">
           <div class="form_gate">
             <!-- 名前 -->
             <div class="form_row form_frame_1">

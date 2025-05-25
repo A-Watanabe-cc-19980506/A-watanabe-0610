@@ -5,6 +5,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   header('Location: work.php');
   exit;
 }
+
+if (!isset($_POST['token'], $_SESSION['token']) || $_POST['token'] !== $_SESSION['token']) {
+  exit('不正なリクエストです(CSRFトークンが一致しません)');
+}
+
+unset($_SESSION['token']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">

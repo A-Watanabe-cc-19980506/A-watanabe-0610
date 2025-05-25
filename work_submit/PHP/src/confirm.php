@@ -6,6 +6,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   exit;
 }
 
+if (!isset($_POST['token'], $_SESSION['token']) || $_POST['token'] !== $_SESSION['token']) {
+  exit('不正なリクエストです(CSRFトークンが一致しません)');
+}
 $errors = [];
 $old = [];
 
@@ -86,6 +89,7 @@ if (!empty($errors)) {
       <p class="confirm_text_2">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
       <div class="button_wrap">
         <form action="finish.php" method="post">
+          <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token'], ENT_QUOTES) ?>">
           <input type="hidden" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES) ?>">
           <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES) ?>">
           <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES) ?>">
