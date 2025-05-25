@@ -1,4 +1,4 @@
-div {
+.gray {
     background-color: rgb(211, 211, 214);
 }
 
@@ -42,7 +42,6 @@ ul {
     height: 500px;
     background: rgb(135, 135, 136);
     margin: 0 auto;
-    font-size: 0;
     position: relative;
 }
 
@@ -128,4 +127,10 @@ ul {
     position: absolute;
     top: 200px;
     left: 350px;
+    
+}
+
+.position {
+    color: white;
+    text-shadow: 2px 2px black;
 }
