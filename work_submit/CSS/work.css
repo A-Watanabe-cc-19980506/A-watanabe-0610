@@ -55,12 +55,12 @@ ul {
 
 .round2 {
     position: absolute;
-    width: 76px;
-    height: 76px;
+    width: 71px;
+    height: 71px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
-    left: 116px;
-    top: 17px;
+    left: 114px;
+    top: 14px;
 }
 
 .round3 {
@@ -75,11 +75,11 @@ ul {
 
 .round4 {
     position: absolute;
-    width: 76px;
-    height: 76px;
+    width: 71px;
+    height: 71px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
-    right: 17px;
+    right: 14px;
     top: 115px;
 }
 
@@ -105,22 +105,22 @@ ul {
 
 .round7 {
     position: absolute;
-    width: 76px;
-    height: 76px;
+    width: 71px;
+    height: 71px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
-    left: 17px;
+    left: 15px;
     bottom: 115px;
 }
 
 .round8 {
     position: absolute;
-    width: 76px;
-    height: 76px;
+    width: 71px;
+    height: 71px;
     background: rgb(234, 234, 234);
     transform: rotate(45deg);
     right: 116px;
-    bottom: 17px;
+    bottom: 15px;
 }
 
 .position {
