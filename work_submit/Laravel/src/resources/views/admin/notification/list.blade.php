@@ -18,7 +18,7 @@
         <tr>
           <td><?php echo $Notification_info['id_data'][$i]; ?></td>
           <td><?php 
-          if(mb_strlen($Notification_info['title_data'][$i],'SJIS') > 7){
+          if(mb_strlen($Notification_info['title_data'][$i],'UTF-8') > 7){
             $title = mb_substr($Notification_info['title_data'][$i],0,7);
             echo $title.'…' ;
           }else{

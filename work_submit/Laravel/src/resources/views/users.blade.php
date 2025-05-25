@@ -64,7 +64,7 @@
                                 <div class="product_bottom">
                                     <span class="product_name">
                                         <?php 
-                                            if(mb_strlen($Product_info['name_data'][$i],'SJIS') > 7){
+                                            if(mb_strlen($Product_info['name_data'][$i],'UTF-8') > 7){
                                                 $title = mb_substr($Product_info['name_data'][$i],0,7);
                                                 echo $title.'…' ;
                                             }else{
@@ -101,7 +101,7 @@
                                             <div class="product_bottom">
                                                 <span class="product_name">
                                                 <?php 
-                                                    if(mb_strlen($Product_info['name_data'][$i],'SJIS') > 7){
+                                                    if(mb_strlen($Product_info['name_data'][$i],'UTF-8') > 7){
                                                         $title = mb_substr($Product_info['name_data'][$i],0,7);
                                                         echo $title.'…' ;
                                                     }else{

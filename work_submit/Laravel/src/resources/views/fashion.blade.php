@@ -57,7 +57,7 @@
                                 <div class="img_space"></div>
                                     <span>
                                         <?php 
-                                            if(mb_strlen($Product_info['name_data'][$i]['name'],'SJIS') > 7){
+                                            if(mb_strlen($Product_info['name_data'][$i]['name'],'UTF-8') > 7){
                                                 $title = mb_substr($Product_info['name_data'][$i]['name'],0,7);
                                                 echo $title.'…' ;
                                             }else{
