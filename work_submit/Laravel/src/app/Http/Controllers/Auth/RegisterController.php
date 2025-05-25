@@ -10,7 +10,7 @@ class RegisterController extends Controller
 {
     public function showRegistrationForm()
     {
-        return view('auth.register');
+        return view('Auth.register');
     }
 
     public function register(Request $request)
@@ -48,7 +48,7 @@ class RegisterController extends Controller
             'password.max'             => 'パスワードは7~50文字で入力してください。',
         ]);
          $request->session()->put('register_data', $validated);
-        return view('auth.register_confirm', ['data' => $validated]);
+        return view('Auth.register_confirm', ['data' => $validated]);
     }
 
     public function complete(Request $request)
@@ -80,7 +80,7 @@ class RegisterController extends Controller
 
     $request->session()->forget('register_data');
 
-    return view('auth.register_complete');
+    return view('Auth.register_complete');
     }
     public function back(Request $request)
     {

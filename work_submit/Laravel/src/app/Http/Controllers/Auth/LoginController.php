@@ -11,7 +11,7 @@ class LoginController extends Controller
     // ログイン画面
     public function showLoginForm()
     {
-        return view('auth.login'); 
+        return view('Auth.login'); 
     }
 
    public function login(Request $request)
