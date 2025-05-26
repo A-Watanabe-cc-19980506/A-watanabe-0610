@@ -48,7 +48,7 @@ ul {
 .round {
     width: 100px;
     height: 100px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     border-radius: 50px;
 
 }
@@ -57,7 +57,7 @@ ul {
     position: absolute;
     width: 71px;
     height: 71px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     transform: rotate(45deg);
     left: 114px;
     top: 14px;
@@ -67,7 +67,7 @@ ul {
     position: absolute;
     width: 100px;
     height: 100px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     border-radius: 50px;
     right: 0px;
     top: 0px;
@@ -77,7 +77,7 @@ ul {
     position: absolute;
     width: 71px;
     height: 71px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     transform: rotate(45deg);
     right: 14px;
     top: 115px;
@@ -87,7 +87,7 @@ ul {
     position: absolute;
     width: 100px;
     height: 100px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     border-radius: 50px;
     left: 0px;
     bottom: 0px;
@@ -97,7 +97,7 @@ ul {
     position: absolute;
     width: 100px;
     height: 100px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     border-radius: 50px;
     right: 0px;
     bottom: 0px;
@@ -107,7 +107,7 @@ ul {
     position: absolute;
     width: 71px;
     height: 71px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     transform: rotate(45deg);
     left: 15px;
     bottom: 115px;
@@ -117,7 +117,7 @@ ul {
     position: absolute;
     width: 71px;
     height: 71px;
-    background: rgb(234, 234, 234);
+    background: lightgray;
     transform: rotate(45deg);
     right: 116px;
     bottom: 15px;
