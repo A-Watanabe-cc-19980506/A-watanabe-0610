@@ -25,6 +25,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/index', 'admin\AdminController@index')->name('index');
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  Route::post('/product/add_table','admin\ProductController@add_table')->name('product.add_table');
+  // 商品一覧画面
+  Route::get('/product', 'admin\ProductController@list')->name('product.list');
 });
 
 // ログイン画面
