@@ -30,7 +30,14 @@ ul {
     margin-block-end: 1em;
     padding-inline-start: 40px;
     unicode-bidi: isolate;
+
+
+    li {
+    display: list-item;
+    text-align: -webkit-match-parent;
+    unicode-bidi: isolate;
 }
+
 
 .li_a:hover{
   color: red; 
