@@ -2,7 +2,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use App\Http\Requests\RegistProductRequest;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
 class LoginController extends Controller
@@ -12,19 +12,10 @@ class LoginController extends Controller
         return view("login");
     }
 
-    public function login(Request $request)
+    public function login(RegistProductRequest $request)
     {
-        $credentials = $request->validate(
-            [
-                'email' => ['required', 'email'],
-                'password' => ['required']
-            ],
-            [
-                'email.required' => 'メールアドレスは必ず入力してください。',
-                'password.required' => 'パスワードは必ず入力してください。',
-            ]
-        );
-        if (Auth::attempt($credentials)) {
+        $validated = $request->validated();
+        if (Auth::attempt($validated)) {
             $request->session()->regenerate();
             $value = DB::table('users')->where('email', $request->email)->value('role');
             if ($value == 1) {
@@ -38,9 +29,12 @@ class LoginController extends Controller
         ])->withInput();
     }
 
-    public function logout()
+    public function logout(RegistProductRequest $request)
     {
-
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/top');
     }
 
 }

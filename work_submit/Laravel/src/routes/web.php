@@ -31,21 +31,16 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
 Route::get('/login', [LoginController::class, 'showLoginForm']);
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 // ログアウト
-Route::get('/logout', function () {
-  Auth::logout();
-  request()->session()->invalidate();
-  request()->session()->regenerateToken();
-  return redirect('/top');
-});
+Route::get('/logout', [LoginController::class, 'logout']);
 // 会員登録画面
 Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
 // 確認画面
-Route::match(['get', 'post'], '/confirm', [ConfirmController::class, 'showConfirmForm']);
-Route::post('/confirm/decision', [ConfirmController::class, 'decision']);
+Route::match(['get', 'post'], '/confirm', [ConfirmController::class, 'showConfirmForm'])->name('confirm');
+Route::post('/confirm/decision', [ConfirmController::class, 'decision'])->name('confirm.decision');
 // 完了画面
 Route::get('/complete', [CompleteController::class, 'showCompleteForm'])->name('complete');
 // TOP画面
-Route::get('/top', [TopController::class, 'showTopForm']);
+Route::get('/top', [TopController::class, 'showTopForm'])->name('top');
 
 
 
