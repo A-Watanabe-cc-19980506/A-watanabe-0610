@@ -36,3 +36,4 @@ FROM scores
 JOIN students ON scores.student_id = students.id
 JOIN subjects ON scores.subject_id = subjects.id
 GROUP BY student_id,students.name;
+
