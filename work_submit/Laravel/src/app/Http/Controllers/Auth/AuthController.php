@@ -25,11 +25,26 @@ class AuthController extends Controller
 
     public function __construct()
     {
-        $this->middleware('guest')->except('logout');
+        $this->middleware('auth')->only('logout');
+        //$this->middleware('guest')->except('logout');
     }
 
     public function showLoginForm()
     {
+        if (Auth::check()) {
+            return view('auth.logout');
+        }
+
         return view('auth.login');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout(); 
+
+        $request->session()->invalidate(); 
+        $request->session()->regenerateToken(); 
+
+        return redirect('/'); 
     }
 }

@@ -82,6 +82,23 @@ class ProductController extends Controller
 
     return redirect()->route('admin.product.list')->with('success', '商品を削除しました。');
   }
+
+  public function update(Request $request, $id)
+  {
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'price' => 'required|integer|digits_between:1,9',
+    ],[], $this->attributes());
+
+    $product = Product::findOrFail($id);
+
+    $product->name = $request->name;
+    $product->price = $request->price;
+
+    $product->save();
+
+    return redirect()->route('admin.product.list')->with('success', '商品情報を更新しました。');
+  }
 }
 
 

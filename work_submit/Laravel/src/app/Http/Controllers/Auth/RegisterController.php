@@ -27,24 +27,32 @@ class RegisterController extends Controller
     {
         $validated = $request->validated();
 
+        $request->session()->put('register_data', $validated);
+
         return view('auth.confirm' , ['data' => $validated]);
     }
 
     //DB登録＋完了画面表示
-    public function complete(RegisterRequest $request)
+    public function complete(Request $request)
     {
-        $validated = $request->validated();
+        $data = $request->session()->get('register_data');
+
+        if (!$data) {
+            return redirect()->route('register.form')->withErrors('セッションが切れています。最初からやり直してください。');
+        }
 
         // ユーザーを保存
         User::create([
-            'last_name_kana'    => $validated['last_name_kana'],
-            'first_name_kana'   => $validated['first_name_kana'],
-            'last_name_kanji'   => $validated['last_name_kanji'],
-            'first_name_kanji'  => $validated['first_name_kanji'],
-            'email'             => $validated['email'],
-            'password'          => Hash::make($validated['password']),
+            'last_name_kana'    => $data['last_name_kana'],
+            'first_name_kana'   => $data['first_name_kana'],
+            'last_name_kanji'   => $data['last_name_kanji'],
+            'first_name_kanji'  => $data['first_name_kanji'],
+            'email'             => $data['email'],
+            'password'          => Hash::make($data['password']),
             'role'              => User::ROLE_USER,
         ]);
+
+        $request->session()->forget('register_data');
 
         return view('auth.complete');
     }
