@@ -17,15 +17,14 @@
                 <th>詳細</th>
                 <th>削除</th>
             </tr>
-            <tr>
-                <td>2</td>
-                <td>dsds</td>
-                <td>ファッション</td>
-                <td>321</td>
-                <td><a href="https://work.code-strategy.app/work/laravel/admin/product/detail/2">詳細</a></td>
-                <td><a href="https://work.code-strategy.app/work/laravel/admin/product/delete/2"
-                        onclick="return confirm('削除しますか?')">削除</a></td>
-            </tr>
+            @foreach ($products as $product)
+                <tr>
+                    <td>{{ $product->id }}</td>
+                    <td>{{ $product->name }}</td>
+                    <td>{{ $product->category_id }}</td>
+                    <td>{{ $product->price }}</td>
+                </tr>
+            @endforeach
             <tr>
                 <td>3</td>
                 <td>テスト</td>

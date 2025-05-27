@@ -6,7 +6,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ConfirmController;
 use App\Http\Controllers\CompleteController;
 use App\Http\Controllers\TopController;
-
+use App\Http\Controllers\admin\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,7 +27,11 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
   Route::post('/product/add_table','admin\ProductController@add_table')->name('product.add_table');
   // 商品一覧画面
-  Route::get('/product', 'admin\ProductController@list')->name('product.list');
+  Route::get('/product', [ProductController::class, 'list'])->name('product.list');
+  // お知らせ登録
+  Route::get('/notice/add','admin\noticeController@add')->name('notice.add');
+  // お知らせ一覧
+  Route::get('/notice','admin\noticeController@list')->name('notice.list');
 });
 
 // ログイン画面
