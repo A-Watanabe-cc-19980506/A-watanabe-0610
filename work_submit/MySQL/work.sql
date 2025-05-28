@@ -1,6 +1,7 @@
 SELECT COUNT(*) AS amount FROM students;
 
-SELECT DISTINCT name AS name_list FROM students;
+SELECT COUNT(DISTINCT name)AS name_list
+FROM students;
 
 SELECT grade, COUNT(*) AS amount
 FROM students
@@ -22,8 +23,8 @@ SELECT
  scores.student_id,
  students.name,
  SUM(scores.score) AS sum_all
-FROM scores
-JOIN students ON scores.student_id = students.id
+FROM students
+JOIN scores ON scores.student_id = students.id
 GROUP BY student_id,students.name;
 
 SELECT
@@ -32,8 +33,8 @@ SELECT
  SUM(CASE WHEN subjects.category = 1 THEN scores.score ELSE 0 END) AS bun,
  SUM(CASE WHEN subjects.category = 2 THEN scores.score ELSE 0 END) AS ri,
  SUM(scores.score) AS sum_all
-FROM scores
-JOIN students ON scores.student_id = students.id
+FROM students
+JOIN scores ON scores.student_id = students.id
 JOIN subjects ON scores.subject_id = subjects.id
 GROUP BY student_id,students.name;
 
