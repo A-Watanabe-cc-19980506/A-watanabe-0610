@@ -20,7 +20,7 @@ CREATE DATABASE IF NOT EXISTS `database` /*!40100 DEFAULT CHARACTER SET utf8mb4 
 USE `database`;
 
 --  テーブル database.scores の構造をダンプしています
-CREATE TABLE IF NOT EXISTS `scores` (
+CREATE TABLE IF NOT EXISTS `contact_info` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `student_id` int unsigned NOT NULL,
   `subject_id` int unsigned NOT NULL,

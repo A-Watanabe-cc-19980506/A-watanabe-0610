@@ -436,6 +436,29 @@ display: none;
   border: solid 1px silver;
 }
 
+.see_box{
+  width: 100%;
+  height: 50px;
+  text-align: center;
+}
+
+.see_box_in{
+  width: 500px;
+  margin: 20px auto;
+}
+
+.message_see{
+  display: inline;
+}
+
+.see_flg{
+  text-align: center;
+}
+
+.see_1{
+  color: red;
+}
+
 .button{
   text-align: center;
   margin: 30px auto;
@@ -471,6 +494,11 @@ display: none;
   padding-bottom: 35px;
   text-align: center;
   font-family: serif;
+}
+
+/* question_list.php */
+.main_page{
+  font-family: sans-serif;
 }
 
 .top{

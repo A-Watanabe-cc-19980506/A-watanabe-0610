@@ -30,6 +30,8 @@ $_SESSION['old'] = [];
           <li class="top_3">
             <a href=#form_id class="link_3">お問い合わせ</a>
           </li>
+          <li class="top_3">
+            <a href=question_list.php class="link_3">お問い合わせ一覧</a>
         </ul>
       </div>
     </nav>
@@ -259,16 +261,35 @@ $_SESSION['old'] = [];
               </div>
             </div>
             <div class="form_little_box">
-              <div class="form_left_title left_bottom">
+              <div class="form_left_title">
                 <strong class="left_box_name">お問い合わせ内容</strong>
               </div>
-              <div class="right_box right_bottom">
-                <textarea class="form_in" type="text" name="message" required maxlength="1000"></textarea>
-                <?php if (!empty($errors['message'])): ?>
-                  <div class="warning"><?= htmlspecialchars($errors['message'], ENT_QUOTES, 'UTF-8') ?>
+              <div class="right_box">
+                <textarea class="form_in" type="text" name="question" required maxlength="1000"></textarea>
+                <?php if (!empty($errors['question'])): ?>
+                  <div class="warning"><?= htmlspecialchars($errors['question'], ENT_QUOTES, 'UTF-8') ?>
                   </div>
                 <?php endif; ?>
               </div>
+            </div>
+            <div class="form_little_box">
+              <div class="form_left_title left_bottom">
+                <strong class="left_box_name">ご要望</strong>
+              </div>
+              <div class="right_box right_bottom">
+                <textarea class="form_in" type="text" name="reques" required maxlength="1000"></textarea>
+                <?php if (!empty($errors['reques'])): ?>
+                  <div class="warning"><?= htmlspecialchars($errors['reques'], ENT_QUOTES, 'UTF-8') ?>
+                  </div>
+                <?php endif; ?>
+              </div>
+            </div>
+          </div>
+          <div class="see_box">
+            <div class="see_box_in">
+              <input type="hidden" name="see_flg" value="0">
+              <input type="checkbox" name="see_flg" value="1">
+              <p class="message_see">問い合わせ内容を公開する</p>
             </div>
           </div>
           <p class="last_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>

@@ -11,7 +11,9 @@ $_SESSION['form_completed'] = true;
 $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
 $age = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
 $gender = htmlspecialchars($_POST['gender'], ENT_QUOTES, 'UTF-8');
-$message = htmlspecialchars($_POST['message'], ENT_QUOTES, 'UTF-8');
+$question = htmlspecialchars($_POST['question'], ENT_QUOTES, 'UTF-8');
+$message = htmlspecialchars($_POST['reques'], ENT_QUOTES, 'UTF-8');
+$see_flg = htmlspecialchars($_POST['see_flg'], ENT_QUOTES, 'UTF-8');
 // バリデーションチェック
 $_SESSION['errors'] = [];
 $old = $_SESSION['old'] ?? [];
@@ -40,10 +42,17 @@ if(empty($_POST['gender'])) {
 }
 
 // お問い合わせ内容のバリデーションチェック
-if(empty($_POST['message'])) {
-  $_SESSION['errors']['message'] = 'この項目は必須です。';
-}elseif (mb_strlen($_POST['message']) > 1000) {
-  $_SESSION['errors']['message'] = '1000文字以内で入力してください。';
+if(empty($_POST['question'])) {
+  $_SESSION['errors']['question'] = 'この項目は必須です。';
+}elseif (mb_strlen($_POST['question']) > 1000) {
+  $_SESSION['errors']['question'] = '1000文字以内で入力してください。';
+}
+
+// ご要望のバリデーションチェック
+if(empty($_POST['reques'])) {
+  $_SESSION['errors']['reques'] = 'この項目は必須です。';
+}elseif (mb_strlen($_POST['reques']) > 1000) {
+  $_SESSION['errors']['reques'] = '1000文字以内で入力してください。';
 }
 
 // エラーがあったら戻るよ
@@ -136,16 +145,33 @@ if (!empty($_SESSION['errors'])) {
             </div>
           </div>
           <div class="form_little_box">
+            <div class="form_left_title">
+              <strong class="left_box_name">お問い合わせ内容</strong>
+            </div>
+            <div class="right_box">
+              <input type="hidden" name="question" value="<?php echo htmlspecialchars($question); ?>">
+              <p class="long_text"><?php echo $question; ?>
+              </p>
+            </div>
+          </div>
+          <div class="form_little_box">
             <div class="form_left_title left_bottom">
               <strong class="left_box_name">お問い合わせ内容</strong>
             </div>
             <div class="right_box right_bottom">
-              <input type="hidden" name="message" value="<?php echo htmlspecialchars($message); ?>">
-              <p class="long_text"><?php echo $message; ?>
+              <input type="hidden" name="reques" value="<?php echo htmlspecialchars($reques); ?>">
+              <p class="long_text"><?php echo $reques; ?>
               </p>
             </div>
           </div>
         </div>
+        <p class="see_flg">
+          <?php 
+          if ($see_flg == 0) {
+            echo '<span class="see_0">お問い合わせを公開しない</span>'; 
+            }elseif ($see_flg == 1) {
+            echo '<span class="see_1">お問い合わせを公開する</span>';
+            } ?></p>
         <p class="confirm_last_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button">
           <input class="form_button" type="submit" value="送信">

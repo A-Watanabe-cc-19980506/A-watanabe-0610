@@ -1,6 +1,6 @@
 SELECT COUNT(*) AS amount FROM students;
 
-SELECT COUNT(DISTINCT name)AS name_list
+SELECT COUNT(DISTINCT name) AS name_list
 FROM students;
 
 SELECT grade, COUNT(*) AS amount
