@@ -1,31 +1,21 @@
 <?php
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $_SESSION['form_data'] = [
-        'name' => $_POST['name'] ?? '',
-        'age' => $_POST['age'] ?? '',
-        'gender' => $_POST['gender'] ?? '',
-        'message' => $_POST['message'] ?? '',
-    ];
-} elseif (!isset($_SESSION['form_data'])) {
-    header('Location: error.php');
-    exit;
-}
+$name = validateData("name");
+$age = validateData("age");
+$gender = validateData("gender");
+$message = validateData("message");
 
-function h($str){
-    return htmlspecialchars($str,ENT_QUOTES,'UTF-8');
-}
-$name = $_SESSION['form_data']['name'] ?? '';
-$age = $_SESSION['form_data']['age'] ?? '';
-$gender = $_SESSION['form_data']['gender'] ?? '';
-$message = $_SESSION['form_data']['message'] ?? '';
-
-$gender_label = '';
-if ($gender === 'male'){
-    $gender_label = '男性';
-}elseif($gender === 'female'){
-    $gender_label = '女性';
+function validateData($key){
+    if(is_null($_POST[$key]) || empty($_POST["$key"]) || !is_string($_POST["$key"])){
+        $_SESSION["$key"] = $_POST["$key"];
+        $_SESSION["error_".$key] = 1;
+        return "";
+    }else{
+        $_SESSION["$key"] = $_POST["$key"];
+        $_SESSION["error_".$key] = 0;
+        return $_POST["$key"];
+    }
 }
 ?>
 
@@ -38,43 +28,39 @@ if ($gender === 'male'){
     </head>
     <body>
     <div class="contact">
-        <form action="submit.php" method="post">
+        <form action="complete.php" method="post">
             <table class="form">
                 <tr>
                     <th class="form_left">お名前</th>
                     <td>
-                        <p class="form_text"><?=h($name)?></p>
+                        <p class="form_text"><?php echo $name; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th class="form_left">ご年齢</th>
                     <td>
-                        <p class="form_text"><?=h($age)?></p>
+                        <p class="form_text"><?php echo $age; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th class="form_left">性別</th>
                     <td>
-                        <p class="form_text"><?=h($gender_label)?></p>
+                        <p class="form_text"><?php echo $_POST['gender'] === '0' ? '男性' : '女性'; ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th class="form_left">お問い合わせ内容</th>
                     <td>
-                        <p class="form_text"><?=nl2br(h($message))?></p>
+                        <p class="form_text"><?php echo $message; ?></p>
                     </td>
                 </tr>
             </table>
-            <input type="hidden" name="name" value="<?= h($name) ?>">
-            <input type="hidden" name="age" value="<?= h($age) ?>">
-            <input type="hidden" name="gender" value="<?= h($gender_label) ?>">
-            <input type="hidden" name="message" value="<?= h($message) ?>">
-           
             <div class="check">上記の内容でお間違いなければ、送信ボタンを押してください。</div>
             <div class="btn_box">
                 <button type="submit" class="btn4">送信</button>
                 <button type="button" class="btn4" onclick="history.back();">戻る</button>
             </div>
         </form>
+    </div>
     </body>
 </html>

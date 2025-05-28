@@ -1,9 +1,35 @@
+<?php
+session_start();
+
+$name = "";
+$age = "";
+$gender = "";
+$message = "";
+$errorName = "";
+$errorAge ="";
+$errorGender = "";
+$errorMessage = "";
+
+if(isset($_SESSION['name']) && isset($_SESSION['age']) && isset($_SESSION['gender']) && isset($_SESSION['message'])){
+    $name = !is_null($_SESSION['name']) ? $_SESSION['name'] : "";
+    $age = !is_null($_SESSION['age']) ? $_SESSION['age'] : "";
+    $gender = !is_null($_SESSION['gender']) ? $_SESSION['gender'] : "";
+    $message = !is_null($_SESSION['message']) ? $_SESSION['message'] : "";
+}
+if(isset($_SESSION['error_name']) && isset($_SESSION['error_age']) && isset($_SESSION['error_gender']) && isset($_SESSION['error_message'])){
+    $errorName = $_SESSION['error_name'] ? 1:0;
+    $errorAge = $_SESSION['error_age'] ? 1:0;
+    $errorGender = $_SESSION['error_gender'] ? 1:0;
+    $errorMessage = $_SESSION['error_message'] ? 1:0;
+}
+
+?>
 <html lang="ja">
     <head>
         <title>株式会社LWF</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="work1.css">
+        <link rel="stylesheet" href="work.css">
     </head>
     <body>
         <nav class="ber">
@@ -153,7 +179,7 @@
                         <tr>
                             <th class="form_left">お名前</th>
                             <td>
-                                <input type="text" name="name" class="form_input" required>
+                                <input type="text" name="name" class="form_input" maxlength="30" required>
                             </td>
                         </tr>
                         <tr>
@@ -172,14 +198,14 @@
                         <tr>
                             <th class="form_left">性別</th>
                             <td>
-                                <label class="form_gender"><input type="radio" name="gender" value="male" required>男性</label><br>
-                                <label class="form_gender"><input type="radio" name="gender" value="female" required>女性</label>
+                                <label class="form_gender"><input type="radio" name="gender" value="0" required>男性</label><br>
+                                <label class="form_gender"><input type="radio" name="gender" value="1" required>女性</label>
                             </td>
                         </tr>
                         <tr>
                             <th class="form_left">お問い合わせ内容</th>
                             <td>
-                                <textarea name="message" rows="2" class="form_box" required></textarea>
+                                <textarea name="message" rows="2" class="form_box" maxlength="1000" ></textarea>
                             </td>
                         </tr>
                     </table>
