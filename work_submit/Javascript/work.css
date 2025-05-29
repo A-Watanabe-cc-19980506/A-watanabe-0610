@@ -1,0 +1,45 @@
+#nav1 {
+    position: fixed;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: space-between;
+    background-color: aliceblue;
+}
+
+.div1 {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.campany{
+    font-size: 1.5vw;
+    font-weight: bold;
+    font-family: serif;
+}
+
+.link1 {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.link2{
+ padding: 0 15px;   
+}
+
+.fruit{
+    text-decoration: none;
+    color: black;
+    font-family: serif;
+    font-size: 1.1vw;
+}
+
+
+.div2 {
+    margin: 10px 20px 0 0;
+}
