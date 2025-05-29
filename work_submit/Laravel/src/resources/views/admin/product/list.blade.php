@@ -29,10 +29,11 @@
           <td><?php echo $Product_info['price_data'][$i]; ?></td>
           <td><?php echo $Product_info['category_name'][$i]['category']; ?></td>
           <td><a href="{{ route('admin.product.detail',"id=$i")}}">詳細</a></td>
-          <td><a href="#" onclick="return confirm('削除しますか?')">削除</a></td>
+          <td><a href="" onclick="return postForm(<?php echo $i?>)">削除</a></td>
         </tr>
       <?php endfor;?>
     </table>
     <a href="{{ route('admin.back')}}">戻る</a>
   </body>
+  <script src="{{ asset('/js/delete_product.js') }}"></script>
 </html>

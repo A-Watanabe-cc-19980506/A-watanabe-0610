@@ -1,15 +1,12 @@
-var delete_button = document.getElementById();
-
-var form = document.createElement('form');
-var request = document.createElement('input');
-
 function postForm(value) {
+    
+    confirm ('削除しますか?')
 
     var form = document.createElement('form');
     var request = document.createElement('input');
 
     form.method = 'POST';
-    form.action = '/product/delete';
+    form.action = 'http://localhost:8081/product/delete';
 
     request.type = 'hidden'; //入力フォームが表示されないように
     request.name = 'text';
@@ -19,5 +16,5 @@ function postForm(value) {
     document.body.appendChild(form);
 
     form.submit();
-
+    //alert('送信したで');
 }

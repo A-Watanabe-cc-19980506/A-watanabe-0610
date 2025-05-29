@@ -35,7 +35,6 @@ class AdminController extends Controller
     $Product_info['price_data'] = $price_data;
     $Product_info['image_data'] = $image_data;
 
-
     //各ユーザーのお気に入り情報を取得
     $favorite = [];
     if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
