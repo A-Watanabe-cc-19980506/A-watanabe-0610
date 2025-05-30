@@ -36,7 +36,6 @@ if($message ===''){
 }
 if(!empty($errors)){
     $_SESSION['errors'] = $errors;
-    unset($_SESSION['form_data']);
     header('Location: index.php#contact');
     exit();
 }

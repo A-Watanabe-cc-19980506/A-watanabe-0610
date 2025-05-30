@@ -1,7 +1,6 @@
 <?php
 session_start();
 $errors = $_SESSION['errors'] ?? [];
-$form_data = $_SESSION['form_data']?? [];
 
 $name = '';
 $age = '';
