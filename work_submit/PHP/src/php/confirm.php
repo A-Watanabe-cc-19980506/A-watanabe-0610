@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if($_SERVER['REQUEST_METHOD']!=='POST'){
+    header('Location:index.php');
+    exit();
+}
+
 $errors = $_SESSION['errors']??[];
 
 $name = trim($_POST['name']?? '');
@@ -10,15 +15,24 @@ $message = trim($_POST['message']?? '');
 
 if($name ===''){
     $errors['name'] = 'この項目は必須です。';
+}elseif(mb_strlen($name)>30){
+    $errors['name'] = '30文字以内で入力してください。';
 }
+$valid_ages = ['20歳未満','20〜29歳','30〜39歳','40〜49歳','50〜59歳','60〜69歳','70歳以上'];
 if($age ===''){
     $errors['age'] = 'この項目は必須です。';
+}elseif(!in_array($age,$valid_ages,true)){
+    $errors['age'] = '値が不正です';
 }
 if($gender ===''){
     $errors['gender'] = 'この項目は必須です。';
+}elseif(!in_array($gender,['0','1'],true)){
+    $errors['gender'] = '値が不正です';
 }
 if($message ===''){
     $errors['message'] = 'この項目は必須です。';
+}elseif(mb_strlen($message)>1000){
+    $errors['message'] = '1000文字以内で入力してください。';
 }
 if(!empty($errors)){
     $_SESSION['errors'] = $errors;
@@ -65,7 +79,7 @@ unset($_SESSION['errors']);
                 <tr>
                     <th class="form_left">お問い合わせ内容</th>
                     <td>
-                        <p class="form_text"><?php echo $message; ?></p>
+                        <div class="form_text"><?= nl2br(htmlspecialchars($message)) ?></div>
                     </td>
                 </tr>
             </table>

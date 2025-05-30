@@ -3,13 +3,10 @@ session_start();
 $errors = $_SESSION['errors'] ?? [];
 $form_data = $_SESSION['form_data']?? [];
 
-
-
 $name = '';
 $age = '';
 $gender = '';
 $message = '';
-// unset($_SESSION['errors']);
 
 ?>
 <html lang="ja">
