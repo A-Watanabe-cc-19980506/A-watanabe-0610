@@ -39,7 +39,7 @@ try {
         <div style='display: flex; width: 100%;border-bottom:1px solid silver'>
         <div class='width-10'>
             <div class='list-frame bg-green '>
-                <p class='font-serif text-bold ' style='text-align: center;'>年齢</p>
+                <p class='font-serif text-bold'>年齢</p>
             </div>
             <div class='list-frame text-center list-content'>
                 <p>" . $age_data[$value['age']] . "</p>
@@ -47,7 +47,7 @@ try {
         </div>
         <div class='width-10'>
             <div class='list-frame bg-green'>
-                <p class='font-serif text-bold ' style='text-align: center;'>性別</p>
+                <p class='font-serif text-bold'>性別</p>
             </div>
             <div class='list-frame text-center list-content'>
                 <p>" . $value['gender'] . "</p>
@@ -55,7 +55,7 @@ try {
         </div>
         <div class='width-80'>
             <div class='list-frame bg-green' style='width:2.4%;'>
-                <p class='font-serif text-bold ' style='text-align: center; '>質問
+                <p class='font-serif text-bold'>質問
                 </p>
             </div>
             <div class='list-frame list-content' style='border-right: 1px solid silver;width:100%;'>
