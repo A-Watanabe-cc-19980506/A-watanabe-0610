@@ -8,4 +8,3 @@ CREATE TABLE contact_info(
   display_flg boolean NOT NULL,
   request text,
   PRIMARY KEY(id));
-
