@@ -1,7 +1,7 @@
 <?php
 session_start();
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-    header("Location:error.php");
+    header("Location:index.php");
     exit;
 }
 ?>
@@ -14,6 +14,6 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     </head>
     <body>
         <h2 class="text" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
-        <a href="work.php" class="top">トップへ戻る</a>
+        <a href="index.php" class="top">トップへ戻る</a>
     </body>
 </html>

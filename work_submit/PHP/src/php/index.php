@@ -1,27 +1,15 @@
 <?php
 session_start();
+$errors = $_SESSION['errors'] ?? [];
+$form_data = $_SESSION['form_data']?? [];
 
-$name = "";
-$age = "";
-$gender = "";
-$message = "";
-$errorName = "";
-$errorAge ="";
-$errorGender = "";
-$errorMessage = "";
 
-if(isset($_SESSION['name']) && isset($_SESSION['age']) && isset($_SESSION['gender']) && isset($_SESSION['message'])){
-    $name = !is_null($_SESSION['name']) ? $_SESSION['name'] : "";
-    $age = !is_null($_SESSION['age']) ? $_SESSION['age'] : "";
-    $gender = !is_null($_SESSION['gender']) ? $_SESSION['gender'] : "";
-    $message = !is_null($_SESSION['message']) ? $_SESSION['message'] : "";
-}
-if(isset($_SESSION['error_name']) && isset($_SESSION['error_age']) && isset($_SESSION['error_gender']) && isset($_SESSION['error_message'])){
-    $errorName = $_SESSION['error_name'] ? 1:0;
-    $errorAge = $_SESSION['error_age'] ? 1:0;
-    $errorGender = $_SESSION['error_gender'] ? 1:0;
-    $errorMessage = $_SESSION['error_message'] ? 1:0;
-}
+
+$name = '';
+$age = '';
+$gender = '';
+$message = '';
+// unset($_SESSION['errors']);
 
 ?>
 <html lang="ja">
@@ -172,6 +160,7 @@ if(isset($_SESSION['error_name']) && isset($_SESSION['error_age']) && isset($_SE
                 <div class="btn btn3"></div>
                 </div>  
             </div>
+
             <div class="contact">
                 <h2 id="contact" class="text_bold">お問い合わせ</h2>
                 <form action="confirm.php" method="post">
@@ -179,7 +168,10 @@ if(isset($_SESSION['error_name']) && isset($_SESSION['error_age']) && isset($_SE
                         <tr>
                             <th class="form_left">お名前</th>
                             <td>
-                                <input type="text" name="name" class="form_input" maxlength="30" required>
+                                <input type="text" name="name" value="<?= htmlspecialchars($name)?>" class="form_input" maxlength="30" required>
+                                <?php if(!empty($errors['name'])):?>
+                                    <p class="error name_error"><?= $errors['name']?></p>
+                                <?php endif;?>
                             </td>
                         </tr>
                         <tr>
@@ -189,10 +181,15 @@ if(isset($_SESSION['error_name']) && isset($_SESSION['error_age']) && isset($_SE
                                     <?php
                                         $categories = ['20歳未満','20〜29歳','30〜39歳','40〜49歳','50〜59歳','60〜69歳','70歳以上'];
                                         foreach($categories as $category){
-                                            echo '<option value="'.htmlspecialchars($category).'">'.htmlspecialchars($category).'</option>';
+                                            $selected = ($age === $category) ? 'selected':'';
+                                            echo '<option value="'.htmlspecialchars($category).'"'.$selected.'>'.htmlspecialchars($category).'</option>';
                                         }
                                     ?>
                                 </select>
+                                <?php if(!empty($errors['age'])):?>
+                                    <p class="error age_error"><?= $errors['age']?></p>
+                                <?php endif;?>
+                            
                             </td>
                         </tr>
                         <tr>
@@ -200,12 +197,18 @@ if(isset($_SESSION['error_name']) && isset($_SESSION['error_age']) && isset($_SE
                             <td>
                                 <label class="form_gender"><input type="radio" name="gender" value="0" required>男性</label><br>
                                 <label class="form_gender"><input type="radio" name="gender" value="1" required>女性</label>
+                                <?php if(!empty($errors['gender'])):?>
+                                    <p class="error gender_error"><?= $errors['gender']?></p>
+                                <?php endif;?>
                             </td>
                         </tr>
                         <tr>
                             <th class="form_left">お問い合わせ内容</th>
                             <td>
-                                <textarea name="message" rows="2" class="form_box" maxlength="1000" ></textarea>
+                                <textarea name="message" rows="2" class="form_box message_input" maxlength="1000" required><?= htmlspecialchars($message)?></textarea>
+                                <?php if(!empty($errors['message'])):?>
+                                    <p class="error message_error"><?= $errors['message']?></p>
+                                <?php endif;?>
                             </td>
                         </tr>
                     </table>
@@ -221,5 +224,6 @@ if(isset($_SESSION['error_name']) && isset($_SESSION['error_age']) && isset($_SE
         </div>
 
         <script src="work.js"></script>
+        <?php unset($_SESSION['errors']); ?>
     </body>
 </html>

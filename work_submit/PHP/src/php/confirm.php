@@ -1,22 +1,36 @@
 <?php
 session_start();
 
-$name = validateData("name");
-$age = validateData("age");
-$gender = validateData("gender");
-$message = validateData("message");
+$errors = $_SESSION['errors']??[];
 
-function validateData($key){
-    if(is_null($_POST[$key]) || empty($_POST["$key"]) || !is_string($_POST["$key"])){
-        $_SESSION["$key"] = $_POST["$key"];
-        $_SESSION["error_".$key] = 1;
-        return "";
-    }else{
-        $_SESSION["$key"] = $_POST["$key"];
-        $_SESSION["error_".$key] = 0;
-        return $_POST["$key"];
-    }
+$name = trim($_POST['name']?? '');
+$age = trim($_POST['age']?? '');
+$gender = trim($_POST['gender']?? '');
+$message = trim($_POST['message']?? '');
+
+if($name ===''){
+    $errors['name'] = 'この項目は必須です。';
 }
+if($age ===''){
+    $errors['age'] = 'この項目は必須です。';
+}
+if($gender ===''){
+    $errors['gender'] = 'この項目は必須です。';
+}
+if($message ===''){
+    $errors['message'] = 'この項目は必須です。';
+}
+if(!empty($errors)){
+    $_SESSION['errors'] = $errors;
+    unset($_SESSION['form_data']);
+    header('Location: index.php#contact');
+    exit();
+}
+$_SESSION['name'] = $name;
+$_SESSION['age'] = $age;
+$_SESSION['gender'] = $gender;
+$_SESSION['message'] = $message;
+unset($_SESSION['errors']);
 ?>
 
 <html lang="ja">
