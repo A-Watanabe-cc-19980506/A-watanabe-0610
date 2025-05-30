@@ -60,6 +60,18 @@ if (!empty($_SESSION['errors'])) {
   header('Location: work.php#form_id');
   exit;
 }
+
+$servername = "localhost";
+$username = "user";
+$password = password;
+$dbname = "database";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+$sql = "INSERT INTO contact_info (age, gender,question) VALUES ('$_POST['age']', '$_POST['gennder']','$_POST['question']')";
+
+$conn->close();
+
 ?>
 
 <html>
