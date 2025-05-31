@@ -9,11 +9,13 @@
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     border-right: solid 1px gray;
+    text-align: center;
 }
 .table_td{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     border-right: solid 1px gray;
+    text-align: center;
 }
 .table_td_bottom{
     border-bottom: solid 1px gray;
