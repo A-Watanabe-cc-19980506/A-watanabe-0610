@@ -277,9 +277,9 @@ $_SESSION['old'] = [];
                 <strong class="left_box_name">ご要望</strong>
               </div>
               <div class="right_box right_bottom">
-                <textarea class="form_in" type="text" name="reques" required maxlength="1000"></textarea>
-                <?php if (!empty($errors['reques'])): ?>
-                  <div class="warning"><?= htmlspecialchars($errors['reques'], ENT_QUOTES, 'UTF-8') ?>
+                <textarea class="form_in" type="text" name="request" required maxlength="1000"></textarea>
+                <?php if (!empty($errors['request'])): ?>
+                  <div class="warning"><?= htmlspecialchars($errors['request'], ENT_QUOTES, 'UTF-8') ?>
                   </div>
                 <?php endif; ?>
               </div>
@@ -287,8 +287,8 @@ $_SESSION['old'] = [];
           </div>
           <div class="see_box">
             <div class="see_box_in">
-              <input type="hidden" name="see_flg" value="0">
-              <input type="checkbox" name="see_flg" value="1">
+              <input type="hidden" name="display_flg" value="0">
+              <input type="checkbox" name="display_flg" value="1">
               <p class="message_see">問い合わせ内容を公開する</p>
             </div>
           </div>
