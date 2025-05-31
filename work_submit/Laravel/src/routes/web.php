@@ -7,7 +7,7 @@ use App\Http\Controllers\ConfirmController;
 use App\Http\Controllers\CompleteController;
 use App\Http\Controllers\TopController;
 use App\Http\Controllers\admin\ProductController;
-
+use App\Http\Controllers\admin\NoticeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -25,13 +25,20 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/index', 'admin\AdminController@index')->name('index');
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
-  Route::post('/product/add_table','admin\ProductController@add_table')->name('product.add_table');
+  Route::post('/product/add_table', 'admin\ProductController@add_table')->name('product.add_table');
   // 商品一覧画面
   Route::get('/product', [ProductController::class, 'list'])->name('product.list');
+  Route::get('/product_detail/{productId}', [ProductController::class, 'detail'])->name('product.detail');
+  Route::get('/product_delete/{productId}', [ProductController::class, 'delete'])->name('product.delete');
+  Route::post('/product/update/{productId}', [ProductController::class, 'update'])->name('product.update');
   // お知らせ登録
-  Route::get('/notice/add','admin\noticeController@add')->name('notice.add');
+  Route::get('/notice/add', [NoticeController::class, 'add'])->name('notice_add');
+  Route::post('/notice/add_table', [NoticeController::class, 'add_table'])->name('notice_add_table');
   // お知らせ一覧
-  Route::get('/notice','admin\noticeController@list')->name('notice.list');
+  Route::get('/notice', [NoticeController::class, 'list'])->name('notice_list');
+  Route::get('/notice_detail/{productId}', [NoticeController::class, 'detail'])->name('notice_detail');
+  Route::get('/notice_delete/{productId}', [NoticeController::class, 'delete'])->name('notice_delete');
+  Route::post('/notice_update/{productId}', [NoticeController::class, 'update'])->name('notice_update');
 });
 
 // ログイン画面

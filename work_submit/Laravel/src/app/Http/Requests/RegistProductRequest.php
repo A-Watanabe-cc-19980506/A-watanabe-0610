@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Rules\CheckCategoryIdRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Routing\Route;
 use function PHPUnit\Framework\returnArgument;
 
 class RegistProductRequest extends FormRequest
@@ -41,6 +42,22 @@ class RegistProductRequest extends FormRequest
                 'password' => ['required']
             ];
         }
+        if ($this->routeIs('admin.product.add_table')||$this->routeIs('admin.product.update')) {
+            return [
+                'category_id' => ['required', 'exists:categories,id'],
+                'name' => ['required', 'string', 'max:255'],
+                'price' => ['required', 'min:0', 'max:999999999'],
+                'image_path' => ['required'],
+            ];
+        }
+        if ($this->routeIs('admin.notice_add_table') || $this->routeIs('admin.notice_update')) {
+            return [
+                'title' => ['required', 'max:255'],
+                'text' => ['required', 'string', 'max:255'],
+                'start_at' => ['required', 'date'],
+                'end_at' => ['required', 'date', 'after:start_at'],
+            ];
+        }
         return [];
 
     }
@@ -72,6 +89,31 @@ class RegistProductRequest extends FormRequest
                 'password.required' => 'パスワードは必ず入力してください。'
             ];
         }
+        if ($this->routeIs('admin.product.add_table') || $this->routeIs('admin.product.update')) {
+            return [
+                'category_id.required' => 'カテゴリIDは必ず入力してください。',
+                'category_id.exists' => '存在しないカテゴリです。',
+                'name.required' => '商品名は必ず入力してください。',
+                'name.max' => '商品名は255文字以内で入力してください。',
+                'price.required' => '価格は必ず入力してください。',
+                'price.max' => '価格は1桁から9桁の間で指定してください。',
+                'price.min' => '価格は1桁から9桁の間で指定してください。',
+                'image_path.required' => '商品画像は必ず入力してください。'
+            ];
+        }
+        if ($this->routeIs('admin.notice_add_table') || $this->routeIs('admin.notice_update')) {
+            return [
+                'title.required' => 'タイトルは必ず入力してください。',
+                'title.max' => 'タイトルは255文字以内で入力してください。',
+                'text.required' => 'お知らせ内容は必ず入力してください。',
+                'text.max' => 'お知らせ内容は255文字以内で入力してください。',
+                'start_at.required' => 'お知らせ開始日は必ず入力してください。',
+                'start_at.date' => 'お知らせ開始日は日付形式で入力してください。',
+                'end_at.required' => 'お知らせ終了日は必ず入力してください。',
+                'end_at.after' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
+                'end_at.date' => 'お知らせ終了日は日付形式で入力してください。'
+            ];
+        }
         return [];
     }
     protected function getRedirectUrl()
@@ -81,6 +123,18 @@ class RegistProductRequest extends FormRequest
         }
         if ($this->routeIs('login')) {
             return URL('login');
+        }
+        if ($this->routeIs('admin.product.add_table')) {
+            return Route('admin.product.add');
+        }
+        if ($this->routeIs('admin.notice_add_table')) {
+            return Route('admin.notice_add');
+        }
+        if($this->routeIs('admin.product.update')){
+            return URL(url()->previous());
+        }
+        if ($this->routeIs('admin.notice_update')) {
+            return URL(url()->previous());
         }
     }
 }

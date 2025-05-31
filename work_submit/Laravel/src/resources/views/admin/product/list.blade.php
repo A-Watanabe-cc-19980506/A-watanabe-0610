@@ -21,19 +21,13 @@
                 <tr>
                     <td>{{ $product->id }}</td>
                     <td>{{ $product->name }}</td>
-                    <td>{{ $product->category_id }}</td>
+                    <td>{{$product->getCategoryAttribute()}}</td>
                     <td>{{ $product->price }}</td>
+                    <td><a href="{{ Route('admin.product.detail', $product->id) }}">詳細</a></td>
+                    <td><a href="{{ Route('admin.product.delete', $product->id) }}"
+                            onclick="return confirm('削除しますか?')">削除</a></td>
                 </tr>
             @endforeach
-            <tr>
-                <td>3</td>
-                <td>テスト</td>
-                <td>ファッション</td>
-                <td>500</td>
-                <td><a href="https://work.code-strategy.app/work/laravel/admin/product/detail/3">詳細</a></td>
-                <td><a href="https://work.code-strategy.app/work/laravel/admin/product/delete/3"
-                        onclick="return confirm('削除しますか?')">削除</a></td>
-            </tr>
         </tbody>
     </table>
     <a href="{{ Route('admin.index') }}">戻る</a>
