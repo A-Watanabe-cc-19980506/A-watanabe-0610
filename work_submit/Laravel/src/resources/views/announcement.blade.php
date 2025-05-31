@@ -10,9 +10,9 @@
             <div>
                 <p><?php echo $Notification_info['created_at'][$i]; ?>&nbsp;&nbsp;<a href="{{route('announcement_detail',['id' => $i])}}">
                 <?php 
-                    if(mb_strlen($Notification_info[$i]['title']) > 50){
-                        $title = mb_substr($Notification_info[$i]['title'],0,50);
-                        echo $Notification_info[$i]['title'].'…' ;
+                    if(mb_strlen($Notification_info[$i]['title'],'UTF-8') > 25){
+                        $title = mb_substr($Notification_info[$i]['title'],0,25);
+                        echo $title.'…' ;
                     }else{
                         echo $Notification_info[$i]['title'];
                     }
