@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <link rel="stylesheet" href="work.css">
+    <meta charset="utf-8">
+    <meta name="description" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <title>HTMLをCSSで実装してみよう！</title>
+</head>
+<body>
+    <!--table-->
+    <div class="separate_section">
+        <h1>tableを装飾してみよう</h1>
+            <table id="main_table">
+                <tr class="table_tr">
+                    <th class="table_th">名前</th>
+                    <th class="table_th">年齢</th>
+                    <th class="table_th">出身</th>
+                </tr>
+                <tr class="table_tr">
+                    <td class="table_td">田中</td>
+                    <td class="table_td">20</td>
+                    <td class="table_td">東京</td>
+                </tr>
+                <tr class="table_tr">
+                    <td class="table_td table_td_bottom">山田</td>
+                    <td class="table_td table_td_bottom">30</td>
+                    <td class="table_td table_td_bottom">大阪</td>
+                </tr>
+            </table>
+    </div>
+    <br>
+<!--img-->
+<h2>imgを装飾してみよう</h2>
+<div class="image_section">
+    <p class="img_alt_warning">画像が表示されない場合の<span class="text_decorated_red">alt</span>も設定してください。</p>
+    <img class="main_img" src="img/code.jpg" alt="text">
+</div>
+<br>
+<!--ul-->
+<div class="separate_section">
+    <h2>ulを装飾してみよう</h2>
+    <p>li要素にカーソルを合わせると色が変わるように実装しましょう</p>
+    <ul class="element_list">
+        <li >
+            <span class="hover_red">HTML</span>
+        </li>
+         <li >
+            <span class="hover_red">CSS</span>
+        </li>
+        <li >
+            <span class="hover_red">Javascript</span>
+        </li>
+    </ul>
+    <br>
+</div>
+<!--要素の配置-->
+<h2>要素を配置してみよう</h2>
+<div class="top_div">
+        <div class="div_top_left_circle"></div>
+        <div class="div_top_left_diamond"></div>
+        <div class="div_top_right_circle"></div>
+        <div class="div_top_right_diamond"></div>
+        <div class="div_bottom_left_circle"></div>
+        <div class="div_bottom_left_diamond"></div>
+        <div class="div_bottom_right_circle"></div>
+        <div class="div_bottom_right_diamond"></div>
+
+    <div class="position_text_div">
+        <p class="position_text">各要素のpxは自由に指定してください。</p>
+        <p class="position_text">一番大きいdivの横幅と円の直径は10:1です。</p>
+    </div>
+</div>
+    <br>
+    <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+</body>
+</html>
