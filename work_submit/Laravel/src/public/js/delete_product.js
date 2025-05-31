@@ -6,7 +6,7 @@ function postForm(id) {
         var request = document.createElement('input');
 
         form.method = 'POST';
-        form.action = 'localhost:8081/product/delete';
+        form.action = 'http://localhost:8081/product/delete/0';
 
         request.type = 'hidden'; //入力フォームが表示されないように
         request.name = 'text';

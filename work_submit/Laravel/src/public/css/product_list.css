@@ -79,3 +79,14 @@ input[type="submit"]{
     border: none;
     background-color: transparent;
 }
+
+.delete {
+    color:#0000EE;
+    font-size:16px;
+    text-decoration: underline;
+    margin: 0;
+}
+
+.blank {
+    height: 1em;
+}
