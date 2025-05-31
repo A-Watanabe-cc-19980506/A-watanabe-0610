@@ -1,3 +1,14 @@
+const fav_icon = document.getElementById('fav_icon');
+
+function fav_change() {
+  //連続クリック防止の実装
+    fav_icon.disabled = true;
+  //ボタンを押した時の処理を記載する
+    fav_icon.classList.toggle("active");
+  //処理が完了したらボタンを活性状態に戻す
+    fav_icon.disabled = false;
+};
+
 $(document).ready(function() {
 	// お気に入り登録ボタンのdom取得
   let $fav_icon = $('#fav_icon');
@@ -15,19 +26,9 @@ $(document).ready(function() {
       headers: {
           'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
       }
-    });
-  });
+    })
+    .done((res) => { // resの部分にコントローラーから返ってきた値 $users が入る
+      fav_change
+      });
+    })
 });
-
-const fav_icon = document.getElementById('fav_icon');
-
-function fav_change() {
-  //連続クリック防止の実装
-    fav_icon.disabled = true;
-  //ボタンを押した時の処理を記載する
-    fav_icon.classList.toggle("active");
-  //処理が完了したらボタンを活性状態に戻す
-    fav_icon.disabled = false;
-};
-
-fav_icon.addEventListener("click",fav_change,false);
