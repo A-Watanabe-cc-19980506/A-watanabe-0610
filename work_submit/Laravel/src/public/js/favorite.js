@@ -25,7 +25,10 @@ $(document).ready(function() {
       }
     })
     .done(()=>{
-        fav_icon.inert = false;
+        setTimeout(() => {
+          fav_icon.inert = false;
+        }, 700); // 0.7秒後にボタンを再度有効化
+        
     })
   });
 });
