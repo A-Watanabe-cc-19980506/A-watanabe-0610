@@ -20,20 +20,17 @@ class AdminController extends Controller
 
   public function users(){
     //商品情報
-    $id_data = Product::all()->pluck('id')->toArray();
-    $name_data = Product::all()->pluck('name')->toArray();
-    $price_data = Product::all()->pluck('price')->toArray();
+    $products = Product::select('id', 'name', 'price', 'image_path')->get();
+    $Product_info = [
+      'id_data' => $products->pluck('id')->toArray(),
+      'name_data' => $products->pluck('name')->toArray(), 
+      'price_data' => $products->pluck('price')->toArray(),
+      'image_data' => $products->pluck('image_path')->toArray()
+    ];
     //税金の計算
-    for( $i = 0 ;$i < count($id_data) ;$i++){
-      $price_data[$i] = round($price_data[$i]*1.1);
+    for( $i = 0 ;$i < count($Product_info['id_data']) ;$i++){
+      $Product_info['price_data'][$i] = round($Product_info['price_data'][$i]*1.1);
     }
-    $image_data = Product::all()->pluck('image_path')->toArray();
-
-    $Product_info = [];
-    $Product_info['id_data'] = $id_data;
-    $Product_info['name_data'] = $name_data;
-    $Product_info['price_data'] = $price_data;
-    $Product_info['image_data'] = $image_data;
 
     //各ユーザーのお気に入り情報を取得
     $favorite = [];

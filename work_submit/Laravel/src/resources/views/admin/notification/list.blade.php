@@ -27,7 +27,13 @@
           <td><?php echo $Notification_info['start_list'][$i]; ?></td>
           <td><?php echo $Notification_info['end_list'][$i]; ?></td>
           <td><a href="{{ route('admin.notification.detail',"id=$i")}}">詳細</a></td>
-          <td><a href="{{ route('admin.notification.delete',"id=$i")}}" onclick="return confirm('削除しますか?')">削除</a></td>
+          <td>
+            <div class="blank"></div>
+            <form method="post" action="{{ route('admin.notification.delete',"id=$i")}}" enctype="multipart/form-data">
+              @csrf
+              <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
+            </form>
+          </td>
         </tr>
       <?php endfor;?>
     </table>

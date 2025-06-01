@@ -53,7 +53,7 @@
       <!-- 一覧 -->
         <div id="list_content">
             <?php for($i = 0; $i < count($Product_info['id_data']); $i++): 
-                $id = $Product_info['id_data'][$i]?>
+                $id = $Product_info['id_data'][$i];?>
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
                         <a class="product_link" href="{{ route('product_info',"id=$id")}}">
@@ -89,11 +89,10 @@
         <div id="favorite_content">
             <?php 
                 if (Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0) {
-                    for($i = 0; $i < count($Product_info['id_data']); $i++): 
-                        if(in_array($Product_info['id_data'][$i],$favorite)){?>
+                    for($i = 0; $i < count($favorite); $i++): {?>
                             <div class="triple_div_parent">
                                 <div class="triple_div_child" style="">
-                                    <a class="product_link" href="{{ route('product_info',"id=$i")}}">
+                                    <a class="product_link" href="{{ route('product_info',"id=$favorite[$i]")}}">
                                         <div class="product_list_div">
                                             <div class="product_upper">
                                                 <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i])}}" class="product_img">

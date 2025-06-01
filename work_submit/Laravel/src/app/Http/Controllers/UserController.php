@@ -14,10 +14,9 @@ class UserController extends Controller
     public function product_info (Request $request){
         //パラメータから製品IDを定義
         $product_id = $request -> input('id');
-
         //連想配列定義
-        $id_data = Product::where('id',$product_id)->first();
-        $id_data['price'] = number_format($id_data['price']*1.1);
+        $product_data = Product::where('id',$product_id)->first();
+        $product_data['price'] = number_format($product_data['price']*1.1);
 
         //各ユーザーのお気に入り情報を取得
         $favorite = [];
@@ -32,21 +31,22 @@ class UserController extends Controller
             $favorite['toggle'] = false;
         }
 
-        return view('product_info',['id_data' => $id_data],['favorite' => $favorite]);
+        return view('product_info',['product_data' => $product_data],['favorite' => $favorite]);
     }
 
     public function getAccess (){
-        //商品情報とログイン状況の識別番号を製品情報の配列に格納
-        $id_data = Product::all()->pluck('id')->toArray();
-        $name_data = Product::all()->pluck('name')->toArray();
-        $price_data = Product::all()->pluck('price')->toArray();
-        $image_data = Product::all()->pluck('image_path')->toArray();
-
-        $Product_info = [];
-        $Product_info['id_data'] = $id_data;
-        $Product_info['name_data'] = $name_data;
-        $Product_info['price_data'] = $price_data;
-        $Product_info['image_data'] = $image_data;
+        //商品情報
+        $products = Product::select('id', 'name', 'price', 'image_path')->get();
+        $Product_info = [
+            'id_data' => $products->pluck('id')->toArray(),
+            'name_data' => $products->pluck('name')->toArray(), 
+            'price_data' => $products->pluck('price')->toArray(),
+            'image_data' => $products->pluck('image_path')->toArray()
+        ];
+        //税金の計算
+        for( $i = 0 ;$i < count($Product_info['id_data']) ;$i++){
+        $Product_info['price_data'][$i] = round($Product_info['price_data'][$i]*1.1);
+        }
 
         return view('users',['Product_info' => $Product_info]);
     }
@@ -109,11 +109,12 @@ class UserController extends Controller
         }
         $image_data = Product::select('image_path')->where('category_id',1)->get();
 
-        $Product_info = [];
-        $Product_info['id_data'] = $id_data;
-        $Product_info['name_data'] = $name_data;
-        $Product_info['price_data'] = $price_data;
-        $Product_info['image_data'] = $image_data;
+        $Product_info = [
+            'id_data' => $id_data,
+            'name_data' => $name_data,
+            'price_data' => $price_data,
+            'image_data' => $image_data
+        ];
 
         return view('fashion',['Product_info' => $Product_info]);
     }
@@ -129,11 +130,12 @@ class UserController extends Controller
         }
         $image_data = Product::select('image_path')->where('category_id',2)->get();
 
-        $Product_info = [];
-        $Product_info['id_data'] = $id_data;
-        $Product_info['name_data'] = $name_data;
-        $Product_info['price_data'] = $price_data;
-        $Product_info['image_data'] = $image_data;
+        $Product_info = [
+            'id_data' => $id_data,
+            'name_data' => $name_data,
+            'price_data' => $price_data,
+            'image_data' => $image_data
+        ];
 
         return view('hobby',['Product_info' => $Product_info]);
         
@@ -150,11 +152,12 @@ class UserController extends Controller
         }
         $image_data = Product::select('image_path')->where('category_id',3)->get();
 
-        $Product_info = [];
-        $Product_info['id_data'] = $id_data;
-        $Product_info['name_data'] = $name_data;
-        $Product_info['price_data'] = $price_data;
-        $Product_info['image_data'] = $image_data;
+        $Product_info = [
+            'id_data' => $id_data,
+            'name_data' => $name_data,
+            'price_data' => $price_data,
+            'image_data' => $image_data
+        ];
 
         return view('books',['Product_info' => $Product_info]);
     }

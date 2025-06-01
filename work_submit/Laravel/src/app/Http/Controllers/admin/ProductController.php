@@ -52,12 +52,13 @@ class ProductController extends Controller
     for( $i = 0 ;$i < count($Product_info['id_data']) ;$i++){
       $price_data[$i] = round($price_data[$i]*1.1);
     }
-      $Product_info = [];
-      $Product_info['id_data'] = $id_data;
-      $Product_info['name_data'] = $name_data;
-      $Product_info['price_data'] = $price_data;
-      $Product_info['category_name'] = $category_name;
-      $Product_info['error_msg'] = [];
+    $Product_info = [
+      'id_data' => $id_data,
+      'name_data' => $name_data,
+      'price_data' => $price_data,
+      'category_name' => $category_name,
+      'error_msg' => []
+    ];
       
       return view('admin.product.list', ['Product_info' => $Product_info]);
     }else{
@@ -77,11 +78,12 @@ class ProductController extends Controller
         $category_name[$i] = (array)$category_name[$i];
       }
     
-    $Product_info = [];
-    $Product_info['id_data'] = $id_data;
-    $Product_info['name_data'] = $name_data;
-    $Product_info['price_data'] = $price_data;
-    $Product_info['category_name'] = $category_name;
+    $Product_info = [
+      'id_data' => $id_data,
+      'name_data' => $name_data,
+      'price_data' => $price_data,
+      'category_name' => $category_name
+    ];
       
     return view('admin.product.list', ['Product_info' => $Product_info]);
   }
@@ -125,11 +127,12 @@ class ProductController extends Controller
       $category_name[$i] = (array)$category_name[$i];
     }
 
-    $Product_info = [];
-    $Product_info['id_data'] = $id_data;
-    $Product_info['name_data'] = $name_data;
-    $Product_info['price_data'] = $price_data;
-    $Product_info['category_name'] = $category_name;
+    $Product_info = [
+      'id_data' => $id_data,
+      'name_data' => $name_data,
+      'price_data' => $price_data,
+      'category_name' => $category_name
+    ];
 
     return view('admin.product.list',['Product_info' => $Product_info]);
   }
@@ -151,12 +154,12 @@ class ProductController extends Controller
       $category_name[$i] = (array)$category_name[$i];
     }
     
-
-    $Product_info = [];
-    $Product_info['id_data'] = $id_data;
-    $Product_info['name_data'] = $name_data;
-    $Product_info['price_data'] = $price_data;
-    $Product_info['category_name'] = $category_name;
+    $Product_info = [
+      'id_data' => $id_data,
+      'name_data' => $name_data,
+      'price_data' => $price_data,
+      'category_name' => $category_name
+    ];
 
     return view('admin.product.list',['Product_info' => $Product_info]);
   }

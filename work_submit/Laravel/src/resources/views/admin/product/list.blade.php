@@ -29,7 +29,13 @@
           <td><?php echo $Product_info['price_data'][$i]; ?></td>
           <td><?php echo $Product_info['category_name'][$i]['category']; ?></td>
           <td><a href="{{ route('admin.product.detail',"id=$i")}}">詳細</a></td>
-          <td><a href="" onclick="postForm(<?php echo $i?>)">削除</a></td>
+          <td>
+            <div class="blank"></div>
+            <form method="post" action="{{ route('admin.product.delete',"id=$i")}}" enctype="multipart/form-data">
+              @csrf
+              <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
+            </form>
+          </td>
         </tr>
       <?php endfor;?>
     </table>

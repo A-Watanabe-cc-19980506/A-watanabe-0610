@@ -31,12 +31,13 @@ class NotificationController extends Controller
     $start_list = Notification::all()->pluck('start_at')->toArray();
     $end_list = Notification::all()->pluck('end_at')->toArray();
 
-    $Notification_info = [];
-    $Notification_info['id_data'] = $id_data;
-    $Notification_info['title_data'] = $title_data;
-    $Notification_info['text_data'] = $text_data;
-    $Notification_info['start_list'] = $start_list;
-    $Notification_info['end_list'] = $end_list;
+    $Notification_info = [
+      'id_data' => $id_data,
+      'title_data' => $title_data, 
+      'text_data' => $text_data,
+      'start_list' => $start_list,
+      'end_list' => $end_list
+    ];
       
       return view('admin.notification.list',['Notification_info' => $Notification_info]);
     }
@@ -49,12 +50,14 @@ class NotificationController extends Controller
         $start_list = Notification::all()->pluck('start_at')->toArray();
         $end_list = Notification::all()->pluck('end_at')->toArray();
 
-        $Notification_info = [];
-        $Notification_info['id_data'] = $id_data;
-        $Notification_info['title_data'] = $title_data;
-        $Notification_info['text_data'] = $text_data;
-        $Notification_info['start_list'] = $start_list;
-        $Notification_info['end_list'] = $end_list;
+        $Notification_info = [
+          'id_data' => $id_data,
+          'title_data' => $title_data, 
+          'text_data' => $text_data,
+          'start_list' => $start_list,
+          'end_list' => $end_list
+        ];
+        
         return view('admin.notification.list',['Notification_info' => $Notification_info]);
     }
 
@@ -83,12 +86,13 @@ class NotificationController extends Controller
       $start_list = Notification::all()->pluck('start_at')->toArray();
       $end_list = Notification::all()->pluck('end_at')->toArray();
 
-      $Notification_info = [];
-      $Notification_info['id_data'] = $id_data;
-      $Notification_info['title_data'] = $title_data;
-      $Notification_info['text_data'] = $text_data;
-      $Notification_info['start_list'] = $start_list;
-      $Notification_info['end_list'] = $end_list;
+      $Notification_info = [
+        'id_data' => $id_data,
+        'title_data' => $title_data, 
+        'text_data' => $text_data,
+        'start_list' => $start_list,
+        'end_list' => $end_list
+      ];
   
       return view('admin.notification.list',['Notification_info' => $Notification_info]);
     }
@@ -107,12 +111,13 @@ class NotificationController extends Controller
       $start_list = Notification::all()->pluck('start_at')->toArray();
       $end_list = Notification::all()->pluck('end_at')->toArray();
 
-      $Notification_info = [];
-      $Notification_info['id_data'] = $id_data;
-      $Notification_info['title_data'] = $title_data;
-      $Notification_info['text_data'] = $text_data;
-      $Notification_info['start_list'] = $start_list;
-      $Notification_info['end_list'] = $end_list;
+      $Notification_info = [
+        'id_data' => $id_data,
+        'title_data' => $title_data, 
+        'text_data' => $text_data,
+        'start_list' => $start_list,
+        'end_list' => $end_list
+      ];
 
       return view('admin.notification.list',['Notification_info' => $Notification_info]);
     }
