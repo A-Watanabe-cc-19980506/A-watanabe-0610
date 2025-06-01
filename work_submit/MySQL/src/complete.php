@@ -14,24 +14,25 @@ $dbname = "database";
 
 // ba-dannpuでここまで内容は来てる
 
-$name = $_SESSION["name"];
-$age = $_SESSION["age"];
-$gender = $_SESSION["gender"];
-$question = $_SESSION["question"];
-$display_flg = $_SESSION["display_flg"];
-$request = $_SESSION["request"];
+$name = $_SESSION['form']['name'];
+$age = $_SESSION['form']['age'];
+$gender = $_SESSION['form']['gender'];
+$question = $_SESSION['form']['question'];
+$display_flg = $_SESSION['form']['display_flg'];
+$request = $_SESSION['form']['request'];
+
 
 var_dump($name);
 var_dump($age);
-
+var_dump($_SESSION);
 $conn = new mysqli($servername, $username, $password, $dbname);
 if (!$conn->connect_error) {
-    $result = $conn->prepare("INSERT INTO contact_info ( name, age, gender, question, request, display_flg) VALUES (?, ?, ?, ?, ?, ?)");
-    if ($result) {
-        $result->bind_param("sssssi", $name, $age, $gender, $question, $request, $display_flg);
-        $result->execute();
-        $result->close();
-    }
+  $result = $conn->prepare("INSERT INTO contact_info ( name, age, gender, question, request, display_flg) VALUES (?, ?, ?, ?, ?, ?)");
+  if ($result) {
+    $result->bind_param("sssssi", $name, $age, $gender, $question, $request, $display_flg);
+    $result->execute();
+    $result->close();
+  }
 }
 
 $conn->close();

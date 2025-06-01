@@ -7,14 +7,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 // confirm_phpを通った
 $_SESSION['form_completed'] = true;
 
-  $_SESSION['name'] = [];
-  $_SESSION['age'] = [];
-  $_SESSION['gender'] = [];
-  $_SESSION['question'] = [];
-  $_SESSION['display_flg'] = [];
-  $_SESSION['request'] = [];
-
-
 // POST データを受け取る
 $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
 $age = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
@@ -26,7 +18,6 @@ $request = htmlspecialchars($_POST['request'], ENT_QUOTES, 'UTF-8');
 
 // バリデーションチェック
 $_SESSION['errors'] = [];
-$old = $_SESSION['old'] ?? [];
 
 // 名前のバリデーションチェック
 if(empty($_POST['name'])) {
@@ -70,6 +61,8 @@ if (!empty($_SESSION['errors'])) {
   header('Location: work.php#form_id');
   exit;
 }
+
+$_SESSION['form'] = $_POST;
 
 ?>
 

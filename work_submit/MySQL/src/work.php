@@ -2,10 +2,7 @@
 session_start();
 
 $errors = $_SESSION['errors'] ?? [];
-$old = $_SESSION['old'] ?? [];
-
 $_SESSION['errors'] = [];
-$_SESSION['old'] = [];
 
 ?>
 <html>
