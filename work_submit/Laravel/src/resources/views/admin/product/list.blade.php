@@ -41,5 +41,4 @@
     </table>
     <a href="{{ route('admin.back')}}">戻る</a>
   </body>
-  <script src="{{ asset('/js/delete_product.js') }}"></script>
 </html>
