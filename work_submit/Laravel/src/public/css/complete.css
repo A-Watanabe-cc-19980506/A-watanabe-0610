@@ -1,0 +1,28 @@
+.complete {
+    margin-top: 5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.branch {
+    text-align: center;
+}
+.box {
+    margin-bottom: 2rem;
+}
+.button {
+    width: 50%;
+    color:white;
+    border:none;
+    height: 5.6%;
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-color: white;
+}
+#users {
+    background-color: red;
+}
+#login {
+    background-color: blue;
+}

@@ -8,21 +8,31 @@ use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-  /**
-   * Run the database seeds.
-   *
-   * @return void
-   */
-  public function run()
-  {
-    DB::table('users')->insert([
-      'last_name_kana' => 'カンリシャ',
-      'first_name_kana' => 'タロウ',
-      'last_name_kanji' => '管理者',
-      'first_name_kanji' => '太郎',
-      'email' => 'admin000@sample.com',
-      'password' => Hash::make('admin000'),
-      'role' => 1,
-    ]);
-  }
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        //
+        DB::table('users')->insert([
+            'last_name_kana' => 'カンリシャ',
+            'first_name_kana' => 'タロウ',
+            'last_name_kanji' => '管理者',
+            'first_name_kanji' => '太郎',
+            'email' => 'admin000@sample.com',
+            'password' => Hash::make('admin000'),
+            'role' => 1,
+          ]);
+        DB::table('users')->insert([
+            'last_name_kana' => 'テスト',
+            'first_name_kana' => 'タロウ',
+            'last_name_kanji' => '試験',
+            'first_name_kanji' => '太郎',
+            'email' => 'testuser@sample.com',
+            'password' => Hash::make('test1234'),
+            'role' => 0,
+            ]);
+    }
 }

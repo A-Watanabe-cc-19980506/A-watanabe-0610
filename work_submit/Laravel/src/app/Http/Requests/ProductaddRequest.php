@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class ProductAddRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            'category_id' => 'required',
+            'name' => 'required',
+            'price' => 'required|digits_between:1,9',
+            'image_path' => 'required'
+        ];
+    }
+    
+    public function messages(): array
+    {
+        return [
+          'category_id.required' => 'カテゴリは必ず入力してください。',
+          'name.required' => '商品名は必ず入力してください。',
+          'price.required' => '価格は必ず入力してください。',
+          'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
+          'image_path.required'  => '商品画像は必ず入力してください。',
+        ];
+    }
+}
