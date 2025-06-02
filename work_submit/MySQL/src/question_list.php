@@ -19,6 +19,8 @@ $result = array("$age" , "$gender" , "$question");
           <strong class="little_form_name">年齢</strong>
         </div>
         <div class="little_form_answer">
+          <p class="question_list_text"><?php echo $name; ?>
+              </p>
         </div>
       </div>
       <div class="question_list_little">
@@ -26,13 +28,15 @@ $result = array("$age" , "$gender" , "$question");
           <strong class="little_form_name">性別</strong>
         </div>
         <div class="little_form_answer">
+          <p class="question_list_text"><?php echo $name; ?>
         </div>
       </div>
       <div class="question_list_big">
-        <div class="form_list">
+        <div class="form_list form_list_ques">
           <strong class="little_form_name">質問</strong>
         </div>
-        <div class="little_form_answer">
+        <div class="little_form_answer little_form_answer_ques">
+          <p class="question_list_text"><?php echo $name; ?>
         </div>
       </div>
     </div>
