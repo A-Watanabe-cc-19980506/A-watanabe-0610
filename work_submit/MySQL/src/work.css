@@ -514,6 +514,34 @@ display: none;
   margin-top: 50px;
 }
 
+/* question_list */
+.question_list{
+  display: flex;
+  width: 100%;
+}
+
+.question_list_little{
+  display: flex;
+  border-bottom: solid silver 1px;
+  width: 10%;
+}
+
+.question_list_big{
+  display: flex;
+  border-bottom: solid silver 1px;
+  width: 70%;
+}
+.form_list{
+  border-top: solid silver 1px;
+  border-left: solid silver 1px;
+  background-color: aquamarine;
+}
+
+.little_form_answer{
+  border-top: solid silver 1px;
+  border-left: solid silver 1px;
+}
+
 @media screen and (max-width: 1024px){
   .section_1{
     display: block;

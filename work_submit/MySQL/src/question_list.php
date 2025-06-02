@@ -8,12 +8,34 @@ $result = array("$age" , "$gender" , "$question");
 
 ?>
 <html>
-  <head?>
-    <title>お問い合わせ一覧画面
-    </title>
-    <link rel="stylesheet" href="work.css">
+  <head>
+    <title>お問い合わせ一覧画面</title>
+    <link rel="stylesheet" href= work.css>
   </head>
   <body>
+    <div class="question_list">
+      <div class="question_list_little">
+        <div class="form_list">
+          <strong class="little_form_name">年齢</strong>
+        </div>
+        <div class="little_form_answer">
+        </div>
+      </div>
+      <div class="question_list_little">
+        <div class="form_list">
+          <strong class="little_form_name">性別</strong>
+        </div>
+        <div class="little_form_answer">
+        </div>
+      </div>
+      <div class="question_list_big">
+        <div class="form_list">
+          <strong class="little_form_name">質問</strong>
+        </div>
+        <div class="little_form_answer">
+        </div>
+      </div>
+    </div>
 
 <a href="work.php" class="main_page">メインページへ戻る</a>
   </body>
