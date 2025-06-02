@@ -2,7 +2,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\RegistUserRequest;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
 class LoginController extends Controller
@@ -12,7 +12,7 @@ class LoginController extends Controller
         return view("login");
     }
 
-    public function login(RegistProductRequest $request)
+    public function login(RegistUserRequest $request)
     {
         $validated = $request->validated();
         if (Auth::attempt($validated)) {
@@ -29,7 +29,7 @@ class LoginController extends Controller
         ])->withInput();
     }
 
-    public function logout(RegistProductRequest $request)
+    public function logout(RegistUserRequest $request)
     {
         Auth::logout();
         $request->session()->invalidate();

@@ -1,9 +1,9 @@
 <?php
 namespace App\Http\Controllers;
-use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\RegistUserRequest;
 class RegisterController extends Controller
 {
-    public function showRegisterForm(RegistProductRequest $request)
+    public function showRegisterForm(RegistUserRequest $request)
     {
         if (!$request->has('confirm')) {
         // それ以外はセッションの入力データをクリア

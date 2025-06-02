@@ -1,13 +1,13 @@
 <?php
 namespace App\Http\Controllers;
-use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\RegistUserRequest;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 class ConfirmController extends Controller
 {
-    public function showConfirmForm(RegistProductRequest $request)
+    public function showConfirmForm(RegistUserRequest $request)
     {
         session([
             'user_data' => [
@@ -22,7 +22,7 @@ class ConfirmController extends Controller
         // 確認画面を表示（POSTされた値を渡す）
         return view('confirm');
     }
-    public function decision(RegistProductRequest $request)
+    public function decision(RegistUserRequest $request)
     {
         $data = session('user_data');
         DB::table('users')->insert([

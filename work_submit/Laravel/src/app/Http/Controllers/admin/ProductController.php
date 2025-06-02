@@ -13,9 +13,6 @@ class ProductController extends Controller
 {
   public function add(RegistProductRequest $request)
   {
-    if (Gate::denies('access-admin')) {
-      return redirect('top');
-    }
     return view('admin.product.add');
   }
   public function add_table(RegistProductRequest $request)
@@ -30,24 +27,16 @@ class ProductController extends Controller
   }
   public function list()
   {
-    if (Gate::denies('access-admin')) {
-      return redirect('top');
-    }
     $products = Product::all();
     return view('admin.product.list', compact('products'));
   }
   public function detail($id)
   {
-    if (Gate::denies('access-admin')) {
-      return redirect('top');
-    }
     $products = Product::find($id);
     return view('admin.product.detail', ['products' => $products]);
   }
   public function delete($id)
   {
-    $puroduct = Product::find($id);
-    $puroduct->delete();
     return redirect()->route(('admin.product.list'));
   }
   public function update(RegistProductRequest $request, $id)
