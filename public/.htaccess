@@ -1,0 +1,12 @@
+# URLリライト設定
+RewriteEngine On
+
+# フルーツ問い合わせシステムのURLリライト
+# /fruits → /fruits/index.php
+RewriteRule ^fruits/?$ fruits/index.php [L]
+
+# /fruits/confirm → /fruits/confirm.php
+RewriteRule ^fruits/confirm/?$ fruits/confirm.php [L]
+
+# /fruits/complete → /fruits/complete.php
+RewriteRule ^fruits/complete/?$ fruits/complete.php [L]
