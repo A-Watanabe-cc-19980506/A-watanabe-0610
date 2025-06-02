@@ -8,7 +8,7 @@
 
 <body>
     <div id="container">
-        <form method=@yield('method') action=@yield('action')>
+        <form method=@yield('method') action=@yield('action') enctype="multipart/form-data">
             @csrf
             @yield('code')
         </form>

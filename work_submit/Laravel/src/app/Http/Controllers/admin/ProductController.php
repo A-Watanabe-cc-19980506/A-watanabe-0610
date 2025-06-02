@@ -37,6 +37,8 @@ class ProductController extends Controller
   }
   public function delete($id)
   {
+    $products = Product::find($id);
+    $products->delete();
     return redirect()->route(('admin.product.list'));
   }
   public function update(RegistProductRequest $request, $id)
