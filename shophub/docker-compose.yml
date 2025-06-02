@@ -1,0 +1,75 @@
+version: "3.8"
+
+services:
+  # PHP-FPM Service
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: shophub-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./src:/var/www/html
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - shophub-network
+
+  # Nginx Service
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    container_name: shophub-nginx
+    restart: unless-stopped
+    ports:
+      - "9080:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - shophub-network
+
+  # MySQL Service
+  mysql:
+    image: mysql:8.0
+    container_name: shophub-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: shophub
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_USER: shophub_user
+      MYSQL_PASSWORD: shophub_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - shophub-network
+
+  # phpMyAdmin Service
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: shophub-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root_password
+    ports:
+      - "9081:80"
+    depends_on:
+      - mysql
+    networks:
+      - shophub-network
+
+volumes:
+  mysql_data:
+
+networks:
+  shophub-network:
+    driver: bridge

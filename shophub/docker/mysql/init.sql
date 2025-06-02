@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS shophub;
+GRANT ALL PRIVILEGES ON shophub.* TO 'shophub_user'@'%';
+FLUSH PRIVILEGES; 
