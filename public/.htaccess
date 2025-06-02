@@ -1,6 +1,13 @@
 # URLリライト設定
 RewriteEngine On
 
+# セキュリティ設定 - 設定ファイルへの直接アクセスを禁止
+<Files ~ "^(config|includes)/">
+    Order allow,deny
+    Deny from all
+</Files>
+
+
 # フルーツ問い合わせシステムのURLリライト
 # /fruits → /fruits/index.php
 RewriteRule ^fruits/?$ fruits/index.php [L]
@@ -10,3 +17,6 @@ RewriteRule ^fruits/confirm/?$ fruits/confirm.php [L]
 
 # /fruits/complete → /fruits/complete.php
 RewriteRule ^fruits/complete/?$ fruits/complete.php [L]
+
+# /fruits/inquiry_list → /fruits/inquiry_list.php
+RewriteRule ^fruits/inquiry_list/?$ fruits/inquiry_list.php [L] 

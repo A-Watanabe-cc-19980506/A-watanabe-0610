@@ -1,1 +1,2 @@
-# nginx, phpのdocker-compose.yml
+# nginx, php, mysqlのdocker-compose.yml
+# mysqlはImage含めてこちらで直接定義
