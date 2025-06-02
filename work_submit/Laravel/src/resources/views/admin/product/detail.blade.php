@@ -1,9 +1,10 @@
 @extends('layouts.add_template')
 @section('title', '商品詳細')
 @section('css', asset('css/admin_product.css'))
-@section('method', "put")
+@section('method', "POST")
 @section('action', route('admin.product.update', $products->id))
 @section('code')
+    @method('PUT')
     <label class="input_label" for="name">商品名</label>
     <input type="text" class="text_input_w100" name="name" id="name" value="{{ $products->name }}" required=""
         maxlength="255">

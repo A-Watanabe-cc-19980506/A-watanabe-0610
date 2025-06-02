@@ -1,9 +1,10 @@
 @extends('layouts.add_template')
 @section('title', 'お知らせ詳細')
 @section('css', asset('css/notice_detail.css'))
-@section('method', "put")
+@section('method', "POST")
 @section('action', route('admin.notice_update', $notifications->id))
 @section('code')
+    @method('PUT')
     <label class="input_label" for="title">タイトル</label>
     <input type="text" class="text_input_w100" name="title" value="{{ $notifications->title }}" required="" maxlength="255">
     @error('title')
