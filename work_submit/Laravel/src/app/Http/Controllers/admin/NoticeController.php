@@ -41,13 +41,6 @@ class NoticeController extends Controller
         return view('admin.notices.show', compact('notification'));
     }
 
-    // お知らせ編集フォーム表示
-    public function edit($id)
-    {
-        $notice = Notice::find($id);
-        return view('admin.notices.edit', ['notice' => $notice]);
-    }
-
     // お知らせ更新
     public function update(RegistNoticeRequest $request, $id)
     {

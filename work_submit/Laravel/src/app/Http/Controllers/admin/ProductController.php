@@ -9,13 +9,24 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use Route;
 use Illuminate\Support\Facades\Gate;
+
 class ProductController extends Controller
 {
-  public function showproduct()
+  // 商品一覧表示
+  public function index()
   {
-    return view('admin.product.product');
+    $products = Product::all();
+    return view('admin.products.index', compact('products'));
   }
-  public function storeproduct(RegistProductRequest $request)
+
+  // 商品作成フォーム表示
+  public function create()
+  {
+    return view('admin.products.create');
+  }
+
+  // 商品保存
+  public function store(RegistProductRequest $request)
   {
     DB::table('products')->insert([
       'category_id' => $request->input('category_id'),
@@ -23,30 +34,32 @@ class ProductController extends Controller
       'price' => $request->input('price'),
       'image_path' => $request->file('image_path')->store('', 'public')
     ]);
-    return redirect()->route('admin.product.list');
+    return redirect()->route('admin.products.index');
   }
-  public function showproductlist()
+
+  // 商品詳細表示
+  public function show($id)
   {
-    $products = Product::all();
-    return view('admin.product.list', compact('products'));
+    $product = Product::find($id);
+    return view('admin.products.show', compact('product'));
   }
-  public function product_detail($id)
-  {
-    $products = Product::find($id);
-    return view('admin.product.detail', ['products' => $products]);
-  }
-  public function product_delete($id)
-  {
-    $products = Product::find($id);
-    $products->delete();
-    return redirect()->route(('admin.product.list'));
-  }
-  public function product_update(RegistProductRequest $request, $id)
+
+
+  // 商品更新
+  public function update(RegistProductRequest $request, $id)
   {
     DB::table('products')
       ->where('id', $id)
       ->update(['name' => $request->input('name'), 'price' => $request->input('price')]);
-    return redirect()->route('admin.product.list');
+    return redirect()->route('admin.products.index');
+  }
+
+  // 商品削除
+  public function destroy($id)
+  {
+    $product = Product::find($id);
+    $product->delete();
+    return redirect()->route('admin.products.index');
   }
 }
 
