@@ -1,7 +1,7 @@
 @extends('layouts.add_template')
 @section('title', 'お知らせ詳細')
 @section('css', asset('css/notice_detail.css'))
-@section('method', "post")
+@section('method', "put")
 @section('action', route('admin.notice_update', $notifications->id))
 @section('code')
     <label class="input_label" for="title">タイトル</label>
