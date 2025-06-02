@@ -31,7 +31,7 @@
         </tbody>
     </table>
     <a href="{{ Route('admin.index') }}">戻る</a>
-    <form method="POST" id="delete-form-{{ $product->id }}" action="{{ route('admin.product.delete', $product->id) }}">
+    <form method="POST" id="delete-form-{{ $product->id }}" action="{{ route('admin.product.destroy', $product->id) }}">
         @csrf
         @method('DELETE')
     </form>

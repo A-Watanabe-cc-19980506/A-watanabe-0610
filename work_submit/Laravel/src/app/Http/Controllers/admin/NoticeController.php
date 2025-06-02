@@ -8,11 +8,11 @@ use App\Models\Notice;
 use Illuminate\Support\Facades\Gate;
 class NoticeController extends Controller
 {
-    public function add(RegistNoticeRequest $request)
+    public function shownotice()
     {
-        return view('admin.notice_add');
+        return view('admin.notice');
     }
-    public function add_table(RegistNoticeRequest $request)
+    public function storenotice(RegistNoticeRequest $request)
     {
         DB::table('notifications')->insert([
             'title' => $request->input('title'),
@@ -22,23 +22,23 @@ class NoticeController extends Controller
         ]);
         return redirect()->route('admin.notice_list');
     }
-    public function list()
+    public function shownoticelist()
     {
         $notifications = Notice::all();
         return view('admin.notice_list', compact('notifications'));
     }
-    public function detail($id)
+    public function notice_detail($id)
     {
         $notifications = Notice::find($id);
         return view('admin.notice_detail', ['notifications' => $notifications]);
     }
-    public function delete($id)
+    public function notice_delete($id)
     {
         $notifications = Notice::find($id);
         $notifications->delete();
         return redirect()->route('admin.notice_list');
     }
-    public function update(RegistNoticeRequest $request, $id)
+    public function notice_update(RegistNoticeRequest $request, $id)
     {
         DB::table('notifications')
             ->where('id', $id)

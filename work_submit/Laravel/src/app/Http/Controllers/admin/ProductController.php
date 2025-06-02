@@ -11,11 +11,11 @@ use Route;
 use Illuminate\Support\Facades\Gate;
 class ProductController extends Controller
 {
-  public function add(RegistProductRequest $request)
+  public function showproduct()
   {
-    return view('admin.product.add');
+    return view('admin.product.product');
   }
-  public function add_table(RegistProductRequest $request)
+  public function storeproduct(RegistProductRequest $request)
   {
     DB::table('products')->insert([
       'category_id' => $request->input('category_id'),
@@ -25,23 +25,23 @@ class ProductController extends Controller
     ]);
     return redirect()->route('admin.product.list');
   }
-  public function list()
+  public function showproductlist()
   {
     $products = Product::all();
     return view('admin.product.list', compact('products'));
   }
-  public function detail($id)
+  public function product_detail($id)
   {
     $products = Product::find($id);
     return view('admin.product.detail', ['products' => $products]);
   }
-  public function delete($id)
+  public function product_delete($id)
   {
     $products = Product::find($id);
     $products->delete();
     return redirect()->route(('admin.product.list'));
   }
-  public function update(RegistProductRequest $request, $id)
+  public function product_update(RegistProductRequest $request, $id)
   {
     DB::table('products')
       ->where('id', $id)

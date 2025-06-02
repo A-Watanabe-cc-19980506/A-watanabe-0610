@@ -32,7 +32,7 @@
         </tbody>
     </table>
     <a href="{{ route('admin.index') }}">戻る</a>
-    <form method="POST" id="delete-form-{{ $notice->id }}" action="{{ route('admin.notice_delete', $notice->id) }}">
+    <form method="POST" id="delete-form-{{ $notice->id }}" action="{{ route('admin.notice_destroy', $notice->id) }}">
         @csrf
         @method('DELETE')
     </form>
