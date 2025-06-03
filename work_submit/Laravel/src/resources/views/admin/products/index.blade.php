@@ -20,21 +20,24 @@
             @foreach ($products as $product)
                 <tr>
                     <td>{{ $product->id }}</td>
-                    <td>{{ $product->name }}</td>
+                    <td>
+                        <div class="short">{{ $product->name }}</div>
+                    </td>
                     <td>{{$product->getCategoryAttribute()}}</td>
                     <td>{{ $product->price }}</td>
                     <td><a href="{{ Route('admin.products.show', $product->id) }}">詳細</a></td>
                     <td><a href="#"
-                            onclick="document.getElementById('delete-form-{{ $product->id }}').submit(); return confirm('削除しますか?')">削除</a>
+                            onclick="if (confirm('削除しますか?')){document.getElementById('delete-form-{{ $product->id }}').submit();}">削除</a>
                 </tr>
+                <form method="POST" id="delete-form-{{ $product->id }}"
+                    action="{{ route('admin.products.destroy', $product->id) }}">
+                    @csrf
+                    @method('DELETE')
+                </form>
             @endforeach
         </tbody>
     </table>
     <a href="{{ Route('admin.index') }}">戻る</a>
-    <form method="POST" id="delete-form-{{ $product->id }}" action="{{ route('admin.products.destroy', $product->id) }}">
-        @csrf
-        @method('DELETE')
-    </form>
 </body>
 
 </html>

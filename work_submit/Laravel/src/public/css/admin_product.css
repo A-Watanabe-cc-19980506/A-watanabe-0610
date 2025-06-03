@@ -67,3 +67,10 @@ p {
 .error_msg {
     color: red;
 }
+
+.short {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 350px;
+}

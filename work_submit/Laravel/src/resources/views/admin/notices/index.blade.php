@@ -20,22 +20,25 @@
             @foreach ($notifications as $notice)
                 <tr>
                     <td>{{ $notice->id }}</td>
-                    <td>{{ $notice->title }}</td>
+                    <td>
+                        <div class="short">{{ $notice->title }}</div>
+                    </td>
                     <td>{{ $notice->start_at }}</td>
                     <td>{{ $notice->end_at }}</td>
                     <td><a href="{{ Route('admin.notices.show', $notice->id) }}">詳細</a></td>
                     <td> <a href="#"
-                            onclick="document.getElementById('delete-form-{{ $notice->id }}').submit(); return confirm('削除しますか?')">削除</a>
+                            onclick="if (confirm('削除しますか?')) {document.getElementById('delete-form-{{ $notice->id }}').submit();} ">削除</a>
                     </td>
                 </tr>
+                <form method="POST" id="delete-form-{{ $notice->id }}"
+                    action="{{ route('admin.notices.destroy', $notice->id) }}">
+                    @csrf
+                    @method('DELETE')
+                </form>
             @endforeach
         </tbody>
     </table>
     <a href="{{ route('admin.index') }}">戻る</a>
-    <form method="POST" id="delete-form-{{ $notice->id }}" action="{{ route('admin.notices.destroy', $notice->id) }}">
-        @csrf
-        @method('DELETE')
-    </form>
 </body>
 
 </html>

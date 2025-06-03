@@ -32,7 +32,7 @@ class RegistNoticeRequest extends FormRequest
                 'title' => ['required', 'max:255'],
                 'text' => ['required', 'string', 'max:255'],
                 'start_at' => ['required', 'date'],
-                'end_at' => ['required', 'date', 'after:start_at'],
+                'end_at' => ['required', 'date', 'after_or_equal:start_at'],
             ];
         }
         return [];
@@ -50,7 +50,7 @@ class RegistNoticeRequest extends FormRequest
                 'start_at.required' => 'お知らせ開始日は必ず入力してください。',
                 'start_at.date' => 'お知らせ開始日は日付形式で入力してください。',
                 'end_at.required' => 'お知らせ終了日は必ず入力してください。',
-                'end_at.after' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
+                'end_at.after_or_equal' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
                 'end_at.date' => 'お知らせ終了日は日付形式で入力してください。'
             ];
         }
