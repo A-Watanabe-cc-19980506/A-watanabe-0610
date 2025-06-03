@@ -9,9 +9,6 @@ class AdminController extends Controller
 {
   public function index()
   {
-    if (Gate::denies('access-admin')) {
-      return redirect('top'); 
-    }
     return view('admin.index');
   }
 }

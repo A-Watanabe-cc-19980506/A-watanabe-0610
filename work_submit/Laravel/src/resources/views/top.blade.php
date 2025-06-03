@@ -17,10 +17,13 @@
             <div class="end-section">
                 <ul class="header_ul">
                     <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
+                    @if (!Gate::denies('access-admin'))
+                        <li class="header_li"><a class="li_a" href="{{ Route('admin.index') }}">管理画面</a></li>
+                    @endif
                     @if(Auth::check())
                         <li class="header_li"><a class="li_a" href="{{ URL('logout') }}">ログアウト</a></li>
                     @else
-                        <li class="header_li"><a class="li_a" href="{{ URL('login') }}">ログイン</a></li>
+                        <li class="header_li"><a class="li_a" href="{{ Route('login.form')}}">ログイン</a></li>
                         <li class="header_li"><a class="li_a" href="{{ URL('register') }}">会員登録</a></li>
                     @endif
                 </ul>
