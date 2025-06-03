@@ -19,7 +19,6 @@ class CreateproductsTable extends Migration
             $table->integer('price');
             $table->string('image_path');
             $table->integer('category_id');
-            $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
         });

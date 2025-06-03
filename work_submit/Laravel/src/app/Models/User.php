@@ -23,6 +23,7 @@ class User extends Authenticatable
         'password',
     ];
     public const ROLE_user = '0';
+    public const ROLE_admin='1';
     /**
      * The attributes that should be hidden for serialization.
      *

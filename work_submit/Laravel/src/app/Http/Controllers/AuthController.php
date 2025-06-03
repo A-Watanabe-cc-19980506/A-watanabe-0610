@@ -17,7 +17,7 @@ class AuthController extends Controller
     {
         session()->forget('user_data');
         return view("complete");
-    }    
+    }
     // 会員登録画面
     public function showRegisterForm(RegistUserRequest $request)
     {
@@ -65,7 +65,7 @@ class AuthController extends Controller
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
             $value = DB::table('users')->where('email', $request->email)->value('role');
-            if ($value == 1) {
+            if ($value == User::ROLE_admin) {
                 return redirect('admin/index');
             } else {
                 return redirect('/');

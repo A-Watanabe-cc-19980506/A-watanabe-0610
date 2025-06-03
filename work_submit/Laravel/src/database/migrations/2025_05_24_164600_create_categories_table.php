@@ -17,7 +17,6 @@ class CreatecategoriesTable extends Migration
             $table->increments('id');
             $table->string('category');
             $table->string('category_img_path');
-            $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
         });

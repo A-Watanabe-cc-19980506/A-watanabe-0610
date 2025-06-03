@@ -19,7 +19,6 @@ class CreatenotificationsTable extends Migration
             $table->string('text');
             $table->date('start_at');
             $table->date('end_at');
-            $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
         });
