@@ -66,7 +66,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $value = DB::table('users')->where('email', $request->email)->value('role');
             if ($value == 1) {
-                return redirect('admin.index');
+                return redirect('admin/index');
             } else {
                 return redirect('/');
             }
