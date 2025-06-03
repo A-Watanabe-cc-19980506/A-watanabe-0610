@@ -21,10 +21,6 @@ $question = $_SESSION['form']['question'];
 $display_flg = $_SESSION['form']['display_flg'];
 $request = $_SESSION['form']['request'];
 
-
-var_dump($name);
-var_dump($age);
-var_dump($_SESSION);
 $conn = new mysqli($servername, $username, $password, $dbname);
 if (!$conn->connect_error) {
   $result = $conn->prepare("INSERT INTO contact_info ( name, age, gender, question, request, display_flg) VALUES (?, ?, ?, ?, ?, ?)");

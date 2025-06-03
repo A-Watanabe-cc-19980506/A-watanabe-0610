@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS `database`;
+@CREATE DATABASE IF NOT EXISTS `database`;
 
 USE `database`;
 
