@@ -18,8 +18,11 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
+        if (!Auth::check()) {
+            return redirect('/');
+        }
         if (!Auth::user()->role == 1) {
-            return redirect('top');
+            return redirect('/');
         }
         return $next($request);
     }

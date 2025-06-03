@@ -2,7 +2,7 @@
 @section('title', 'お知らせ詳細')
 @section('css', asset('css/notice_detail.css'))
 @section('method', "POST")
-@section('action', route('admin.notice_update', $notification->id))
+@section('action', route('admin.notices.update', $notification->id))
 @section('code')
     @method('PUT')
     <label class="input_label" for="title">タイトル</label>
@@ -34,4 +34,4 @@
     <br>
     <input class="submit_btn" type="submit" value="更新">
 @endsection
-@section('href', Route('admin.notice_list'))
+@section('href', Route('admin.notices.index'))

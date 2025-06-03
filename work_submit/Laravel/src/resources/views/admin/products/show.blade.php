@@ -2,7 +2,7 @@
 @section('title', '商品詳細')
 @section('css', asset('css/admin_product.css'))
 @section('method', "POST")
-@section('action', route('admin.product.update', $product->id))
+@section('action', route('admin.products.update', $product->id))
 @section('code')
     @method('PUT')
     <label class="input_label" for="name">商品名</label>
@@ -33,4 +33,4 @@
     <br>
     <input class="submit_btn" type="submit" value="更新">
 @endsection
-@section('href', Route('admin.product.list'))
+@section('href', Route('admin.products.index'))

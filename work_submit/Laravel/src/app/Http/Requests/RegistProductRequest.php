@@ -26,7 +26,7 @@ class RegistProductRequest extends FormRequest
      */
     public function rules()
     {
-        if ($this->routeIs('admin.product.add_table') || $this->routeIs('admin.product.update')) {
+        if ($this->routeIs('admin.products.store') || $this->routeIs('admin.products.update')) {
             return [
                 'category_id' => ['required', 'exists:categories,id'],
                 'name' => ['required', 'string', 'max:255'],
@@ -38,7 +38,7 @@ class RegistProductRequest extends FormRequest
     }
     public function messages()
     {
-        if ($this->routeIs('admin.product.add_table') || $this->routeIs('admin.product.update')) {
+        if ($this->routeIs('admin.products.store') || $this->routeIs('admin.products.update')) {
             return [
                 'category_id.required' => 'カテゴリIDは必ず入力してください。',
                 'category_id.exists' => '存在しないカテゴリです。',
@@ -54,10 +54,10 @@ class RegistProductRequest extends FormRequest
     }
     protected function getRedirectUrl()
     {
-        if ($this->routeIs('admin.product.add_table')) {
+        if ($this->routeIs('admin.products.store')) {
             return Route('admin.product.add');
         }
-        if ($this->routeIs('admin.product.update')) {
+        if ($this->routeIs('admin.products.update')) {
             return URL(url()->previous());
         }
     }

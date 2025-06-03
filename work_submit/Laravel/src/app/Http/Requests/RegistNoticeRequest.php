@@ -27,7 +27,7 @@ class RegistNoticeRequest extends FormRequest
     public function rules()
     {
 
-        if ($this->routeIs('admin.notice_add_table') || $this->routeIs('admin.notice_update')) {
+        if ($this->routeIs('admin.notices.store') || $this->routeIs('admin.notices.update')) {
             return [
                 'title' => ['required', 'max:255'],
                 'text' => ['required', 'string', 'max:255'],
@@ -41,7 +41,7 @@ class RegistNoticeRequest extends FormRequest
     public function messages()
     {
 
-        if ($this->routeIs('admin.notice_add_table') || $this->routeIs('admin.notice_update')) {
+        if ($this->routeIs('admin.notices.store') || $this->routeIs('admin.notices.update')) {
             return [
                 'title.required' => 'タイトルは必ず入力してください。',
                 'title.max' => 'タイトルは255文字以内で入力してください。',
@@ -58,10 +58,10 @@ class RegistNoticeRequest extends FormRequest
     }
     protected function getRedirectUrl()
     {
-        if ($this->routeIs('admin.notice_add_table')) {
-            return Route('admin.notice_add');
+        if ($this->routeIs('admin.notices.store')) {
+            return Route('admin.notices.create');
         }
-        if ($this->routeIs('admin.notice_update')) {
+        if ($this->routeIs('admin.notices.update')) {
             return URL(url()->previous());
         }
     }

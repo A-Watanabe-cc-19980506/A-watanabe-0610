@@ -2,7 +2,7 @@
 @section('title', 'お知らせ追加')
 @section('css', asset('css/notice_add.css'))
 @section('method', "post")
-@section('action', route('admin.notice_store'))
+@section('action', route('admin.notices.store'))
 @section('code')
     <label class="input_label" for="title">タイトル</label>
     <br>

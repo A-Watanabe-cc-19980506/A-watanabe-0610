@@ -7,17 +7,17 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
-    // コンプリート画面
-    public function showCompleteForm()
-    {
-        session()->forget('user_data');
-        return view("complete");
-    }
     // ログイン画面
     public function showLoginForm()
     {
         return view("login");
     }
+    // コンプリート画面
+    public function showCompleteForm()
+    {
+        session()->forget('user_data');
+        return view("complete");
+    }    
     // 会員登録画面
     public function showRegisterForm(RegistUserRequest $request)
     {
@@ -66,9 +66,9 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $value = DB::table('users')->where('email', $request->email)->value('role');
             if ($value == 1) {
-                return redirect('admin/index');
+                return redirect('admin.index');
             } else {
-                return redirect('top');
+                return redirect('/');
             }
         }
         return back()->withErrors([
@@ -81,7 +81,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('top');
+        return redirect('/');
     }
-
 }

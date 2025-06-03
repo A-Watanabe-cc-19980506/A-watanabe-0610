@@ -23,7 +23,7 @@
                     <td>{{ $notice->title }}</td>
                     <td>{{ $notice->start_at }}</td>
                     <td>{{ $notice->end_at }}</td>
-                    <td><a href="{{ Route('admin.notice_detail', $notice->id) }}">詳細</a></td>
+                    <td><a href="{{ Route('admin.notices.show', $notice->id) }}">詳細</a></td>
                     <td> <a href="#"
                             onclick="document.getElementById('delete-form-{{ $notice->id }}').submit(); return confirm('削除しますか?')">削除</a>
                     </td>
@@ -32,7 +32,7 @@
         </tbody>
     </table>
     <a href="{{ route('admin.index') }}">戻る</a>
-    <form method="POST" id="delete-form-{{ $notice->id }}" action="{{ route('admin.notice_destroy', $notice->id) }}">
+    <form method="POST" id="delete-form-{{ $notice->id }}" action="{{ route('admin.notices.destroy', $notice->id) }}">
         @csrf
         @method('DELETE')
     </form>

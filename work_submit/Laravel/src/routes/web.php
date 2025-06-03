@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\admin\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TopController;
@@ -20,7 +21,7 @@ use App\Http\Controllers\admin\NoticeController;
 // 管理画面
 Route::group(['middleware' => 'AdminMiddleware', 'prefix' => '/admin', 'as' => 'admin.'], function () {
   // 管理画面トップ
-  Route::get('/index', 'admin\AdminController@index')->name('index');
+  Route::get('/index', [AdminController::class,'index'])->name('index');
   
   // 商品管理（リソースコントローラー）
   Route::resource('products', ProductController::class);
@@ -36,7 +37,6 @@ Route::controller(AuthController::class)->group(function () {
   Route::post('/login', 'login')->name('login');
   // ログアウト
   Route::get('/logout', 'logout')->name('logout');
-  
   // 会員登録
   Route::get('/register', 'showRegisterForm')->name('register.form');
   // 確認画面
