@@ -10,6 +10,7 @@ const Fadelnelements = () => {
     }
   });
 };
+const target =() => {};
 
 window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
