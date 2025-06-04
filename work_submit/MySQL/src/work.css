@@ -516,7 +516,6 @@ display: none;
 
 /* question_list */
 .question_list{
-  display: flex;
   width: 100%;
 }
 
@@ -558,6 +557,11 @@ display: none;
 
 .little_form_answer_ques{
   width: 100%;
+}
+
+.main_page{
+  width: 150px;
+  margin: 50px auto;
 }
 
 @media screen and (max-width: 1024px){

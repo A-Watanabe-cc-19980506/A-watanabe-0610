@@ -5,6 +5,11 @@ $contacts = [
     ["id" => "3", "age" => "50歳未満", "gender" => "女性", "question" => "こんにちは"],
 ];
 
+$pdo = new PDO('mysql:host=mysql-db-1;dbname=database;charset=utf8', 'user', 'password');
+
+$form_all = $pdo->query("SELECT id, age, gender, question, display_flg FROM contact_info ORDER BY id DESC");
+$contact_info = $form_all->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 <html>
   <head>
@@ -13,38 +18,41 @@ $contacts = [
   </head>
   <body>
     <?php if (count($contacts) > 0): ?>
-      <?php foreach ($contacts as $contact): ?>
-        <p class="no_text">NO.<?php echo $contact["id"] ?>
-        </p>
-        <div class="question_list">
-          <div class="question_list_little">
-            <div class="form_list">
-              <strong class="little_form_name">年齢</strong>
+      <?php if ($contact_info["display_flg"] === 1){
+          echo "question_list";
+        }?>
+        <?php foreach ($contacts as $contact): ?>
+          <p class="no_text">NO.<?php echo $contact["id"] ?>
+          </p>
+            <div class="question_list">
+              <div class="question_list_little">
+                <div class="form_list">
+                  <strong class="little_form_name">年齢</strong>
+                </div>
+                <div class="little_form_answer">
+                  <p class="question_list_text"><?php echo $contact["age"] ?>
+                  </p>
+                </div>
+              </div>
+              <div class="question_list_little">
+                <div class="form_list">
+                  <strong class="little_form_name">性別</strong>
+                </div>
+                <div class="little_form_answer">
+                  <p class="question_list_text"><?php echo $contact["gender"] ?>
+                </div>
+              </div>
+              <div class="question_list_big">
+                <div class="form_list form_list_ques">
+                  <strong class="little_form_name">質問</strong>
+                </div>
+                <div class="little_form_answer little_form_answer_ques">
+                  <p class="question_list_text"><?php echo $contact["question"]?>
+                  </p>
+              </div>
             </div>
-            <div class="little_form_answer">
-              <p class="question_list_text"><?php echo $contact["age"] ?>
-              </p>
-            </div>
-          </div>
-          <div class="question_list_little">
-            <div class="form_list">
-              <strong class="little_form_name">性別</strong>
-            </div>
-            <div class="little_form_answer">
-              <p class="question_list_text"><?php echo $contact["gender"] ?>
-            </div>
-          </div>
-          <div class="question_list_big">
-            <div class="form_list form_list_ques">
-              <strong class="little_form_name">質問</strong>
-            </div>
-          <div class="little_form_answer little_form_answer_ques">
-            <p class="question_list_text"><?php echo $contact["age"]?>
-            </p>
-          </div>
-        </div>
-      <?php endforeach; ?>
-    <?php endif; ?>
+        <?php endforeach; ?>
+      <?php endif; ?>
 
 <a href="work.php" class="main_page">メインページへ戻る</a>
   </body>
