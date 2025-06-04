@@ -1,6 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('content')
- <p class="title">トップページ</p>
-
- @endsection
+ <h1>ファッション</h1>
+    @foreach($products as $product)
+        <div>{{ $product->name }}</div>
+    @endforeach
+@endsection

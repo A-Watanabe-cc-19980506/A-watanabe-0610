@@ -27,6 +27,12 @@
                     </td>
                     <td>
                         <a href="{{ route('admin.product.delete', $product->id) }}">削除</a>
+                 <form action="{{ route('admin.product.detail', $product->id) }}" method="POST" style="display:inline;">
+                     @csrf
+                     @method('DELETE')
+                       <button type="submit" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;"
+                       onclick="return confirm('削除しますか?')">削除</button>
+                    </form>
                     </td>
                 </tr>
                 @endforeach
