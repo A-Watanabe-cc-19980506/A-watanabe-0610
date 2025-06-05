@@ -50,3 +50,20 @@ button[2].addEventListener('click', () => {
     strawberry.style.display = 'flex';
 });
 
+const navlink1 = document.querySelectorAll('.nav-link')[0];
+const navlink2 = document.querySelectorAll('.nav-link')[1];
+const navlink3 = document.querySelectorAll('.nav-link')[2];
+
+const switchbtn = document.getElementById('nav-input');
+
+navlink1.addEventListener('click', () => {
+    switchbtn.checked = false;
+});
+
+navlink2.addEventListener('click', () => {
+    switchbtn.checked = false;
+});
+
+navlink3.addEventListener('click', () => {
+    switchbtn.checked = false;
+});
