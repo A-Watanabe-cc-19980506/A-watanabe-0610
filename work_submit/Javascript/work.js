@@ -26,6 +26,12 @@ const strawberry = document.querySelector('.strawberry_hide');
 
 const button = document.querySelectorAll('.select_button');
 
+document.addEventListener('DOMContentLoaded', function() {
+    orange.style.display = 'flex';
+    grape.style.display = 'none';
+    strawberry.style.display = 'none';
+});
+
 button[0].addEventListener('click', function () {
     orange.style.display = 'flex';
     grape.style.display = 'none';
@@ -43,3 +49,4 @@ button[2].addEventListener('click', () => {
     grape.style.display = 'none';
     strawberry.style.display = 'flex';
 });
+
