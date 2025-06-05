@@ -15,7 +15,7 @@
     align-items: center;
 }
 
-.campany{
+.campany {
     font-size: 1.5vw;
     font-weight: bold;
     font-family: serif;
@@ -28,11 +28,11 @@
     padding: 0;
 }
 
-.link2{
- padding: 0 15px;   
+.link2 {
+    padding: 0 15px;
 }
 
-.fruit{
+.fruit {
     text-decoration: none;
     color: black;
     font-family: serif;
@@ -42,4 +42,437 @@
 
 .div2 {
     margin: 10px 20px 0 0;
+}
+
+
+@media screen and (max-width: 1024px) {
+    .top {
+        background-size: 100%;
+    }
+}
+
+
+.top {
+    filter: opacity(80%);
+    width: 100%;
+    height: 38vw;
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+
+
+
+.text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    transform: translate(-50%, -50%);
+}
+
+.top_text {
+    animation: fade-in 3s;
+    animation-fill-mode: forwards;
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+    font-family: Serif;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.sub_title {
+    text-align: center;
+    font-family: serif;
+    padding-top: 70px;
+    padding-bottom: 35px;
+    margin-top: -20px;
+    height: 1px;
+
+}
+
+
+.content_1 {
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+}
+
+@media screen and (max-width: 1024px) {
+    .content_1 {
+        display: block;
+    }
+}
+
+/* 枠 */
+.content {
+    width: 33%;
+    border-radius: 8%;
+    border: solid 3px silver;
+    margin-top: 50px;
+    margin-left: 2%;
+    margin-right: 2%;
+}
+
+@media screen and (max-width: 1024px) {
+    .content {
+        width: 100%;
+    }
+}
+
+.color_oreng {
+    background-color: rgb(253, 143, 92);
+    transition: background-color 1s;
+}
+
+.maru {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    line-height: 100px;
+    font-family: serif;
+}
+
+.sab_area {
+    width: 85%;
+    font-family: serif;
+    margin: auto;
+}
+
+.sab_h3 {
+    text-align: center;
+}
+
+.color_pink {
+    background-color: rgb(222, 172, 181);
+    transition: background-color 1s;
+}
+
+.color_green {
+    background-color: rgb(205, 232, 205);
+    transition: background-color 1s;
+}
+
+
+/* クリックビフォアフ */
+.content_text {
+    opacity: 1;
+    transition: opacity 1s;
+}
+
+.content_text_aftre {
+    opacity: 0;
+}
+
+.click_before {
+    opacity: 1;
+    transition: opacity 3s;
+
+}
+
+.click_after {
+    opacity: 0;
+}
+
+
+
+/* オレンジ */
+
+.gallery {
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+
+
+.explanation {
+    width: 100%;
+    position: absolute;
+    display: flex;
+
+}
+
+@media screen and (max-width: 400px) {
+    .photo_div {
+        display: none;
+    }
+}
+
+.photo_div {
+    width: 50%;
+}
+
+
+.photo {
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+
+img {
+    overflow-clip-margin: content-box;
+    overflow: clip;
+}
+
+@media screen and (max-width: 400px) {
+    .explanation_1 {
+        background-image: url(img/orange.jpg);
+    }
+}
+
+.explanation_1 {
+    background-color: orange;
+}
+
+.explanation_2 {
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 400px) {
+    .explanation_2 {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+}
+
+/* オレンジ文字 */
+
+@media screen and (max-width: 400px) {
+    .explanation_title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
+
+.explanation_title {
+    color: white;
+    font-family: serif;
+    text-align: center;
+    margin: 20px 0 0 0;
+}
+
+.explanation_subtitle {
+    color: white;
+    font-family: Serif;
+    font-size: 1.6vw;
+    margin: 0;
+}
+
+@media screen and (max-width: 400px) {
+    .explanation_subtitle {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
+
+
+/* 文字説明 */
+@media screen and (max-width: 400px) {
+    .content_ul {
+        list-style: none;
+        padding: 0;
+    }
+}
+
+.content_ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+.text_li {
+    color: white;
+    font-family: serif;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+    overflow-wrap: normal;
+
+}
+
+@media screen and (max-width: 400px) {
+    .text_li {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+}
+
+/* ブドウ */
+.explanation_3 {
+    background-color: #ba55d3;
+}
+
+@media screen and (max-width: 400px) {
+    .explanation_3 {
+        background-image: url(/img/grape.jpg);
+    }
+}
+
+
+
+/* イチゴ */
+
+.slider_content_3 {
+    background-color: #dc143c;
+}
+
+@media screen and (max-width: 400px) {
+    .explanation_4 {
+        background-image: url(img/strawberry.jpg);
+    }
+}
+
+/* スライド */
+.slider_div {
+    display: none;
+}
+
+/* ボタン */
+
+.select_area {
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.button_area {
+    width: 90px;
+}
+
+.button_color1 {
+    background-color: orange;
+}
+
+.select_button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    border: none;
+}
+
+.button_color2 {
+    background-color: rgb(175, 106, 204);
+}
+
+.button_color3 {
+    background-color: rgb(244, 62, 74);
+}
+
+.select_button:hover {
+    position: relative;
+    top: -10px;
+    width: 40px;
+    height: 40px;
+}
+
+
+/* 問い合わせ */
+
+.inquiry {
+    width: 100%;
+    margin: auto;
+}
+
+#main_form {
+    margin: auto;
+    width: 90%;
+}
+
+/* 名前 */
+.frame_div {
+    display: flex;
+    height: 80px;
+}
+
+.frame_1_text{
+    font-family: serif;
+}
+
+.frame_1 {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.frame_2 {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.form_text {
+    font-size: 8px;
+}
+
+/* 年齢 */
+
+.form_select {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+/* 性別 */
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+
+/* お問い合わせ */
+.form_textarea {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: solid 1px silver;
+}
+
+.send_txte{
+    margin-top: 50px;
+    text-align: center;
+    font-family: serif;
+}
+
+.frame_div1 {
+    border-bottom: 1px solid silver;
+}
+
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+footer {
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+.footer_text {
+    font-family: Serif;
+    text-align: center;
+    line-height: 25px;
 }
