@@ -12,7 +12,7 @@
       <input class="text_input_w100" type="text" name="name" id="name" required maxlength="255" value="{{ $product['name'] }}">
 
       <label class="input_label" for="price">値段</label>
-      <input class="text_input_w100" type="text" name="price" id="price" required minlength="1" maxlength="9" value="{{ $product['price'] }}">
+      <input class="text_input_w100" type="text" name="price" id="price" required min="0" max="999999999" value="{{ $product['price'] }}">
 
       <p class="label">カテゴリ</p>
       <span class="category">{{ $product->category->category }}</span>

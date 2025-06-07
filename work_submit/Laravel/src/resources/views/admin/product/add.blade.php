@@ -15,7 +15,7 @@
       <br>
       <select class="text_input_w100" name="category_id" required>
         @foreach($categories as $category)
-          <option value="{{ $category->id }}">{{ $category->category }}</option>
+          <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->category }}</option>
         @endforeach
       </select>
       @if($errors->has('category_id'))
@@ -28,7 +28,7 @@
       <!-- 商品名 -->
       <label class="input_label" for="name">商品名</label>
       <br>
-      <input class="text_input_w100" type="text" name="name" required maxlength="255">
+      <input class="text_input_w100" id="name" type="text" name="name" value="{{ old('name') }}" required maxlength="255">
       @if($errors->has('name'))
         @foreach($errors->get('name') as $message)
           <div class="error_msg"><span>{{$message}}</span></div>
@@ -39,7 +39,7 @@
       <!-- 価格 -->
       <label class="input_label" for="price">価格</label>
       <br>
-      <input class="text_input_w100" type="number" name="price" required min="0" max="999999999">
+      <input class="text_input_w100" id="price" type="number" name="price" value="{{ old('price') }}" required min="0" max="999999999">
       @if($errors->has('price'))
         @foreach($errors->get('price') as $message)
           <div class="error_msg"><span>{{$message}}</span></div>

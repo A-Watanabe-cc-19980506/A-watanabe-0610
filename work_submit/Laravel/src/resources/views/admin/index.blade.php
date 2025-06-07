@@ -13,13 +13,13 @@
       <a class="btn_product" href="{{ route('admin.product.list') }}">商品一覧</a>
     </div>  
     <div class="btns">
-      <a class="btn_notification" href="">お知らせ登録</a>
+      <a class="btn_notification" href="{{ route('admin.news.create') }}">お知らせ登録</a>
     </div>  
     <div class="btns">
-      <a class="btn_notification" href="">お知らせ一覧</a>
+      <a class="btn_notification" href="{{ route('admin.news.list') }}">お知らせ一覧</a>
     </div>  
     <div class="btns">
-      <a class="btn_user_index" href="">ユーザー画面</a>
+      <a class="btn_user_index" href="{{ route('home') }}">ユーザー画面</a>
     </div>  
   </div>
 @endsection
