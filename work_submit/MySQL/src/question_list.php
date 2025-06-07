@@ -17,12 +17,16 @@ $contact_info = $form_all->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href= work.css>
   </head>
   <body>
-    <?php if (count($contacts) > 0): ?>
-      <?php if ($contact_info["display_flg"] === 1){
-          echo "question_list";
-        }?>
-        <?php foreach ($contacts as $contact): ?>
-          <p class="no_text">NO.<?php echo $contact["id"] ?>
+    <?php if (count($contact_info) > 0): ?> 
+     <?php 
+      $no_contact = array_filter($contact_info, function($c) {
+    return $c["display_flg"] == 1;
+    });
+     $no = count($no_contact);
+      ?>
+      <?php foreach ($contact_info as $contact): ?>
+        <?php if ($contact["display_flg"] == 1): ?>
+          <p class="no_text">NO.<?php echo $no ?>
           </p>
             <div class="question_list">
               <div class="question_list_little">
@@ -51,7 +55,10 @@ $contact_info = $form_all->fetchAll(PDO::FETCH_ASSOC);
                   </p>
               </div>
             </div>
+            <?php $no--; ?>
+          <?php endif; ?>
         <?php endforeach; ?>
+         
       <?php endif; ?>
 
 <a href="work.php" class="main_page">メインページへ戻る</a>
