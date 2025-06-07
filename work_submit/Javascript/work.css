@@ -1,4 +1,4 @@
- html {
+html {
     scroll-padding-top: 72px;
 }
 
@@ -218,7 +218,7 @@
 
 .circle_title_after3 {
     opacity: 1;
-    transition: opacity 5s;
+    transition: opacity 3s;
 }
 
 .explain_area {
@@ -239,7 +239,8 @@
 
 .content_text_after {
     opacity: 1;
-    transition: opacity 3s;
+    transition: opacity 5s;
+
 }
 
 .side_box {
@@ -257,6 +258,7 @@
     right: 0px;
     transition: right 0.3s;
 }
+
 
 .gallery {
     width: 90%;
@@ -508,6 +510,18 @@ footer {
     100% {
         opacity: 1;
     }
+}
+
+.fadein1 {
+    animation: fadeIn 1s ease-out 0s forwards;
+}
+
+.fadein2 {
+    animation: fadeIn 1s ease-out 0.1s forwards;
+}
+
+.fadein3 {
+    animation: fadeIn 1s ease-out 0.2s forwards;
 }
 
 @media screen and (max-width:400px) {
