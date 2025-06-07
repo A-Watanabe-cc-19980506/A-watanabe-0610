@@ -518,7 +518,7 @@ display: none;
 .question_list{
   width: 100%;
   display: flex;
-  flex-direction: column
+  sans-serif;
 }
 
 .question_list_little{
@@ -555,6 +555,12 @@ display: none;
   border-right: solid silver 1px;
   padding: 10px;
   width: 70%;
+  align-items: center;
+  justify-content: center;
+}
+
+.right_non{
+  border-right: none;
 }
 
 .little_form_answer_ques{
