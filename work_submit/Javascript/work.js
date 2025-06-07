@@ -42,3 +42,17 @@ navLinks.forEach(function (navLink) {
         switchBtn.checked = false;
     });
 });
+
+window.addEventListener('scroll', function () {
+    const items = document.querySelectorAll('.item');
+
+    for (let i = 0; i < items.length; i++) {
+        const itemTop = items[i].offsetTop;
+        const scroll = window.scrollY;
+        const windowHeight = window.innerHeight;
+
+        if (scroll + windowHeight > itemTop + 50) {
+            items[i].classList.add('show');
+        }
+    }
+});

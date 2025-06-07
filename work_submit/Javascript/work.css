@@ -505,23 +505,13 @@ footer {
 @keyframes fadeIn {
     0% {
         opacity: 0;
+        transform: translateY(20px);
     }
 
     100% {
         opacity: 1;
+        transform: translateY(0);
     }
-}
-
-.fadein1 {
-    animation: fadeIn 1s ease-out 0s forwards;
-}
-
-.fadein2 {
-    animation: fadeIn 1s ease-out 0.1s forwards;
-}
-
-.fadein3 {
-    animation: fadeIn 1s ease-out 0.2s forwards;
 }
 
 @media screen and (max-width:400px) {
@@ -587,4 +577,14 @@ footer {
     #nav-content ul li a {
         font-size: 0.7rem;
     }
+}
+
+.item {
+    opacity: 0;
+    transition: opacity 1s ease-out;
+    transform: 1s ease-out;
+}
+
+.item.show {
+    opacity: 1;
 }
