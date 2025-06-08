@@ -1,10 +1,4 @@
 <?php
-$contacts = [
-  ["id" => "1", "age" => "20歳未満", "gender" => "女性", "question" => "こんにちは"],
-  ["id" => "2", "age" => "30歳未満", "gender" => "男性", "question" => "こんにちは"],
-  ["id" => "3", "age" => "50歳未満", "gender" => "女性", "question" => "こんにちは"],
-];
-
 $pdo = new PDO('mysql:host=mysql-db-1;dbname=database;charset=utf8', 'user', 'password');
 
 $form_all = $pdo->query("SELECT id, age, gender, question, display_flg FROM contact_info ORDER BY id DESC");
@@ -65,17 +59,7 @@ $contact_info = $form_all->fetchAll(PDO::FETCH_ASSOC);
                   <strong class="little_form_name">性別</strong>
                 </div>
                 <div class="little_form_answer right_non">
-                  <?php
-                    switch($contact["gender"]){
-                      case "1":
-                        $contact["gender"] = "男性";
-                        break;
-                      case "2":
-                        $contact["gender"] = "女性";
-                        break;
-                    }
-                  ?>
-                  <p class="question_list_text"><?php echo $contact["gender"] ?></p>
+                  <p class="question_list_text"><?php echo ($contact["gender"] == 1) ? "男性" : "女性"; ?></p>
                 </div>
               </div>
               <div class="question_list_big">

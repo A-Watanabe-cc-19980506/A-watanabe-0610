@@ -12,8 +12,6 @@ $username = "user";
 $password = "password";
 $dbname = "database";
 
-// ba-dannpuでここまで内容は来てる
-
 $name = $_SESSION['form']['name'];
 $age = $_SESSION['form']['age'];
 $gender = $_SESSION['form']['gender'];
@@ -21,17 +19,18 @@ $question = $_SESSION['form']['question'];
 $display_flg = $_SESSION['form']['display_flg'];
 $request = $_SESSION['form']['request'];
 
-$conn = new mysqli($servername, $username, $password, $dbname);
-if (!$conn->connect_error) {
-  $result = $conn->prepare("INSERT INTO contact_info ( name, age, gender, question, request, display_flg) VALUES (?, ?, ?, ?, ?, ?)");
-  if ($result) {
-    $result->bind_param("sssssi", $name, $age, $gender, $question, $request, $display_flg);
-    $result->execute();
-    $result->close();
-  }
-}
+try {
+  $conn = new PDO('mysql:host=mysql-db-1;dbname=database;charset=utf8', 'user', 'password',[
+  PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+  ]);
 
-$conn->close();
+  $result = $conn->prepare("INSERT INTO contact_info ( name, age, gender, question, request, display_flg) VALUES (?, ?, ?, ?, ?, ?)");
+  $result->execute([$name, $age, $gender, $question, $request, $display_flg]);
+
+}catch (PDOException $e) {
+    echo "エラー: " . $e->getMessage();
+    exit;
+}
 
 // フラグを削除（再アクセス防止）
 unset($_SESSION['form_completed']);
