@@ -23,6 +23,6 @@ class HomeController extends Controller
         return view('admin.home', compact('categories', 'products', 'notices'));
         } else {
         return view('home', compact('categories', 'notices', 'products'));
-    }   
-}
+        }
+    }
 }
