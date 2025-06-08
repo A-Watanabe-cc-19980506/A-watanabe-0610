@@ -5,13 +5,14 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class LoginController extends Controller
 {
     // ログイン画面
     public function showLoginForm()
     {
-        return view('Auth.login'); 
+        return view('auth.login'); 
     }
 
    public function login(Request $request)
@@ -22,13 +23,13 @@ class LoginController extends Controller
     ]);
 
     if (Auth::attempt($request->only('email', 'password'))) {
-        if (Auth::user()->is_admin == 1) {
+        if (Gate::allows('admin')) {
             return redirect('/admin');
         } else {
             return redirect('/');
         }
     }
-    return back()->withErrors(['email' => '違う'])->withInput();
+    return back()->withErrors(['email' => '入力された情報に誤りがあります。'])->withInput();
   }
 
 

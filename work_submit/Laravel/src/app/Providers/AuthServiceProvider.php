@@ -25,6 +25,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        // 管理者権限のGateを定義
+        Gate::define('admin', function ($user) {
+            return $user->isAdmin();
+        });
     }
 }

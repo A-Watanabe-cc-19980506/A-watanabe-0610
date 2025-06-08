@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -12,6 +11,10 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    // 役割の定数定義
+    const ROLE_USER = 0;
+    const ROLE_ADMIN = 1;
+
     protected $fillable = [
         'last_name_kana',
         'first_name_kana',
@@ -20,7 +23,6 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'is_admin',
     ];
 
     protected $hidden = [
@@ -31,4 +33,12 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /**
+     * ユーザーが管理者かどうかを判定
+     */
+    public function isAdmin()
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
 }
