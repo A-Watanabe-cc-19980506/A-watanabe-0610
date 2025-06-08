@@ -7,7 +7,7 @@
   <body>
     <div id="container">
       <form method="post" action="" enctype="multipart/form-data">
-        {{ csrf_field() }}
+        @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" required>

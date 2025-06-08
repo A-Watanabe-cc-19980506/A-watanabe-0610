@@ -6,24 +6,10 @@ use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
-use App\Http\Requests\RegistProductRequest; // リクエストバリデーション用
-
-
+use App\Http\Requests\RegistProductRequest;
 
 class RegisterController extends Controller{
     public function confirm(RegistProductRequest $request){
-        
-        // 入力値のバリデーション
-        $rules = $request->rules();
-        $messages = $request->messages();
-
-        $validator = Validator::make($request->all());
-
-        if ($validator->fails()) {
-            return redirect()->route('register.form')
-            ->withErrors($validator)
-            ->withInput();
-        }
 
         $request->session()->put('form_data', $request->all());
         // 確認画面に遷移
@@ -44,7 +30,6 @@ class RegisterController extends Controller{
     public function db_complete(Request $request){
 
         $registerData = $request->session()->get('form_data');
-
 
         if (!$registerData) {
 
@@ -68,6 +53,7 @@ class RegisterController extends Controller{
 
             // 登録完了にリダイレクト
             return redirect()->route('register.complete')->with('success_message', '登録が完了しました。');
+
 
         } catch (\Illuminate\Database\QueryException $e) { 
             return redirect()->route('register.form')->withErrors(['error' => 'データベースへの登録中にエラーが発生しました。']);

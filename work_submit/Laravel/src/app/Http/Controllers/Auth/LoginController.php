@@ -21,18 +21,6 @@ class LoginController extends Controller
     
     public function login(LoginProductRequest $request){
 
-        // 1. 入力値のバリデーション
-        $rules_login = $request->rules();
-        $messages_login = $request->messages();
-
-        $valid_login = Validator::make($request->all(), $rules_login, $messages_login);
-        
-        if ($valid_login->fails()) {
-            return redirect()->route('login')
-                ->withErrors($valid_login)
-                ->withInput();
-        }
-
         // 2. 認証試行
         if (Auth::attempt($request->only('email','password'), $request->boolean('remember'))) {
             $request->session()->regenerate(); // セッションID再生成

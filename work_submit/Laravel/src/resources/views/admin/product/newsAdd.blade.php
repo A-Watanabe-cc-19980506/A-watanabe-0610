@@ -7,23 +7,22 @@
   <body>
     <div id="container">
       <form method="post" action="" enctype="multipart/form-data">
-        {{ csrf_field() }}
-        <label class="input_label" for="category_id">カテゴリ</label>
+        @csrf
+        <label class="input_label" for="news_title">タイトル</label>
         <br>
-        <select class="text_input_w100" name="category_id" required>
-        </select>
+        <input class="text_input_w100" name="news_title" type="text" required>
         <br>
-        <label class="input_label" for="name">商品名</label>
+        <label class="input_label" for="news">お知らせ</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required>
+        <input class="text_input_w100" type="text" name="news" required>
         <br>
-        <label class="input_label" for="price">価格</label>
+        <label class="input_label" for="news_start">お知らせ開始日</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" required>
+        <input class="text_input_w100" type="date" name="news_start" required>
         <br>
-        <label class="input_label" for="image_path">商品画像</label>
+        <label class="input_label" for="news_stop">お知らせ終了日</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control">
+        <input class="text_input_w100" type="date" name="news_stop" required>
         <br>
         <input class="submit_btn" type="submit" value="登録">
       </form>
