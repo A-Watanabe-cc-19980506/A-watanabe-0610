@@ -17,7 +17,7 @@
         <div class="end-section">
             <ul class="header_ul">
                 <li class="header_li">
-                    <a class="li_a" href="{{ route('notice.index') }}">お知らせ</a>
+                    <a class="li_a" href="#">お知らせ</a>
                 </li>
                 @auth
                 <li class="header_li">
@@ -53,7 +53,7 @@
         <div id="list_content" style="display: block;">
             <div class="triple_div_parent">
                 <div class="triple_div_child">
-                    <a class="product_link" href="{{ route('admin.product.showForm') }}">
+                    <a class="product_link" href="#">
                         <div class="product_list_div">
                             <div class="product_upper">
                                 <img src="{{ asset('img/category/suit.jpg') }}" class="product_img">
@@ -72,22 +72,6 @@
         <!--カテゴリ別-->
         <div id="category_content" style="display: none;">
            <div class="triple_div_parent">
-    @foreach($categories as $category)
-        <div class="triple_div_child">
-            <a class="product_link" href="{{ route('product.category', $category->id) }}">
-                <div class="product_upper">
-                    <div class="img_space"></div>
-                    <img src="{{ asset($category->category_img_path) }}" alt="商品画像" class="product_img">
-                    <div class="img_space"></div>
-                </div>
-                <div class="product_bottom">
-                    <div class="img_space"></div>
-                    <span>{{ $category->category }}</span>
-                    <div class="img_space"></div>
-                </div>
-            </a>
-        </div>
-     @endforeach
     <script src="{{ asset('js/home.js') }}"></script>
 </body>
 
