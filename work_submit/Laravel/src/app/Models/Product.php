@@ -29,10 +29,6 @@ class Product extends Model
         return $this->belongsTo('App\Models\Category');
     }
 
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
-    }
-
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
