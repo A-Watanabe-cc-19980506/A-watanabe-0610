@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\admin\NotificationController;
 
 // ユーザートップ
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -20,4 +22,8 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // 管理画面
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'admin.redirect']], function() {
     Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::resources([
+        'products' => ProductController::class,
+        'notifications' => NotificationController::class,
+    ]);
 });
