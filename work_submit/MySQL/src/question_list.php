@@ -92,7 +92,7 @@ $contact_info = $form_all->fetchAll(PDO::FETCH_ASSOC);
       <?php endforeach; ?>
     <?php endif; ?>
     <div class="main_page">
-      <a href="work.php">メインページへ戻る</a>
+      <a href="work.php">メインページに戻る</a>
     </div>
   </body>
 </html>

@@ -518,7 +518,7 @@ display: none;
 .question_list{
   width: 100%;
   display: flex;
-  sans-serif;
+  font-family: sans-serif;
 }
 
 .question_list_little{
@@ -550,17 +550,18 @@ display: none;
 }
 
 .little_form_answer{
+  display: flex;
   border-top: solid silver 1px;
   border-left: solid silver 1px;
   border-right: solid silver 1px;
   padding: 10px;
   width: 70%;
   align-items: center;
-  justify-content: center;
 }
 
 .right_non{
   border-right: none;
+  justify-content: center;
 }
 
 .little_form_answer_ques{
@@ -570,6 +571,10 @@ display: none;
 .main_page{
   width: 150px;
   margin: 50px auto;
+}
+
+.no_text{
+  font-family: sans-serif;
 }
 
 @media screen and (max-width: 1024px){
