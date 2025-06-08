@@ -10,7 +10,7 @@ use App\Http\Controllers\admin\AdminController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // 認証関連
-Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::get('/register', [RegisterController::class, 'index'])->name('register');
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');

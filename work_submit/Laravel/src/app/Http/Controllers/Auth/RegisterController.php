@@ -8,14 +8,9 @@ use Illuminate\Support\Facades\Hash;
 
 class RegisterController extends Controller
 {
-    public function showRegistrationForm()
+    public function index()
     {
-        return view('auth.register');
-    }
-
-    public function register(Request $request)
-    {
-     
+        return view('auth.register.index');
     }
 
     public function confirm(Request $request)
@@ -48,44 +43,44 @@ class RegisterController extends Controller
             'password.max'             => 'パスワードは7~50文字で入力してください。',
         ]);
          $request->session()->put('register_data', $validated);
-        return view('auth.register_confirm', ['data' => $validated]);
+        return view('auth.register.confirm', ['data' => $validated]);
     }
 
-    public function complete(Request $request)
+        public function complete(Request $request)
     {
-    // セッションから登録データを取得
-    $data = $request->session()->get('register_data');
+        // セッションから登録データを取得
+        $data = $request->session()->get('register_data');
 
-    // nullチェック
-    if (!$data) {
-        return redirect()->route('register')->withErrors(['error' => '入力内容がありません。もう一度最初からやり直してください！']);
-    }
+        // nullチェック
+        if (!$data) {
+            return redirect()->route('register')->withErrors(['error' => '入力内容がありません。もう一度最初からやり直してください！']);
+        }
 
-    // メアド重複チェック
-    if (User::where('email', $data['email'])->exists()) {
-        return redirect()->route('register')->withErrors(['email' => 'このメールアドレスは既に使われています']);
-    }
+        // 戻るボタンが押された場合
+        if ($request->input('back') == 'back') {
+            unset($data['password']); // パスワードは除外
+            return redirect()->route('register')->withInput($data);
+        }
 
-    // DB保存
-    User::create([
-        'last_name_kana'   => $data['last_name_kana'],
-        'first_name_kana'  => $data['first_name_kana'],
-        'last_name_kanji'  => $data['last_name_kanji'],
-        'first_name_kanji' => $data['first_name_kanji'],
-        'email'            => $data['email'],
-        'password'         => Hash::make($data['password']),
-        'role'             => 0,
-        'is_admin'         => 0,
-    ]);
+        // メアド重複チェック
+        if (User::where('email', $data['email'])->exists()) {
+            return redirect()->route('register')->withErrors(['email' => 'このメールアドレスは既に使われています']);
+        }
 
-    $request->session()->forget('register_data');
+        // DB保存
+        User::create([
+            'last_name_kana'   => $data['last_name_kana'],
+            'first_name_kana'  => $data['first_name_kana'],
+            'last_name_kanji'  => $data['last_name_kanji'],
+            'first_name_kanji' => $data['first_name_kanji'],
+            'email'            => $data['email'],
+            'password'         => Hash::make($data['password']),
+            'role'             => 0,
+            'is_admin'         => 0,
+        ]);
 
-    return view('auth.register_complete');
-    }
-    public function back(Request $request)
-    {
-        $data = session('register_data');
-        unset($data['password']);
-        return redirect()->route('register')->withInput($data);
+        $request->session()->forget('register_data');
+
+        return view('auth.register.complete');
     }
 }

@@ -44,12 +44,8 @@
     <input class="text_input_w100" value="{{ $data['email'] ?? session('register_data.email') }}" id="email" type="email" name="email" readonly>
     <form method="post" action="{{ route('register.complete') }}">
         @csrf
-        <!-- <input type="hidden" name="_token" value=""> -->
-        <input class="submit_btn" type="submit" value="登録">
-    </form>
-    <form method="post" action="{{ route('register.back') }}" style="display:inline;">
-        @csrf
-        <button type="submit" class="back_btn">戻る</button>
+        <input type="submit" value="登録" class="submit_btn">
+        <input type="submit" name="back" value="back" class="back_btn">戻る</input>
     </form>
     </div>
 </body>
