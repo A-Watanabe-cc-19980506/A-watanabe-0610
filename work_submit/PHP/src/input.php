@@ -1,3 +1,11 @@
+<?php
+session_start();
+
+if (empty($_SESSION['_token'])) {
+   $_SESSION['_token'] = bin2hex(random_bytes(32));
+  }
+?>
+
 <html>
   <head>
     <meta charset="utf-8">
@@ -172,11 +180,9 @@
       </div>
         
       <h2 id="inquiry_link" class="sub_title">お問い合わせ</h3>
-
       <div class="inquiry">
         <form id="main_form" method="post" action="confirm.php">
-          <input type="hidden" name="_token">
-          <div class="form_contents">
+          <input type="hidden" name="_token" value="<?php echo htmlspecialchars($_SESSION['_token'], ENT_QUOTES, 'UTF-8'); ?>">
 
             <div class="form_row">
               <div class="form_item">

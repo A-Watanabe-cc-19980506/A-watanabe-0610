@@ -1,4 +1,15 @@
 <?php
+session_start();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['_token'], $_SESSION['_token']) || $_POST['_token'] !== $_SESSION['_token']) {
+        die('不正なアクセスです。CSRFトークンが一致しません。');
+    }
+    unset($_SESSION['_token']);
+}   else {
+    die('不正なアクセスです。POSTでアクセスしてください。');
+}
+
 function h($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
