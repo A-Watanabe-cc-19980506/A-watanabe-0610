@@ -27,10 +27,6 @@ html {
     font-family: serif;
 }
 
-.inner_grobal_nav {
-    margin: 10px 20px 0 0;
-}
-
 .link_collection {
     display: flex;
     align-items: center;
@@ -585,6 +581,23 @@ footer {
     transform: 1s ease-out;
 }
 
+
 .item.show {
     opacity: 1;
 }
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+}
+}
+
+.show_i {
+  opacity: 0;
+  animation: fadeIn 1s ease-out 0.2s forwards;
+}
+
+

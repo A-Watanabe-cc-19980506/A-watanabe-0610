@@ -1,5 +1,5 @@
-const toptext = document.querySelector('.top_text');
-toptext.classList.add('top_text_after');
+const topText = document.querySelector('.top_text');
+topText.classList.add('top_text_after');
 
 const orange = document.getElementById('orange');
 const grape = document.getElementById('grape');
@@ -30,10 +30,6 @@ button[2].addEventListener('click', () => {
     grape.style.display = 'none';
     strawberry.style.display = 'flex';
 });
-
-const navlink1 = document.querySelectorAll('.nav-link')[0];
-const navlink2 = document.querySelectorAll('.nav-link')[1];
-const navlink3 = document.querySelectorAll('.nav-link')[2];
 
 const switchBtn = document.getElementById('nav-input');
 const navLinks = document.querySelectorAll('.nav-link');
