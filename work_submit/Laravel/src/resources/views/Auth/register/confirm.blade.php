@@ -45,7 +45,7 @@
     <form method="post" action="{{ route('register.complete') }}">
         @csrf
         <input type="submit" value="登録" class="submit_btn">
-        <input type="submit" name="back" value="back" class="back_btn">戻る</input>
+        <input type="submit" name="back" value="戻る" class="back_btn" style="margin-top: 10px;">
     </form>
     </div>
 </body>

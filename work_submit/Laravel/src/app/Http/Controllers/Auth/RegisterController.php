@@ -57,7 +57,7 @@ class RegisterController extends Controller
         }
 
         // 戻るボタンが押された場合
-        if ($request->input('back') == 'back') {
+        if ($request->input('back') == '戻る') {
             unset($data['password']); // パスワードは除外
             return redirect()->route('register')->withInput($data);
         }
