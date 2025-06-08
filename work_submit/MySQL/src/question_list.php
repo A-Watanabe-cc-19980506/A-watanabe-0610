@@ -1,5 +1,5 @@
 <?php
-$pdo = new PDO('mysql:host=mysql-db-1;dbname=database;charset=utf8', 'user', 'password');
+require_once "db_connect.php";
 
 $form_all = $pdo->query("SELECT id, age, gender, question, display_flg FROM contact_info ORDER BY id DESC");
 $contact_info = $form_all->fetchAll(PDO::FETCH_ASSOC);
