@@ -6,28 +6,43 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0 minimum-scale=1.0">
     </head>
     <body>
-       <header class="top_area">
+        <header class="top_area">
         <div class="header_list">
             <div class="start-section">
-                <a href="{{ route('home') }}">
+            <a href="{{ route('home') }}">
                 <img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像" class="logo">
-                </a>
+            </a>
             </div>
         <div class="center-section"></div>
-        <div class="end-section">
-            <ul class="header_ul">
+            <div class="end-section">
+                <ul class="header_ul">
+                    @auth
+                    @if(Auth::user()->is_admin)
+        <!-- 管理者 -->
                 <li class="header_li">
-                    <a class="li_a" href="#">お知らせ</a>
+                <a class="li_a" href="{{ route('admin.notice.index') }}">お知らせ</a>
                 </li>
-                @auth
                 <li class="header_li">
-                    <form method="post"action="{{ route('logout') }}" style="display:inline;">
-                        @csrf
-                        <button type="submit" class="li_a" style="background:none; border:none; cursor:pointer;">ログアウト</button>
-                    </form>
+                <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+                </li>
+                @else
+        <!-- 一般 -->
+                <li class="header_li">
+                <a class="li_a" href="{{ route('notice.index') }}">お知らせ</a>
+                </li>
+                @endif
+        <!-- ログアウト-->
+                <li class="header_li">
+                <form method="post" action="{{ route('logout') }}" style="display:inline;">
+                @csrf
+                <button type="submit" class="li_a" style="background:none; border:none; cursor:pointer;">ログアウト</button>
+                </form>
                 </li>
                 @endauth
                 @guest
+                <li class="header_li">
+                    <a class="li_a" href="{{ route('notice.index') }}">お知らせ</a>
+                </li>
                 <li class="header_li">
                     <a class="li_a" href="{{ route('login') }}">ログイン</a>
                 </li>
@@ -35,8 +50,8 @@
                     <a class="li_a" href="{{ route('register') }}">会員登録</a>
                 </li>
                 @endguest
-            </ul>
-        </div>
+                </ul>
+            </div>
         </div>
         <div class="products_tub_list">
             <input id="list" type="radio" name="tab_item" checked>
@@ -46,33 +61,58 @@
             <input id="category" type="radio" name="tab_item">
             <label class="tab_label" for="category">カテゴリ別</label>
         </div>
-    </header>
-    </body>
-    <div id="container">
-        <!--一覧-->
-        <div id="list_content" style="display: block;">
+       </header>
+       <div id="container">
+        <div id="list_content" style="display: none;">
             <div class="triple_div_parent">
+                @foreach($products as $product)
                 <div class="triple_div_child">
-                    <a class="product_link" href="#">
+                    <a class="product_link" href="{{ route('products.detail', $product->id) }}">
                         <div class="product_list_div">
                             <div class="product_upper">
-                                <img src="{{ asset('img/category/suit.jpg') }}" class="product_img">
+                                @if($product->image_path)
+                            <img src="{{ asset($product->image_path) }}" class="product_img">
+                                 @endif
                             </div>
                             <div class="product_bottom">
-                                <span class="product_name">dsds</span>
-                                <span class="product_price">¥353</span>
+                                <span class="product_name">{{ $product->name }}</span>
+                                <span class="product_price">¥{{ number_format($product->price) }}</span>
                             </div>
                         </div>
                     </a>
                 </div>
+                @endforeach
             </div>
         </div>
-        <!--お気に入り-->
-        <div id="favorite_content" style="display: none;">お気に入り機能はログインするとご利用できます。</div>
-        <!--カテゴリ別-->
+        <div id="favorite_content" style="display: none;">
+          @guest
+        <div style="text-align:center; color:gray; padding:30px 0;">
+            お気に入り機能はログインするとご利用できます。
+        </div>
+         @endguest
+        </div>
         <div id="category_content" style="display: none;">
-           <div class="triple_div_parent">
-    <script src="{{ asset('js/home.js') }}"></script>
+            <div class="triple_div_parent">
+                @foreach($categories as $category)
+                    <div class="triple_div_child">
+                        <a class="product_link" href="{{ route('products.category', $category->id) }}">
+                            <div class="product_upper">
+                                <div class="img_space"></div>
+                                <img src="{{ asset($category->category_img_path) }}" alt="商品画像" class="product_img">
+                                <div class="img_space"></div>
+                            </div>
+                            <div class="product_bottom">
+                                <div class="img_space"></div>
+                                <span>{{ $category->category }}</span>
+                                <div class="img_space"></div>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+        </div>
+   
+       <script src="{{ asset('js/home.js') }}"></script>
 </body>
-
 </html>
