@@ -1,38 +1,42 @@
-window.addEventListener('load', function () {
+window.addEventListener('load', () => {
+    showCircles();
+    scrollRevealText();
+});
 
-    // 健康・美容・贈品circleの時差表示
-    const circle = document.querySelectorAll('.circle');
-
-    circle.forEach((item, i) => {
+// 健康・美容・贈品circleの時差
+const showCircles = () => {
+    const circles = document.querySelectorAll('.circle');
+    circles.forEach((circle, index) => {
         setTimeout(() => {
-            item.classList.add('show');
-        }, i * 200);
+            circle.classList.add('show');
+        }, index * 200);
     });
+};
 
-
-    // 健康・美容・贈品テキストのスクロール表示
-    const text = document.querySelectorAll('.content_text');
+// 健康・美容・贈品テキストのスクロール表示
+const scrollRevealText = () => {
+    const contentTexts = document.querySelectorAll('.content_text');
 
     const onScroll = () => {
-        text.forEach(item => {
-            const rect = item.getBoundingClientRect();
-            if (rect.top < window.innerHeight) {
-                item.classList.add('show');
+        contentTexts.forEach(text => {
+            const { top } = text.getBoundingClientRect();
+            if (top < window.innerHeight) {
+                text.classList.add('show');
             }
         });
     };
 
     window.addEventListener('scroll', onScroll);
-    onScroll();
-});
+};
+
 
 // 果物紹介ギャラリーのセクション
-const button = document.querySelectorAll('.button');
-const slide = document.querySelectorAll('.slide');
+const buttons = document.querySelectorAll('.button');
+const slides = document.querySelectorAll('.slide');
 
-button.forEach((button, buttonIndex) => {
+buttons.forEach((button, buttonIndex) => {
     button.addEventListener('click', () => {
-        slide.forEach((slide, slideIndex) => {
+        slides.forEach((slide, slideIndex) => {
             if (buttonIndex === slideIndex) {
                 slide.classList.remove('slide_hide');
             } else {
@@ -46,22 +50,22 @@ button.forEach((button, buttonIndex) => {
 // ハンバーガメニューの動作
 const nav = document.getElementById('nav_content');
 const hamburger = document.getElementById('hamburger');
-const blackBg = document.getElementById('black_bg');
-const links = document.querySelectorAll('.nav_link');
+const blackBackGround = document.getElementById('black_bg');
+const navLinks = document.querySelectorAll('.nav_link');
 
 hamburger.addEventListener('click', function () {
     nav.classList.add('active');
-    blackBg.classList.add('active');
+    blackBackGround.classList.add('active');
 });
 
-blackBg.addEventListener('click', function () {
+blackBackGround.addEventListener('click', function () {
     nav.classList.remove('active');
-    blackBg.classList.remove('active');
+    blackBackGround.classList.remove('active');
 });
 
-links.forEach(link => {
-    link.addEventListener('click', () => {
+navLinks.forEach(navLink => {
+    navLink.addEventListener('click', () => {
         nav.classList.remove('active');
-        blackBg.classList.remove('active');
+        blackBackGround.classList.remove('active');
     });
 });
