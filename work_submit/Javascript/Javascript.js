@@ -13,12 +13,12 @@ window.onload = function () {
     document.querySelector('.circletitle2').classList.add('circle2_after2');
     document.querySelector('.circletitle3').classList.add('circle3_after3');
 
-   const text = document.querySelectorAll('.cirtext');
-   text.forEach(element =>{
-    element.classList.add('circle_text_after');
-   })
+    setTimeout(function () {
+        (document.querySelectorAll('.cirtext')).forEach(function (element) {
+            element.classList.add('circle_text_after');
+        });
+    }, 100);
 
-   
 
     const slide = document.querySelectorAll('.slidediv');
     const btn = document.querySelectorAll('.cbutton');
@@ -31,3 +31,5 @@ window.onload = function () {
     });
 
 }
+
+
