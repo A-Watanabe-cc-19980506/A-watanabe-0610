@@ -32,7 +32,7 @@ class ProductController extends Controller
       'category_id' => $request->input('category_id'),
       'name' => $request->input('name'),
       'price' => $request->input('price'),
-      'image_path' => $request->file('image_path')->store('', 'public')
+      'image_path' => $request->file('image_path')->store('img', 'public')
     ]);
     return redirect()->route('admin.products.index');
   }

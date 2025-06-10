@@ -21,11 +21,11 @@ use App\Http\Controllers\admin\NoticeController;
 // 管理画面
 Route::group(['middleware' => 'AdminMiddleware', 'prefix' => '/admin', 'as' => 'admin.'], function () {
   // 管理画面トップ
-  Route::get('/index', [AdminController::class,'index'])->name('index');
-  
+  Route::get('/index', [AdminController::class, 'index'])->name('index');
+
   // 商品管理（リソースコントローラー）
   Route::resource('products', ProductController::class);
-  
+
   // お知らせ管理（リソースコントローラー）
   Route::resource('notices', NoticeController::class);
 });
@@ -48,3 +48,11 @@ Route::controller(AuthController::class)->group(function () {
 
 // TOP画面
 Route::get('/', [TopController::class, 'showTopForm'])->name('top');
+Route::get('/notification', [TopController::class, 'noticeIndex'])->name('top_notice');
+Route::get('/notification/{noticeId}', [TopController::class, 'noticeShow'])->name('top_notice_detail');
+Route::get('/product/detail/{product}', [TopController::class, 'productShow'])->name('Top_product_detail');
+Route::get('/product/category/{category}', [TopController::class, 'categoryShow'])->name('Top_product_category');
+Route::middleware(['auth'])->group(function () {
+  Route::post('/product/{product}/favorite', [TopController::class, 'favorite'])->name('favorite');
+  Route::delete('/product/{product}/favorite', [TopController::class, 'unfavorite'])->name('unfavorite');
+});

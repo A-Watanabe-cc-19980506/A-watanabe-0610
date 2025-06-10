@@ -23,7 +23,7 @@ class User extends Authenticatable
         'password',
     ];
     public const ROLE_user = '0';
-    public const ROLE_admin='1';
+    public const ROLE_admin = '1';
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -42,4 +42,12 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+    public function product()
+    {
+        return $this->hasMany(Product::class);
+    }
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
 }
