@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Favorite;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 class TopController extends Controller
 {
     public function showTopForm()
@@ -23,8 +24,10 @@ class TopController extends Controller
     }
     public function noticeIndex()
     {
+        $today = Carbon::today();
+        $notices = Notice::whereDate('start_at', '>=', $today)->get();
         $notifications = Notice::all();
-        return view("top_notice", compact('notifications'));
+        return view("top_notice", compact('notices'));
     }
     public function noticeShow($id)
     {

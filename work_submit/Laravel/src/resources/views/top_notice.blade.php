@@ -5,7 +5,7 @@
 <body>
     <h1>お知らせ一覧</h1>
     <div>
-        @foreach ($notifications as $notice)
+        @foreach ($notices as $notice)
             <div>
                 <p>{{ str_replace('-', '/', $notice->start_at)}}&nbsp;&nbsp;<a
                         href="{{ Route('top_notice_detail', $notice->id) }}">{{ $notice->title }}</a>
