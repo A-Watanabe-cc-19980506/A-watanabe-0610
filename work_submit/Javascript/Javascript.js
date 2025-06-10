@@ -1,9 +1,9 @@
 window.onload = function () {
-    const navLinks = document.querySelectorAll('#nav');
+    const navLinks = document.querySelectorAll('[id*="nav"]');
     const navInput = document.getElementById('nav-input');
 
     navLinks.forEach(link => {
-        link.addEventListener('click', () => {
+        link.addEventListener('click',()  => {
             navInput.checked = false;
         });
     });
@@ -13,11 +13,14 @@ window.onload = function () {
     document.querySelector('.circletitle2').classList.add('circle2_after2');
     document.querySelector('.circletitle3').classList.add('circle3_after3');
 
-    setTimeout(function () {
-        (document.querySelectorAll('.cirtext')).forEach(function (element) {
+   window.addEventListener('scroll',textappear,false);
+   function textappear(){
+     (document.querySelectorAll('.cirtext')).forEach(function (element) {
             element.classList.add('circle_text_after');
-        });
-    }, 100);
+           }, 100);
+
+   }
+           
 
 
     const slide = document.querySelectorAll('.slidediv');
@@ -31,5 +34,7 @@ window.onload = function () {
     });
 
 }
+
+
 
 
