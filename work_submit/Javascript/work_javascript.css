@@ -47,9 +47,10 @@ html {
   color: black;
   font-size: 1.1vw;
   font-family: Serif;
+  top: 0;
 }
 
-#humb {
+#nav {
   position: fixed;
   z-index: 1;
 }
@@ -99,7 +100,7 @@ html {
   transition: .3s ease-in-out;
 }
 
-#navcontent {
+#nav-content {
   overflow: auto;
   position: fixed;
   top: 0;
@@ -573,8 +574,10 @@ footer {
 }
 
 @media screen and (max-width: 400px) {
-
-
+#nav {
+  position: fixed;
+  z-index: 1;
+}
   #nav-drawer {
     z-index: 10002;
   }
@@ -597,7 +600,7 @@ footer {
     background-size: cover;
   }
 
-  .grobaanchor {
+  .grobalanchor {
     font-size: 3vw;
   }
 

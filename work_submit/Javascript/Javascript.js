@@ -4,7 +4,7 @@ window.onload = function () {
 
     navLinks.forEach(link => {
         link.addEventListener('click',()  => {
-            navInput.checked = false;
+            navInput.checked >= 0;
         });
     });
     document.querySelector('.top_text1').classList.add('top_text_after');
