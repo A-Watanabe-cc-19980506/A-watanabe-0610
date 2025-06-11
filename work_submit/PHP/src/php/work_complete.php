@@ -1,5 +1,10 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['form'])) {
+    header('Location: work.php');
+    exit;
+}   
 session_unset();
 session_destroy();
 ?>

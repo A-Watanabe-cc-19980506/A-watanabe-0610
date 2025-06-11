@@ -85,7 +85,7 @@
                      </div>
                     <div class="form_content">
                         <input type ="hidden" name="content" value="<?= htmlspecialchars($_POST['content'], ENT_QUOTES) ?>">
-                        <p class="long_text"><?php echo $_POST["content"]; ?></p>
+                        <p class="long_text"><?= nl2br(htmlspecialchars($_POST['content'], ENT_QUOTES)) ?></p>
                     </div>
                 </div>
             </div>

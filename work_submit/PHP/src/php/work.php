@@ -1,11 +1,10 @@
 <?php
 session_start();
-if ($_SERVER['REQUEST_METHOD'] !== 'POST'&& empty($_GET['back'])) {
-    unset($_SESSION['form']);
-    unset($_SESSION['errors']);
-}
-$form = $_SESSION['form'] ?? ['name' => '', 'age' => '', 'gender' => '', 'content' => ''];
 $errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['form'] ?? [];
+
+unset($_SESSION['errors']);
+unset($_SESSION['form']);
 ?>
 
 <html>
@@ -210,9 +209,9 @@ $errors = $_SESSION['errors'] ?? [];
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($form['name'] ??'', ENT_QUOTES) ?>" required maxlength="30">
+                            <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($old['name'] ??'', ENT_QUOTES) ?>" required maxlength="30">
                             <?php if (isset($errors['name'])): ?>
-                                <p class="error"><?= htmlspecialchars($errors['name'], ENT_QUOTES) ?></p>
+                                <p class="error"><?= $errors['name'] ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -234,13 +233,13 @@ $errors = $_SESSION['errors'] ?? [];
                                   7 => '70歳以上',  
                                 ];
                                 foreach ($age as $value => $label) {
-                                    $selected = (($form['age'] ?? '') === $label) ? 'selected' : '';
+                                    $selected = (($old['age'] ?? '') === $label) ? 'selected' : '';
                                     echo "<option value=\"{$label}\"{$selected}>{$label}</option>";
                                 }
                                 ?>
                             </select>
-                            <?php if (isset($errors['age'])): ?>
-                                <p class="error"><?= htmlspecialchars($errors['age'], ENT_QUOTES) ?></p>
+                            <?php if (!empty($errors['age'])): ?>
+                                <p class="error"><?= $errors['age'] ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -251,15 +250,15 @@ $errors = $_SESSION['errors'] ?? [];
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" <?= ($form['gender'] ?? '') === '男性' ? 'checked' : '' ?> required > 
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" <?= ($old['gender'] ?? '') === '男性' ? 'checked' : '' ?>  required > 
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性" <?= ($form['gender'] ?? '') === '女性' ? 'checked' : '' ?>> 
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性" <?= ($old['gender'] ?? '') === '女性' ? 'checked' : '' ?>> 
                                 <label for="radio2">女性</label>
                             </div>
-                            <?php if (isset($errors['gender'])): ?>
-                                <p class="error"><?= htmlspecialchars($errors['gender'], ENT_QUOTES) ?></p>
+                        <?php if (!empty($errors['gender'])): ?>
+                                <p class="error"><?= $errors['gender'] ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -269,9 +268,9 @@ $errors = $_SESSION['errors'] ?? [];
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="content" name="content" required maxlength="1000"><?= htmlspecialchars($form['content'] ?? '', ENT_QUOTES) ?></textarea>
-                            <?php if (isset($errors['content'])): ?>
-                                <p class="error"><?= htmlspecialchars($errors['content'], ENT_QUOTES) ?></p>
+                            <textarea class="form_textarea" name="content" required maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES) ?></textarea>
+                            <?php if (!empty($errors['content'])): ?>
+                                <p class="error"><?= $errors['content'] ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
