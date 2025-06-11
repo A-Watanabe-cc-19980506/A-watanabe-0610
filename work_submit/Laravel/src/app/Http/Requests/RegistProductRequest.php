@@ -36,22 +36,6 @@ class RegistProductRequest extends FormRequest
         }
         return [];
     }
-    public function messages()
-    {
-        if ($this->routeIs('admin.products.store') || $this->routeIs('admin.products.update')) {
-            return [
-                'category_id.required' => 'カテゴリIDは必ず入力してください。',
-                'category_id.exists' => '存在しないカテゴリです。',
-                'name.required' => '商品名は必ず入力してください。',
-                'name.max' => '商品名は255文字以内で入力してください。',
-                'price.required' => '価格は必ず入力してください。',
-                'price.max' => '価格は1桁から9桁の間で指定してください。',
-                'price.min' => '価格は1桁から9桁の間で指定してください。',
-                'image_path.required' => '商品画像は必ず入力してください。'
-            ];
-        }
-        return [];
-    }
     protected function getRedirectUrl()
     {
         if ($this->routeIs('admin.products.store')) {
