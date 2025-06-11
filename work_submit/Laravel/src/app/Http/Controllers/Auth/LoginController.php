@@ -12,11 +12,25 @@ use App\Models\User; // ユーザーモデル
 use Illuminate\Support\Facades\Hash; // ハッシュ化用
 use App\Http\Requests\LoginProductRequest; // リクエストバリデーション用
 
-class LoginController extends Controller
-{
+class LoginController extends Controller{
+    public function showHomePage()
+    {
+        return view('shop');
+    }
+
     public function showLoginForm()
     {
         return view('login'); 
+    }
+
+    public function loginCheck()
+    {
+        // 1. ログイン状態の確認
+        if (auth()->check()) {
+            return view('shop', ['user' => auth()->user()]);
+        }
+        // ログインしていない場合はログインフォームを表示
+        return view('login');
     }
     
     public function login(LoginProductRequest $request){
@@ -29,10 +43,11 @@ class LoginController extends Controller
 
             // 3. 役割に応じたリダイレクト
             if ($user->role == '1') {
-                return redirect()->route('admin.check'); // 管理者用トップページへリダイレクト
+                return redirect()->route('admin.index'); // 管理者用トップページへ
             } elseif ($user->role == '0') {
 
-                return redirect()->route('shop'); // 一般ユーザー用のページへリダイレクト
+              return view('shop', ['user' => $user])
+                ->with('success_message', 'ログインしました。'); // ユーザー用トップページへ
             }
 
         } else {
@@ -53,7 +68,7 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('guestShop'); // ログアウト後のリダイレクト先
+        return view('shop')->with('success_message', 'ログアウトしました。');
     }
 }
 

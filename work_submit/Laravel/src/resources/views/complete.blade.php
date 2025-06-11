@@ -7,7 +7,7 @@
 <body>
     <div id="container">
         <p class="title">ユーザー登録が完了しました。</p>
-        <form action="{{ route('guestShop') }}" method="GET">
+        <form action="{{ route('shop') }}" method="GET">
             @csrf
             <button class="back_to_top" type="submit">トップへ戻る</button>
         </form>

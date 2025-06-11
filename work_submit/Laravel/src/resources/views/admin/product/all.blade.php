@@ -6,7 +6,7 @@
 </head>
 <body>
     <div>
-        <p>お知らせ一覧</p>
+        <p>商品一覧</p>
         </div>
 </body>
 </html>

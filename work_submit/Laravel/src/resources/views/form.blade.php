@@ -80,5 +80,6 @@
                 <button class="submit_btn" type="submit">送信</button>
             </form>
         </div>
-
+      <script src="{{ asset('script.js') }}"></script>  
+    </body>
 </html>

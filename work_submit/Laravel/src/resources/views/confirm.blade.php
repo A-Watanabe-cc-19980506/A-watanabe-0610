@@ -8,7 +8,7 @@
 <body>
     <div id="container">
         <p class="title">以下の内容で登録します。お間違いないですか？</p>
-        <form action="{{ route('register.process.complete') }}" method="POST">
+        <form action="{{ route('register.process') }}" method="POST">
             @csrf
             <div class="half_width">
                 <div class="width_50">
@@ -55,9 +55,7 @@
                 <button class="submit_btn" type="submit">登録</button>
             </div>
         </form>
-        <form action="{{ route('register.back') }}" method="GET">
-            <button class="back_btn" type="submit">戻る</button>
-        </form>
+        <button class="back_btn" type="submit" onclick="history.back()">戻る</button>
     </div>
 </body>
 </html>
