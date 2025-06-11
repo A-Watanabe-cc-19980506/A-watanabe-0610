@@ -52,7 +52,7 @@ class TopController extends Controller
     public function categoryShow($id)
     {
         $categorys = Category::find($id);
-        $products = Product::all();
+        $products = Product::where('category_id',$id)->get();
 
         return view("category", compact('categorys', 'products'));
     }

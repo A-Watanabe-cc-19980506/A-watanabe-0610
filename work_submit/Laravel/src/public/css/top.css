@@ -247,3 +247,10 @@ input[name="tab_item"] {
 .triple_div_child:hover {
     opacity: 80%;
 }
+
+.shot {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 500px;
+}
