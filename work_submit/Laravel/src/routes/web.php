@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RegisterFormController;
+use App\Http\Controllers\LoginAuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,10 +15,51 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+
+//登録フォーム
+Route::group(['middleware' => ['guest']], function () {
+  Route::group(['prefix' => '/register', 'as' => 'register.'], function () {
+    //登録画面トップ
+    Route::get('/input', function () {return view('/register/input');})->name('input');
+    //送信処理
+    Route::post('/input', [RegisterFormController::class, 'confirm'])->name('confirm');
+    //確認画面
+    Route::get('/confirm', function () {return view('/register/confirm');})->name('showConfirm');
+    //登録処理
+    Route::post('/confirm', [RegisterFormController::class, 'complete'])->name('complete');
+    //完了画面
+    Route::get('/complete', function () {return view('/register/complete');})->name('showComplete');
+  });
+});
+
+//ログイン
+Route::group(['middleware' => ['guest']], function () {
+  // ログイン画面
+  Route::get('login', function () {return view('login');})->name('login');
+  // ログイン処理
+  Route::post('login', [LoginAuthController::class, 'login'])->name('loginExec');
+});
+// ログアウト処理
+Route::group(['middleware' => ['auth']],function () {
+  Route::post('logout', [LoginAuthController::class, 'logout'])->name('logoutExec');
+});
+
+
+//ユーザー画面
+Route::group(['prefix' => '/user', 'as' => 'user.'], function () {
+  // ユーザー画面トップ
+  Route::get('/', function () {return view('user/top');})->name('top');
+});
+//ログイン済みユーザー
+Route::group(['middleware' => ['auth', 'can:user']], function () {
+});
+
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+Route::group(['middleware' => ['auth','can:admin']], function (){
+  Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
+    // 管理画面トップ
+    Route::get('/index', 'admin\AdminController@index')->name('index');
+    // 商品登録画面
+    Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  });
 });
