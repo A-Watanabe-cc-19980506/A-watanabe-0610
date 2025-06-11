@@ -1,0 +1,19 @@
+<html>
+  <head>
+    <title>ログイン</title>
+    <link rel="stylesheet" href="">
+  </head>
+  <body>
+    <div id="login_body">
+      <p class="title">ログイン</p>
+      <form method="post" action="">
+        <input type="hidden" name="login_form" value="login_value">
+          <label class="email" for="email">メールアドレス</label>
+          <br>
+          <input class=form_in id="email" type="email" name="email" required>
+          <br>
+          <label class="password" for="password">パスワード</label>
+          <br>
+          <input class=form_in id="password" type="password" name="password" required>
+          <br>
+        
