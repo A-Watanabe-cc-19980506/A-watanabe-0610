@@ -54,7 +54,7 @@
                                         <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
                                         <span>
                                             <div id="product_price{{ $product->id }}">
-                                                ¥{{ number_format($product->price) }}
+                                                ¥{{ number_format($product->getTaxedPriceAttribute()) }}
                                             </div>
                                         </span>
                                     </div>
@@ -80,9 +80,9 @@
                                 </div>
                                 <div class="product_bottom">
                                     <div class="img_space"></div>
-                                    <span>{{ $favorit->name }}</span>&nbsp;&nbsp;
+                                    <span class="product_name">{{ $favorit->name }}</span>&nbsp;&nbsp;
                                     <span class="product_price{{ $favorit->id }}">
-                                        ¥{{ number_format($favorit->price) }}
+                                        ¥{{ number_format($favorit->getTaxedPriceAttribute()) }}
                                     </span>
                                     <div class="img_space"></div>
                                 </div>

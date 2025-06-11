@@ -47,10 +47,10 @@
                                     </div>
                                     <div class="product_bottom">
                                         <div class="img_space"></div>
-                                        <span>{{ $product->name }}</span>&nbsp;&nbsp;
+                                        <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
                                         <span>
                                             <div id="product_price{{ $product->id }}">
-                                                ¥{{ number_format($product->price) }}
+                                                ¥{{ number_format($product->getTaxedPriceAttribute()) }}
                                             </div>
                                         </span>
                                         <div class="img_space"></div>

@@ -85,13 +85,7 @@
                     </script>
                 @endif
                 <p><span class="price" id="product_price{{ $products->id }}">
-                        <script> function getInteger(currency) {
-                                const id = document.getElementById('product_price{{ $products->id }}');
-                                const amount = currency;
-                                var formattedAmount = amount.toLocaleString('ja-JP', { style: 'currency', currency: 'JPY' });
-                                id.innerText = formattedAmount;
-                            }
-                            getInteger({{ $products->getTaxedPriceAttribute() }});</script>
+                        ¥{{ number_format($products->getTaxedPriceAttribute()) }}
                     </span>(税込)</p>
                 <div class="note">
                     <p><strong>注意事項</strong></p>

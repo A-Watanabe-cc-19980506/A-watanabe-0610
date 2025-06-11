@@ -25,7 +25,7 @@ class TopController extends Controller
     public function noticeIndex()
     {
         $today = Carbon::today();
-        $notices = Notice::whereDate('start_at', '>=', $today)->get();
+        $notices = Notice::whereDate('end_at', '>=', $today)->get();
         $notifications = Notice::all();
         return view("top_notice", compact('notices'));
     }
