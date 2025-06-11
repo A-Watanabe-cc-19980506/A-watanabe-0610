@@ -18,7 +18,15 @@ class RegistProductRequest extends FormRequest
     {
         return true;
     }
-
+    public function attributes()
+    {
+        return [
+            'category_id' => 'カテゴリID',
+            'name' => '商品名',
+            'price' => '価格',
+            'image_path' => '商品画像',
+        ];
+    }
     /**
      * Get the validation rules that apply to the request.
      *

@@ -18,7 +18,17 @@ class RegistUserRequest extends FormRequest
     {
         return true;
     }
-
+    public function attributes()
+    {
+        return [
+            'last_name_kana' => 'セイ',
+            'first_name_kana' => 'メイ',
+            'last_name_kanji' => '姓',
+            'first_name_kanji' => '名',
+            'email' => 'メールアドレス',
+            'password' => 'パスワード',
+        ];
+    }
     /**
      * Get the validation rules that apply to the request.
      *
@@ -39,7 +49,7 @@ class RegistUserRequest extends FormRequest
         if ($this->routeIs('login')) {
             return [
                 'email' => ['required', 'email'],
-                'password' => ['required']
+                'password' => ['required'],
             ];
         }
         return [];

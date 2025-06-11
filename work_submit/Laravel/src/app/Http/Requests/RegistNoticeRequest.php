@@ -24,6 +24,15 @@ class RegistNoticeRequest extends FormRequest
      *
      * @return array
      */
+    public function attributes()
+    {
+        return [
+            'title' => 'タイトル',
+            'text' => 'お知らせ',
+            'start_at' => 'お知らせ開始日',
+            'end_at' => 'お知らせ終了日',
+        ];
+    }
     public function rules()
     {
 

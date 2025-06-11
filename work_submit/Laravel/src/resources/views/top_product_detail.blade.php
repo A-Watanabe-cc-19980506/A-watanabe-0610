@@ -49,40 +49,10 @@
             <div class="right_div">
                 <p class="name_product">{{ $products->name }}</p>
                 @if(Auth::check())
-                    <span class="material-symbols-outlined {{ $isFavorited ? 'fav_on' : '' }}" id="fav_icon">favorite</span>
-                    <script>
-                        const favIcon = document.getElementById('fav_icon');
-                        let isProcessing = false;
-                        favIcon.addEventListener('click', () => {
-                            // 2度押し
-                            if (isProcessing) return;
-                            isProcessing = true;
-
-                            const icon = document.getElementById('fav_icon');
-                            const isFavorited = icon.classList.contains('fav_on');
-                            const url = isFavorited
-                                ? "{{ route('unfavorite', ['product' => $products->id]) }}"
-                                : "{{ route('favorite', ['product' => $products->id]) }}";
-                            fetch(url, {
-                                method: isFavorited ? 'DELETE' : 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                },
-                                body: JSON.stringify({})
-                            })
-                                .then(response => response.json())
-                                .then(data => {
-                                    favIcon.classList.toggle('fav_on');
-                                })
-                                .catch(error => {
-                                    console.error('お気に入り登録エラー:', error);
-                                })
-                                .finally(() => {
-                                    isProcessing = false; // 処理完了後に再度クリック許可
-                                });
-                        });
-                    </script>
+                    <span class="material-symbols-outlined {{ $isFavorited ? 'fav_on' : '' }}" id="fav_icon"
+                        data-favorite-url="{{ route('favorite', ['product' => $products->id]) }}"
+                        data-unfavorite-url="{{ route('unfavorite', ['product' => $products->id]) }}"
+                        data-csrf-token="{{ csrf_token() }}" onclick="favorite()">favorite</span>
                 @endif
                 <p><span class="price" id="product_price{{ $products->id }}">
                         ¥{{ number_format($products->getTaxedPriceAttribute()) }}
@@ -105,12 +75,12 @@
     </div>
     <span hidden="" id="hidden_product_id" data-product-id="1"></span>
     <span hidden="" id="hidden_user_id" data-user-id="1"></span>
-    <script src=""></script>
     <script>
         const elementHeight = document.querySelector('.top_area').offsetHeight;
         const container = document.getElementById("container");
         container.style.height = 'calc(100% - ' + elementHeight + 'px)';
     </script>
+    <script type="text/javascript" src="{{ asset('js/favorit.js') }}"></script>
 </body>
 
 </html>
