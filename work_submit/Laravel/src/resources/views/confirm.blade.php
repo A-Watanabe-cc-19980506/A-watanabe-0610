@@ -8,8 +8,6 @@
 <body>
     <div id="container">
         <p class="title">以下の内容で登録します。お間違いないですか？</p>
-        <form action="{{ route('register.process') }}" method="POST">
-            @csrf
             <div class="half_width">
                 <div class="width_50">
                     <div class="width_95">
@@ -51,9 +49,9 @@
                 <input id="email" class="text_input_w100" type='email' value="{{ $inputs['email'] }}" readonly>
                 <input type="hidden" name="email" value="{{ $inputs['email'] }}">
             </div>
-            <div>
+            <form action="{{ route('register.complete') }}" method="GET">
                 <button class="submit_btn" type="submit">登録</button>
-            </div>
+            </form>
         </form>
         <button class="back_btn" type="submit" onclick="history.back()">戻る</button>
     </div>

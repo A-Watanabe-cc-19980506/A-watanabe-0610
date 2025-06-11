@@ -19,7 +19,7 @@ use App\Http\Controllers\Admin\ProductController;
 
 // 管理者用のルート
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
-  Route::get('/', [AdminController::class, 'index'])->name('admin.index');
+  Route::get('/', [AdminController::class, 'index'])->name('index');
 
   Route::get('/product/add', [ProductController::class, 'create'])->name('product.add');
   Route::get('/product/all', [ProductController::class, 'index'])->name('product.all');
@@ -30,14 +30,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 });
 
 
-
 Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register.form');
 
 Route::post('/register/confirm',[RegisterController::class, 'confirm'])->name('register.confirm');
 
-Route::post('/register/process',[RegisterController::class, 'db_complete'])->name('register.process');
+Route::get('/register/complete',[RegisterController::class, 'complete'])->name('register.complete');
 
-Route::get('/register/complete',[RegisterController::class, 'showRegisterComplete'])->name('register.complete');
+// Route::get('/register/complete',[RegisterController::class, 'showRegisterComplete'])->name('register.complete');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 
