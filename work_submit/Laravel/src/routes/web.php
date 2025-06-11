@@ -49,9 +49,12 @@ Route::group(['middleware' => ['auth']],function () {
 Route::group(['prefix' => '/user', 'as' => 'user.'], function () {
   // ユーザー画面トップ
   Route::get('/', function () {return view('user/top');})->name('top');
-});
-//ログイン済みユーザー
-Route::group(['middleware' => ['auth', 'can:user']], function () {
+  //ログイン済みユーザー画面トップ
+  Route::group(['middleware' => ['auth', 'can:user']], function () {
+    Route::group(['prefix' => '/login', 'as' => 'login'], function () {
+      Route::get('/', function () {return view('user/login/loginTop');})->name('Top');
+    });
+  });
 });
 
 // 管理画面

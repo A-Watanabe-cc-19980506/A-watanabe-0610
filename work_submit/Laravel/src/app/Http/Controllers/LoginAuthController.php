@@ -20,7 +20,7 @@ class LoginAuthController extends Controller
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials) && $role == 0) {
             $request->session()->regenerate();
-            return redirect()->route('user.top');
+            return redirect()->route('user.loginTop');
         }elseif(Auth::attempt($credentials) && $role == 1){
             $request->session()->regenerate();
             return redirect()->route('admin.index');
@@ -35,6 +35,6 @@ class LoginAuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login');
+        return redirect()->route('user.top');
     }
 }

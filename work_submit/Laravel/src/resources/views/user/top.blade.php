@@ -9,10 +9,7 @@
 
 <body>
     <p>userTop</p>
-    <form action="{{ route('logoutExec')}}" method="POST">
-        @csrf
-        <button>logout</button>
-    </form>
+    <a href="{{route('login')}}">login</a>
 </body>
 
 </html>
