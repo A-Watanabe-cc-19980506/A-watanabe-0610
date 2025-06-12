@@ -1,10 +1,10 @@
 window.onload = function () {
-  
+
     const navclick = document.querySelectorAll('#nav a');
     const navclose = document.getElementById('nav-input');
     navclick.forEach(link => {
         link.addEventListener('click', () => {
-            navclose.checked = false; 
+            navclose.checked = false;
         });
     });
 
@@ -17,22 +17,18 @@ window.onload = function () {
     document.querySelector('.circletitle2').classList.add('circle2_after2');
     document.querySelector('.circletitle3').classList.add('circle3_after3');
 
-    const target = document.getElementsByClassName('.cirtext');
-    const position = Math.floor(window.innerHeight * .100);
+    const textappear = function(){
+    const target = document.getElementsByClassName('cirtext');
+    const position = Math.floor(window.innerHeight * .99); 
     for (let i = 0; i < target.length; i++) {
         let offsetTop = Math.floor(target[i].getBoundingClientRect().top);
-        if (offsetTop < position)
+        if (offsetTop < position) {
             target[i].classList.add('circle_text_after');
+        }
     }
+}
 
-
-    function textappear() {
-        (document.querySelectorAll('.cirtext')).forEach(function (element) {
-            element.classList.add('circle_text_after');
-        })
-    }
-
-    window.addEventListener('scroll', textappear, false);
+window.addEventListener('scroll', textappear, false);
 
 
     const slide = document.querySelectorAll('.slidediv');
