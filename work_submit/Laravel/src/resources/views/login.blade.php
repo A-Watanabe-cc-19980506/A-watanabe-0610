@@ -19,7 +19,7 @@
         @else
             <p class="title">ログイン</p>
             @error('login_error')
-                <p style="color:red;">
+                <p class="error_msg">
                     {{ $message }}
                 </p>
             @enderror
@@ -27,17 +27,17 @@
                 @csrf
                 <label class="input_label" for="email">メールアドレス</label>
                 <br>
-                <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email"
+                <input class="text_input_email" id="email" type="email" name="email"
                     value="{{ old('email') }}" required>
                 @error('email')
-                    <p style="color:red;">{{ $message }}</p>
+                    <p class="error_msg">{{ $message }}</p>
                 @enderror
                 <br>
                 <label class="input_label" for="password">パスワード</label>
                 <br>
                 <input class="text_input" id="password" type="password" name="password" required>
                 @error('password')
-                    <p style="color:red;">{{ $message }}</p>
+                    <p>{{ $message }}</p>
                 @enderror
                 <br>
                 <input class="submit_btn" type="submit" value="ログイン">

@@ -59,7 +59,7 @@
             <input class="submit_btn" type="submit" value="登録">
         </form>
         <div class="back_btn">
-            <a href="{{ Route('register', ['confirm' => 1]) }}">戻る</a>
+            <a href="{{ Route('register.form', ['confirm' => 1]) }}">戻る</a>
         </div>
     </div>
 

@@ -18,7 +18,15 @@ class RegistProductRequest extends FormRequest
     {
         return true;
     }
-
+    public function attributes()
+    {
+        return [
+            'category_id' => 'カテゴリID',
+            'name' => '商品名',
+            'price' => '価格',
+            'image_path' => '商品画像',
+        ];
+    }
     /**
      * Get the validation rules that apply to the request.
      *
@@ -30,24 +38,8 @@ class RegistProductRequest extends FormRequest
             return [
                 'category_id' => ['required', 'exists:categories,id'],
                 'name' => ['required', 'string', 'max:255'],
-                'price' => ['required', 'min:0', 'max:999999999'],
+                'price' => ['required', 'min:0', 'max:999999999', 'integer'],
                 'image_path' => ['required'],
-            ];
-        }
-        return [];
-    }
-    public function messages()
-    {
-        if ($this->routeIs('admin.products.store') || $this->routeIs('admin.products.update')) {
-            return [
-                'category_id.required' => 'カテゴリIDは必ず入力してください。',
-                'category_id.exists' => '存在しないカテゴリです。',
-                'name.required' => '商品名は必ず入力してください。',
-                'name.max' => '商品名は255文字以内で入力してください。',
-                'price.required' => '価格は必ず入力してください。',
-                'price.max' => '価格は1桁から9桁の間で指定してください。',
-                'price.min' => '価格は1桁から9桁の間で指定してください。',
-                'image_path.required' => '商品画像は必ず入力してください。'
             ];
         }
         return [];
@@ -55,7 +47,7 @@ class RegistProductRequest extends FormRequest
     protected function getRedirectUrl()
     {
         if ($this->routeIs('admin.products.store')) {
-            return Route('admin.product.add');
+            return Route('admin.products.create');
         }
         if ($this->routeIs('admin.products.update')) {
             return URL(url()->previous());

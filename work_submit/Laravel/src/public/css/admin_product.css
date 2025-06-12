@@ -26,6 +26,12 @@
     font-weight: bold;
 }
 
+.label_img{
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top:30px;
+}
+
 p {
     margin: 0;
 }
