@@ -11,7 +11,7 @@
 <body>
     <div id="container">
         <p class="title">ログアウト</p>
-        <form method="post" action="{{route('logoutExec')}}">
+        <form method="get" action="{{route('logoutExec')}}">
             @csrf
             <input class="submit_btn" type="submit" value="ログアウト">
         </form>

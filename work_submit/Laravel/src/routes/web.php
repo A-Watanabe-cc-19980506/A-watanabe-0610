@@ -44,27 +44,20 @@ Route::group(['middleware' => ['auth']],function () {
   // ログアウト画面
   Route::get('logout', function () {return view('logout');})->name('logout');
   // ログアウト処理
-  Route::post('logout', [LoginAuthController::class, 'logout'])->name('logoutExec');
+  Route::get('logoutExec', [LoginAuthController::class, 'logout'])->name('logoutExec');
 });
 
 
 //ユーザー画面
-Route::group(['prefix' => '/user', 'as' => 'user.'], function () {
-  // ユーザー画面トップ
-  Route::get('/', function () {return view('user/top');})->name('top');
-  //ログイン済みユーザー画面トップ
-  Route::group(['middleware' => ['auth', 'can:user']], function () {
-    Route::group(['prefix' => '/login', 'as' => 'login'], function () {
-      Route::get('/', function () {return view('user/login/loginTop');})->name('Top');
-    });
-  });
-});
+// ユーザー画面トップ
+Route::get('/', function () {return view('user/top');})->name('user.top');
+
 
 // 管理画面
 Route::group(['middleware' => ['auth','can:admin']], function (){
   Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
     // 管理画面トップ
-    Route::get('/index', 'admin\AdminController@index')->name('index');
+    Route::get('/', 'admin\AdminController@index')->name('index');
     // 商品登録画面
     Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
   });
