@@ -10,7 +10,7 @@
     <div id="container">
         <p class="title">ユーザー登録が完了しました。</p>
         <div class="top_btn">
-            <a href="{{ URL('top') }}">トップへ戻る</a>
+            <a href="{{ URL('/') }}">トップへ戻る</a>
         </div>
         <div class="login_btn">
             <a href="{{ URL('login') }}">ログイン</a>

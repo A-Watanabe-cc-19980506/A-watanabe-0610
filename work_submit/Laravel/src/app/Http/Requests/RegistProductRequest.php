@@ -38,7 +38,7 @@ class RegistProductRequest extends FormRequest
             return [
                 'category_id' => ['required', 'exists:categories,id'],
                 'name' => ['required', 'string', 'max:255'],
-                'price' => ['required', 'min:0', 'max:999999999'],
+                'price' => ['required', 'min:0', 'max:999999999', 'integer'],
                 'image_path' => ['required'],
             ];
         }
