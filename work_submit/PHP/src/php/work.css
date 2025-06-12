@@ -439,7 +439,8 @@ html{
 
 .form_row {
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    height: auto;
 }
 
 .form_item {
@@ -456,6 +457,7 @@ html{
 
 .form_item_text {
     font-family: serif;
+    text-align: center;
 }
 
 .form_content {
@@ -497,6 +499,10 @@ html{
     margin-top: 50px;
     text-align: center;
     font-family: serif;
+}
+
+.long_text{
+  word-break: break-all;
 }
 
 .button_div {

@@ -11,21 +11,21 @@
     $errors = [];
     
     if ($name === '' || mb_strlen($name) > 30) {
-    $errors['name'] = '名前を正しく入力してください（30文字以内）';
+    $errors['name'] = 'このフィールドに入力してください。';
     }
 
     $valid_ages = ['20歳未満', '20歳~29歳', '30歳~39歳', '40歳~49歳', '50歳~59歳', '60歳~69歳', '70歳以上'];
     if (!in_array($age, $valid_ages, true )) {
-      $errors['age'] = "年齢を選択してください";  
+      $errors['age'] = "これらのオプションから1つ選択してください。";  
     } 
     
 
     if (!in_array($gender,['男性','女性'], true)) {
-        $errors['gender'] = "性別を選択してください";
+        $errors['gender'] = "これらのオプションから1つ選択してください。";
     }
 
     if ($content === '' || mb_strlen($content) > 1000) {
-    $errors['content'] = 'お問い合わせ内容を正しく入力してください（1000文字以内）';
+    $errors['content'] = 'このフィールドに入力してください。';
     }
 
     if (!empty($errors)) {
@@ -33,6 +33,8 @@
     header('Location: work.php#inquiry_section');
     exit;
     }
+
+    $form = $_SESSION['form'];
 ?>
 
 <html>
@@ -44,9 +46,8 @@
     <body>
         <!--確認画面-->
         <!--入力画面-->
-        <form id="main_form" method="post" action="work_complete.php">
+        <form id="main_form" action="work_complete.php">
              <input type="hidden" name="back" value="1">
-             <input class="form_button" type="submit" value="戻る">
             <div class="form_contents">
                 <!--名前-->
                 <div class="form_row">
