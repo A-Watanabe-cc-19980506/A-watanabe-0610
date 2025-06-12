@@ -1,0 +1,39 @@
+<html>
+  <head>
+    <title>会員登録</title>
+  <link rel="" href="">
+  </head>
+  <body>
+    <div id="register_form">
+      <p class="title">会員登録</p>
+        <form method="post" action="">
+          <input type="hidden" name="register_form"value="register_value">
+          <div>
+            <label>セイ</label>
+            <input class="register_input" id="kana_lastname" type="text" name="kana_lastname" maxlength="30" required>
+          </div>
+          <div>
+            <label>メイ</label>
+            <input class="register_input" id="kana_name" type="text" name="kana_name" maxlength="30" required>
+          </div>
+          <div>
+            <label>姓</label>
+            <input class="register_input" id="lastname" type="text" name="lastname" maxlength="30" required>
+          </div>
+          <div>
+            <label>名</label>
+            <input class="register_input" id="name" type="text" name="name" maxlength="30" required>
+          </div>
+          <div>
+            <label>メールアドレス</label>
+            <input class="register_input" id="register_email" type="text" name="register_email" required>
+          </div>
+          <div>
+            <label>パスワード</label>
+            <input class="register_input" id="register_pas" type="text" name="register_pas" required>
+          </div>
+          <input class="log_form_button" type="submit" value="送信">
+        </form>
+    </div>
+  </body>
+</html>

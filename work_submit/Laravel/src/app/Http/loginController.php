@@ -14,6 +14,11 @@
           <br>
           <label class="password" for="password">パスワード</label>
           <br>
-          <input class=form_in id="password" type="password" name="password" required>
+          <input class=pas_form_in id="password" type="password" name="password" required>
           <br>
-        
+          <input class="log_form_button" type="submit" value="ログイン">
+        </form>
+      <a class="" href="">会員登録がまだの方はコチラ</a>
+    </div>
+  </body>
+</html>
