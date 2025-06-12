@@ -24,8 +24,8 @@ class RegistMemberRequest extends FormRequest
     public function rules()
     {
         return [
-            'last_name_kana' => 'required|regex:/\A[ァ-ヴー]+\z/u|max:30',
-            'first_name_kana' => 'required|regex:/\A[ァ-ヴー]+\z/u|max:30',
+            'last_name_kana' => 'required|max:30|regex:/\A[ァ-ヴー]+\z/u',
+            'first_name_kana' => 'required|max:30|regex:/\A[ァ-ヴー]+\z/u',
             'last_name_kanji' => 'required|max:30',
             'first_name_kanji' => 'required|max:30',
             'email' => 'required|email:strict|unique:users,email',

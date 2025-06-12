@@ -8,12 +8,12 @@
 </head>
 
 <body>
-    <p>userTop</p>
+    <p>userTop login</p>
     <form action="{{ route('logoutExec')}}" method="POST">
         @csrf
         <button>logout</button>
     </form>
-    
+
 </body>
 
 </html>

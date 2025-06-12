@@ -39,8 +39,11 @@ Route::group(['middleware' => ['guest']], function () {
   // ログイン処理
   Route::post('login', [LoginAuthController::class, 'login'])->name('loginExec');
 });
-// ログアウト処理
+// ログアウト
 Route::group(['middleware' => ['auth']],function () {
+  // ログアウト画面
+  Route::get('logout', function () {return view('logout');})->name('logout');
+  // ログアウト処理
   Route::post('logout', [LoginAuthController::class, 'logout'])->name('logoutExec');
 });
 

@@ -16,30 +16,30 @@
         <div class="input_row bottom_30">
             <div class="input_part">
                 <label class="input_label" for="last_name_kana">セイ</label>
-                <input class="text_input" type="text" id="last_name_kana" name="last_name_kana" value="{{ $input['last_name_kana'] }}" required maxlength="30">
+                <input class="text_input" type="text" id="last_name_kana" name="last_name_kana" value="{{ $input['last_name_kana'] }}" readonly>
             </div>
             <div class="input_part">
                 <label class="input_label" for="first_name_kana">メイ</label>
-                <input class="text_input" type="text" id="first_name_kana" name="first_name_kana" value="{{ $input['first_name_kana'] }}" required maxlength="30">
+                <input class="text_input" type="text" id="first_name_kana" name="first_name_kana" value="{{ $input['first_name_kana'] }}" readonly>
             </div>
         </div>
         <!--漢字-->
         <div class="input_row bottom_30">
             <div class="input_part">
                 <label class="input_label" for="last_name_kanji">姓</label>
-                <input class="text_input" type="text" id="last_name_kanji" name="last_name_kanji" value="{{ $input['last_name_kanji'] }}" required maxlength="30">
+                <input class="text_input" type="text" id="last_name_kanji" name="last_name_kanji" value="{{ $input['last_name_kanji'] }}"  readonly>
             </div>
             <div class="input_part">
 
                 <label class="input_label" for="first_name_kanji">名</label>
-                <input class="text_input" type="text" id="first_name_kanji" name="first_name_kanji" value="{{ $input['first_name_kanji'] }}" required maxlength="30">
+                <input class="text_input" type="text" id="first_name_kanji" name="first_name_kanji" value="{{ $input['first_name_kanji'] }}" readonly>
             </div>
         </div>
         <!--メールアドレス-->
         <div class="bottom_30">
             <label class="input_label" for="email">メールアドレス</label>
 
-            <input class="text_input" type="email" id="email" name="email" value="{{ $input['email'] }}" required>
+            <input class="text_input" type="email" id="email" name="email" value="{{ $input['email'] }}" readonly>
         </div>
         <form method="post" action="{{ route('register.complete') }}" style="margin-bottom: 15px;">
             @csrf

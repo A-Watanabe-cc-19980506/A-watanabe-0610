@@ -11,6 +11,7 @@ class RegisterFormController extends Controller
 {
     public function confirm(RegistMemberRequest $request)
     {
+        // 送信処理
         $formItems = ['last_name_kana', 'first_name_kana', 'last_name_kanji', 'first_name_kanji', "email", "password"];
         $input = $request->only($formItems);
         $request->session()->put('form_input',$input);
@@ -20,6 +21,7 @@ class RegisterFormController extends Controller
 
     public function complete(Request $request)
     {
+        // 登録処理
         $input = $request->session()->get('form_input');
         if (!$input) {
             return redirect()->route('register.input');
