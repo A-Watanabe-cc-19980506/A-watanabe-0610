@@ -254,3 +254,7 @@ input[name="tab_item"] {
     text-overflow: ellipsis;
     max-width: 500px;
 }
+
+.turn {
+    overflow-wrap: anywhere;
+}

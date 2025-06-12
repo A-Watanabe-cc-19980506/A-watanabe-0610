@@ -2,7 +2,7 @@
 
 <head>
     <title>{{ $products->name }}</title>
-    <link rel="stylesheet" href="{{ asset('css/top.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/top_detail.css') }}">
     <meta name="csrf-token" content="In2QhCVZKMDRQbBSKvN7srhk7GFD6sUcttMychSH">
     <!--Outlinedを読み込む場合-->
     <link rel="stylesheet"
@@ -18,8 +18,8 @@
 </head>
 
 <body>
-    <header class="top_area" style="height: 3rem;">
-        <div class="header_list" style="padding-top: 8px;">
+    <header class="top_area">
+        <div class="header_list">
             <div class="start-section">
                 <a href="{{ Route('top') }}"><img src="{{asset('img/logo.png')}}" alt="ロゴ画像" class="logo"></a>
             </div>
@@ -41,7 +41,7 @@
             </div>
         </div>
     </header>
-    <div id="container" style="height: calc(100% - 49px);">
+    <div id="container">
         <div class="product_div">
             <div class="left_div">
                 <img class="detail_image" src="{{ asset('storage/' . $products->image_path) }}">

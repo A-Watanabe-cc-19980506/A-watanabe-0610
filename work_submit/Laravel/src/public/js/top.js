@@ -5,6 +5,9 @@ const tabList = document.getElementsByClassName('tab_label');
 const listContent = document.getElementById('list_content');
 const favoriteContent = document.getElementById('favorite_content');
 const categoryContent = document.getElementById('category_content');
+listContent.style.display = 'block';
+favoriteContent.style.display = 'none';
+categoryContent.style.display = 'none';
 
 // clickイベント:コンテンツの表示/非表示切り替え
 tabList[0].addEventListener('click', function () {

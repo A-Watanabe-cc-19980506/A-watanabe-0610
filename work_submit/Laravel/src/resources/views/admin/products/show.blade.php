@@ -28,7 +28,7 @@
     <input type="hidden" name="category_id" value="{{$product->category_id}}">
     <input type="hidden" name="image_path" value="{{$product->image_path}}">
     <br>
-    <p class="label" style="margin-top:30px;">商品画像</p>
+    <p class="label_img">商品画像</p>
     <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->image_path }}" class="product_div">
     <br>
     <input class="submit_btn" type="submit" value="更新">

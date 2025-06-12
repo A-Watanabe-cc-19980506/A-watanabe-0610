@@ -2,15 +2,15 @@
 
 <head>
     <title>No Name</title>
-    <link rel="stylesheet" href="{{ asset('css/top.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/top_detail.css') }}">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
 <body>
 
     <body>
-        <header class="top_area" style="height: 3rem;">
-            <div class="header_list" style="padding-top: 8px;">
+        <header class="top_area">
+            <div class="header_list">
                 <div class="start-section">
                     <a href="{{ Route('top') }}"><img src="{{asset('img/logo.png')}}" alt="ロゴ画像" class="logo"></a>
                 </div>
@@ -33,7 +33,7 @@
             </div>
         </header>
         <div id="container">
-            <h1 style="text-align:center;">{{$categorys->category}}</h1>
+            <h1 class="category_h">{{$categorys->category}}</h1>
             @foreach ($products->chunk(3) as $favoritChunk)
                 <div class="triple_div_parent">
                     @foreach ($favoritChunk as $product)

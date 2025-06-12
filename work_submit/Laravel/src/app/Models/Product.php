@@ -11,7 +11,7 @@ class Product extends Model
 {
     use HasFactory;
     use SoftDeletes;
-
+    public const tax = '1.10';
     protected $fillable = [
         'name',
         'price',
@@ -37,7 +37,7 @@ class Product extends Model
 
     public function getTaxedPriceAttribute()
     {
-        return $this->price * 1.10;
+        return $this->price * Product::tax;
     }
     public function user()
     {

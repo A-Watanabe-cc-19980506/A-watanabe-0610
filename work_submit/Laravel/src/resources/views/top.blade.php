@@ -40,11 +40,11 @@
     </header>
     <div id="container">
         <!-- 一覧 -->
-        <div id="list_content" style="display: block;">
+        <div id="list_content">
             @foreach ($products->chunk(3) as $productChunk)
                 <div class="triple_div_parent">
                     @foreach ($productChunk as $product)
-                        <div class="triple_div_child" style="">
+                        <div class="triple_div_child">
                             <a class="product_link" href="{{ Route('Top_product_detail', $product->id)}}">
                                 <div class="product_list_div">
                                     <div class="product_upper">
@@ -67,7 +67,7 @@
         </div>
 
         <!-- お気に入り -->
-        <div id="favorite_content" style="display: none;">
+        <div id="favorite_content">
             @foreach (collect($favorites)->chunk(3) as $favoritChunk)
                 <div class="triple_div_parent">
                     @foreach ($favoritChunk as $favorit)
@@ -96,13 +96,13 @@
             @endif
         </div>
         <!-- カテゴリ -->
-        <div id="category_content" style="display: none;">
+        <div id="category_content">
             <div class="triple_div_parent">
                 <div class="triple_div_child">
                     <a class="product_link" href="{{ Route('Top_product_category', 1) }}">
                         <div class="product_upper">
                             <div class="img_space"></div>
-                            <img src=" img/category/toys.jpg" class="product_img">
+                            <img src=" img/category/fashion.jpg" class="product_img">
                             <div class="img_space"></div>
                         </div>
                         <div class="product_bottom">
@@ -116,7 +116,7 @@
                     <a class="product_link" href="{{ Route('Top_product_category', 2) }}">
                         <div class="product_upper">
                             <div class="img_space"></div>
-                            <img src="img/category/fashion.jpg" class="product_img">
+                            <img src="img/category/toys.jpg" class="product_img">
                             <div class="img_space"></div>
                         </div>
                         <div class="product_bottom">
