@@ -10,14 +10,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     die('不正なアクセスです。POSTでアクセスしてください。');
 }
 
-function h($str) {
+function userInformation($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
-$name = h($_POST['name'] ?? '');
-$age = h($_POST['age'] ?? '');
-$gender = h($_POST['gender'] ?? '');
-$content = h($_POST['content'] ?? '');
+$name = userInformation($_POST['name'] ?? '');
+$age = userInformation($_POST['age'] ?? '');
+$gender = userInformation($_POST['gender'] ?? '');
+$content = userInformation($_POST['content'] ?? '');
 
 $ageLabels = [
     '1' => '20歳未満',
