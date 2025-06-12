@@ -47,7 +47,7 @@ class RegistProductRequest extends FormRequest
     protected function getRedirectUrl()
     {
         if ($this->routeIs('admin.products.store')) {
-            return Route('admin.product.add');
+            return Route('admin.products.create');
         }
         if ($this->routeIs('admin.products.update')) {
             return URL(url()->previous());
