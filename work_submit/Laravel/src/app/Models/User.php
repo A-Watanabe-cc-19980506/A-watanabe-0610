@@ -28,9 +28,9 @@ class User extends Authenticatable
         'role'
     ];
 
-    const STATUS = [
-        '一般' => 0,
-        '管理者' =>1 ,
+    const ROLE = [
+        'user'  => 0,
+        'admin' => 1,
     ];
 
     /**

@@ -33,7 +33,7 @@ class RegisterFormController extends Controller
             'first_name_kanji' => $input['first_name_kanji'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'role' => User::STATUS['一般'],
+            'role' => User::ROLE['user'],
         ]);
         $request->session()->forget("form_input");
 
