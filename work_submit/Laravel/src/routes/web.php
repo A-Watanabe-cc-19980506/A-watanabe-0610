@@ -22,13 +22,9 @@ Route::group(['middleware' => ['guest']], function () {
     //登録画面トップ
     Route::get('/input', function () {return view('/register/input');})->name('input');
     //送信処理
-    Route::post('/input', [RegisterFormController::class, 'confirm'])->name('confirm');
-    //確認画面
-    Route::get('/confirm', function () {return view('/register/confirm');})->name('showConfirm');
+    Route::post('/confirm', [RegisterFormController::class, 'confirm'])->name('confirm');
     //登録処理
-    Route::post('/confirm', [RegisterFormController::class, 'complete'])->name('complete');
-    //完了画面
-    Route::get('/complete', function () {return view('/register/complete');})->name('showComplete');
+    Route::post('/complete', [RegisterFormController::class, 'complete'])->name('complete');
   });
 });
 

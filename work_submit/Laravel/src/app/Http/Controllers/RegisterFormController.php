@@ -33,10 +33,10 @@ class RegisterFormController extends Controller
             'first_name_kanji' => $input['first_name_kanji'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'role' => 0,
+            'role' => User::STATUS['一般'],
         ]);
         $request->session()->forget("form_input");
 
-        return redirect()->route('register.showComplete');
+        return view('register/complete');
     }
 }

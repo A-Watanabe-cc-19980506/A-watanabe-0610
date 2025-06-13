@@ -28,6 +28,11 @@ class User extends Authenticatable
         'role'
     ];
 
+    const STATUS = [
+        '一般' => 0,
+        '管理者' =>1 ,
+    ];
+
     /**
      * The attributes that should be hidden for serialization.
      *

@@ -11,15 +11,3 @@ class Controller extends BaseController
 {
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 }
-
-namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-
-class PostController extends Controller
-{
-    public function index()
-    {
-        return view('index'); // ビュー名を指定
-    }
-}
