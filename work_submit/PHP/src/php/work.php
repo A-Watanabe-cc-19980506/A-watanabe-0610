@@ -268,7 +268,7 @@ unset($_SESSION['form']);
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" required maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES) ?></textarea>
+                            <textarea class="form_textarea" name="content" ><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES) ?></textarea>
                             <?php if (!empty($errors['content'])): ?>
                                 <p class="error"><?= $errors['content'] ?></p>
                             <?php endif; ?>

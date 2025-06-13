@@ -12,7 +12,7 @@ $list1 = array(1,91,111,201);
 $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); 
 
-function plusforeach ($list) {
+function plusForeach ($list) {
     $total = 0;
     foreach($list as $value) {
         $total += $value;
@@ -20,7 +20,7 @@ function plusforeach ($list) {
     return $total;
 }
 
-function plusfor ($list) {
+function plusFor ($list) {
     $total = 0;
     for($i = 0; $i < count($list); $i++) {
         $total += $list[$i];
@@ -28,7 +28,7 @@ function plusfor ($list) {
     return $total;
 }
 
-function pluswhile($list) {
+function plusWhile($list) {
     $total= 0;
     $i =0;
     while ($i < count($list)) {
@@ -38,7 +38,7 @@ function pluswhile($list) {
     return $total;
 }
 
-echo plusforeach($list1) . "<br>";
-echo plusfor($list2) . "<br>";
-echo pluswhile($list3) . "<br>";
+echo plusForeach($list1) . "<br>";
+echo plusFor($list2) . "<br>";
+echo plusWhile($list3) . "<br>";
 ?>

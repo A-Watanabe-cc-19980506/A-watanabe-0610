@@ -1,12 +1,17 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['form'])) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['submitted']) || !isset($_SESSION['form'])) {
     header('Location: work.php');
     exit;
-}   
+}
+
+$form = $_SESSION['form'];
+
+unset($_SESSION['form']);
 session_unset();
 session_destroy();
+
 ?>
 
 <html>

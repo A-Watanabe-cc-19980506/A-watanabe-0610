@@ -11,21 +11,21 @@
     $errors = [];
     
     if ($name === '' || mb_strlen($name) > 30) {
-    $errors['name'] = 'このフィールドに入力してください。';
+    $errors['name'] = 'この項目は必須です。';
     }
 
     $valid_ages = ['20歳未満', '20歳~29歳', '30歳~39歳', '40歳~49歳', '50歳~59歳', '60歳~69歳', '70歳以上'];
     if (!in_array($age, $valid_ages, true )) {
-      $errors['age'] = "これらのオプションから1つ選択してください。";  
+      $errors['age'] = "この項目は必須です。";  
     } 
     
 
     if (!in_array($gender,['男性','女性'], true)) {
-        $errors['gender'] = "これらのオプションから1つ選択してください。";
+        $errors['gender'] = "この項目は必須です。";
     }
 
     if ($content === '' || mb_strlen($content) > 1000) {
-    $errors['content'] = 'このフィールドに入力してください。';
+    $errors['content'] = 'この項目は必須です。';
     }
 
     if (!empty($errors)) {
@@ -46,8 +46,8 @@
     <body>
         <!--確認画面-->
         <!--入力画面-->
-        <form id="main_form" action="work_complete.php">
-             <input type="hidden" name="back" value="1">
+        <form id="main_form" action="work_complete.php" method="post">
+             <input type="hidden" name="submitted" value="1">
             <div class="form_contents">
                 <!--名前-->
                 <div class="form_row">
@@ -55,8 +55,7 @@
                          <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input type ="hidden" name="name" value="<?= htmlspecialchars($_POST['name'], ENT_QUOTES) ?>">
-                        <p class="long_text"><?php echo $_POST["name"]; ?></p>
+                        <p class="long_text"><?= htmlspecialchars($form['name'], ENT_QUOTES) ?></p>
                     </div>
                 </div>
                 <!--年齢-->
@@ -65,8 +64,7 @@
                         <strong class="form_item_text">年齢</strong>
                     </div>
                     <div class="form_content">
-                        <input type ="hidden" name="age" value="<?= htmlspecialchars($_POST['age'], ENT_QUOTES) ?>">
-                        <p><?php echo $_POST["age"]; ?></p>
+                        <p><?= htmlspecialchars($form['age'], ENT_QUOTES) ?></p>
                     </div>
                 </div>
                 <!--性別-->
@@ -75,8 +73,7 @@
                         <strong class="form_item_text">性別</strong>
                     </div>
                     <div class="form_content">
-                        <input type ="hidden" name="gender" value="<?= htmlspecialchars($_POST['gender'], ENT_QUOTES) ?>">
-                        <p><?php echo $_POST["gender"]; ?></p>
+                        <p><?= htmlspecialchars($form['gender'], ENT_QUOTES) ?></p>
                     </div>
                 </div>
                  <!--問い合わせ-->
@@ -85,8 +82,7 @@
                          <strong class="form_item_text">お問い合わせ内容</strong>
                      </div>
                     <div class="form_content">
-                        <input type ="hidden" name="content" value="<?= htmlspecialchars($_POST['content'], ENT_QUOTES) ?>">
-                        <p class="long_text"><?= nl2br(htmlspecialchars($_POST['content'], ENT_QUOTES)) ?></p>
+                        <p class="long_text"><?= nl2br(htmlspecialchars($form['content'], ENT_QUOTES)) ?></p>
                     </div>
                 </div>
             </div>
