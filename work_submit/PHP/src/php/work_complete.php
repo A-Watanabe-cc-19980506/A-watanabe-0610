@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['submitted']) || !isset($_SESSION['form'])) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['form'])) {
     header('Location: work.php');
     exit;
 }

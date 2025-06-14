@@ -197,7 +197,7 @@ unset($_SESSION['form']);
                 <div class="select_button select_3"></div>
             </div>
         </div>
-        <!-- お問い合わせハリボテ -->
+        <!-- お問い合わせ -->
         <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
         <div class="inquiry" id="inquiry_section"> 
             <!--入力画面-->
@@ -268,7 +268,7 @@ unset($_SESSION['form']);
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" ><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES) ?></textarea>
+                            <textarea class="form_textarea" name="content" required maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES) ?></textarea>
                             <?php if (!empty($errors['content'])): ?>
                                 <p class="error"><?= $errors['content'] ?></p>
                             <?php endif; ?>

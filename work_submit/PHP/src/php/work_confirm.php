@@ -10,13 +10,15 @@
 
     $errors = [];
     
-    if ($name === '' || mb_strlen($name) > 30) {
+    if ($name === '') {
     $errors['name'] = 'この項目は必須です。';
+    } elseif (mb_strlen($name) > 30) {
+    $errors['name'] = '30文字以内で入力してください。';
     }
 
     $valid_ages = ['20歳未満', '20歳~29歳', '30歳~39歳', '40歳~49歳', '50歳~59歳', '60歳~69歳', '70歳以上'];
     if (!in_array($age, $valid_ages, true )) {
-      $errors['age'] = "この項目は必須です。";  
+      $errors['age'] = "値が不正です。";  
     } 
     
 
@@ -24,8 +26,10 @@
         $errors['gender'] = "この項目は必須です。";
     }
 
-    if ($content === '' || mb_strlen($content) > 1000) {
+    if ($content === '') {
     $errors['content'] = 'この項目は必須です。';
+    }elseif (mb_strlen($content) > 1000) {
+      $errors['content'] = '1000文字以内で入力してください。';  
     }
 
     if (!empty($errors)) {
@@ -47,7 +51,7 @@
         <!--確認画面-->
         <!--入力画面-->
         <form id="main_form" action="work_complete.php" method="post">
-             <input type="hidden" name="submitted" value="1">
+             <input type="hidden" name="confirm" value="1">
             <div class="form_contents">
                 <!--名前-->
                 <div class="form_row">
