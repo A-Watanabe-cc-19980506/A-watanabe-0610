@@ -14,22 +14,22 @@ class AdminController extends Controller
     return view('admin.index');
   }
 
-  public function back(){
+  public function admin_top(){
     return redirect()->route('admin.index');
   }
 
   public function users(){
     //商品情報
     $products = Product::select('id', 'name', 'price', 'image_path')->get();
-    $Product_info = [
-      'id_data' => $products->pluck('id')->toArray(),
-      'name_data' => $products->pluck('name')->toArray(), 
-      'price_data' => $products->pluck('price')->toArray(),
-      'image_data' => $products->pluck('image_path')->toArray()
+    $product_info = [
+      'id' => $products->pluck('id')->toArray(),
+      'name' => $products->pluck('name')->toArray(), 
+      'price' => $products->pluck('price')->toArray(),
+      'image' => $products->pluck('image_path')->toArray()
     ];
     //税金の計算
-    for( $i = 0 ;$i < count($Product_info['id_data']) ;$i++){
-      $Product_info['price_data'][$i] = round($Product_info['price_data'][$i]*1.1);
+    for( $i = 0 ;$i < count($product_info['id']) ;$i++){
+      $product_info['price'][$i] = round($product_info['price'][$i]*1.1);
     }
 
     //各ユーザーのお気に入り情報を取得
@@ -38,6 +38,6 @@ class AdminController extends Controller
       $favorite = Favorite::all()->where('user_id',Auth::user()->id)->pluck('product_id')->toArray();
     }
     
-    return view('users',['Product_info' => $Product_info],['favorite' => $favorite]);
+    return view('users',['product_info' => $product_info],['favorite' => $favorite]);
   }
 }

@@ -1,7 +1,7 @@
 <html>
     <head>
         <title>お知らせ一覧</title>
-        <link rel="stylesheet" href="{{ asset('/css/anc_list.css') }}">
+        <link rel="stylesheet" href="{{ asset('/css/notification.css') }}">
     </head>
     <body>
         <h1>お知らせ一覧</h1>

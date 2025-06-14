@@ -14,7 +14,7 @@
             </div>
             <div class="end-section">
                 <ul class="header_ul">
-                    <li class="header_li"><a class="li_a" href="{{route('announcement_list')}}">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{route('notification')}}">お知らせ</a></li>
                     <li class="header_li">
                         <a class="li_a" href="{{ route('logout')}}">
                             <?php

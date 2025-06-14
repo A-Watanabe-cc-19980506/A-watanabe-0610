@@ -22,7 +22,7 @@
         <a class="btn_notification" href="{{ route('admin.notification.list') }}">お知らせ一覧</a>
       </div>  
       <div class="btns">
-        <a class="btn_user_index"  href="{{ route('admin.users') }}">ユーザー画面</a>
+        <a class="btn_user_index"  href="{{ route('users') }}">ユーザー画面</a>
       </div>  
     </div>
   </body>
