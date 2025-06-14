@@ -199,9 +199,9 @@ unset($_SESSION['form']);
         </div>
         <!-- お問い合わせ -->
         <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
-        <div class="inquiry" id="inquiry_section"> 
+        <div class="inquiry" id="inquiry_section">
             <!--入力画面-->
-               <form id="main_form"  method="post" action="work_confirm.php">
+            <form id="main_form" method="post" action="work_confirm.php">
                 <div class="form_contents">
                     <!-- 名前-->
                     <div class="form_row">
@@ -209,7 +209,7 @@ unset($_SESSION['form']);
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($old['name'] ??'', ENT_QUOTES) ?>" required maxlength="30">
+                            <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>" required maxlength="30">
                             <?php if (isset($errors['name'])): ?>
                                 <p class="error"><?= $errors['name'] ?></p>
                             <?php endif; ?>
@@ -224,13 +224,13 @@ unset($_SESSION['form']);
                             <select class="form_select" type="select" name="age" required>
                                 <?php
                                 $age = [
-                                  1 => '20歳未満',
-                                  2 => '20歳~29歳',
-                                  3 => '30歳~39歳',
-                                  4 => '40歳~49歳',
-                                  5 => '50歳~59歳',
-                                  6 => '60歳~69歳',
-                                  7 => '70歳以上',  
+                                    1 => '20歳未満',
+                                    2 => '20歳~29歳',
+                                    3 => '30歳~39歳',
+                                    4 => '40歳~49歳',
+                                    5 => '50歳~59歳',
+                                    6 => '60歳~69歳',
+                                    7 => '70歳以上',
                                 ];
                                 foreach ($age as $value => $label) {
                                     $selected = (($old['age'] ?? '') === $label) ? 'selected' : '';
@@ -250,14 +250,14 @@ unset($_SESSION['form']);
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" <?= ($old['gender'] ?? '') === '男性' ? 'checked' : '' ?>  required > 
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" <?= ($old['gender'] ?? '') === '男性' ? 'checked' : '' ?> required>
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性" <?= ($old['gender'] ?? '') === '女性' ? 'checked' : '' ?>> 
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性" <?= ($old['gender'] ?? '') === '女性' ? 'checked' : '' ?>>
                                 <label for="radio2">女性</label>
                             </div>
-                        <?php if (!empty($errors['gender'])): ?>
+                            <?php if (!empty($errors['gender'])): ?>
                                 <p class="error"><?= $errors['gender'] ?></p>
                             <?php endif; ?>
                         </div>
