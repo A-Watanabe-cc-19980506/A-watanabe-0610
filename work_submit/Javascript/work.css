@@ -58,12 +58,20 @@
     z-index: 10002;
 }
 
+
 #nav_open {
-    display: inline-block;
-    width: 30px;
+    display: none;
+    width: 25px;
     height: 20px;
     vertical-align: middle;
     cursor: pointer;
+    border: none;
+}
+
+@media screen and (max-width: 400px) {
+    #nav_open {
+         display: inline-block;
+    }
 }
 
 #nav_open span {
@@ -76,9 +84,23 @@
     transition: 0.3s;
 }
 
+/* 開いたとき */
+#nav_content {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  z-index: 1000;
+  opacity: 0;
+}
 
-
-
+#nav_content_after{
+    display: block;
+    z-index: 1005;
+}
 
 
 

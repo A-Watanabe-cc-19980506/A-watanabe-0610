@@ -43,4 +43,10 @@ toggleButton3.addEventListener('click', () => {
 
 
 // ハンバーガーリンク
+const Button1 = document.getElementById('nav_open');
+const nav_content1 = document.getElementById('nav_content');
+const nav_content_after1 = document.getElementsByClassName('nav_content_after');
 
+Button1.addEventListener('click', () => {
+ nav_content1.classList.add('nav_content_after'); 
+});
