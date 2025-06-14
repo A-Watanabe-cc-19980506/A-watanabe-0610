@@ -51,7 +51,6 @@
         <!--確認画面-->
         <!--入力画面-->
         <form id="main_form" action="work_complete.php" method="post">
-             <input type="hidden" name="confirm" value="1">
             <div class="form_contents">
                 <!--名前-->
                 <div class="form_row">
