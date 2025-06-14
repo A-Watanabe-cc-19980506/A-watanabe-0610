@@ -8,6 +8,11 @@ use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
+  /**
+   * Run the database seeds.
+   *
+   * @return void
+   */
   public function run()
   {
     DB::table('users')->insert([
@@ -20,6 +25,16 @@ class UserSeeder extends Seeder
       'role' => 1,
       'created_at' => now(),
       'updated_at' => now(),
+    ]);
+
+    DB::table('users')->insert([
+      'last_name_kana' => 'テスト',
+      'first_name_kana' => 'タロウ',
+      'last_name_kanji' => 'てすと',
+      'first_name_kanji' => '太郎',
+      'email' => 'user000@sample.com',
+      'password' => Hash::make('user000'),
+      'role' => 0,
     ]);
   }
 }

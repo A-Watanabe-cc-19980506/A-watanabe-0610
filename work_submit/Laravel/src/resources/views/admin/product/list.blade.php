@@ -18,7 +18,7 @@
       <tr>
         <td>{{ $product->id }}</td>
         <td>{{ $product->name }}</td>
-        <td>{{ $product->category->category ?? '未分類' }}</td>
+        <td>{{ $product->category->name ?? '未分類' }}</td>
         <td>{{ $product->price }}</td>
         <td>
           <a href="{{ route('admin.product.detail', $product->id) }}">詳細</a>

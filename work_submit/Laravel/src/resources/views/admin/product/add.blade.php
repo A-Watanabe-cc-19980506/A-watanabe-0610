@@ -7,7 +7,7 @@
 @section('content')
   <div id="container">
     <!-- フォーム開始 -->
-    <form method="post" action="{{ route('admin.product.add') }}" enctype="multipart/form-data">
+    <form method="post" action="{{ route('admin.product.store') }}" enctype="multipart/form-data">
       @csrf
 
       <!-- カテゴリ -->
@@ -15,7 +15,9 @@
       <br>
       <select class="text_input_w100" name="category_id" required>
         @foreach($categories as $category)
-          <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->category }}</option>
+        <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+          {{ $category->name }}
+        </option>
         @endforeach
       </select>
       @if($errors->has('category_id'))
