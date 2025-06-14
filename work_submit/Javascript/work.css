@@ -377,14 +377,14 @@ html {
   border-radius: 50%;
   margin: auto;
   border: none;
+  transform: scale(1); 
+  transition: none;    
+  cursor: pointer;
 }
 
-.select_button:hover {
-  position: relative;
-  top: -10px;
-  /* scale: 2; */
-  width: 40px;
-  height: 40px;
+
+.select_button.selected {
+  transform: scale(1.5);
 }
 
 .button_cover {
@@ -564,7 +564,7 @@ footer {
   }
 
   .slider_content_3 {
-    background-image: url('/img/strawberry.jpg');
+    background-image: url('img/strawberry.jpg');
   }
 
   .content_title {

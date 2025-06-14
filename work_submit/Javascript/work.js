@@ -51,15 +51,28 @@ const sliders = document.querySelectorAll('.slider_div');
 const buttons = document.querySelectorAll('.select_button');
 
 buttons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-        sliders.forEach((slider, sIndex) => {
-            slider.classList.toggle('slider_div_hide', index !== sIndex);
-        });
-        buttons.forEach((btn, bIndex) => {
-            btn.style.transform = bIndex === index ? 'scale(1.5)' : 'scale(1)';
-            btn.style.transition = 'transform 0.3s';
-        });
+  button.addEventListener('click', () => {
+    // 表示切替
+    sliders.forEach((slider, i) => {
+      slider.classList.toggle('slider_div_hide', i !== index);
     });
+
+    // 拡大表示（selectedクラスの管理）
+    buttons.forEach((btn, i) => {
+      btn.classList.toggle('selected', i === index);
+    });
+  });
+});
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    // 全ボタンの style.transform をリセット
+    buttons.forEach(btn => {
+      btn.style.transform = '';  // 元に戻す
+    });
+    // 押したボタンだけ拡大
+    button.style.transform = 'scale(1.5)';
+  });
 });
 
 if (sliders.length > 0) {
@@ -73,7 +86,6 @@ if (sliders.length > 0) {
 
 const sendButton = document.querySelector('.form_button');
 if (sendButton) {
-    sendButton.addEventListener('click', () => {
-        alert('送信ボタンが押されました。\n実際の送信処理はここに実装してください。');
-    });
+    const newButton = sendButton.cloneNode(true);
+    sendButton.parentNode.replaceChild(newButton, sendButton);
 }
