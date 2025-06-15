@@ -1,0 +1,39 @@
+.item-number{
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+.form_row{
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+.form_item{
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+.form_item_text{
+    font-family: Serif;
+    text-align: center;
+}
+.form_content{
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+}
+.samll_form_content{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.long_text{
+    word-break: break-all;
+}
+.main-page-link-container{
+    width: 150px;
+    margin: 50px auto;
+}
