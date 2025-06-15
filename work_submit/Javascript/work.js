@@ -46,13 +46,10 @@ const Button1 = document.getElementById('nav_open');
 const nav_close = document.getElementsByClassName('nav_close');
 const nav_content = document.getElementsByClassName('nav_content');
 const nav_slide = document.getElementsByClassName('nav_slide');
-console.log(nav_close);
-// 
 
 
 Button1.addEventListener('click', () => {
   nav_close[0].classList.add('open');
-  // nav_content[0].classList.remove('slider_div');
    nav_slide[0].classList.add('open');
 });
 
@@ -61,8 +58,16 @@ Button1.addEventListener('click', () => {
 document.addEventListener('click', (e) => {
   if (!nav_content[0].contains(e.target) && !Button1.contains(e.target)) {
     nav_close[0].classList.remove('open');
-    // nav_content[0].classList.add('slider_div');
     nav_slide[0].classList.remove('open');
   }
 });
 
+// リンクを押すとメニューを閉じる
+const navLinks = document.querySelectorAll('.nav_content a');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    nav_close[0].classList.remove('open');
+    nav_slide[0].classList.remove('open');
+  });
+});

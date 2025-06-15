@@ -110,6 +110,8 @@
     transform: translateX(0);
 }
 
+/* 黒い背景 */
+
 .nav_close {
     position: fixed;
     z-index: 99;
