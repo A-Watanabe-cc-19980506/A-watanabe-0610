@@ -605,7 +605,7 @@ input:not([type="image" i]) {
     border: solid 1px silver;
 }
 
-.send_txte {
+.send_text {
     margin-top: 50px;
     text-align: center;
     font-family: serif;
