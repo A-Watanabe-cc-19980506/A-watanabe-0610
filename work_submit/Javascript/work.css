@@ -160,12 +160,19 @@ body {
 
 /* 果物紹介 */
 
+.fruit_descs_main {
+    /* width: 1200px; */
+    margin: 0 auto;
+
+}
+
 .fruit_descs_main>p {
     text-align: center;
     font-size: 24px;
 }
 
 .fruit_banner {
+    position: relative;
     width: 1200px;
     height: 600px;
     display: flex;
@@ -175,20 +182,25 @@ body {
 .banner_orange {
     position: absolute;
     z-index: 3;
+    width: 100%;
+    height: 100%;
 }
 
 .banner_grape {
     position: absolute;
     z-index: 2;
+    width: 100%;
+    height: 100%;
 }
 
 .banner_strawberry {
     position: absolute;
     z-index: 1;
+    width: 100%;
+    height: 100%;
 }
 
 .fruit_images {
-    position: absolute;
     width: 50%;
     height: 100%;
     object-fit: cover;
@@ -218,14 +230,14 @@ body {
 }
 
 .button_for_banner {
-    width: 100px;
+    width: 160px;
     display: flex;
     justify-content: space-between;
     margin: 0 auto;
 }
 
 
-.button_for_banner>input {
+.button_for_banner>button {
     width: 15px;
     height: 15px;
     border-radius: 50%;
@@ -233,14 +245,19 @@ body {
     padding: 0;
 }
 
+.button_for_banner>button:hover {
+    filter: brightness(0.7);
+
+}
+
 .button_orange {
     background-color: orange;
 }
 
 .button_grape {
-    background-color: #660976;
+    background-color: #a417bd;
 }
 
 .button_strawberry {
-    background-color: #cc2222;
+    background-color: #fd4a4a;
 }
