@@ -1,0 +1,120 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+
+input[type="hidden" i] {
+    display: none !important;
+}
+
+input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
+    overflow-clip-margin: 0px !important;
+    overflow: clip !important;
+}
+
+input[type="hidden" i] {
+    appearance: none;
+    background-color: initial;
+    cursor: default;
+    padding: initial;
+    border: initial;
+}
+
+input:not([type="file" i], [type="image" i], [type="checkbox" i], [type="radio" i]) {}
+
+input {
+    text-rendering: auto;
+    color: fieldtext;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: normal;
+    text-transform: none;
+    text-indent: 0px;
+    text-shadow: none;
+    text-align: start;
+    -webkit-rtl-ordering: logical;
+    margin: 0em;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.text_input_w100 {
+    width: 100%;
+    border: solid 1px lightgray;
+    margin-bottom: 30px;
+    height: 5.6%;
+}
+
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+
+input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
+    overflow-clip-margin: 0px !important;
+    overflow: clip !important;
+}
+
+input[type="text" i] {
+    padding-block: 1px;
+    padding-inline: 2px;
+}
+
+input {
+    text-rendering: auto;
+    color: fieldtext;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: normal;
+    text-transform: none;
+    text-indent: 0px;
+    text-shadow: none;
+    display: inline-block;
+    text-align: start;
+    appearance: auto;
+    -webkit-rtl-ordering: logical;
+    cursor: text;
+    background-color: field;
+    margin: 0em;
+    padding: 1px 0px;
+}
+
+.submit_btn {
+    width: 100%;
+    color: white;
+    background-color: red;
+    border: none;
+    height: 5.6%;
+    font-weight: bold;
+    display: block;
+    margin: 0 auto;
+    text-align: center;
+}
+
+form {
+    display: block;
+    margin-top: 0em;
+    unicode-bidi: isolate;
+    margin-block-end: 1em;
+}
+
+.back_btn a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0, 100, 255);
+    height: 5.6%;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+}

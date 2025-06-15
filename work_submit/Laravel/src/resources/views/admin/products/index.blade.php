@@ -23,11 +23,11 @@
                     </td>
                     <td>{{ $product->price }}</td>
                     <td>
-                        <a href="{{ route('admin.product.show', $product->id) }}">詳細</a>
+                        <a href="{{ route('admin.products.show', $product->id) }}">詳細</a>
                     </td>
                     <td>
-                        <a href="{{ route('admin.product.delete', $product->id) }}">削除</a>
-                 <form action="{{ route('admin.product.detail', $product->id) }}" method="POST" style="display:inline;">
+                  
+                 <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" style="display:inline;">
                      @csrf
                      @method('DELETE')
                        <button type="submit" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;"

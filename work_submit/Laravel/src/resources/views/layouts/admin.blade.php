@@ -22,11 +22,11 @@
                                 <a class="li_a" href="{{ route('admin.index') }}">管理画面TOP</a>
                             </li>
                             <li class="header_li">
-                                <a class="li_a" href="{{ route('admin.notice.index') }}">お知らせ</a>
+                                <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
                             </li>
                         @else
                             <li class="header_li">
-                                <a class="li_a" href="{{ route('admin.notice.index') }}">お知らせ</a>
+                                <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
                             </li>
                         @endif
                         <li class="header_li">
@@ -38,7 +38,7 @@
                     @endauth
                     @guest
                         <li class="header_li">
-                            <a class="li_a" href="{{ route('notice.index') }}">お知らせ</a>
+                            <a class="li_a" href="{{ route('notification.index') }}">お知らせ</a>
                         </li>
                         <li class="header_li">
                             <a class="li_a" href="{{ route('login') }}">ログイン</a>

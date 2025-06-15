@@ -25,7 +25,7 @@ element.style {
     top: 50%;
     transform: translateY(-50%);
 }
-.right_div{
+.right_div {
     width: 50%;
     padding: 10px;
 }
@@ -54,7 +54,7 @@ strong {
     align-items: center;
     margin: 0 auto;
     padding: 10px 25px;
-    color: #FFF;
+    color: #fff;
     transition: 0.3s ease-in-out;
     font-weight: 600;
     background: rgb(255, 0, 0);
@@ -169,7 +169,7 @@ input {
     display: block;
 }
 
-.products_tub_list input:checked+.tab_label {
+.products_tub_list input:checked + .tab_label {
     background: linear-gradient(transparent 95%, red 95%);
 }
 
@@ -344,7 +344,7 @@ element.style {
     background-color: #f5f5f5;
 }
 .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined';
+    font-family: "Material Symbols Outlined";
     font-weight: normal;
     font-style: normal;
     font-size: 24px;
@@ -355,16 +355,16 @@ element.style {
     white-space: nowrap;
     word-wrap: normal;
     direction: ltr;
-    -webkit-font-feature-settings: 'liga';
+    -webkit-font-feature-settings: "liga";
     -webkit-font-smoothing: antialiased;
 }
 .fav_on {
     color: black;
     cursor: pointer;
 }
-.fav_on.active{
+.fav_on.active {
     color: red;
 }
 .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 48;
 }

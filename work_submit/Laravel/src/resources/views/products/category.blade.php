@@ -16,7 +16,7 @@
         <div class="end-section">
             <ul class="header_ul">
                 <li class="header_li">
-                    <a class="li_a" href="{{ route('admin.notice.index') }}">お知らせ</a>
+                    <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
                 </li>
                 <li class="header_li">
                     <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
@@ -38,7 +38,7 @@
         <div class="triple_div_parent">
             @forelse($products as $product)
                 <div class="triple_div_child">
-                    <a class="product_link" href="{{ route('product.detail', $product->id) }}">
+                    <a class="product_link" href="{{ route('product.show', $product->id) }}">
                         <div class="product_upper">
                             <div class="img_space"></div>
                             @if($product->image_path)
