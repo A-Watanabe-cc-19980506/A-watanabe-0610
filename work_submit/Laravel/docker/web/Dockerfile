@@ -1,4 +1,4 @@
-FROM nginx:1.20-alpine
+FROM --platform=$BUILDPLATFORM nginx:1.20-alpine
 
 ENV TZ Asia/Tokyo
 
