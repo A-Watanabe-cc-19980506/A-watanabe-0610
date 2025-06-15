@@ -1,15 +1,15 @@
 // スライド
 
-window.addEventListener('scroll',function(){
-   const scroll = window.scrollY;
-   const windowHeight = window.innerHeight;
-   const boxes = document.querySelectorAll('.content_text');
-   boxes.forEach(function(box) { 
-      const distanceToBox = box.offsetTop;
-      if(scroll + windowHeight > distanceToBox) {
-         box.classList.add('content_text_after');
-      }
-   });
+window.addEventListener('scroll', function () {
+  const scroll = window.scrollY;
+  const windowHeight = window.innerHeight;
+  const boxes = document.querySelectorAll('.content_text');
+  boxes.forEach(function (box) {
+    const distanceToBox = box.offsetTop;
+    if (scroll + windowHeight > distanceToBox) {
+      box.classList.add('content_text_after');
+    }
+  });
 });
 
 console.log(btn1)
@@ -24,29 +24,43 @@ const targetElement3 = document.getElementById('explanation_s');
 const slider = document.getElementsByClassName('slider_div');
 
 toggleButton1.addEventListener('click', () => {
- targetElement1.classList.remove('slider_div'); 
+  targetElement1.classList.remove('slider_div');
   targetElement2.classList.add('slider_div');
   targetElement3.classList.add('slider_div');
 });
 
-toggleButton2.addEventListener('click',() => {
-  targetElement1.classList.add('slider_div'); 
+toggleButton2.addEventListener('click', () => {
+  targetElement1.classList.add('slider_div');
   targetElement2.classList.remove('slider_div');
   targetElement3.classList.add('slider_div');
 });
 
 toggleButton3.addEventListener('click', () => {
- targetElement1.classList.add('slider_div'); 
+  targetElement1.classList.add('slider_div');
   targetElement2.classList.add('slider_div');
   targetElement3.classList.remove('slider_div');
 });
 
 
-// ハンバーガーリンク
+// ハンバーガーメニュー
 const Button1 = document.getElementById('nav_open');
-const nav_content1 = document.getElementById('nav_content');
-const nav_content_after1 = document.getElementsByClassName('nav_content_after');
+const nav_close = document.getElementsByClassName('nav_close');
+const nav_content = document.getElementsByClassName('nav_content');
 
 Button1.addEventListener('click', () => {
- nav_content1.classList.add('nav_content_after'); 
+nav_close[0].classList.remove('slider_div');
+  nav_content[0].classList.remove('slider_div');
 });
+
+
+  // メニュー外をクリックしたときにメニューを閉じる
+  document.addEventListener('click', (e) => {
+    if (!nav_content[0].contains(e.target) && !Button1.contains(e.target)) {
+      nav_close[0].classList.add('slider_div');
+      nav_content[0].classList.add('slider_div');
+    }
+  });
+
+console.log(Button1);
+console.log(nav_close.classList);
+console.log(nav_content.classList);
