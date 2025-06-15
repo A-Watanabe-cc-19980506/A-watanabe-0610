@@ -6,14 +6,21 @@
 </head>
 <body>
     <div id="container">
+    
         <form method="post" action="{{ route('admin.products.show', $product->id) }}" enctype="multipart/form-date">
         @method('PUT')
         @csrf
         <label class="input_label" for="name">商品名</label>
         <input type="text" class="text_input_w100" name="name" value="{{ $product->name }}" required maxlength="255">
+        @error('name')
+    <div style="color:red;">{{ $message }}</div>
+        @enderror
         <br>
         <label class="input_label" for="price">値段</label>
         <input type="number" class="text_input_w100" name="price" value="{{ $product->price }}" required min="0" max="999999999">
+        @error('price')
+    <div style="color:red;">{{ $message }}</div>
+        @enderror
         <br>
         <p class="label">カテゴリ</p>
         <span>ファッション</span>

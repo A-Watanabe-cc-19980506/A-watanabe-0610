@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
+use App\Http\Requests\RegistProductRequest;
 
 class ProductController extends Controller
 {
@@ -24,28 +25,12 @@ class ProductController extends Controller
     }
 
     // 商品登録（DB保存）
-    public function store(Request $request)
+    public function store(RegistProductRequest $request)
     {
-        $messages = [
-            'name.required'        => '商品名は必ず入力してください。',
-            'price.required'       => '価格は必ず入力してください。',
-            'price.max'            => '価格は1桁から9桁の間で指定してください。',
-            'price.min'            => '価格は1桁から9桁の間で指定してください。',
-            'category_id.required' => 'カテゴリは必ず入力してください。',
-            'category_id.exists'   => '存在しないカテゴリです。',
-            'image_path.image'     => '商品画像は画像ファイルを指定してください。',
-        ];
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'price' => 'required|numeric|min:0|max:999999999',
-            'category_id' => 'required|exists:categories,id',
-            'image_path' => 'nullable|image|max:2048',
-        ], $messages);
-
         $product = new Product();
-        $product->name = $validated['name'];
-        $product->price = $validated['price'];
-        $product->category_id = $validated['category_id'];
+        $product->name = $request->name;
+        $product->price = $request->price;
+        $product->category_id =$request->category_id;
         $product->display_flg = 1;
 
         if ($request->hasFile('image_path')) {
@@ -74,17 +59,12 @@ class ProductController extends Controller
     }
 
     // 商品更新
-    public function update(Request $request, $id)
+    public function update(RegistProductRequest $request, $id)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'price' => 'required|numeric',
-            'category_id' => 'required|exists:categories,id',
-        ]);
         $product = Product::findOrFail($id);
-        $product->name = $validated['name'];
-        $product->price = $validated['price'];
-        $product->category_id = $validated['category_id'];
+        $product->name = $request->name;
+        $product->price = $request->price;
+        $product->category_id = $request->category_id;
         $product->save();
         return redirect()->route('admin.products.index');
     }
