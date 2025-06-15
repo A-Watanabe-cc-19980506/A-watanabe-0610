@@ -1,6 +1,4 @@
 
-
-
 <!-- 会員登録 register-->
 <html>
   <head>

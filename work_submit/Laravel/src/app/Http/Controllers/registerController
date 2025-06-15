@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class registerController extends Controller
+{
+    public function register()
+    {
+        view('auth.register');
+    }
+    public function registerUser(Request $request)
+    {
+        return view('')
+    }
+}
+

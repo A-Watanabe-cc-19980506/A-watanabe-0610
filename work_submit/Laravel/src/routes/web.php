@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -20,3 +21,19 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+
+// 登録画面たち
+use App\Http\Controllers\registerController;
+
+Route::group(['prefix' => '/register', 'as' => 'register.'], function () {
+  // 登録画面
+  Route::get('/', function () {
+    return view('register');
+});
+// 確認画面
+    Route::get('/confirm', [registerController::class, 'confirm'])->name('confirm');
+// 完了画面
+    Route::get('/complete', [registerController::class, 'complete'])->name('complete');
+});
+
