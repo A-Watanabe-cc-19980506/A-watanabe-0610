@@ -18,8 +18,8 @@
                 <tr>
                     <td>{{ $notification->id }}</td>
                     <td>{{ $notification->title }}</td>
-                    <td>{{ $notification->start_date }}</td>
-                    <td>{{ $notification->end_date }}</td>
+                    <td>{{ $notification->start_at }}</td>
+                    <td>{{ $notification->end_at }}</td>
                     <td>
                         <a href="{{ route('admin.notifications.show', $notification->id) }}">詳細</a>
                     </td>

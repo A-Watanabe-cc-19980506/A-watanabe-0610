@@ -18,22 +18,22 @@
             <br>
             <label class="input_label" for="body">お知らせ内容</textarea>
             <br>
-            <textarea style="height: 11.2%" class="text_input_w100" name="body" required maxlength="255"></textarea>
-             @error('body')
+            <textarea style="height: 11.2%" class="text_input_w100" name="text" required maxlength="255"></textarea>
+             @error('text')
     <div style="color:red;">{{ $message }}</div>
              @enderror
             <br>
-            <label class="input_label" for="start_date">お知らせ開始日</label>
+            <label class="input_label" for="start_at">お知らせ開始日</label>
             <br>
-            <input class="text_input_w100" type="date" name="start_date" required>
-             @error('start_date')
+            <input class="text_input_w100" type="date" name="start_at" required>
+             @error('start_at')
     <div style="color:red;">{{ $message }}</div>
         @enderror
             <br>
-            <label class="input_label" for="end_date">お知らせ終了日</label>
+            <label class="input_label" for="end_at">お知らせ終了日</label>
             <br>
-            <input class="text_input_w100" type="date" name="end_date" required>
-             @error('end_date')
+            <input class="text_input_w100" type="date" name="end_at" required>
+             @error('end_at')
     <div style="color:red;">{{ $message }}</div>
         @enderror
             <br>

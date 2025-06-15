@@ -22,9 +22,9 @@ class NotificationController extends Controller
 
         $notification = new Notification();
         $notification->title = $request->title;
-        $notification->start_date = $request->start_date;
-        $notification->end_date = $request->end_date;
-        $notification->body = $request->body;
+        $notification->start_at = $request->start_at;
+        $notification->end_at = $request->end_at;
+        $notification->text = $request->text;
         $notification->save();
 
         return redirect()->route('admin.notifications.index', ['id' => $notification->id]);
@@ -42,9 +42,9 @@ class NotificationController extends Controller
      
         $notification = new Notification();
         $notification->title = $request->title;
-        $notification->start_date = $request->start_date;
-        $notification->end_date = $request->end_date;
-        $notification->body = $request->body;
+        $notification->start_at = $request->start_at;
+        $notification->end_at = $request->end_at;
+        $notification->text = $request->text;
         $notification->save();
 
     return redirect()->route('admin.notifications.index');
