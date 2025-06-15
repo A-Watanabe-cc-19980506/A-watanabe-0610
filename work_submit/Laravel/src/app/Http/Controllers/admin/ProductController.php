@@ -62,7 +62,7 @@ class ProductController extends Controller
     public function show($id)
     {
         $product = Product::findOrFail($id);
-        return view('admin.products.detail', compact('product'));
+        return view('admin.products.show', compact('product'));
     }
 
     // 商品編集フォーム表示

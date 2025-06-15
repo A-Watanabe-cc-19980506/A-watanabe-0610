@@ -14,17 +14,17 @@
                     <th style="text-align: left; padding-right: 40px;">詳細</th>
                     <th style="text-align: left; padding-right: 40px;">削除</th>
                 </tr>
-                @foreach($notices as $notice)
+                @foreach($notifications as $notification)
                 <tr>
-                    <td>{{ $notice->id }}</td>
-                    <td>{{ $notice->title }}</td>
-                    <td>{{ $notice->start_date }}</td>
-                    <td>{{ $notice->end_date }}</td>
+                    <td>{{ $notification->id }}</td>
+                    <td>{{ $notification->title }}</td>
+                    <td>{{ $notification->start_date }}</td>
+                    <td>{{ $notification->end_date }}</td>
                     <td>
-                        <a href="{{ route('admin.notice.detail', $notice->id) }}">詳細</a>
+                        <a href="{{ route('admin.notifications.show', $notification->id) }}">詳細</a>
                     </td>
                     <td>
-                     <form action="{{ route('admin.notice.destroy', $notice->id) }}" method="POST" style="display:inline;">
+                     <form action="{{ route('admin.notifications.destroy', $notification->id) }}" method="POST" style="display:inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit"style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0";

@@ -4,10 +4,10 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\NoticeController as UserNoticeController;
+use App\Http\Controllers\NotificationController as UserNotificationController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController as AdminProductController; 
-use App\Http\Controllers\admin\NoticeController as AdminNoticeController;
+use App\Http\Controllers\admin\NotificationController as AdminNotificationController;
 
 // ホーム画面
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,31 +27,17 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // 一般
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
-Route::get('/products/{id}', [ProductController::class, 'detail'])->name('products.detail');
+Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/category/{id}', [ProductController::class, 'category'])->name('products.category');
-Route::get('/notifications', [NoticeController::class, 'index'])->name('notice.index');
-Route::get('/notifications/{id}', [UserNoticeController::class, 'detail'])->name('notice.detail'); 
+Route::get('/notifications', [UserNotificationController::class, 'index'])->name('notification.index');
+Route::get('/notifications/{id}', [UserNotificationController::class, 'show'])->name('notification.show'); 
 
 // 管理画面
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'admin.redirect']], function() {
-Route::get('/', [AdminController::class, 'index'])->name('index');
-Route::get('/home', [HomeController::class, 'index'])->name('home.index');
-
-// 商品管理
-Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
-Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
-Route::post('/products', [AdminProductController::class, 'store'])->name('products.store');
-Route::get('/products/{id}', [AdminProductController::class, 'show'])->name('products.detail');
-Route::put('/products/{id}', [AdminProductController::class, 'update'])->name('products.update');
-Route::delete('/products/{id}', [AdminProductController::class, 'destroy'])->name('products.destroy');
-
-// お知らせ管理
-Route::get('/notifications/create', [AdminNoticeController::class, 'create'])->name('notice.create');
-Route::post('/notifications', [AdminNoticeController::class, 'store'])->name('notice.store');
-Route::get('/notifications', [AdminNoticeController::class, 'index'])->name('notice.index');
-Route::get('/notifications/{id}', [AdminNoticeController::class, 'detail'])->name('notice.detail');
-Route::delete('/notifications/{id}', [AdminNoticeController::class, 'destroy'])->name('notice.destroy');
-Route::put('/notifications/{id}', [AdminNoticeController::class, 'update'])->name('notice.update');
-
+    Route::get('/', [AdminController::class, 'index'])->name('index');  // 管理画面TOP
+    Route::resources([
+        'products' => AdminProductController::class,    // 商品管理
+        'notifications' => AdminNotificationController::class,  // お知らせ管理
+    ]);
 });
 ?>

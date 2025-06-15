@@ -6,7 +6,7 @@
 </head>
 <body>
     <div id="container">
-        <form method="post" action="{{ route('admin.product.detail', $product->id) }}" enctype="multipart/form-date">
+        <form method="post" action="{{ route('admin.products.show', $product->id) }}" enctype="multipart/form-date">
         @method('PUT')
         @csrf
         <label class="input_label" for="name">商品名</label>
@@ -27,6 +27,6 @@
         <input type="submit" class="submit_btn" value="更新">
         </form>
         <div class="back_btn">
-            <a href="{{ route('admin.product.index') }}">戻る</a>
+            <a href="{{ route('admin.products.index') }}">戻る</a>
 </body>
 </html>

@@ -23,7 +23,7 @@
                     </td>
                     <td>{{ $product->price }}</td>
                     <td>
-                        <a href="{{ route('admin.products.detail', $product->id) }}">詳細</a>
+                        <a href="{{ route('admin.products.show', $product->id) }}">詳細</a>
                     </td>
                     <td>
                   

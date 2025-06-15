@@ -21,7 +21,7 @@
                     <td>¥{{ number_format($product->price) }}</td>
                     <td>
                         {{-- 一般ユーザー用の詳細ルートに飛ばす --}}
-                        <a href="{{ route('product.detail', $product->id) }}">詳細</a>
+                        <a href="{{ route('product.show', $product->id) }}">詳細</a>
                     </td>
                 </tr>
                 @empty

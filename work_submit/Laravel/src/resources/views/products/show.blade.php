@@ -1,7 +1,7 @@
 <html>
     <head>
         <title>{{ $product->name }}</title>
-        <link rel="stylesheet" href="{{ asset('css/detail.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/show.css') }}">
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
     </head>
     <body>
@@ -16,7 +16,7 @@
             <div class="end-section">
                 <ul class="header_ul">
                     <li class="header_li">
-                        <a class="li_a" href="{{ route('admin.notice.index') }}">お知らせ</a>
+                        <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
                     </li>
                     <!-- <li class="header_li">
                     <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>

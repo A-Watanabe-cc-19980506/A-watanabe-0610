@@ -20,7 +20,7 @@
                     @if(Auth::user()->is_admin)
         <!-- 管理者 -->
                 <li class="header_li">
-                <a class="li_a" href="{{ route('admin.notice.index') }}">お知らせ</a>
+                <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
                 </li>
                 <li class="header_li">
                 <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
@@ -28,7 +28,7 @@
                 @else
         <!-- 一般 -->
                 <li class="header_li">
-                <a class="li_a" href="{{ route('notice.index') }}">お知らせ</a>
+                <a class="li_a" href="{{ route('notification.index') }}">お知らせ</a>
                 </li>
                 @endif
         <!-- ログアウト-->
@@ -41,7 +41,7 @@
                 @endauth
                 @guest
                 <li class="header_li">
-                    <a class="li_a" href="{{ route('notice.index') }}">お知らせ</a>
+                    <a class="li_a" href="{{ route('notification.index') }}">お知らせ</a>
                 </li>
                 <li class="header_li">
                     <a class="li_a" href="{{ route('login') }}">ログイン</a>
@@ -67,7 +67,7 @@
             <div class="triple_div_parent">
                 @foreach($products as $product)
                 <div class="triple_div_child">
-                    <a class="product_link" href="{{ route('admin.products.detail', $product->id) }}">
+                    <a class="product_link" href="{{ route('admin.products.show', $product->id) }}">
                         <div class="product_list_div">
                             <div class="product_upper">
                                 @if($product->image_path)

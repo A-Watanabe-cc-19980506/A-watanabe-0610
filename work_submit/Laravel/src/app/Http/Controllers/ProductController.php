@@ -12,9 +12,9 @@ class ProductController extends Controller
     return view('product.index', compact('categories', 'products'));
 }
 
-    public function detail($id) {
+    public function show($id) {
         $product = Product::where('display_flg', 1)->findOrFail($id);
-        return view('product.detail', compact('product'));
+        return view('product.show', compact('product'));
     }
     public function category($id)
     {

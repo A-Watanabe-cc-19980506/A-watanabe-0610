@@ -4,42 +4,60 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Notification;
 
 class NotificationController extends Controller
 {
-    // 通知一覧表示
-    public function index()
-    {
-        // return view('admin.index');
+    public function create() {
+         return view('admin.notifications.create');
     }
 
-    // 通知新規作成フォーム表示
-    public function create()
-    {
-        //
+    public function index() {
+        $notifications = Notification::all();
+        return view('admin.notifications.index', compact('notifications'));
     }
 
-    // 通知新規作成処理
-    public function store(Request $request)
-    {
-        //
+    public function store(Request $request) {
+
+        $validated = $request->validate([
+            'title' => 'required|max:255',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date',
+            'body' => 'required|max:255',
+        ]);
+
+        $notification = new Notification();
+        $notification->title = $request->input('title');
+        $notification->start_date = $request->input('start_date');
+        $notification->end_date = $request->input('end_date');
+        $notification->body = $request->input('body');
+        $notification->save();
+
+        return redirect()->route('admin.notifications.index', ['id' => $notification->id]);
     }
 
-    // 通知詳細表示
-    public function show($id)
-    {
-        //
+    public function show($id) {
+        $notification = Notification::findOrFail($id);
+        return view('admin.notifications.show', ['notification' => $notification]);
+    }
+    public function confirm(Request $request) {
+         $data = $request->all();
+    return view('admin.notifications.confirm', ['data' => $data]);
+    }
+    public function update(Request $request, $id) {
+        $validated = $request->validate([
+            'title' => 'required|max:255',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date',
+            'body' => 'required|max:255',
+        ]);
+        $notification = Notification::findOrFail($id);
+        $notification->title = $validated['title'];
+        $notification->start_date = $validated['start_date'];
+        $notification->end_date = $validated['end_date'];
+        $notification->body = $validated['body'];
+        $notification->save();
+    return redirect()->route('admin.notifications.index');
     }
 
-    // 通知更新処理
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    // 通知削除処理
-    public function destroy($id)
-    {
-        //
-    }
 }
