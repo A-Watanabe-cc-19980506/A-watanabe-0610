@@ -35,11 +35,6 @@
                 @endforeach
             </tbody>
         </table>
-        @if(auth()->check() && auth()->user()->is_admin)
-    <a href="{{ route('admin.home.index') }}">トップへ戻る</a>
-@else
-    <a href="{{ route('home') }}">トップへ戻る</a>
-@endif
-
+        <a href="{{ route('admin.index') }}">トップへ戻る</a>
     </body>
 </html>
