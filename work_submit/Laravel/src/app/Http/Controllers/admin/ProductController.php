@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
-use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\ProductRequest;
 
 class ProductController extends Controller
 {
@@ -25,7 +25,7 @@ class ProductController extends Controller
     }
 
     // 商品登録（DB保存）
-    public function store(RegistProductRequest $request)
+    public function store(ProductRequest $request)
     {
         $product = new Product();
         $product->name = $request->name;
@@ -59,7 +59,7 @@ class ProductController extends Controller
     }
 
     // 商品更新
-    public function update(RegistProductRequest $request, $id)
+    public function update(ProductRequest $request, $id)
     {
         $product = Product::findOrFail($id);
         $product->name = $request->name;
