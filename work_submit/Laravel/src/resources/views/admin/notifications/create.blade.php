@@ -12,18 +12,30 @@
             <label class="input_label" for="title">タイトル</label>
             <br>
             <input class="text_input_w100" type="text" name="title" required maxlength="255">
+             @error('title')
+    <div style="color:red;">{{ $message }}</div>
+            @enderror
             <br>
             <label class="input_label" for="body">お知らせ内容</textarea>
             <br>
             <textarea style="height: 11.2%" class="text_input_w100" name="body" required maxlength="255"></textarea>
+             @error('body')
+    <div style="color:red;">{{ $message }}</div>
+             @enderror
             <br>
             <label class="input_label" for="start_date">お知らせ開始日</label>
             <br>
             <input class="text_input_w100" type="date" name="start_date" required>
+             @error('start_date')
+    <div style="color:red;">{{ $message }}</div>
+        @enderror
             <br>
             <label class="input_label" for="end_date">お知らせ終了日</label>
             <br>
             <input class="text_input_w100" type="date" name="end_date" required>
+             @error('end_date')
+    <div style="color:red;">{{ $message }}</div>
+        @enderror
             <br>
             <input class="submit_btn" type="submit" value="登録">
         </form>

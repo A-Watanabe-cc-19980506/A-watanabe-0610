@@ -5,6 +5,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Notification;
+use App\Http\Requests\NotificationRequest;
 
 class NotificationController extends Controller
 {
@@ -17,20 +18,13 @@ class NotificationController extends Controller
         return view('admin.notifications.index', compact('notifications'));
     }
 
-    public function store(Request $request) {
-
-        $validated = $request->validate([
-            'title' => 'required|max:255',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date',
-            'body' => 'required|max:255',
-        ]);
+    public function store(NotificationRequest $request) {
 
         $notification = new Notification();
-        $notification->title = $request->input('title');
-        $notification->start_date = $request->input('start_date');
-        $notification->end_date = $request->input('end_date');
-        $notification->body = $request->input('body');
+        $notification->title = $request->title;
+        $notification->start_date = $request->start_date;
+        $notification->end_date = $request->end_date;
+        $notification->body = $request->body;
         $notification->save();
 
         return redirect()->route('admin.notifications.index', ['id' => $notification->id]);
@@ -45,18 +39,14 @@ class NotificationController extends Controller
     return view('admin.notifications.confirm', ['data' => $data]);
     }
     public function update(Request $request, $id) {
-        $validated = $request->validate([
-            'title' => 'required|max:255',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date',
-            'body' => 'required|max:255',
-        ]);
-        $notification = Notification::findOrFail($id);
-        $notification->title = $validated['title'];
-        $notification->start_date = $validated['start_date'];
-        $notification->end_date = $validated['end_date'];
-        $notification->body = $validated['body'];
+     
+        $notification = new Notification();
+        $notification->title = $request->title;
+        $notification->start_date = $request->start_date;
+        $notification->end_date = $request->end_date;
+        $notification->body = $request->body;
         $notification->save();
+
     return redirect()->route('admin.notifications.index');
     }
 
