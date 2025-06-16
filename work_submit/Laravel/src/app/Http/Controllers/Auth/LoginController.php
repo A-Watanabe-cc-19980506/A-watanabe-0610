@@ -4,23 +4,18 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth; // 認証用
-use Illuminate\Support\Facades\Validator; // バリデーション用
-use Illuminate\Validation\ValidationException; // バリデーション例外用
-use Illuminate\Support\Facades\Log; // ログ出力用
-use App\Models\User; // ユーザーモデル
-use Illuminate\Support\Facades\Hash; // ハッシュ化用
-use App\Http\Requests\LoginProductRequest; // リクエストバリデーション用
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator; 
+use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Log;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\LoginProductRequest; 
 
 class LoginController extends Controller{
     public function showHomePage()
     {
         return view('shop');
-    }
-
-    public function showLoginForm()
-    {
-        return view('login'); 
     }
 
     public function loginCheck()
@@ -29,7 +24,6 @@ class LoginController extends Controller{
         if (auth()->check()) {
             return view('shop', ['user' => auth()->user()]);
         }
-        // ログインしていない場合はログインフォームを表示
         return view('login');
     }
     
@@ -41,13 +35,12 @@ class LoginController extends Controller{
 
             $user = Auth::user();
 
-            // 3. 役割に応じたリダイレクト
-            if ($user->role == '1') {
-                return redirect()->route('admin.index'); // 管理者用トップページへ
-            } elseif ($user->role == '0') {
-
-              return view('shop', ['user' => $user])
-                ->with('success_message', 'ログインしました。'); // ユーザー用トップページへ
+            if ($user->role == User::ROLE_ADMIN || $user->role == '1') {
+                return redirect()->route('admin.index');
+            } elseif ($user->role == User::ROLE_USER || $user->role == '0') {
+                Log::info('ログイン成功: ' . $user->email);
+              return redirect()->route('shop')
+                ->with('success_message', 'ログインしました。');
             }
 
         } else {
@@ -59,7 +52,13 @@ class LoginController extends Controller{
         }
 
     }
-
+    public function showLoginPage()
+    {
+        if (Auth::check()) {
+        return redirect()->route('logout.page');
+      }
+      return view('login'); 
+    }
     /**
     * ログアウト処理
     */

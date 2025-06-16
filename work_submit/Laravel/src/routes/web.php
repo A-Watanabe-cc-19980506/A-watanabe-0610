@@ -29,21 +29,30 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
 });
 
+Route::get('/', function () {
+  return view('shop'); 
+})->name('shop');
 
-Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register.form');
+Route::get('/register', function () {
+    return view('form'); 
+})->name('register.form');
+
+Route::get('/register/complete', function () {
+  return view('complete'); 
+})->name('register.complete');
+
+Route::get('/login/error', function () {
+  return view('logout'); 
+})->name('logout.page');
+
+Route::get('/login', [LoginController::class, 'showLoginPage'])->name('login');
 
 Route::post('/register/confirm',[RegisterController::class, 'confirm'])->name('register.confirm');
 
-Route::get('/register/complete',[RegisterController::class, 'complete'])->name('register.complete');
+Route::post('/register/process',[RegisterController::class, 'processRegistration'])->name('register.process');
 
-// Route::get('/register/complete',[RegisterController::class, 'showRegisterComplete'])->name('register.complete');
-
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-
-Route::post('/login',[LoginController::class, 'login'])->name('login.shop');
+Route::post('/login/process',[LoginController::class, 'login'])->name('login.shop');
 
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout.shop');
-
-Route::get('/', [LoginController::class, 'showHomePage'])->name('shop');
 
 Route::get('/login/check', [LoginController::class, 'loginCheck'])->name('login.check');

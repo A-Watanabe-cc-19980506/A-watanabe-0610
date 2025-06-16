@@ -5,16 +5,6 @@
         <link rel="stylesheet" href="{{ asset('css/admin_product.css') }}">
     </head>
     <body>
-        <!-- // エラーメッセージの表示
-        @if ($errors->any())
-            <div class="error-message">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif -->
         <div id="container">
             <p class="title">会員登録</p>
             <form action="{{ route('register.confirm') }}" method="POST">

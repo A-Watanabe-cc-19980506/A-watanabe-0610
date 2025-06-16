@@ -27,6 +27,9 @@ class User extends Authenticatable
         'role',
     ];
 
+    const ROLE_ADMIN = 1; // 管理者
+    const ROLE_USER = 0; // 一般ユーザー
+
     /**
      * The attributes that should be hidden for serialization.
      *

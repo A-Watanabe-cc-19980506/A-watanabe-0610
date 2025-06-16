@@ -10,17 +10,13 @@ use App\Http\Requests\RegistProductRequest;
 
 class RegisterController extends Controller{
 
-    public function showRegisterForm(){
-        return view('form');
-    }
-
     public function confirm(RegistProductRequest $request){
         $request->session()->put('form_data', $request->all());
         // 確認画面に遷移
         return view('confirm', ['inputs' => $request->all()]);
     }
 
-    public function complete(Request $request){
+    public function processRegistration(Request $request){
 
         $registerData = $request->session()->get('form_data');
 
@@ -38,7 +34,7 @@ class RegisterController extends Controller{
                 'first_name_kanji' => $registerData['first_name'],
                 'email' => $registerData['email'],
                 'password' => Hash::make($registerData['password']), 
-                'role' => '0',
+                'role' => User::ROLE_USER,
             ]);
 
             // 登録後、セッションデータを削除
@@ -48,7 +44,7 @@ class RegisterController extends Controller{
             return redirect()->route('register.form')->withErrors(['error' => '登録中に予期せぬエラーが発生しました。']);
         }
 
-        return view('complete');
+        return redirect()->route('register.complete');
     }
 }
 
