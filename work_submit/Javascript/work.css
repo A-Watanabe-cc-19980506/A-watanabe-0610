@@ -233,11 +233,24 @@
     border: solid 3px silver;
 }
 
+.content:nth-child(2){
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
 @media screen and (max-width: 1024px) {
     .content {
         width: 100%;
     }
 }
+
+@media screen and (max-width: 1024px) {
+    .content:nth-child(2) {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+}
+    
 
 .color_orange {
     background-color: rgb(253, 143, 92);
