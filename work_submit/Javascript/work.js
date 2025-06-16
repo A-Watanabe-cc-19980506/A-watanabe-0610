@@ -10,7 +10,20 @@ const Fadelnelements = () => {
     }
   });
 };
-const target =() => {};
+
 
 window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
+
+$(function(){
+  const selectbutton = $(".button_cover"),
+  selectItem = $("select_button");
+
+  selectbutton.on("click",function(){
+    let index = selectbutton.index(this);
+    selectbutton.removeClass("is-active");
+    selectItem.removeClass("is-active");
+    selectbutton.eq(index).addClass("is-active");
+    selectItem.eq(index).addClass("is-active");
+  });
+});
