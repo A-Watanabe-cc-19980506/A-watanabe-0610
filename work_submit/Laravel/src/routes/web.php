@@ -21,7 +21,13 @@ use App\Http\Controllers\Admin\ProductController;
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
-  Route::get('/product/add', [ProductController::class, 'create'])->name('product.add');
+  Route::get('/product/add', function () {
+    return view('admin.product.add');
+  })->name('product.add');
+
+  Route::post('/product/add/process', [ProductController::class, 'create'])->name('product.create');
+
+
   Route::get('/product/all', [ProductController::class, 'index'])->name('product.all');
 
   Route::get('/news/add', [ProductController::class, 'newsAdd'])->name('product.newsAdd');
@@ -50,7 +56,7 @@ Route::get('/login', function () {
       return redirect()->route('logout.page');
     }
   return view('login'); 
-})->name('login');
+})->name('login')->middleware('guest');
 
 Route::post('/register/confirm',[RegisterController::class, 'confirm'])->name('register.confirm');
 

@@ -11,9 +11,11 @@ use App\Http\Controllers\Controller;
 class ProductController extends Controller
 {
     public function create(){
+        // ここに商品登録処理を実装していく
+
         // $categories = Category::all()->toArray();
         // return view('admin.product.add', compact('categories'));
-        return view('admin.product.add');
+        return redirect()->route('admin.product.all');
     }
       
     public function index(){
