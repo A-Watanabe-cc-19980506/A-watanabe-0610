@@ -45,7 +45,12 @@ Route::get('/login/error', function () {
   return view('logout'); 
 })->name('logout.page');
 
-Route::get('/login', [LoginController::class, 'showLoginPage'])->name('login');
+Route::get('/login', function () {
+  if (auth()->check()) {
+      return redirect()->route('logout.page');
+    }
+  return view('login'); 
+})->name('login');
 
 Route::post('/register/confirm',[RegisterController::class, 'confirm'])->name('register.confirm');
 

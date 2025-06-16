@@ -33,6 +33,7 @@
     height: 100%;
     display: flex;
 }
+
 .width_95{
     width: 95%;
 }
@@ -65,7 +66,6 @@
     font-size: 0.85rem;
 }
 
-
 .back_btn{
     position: relative;
     border: none;
@@ -92,7 +92,6 @@
 }
 
 .back_to_top{
-
     width: 100%;
     border:none;
     background-color:red;
@@ -106,6 +105,7 @@
     right: 0;
     position: absolute;
 }
+
 .top_area{
     width: 100%;
     height: 6rem;
@@ -113,34 +113,50 @@
     z-index: 1000;
     border-bottom: lightgray 1px solid;
 }
+
 .nav_list{
     display: flex;
     align-items: center;
     padding-inline-start: 40px;
 }
+
 .header_list{
     margin-left: 20px;
     list-style: none;
 }
+
 .logo_section{
     width: 15%;
 }
-.null_section{
-    width: 50%;
-}
+
 .nav_section{
     width: 35%;
 }
+
 .header_list{
     width: 100%;
     height: 50%;
     display: flex;
     align-items: center;
 }
+
 .li_a{
     text-decoration: none;
     color: black;
 }
+
 input[name="list"]{
     display: none;
+}
+
+.add_btn{
+    margin-top: 30px;
+    width: 100%;
+    border:none;
+    background-color:red;
+    color:white;
+    font-weight: bold;
+    height:5.6%;
+    font-size: 0.85rem;
+    text-decoration: underline;
 }

@@ -13,10 +13,6 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\LoginProductRequest; 
 
 class LoginController extends Controller{
-    public function showHomePage()
-    {
-        return view('shop');
-    }
 
     public function loginCheck()
     {
