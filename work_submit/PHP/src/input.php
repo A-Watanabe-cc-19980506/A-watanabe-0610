@@ -1,5 +1,10 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['_token'])) {
+    $_SESSION['_token'] = bin2hex(random_bytes(32));
+}
+
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 unset($_SESSION['errors'], $_SESSION['old']);
@@ -105,7 +110,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         </div>
       </div> 
 
-      <h2 id="introduction_link" class="sub_title">果物紹介</h3>
+      <h2 id="introduction_link" class="sub_title">果物紹介</h2>
 
       <div class="gallery">
 
@@ -186,7 +191,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
         </div>  
       </div>
         
-      <h2 id="inquiry_link" class="sub_title">お問い合わせ</h3>
+      <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
       <div class="inquiry">
         <form id="main_form" method="post" action="confirm.php">
           <input type="hidden" name="_token" value="<?php echo htmlspecialchars($_SESSION['_token'], ENT_QUOTES, 'UTF-8'); ?>">
@@ -207,12 +212,12 @@ unset($_SESSION['errors'], $_SESSION['old']);
               <div class="form_content">
                 <select class="form_select" type="select" name="age" required>
                    <option value="1"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>20歳未満</option>
-                   <option value="2"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>20~29歳</option>
-                   <option value="3"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>30~39歳</option>
-                   <option value="4"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>40~49歳</option>
-                   <option value="5"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>50~59歳</option>
-                   <option value="6"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>60~69歳</option>
-                   <option value="7"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>70歳以上</option>
+                   <option value="2"<?=  ($old['age'] ?? '') === '2' ? 'selected' : '' ?>>20~29歳</option>
+                   <option value="3"<?=  ($old['age'] ?? '') === '3' ? 'selected' : '' ?>>30~39歳</option>
+                   <option value="4"<?=  ($old['age'] ?? '') === '4' ? 'selected' : '' ?>>40~49歳</option>
+                   <option value="5"<?=  ($old['age'] ?? '') === '5' ? 'selected' : '' ?>>50~59歳</option>
+                   <option value="6"<?=  ($old['age'] ?? '') === '6' ? 'selected' : '' ?>>60~69歳</option>
+                   <option value="7"<?=  ($old['age'] ?? '') === '7' ? 'selected' : '' ?>>70歳以上</option>
                  </select>  
               </div>
             </div>
