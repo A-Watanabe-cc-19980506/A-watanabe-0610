@@ -16,14 +16,16 @@ window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
 
 $(function(){
-  const selectbutton = $(".button_cover"),
-  selectItem = $("select_button");
+const selectbutton =$(".select_button"),
+  sliderbutton = $(".slider_div");
 
-  selectbutton.on("click",function(){
+  selectbutton.on("click", function(){
     let index = selectbutton.index(this);
+
     selectbutton.removeClass("is-active");
-    selectItem.removeClass("is-active");
+    sliderbutton.removeClass("is-active");
+
     selectbutton.eq(index).addClass("is-active");
-    selectItem.eq(index).addClass("is-active");
+    sliderbutton.eq(index).addClass("is-active");
   });
 });
