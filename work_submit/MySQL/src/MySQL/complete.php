@@ -13,16 +13,20 @@ $request = $_SESSION['request'] ?? '';
 $message = $_SESSION['message'] ?? '';
 $publish = $_SESSION['publish'] ??false;
 
-$sql = 'INSERT INTO inquiries(name, age, gender, message, request, publish) VALUES(?,?,?,?,?,?)';
+$age_for_db = (int)$age;
+$gender_for_db = (int)$gender; 
+$display_flg_for_db = ($publish ? 1 : 0);
+
+$sql = 'INSERT INTO contact_info(name, age, gender, question, request, display_flg) VALUES(?,?,?,?,?,?)';
 try {
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         $name,
-        $age,
-        $gender,
+        $age_for_db,
+        $gender_for_db,
         $message,
         $request,
-        $publish
+        $display_flg_for_db 
     ]);    
     
     session_unset(); 
@@ -33,7 +37,7 @@ try {
     echo "<p>データ保存中に問題が発生しました。</p>";
     echo "<p><strong>エラーメッセージ:</strong> " . htmlspecialchars($e->getMessage()) . "</p>";
     echo "<p><strong>エラーコード:</strong> " . htmlspecialchars($e->getCode()) . "</p>";
-    // $stmt がセットされていればより詳細なエラー情報も表示
+    
     if (isset($stmt) && $stmt instanceof PDOStatement) {
         echo "<p>SQLステート: " . htmlspecialchars($stmt->errorCode()) . "</p>";
         echo "<p>エラー詳細:</p><pre>";

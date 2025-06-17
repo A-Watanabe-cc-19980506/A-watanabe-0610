@@ -6,7 +6,7 @@ FROM
 
 問2 
 SELECT 
-    COUNT(DISTINCT name) AS amount 
+    COUNT(DISTINCT name) AS name_list 
 FROM 
     students;
 
@@ -19,8 +19,8 @@ FROM
 GROUP BY grade;
 
 問4 
-SELECT 
-    gender AS gend, 
+SELECT  
+    CASE WHEN gender = 0 THEN '女性' WHEN gender = 1 THEN '男性'END AS gend,
     COUNT(gender) AS amount 
 FROM 
     students 
@@ -29,7 +29,7 @@ GROUP BY gender;
 問5 
 SELECT 
     CONCAT(CASE WHEN grade THEN CONCAT(grade, '年') END, 
-    CASE WHEN gender = 0 THEN '男性' WHEN gender = 1 THEN '女性'END)AS grade_gend, 
+    CASE WHEN gender = 0 THEN '女性' WHEN gender = 1 THEN '男性'END)AS grade_gend, 
     CASE WHEN COUNT(gender) THEN CONCAT(COUNT(gender),'人')END AS amount 
 FROM 
     students 

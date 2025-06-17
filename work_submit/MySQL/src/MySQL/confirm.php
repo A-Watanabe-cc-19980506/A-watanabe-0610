@@ -13,14 +13,14 @@ $age = trim($_POST['age']?? '');
 $gender = trim($_POST['gender']?? '');
 $message = trim($_POST['message']?? '');
 $request = trim($_POST['request']?? '');
-$publish_status = isset($_POST['publish']) && $_POST ['publish'] === '1';
+$publish_status = isset($_POST['display_flg']) && $_POST ['display_flg'] === '1';
 
 if($name ===''){
     $errors['name'] = 'この項目は必須です。';
 }elseif(mb_strlen($name)>30){
     $errors['name'] = '30文字以内で入力してください。';
 }
-$valid_ages = ['20歳未満','20~29歳','30~39歳','40~49歳','50~59歳','60~69歳','70歳以上'];
+$valid_ages = ['1','2','3','4','5','6','7'];
 if($age ===''){
     $errors['age'] = 'この項目は必須です。';
 }elseif(!in_array($age,$valid_ages,true)){
@@ -54,7 +54,6 @@ $_SESSION['request'] = $request;
 $_SESSION['publish'] = $publish_status;
 unset($_SESSION['errors']);
 
-$publish = isset($_POST['publish']) && $_POST['publish'] ==='1'?'1':0;
 ?>
 
 <html lang="ja">
@@ -77,13 +76,28 @@ $publish = isset($_POST['publish']) && $_POST['publish'] ==='1'?'1':0;
                 <tr>
                     <th class="form_left">ご年齢</th>
                     <td>
-                        <p class="form_text"><?php echo $age; ?></p>
+                        <p class="form_text">
+                        <?php
+            
+                            $categories = [
+                                    '1'=>'20歳未満',
+                                    '2'=>'20~29歳',
+                                    '3'=>'30~39歳',
+                                    '4'=>'40~49歳',
+                                    '5'=>'50~59歳',
+                                    '6'=>'60~69歳',
+                                    '7'=>'70歳以上'
+                                ];
+                               
+                                echo htmlspecialchars($categories[$age] ?? '不明');
+                                ?>
+                        </p>
                     </td>
                 </tr>
                 <tr>
                     <th class="form_left">性別</th>
                     <td>
-                        <p class="form_text"><?php echo $_POST['gender'] === '0' ? '男性' : '女性'; ?></p>
+                        <p class="form_text"><?php echo 'gender' === '0' ? '男性' : '女性'; ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -99,7 +113,7 @@ $publish = isset($_POST['publish']) && $_POST['publish'] ==='1'?'1':0;
                     </td>
                 </tr>
             </table>
-            <?php if($publish):?>
+            <?php if($publish_status):?>
                 <P class="red">問い合わせを公開する</P>
             <?php else: ?>
                 <P class="black">問い合わせを公開しない</P>

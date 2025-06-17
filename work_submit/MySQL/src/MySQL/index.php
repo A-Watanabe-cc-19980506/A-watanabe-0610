@@ -178,10 +178,19 @@ $request = '';
                             <td>
                                 <select name="age" class="select_form">
                                     <?php
-                                        $categories = ['20歳未満','20~29歳','30~39歳','40~49歳','50~59歳','60~69歳','70歳以上'];
-                                        foreach($categories as $category){
-                                            $selected = ($age === $category) ? 'selected':'';
-                                            echo '<option value="'.htmlspecialchars($category).'"'.$selected.'>'.htmlspecialchars($category).'</option>';
+                                        $categories = [
+                                            '1'=>'20歳未満',
+                                            '2'=>'20~29歳',
+                                            '3'=>'30~39歳',
+                                            '4'=>'40~49歳',
+                                            '5'=>'50~59歳',
+                                            '6'=>'60~69歳',
+                                            '7'=>'70歳以上'];
+                                        $selected_age = $_SESSION['age']??'';
+
+                                        foreach($categories as $value => $text){
+                                            $selected = ($selected_age === $value) ? 'selected':'';
+                                            echo '<option value="'.htmlspecialchars($value).'"'.$selected.'>'.htmlspecialchars($text).'</option>';
                                         }
                                     ?>
                                 </select>
@@ -222,7 +231,7 @@ $request = '';
                     </table>
                     <div class="publish">
                         <div class="publish_text">
-                            <input type="checkbox" name="publish" value="1">
+                            <input type="checkbox" name="display_flg" value="1">
                             <p style="display:inline;">問い合わせ内容を公開する</p>
                         </div>
                     </div>
