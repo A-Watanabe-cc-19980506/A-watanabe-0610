@@ -68,11 +68,7 @@ if (sliders.length > 0) {
     });
 }
 
-const sendButton = document.querySelector('.form_button');
-if (sendButton) {
-    const newButton = sendButton.cloneNode(true);
-    sendButton.parentNode.replaceChild(newButton, sendButton);
-}
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const navInput = document.getElementById('nav-input');
