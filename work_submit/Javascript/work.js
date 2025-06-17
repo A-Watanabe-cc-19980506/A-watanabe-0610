@@ -1,0 +1,62 @@
+window.addEventListener('DOMContentLoaded', () => {
+    const topText = document.querySelector('.top_text');
+    if (topText) {
+        setTimeout(() => {
+            topText.classList.remove('top_text_before');
+            topText.classList.add('top_text_after');
+        }, 500);
+    }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    const elements = document.querySelectorAll('.content_text');
+
+    function fadeInOnScroll() {
+        const windowHeight = window.innerHeight;
+        elements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < windowHeight - 100) {
+                el.classList.add('content_text_after');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', fadeInOnScroll);
+
+    fadeInOnScroll();
+})
+
+document.addEventListener("DOMContentLoaded", () => {
+    const titles = document.querySelectorAll(".circle_title");
+
+    titles.forEach((el, index) => {
+        el.classList.add(`circle_title_after${index + 1}`);
+    });
+});
+
+const sliders = document.querySelectorAll('.slider_div');
+const buttons = document.querySelectorAll('.select_button');
+
+buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+
+        sliders.forEach((slider, i) => {
+            slider.classList.toggle('slider_div_hide', i !== index);
+        });
+
+        buttons.forEach((btn, i) => {
+            btn.classList.toggle('selected', i === index);
+        });
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const navInput = document.getElementById('nav-input');
+    const navLinks = document.querySelectorAll('#nav-content a');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navInput.checked = false;
+        });
+    });
+});
