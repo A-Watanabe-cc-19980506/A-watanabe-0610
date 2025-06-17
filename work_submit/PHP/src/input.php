@@ -1,10 +1,17 @@
 <?php
 session_start();
-
-if (empty($_SESSION['_token'])) {
-   $_SESSION['_token'] = bin2hex(random_bytes(32));
-  }
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['errors'], $_SESSION['old']);
 ?>
+
+<?php if (!empty($errors)): ?>
+  <ul class="error_list">
+    <?php foreach ($errors as $error): ?>
+      <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+    <?php endforeach; ?>
+  </ul>
+<?php endif; ?>
 
 <html>
   <head>
@@ -199,13 +206,13 @@ if (empty($_SESSION['_token'])) {
               </div>
               <div class="form_content">
                 <select class="form_select" type="select" name="age" required>
-                   <option value="1">20歳未満</option>
-                   <option value="2">20~29歳</option>
-                   <option value="3">30~39歳</option>
-                   <option value="4">40~49歳</option>
-                   <option value="5">50~59歳</option>
-                   <option value="6">60~69歳</option>
-                   <option value="7">70歳以上</option>
+                   <option value="1"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>20歳未満</option>
+                   <option value="2"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>20~29歳</option>
+                   <option value="3"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>30~39歳</option>
+                   <option value="4"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>40~49歳</option>
+                   <option value="5"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>50~59歳</option>
+                   <option value="6"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>60~69歳</option>
+                   <option value="7"<?=  ($old['age'] ?? '') === '1' ? 'selected' : '' ?>>70歳以上</option>
                  </select>  
               </div>
             </div>
@@ -216,10 +223,10 @@ if (empty($_SESSION['_token'])) {
               </div>
               <div class="form_content">
                 <div>
-                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required><label for="radio1">男性</label></radio>
+                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?= ($old['gender'] ?? '') === '1' ? 'checked' : '' ?> required><label for="radio1">男性</label>
                 </div>
                 <div>
-                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label for="radio2">女性</label></radio>
+                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?= ($old['gender'] ?? '') === '2' ? 'checked' : '' ?>><label for="radio2">女性</label>
                 </div>
               </div>
             </div>
@@ -229,7 +236,7 @@ if (empty($_SESSION['_token'])) {
                 <strong class="form_item_text">お問い合わせ内容</strong>
               </div>
               <div class="form_content">
-                <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+                <textarea class="form_textarea" name="content" required maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
               </div>
             </div>
           </div>

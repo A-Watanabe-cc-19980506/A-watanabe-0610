@@ -1,14 +1,18 @@
 <?php
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+   if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: input.php');
+    exit;
+}
+
     if (!isset($_POST['_token'], $_SESSION['_token']) || $_POST['_token'] !== $_SESSION['_token']) {
-        die('不正なアクセスです。CSRFトークンが一致しません。');
+        die('不正なアクセスです。');
     }
     unset($_SESSION['_token']);
-}   else {
-    die('不正なアクセスです。POSTでアクセスしてください。');
-}
+
+$name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
+$email = htmlspecialchars($_POST['email'], ENT_QUOTES, 'UTF-8');
 
 function userInformation($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
@@ -18,6 +22,34 @@ $name = userInformation($_POST['name'] ?? '');
 $age = userInformation($_POST['age'] ?? '');
 $gender = userInformation($_POST['gender'] ?? '');
 $content = userInformation($_POST['content'] ?? '');
+
+$errors = [];
+
+if ($name === '') {
+    $errors[] = 'お名前を入力してください。';
+}
+if (!in_array($age, ['1','2','3','4','5','6','7'], true)) {
+    $errors[] = '年齢を正しく選択してください。';
+}
+if (!in_array($gender, ['1', '2'], true)) {
+    $errors[] = '性別を正しく選択してください。';
+}
+if ($content === '') {
+    $errors[] = 'お問い合わせ内容を入力してください。';
+}
+
+if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = $_POST;
+    header('Location: input.php');
+    exit;
+}
+
+$_SESSION['_token'] = bin2hex(random_bytes(32));
+
+function h($str) {
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
 
 $ageLabels = [
     '1' => '20歳未満',
@@ -49,6 +81,7 @@ if ($gender === '1') {
 <body>
   <div class="inquiry">
     <form id="main_form" method="post" action="submit.php">
+      <input type="hidden" name="_token" value="<?= htmlspecialchars($_SESSION['_token'], ENT_QUOTES, 'UTF-8') ?>">
       <div class="form_contents">
 
         <div class="form_row">
