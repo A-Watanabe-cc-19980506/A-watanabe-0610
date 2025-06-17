@@ -1,3 +1,8 @@
+.title{
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+}
 #container{
     padding-top: 50px;
     width: 50%;
@@ -17,6 +22,31 @@
     height: 5.6%;
 }
 
+.half_width{
+    width: 100%;
+    height: 7%;
+    display: flex;
+    margin-bottom: 30px;
+}
+.width_50{
+    width: 50%;
+    height: 100%;
+    display: flex;
+}
+
+.width_95{
+    width: 95%;
+}
+.width_5{
+    width: 5%;
+}
+
+.text_input{
+    width: 100%;
+    height: 80%;
+    border: solid 1px lightgray;
+}
+
 .product_div{
     width: 50%;
 }
@@ -26,12 +56,42 @@
     font-weight:bold;
 }
 
-p{
-    margin: 0;
+.submit_btn{
+    width: 100%;
+    border:none;
+    background-color:red;
+    color:white;
+    font-weight: bold;
+    height:5.6%;
+    font-size: 0.85rem;
 }
 
-.submit_btn{
-    margin-top:30px;
+.back_btn{
+    position: relative;
+    border: none;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0,100,255);
+    height:5.6%;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-decoration-color: white;
+}
+
+.product_table th{
+    text-align: left;
+    padding-right: 40px;
+}
+
+.error-message{
+    color: red;
+    font-size: 0.8rem;
+}
+
+.back_to_top{
     width: 100%;
     border:none;
     background-color:red;
@@ -41,25 +101,62 @@ p{
     font-size: 0.85rem;
     text-decoration: underline;
 }
-
-.submit_btn:hover{
-    cursor:hand;
+.register_link{
+    right: 0;
+    position: absolute;
 }
 
-.back_btn a {
-    position: relative;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    color: #FFF;
-    background: rgb(0,100,255);
-    height:5.6%;
+.top_area{
     width: 100%;
-    font-weight: bold;
-    font-size: 0.85rem;
+    height: 6rem;
+    background-color: #f8f9fa;
+    z-index: 1000;
+    border-bottom: lightgray 1px solid;
 }
 
-.product_table th{
-    text-align: left;
-    padding-right: 40px;
+.nav_list{
+    display: flex;
+    align-items: center;
+    padding-inline-start: 40px;
+}
+
+.header_list{
+    margin-left: 20px;
+    list-style: none;
+}
+
+.logo_section{
+    width: 15%;
+}
+
+.nav_section{
+    width: 35%;
+}
+
+.header_list{
+    width: 100%;
+    height: 50%;
+    display: flex;
+    align-items: center;
+}
+
+.li_a{
+    text-decoration: none;
+    color: black;
+}
+
+input[name="list"]{
+    display: none;
+}
+
+.add_btn{
+    margin-top: 30px;
+    width: 100%;
+    border:none;
+    background-color:red;
+    color:white;
+    font-weight: bold;
+    height:5.6%;
+    font-size: 0.85rem;
+    text-decoration: underline;
 }

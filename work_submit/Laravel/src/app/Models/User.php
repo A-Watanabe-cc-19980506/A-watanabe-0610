@@ -18,10 +18,17 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'last_name_kana',
+        'first_name_kana',
+        'last_name_kanji',
+        'first_name_kanji',
         'email',
         'password',
+        'role',
     ];
+
+    const ROLE_ADMIN = 1; // 管理者
+    const ROLE_USER = 0; // 一般ユーザー
 
     /**
      * The attributes that should be hidden for serialization.
