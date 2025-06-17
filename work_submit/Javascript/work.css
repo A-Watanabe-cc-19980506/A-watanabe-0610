@@ -218,6 +218,7 @@
 .circle_title{
   font-family: serif;
   text-align: center;
+  opacity: 0;
 }
 
 .circle_title_after1{

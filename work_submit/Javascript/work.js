@@ -28,10 +28,10 @@ window.addEventListener('DOMContentLoaded', () => {
 const articleParagraphs = document.querySelectorAll('.article_p');
 
 window.addEventListener('scroll', () => {
-  const windowHeight = window.innerHeight;
-
-  const firstP = articleParagraphs[0];
-  const rect = firstP.getBoundingClientRect();
+  
+    const windowHeight = window.innerHeight;
+    const firstP = articleParagraphs[0];
+    const rect = firstP.getBoundingClientRect();
 
   if (rect.top < windowHeight - 100) {
     articleParagraphs.forEach(p => {
@@ -40,4 +40,14 @@ window.addEventListener('scroll', () => {
   }
 });
 
+document.addEventListener('DOMContentLoaded',()=>{
 
+    const navInput = document.getElementById('nav_input');
+    const links = document.querySelectorAll('.nav_content a');
+
+    links.forEach(link=>{
+        link.addEventListener('click',() => {
+            navInput.checked = false;
+        });
+    });
+});
