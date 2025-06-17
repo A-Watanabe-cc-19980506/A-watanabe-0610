@@ -50,26 +50,6 @@ buttons.forEach((button, index) => {
     });
 });
 
-buttons.forEach(button => {
-    button.addEventListener('click', () => {
-        buttons.forEach(btn => {
-            btn.style.transform = '';
-        });
-        button.style.transform = 'scale(1.5)';
-    });
-});
-
-if (sliders.length > 0) {
-    sliders.forEach((slider, idx) => {
-        slider.classList.toggle('slider_div_hide', idx !== 0);
-    });
-    buttons.forEach((btn, idx) => {
-        btn.style.transform = idx === 0 ? 'scale(1.5)' : 'scale(1)';
-    });
-}
-
-
-
 document.addEventListener('DOMContentLoaded', () => {
     const navInput = document.getElementById('nav-input');
     const navLinks = document.querySelectorAll('#nav-content a');
