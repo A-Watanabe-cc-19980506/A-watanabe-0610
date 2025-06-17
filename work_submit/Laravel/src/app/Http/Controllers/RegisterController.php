@@ -8,20 +8,23 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use App\Http\Requests\RegistProductRequest;
 
-class RegisterController extends Controller{
+class RegisterController extends Controller
+{
 
-    public function confirm(RegistProductRequest $request){
+    public function confirm(RegistProductRequest $request)
+    {
         $request->session()->put('form_data', $request->all());
         // 確認画面に遷移
         return view('confirm', ['inputs' => $request->all()]);
     }
 
-    public function processRegistration(Request $request){
+    public function processRegistration(Request $request)
+    {
 
         $registerData = $request->session()->get('form_data');
 
-        if (!$registerData) {
-
+        if (!$registerData) 
+        {
             return redirect()->route('register.form')->with('error_message', '登録情報が見つかりません。'); // error_message をビューで表示する準備が必要
         }
 
@@ -43,8 +46,7 @@ class RegisterController extends Controller{
         } catch (\Exception $e) {
             return redirect()->route('register.form')->withErrors(['error' => '登録中に予期せぬエラーが発生しました。']);
         }
-
-        return redirect()->route('register.complete');
+        return view('complete');
     }
 }
 

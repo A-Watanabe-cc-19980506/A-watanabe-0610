@@ -17,7 +17,8 @@ class LoginController extends Controller{
     public function loginCheck()
     {
         // 1. ログイン状態の確認
-        if (auth()->check()) {
+        if (auth()->check()) 
+        {
             return view('shop', ['user' => auth()->user()]);
         }
         return view('login');
@@ -26,38 +27,41 @@ class LoginController extends Controller{
     public function login(LoginProductRequest $request){
 
         // 2. 認証試行
-        if (Auth::attempt($request->only('email','password'), $request->boolean('remember'))) {
+        if (Auth::attempt($request->only('email','password'), $request->boolean('remember'))) 
+        {
             $request->session()->regenerate(); // セッションID再生成
 
             $user = Auth::user();
 
-            if ($user->role == User::ROLE_ADMIN || $user->role == '1') {
+            if ($user->role == User::ROLE_ADMIN || $user->role == '1') 
+            {
                 return redirect()->route('admin.index');
-            } elseif ($user->role == User::ROLE_USER || $user->role == '0') {
+            }   elseif ($user->role == User::ROLE_USER || $user->role == '0') 
+            {
                 Log::info('ログイン成功: ' . $user->email);
-              return redirect()->route('shop')
+                return redirect()->route('shop')
                 ->with('success_message', 'ログインしました。');
             }
 
-        } else {
+        } else 
+        {
             // 4. 認証失敗時の処理
             Log::warning('ログイン失敗: ' . $request->email);
             return redirect()->route('login')
-                ->withErrors(['passwordCheck' => '入力された情報に誤りがあります。'])
-                ->withInput();
+            ->withErrors(['passwordCheck' => '入力された情報に誤りがあります。'])
+            ->withInput();
         }
-
     }
+    
     public function showLoginPage()
     {
-        if (Auth::check()) {
-        return redirect()->route('logout.page');
-      }
-      return view('login'); 
+        if (Auth::check()) 
+        {
+            return redirect()->route('logout.page');
+        }
+        return view('login'); 
     }
-    /**
-    * ログアウト処理
-    */
+    //ログアウト処理
     public function logout(Request $request)
     {
         Auth::logout();
