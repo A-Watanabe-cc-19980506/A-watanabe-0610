@@ -24,16 +24,23 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
 
 
 // 登録画面たち
-use App\Http\Controllers\registerController;
+use App\Http\Controllers\RegisterController;
 
-Route::group(['prefix' => '/register', 'as' => 'register.'], function () {
   // 登録画面
-  Route::get('/', function () {
+  Route::get('/register', function () {
     return view('register');
 });
-// 確認画面
-    Route::get('/confirm', [registerController::class, 'confirm'])->name('confirm');
-// 完了画面
-    Route::get('/complete', [registerController::class, 'complete'])->name('complete');
+  // 確認画面
+ Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
+  // 完了画面
+ Route::get('/register/complete', function () {
+    return view('complete');
 });
+
+
+
+// // 確認画面
+//     Route::get('/register/confirm', [registerController::class, 'confirm'])->name('register.confirm');
+// // 完了画面
+//     Route::get('/register/complete', [registerController::class, 'complete'])->name('register.complete');
 

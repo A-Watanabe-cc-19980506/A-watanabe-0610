@@ -60,11 +60,43 @@
   border: none;
   font-weight: bold;
 }
+
+.log_form_button{
+  background-color: red;
+  width: 100%;
+  color: white;
+  border: none;
+  height: 5.6%;
+  font-weight: bold;
+}
+.return_form_button{
+  width: 100%;
+  color: white;
+  border: none;
+  height: 5.6%;
+  font-weight: bold;
+  margin-top: 15px;
+  font-size: 0.85rem;
+  align-items: center;
+  display: flex;
+  justify-content: space-around;
+}
 .button_1{
   background-color: red;
 }
 .button_2{
   background-color: blue;
+}
+
+.register_confirm_p{
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.error{
+  color: red;
+  font-size: 12px;
 }
 
 /* 完了画面 */
