@@ -1,0 +1,75 @@
+body{
+    font-family: serif;
+}
+.contact{
+    width: 100%;
+    margin: auto;
+}
+.form{
+    margin: auto;
+    width: 90%;
+    border-collapse: collapse;
+    height: 80px;
+}
+.form th,
+.form td{
+    height: 80px;
+    border: 1px solid silver;
+    padding: 10px;
+    text-align: left;
+}
+.form th{
+    background-color: #D5EAD8;
+    width: 30%;
+    padding: 10px;
+    vertical-align: top;
+}
+.form td{
+    padding: 10px;
+    width: 70%;
+}
+.form_input{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+.select_form{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+.form_gender{
+    font-family: 'Segoe UI';
+}
+.form_text{
+    font-size: 16px;
+    font-family: 'Segoe UI';
+    vertical-align: middle;
+    word-break: break-all;
+}
+.form_box{
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: solid 1px silver;
+}
+.check{
+    text-align: center;
+    margin-top: 50px;
+    font-size: 25px;
+}
+.btn_box{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.btn4{
+    border: solid 1px silver;
+}
+.red{
+    color: red;
+    text-align: center;
+}
+.black{
+    text-align: center;
+}
