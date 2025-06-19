@@ -3,16 +3,24 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreNotificationRequest;
+use App\Http\Requests\UpdateNotificationRequest;
+
 use App\Models\Notification;
 use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
+    /**
+     * Display a listing of the notifications.
+     *
+     * @return \Illuminate\View\View
+     */
     // 一覧表示
     public function index()
     {
-        $notifications = Notification::all();
-        return view('admin.product.list', compact('products'));
+        $notifications = Notification::latest()->get();
+        return view('admin.notification.index', compact('notifications'));
     }
 
     // 新規作成画面
@@ -22,18 +30,14 @@ class NotificationController extends Controller
     }
 
     // 新規登録処理
-    public function store(Request $request)
+    public function store(StoreNotificationRequest $request)
     {
-        $request->validate([
-            'title' => 'required|max:255',
-            'text' => 'required|max:255',
-            'start_at' => 'required|date',
-            'end_at' => 'required|date|after_or_equal:start_at',
-        ]);
+        $validated = $request->validated();
+        Notification::create($validated);
 
-        Notification::create($request->all());
-
-        return redirect()->route('admin.notification.index')->with('success', '通知を追加しました');
+        return redirect()
+            ->route('admin.notification.index')
+            ->with('success', 'お知らせを登録しました');
     }
 
     // 詳細表示
@@ -49,18 +53,14 @@ class NotificationController extends Controller
     }
 
     // 更新処理
-    public function update(Request $request, Notification $notification)
+    public function update(UpdateNotificationRequest $request, Notification $notification)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'text' => 'required|string|max:255',
-            'start_at' => 'required|date',
-            'end_at' => 'required|date|after_or_equal:start_at',
-        ]);
+        $validated = $request->validated();
+        $notification->update($validated);
 
-        $notification->update($request->only('title', 'text', 'start_at', 'end_at'));
-
-        return redirect()->route('admin.news.list')->with('success', '更新しました');
+        return redirect()
+            ->route('admin.notification.index')
+            ->with('success', '更新しました。');
     }
 
     // 削除処理
@@ -68,6 +68,8 @@ class NotificationController extends Controller
     {
         $notification->delete();
 
-        return redirect()->route('admin.notification.index')->with('success', '通知を削除しました');
+        return redirect()
+            ->route('admin.notification.index')
+            ->with('success', '削除しました。');
     }
 }
