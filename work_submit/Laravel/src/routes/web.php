@@ -4,37 +4,18 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\ProductController as FrontProductController;
 
 //管理画面
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     //トップページ
     Route::get('/', [AdminController::class, 'index'])->name('index');
-    // 商品追加画面
-    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
-    //商品追加処理
-    Route::post('/product/add', [ProductController::class, 'store'])->name('product.store');
-    //商品一覧表示
-    Route::get('/product/list', [ProductController::class, 'list'])->name('product.list');
-    //詳細ページ
-    Route::get('/product/detail/{id}', [ProductController::class, 'detail'])->name('product.detail');
-    //削除
-    Route::get('/product/delete/{id}', [ProductController::class, 'delete'])->name('product.delete');
+    //商品管理
+    Route::resource('product', AdminProductController::class);
     //更新
-    Route::post('/product/update/{id}', [ProductController::class, 'update'])->name('product.update');
-
-
-    // お知らせ
-    Route::get('news/create', [NewsController::class, 'create'])->name('news.create');
-    Route::post('news', [NewsController::class, 'store'])->name('news.store');
-    Route::get('news/list', [NewsController::class, 'index'])->name('news.list');
-    Route::get('news/{id}', [NewsController::class, 'show'])->name('news.show');
-    Route::delete('news/{id}', [NewsController::class, 'destroy'])->name('news.destroy');
-
-    // 更新
     Route::resource('notification', NotificationController::class);
 });
 
@@ -53,6 +34,5 @@ Route::post('/register/complete', [RegisterController::class, 'complete'])->name
 // ログイン後のホーム
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-
-//Route::post('/admin/product/update/{id}', [App\Http\Controllers\admin\ProductController::class, 'update'])->name('admin.product.update');
+Route::get('/product/{id}', [FrontProductController::class, 'show'])->name('products.show');
 
