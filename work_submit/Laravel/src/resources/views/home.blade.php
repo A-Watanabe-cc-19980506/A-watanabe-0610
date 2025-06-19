@@ -73,4 +73,30 @@
             <label class="tab_label" for="category">カテゴリ別</label>
         </div>
     </header>
+
+    <div id="container">
+        <div id="list_content">
+            @foreach ($products->chunk(3) as $chunk)
+                <div class="triple_div">
+                    @foreach ($chunk as $product)
+                        <div class="triple_div_child">
+                            <a href="{{ route('products.show', $product)}}" class="product_link">
+                                <div class="product_list_div">
+                                    <div class="product_upper">
+                                        <img src="{{ asset($product->image_path) }}" class="product_img" alt="{{ $product->name }}">
+                                    </div>
+                                    <div class="product_bottom">
+                                        <span class="product_name">{{ $product->name }}</span>
+                                        <div id="product_price{{ $product->id }}" class="product_price">
+                                            ¥{{ number_format($product->taxed_price) }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            @endforeach
+        </div>
+    </div>
 @endsection

@@ -14,7 +14,6 @@ COPY --from=composer:2.5 /usr/bin/composer /usr/bin/composer
 
 COPY ./docker/app/php.ini /usr/local/etc/php/php.ini
 
-
 WORKDIR /app
 
 COPY src/composer.json src/composer.lock ./
@@ -22,7 +21,6 @@ COPY src/composer.json src/composer.lock ./
 RUN php -d error_reporting=E_ALL^E_DEPRECATED \
       $(which composer) install --no-dev --optimize-autoloader --no-scripts
 
-COPY . .
 
 COPY src/ ./
 
