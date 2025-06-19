@@ -13,25 +13,25 @@
         <form method="post" action="{{route('admin.notification.add.exec')}}">
             @csrf
             <label class="input_label" for="title">タイトル</label>
-            <input class="text_input_w100" type="text" name="title" required maxlength="255">
+            <input class="text_input_w100" type="text" name="title" value="{{ old('title') }}" required maxlength="255">
             @error('title')
             <li class="error_msg">{{$message}}</li>
             @enderror
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
-            <textarea style="height:10vh" class="text_input_w100" name="text" required maxlength="255"></textarea>
+            <textarea style="height:10vh" class="text_input_w100" name="text" required maxlength="255">{{ old('text') }}</textarea>
             @error('text')
             <li class="error_msg">{{$message}}</li>
             @enderror
             <br>
             <label class="input_label" for="start_at">お知らせ開始日</label>
-            <input class="text_input_w100" type="date" name="start_at" required>
+            <input class="text_input_w100" type="date" name="start_at" value="{{ old('start_at') }}" required>
             @error('start_at')
             <li class="error_msg">{{$message}}</li>
             @enderror
             <br>
             <label class="input_label" for="end_at">お知らせ終了日</label>
-            <input class="text_input_w100" type="date" name="end_at" required>
+            <input class="text_input_w100" type="date" name="end_at" value="{{ old('end_at') }}" required>
             @error('end_at')
             <li class="error_msg">{{$message}}</li>
             @enderror

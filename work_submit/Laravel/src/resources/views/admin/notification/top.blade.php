@@ -22,7 +22,7 @@
         @foreach ($notifications as $notification)
         <tr>
             <td>{{ $notification->id }}</td>
-            <td>{{ $notification->title }}</td>
+            <td>{{ Str::limit($notification->title , 20, '...')}}</td>
             <td>{{ $start_at }}</td>
             <td>{{ $end_at}}</td>
             <td><a href="{{route('admin.notification.detail', $notification->id)}}">詳細</a></td>

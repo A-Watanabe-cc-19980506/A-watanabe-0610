@@ -23,7 +23,7 @@
             @foreach ($products as $product)
             <tr>
                 <td>{{ $product->id }}</td>
-                <td>{{ $product->name }}</td>
+                <td>{{ Str::limit($product->name, 40, '...') }}</td>
                 <td>@if($product->category_id == 1)
                     ファッション
                     @elseif($product->category_id == 2)
