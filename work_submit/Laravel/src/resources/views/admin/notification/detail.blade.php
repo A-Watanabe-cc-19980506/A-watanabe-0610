@@ -16,26 +16,26 @@
             <label class="input_label" for="title">タイトル</label>
             <input type="text" class="text_input_w100" id="title" name="title" value="{{$detail->title}}" required maxlength="255">
             @error('title')
-            <li>{{$message}}</li>
+            <li class="error_msg">{{$message}}</li>
             @enderror
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <textarea type="text" class="notification_textarea" id="text" name="text" required maxlength="255">{{$detail->text}}</textarea>
             @error('text')
-            <li>{{$message}}</li>
+            <li class="error_msg">{{$message}}</li>
             <br>
             @enderror
             <br>
             <label class="input_label" for="start_at">開始日</label>
             <input type="date" class="text_input_w100" id="start_at" name="start_at" value="{{date($start_at)}}" required>
             @error('start_at')
-            <li>{{$message}}</li>
+            <li class="error_msg">{{$message}}</li>
             @enderror
             <br>
             <label class="input_label" for="end_at">終了日</label>
             <input type="date" class="text_input_w100" id="end_at" name="end_at" value="{{date($end_at)}}" required>
             @error('end_at')
-            <li>{{$message}}</li>
+            <li class="error_msg">{{$message}}</li>
             <br>
             @enderror
             <br>
