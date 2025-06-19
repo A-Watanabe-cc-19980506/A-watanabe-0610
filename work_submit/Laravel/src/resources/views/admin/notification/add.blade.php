@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お知らせ追加</title>
+    <link rel="stylesheet" href="{{ asset('/css/admin_notification.css') }}">
+</head>
+
+<body>
+    <div id="container">
+        <form method="post" action="{{route('admin.notification.add.exec')}}">
+            @csrf
+            <label class="input_label" for="title">タイトル</label>
+            <input class="text_input_w100" type="text" name="title" required maxlength="255">
+            @error('title')
+            <li class="error_msg">{{$message}}</li>
+            @enderror
+            <br>
+            <label class="input_label" for="text">お知らせ内容</label>
+            <textarea style="height:10vh" class="text_input_w100" name="text" required maxlength="255"></textarea>
+            @error('text')
+            <li class="error_msg">{{$message}}</li>
+            @enderror
+            <br>
+            <label class="input_label" for="start_at">お知らせ開始日</label>
+            <input class="text_input_w100" type="date" name="start_at" required>
+            @error('start_at')
+            <li class="error_msg">{{$message}}</li>
+            @enderror
+            <br>
+            <label class="input_label" for="end_at">お知らせ終了日</label>
+            <input class="text_input_w100" type="date" name="end_at" required>
+            @error('end_at')
+            <li class="error_msg">{{$message}}</li>
+            @enderror
+            <br>
+            <input class="submit_btn" type="submit" value="登録">
+        </form>
+        <div class="back_btn">
+            <a href="{{route('admin.index')}}">戻る</a>
+        </div>
+    </div>
+</body>
+
+</html>

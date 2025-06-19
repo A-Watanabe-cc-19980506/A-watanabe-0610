@@ -1,0 +1,72 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.text_input_w100 {
+    width: 100%;
+    border: solid 1px lightgray;
+    margin-bottom: 30px;
+    height: 5vh;
+}
+
+.submit_btn {
+    width: 100%;
+    color: white;
+    background-color: red;
+    border: none;
+    height: 5.4vh;
+    font-weight: bold;
+}
+
+.submit_btn:hover {
+    cursor: hand;
+}
+
+.back_btn a {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0, 100, 255);
+    height: 5.4vh;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-top: 15px;
+}
+
+.notification_table th {
+    text-align: left;
+    padding-right: 60px;
+}
+
+.notification_textarea {
+    width: 100%;
+    border: solid 1px lightgray;
+    resize: none;
+    height: 200px;
+}
+
+.error_msg {
+    color: red;
+    list-style: none;
+    font-size: 12px;
+}
+
+.delete_btn {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: blue;
+    text-decoration: underline;
+    padding: 0px;
+    font-size: medium;
+    cursor: pointer;
+}
