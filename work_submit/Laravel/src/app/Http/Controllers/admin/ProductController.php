@@ -48,14 +48,7 @@ class ProductController extends Controller
   public function detail($id)
   {
     $detail = Product::find($id);
-    $category_id = $detail->category_id;
-    if($category_id==1){
-      $category = 'ファッション';
-    }elseif($category_id == 2){
-      $category = 'ホビー';
-    } elseif ($category_id == 3){
-      $category = '書籍';
-    }
+    $category = $detail->category;
     return view('admin/product/detail',compact('detail','category'));
   }
   
