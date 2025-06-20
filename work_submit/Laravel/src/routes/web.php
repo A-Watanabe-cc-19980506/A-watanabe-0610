@@ -13,7 +13,7 @@ use App\Http\Controllers\ProductController as FrontProductController;
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     //トップページ
     Route::get('/', [AdminController::class, 'index'])->name('index');
-    //商品管理
+    //お知らせ管理
     Route::resource('product', AdminProductController::class);
     //更新
     Route::resource('notification', NotificationController::class);
