@@ -58,7 +58,7 @@
           <label class="register_label">メールアドレス</label>
           <input class="register_input register_input_large" id="register_email" type="text" name="register_email" value="{{ old('register_email') }}" required>
           <label class="register_label">パスワード</label>
-          <input class="register_input register_input_large" id="register_pas" type="text" name="register_pas" required>
+          <input class="register_input register_input_large" id="register_pas" type="password" name="register_pas" required>
           <input class="log_form_button" type="submit" value="送信">
         </form>
     </div>
