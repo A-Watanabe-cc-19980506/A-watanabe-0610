@@ -6,13 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RegistProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
   public function show()
   {
-    $products = Product::all();
+    $products = Product::with('category')->get();
     if ($products->isEmpty()) {
       $products = [];
       return view('admin/product/top', compact('products'));
@@ -20,7 +21,12 @@ class ProductController extends Controller
     return view('admin/product/top', compact('products'));
   }
 
-  public function add(RegistProductRequest $request)
+  public function add(){
+    $categories = DB::table('categories')->get();
+    return view('admin/product/add', compact('categories'));
+  }
+
+  public function addExec(RegistProductRequest $request)
   {
     $img = $request->file('image_path');
     if($request->hasFile('image_path')){

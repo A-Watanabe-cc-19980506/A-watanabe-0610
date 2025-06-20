@@ -12,9 +12,12 @@
       @csrf
       <label class="input_label" for="category_id">カテゴリ</label>
       <select class="text_input_w100" id="category_id" name="category_id" required>
-        <option value="1" {{ old('category_id') == 1 ? 'selected' : '' }}>ファッション</option>
-        <option value="2" {{ old('category_id') == 2 ? 'selected' : '' }}>ホビー</option>
-        <option value="3" {{ old('category_id') == 3 ? 'selected' : '' }}>書籍</option>
+        @foreach($categories as $category)
+        @php
+        $category_id = $category->id
+        @endphp
+        <option value="{{$category_id}}" {{ old('category_id') == $category_id ? 'selected' : '' }}>{{$category->category}}</option>
+        @endforeach
       </select>
       @error('category_id')
       <li class="error_msg">{{$message}}</li>

@@ -24,14 +24,7 @@
             <tr>
                 <td>{{ $product->id }}</td>
                 <td>{{ Str::limit($product->name, 40, '...') }}</td>
-                <td>@if($product->category_id == 1)
-                    ファッション
-                    @elseif($product->category_id == 2)
-                    ホビー
-                    @elseif($product->category_id == 3)
-                    書籍
-                    @endif
-                </td>
+                <td>{{ $product->category}}</td>
                 <td>{{ $product->price }}</td>
                 <td><a href="{{route('admin.product.detail', $product->id)}}">詳細</a></td>
                 <td>

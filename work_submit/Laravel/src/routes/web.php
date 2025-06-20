@@ -5,6 +5,7 @@ use App\Http\Controllers\RegisterFormController;
 use App\Http\Controllers\LoginAuthController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\admin\NotificationController;
+use App\Http\Controllers\user\UserProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -48,7 +49,7 @@ Route::group(['middleware' => ['auth']],function () {
 
 //ユーザー画面
 // ユーザー画面トップ
-Route::get('/', function () {return view('user/top');})->name('user.top');
+Route::get('/', [UserProductController::class,'top'])->name('user.top');
 
 
 // 管理画面
@@ -58,9 +59,9 @@ Route::group(['middleware' => ['auth', 'adminAuth']], function (){
     Route::get('/', 'admin\AdminController@index')->name('index');
 
     // 商品登録画面
-    Route::get('product/add',function(){return view('admin/product/add');})->name('product.add');
+    Route::get('product/add', [ProductController::class, 'add'])->name('product.add');
     // 商品登録処理
-    Route::post('product/add', [ProductController::class, 'add'])->name('product.add.exec');
+    Route::post('product/add', [ProductController::class, 'addExec'])->name('product.add.exec');
     // 商品一覧画面
     Route::get('product/', [ProductController::class, 'show'])->name('product.top');
     // 商品削除
