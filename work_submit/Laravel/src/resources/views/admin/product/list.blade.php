@@ -17,7 +17,7 @@
     @foreach($products as $product)
       <tr>
         <td>{{ $product->id }}</td>
-        <td>{{ $product->name }}</td>
+        <td>{{ Str::limit($product->name, 30) }}</td>
         <td>{{ $product->category->name ?? '未分類' }}</td>
         <td>{{ $product->price }}</td>
         <td>
