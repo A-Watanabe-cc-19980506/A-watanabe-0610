@@ -48,7 +48,11 @@
 }
 
 .button_div {
-      width: 50%;
+    width: 50%;
     margin: 30px auto;
     text-align: center;
+}
+
+.long-text {
+word-break: break-all;
 }

@@ -2,8 +2,7 @@
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: work.php');
-    exit();
+  header('Location: /php/work.php');
 }
 ?>
 
@@ -19,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         </h1>
 
         <div class="button_div" style="margin-top: 20px;">
-            <a href="work.php" class="back_link">トップへ戻る</a>
+            <a href="/php/work.php" class="back_link">トップへ戻る</a>
         </div>
     </div>
 

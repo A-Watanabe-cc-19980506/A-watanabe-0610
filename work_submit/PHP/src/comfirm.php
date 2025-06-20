@@ -2,7 +2,7 @@
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: work.php');
+    header('Location: /php/work.php');
     exit();
 }
 
@@ -110,7 +110,8 @@ $_SESSION['form'] = array(
                 <strong class="form_item_text">お問い合わせ内容</strong>
             </div>
             <div class="form_content">
-                <p class="long_text"><p class="long_text"><?= nl2br(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')); ?></p>
+              <input type="hidden" name="content" value="<?= htmlspecialchars($content, ENT_QUOTES, 'UTF-8') ?>">
+                <div class="long-text"><?= nl2br(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')); ?></div>
             </div>
         </div>
 
