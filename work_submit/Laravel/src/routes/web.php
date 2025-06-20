@@ -37,10 +37,7 @@ use App\Http\Controllers\RegisterController;
     return view('complete');
 });
 
+// userの登録
+use App\Http\Controllers\UserController;
 
-
-// // 確認画面
-//     Route::get('/register/confirm', [registerController::class, 'confirm'])->name('register.confirm');
-// // 完了画面
-//     Route::get('/register/complete', [registerController::class, 'complete'])->name('register.complete');
-
+Route::get('/users', [UserController::class, 'index']);
