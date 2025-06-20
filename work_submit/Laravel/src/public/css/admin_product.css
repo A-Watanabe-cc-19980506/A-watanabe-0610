@@ -64,3 +64,18 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.link-button {
+    background: none;
+    border: none;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: inherit;
+    font-family: inherit;
+    padding: 0;
+  }
+  
+  .error_msg {
+    color: red;
+  }

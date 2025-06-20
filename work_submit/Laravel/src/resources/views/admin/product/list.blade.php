@@ -17,14 +17,18 @@
     @foreach($products as $product)
       <tr>
         <td>{{ $product->id }}</td>
-        <td>{{ $product->name }}</td>
-        <td>{{ $product->category->category ?? '未分類' }}</td>
+        <td>{{ Str::limit($product->name, 30) }}</td>
+        <td>{{ $product->category->name ?? '未分類' }}</td>
         <td>{{ $product->price }}</td>
         <td>
-          <a href="{{ route('admin.product.detail', $product->id) }}">詳細</a>
+          <a href="{{ route('admin.product.show', $product->id) }}">詳細</a>
         </td>
         <td>
-          <a href="{{ route('admin.product.delete', $product->id) }}" onclick="return confirm('削除しますか?')">削除</a>
+          <form action="{{ route('admin.product.destroy', $product->id) }}" method="POST" onsubmit="return confirm('削除しますか?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="link-button">削除</button>
+          </form>
         </td>
       </tr>
     @endforeach

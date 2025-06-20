@@ -1,0 +1,82 @@
+@extends('layouts.app')
+@section('title' , '$product->name')
+@section('css')
+    <link rel="stylesheet" href="{{ asset('/css/show.css') }}">
+@endsection
+
+@section('content')
+    <header class="detail_header">
+        <div class="detail_top_area">
+            <div class="detail_top">
+                <a href="{{ route('home') }}">
+                    <img src="{{asset ('img/logo.png')}}" alt="ロゴ画像" class="logo">
+                </a>
+            </div>
+            <div class="detail_center"></div>
+
+            <div class="detail_header_list">
+                @guest
+                    <ul class="detail_header_ul">
+                        <a href="">お知らせ</a>
+                        <a href="{{ route('login') }}">ログイン</a>
+                        <a href="{{ route('register.form') }}">会員登録</a>
+                    </ul>
+                @endguest
+
+                @auth
+                <ul class="detail_header_ul">
+                    <a href="">お知らせ</a>
+
+                    @can('admin')
+                        <a href="{{ route('admin.index') }}">管理画面</a>
+                    @endcan
+
+                    <a href="{{ route('logout') }}">ログアウト</a>
+                </ul>
+                @endauth
+            </div>
+        </div>
+    </header>
+
+    <div class="product_detail">
+        <div class="detail_left">
+            <img src="{{asset ('storage/'. $product->image_path)}}" alt="{{$product->name}}" class="detail_image">
+        </div>
+
+        <div class="detail_right">
+            <div>
+                <h2>{{$product->name}}</h2>
+            </div>
+            @auth
+                @csrf
+                @if($isFavorited)
+                    <input type="hidden" name="product_id" value="{{$product->id}}">
+                    <span class="favorite liked">♡</span>
+                    @else
+                    <input type="hidden" name="product_id" value="{{$product->id}}">
+                    <span class="favorite">♡</span>
+                @endif
+            @endauth
+            <div>
+                <p><span class="price">¥{{ number_format($product->price)}}</span>(税込)</p>
+            </div>
+
+            <div class="note">
+                <h4>注意事項</h4>
+                <p>発送にはご注文から最長で1週間かかります。</p>
+                <p>お住いの地域によっては、発送からご到着まで最長３日間かかります。</p>
+                <p>離島への発送は、別途料金をいただく場合がございます。</p>
+            </div>
+
+            @guest
+                <button class="buy" type="submit" onclick="location.href='#', alert('購入するにはログインが必要です。')">購入に進む</button>
+            @endguest
+
+            @auth
+                <button class="buy" type="submit" onclick="location.href='#'">購入に進む</button>
+            @endauth
+        </div>
+    </div>
+
+    <script src=" {{ asset('js/favorite.js') }} "></script>
+@endsection

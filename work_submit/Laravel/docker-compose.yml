@@ -7,6 +7,16 @@ services:
       dockerfile: ./docker/app/Dockerfile
     volumes:
       - ./src:/app
+      - logs:/app/storage/logs
+      - ./src/.env:/app/.env      
+    command: >
+      sh -c "
+        ./docker/app/wait-for-it.sh -t 60 db:3306 && 
+        php artisan migrate --force --seed &&
+        php-fpm
+      "
+    expose:
+      - "9000"
 
   web:
     build:
@@ -16,13 +26,23 @@ services:
       - 8081:80
     depends_on:
       - app
+      - db
     volumes:
       - ./src:/app
+      - logs:/app/storage/logs
+      - ./docker/web/default.conf:/etc/nginx/conf.d/default.conf
+    entrypoint: >
+      sh -c "
+        mkdir -p /app/storage/logs /app/bootstrap/cache &&
+        chmod -R 777 /app/storage /app/bootstrap/cache &&
+        nginx -g 'daemon off;'
+      "
 
   db:
     build:
       context: .
       dockerfile: ./docker/db/Dockerfile
+    container_name: db
     ports:
       - 3306:3306
     environment:
@@ -37,3 +57,4 @@ services:
       
 volumes:
   mysql-volume:
+  logs:

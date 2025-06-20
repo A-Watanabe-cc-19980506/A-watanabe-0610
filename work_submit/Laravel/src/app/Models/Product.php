@@ -32,4 +32,11 @@ class Product extends Model
     {
         return $this->price * 1.10;
     }
+
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites', 'product_id', 'user_id')
+            ->withTimestamps();
+    }
+
 }

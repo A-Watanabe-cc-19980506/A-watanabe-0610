@@ -10,9 +10,9 @@ class CategorySeeder extends Seeder
     public function run()
     {
         Category::insert([
-            ['category' => 'ファッション'],
-            ['category' => 'ホビー'],
-            ['category' => '書籍'],
+            ['name' => 'ファッション'],
+            ['name' => 'ホビー'],
+            ['name' => '書籍'],
         ]);
     }
 }
