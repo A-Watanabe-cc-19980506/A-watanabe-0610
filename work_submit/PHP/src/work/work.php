@@ -10,6 +10,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 unset($_SESSION['errors'], $_SESSION['old']);
 
+$ages = [
+    '1' => '20歳未満',
+    '2' => '20~29歳',
+    '3' => '30~39歳',
+    '4' => '40~49歳',
+    '5' => '50~59歳',
+    '6' => '60~69歳',
+    '7' => '70歳以上'
+];
+
 ?>
 
 <!DOCTYPE html>
@@ -200,7 +210,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
                                 <span>お名前</span>
                             </div>
                             <div class="form_content">
-                                <input id="name" class="form_input" type="text" name="name" maxlength="30" required value="<?= htmlspecialchars($old['name'] ?? '') ?>">
+                                <input id="name" class="form_input" type="text" name="name" maxlength="30" required value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>">
                                 <?php if (!empty($errors['name'])): ?>
                                     <p class="error_text"><?= htmlspecialchars($errors['name'], ENT_QUOTES) ?></p>
                                 <?php endif; ?>
@@ -212,21 +222,10 @@ unset($_SESSION['errors'], $_SESSION['old']);
                                 <span>ご年齢</span>
                             </div>
                             <div class="form_content">
-                                <select class="form_select" type="select" name="age" required>
-                                    <?php
-                                    $ages = [
-                                        '1' => '20歳未満',
-                                        '2' => '20~29歳',
-                                        '3' => '30~39歳',
-                                        '4' => '40~49歳',
-                                        '5' => '50~59歳',
-                                        '6' => '60~69歳',
-                                        '7' => '70歳以上'
-                                    ];
-                                    foreach ($ages as $value => $label):
-                                    ?>
-                                        <option value="<?= $value ?>" <?= ($old['age'] ?? '') === $value ? 'selected' : '' ?>>
-                                            <?= htmlspecialchars($label) ?>
+                                <select class="form_select" name="age" required>
+                                    <?php foreach ($ages as $value => $label): ?>
+                                        <option value="<?= htmlspecialchars($value, ENT_QUOTES) ?>" <?= ($old['age'] ?? '') === ($value) ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($label, ENT_QUOTES) ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
@@ -260,7 +259,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
                                 <span>お問い合わせ内容</span>
                             </div>
                             <div class="form_content">
-                                <textarea id="textarea" class="textarea" name="message" maxlength="1000" required><?= htmlspecialchars($old['message'] ?? '') ?></textarea>
+                                <textarea id="textarea" class="textarea" name="message" maxlength="1000" required><?= htmlspecialchars($old['message'] ?? '', ENT_QUOTES) ?></textarea>
                                 <?php if (!empty($errors['message'])): ?>
                                     <p class="error_text"><?= htmlspecialchars($errors['message'], ENT_QUOTES) ?></p>
                                 <?php endif; ?>
