@@ -97,3 +97,41 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 });  
+
+  document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('myForm');
+  const nameInput = document.getElementById('name');
+  const nameError = document.getElementById('nameError');
+
+  const ageSelect = form.querySelector('select[name="age"]');
+  const genderRadios = form.querySelectorAll('input[name="gender"]');
+  const contentTextarea = form.querySelector('textarea[name="content"]');
+
+  form.addEventListener('submit', function (e) {
+    let isValid = true;
+
+    // 名前のバリデーション
+    if (nameInput.value.trim() === '') {
+      nameError.style.display = 'inline';
+      isValid = false;
+    } else {
+      nameError.style.display = 'none';
+    }
+
+    if (!isValid) {
+      e.preventDefault(); // フォーム送信を止める
+
+      // 入力値をすべてリセット
+      nameInput.value = '';
+      ageSelect.selectedIndex = -1; // 年齢選択を未選択に戻す
+      genderRadios.forEach(radio => radio.checked = false); // 性別ラジオボタンをすべてオフに
+      contentTextarea.value = ''; // テキストエリアを空にする
+    }
+  });
+});
+
+
+
+
+
+    

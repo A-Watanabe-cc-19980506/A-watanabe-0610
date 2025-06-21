@@ -38,11 +38,28 @@ if ($content === '') {
     $errors[] = 'お問い合わせ内容を入力してください。';
 }
 
+$errors = [];
+
+if (empty($_POST['name'])) {
+  $errors['name'] = 'この項目は必須です。';
+}
+
+if (empty($_POST['age']) || !in_array($_POST['age'], ['1','2','3','4','5','6','7'], true)) {
+    $errors['age'] = '値が不正です。';
+}
+
+if (empty($_POST['gender']) || !in_array($_POST['gender'], ['1', '2'], true)) {
+    $errors['gender'] = '値が不正です。';
+}
+
+if (empty($_POST['content'])) {
+  $errors['content'] = 'この項目は必須です。';
+}
+
 if (!empty($errors)) {
-    $_SESSION['errors'] = $errors;
-    $_SESSION['old'] = $_POST;
-    header('Location: input.php');
-    exit;
+  $_SESSION['errors'] = $errors;
+  header('Location: input.php#inquiry_link');
+  exit;
 }
 
 $_SESSION['_token'] = bin2hex(random_bytes(32));
@@ -80,7 +97,7 @@ if ($gender === '1') {
 </head>
 <body>
   <div class="inquiry">
-    <form id="main_form" method="post" action="submit.php">
+    <form id="main_form" method="post" action="complete.php">
       <input type="hidden" name="_token" value="<?= htmlspecialchars($_SESSION['_token'], ENT_QUOTES, 'UTF-8') ?>">
       <div class="form_contents">
 
@@ -89,7 +106,6 @@ if ($gender === '1') {
             <strong class="form_item_text">お名前</strong>
           </div>
           <div class="form_content">
-            <input type="hidden" name="name" value="<?= $name ?>">
             <p class="long_text"><?= $name ?></p>
           </div>
         </div>
@@ -99,7 +115,6 @@ if ($gender === '1') {
             <strong class="form_item_text">ご年齢</strong>
           </div>
           <div class="form_content">
-            <input type="hidden" name="age" value="<?= $age ?>">
             <p><?= $ageText ?></p>
           </div>
         </div>
@@ -109,7 +124,6 @@ if ($gender === '1') {
             <strong class="form_item_text">性別</strong>
           </div>
           <div class="form_content">
-            <input type="hidden" name="gender" value="<?= $gender ?>">
             <p><?= $genderText ?></p>
           </div>
         </div>
@@ -119,7 +133,6 @@ if ($gender === '1') {
             <strong class="form_item_text">お問い合わせ内容</strong>
           </div>
           <div class="form_content">
-            <input type="hidden" name="content" value="<?= $content ?>">
             <p class="long_text"><?= nl2br($content) ?></p>
           </div>
         </div>
