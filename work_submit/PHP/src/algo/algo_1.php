@@ -11,7 +11,7 @@ $list2 = array(1, 100, 101, 301);
 $list3 = array(2000, 2010, 2030, 2040);
 
 // list1(for)
-function sum_for($array){
+function sumFor($array){
   $sum = 0;
   for ($i = 0; $i < count($array); $i++) {
     $sum += $array[$i];
@@ -19,10 +19,10 @@ function sum_for($array){
   return $sum;
 }
 
-echo sum_for($list1) . "<br>";
+echo sumFor($list1) . "<br>";
 
 // list2(while)
-function sum_while($array){
+function sumWhile($array){
   $sum = 0;
   $i = 0;
   while ($i < count($array)) {
@@ -32,10 +32,10 @@ function sum_while($array){
   return $sum;
 }
 
-echo sum_while($list2) . "<br>";
+echo sumWhile($list2) . "<br>";
 
 // list3(foreach)
-function sum_foreach($array) {
+function sumForeach($array) {
   $sum = 0;
   foreach ($array as $value) {
     $sum += $value;
@@ -43,6 +43,6 @@ function sum_foreach($array) {
   return $sum;
 }
 
-echo sum_foreach($list3) . "<br>";
+echo sumForeach($list3) . "<br>";
 ?>
 

@@ -214,7 +214,7 @@ unset($_SESSION['old']);
         <section id="inquiry_link" class="inquiry">
             <h2 class="sub_title">お問い合わせ</h2>
 
-            <form id="main_form" method="post" action="../comfirm.php">
+            <form id="main_form" method="post" action="comfirm.php">
                 <div class="form_contents">
 
                     <!-- 名前-->
@@ -223,7 +223,7 @@ unset($_SESSION['old']);
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" maxlength=30"
+                            <input class="form_input" type="text" name="name" maxlength="30"
                              value="<?php if (isset($old['name']))  {echo htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8');
                     } else { echo '';}
                     ?>"  required>
