@@ -27,7 +27,7 @@
             <div class="separate_name_small">
               <div class="name_95">
                 <label class="register_label">セイ</label>
-                <input class="register_input register_input_small" id="kana_lastname" type="text" name="kana_lastname" value="{{ old('kana_lastname') }}" maxlength="30" required>
+                <input class="register_input register_input_small" id="last_name_kana" type="text" name="last_name_kana" value="{{ old('last_name_kana') }}" maxlength="30" required>
               </div>
               <div class="name_5"></div>
             </div>
@@ -35,7 +35,7 @@
               <div class="name_5"></div>
               <div class="name_95">
                 <label class="register_label">メイ</label>
-                <input class="register_input register_input_small" id="kana_name" type="text" name="kana_name" value="{{ old('kana_name') }}" maxlength="30" required>
+                <input class="register_input register_input_small" id="first_name_kana" type="text" name="first_name_kana" value="{{ old('first_name_kana') }}" maxlength="30" required>
               </div>
             </div>
           </div>
@@ -43,7 +43,7 @@
             <div class="separate_name_small">
               <div class="name_95">
                 <label class="register_label">姓</label>
-                <input class="register_input register_input_small" id="lastname" type="text" name="lastname" value="{{ old('lastname') }}" maxlength="30" required>
+                <input class="register_input register_input_small" id="last_name_kanji" type="text" name="last_name_kanji" value="{{ old('last_name_kanji') }}" maxlength="30" required>
               </div>
               <div class="name_5"></div>
             </div>
@@ -51,7 +51,7 @@
               <div class="name_5"></div>
               <div class="name_95">
                 <label class="register_label">名</label>
-                <input class="register_input register_input_small" id="name" type="text" name="name" value="{{ old('name') }}" maxlength="30" required>
+                <input class="register_input register_input_small" id="first_name_kanji" type="text" name="first_name_kanji" value="{{ old('first_name_kanji') }}" maxlength="30" required>
               </div>
             </div>
           </div>
