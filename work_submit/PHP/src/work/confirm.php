@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $name = trim($_POST['name'] ?? '');
 $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
-$message = $_POST['message'] ?? '';
+$message = trim($_POST['message'] ?? '');
 
 $_SESSION['old'] = $_POST;
 $errors = [];
@@ -30,8 +30,7 @@ if ($name === '') {
     $errors['name'] = '30文字以内で入力してください。';
 }
 
-$ages = ['1', '2', '3', '4', '5', '6', '7'];
-if (!in_array($age, $ages, true)) {
+if (!array_key_exists($age, $ages)) {
     $errors['age'] = 'この項目は必須です。';
 }
 
@@ -74,7 +73,7 @@ $_SESSION['form'] = $_POST;
                     <span>お名前</span>
                 </div>
                 <div class="form_content">
-                    <p><?= htmlspecialchars($name) ?></p>
+                    <p><?= htmlspecialchars($name, ENT_QUOTES) ?></p>
                 </div>
             </div>
             <!-- 年齢 -->
@@ -83,7 +82,7 @@ $_SESSION['form'] = $_POST;
                     <span>ご年齢</span>
                 </div>
                 <div class="form_content">
-                    <p><?= htmlspecialchars($ages[$age] ?? '') ?></p>
+                    <p><?= htmlspecialchars($ages[$age] ?? '', ENT_QUOTES) ?></p>
                 </div>
             </div>
             <!-- 性別 -->
@@ -92,7 +91,7 @@ $_SESSION['form'] = $_POST;
                     <span>性別</span>
                 </div>
                 <div class="form_content">
-                    <p><?= htmlspecialchars($gender === 'man' ? '男性' : ($gender === 'woman' ? '女性' : '')) ?></p>
+                    <p><?= htmlspecialchars($gender === 'man' ? '男性' : ($gender === 'woman' ? '女性' : ''), ENT_QUOTES) ?></p>
                 </div>
             </div>
             <!-- お問い合わせ -->
@@ -101,7 +100,7 @@ $_SESSION['form'] = $_POST;
                     <span>お問い合わせ内容</span>
                 </div>
                 <div class="form_content">
-                    <p><?= nl2br(htmlspecialchars($message)) ?></p>
+                    <p><?= nl2br(htmlspecialchars($message, ENT_QUOTES)) ?></p>
                 </div>
             </div>
         </div>
