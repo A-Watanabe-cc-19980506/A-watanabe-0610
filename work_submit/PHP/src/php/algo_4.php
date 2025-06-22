@@ -5,7 +5,7 @@
 -->
 <html>
   <header>
-    <title><?php echo $title ='theme'?></title>
+    <title><?php echo $title = 'work.code-strategy.app/work/php/algo_4'?></title>
   </header>
   <body>
     <?php

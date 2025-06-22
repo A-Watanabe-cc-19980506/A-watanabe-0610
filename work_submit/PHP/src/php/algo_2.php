@@ -18,7 +18,7 @@ $data = [
  -->
 <html>
   <header>
-    <title><?php echo $title ='theme'?></title>
+    <title><?php echo $title = 'work.code-strategy.app/work/php/algo_2'?></title>
   </header>
   <body>
     <?php
