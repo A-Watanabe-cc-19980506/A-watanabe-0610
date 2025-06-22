@@ -525,15 +525,15 @@ footer {
   }
 
   .fruit_intro_text1 {
-    background-image: url('../img/orange.jpg');
+    background-image: url('img/orange.jpg');
   }
 
   .fruit_intro_text2 {
-    background-image: url('../img/grape.jpg');
+    background-image: url('img/grape.jpg');
   }
 
   .fruit_intro_text3 {
-    background-image: url('../img/strawberry.jpg');
+    background-image: url('img/strawberry.jpg');
   }
 
   .fruit_intro_title {
