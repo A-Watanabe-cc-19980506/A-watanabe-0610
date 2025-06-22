@@ -7,7 +7,7 @@ $list3 = array(2000,2010,2030,2040); -->
 
 <html>
   <header>
-    <title><?php echo $title ?></title>
+    <title><?php echo $title ='theme'?></title>
   </header>
   <body>
     <?php 

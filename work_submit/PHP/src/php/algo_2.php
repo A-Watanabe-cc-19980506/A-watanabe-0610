@@ -18,7 +18,7 @@ $data = [
  -->
 <html>
   <header>
-    <title><?php echo $title ?></title>
+    <title><?php echo $title ='theme'?></title>
   </header>
   <body>
     <?php
