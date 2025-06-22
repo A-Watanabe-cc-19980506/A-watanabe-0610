@@ -10,38 +10,59 @@ class RegisterController extends Controller
     {
        return view('register');
     }
+
     public function confirm(Request $request)
     {
          $validated = $request->validate([
         // バリデーション内容
-        'kana_lastname' => 'required|max:30|regex:/^[ァ-ンヴー\s]+$/u',
-        'kana_name' => 'required|max:30|regex:/^[ァ-ンヴー\s]+$/u',
-        'lastname' => 'required|max:30',
-        'name' => 'required|max:30',
-        'register_email' => 'required|unique:table,column|email',
-        'register_pas' => 'required|min:7|max:50',
+        'last_name_kana' => 'required|max:30|regex:/^[ァ-ンヴー\s]+$/u',
+        'first_name_kana' => 'required|max:30|regex:/^[ァ-ンヴー\s]+$/u',
+        'last_name_kanji' => 'required|max:30',
+        'first_name_kanji' => 'required|max:30',
+        'email' => 'required|unique:users,email|email',
+        'password' => 'required|min:7|max:50',
     ],[
 
         // エラーメッセージ
         // セイ
-        'kana_lastname.required' => '名前は必須です。',
-        'kana_lastname.max' => '名前は30文字以内で入力してください。',
-        'kana_lastname.regex' => '全角カタカナで入力してください',
+        'last_name_kana.required' => '名前は必須です。',
+        'last_name_kana.max' => '名前は30文字以内で入力してください。',
+        'last_name_kana.regex' => '全角カタカナで入力してください',
         // メイ
-        'kana_name.required' => '名前は必須です。',
-        'kana_name.max' => '名前は30文字以内で入力してください。',
-        'kana_name.regex' => '全角カタカナで入力してください',
+        'first_name_kana.required' => '名前は必須です。',
+        'first_name_kana.max' => '名前は30文字以内で入力してください。',
+        'first_name_kana.regex' => '全角カタカナで入力してください',
         // 姓
-        'lastname.required' => '名前は必須です。',
-        'lastname.max' => '名前は30文字以内で入力してください。',
+        'last_name_kanji.required' => '名前は必須です。',
+        'last_name_kanji.max' => '名前は30文字以内で入力してください。',
         // 名
-        'name.required' => '名前は必須です。',
-        'name.max' => '名前は30文字以内で入力してください。',
+        'first_name_kanji.required' => '名前は必須です。',
+        'first_name_kanji.max' => '名前は30文字以内で入力してください。',
+      //メール
+        'email.required' => 'メールアドレスは必須です。',
+         'email.unique' => 'このメールアドレスはすでに使用されています。',
+      //   パスワード
+      'password.min' => 'パスワードは7~50文字で入力してください。',
+    'password.max' => 'パスワードは7~50文字で入力してください。',
+    'password.required' => 'パスワードは必須です。',
     ]);
        return view('confirm', ['data' => $validated]);
     }
-    public function complete()
+
+    public function complete(Request $request)
     {
+$data = $request->all();
+
+        User::create([
+            'last_name_kana'   => $data['last_name_kana'],
+            'first_name_kana'  => $data['first_name_kana'],
+            'last_name_kanji'  => $data['last_name_kanji'],
+            'first_name_kanji' => $data['first_name_kanji'],
+            'email'            => $data['email'],
+            'password'         => Hash::make($data['password']),
+            'role'             => 0, // 例: 一般ユーザー
+        ]);
+
        return view('complete');
     }
 }

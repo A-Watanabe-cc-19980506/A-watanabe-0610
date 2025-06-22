@@ -27,15 +27,12 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
 use App\Http\Controllers\RegisterController;
 
   // 登録画面
-  Route::get('/register', function () {
-    return view('register');
-});
+  Route::get('/register', [RegisterController::class, 'register'])->name('register');
   // 確認画面
  Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
   // 完了画面
- Route::get('/register/complete', function () {
-    return view('complete');
-});
+ Route::post('/register/complete',
+ [RegisterController::class, 'complete'])->name('register.complete');
 
 // userの登録
 use App\Http\Controllers\UserController;

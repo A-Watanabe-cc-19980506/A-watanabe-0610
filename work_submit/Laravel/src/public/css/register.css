@@ -20,6 +20,7 @@
 .register_input{
   border: solid 1px lightgray;
   width: 100%;
+  background-color: white; 
 }
 
 .separate_name{
