@@ -1,0 +1,559 @@
+@charset "utf-8";
+html {
+  scroll-padding-top: 72px;
+}
+
+#global_nav {
+  background-color: aliceblue;
+  height: 10%;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav_logo {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.company_name {
+  font-weight: bold;
+  font-size: 1.5vw;
+  font-family: Serif;
+  display: inline;
+}
+
+.nav_menu {
+  margin: 10px 20px 0 0;
+}
+
+.nav_list {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  list-style-type: none;
+}
+
+.nav_item {
+  padding: 0 15px;
+}
+
+.nav_link {
+  font-size: 1.1vw;
+  color: black;
+  text-decoration: none;
+  font-family: Serif;
+}
+
+#nav_hamburger_menu {
+  position: fixed;
+}
+
+.nav_unshown {
+  display: none;
+}
+
+#nav_hamburger_input:checked~#nav_close {
+  display: block;
+  opacity: .5;
+}
+
+#nav_hamburger_input:checked~#nav_hamburger_contents {
+  -webkit-transform: translateX(0%);
+  transform: translateX(0%);
+  box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+}
+
+#nav_open {
+  display: inline-block;
+  width: 30px;
+  height: 22px;
+  vertical-align: middle;
+}
+
+#nav_open span,
+#nav_open span:before,
+#nav_open span:after {
+  position: absolute;
+  height: 3px;
+  width: 25px;
+  border-radius: 3px;
+  background: #555;
+  display: block;
+  content: '';
+  cursor: pointer;
+}
+
+#nav_open span:before {
+  bottom: -8px;
+}
+
+#nav_open span:after {
+  bottom: -16px;
+}
+
+#nav_close {
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  background: black;
+  opacity: 0;
+  transition: .3s ease-in-out;
+}
+
+#nav_hamburger_contents {
+  width: 100%;
+  height: 10%;
+  overflow: auto;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background: #fff;
+  transition: .3s ease-in-out;
+  -webkit-transform: translateX(-105%);
+  transform: translateX(-105%);
+  justify-content: center;
+}
+
+.nav_list {
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  padding: 0;
+}
+
+.nav_item {
+  padding: 0 15px;
+}
+
+.nav_link {
+  text-decoration: none;
+  color: black;
+  font-family: Serif;
+  font-size: 1.1vw;
+}
+
+.top_area {
+  width: 100%;
+  height: 38vw;
+  background: url("img/main.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+  filter: opacity(80%);
+}
+
+.top_area_textbox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fadein_text {
+  color: white;
+  font-size: 6vw;
+  font-weight: bold;
+  font-family: Serif;
+}
+
+.fadein_text_before {
+  opacity: 0;
+}
+
+.fadein_text_after {
+  opacity: 1;
+  transition: opacity 3s;
+}
+
+.content_title {
+  text-align: center;
+  height: 1px;
+  padding-top: 40px;
+  padding-bottom: 35px;
+  margin-top: -20px;
+  font-family: Serif;
+}
+
+.benefit_cards {
+  width: 85%;
+  margin: 50px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.benefit_card {
+  width: 33%;
+  margin-top: 50px;
+  border: solid 3px silver;
+  border-radius: 8%;
+}
+
+.benefit_card:nth-child(2) {
+  margin-right: 50px;
+  margin-left: 50px;
+}
+
+.benefit_card_circle {
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 100px;
+  margin: auto;
+}
+
+.category_health {
+  background-color: transparent;
+  transition: background-color 1s;
+}
+
+.category_beauty {
+  background-color: transparent;
+  transition: background-color 2s;
+}
+
+.category_gift {
+  background-color: transparent;
+  transition: background-color 3s;
+}
+
+.benefit_card_circle_title {
+  text-align: center;
+  font-family: Serif;
+  opacity: 0;
+}
+
+.benefit_card_circle_title_after1 {
+  opacity: 1;
+  transition: opacity 1s;
+}
+
+.benefit_card_circle_title_after2 {
+  opacity: 1;
+  transition: opacity 3s;
+}
+
+.benefit_card_circle_title_after3 {
+  opacity: 1;
+  transition: opacity 5s;
+}
+
+.benefit_card_explain_area {
+  width: 85%;
+  margin: auto;
+}
+
+.benefit_card_title_sub {
+  text-align: center;
+  font-family: Serif;
+}
+
+.benefit_card_title_sub p {
+  overflow: break-word;
+}
+
+.benefit_card_text {
+  opacity: 0;
+  overflow-wrap: normal;
+  font-family: Serif;
+}
+
+.benefit_card_text_after {
+  opacity: 1;
+  transition: opacity 3s;
+}
+
+.fruit_intro_container {
+  width: 90%;
+  height: 75vh;
+  margin: auto;
+  position: relative;
+}
+
+.fruit_intro_content {
+  width: 100%;
+  display: flex;
+}
+
+.fruit_intro_content_hide {
+  display: none;
+}
+
+.fruit_intro_photo {
+  width: 50%;
+}
+
+.fruit_photo {
+  width: 100%;
+  height: 75Vh;
+  object-fit: cover;
+}
+
+.fruit_intro_text {
+  width: 50%;
+  height: 75Vh;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.fruit_intro_text1 {
+  background-color: orange;
+}
+
+.fruit_intro_text2 {
+  background-color: #ba55d3;
+}
+
+.fruit_intro_text3 {
+  background-color: #dc143c;
+}
+
+.fruit_intro_title {
+  color: white;
+  text-align: center;
+  font-size: 2.6vw;
+  font-family: Serif;
+  margin: 20px 0 0 0;
+}
+
+.fruit_intro_subtitle {
+  color: white;
+  font-size: 1.6vw;
+  font-family: Serif;
+  margin: 0;
+}
+
+.fruit_intro_ul {
+  list-style: none;
+  padding: 0;
+}
+
+.fruit_intro_li_text {
+  color: white;
+  overflow-wrap: normal;
+  font-size: 1.3vw;
+  font-family: serif;
+  padding-bottom: 10px;
+}
+
+.fruit_intro_select {
+  width: 50%;
+  height: 50px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.fruit_intro_select_button_width {
+  width: 90px;
+}
+
+.fruit_intro_select_button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: auto;
+  border: none;
+}
+
+.fruit_intro_select_button:hover {
+  position: relative;
+  top: -10px;
+  width: 40px;
+  height: 40px;
+}
+
+.select_button_color1 {
+  background-color: orange;
+}
+
+.select_button_color2 {
+  background-color: #ba55d3;
+}
+
+.select_button_color3 {
+  background-color: #dc143c;
+}
+
+.inquiry_form {
+  width: 100%;
+  margin: auto;
+}
+
+#main_form {
+  width: 90%;
+  margin: auto;
+}
+
+.form_group {
+  height: 80px;
+  display: flex;
+}
+
+.form_group:last-child {
+  border-bottom: 1px solid silver;
+}
+
+.form_label_container {
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+  padding: 10px;
+}
+
+.form_label {
+  font-family: Serif;
+}
+
+.form_input_container {
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  padding: 10px;
+}
+
+.input_text {
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+
+.input_example {
+  font-size: 8px;
+}
+
+.select_age {
+  width: 100%;
+  height: 50%;
+  border: 1px solid silver;
+}
+
+.input_textarea {
+  width: 100%;
+  height: 100%;
+  border: solid 1px silver;
+  resize: none;
+}
+
+.form_confirmation_text {
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+}
+
+.form_submit_container {
+  width: 50px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.button_submit {
+  border: solid 1px silver;
+  margin: auto;
+}
+
+footer {
+  height: 50px;
+  border-top: solid 1px silver;
+}
+
+.footer_text {
+  text-align: center;
+  line-height: 25px;
+  font-family: Serif;
+}
+
+/* レスポンシブ対応 */
+@media screen and (max-width: 1024px) {
+  .top_area {
+    background-size: 100%;
+  }
+
+  .benefit_cards {
+    display: block;
+  }
+
+  .benefit_card {
+    width: 100%;
+  }
+
+  .benefit_card:nth-child(2) {
+    margin-right: 0px;
+    margin-left: 0px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  #nav_hamburger_menu {
+    z-index: 10000;
+  }
+
+  .fadein_text {
+    font-size: 5.5vw;
+  }
+
+  #global_nav {
+    display: none;
+  }
+
+  .fruit_intro_photo {
+    display: none;
+  }
+
+  .fruit_intro_text {
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .nav_link {
+    font-size: 3vw;
+  }
+
+  .fruit_intro_text1 {
+    background-image: url('../img/orange.jpg');
+  }
+
+  .fruit_intro_text2 {
+    background-image: url('../img/grape.jpg');
+  }
+
+  .fruit_intro_text3 {
+    background-image: url('../img/strawberry.jpg');
+  }
+
+  .fruit_intro_title {
+    font-size: 8vw;
+    text-shadow: 1px 1px 2px black;
+  }
+
+  .fruit_intro_subtitle {
+    font-size: 4.9vw;
+    text-shadow: 1px 1px 2px black;
+  }
+
+  .fruit_intro_ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .fruit_intro_li_text {
+    font-size: 4vw;
+    text-shadow: 1px 1px 2px black;
+    padding-bottom: 0px;
+  }
+}
