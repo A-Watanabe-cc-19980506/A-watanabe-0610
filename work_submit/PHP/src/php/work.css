@@ -609,3 +609,24 @@ footer {
     text-align: center;
     font-family: Serif;
 }
+
+.name_error {
+    color: red;
+    font-size: 14px;
+    margin: 5px 0 0 0;
+}
+
+.gender_error {
+    color: red;
+    margin: 0;
+}
+
+.content_error {
+    color: red;
+    margin: 0;
+}
+
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+

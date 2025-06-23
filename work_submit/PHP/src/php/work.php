@@ -225,8 +225,11 @@ unset($_SESSION['old']);
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" maxlength="30"
                              value="<?php if (isset($old['name']))  {echo htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8');
-                    } else { echo '';}
-                    ?>"  required>
+                    } else { echo '';} 
+                    ?>" required> 
+                    <?php if(!empty($errors['name'])): ?>
+                        <p class="error name_error"><?=$errors['name']?></p>
+                        <?php endif;?>
                             <p class="form_text">
                         </div>
                     </div>
@@ -281,6 +284,9 @@ unset($_SESSION['old']);
                     ?>>
                                 <label for="radio2">女性</label>
                             </div>
+                            <?php if(!empty($errors['gender'])): ?>
+                        <p class="error gender_error"><?=$errors['gender']?></p>
+                        <?php endif;?>
                         </div>
                     </div>
 
@@ -290,13 +296,11 @@ unset($_SESSION['old']);
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                 <textarea class="form_textarea" name="content"  required
-                                maxlength="1000"><?= htmlspecialchars($_value['old']['content'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
-                            <?php if (!empty($_value['errors']['content'])): ?>
-                            <p class="error">
-                                <?= $_value['errors']['content']; ?>
-                            </p>
-                                <?php endif; ?>
+                 <textarea class="form_textarea" name="content" required
+                                maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
+                            <?php if(!empty($errors['content'])): ?>
+                        <p class="error content_error"><?=$errors['content']?></p>
+                        <?php endif;?>
                         </div>
                     </div>
                     <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
