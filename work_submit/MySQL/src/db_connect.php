@@ -1,7 +1,11 @@
 <?php
-$dsn = 'mysql:host=db;dbname=database;charset=utf8mb4';
-$user = 'user';
-$password = 'password';
+$dsn = sprintf(
+    'mysql:host=%s;dbname=%s;charset=utf8mb4',
+    getenv('DB_HOST'),
+    getenv('DB_NAME')
+);
+$user = getenv('DB_USER');
+$password = getenv('DB_PASSWORD');
 
 try {
     $pdo = new PDO($dsn, $user, $password);
