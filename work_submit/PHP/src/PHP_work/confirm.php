@@ -90,7 +90,7 @@ if(count($error)>0){
             </form>
 
             <div class="button_div">
-                <a class="form_button" href="work.html">戻る</a>
+                <a class="form_button" href="work.php">戻る</a>
             </div>
         </div>
     </body>
