@@ -14,13 +14,13 @@ $content = isset($_POST['content']) ? $_POST['content'] : '';
 $errors = array();
 
 if ($name === '') {
-    $errors['name'] = '名前は必須です。';
+    $errors['name'] = 'この項目は必須です。';
 } else if (mb_strlen($name) > 30) {
     $errors['name'] = '30文字以内で入力してください。';
 }
 
 if ($age === '') {
-    $errors['age'] = '年齢を選んでください。';
+    $errors['age'] = 'この項目は必須です。';
 }
 
 $ageSelect = [
@@ -34,11 +34,11 @@ $ageSelect = [
 ];
 
 if ($gender === '') {
-    $errors['gender'] = '性別を選んでください。';
+    $errors['gender'] = 'この項目は必須です。';
 }
 
 if ($content === '') {
-    $errors['content'] = 'お問い合わせ内容は必須です。';
+    $errors['content'] = 'この項目は必須です。';
 } else if (mb_strlen($content) > 1000) {
     $errors['content'] = '1000文字以内で入力してください。';
 }
