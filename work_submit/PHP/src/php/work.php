@@ -225,8 +225,8 @@ unset($_SESSION['old']);
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" maxlength="30"
                              value="<?php if (isset($old['name']))  {echo htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8');
-                    } else { echo '';} 
-                    ?>" required> 
+                    } else { echo '';}
+                    ?>" required>
                     <?php if(!empty($errors['name'])): ?>
                         <p class="error name_error"><?=$errors['name']?></p>
                         <?php endif;?>
@@ -258,6 +258,9 @@ unset($_SESSION['old']);
             }
             ?>
                             </select>
+                            <?php if (!empty($errors['age'])): ?>
+            <p class="error"><?= $errors['age'] ?></p>
+        <?php endif; ?>
                         </div>
                     </div>
 
@@ -285,7 +288,7 @@ unset($_SESSION['old']);
                                 <label for="radio2">女性</label>
                             </div>
                             <?php if(!empty($errors['gender'])): ?>
-                        <p class="error gender_error"><?=$errors['gender']?></p>
+                        <p class="error"><?=$errors['gender']?></p>
                         <?php endif;?>
                         </div>
                     </div>
@@ -299,7 +302,7 @@ unset($_SESSION['old']);
                  <textarea class="form_textarea" name="content" required
                                 maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
                             <?php if(!empty($errors['content'])): ?>
-                        <p class="error content_error"><?=$errors['content']?></p>
+                        <p class="error"><?=$errors['content']?></p>
                         <?php endif;?>
                         </div>
                     </div>

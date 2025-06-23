@@ -13,16 +13,6 @@ $content = isset($_POST['content']) ? $_POST['content'] : '';
 
 $errors = array();
 
-if ($name === '') {
-    $errors['name'] = 'この項目は必須です。';
-} else if (mb_strlen($name) > 30) {
-    $errors['name'] = '30文字以内で入力してください。';
-}
-
-if ($age === '') {
-    $errors['age'] = 'この項目は必須です。';
-}
-
 $ageSelect = [
     "1" => "20歳未満",
     "2" => "20~29歳",
@@ -32,6 +22,18 @@ $ageSelect = [
     "6" => "60~69歳",
     "7" => "70歳以上"
 ];
+
+if ($name === '') {
+    $errors['name'] = 'この項目は必須です。';
+} else if (mb_strlen($name) > 30) {
+    $errors['name'] = '30文字以内で入力してください。';
+}
+
+if ($age === '') {
+    $errors['age'] = 'この項目は必須です。';
+}else if (!array_key_exists($age, $ageSelect)) {
+    $errors['age'] = '値が不正です。';
+}
 
 if ($gender === '') {
     $errors['gender'] = 'この項目は必須です。';
@@ -49,7 +51,7 @@ $_SESSION['old'] = $_POST;
 if (!empty($errors)) {
     $_SESSION["errors"] = $errors;
     $_SESSION["old"] = $_POST;
-    header("Location: work.php");
+    header("Location: work.php#inquiry_link");
     exit();
 }
 

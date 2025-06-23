@@ -56,3 +56,8 @@
 .long-text {
 word-break: break-all;
 }
+
+.error {
+    color: red;
+    margin: 0;
+}
