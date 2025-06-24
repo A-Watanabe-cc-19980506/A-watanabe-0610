@@ -82,7 +82,7 @@ for ($i = 1; $i <= 100; $i++) {
 
 <?php
 $people = [
-    ['age' => 25, 'email' => 'tanaka@mail.com'nakamura@mail.com],
+    ['age' => 25, 'email' => 'tanaka@mail.com'],
     ['age' => 27, 'email' => 'nakamura@mail.com'],
     ['age' => 29, 'email' => 'takahashi@mail.com'],
 ];
