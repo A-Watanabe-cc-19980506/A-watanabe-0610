@@ -16,8 +16,8 @@ unset($_SESSION['_token']);
   </head>
   <body>
     <div>
-    <h2 class="final_complete">お問い合わせいただき、誠にありがとうございました。</h2>
-    <a href="input.php">トップへ戻る</a>
+      <h2 class="final_complete">お問い合わせいただき、誠にありがとうございました。</h2>
+      <a href="input.php">トップへ戻る</a>
     </div>
   </body>
 </html>
