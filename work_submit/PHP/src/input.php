@@ -116,7 +116,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 
          <div class="slider_div active">
           <div class="photo_div">
-            <img class="photo" src="img/orange.jpg">
+            <img class="photo" src="img/orange.jpg" alt="オレンジの写真">
           </div>
           <div class="slider_content slider_content_1">
             <h3 class="content_title">オレンジ</h3>
@@ -137,7 +137,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 
         <div class="slider_div">
           <div class="photo_div">
-            <img class="photo" src="img/grape.jpg">
+            <img class="photo" src="img/grape.jpg" alt="ブドウの写真">
           </div>
           <div class="slider_content slider_content_2">
             <h3 class="content_title">ブドウ</h3>
@@ -158,7 +158,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 
         <div class="slider_div">
           <div class="photo_div">
-            <img class="photo" src="img/strawberry.jpg">
+            <img class="photo" src="img/strawberry.jpg" alt="ストロベリーの写真">
           </div>
           <div class="slider_content slider_content_3">
             <h3 class="content_title">イチゴ</h3>
@@ -204,7 +204,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
                 <form id="myForm" action="confirm.php" method="post">
                 <input id="name" class="form_input" type="text" name="name" required maxlength="30" value="<?= isset($errors['name']) ? '' : htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 <?php if (!empty($errors['name'])): ?>
-                <span id="nameError" class="error_msg" style="color:red;"><?= htmlspecialchars($errors['name']) ?></span>
+                <span id="nameError" class="error_msg"><?= htmlspecialchars($errors['name']) ?></span>
                 <?php endif; ?>
               </div>
             </div>
@@ -224,7 +224,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
               <option value="7" <?= (isset($old['age']) && $old['age'] === '7' && !isset($errors['age'])) ? 'selected' : '' ?>>70歳以上</option>
                  </select>  
               <?php if (!empty($errors['age'])): ?>
-              <span class="error_msg" style="color:red;"><?= htmlspecialchars($errors['age']) ?></span>
+              <span class="error_msg"><?= htmlspecialchars($errors['age']) ?></span>
               <?php endif; ?>
               </div>
             </div>
@@ -241,7 +241,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
                   <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required <?= ($old['gender'] ?? '') === '2' && !isset($errors['gender']) ? 'checked' : '' ?>><label for="radio2">女性</label>
                 </div>
                 <?php if (!empty($errors['gender'])): ?>
-                <span class="error_msg" style="color:red;"><?= htmlspecialchars($errors['gender']) ?></span>
+                <span class="error_msg"><?= htmlspecialchars($errors['gender']) ?></span>
                 <?php endif; ?>
               </div>
             </div>
@@ -253,7 +253,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
               <div class="form_content">
                 <textarea class="form_textarea" name="content" required maxlength="1000"><?= isset($errors['content']) ? '' : htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
               <?php if (!empty($errors['content'])): ?>
-              <span class="error_msg" style="color:red;"><?= htmlspecialchars($errors['content']) ?></span>
+              <span class="error_msg"><?= htmlspecialchars($errors['content']) ?></span>
               <?php endif; ?>
               </div>
             </div>

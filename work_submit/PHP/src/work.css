@@ -502,6 +502,15 @@ footer{
   font-size: 25px;    
 }
 
+.final_complete{
+  margin-top:50px;
+  height: 1px;
+  padding-top: 40px;
+  padding-bottom: 35px;
+  text-align: center;
+  font-family: Serif;
+}
+
 @media screen and (max-width: 1024px) {
   .top_area {
     background-size: 100%;
