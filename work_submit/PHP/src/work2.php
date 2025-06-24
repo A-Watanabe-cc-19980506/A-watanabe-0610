@@ -50,6 +50,7 @@ function getGrade($score) {
         return "不";
     }
 }
+?>
 
 <?php
 $grade = 'B';
