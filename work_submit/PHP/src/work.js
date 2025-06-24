@@ -24,7 +24,6 @@ function toggleGallery(index) {
 const circles = document.querySelectorAll(".circle_title, .title_bg, .bg_color");
 const circleTitles = document.querySelectorAll(".circle_title_after");
 
-
 function textAppear() {
     const text = document.querySelector(".top_text");
      console.log(text);
@@ -85,7 +84,6 @@ document.addEventListener("DOMContentLoaded",function () {
 
 window.addEventListener("scroll",fadeInOnScroll);
 
-
 document.addEventListener("DOMContentLoaded", function () {
     const navInput = document.getElementById("nav-input");
     const navLinks = document.querySelectorAll("#nav-content .grobal_anchor");
@@ -110,7 +108,6 @@ document.addEventListener("DOMContentLoaded", function () {
   form.addEventListener('submit', function (e) {
     let isValid = true;
 
-    // 名前のバリデーション
     if (nameInput.value.trim() === '') {
       nameError.style.display = 'inline';
       isValid = false;
@@ -119,19 +116,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (!isValid) {
-      e.preventDefault(); // フォーム送信を止める
+      e.preventDefault(); 
 
-      // 入力値をすべてリセット
       nameInput.value = '';
-      ageSelect.selectedIndex = -1; // 年齢選択を未選択に戻す
-      genderRadios.forEach(radio => radio.checked = false); // 性別ラジオボタンをすべてオフに
-      contentTextarea.value = ''; // テキストエリアを空にする
+      ageSelect.selectedIndex = -1; 
+      genderRadios.forEach(radio => radio.checked = false); 
+      contentTextarea.value = ''; 
     }
   });
 });
-
-
-
-
-
-    

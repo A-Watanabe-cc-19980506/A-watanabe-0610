@@ -27,9 +27,11 @@ $errors = [];
 
 if ($name === '') {
     $errors[] = 'お名前を入力してください。';
+    
 }
 if (!in_array($age, ['1','2','3','4','5','6','7'], true)) {
     $errors[] = '年齢を正しく選択してください。';
+    
 }
 if (!in_array($gender, ['1', '2'], true)) {
     $errors[] = '性別を正しく選択してください。';
@@ -42,6 +44,9 @@ $errors = [];
 
 if (empty($_POST['name'])) {
   $errors['name'] = 'この項目は必須です。';
+  } 
+elseif (mb_strlen($_POST['name']) > 30) {
+  $errors['name'] = '30文字以内で入力してください。';
 }
 
 if (empty($_POST['age']) || !in_array($_POST['age'], ['1','2','3','4','5','6','7'], true)) {
@@ -54,7 +59,11 @@ if (empty($_POST['gender']) || !in_array($_POST['gender'], ['1', '2'], true)) {
 
 if (empty($_POST['content'])) {
   $errors['content'] = 'この項目は必須です。';
+  }
+elseif (mb_strlen($_POST['content']) > 1000) {
+  $errors['content'] = '1000文字以内で入力してください。';
 }
+
 
 if (!empty($errors)) {
   $_SESSION['errors'] = $errors;

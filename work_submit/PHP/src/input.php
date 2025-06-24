@@ -235,10 +235,10 @@ unset($_SESSION['errors'], $_SESSION['old']);
               </div>
               <div class="form_content">
                 <div>
-                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?= ($old['gender'] ?? '') === '1' && !isset($errors['gender']) ? 'checked' : '' ?>><label for="radio1">男性</label>
+                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?= ($old['gender'] ?? '') === '1' && !isset($errors['gender']) ? 'checked' : '' ?>><label for="radio1">男性</label>
                 </div>
                 <div>
-                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?= ($old['gender'] ?? '') === '2' && !isset($errors['gender']) ? 'checked' : '' ?>><label for="radio2">女性</label>
+                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required <?= ($old['gender'] ?? '') === '2' && !isset($errors['gender']) ? 'checked' : '' ?>><label for="radio2">女性</label>
                 </div>
                 <?php if (!empty($errors['gender'])): ?>
                 <span class="error_msg" style="color:red;"><?= htmlspecialchars($errors['gender']) ?></span>
