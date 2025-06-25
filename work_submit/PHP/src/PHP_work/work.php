@@ -1,13 +1,61 @@
 <?php
+session_start();
+
+  $errors = $_SESSION['errors'] ?? [];
+  $old = $_SESSION['form'] ?? [];
+session_unset();
+
+function escapeHtml($str) {
+  return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
 $age_number = [
-  "1" => "20歳未満",
-  "2" => "20~29歳",
-  "3" => "30~39歳",
-  "4" => "40~49歳",
-  "5" => "50~59歳",
-  "6" => "60~69歳",
-  "7" => "70歳以上"
-];
+      "1" => "20歳未満",
+      "2" => "20~29歳",
+      "3" => "30~39歳",
+      "4" => "40~49歳",
+      "5" => "50~59歳",
+      "6" => "60~69歳",
+      "7" => "70歳以上"
+    ];
+
+  $gender_number = [
+      "1" => "男性", 
+      "2" => "女性"
+    ];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $name = $_POST['name'] ?? '';
+  $age = $_POST['age'] ?? '';
+  $gender = $_POST['gender'] ?? '';
+  $content = $_POST['content'] ?? '';
+
+  $errors = [];
+
+  if (trim($name) === '' || mb_strlen($name) > 30) {
+    $errors['name'] = '名前は30文字以内で入力してください。';
+  }
+  if (!array_key_exists($age, $age_number)) {
+    $errors['age'] = '年齢を選択して下さい。';
+  }
+  if (!array_key_exists($gender, $gender_number)) {
+    $errors['gender'] = '性別を選択して下さい。';
+  }
+  if (trim($content) === '' || mb_strlen($content) > 1000) {
+    $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
+  }
+
+  if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    $_SESSION['form'] = $_POST;
+    header('Location: work.php');
+    exit();
+  }
+
+  $_SESSION['form'] = $_POST;
+  header('Location: confirm.php');
+  exit();
+}
 ?>
 
 <!DOCTYPE html>
@@ -171,15 +219,18 @@ $age_number = [
 
     <h2 id="inquiry_link" class="lwf_link_h2">お問い合わせ</h2>
     <div class="inquiry">
-      <form class="main_form" action="confirm.php" method="post">
+      <form class="main_form" action="work.php" method="post">
         <div class="form_content">
           <div class="form_row">
             <div class="form_item">
               <strong class="form_item_text">お名前</strong>
             </div>
             <div class="form_content_right">
-              <input class="form_input" type="text" name="name" maxlength="30" required>
+              <input class="form_input" type="text" name="name" maxlength="30" value="<?= escapeHtml($old['name'] ?? '') ?>" required>
               <p class="form_text">例)山田 太郎</p>
+              <?php if (!empty($errors['name'])): ?>
+              <p style="color:red"><?= escapeHtml($errors['name']) ?></p>
+              <?php endif; ?>
             </div>
           </div>
           <div class="form_row">
@@ -187,11 +238,16 @@ $age_number = [
               <strong class="form_item_text">ご年齢</strong>
             </div>
             <div class="form_content_right">
-              <select class="form_select" type="select" name="age" required>
+              <select class="form_select" name="age" required>
                 <?php foreach ($age_number as $key => $label): ?>
-                  <option value="<?= $key ?>"><?= $label ?></option>
+                  <option value="<?= $key ?>" <?= (isset($old['age']) && $old['age'] == $key) ? 'selected' : '' ?>>
+                  <?= $label ?>
+                </option>
                 <?php endforeach; ?>
               </select>
+              <?php if (!empty($errors['age'])): ?>
+              <p style="color:red"><?= escapeHtml($errors['age']) ?></p>
+              <?php endif; ?>
             </div>
           </div>
           <div class="form_row">
@@ -201,12 +257,15 @@ $age_number = [
             <div class="form_content_right">
               <div>
                 <label for="radio1">
-                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>男性</label>
+                  <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?= (isset($old['gender']) && $old['gender'] === "1") ? 'checked' : '' ?> required>男性</label>
               </div>
               <div>
                 <label for="radio2">
-                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2">女性</label>
+                  <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?= (isset($old['gender']) && $old['gender'] === "2") ? 'checked' : '' ?> required>女性</label>
               </div>
+              <?php if (!empty($errors['gender'])): ?>
+              <p style="color:red"><?= escapeHtml($errors['gender']) ?></p>
+              <?php endif; ?>
             </div>
           </div>
           <div class="form_row">
@@ -214,7 +273,10 @@ $age_number = [
               <strong class="form_item_text">お問い合わせ内容</strong>
             </div>
             <div class="form_content_right">
-              <textarea class="form_text_area" name="content" maxlength="1000" required></textarea>
+              <textarea class="form_text_area" name="content" maxlength="1000" required><?= escapeHtml($old['content'] ?? '') ?></textarea>
+              <?php if (!empty($errors['content'])): ?>
+              <p style="color:red"><?= escapeHtml($errors['content']) ?></p>
+              <?php endif; ?>
             </div>
           </div>
         </div>

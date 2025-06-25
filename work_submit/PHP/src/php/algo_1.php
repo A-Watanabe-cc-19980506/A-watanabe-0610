@@ -10,7 +10,7 @@ $list1 = array(1,91,111,201);
 $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040);
 
-function forsente($list){
+function forSente($list){
     $sum = 0;
     for($i=0; $i<count($list); $i++){
         $sum += $list[$i];
@@ -18,7 +18,7 @@ function forsente($list){
     return $sum;
 }
 
-function whilesente($list){
+function whileSente($list){
     $sum = 0;
     $i = 0;
     while($i<count($list)){
@@ -28,7 +28,7 @@ function whilesente($list){
     return $sum;
 }
 
-function foreachsente($list){
+function foreachSente($list){
     $sum = 0;
     foreach($list as $value){
         $sum += $value;
@@ -36,7 +36,7 @@ function foreachsente($list){
     return $sum;
 }
 
-echo forsente($list1). "<br>";
-echo whilesente($list2). "<br>";
-echo foreachsente($list3). "<br>";
+echo forSente($list1). "<br>";
+echo whileSente($list2). "<br>";
+echo foreachSente($list3). "<br>";
 ?>

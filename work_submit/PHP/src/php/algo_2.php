@@ -27,6 +27,6 @@ $data = [
 ];
 
 foreach($data as $person){
-  echo "名前は" .$person['name']."です。年齢は".$person['age']. "です。<br>";
+  echo "名前は" .$person['name']."です。年齢は".$person['age']. "歳です。<br>";
 }
 ?>
