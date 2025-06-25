@@ -14,7 +14,7 @@
           <div class="separate_name_small">
             <div class="name_95">
               <label class="register_label">セイ</label>
-             <input type="text" name="last_name_kana" value="{{ $data['last_name_kana'] }}" readonly>
+             <input class='register_input register_input_small' type="text" name="last_name_kana" value="{{ $data['last_name_kana'] }}" readonly>
             </div>
             <div class="name_5"></div>
           </div>
@@ -22,7 +22,7 @@
             <div class="name_5"></div>
             <div class="name_95">
               <label class="register_label">メイ</label>
-              <input type="text" name="first_name_kana" value="{{ $data['first_name_kana'] }}" readonly>
+              <input class='register_input register_input_small' type="text" name="first_name_kana" value="{{ $data['first_name_kana'] }}" readonly>
             </div>
           </div>
         </div>
@@ -30,7 +30,7 @@
           <div class="separate_name_small">
             <div class="name_95">
               <label class="register_label">姓</label>
-              <input type="text" name="last_name_kanji" value="{{ $data['last_name_kanji'] }}" readonly>
+              <input class='register_input register_input_small' type="text" name="last_name_kanji" value="{{ $data['last_name_kanji'] }}" readonly>
             </div>
             <div class="name_5"></div>
           </div>
@@ -38,17 +38,17 @@
             <div class="name_5"></div>
               <div class="name_95">
                 <label class="register_label">名</label>
-                <input type="text" name="first_name_kanji" value="{{ $data['first_name_kanji'] }}" readonly>
+                <input class='register_input register_input_small' type="text" name="first_name_kanji" value="{{ $data['first_name_kanji'] }}" readonly>
               </div>
             </div>
           </div>
           <label class="register_label">メールアドレス</label>
-          <input type="text" name="'email" value="{{ $data['email'] }}" readonly>
+          <input class='register_input register_input_large' type="text" name="'email" value="{{ $data['email'] }}" readonly>
           
         <input type="hidden" name="password" value="{{ $data['password'] }}">
       <input class="register_form_button button_1" type="submit" value="登録">
 </form>
-      <div class="return_form_button button_2">
+      <div class="register_form_button button_2">
         <a href="{{ route('register') }}">戻る</a>
       </div>
     </div>

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
 class RegisterController extends Controller
 {
@@ -13,6 +15,7 @@ class RegisterController extends Controller
 
     public function confirm(Request $request)
     {
+     if ($request->isMethod('post')){
          $validated = $request->validate([
         // バリデーション内容
         'last_name_kana' => 'required|max:30|regex:/^[ァ-ンヴー\s]+$/u',
@@ -46,12 +49,24 @@ class RegisterController extends Controller
     'password.max' => 'パスワードは7~50文字で入力してください。',
     'password.required' => 'パスワードは必須です。',
     ]);
+         $request->session()->put('register_data', $validated);
        return view('confirm', ['data' => $validated]);
     }
+  if (!$request->session()->has('register_data')) {
+            return redirect()->route('register');
+        }
+        $data = $request->session()->get('register_data');
+        return view('confirm', ['data' => $data]);
+    }
+
 
     public function complete(Request $request)
     {
-$data = $request->all();
+$data = $request->session()->get('register_data');
+          if (!$data) {
+            return redirect()->route('register');
+        }
+
 
         User::create([
             'last_name_kana'   => $data['last_name_kana'],
@@ -62,7 +77,7 @@ $data = $request->all();
             'password'         => Hash::make($data['password']),
             'role'             => 0, // 例: 一般ユーザー
         ]);
-
+        $request->session()->forget('register_data');
        return view('complete');
     }
 }

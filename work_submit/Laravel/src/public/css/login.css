@@ -1,4 +1,4 @@
-.login_body{
+#login_body{
   padding-top: 50px;
   width: 50%;
   margin: auto;
@@ -36,4 +36,11 @@
   height: 7%;
   border: none;
   font-weight: bold;
+}
+
+.register_non{
+  position: absolute;
+  right: 0px;
+  width: 50%;
+  margin: auto;
 }

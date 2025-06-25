@@ -29,7 +29,7 @@ use App\Http\Controllers\RegisterController;
   // 登録画面
   Route::get('/register', [RegisterController::class, 'register'])->name('register');
   // 確認画面
- Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
+Route::match(['get', 'post'],'/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
   // 完了画面
  Route::post('/register/complete',
  [RegisterController::class, 'complete'])->name('register.complete');
@@ -38,3 +38,15 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
 
 Route::get('/users', [UserController::class, 'index']);
+
+// ログイン
+use App\Http\Controllers\LoginController;
+
+Route::post('/login', [LoginController::class, 'login'])->name('login');
+Route::post('/login', [LoginController::class, 'login_go']);
+
+
+// top画面
+use App\Http\Controllers\TopController;
+
+Route::get('/top', [TopController::class, 'top'])->name('top');

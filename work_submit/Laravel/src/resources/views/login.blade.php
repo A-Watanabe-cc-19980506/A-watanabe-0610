@@ -1,7 +1,7 @@
 <html>
   <head>
     <title>ログイン</title>
-    <link rel="stylesheet" href="resources/login.css">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
   </head>
   <body>
     <div id="login_body">
@@ -18,7 +18,7 @@
           <br>
           <input class="log_form_button" type="submit" value="ログイン">
         </form>
-      <a class="" href="">会員登録がまだの方はコチラ</a>
+      <a class="register_non" href="{{ route('register') }}">会員登録がまだの方はコチラ</a>
     </div>
   </body>
 </html>
