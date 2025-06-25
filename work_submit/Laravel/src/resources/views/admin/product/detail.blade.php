@@ -23,9 +23,7 @@
             <span>{{$category}}</span>
             <br>
             <p class="label" style="margin-top:30px;">商品画像</p>
-            @if($detail->image_path)
             <img src="{{asset('storage/' . $detail->image_path) }}" alt="{{$detail->name}}" class="product_div">
-            @endif
             <br>
             <input class="submit_btn" type="submit" value="更新">
         </form>

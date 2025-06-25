@@ -13,13 +13,16 @@ class LoginAuthController extends Controller
     {
         //ログイン処理
         $credentials = $request->only('email', 'password');
+
         if (Auth::attempt($credentials)) {
             $user = User::where('email', '=', $request['email'])->get();
             $data = json_decode($user, true);
             $role = $data[0]['role'];
+
             if ($role == 0) {
                 $request->session()->regenerate();
                 return redirect()->route('user.top');
+
             } elseif ($role == 1) {
                 $request->session()->regenerate();
                 return redirect()->route('admin.index');
@@ -35,6 +38,7 @@ class LoginAuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        
         return redirect()->route('user.top');
     }
 }

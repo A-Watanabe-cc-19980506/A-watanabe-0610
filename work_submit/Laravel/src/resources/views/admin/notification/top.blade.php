@@ -18,13 +18,12 @@
             <th>詳細</th>
             <th>削除</th>
         </tr>
-        @if($notifications)
         @foreach ($notifications as $notification)
         <tr>
             <td>{{ $notification->id }}</td>
             <td>{{ Str::limit($notification->title , 20, '...')}}</td>
-            <td>{{ $start_at }}</td>
-            <td>{{ $end_at}}</td>
+            <td>{{ \Carbon\Carbon::parse($notification->start_at)->format('Y/m/d') }}</td>
+            <td>{{ \Carbon\Carbon::parse($notification->end_at)->format('Y/m/d') }}</td>
             <td><a href="{{route('admin.notification.detail', $notification->id)}}">詳細</a></td>
             <td>
                 <form method="post" action="{{route('admin.notification.delete',$notification->id)}}">
@@ -35,7 +34,6 @@
             </td>
         </tr>
         @endforeach
-        @endif
     </table>
     <a href="{{route('admin.index')}}">戻る</a>
 </body>

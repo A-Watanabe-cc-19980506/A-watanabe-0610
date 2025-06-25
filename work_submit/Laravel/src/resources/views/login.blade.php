@@ -18,7 +18,7 @@
         @if (session('message'))
         <p style="color: red;">{{ session('message') }}</p>
         @endif
-        <form method="post" action="{{ route('loginExec') }}">
+        <form method="post" action="{{ route('login.exec') }}">
             @csrf
             <label class="input_label" for="email">メールアドレス</label>
             <br>
