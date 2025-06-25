@@ -42,6 +42,9 @@ class UserProductController extends Controller
         if (Auth::check()) {
             $user = Auth::user()->id;
             $favorite = Favorite::where('user_id', $user)->where('product_id', $product->id)->get();
+        }
+
+        if(!$favorite->isEmpty()){
             $favorite = 'fav_on';
         }
 
