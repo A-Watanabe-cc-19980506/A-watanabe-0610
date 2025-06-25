@@ -8,9 +8,9 @@
 </head>
 
 <body>
-    <h1>{{$notification->title}}</h1>
+    <h1 style="word-break: break-all;">{{$notification->title}}</h1>
     <div>
-        <p>{!! nl2br(htmlspecialchars($notification->text)) !!}</p>
+        <p style="word-break: break-all;">{!! nl2br(htmlspecialchars($notification->text)) !!}</p>
     </div>
     <a href="{{route('user.notification.list')}}">お知らせ一覧へ戻る</a>
 </body>
