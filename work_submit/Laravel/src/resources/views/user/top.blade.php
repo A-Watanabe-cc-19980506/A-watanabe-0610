@@ -88,7 +88,7 @@
                             </div>
                             <div class="product_bottom">
                                 <span class="product_name">{{Str::limit($favorite->product->name, 10, '...')}}</span>
-                                <span class="product_price">&yen;{{number_format($favorite->product->price)}}</span>
+                                <span class="product_price">&yen;{{number_format($favorite->product->getTaxedPriceAttribute())}}</span>
                             </div>
                         </div>
                     </a>
