@@ -31,7 +31,7 @@ if ($name === '') {
 }
 
 if (!array_key_exists($age, $ages)) {
-    $errors['age'] = 'この項目は必須です。';
+    $errors['age'] = '値が不正です。';
 }
 
 if (!in_array($gender, ['man', 'woman'], true)) {
@@ -95,11 +95,11 @@ $_SESSION['form'] = $_POST;
                 </div>
             </div>
             <!-- お問い合わせ -->
-            <div class="form_row">
+            <div class="form_row confirm_row">
                 <div class="form_item">
                     <span>お問い合わせ内容</span>
                 </div>
-                <div class="form_content">
+                <div class="form_content confirm_textarea">
                     <p><?= nl2br(htmlspecialchars($message, ENT_QUOTES)) ?></p>
                 </div>
             </div>
