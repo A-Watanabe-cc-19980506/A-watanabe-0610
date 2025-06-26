@@ -475,6 +475,11 @@ footer{
 
 .error-message {
   color: red;
+  margin: 0;
+}
+
+.error-message_last{
+  color: red;
   margin: -6px 0 0 0;
 }
 

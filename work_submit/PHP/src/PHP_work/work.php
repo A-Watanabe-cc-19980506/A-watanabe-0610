@@ -32,18 +32,22 @@ $age_number = [
 
   $errors = [];
 
-  if (trim($name) === '' || mb_strlen($name) > 30) {
-    $errors['name'] = '30文字以内で入力してください。';
-  }
+  if (trim($name) === '') {
+    $errors['name'] = 'この項目は必須です。';
+  } elseif (mb_strlen($name) > 30) {
+  $errors['name'] = '30文字以内で入力してください。';
+}
   if (!array_key_exists($age, $age_number)) {
     $errors['age'] = 'この項目は必須です。';
   }
   if (!array_key_exists($gender, $gender_number)) {
     $errors['gender'] = 'この項目は必須です。';
   }
-  if (trim($content) === '' || mb_strlen($content) > 1000) {
-    $errors['content'] = 'この項目は必須です。';
-  }
+  if (trim($content) === '') {
+  $errors['content'] = 'この項目は必須です。';
+} elseif (mb_strlen($content) > 1000) {
+  $errors['content'] = '1000文字以内で入力してください。';
+}
 
   if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
@@ -274,7 +278,7 @@ $age_number = [
             <div class="form_content_right">
               <textarea class="form_text_area" name="content" maxlength="1000" required><?= escapeHtml($old['content'] ?? '') ?></textarea>
               <?php if (!empty($errors['content'])): ?>
-              <p class="error-message"><?= escapeHtml($errors['content']) ?></p>
+              <p class="error-message_last"><?= escapeHtml($errors['content']) ?></p>
               <?php endif; ?>
             </div>
           </div>
