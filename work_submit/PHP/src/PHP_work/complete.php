@@ -16,7 +16,7 @@ session_unset();
     </head>
     <body>
         <div class="inquiry">
-            <h2 class="lwf_link_h2" style="margin-top: 50px">お問い合わせいただき、誠にありがとうございました。</h2>
+            <h2 class="lwf_link_h2 complete_text">お問い合わせいただき、誠にありがとうございました。</h2>
             <a href="work.php">トップに戻る</a>
         </div>
     </body>

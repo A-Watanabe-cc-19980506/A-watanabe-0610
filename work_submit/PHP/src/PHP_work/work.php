@@ -1,65 +1,74 @@
 <?php
 session_start();
-
-  $errors = $_SESSION['errors'] ?? [];
-  $old = $_SESSION['form'] ?? [];
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['form'] ?? [];
 session_unset();
 
 function escapeHtml($str) {
-  return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
 $age_number = [
-      "1" => "20歳未満",
-      "2" => "20~29歳",
-      "3" => "30~39歳",
-      "4" => "40~49歳",
-      "5" => "50~59歳",
-      "6" => "60~69歳",
-      "7" => "70歳以上"
-    ];
+    "1" => "20歳未溶",
+    "2" => "20~29歳",
+    "3" => "30~39歳",
+    "4" => "40~49歳",
+    "5" => "50~59歳",
+    "6" => "60~69歳",
+    "7" => "70歳以上"
+];
 
-  $gender_number = [
-      "1" => "男性", 
-      "2" => "女性"
-    ];
+$gender_number = [
+    "1" => "男性",
+    "2" => "女性"
+];
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $name = $_POST['name'] ?? '';
-  $age = $_POST['age'] ?? '';
-  $gender = $_POST['gender'] ?? '';
-  $content = $_POST['content'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = $_POST['name'] ?? '';
+    $age = $_POST['age'] ?? '';
+    $gender = $_POST['gender'] ?? '';
+    $content = $_POST['content'] ?? '';
 
-  $errors = [];
+    $errors = [];
 
-  if (trim($name) === '') {
-    $errors['name'] = 'この項目は必須です。';
-  } elseif (mb_strlen($name) > 30) {
-  $errors['name'] = '30文字以内で入力してください。';
-}
-  if (!array_key_exists($age, $age_number)) {
-    $errors['age'] = 'この項目は必須です。';
-  }
-  if (!array_key_exists($gender, $gender_number)) {
-    $errors['gender'] = 'この項目は必須です。';
-  }
-  if (trim($content) === '') {
-  $errors['content'] = 'この項目は必須です。';
-} elseif (mb_strlen($content) > 1000) {
-  $errors['content'] = '1000文字以内で入力してください。';
-}
+    if (trim($name) === '') {
+        $errors['name'] = 'この項目は必須です。';
+    } elseif (mb_strlen($name) > 30) {
+        $errors['name'] = '30文字以内で入力してください。';
+    }
 
-  if (!empty($errors)) {
-    $_SESSION['errors'] = $errors;
+    if ($age === '') {
+        $errors['age'] = 'この項目は必須です。';
+    } elseif (!array_key_exists($age, $age_number)) {
+        $errors['age'] = '値が不正です。';
+    }
+
+    if ($gender === '') {
+        $errors['gender'] = 'この項目は必須です。';
+    } elseif (!array_key_exists($gender, $gender_number)) {
+        $errors['gender'] = '値が不正です。';
+    }
+
+    if (trim($content) === '') {
+        $errors['content'] = 'この項目は必須です。';
+    } elseif (mb_strlen($content) > 1000) {
+        $errors['content'] = '1000文字以内で入力してください。';
+    }
+
+    if (!empty($errors)) {
+        $_SESSION['errors'] = $errors;
+        $_SESSION['form'] = $_POST;
+        header('Location: work.php#inquiry_link');
+        exit();
+    }
+
     $_SESSION['form'] = $_POST;
-    header('Location: work.php#inquiry_link');
+    echo '<form id="post_form" action="confirm.php" method="post">';
+    echo '<input type="hidden" name="_token" value="1">';
+    echo '</form>';
+    echo '<script>document.getElementById("post_form").submit();</script>';
     exit();
   }
-
-  $_SESSION['form'] = $_POST;
-  header('Location: confirm.php');
-  exit();
-}
 ?>
 
 <!DOCTYPE html>

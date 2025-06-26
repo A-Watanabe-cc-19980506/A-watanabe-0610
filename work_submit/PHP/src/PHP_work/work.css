@@ -483,6 +483,10 @@ footer{
   margin: -6px 0 0 0;
 }
 
+.complete_text{
+  margin-top: 50px;
+}
+
 @media screen and (max-width: 1024px){
   .top_area{
     background-size: 100%;
