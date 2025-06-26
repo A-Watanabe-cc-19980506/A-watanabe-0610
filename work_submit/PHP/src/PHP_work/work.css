@@ -430,10 +430,10 @@
 
 .form_text_area{
   width: 100%;
-  height: 100%;
+  height: 80%;
   border: solid 1px silver;
-  box-sizing: border-box;
   resize: none;
+  box-sizing: border-box;
 }
 
 .confirm_text{
@@ -475,8 +475,7 @@ footer{
 
 .error-message {
   color: red;
-  margin-top: 0px;
-  margin-bottom: 0;
+  margin: -6px 0 0 0;
 }
 
 @media screen and (max-width: 1024px){
