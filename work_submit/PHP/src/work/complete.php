@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $form = $_SESSION['form'];
 
-unset($_SESSION['form']);
+unset($_SESSION['form'], $_SESSION['errors'], $_SESSION['old']);
 ?>
 
 <!DOCTYPE html>
