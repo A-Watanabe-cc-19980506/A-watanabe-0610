@@ -110,25 +110,6 @@ body {
     line-height: 100px;
 }
 
-/*丸の中*/
-.cc-color-health {
-    background-color: #ff7f50;
-    transition: background-color 1s;
-}
-
-.cc-color-beauty {
-    background-color: #e0c0c0;
-    transition: background-color 2s;
-}
-
-.cc-color-gift {
-    background-color: #D5EAD8;
-    transition: background-color 3s;
-}
-
-.circle-title {
-    text-align: center;
-}
 
 /*果物のある生活サブタイトルフェードイン*/
 .cc-color-health {
