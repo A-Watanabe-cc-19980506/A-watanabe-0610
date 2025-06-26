@@ -16,7 +16,6 @@ favoriteBtn.addEventListener("click", async(event) =>{
         const product = document.getElementById('hidden_product_id');
         const productId = product.dataset.productId;
         const isFav_on = document.getElementsByClassName('fav_on')[0];
-        console.log(isFav_on);
         if(!isFav_on){
             const response = await fetch(productId, {
                 method: 'POST',
@@ -29,7 +28,7 @@ favoriteBtn.addEventListener("click", async(event) =>{
             if (response.ok) {
                 event.target.classList.add('fav_on');
             } else {
-                console.error('お気に入り登録に失敗しました。');
+                throw new Error(`HTTP error! status: ${response.status}`);
             }
         }else{
             const response = await fetch(productId, {
@@ -43,9 +42,11 @@ favoriteBtn.addEventListener("click", async(event) =>{
             if (response.ok) {
                 event.target.classList.remove('fav_on');
             } else {
-                console.error('お気に入り削除に失敗しました。');
+                throw new Error();
             }
         }
+    }catch(error){
+        alert('通信に失敗しました。')
     }finally{
         isFetching = false;
         favoriteBtn.disabled = false;
