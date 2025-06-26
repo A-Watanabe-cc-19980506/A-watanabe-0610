@@ -33,22 +33,22 @@ $age_number = [
   $errors = [];
 
   if (trim($name) === '' || mb_strlen($name) > 30) {
-    $errors['name'] = '名前は30文字以内で入力してください。';
+    $errors['name'] = '30文字以内で入力してください。';
   }
   if (!array_key_exists($age, $age_number)) {
-    $errors['age'] = '年齢を選択して下さい。';
+    $errors['age'] = 'この項目は必須です。';
   }
   if (!array_key_exists($gender, $gender_number)) {
-    $errors['gender'] = '性別を選択して下さい。';
+    $errors['gender'] = 'この項目は必須です。';
   }
   if (trim($content) === '' || mb_strlen($content) > 1000) {
-    $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
+    $errors['content'] = 'この項目は必須です。';
   }
 
   if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
     $_SESSION['form'] = $_POST;
-    header('Location: work.php');
+    header('Location: work.php#inquiry_link');
     exit();
   }
 
@@ -227,9 +227,8 @@ $age_number = [
             </div>
             <div class="form_content_right">
               <input class="form_input" type="text" name="name" maxlength="30" value="<?= escapeHtml($old['name'] ?? '') ?>" required>
-              <p class="form_text">例)山田 太郎</p>
               <?php if (!empty($errors['name'])): ?>
-              <p style="color:red"><?= escapeHtml($errors['name']) ?></p>
+              <p class="error-message"><?= escapeHtml($errors['name']) ?></p>
               <?php endif; ?>
             </div>
           </div>
@@ -246,7 +245,7 @@ $age_number = [
                 <?php endforeach; ?>
               </select>
               <?php if (!empty($errors['age'])): ?>
-              <p style="color:red"><?= escapeHtml($errors['age']) ?></p>
+              <p class="error-message"><?= escapeHtml($errors['age']) ?></p>
               <?php endif; ?>
             </div>
           </div>
@@ -264,7 +263,7 @@ $age_number = [
                   <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?= (isset($old['gender']) && $old['gender'] === "2") ? 'checked' : '' ?> required>女性</label>
               </div>
               <?php if (!empty($errors['gender'])): ?>
-              <p style="color:red"><?= escapeHtml($errors['gender']) ?></p>
+              <p class="error-message"><?= escapeHtml($errors['gender']) ?></p>
               <?php endif; ?>
             </div>
           </div>
@@ -275,7 +274,7 @@ $age_number = [
             <div class="form_content_right">
               <textarea class="form_text_area" name="content" maxlength="1000" required><?= escapeHtml($old['content'] ?? '') ?></textarea>
               <?php if (!empty($errors['content'])): ?>
-              <p style="color:red"><?= escapeHtml($errors['content']) ?></p>
+              <p class="error-message"><?= escapeHtml($errors['content']) ?></p>
               <?php endif; ?>
             </div>
           </div>

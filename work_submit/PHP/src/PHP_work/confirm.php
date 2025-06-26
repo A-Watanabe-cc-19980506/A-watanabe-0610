@@ -37,32 +37,32 @@ $gender_number = [
     </head>
     <body>
         <div class="inquiry">
-            <h2 class="lwf_link_h2">入力内容をご確認ください</h2>
-            <form action="complete.php" method="post">
+            <form class="main_form" action="complete.php" method="post">
                 <div class="form_row">
                     <div class="form_item">
                         <strong class="form_item_text">お名前</strong>
                     </div>
-                    <div class="form_content_right"><?= escapeHtml($form['name']) ?></div>
+                    <div class="form_content_right"><p class="long_text"><?= escapeHtml($form['name']) ?></p></div>
                 </div>
                 <div class="form_row">
                     <div class="form_item">
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content_right">
-                        <?= escapeHtml($age_number[$form['age']] ?? '') ?>
+                        <p class="long_text"><?= escapeHtml($age_number[$form['age']] ?? '') ?></p>
                     </div>
                 </div>
                 <div class="form_row">
                     <div class="form_item">
                         <strong class="form_item_text">性別</strong>
                     </div>
-                    <div class="form_content_right"><?= escapeHtml($gender_number[$form['gender']] ?? '') ?></div>
+                    <div class="form_content_right"><p class="long_text"><?= escapeHtml($gender_number[$form['gender']] ?? '') ?></p></div>
                 </div>
                 <div class="form_row form_bottom">
                     <div class="form_item">
-                        <strong class="form_item_text">お問い合わせ</strong>
-                    </div><div class="form_content_right"><?= nl2br(escapeHtml($form['content'])) ?></div>
+                        <strong class="form_item_text">お問い合わせ内容</strong>
+                    </div>
+                    <div class="form_content_right"><p class="long_text"><?= nl2br(escapeHtml($form['content'])) ?></p></div>
                 </div>
                 
                 <input type="hidden" name="name" value="<?= escapeHtml($form['name']) ?>">
@@ -70,15 +70,12 @@ $gender_number = [
                 <input type="hidden" name="gender" value="<?= escapeHtml($form['gender']) ?>">
                 <input type="hidden" name="content" value="<?= escapeHtml($form['content']) ?>">
                 
-                <p class="confirm_text">上記の内容でよろしければ送信してください。</p>
+                <p class="confirm_php">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button_div">
                     <input class="form_button" type="submit" value="送信">
+                    <input class="form_button" type="button" onclick="history.back()" value="戻る">
                 </div>
             </form>
-
-            <div class="button_div">
-                <a class="form_button" href="work.php">戻る</a>
-            </div>
         </div>
     </body>
 </html>

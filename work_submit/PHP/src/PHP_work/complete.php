@@ -1,8 +1,10 @@
 <?php
+session_start();
 if($_SERVER['REQUEST_METHOD'] !=='POST'){
     header('Location: work.php');
     exit();
 }
+session_unset();
 ?>
 
 <!DOCTYPE html>
@@ -14,8 +16,8 @@ if($_SERVER['REQUEST_METHOD'] !=='POST'){
     </head>
     <body>
         <div class="inquiry">
-            <h2 class="lwf_link_h2">お問い合わせありがとうございました。</h2>
-            <p class="footer_text"><a href="work.php">トップに戻る</a></p>
+            <h2 class="lwf_link_h2" style="margin-top: 50px">お問い合わせいただき、誠にありがとうございました。</h2>
+            <a href="work.php">トップに戻る</a>
         </div>
     </body>
     </html>
