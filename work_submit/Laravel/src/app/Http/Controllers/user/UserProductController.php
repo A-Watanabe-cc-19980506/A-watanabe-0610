@@ -35,7 +35,7 @@ class UserProductController extends Controller
     // 商品詳細画面
     public function detail(Request $request,$id)
     {
-        $product = DB::table('products')->find($id);
+        $product = Product::find($id);
         $user = [];
         $favorite = '';
 
@@ -52,9 +52,9 @@ class UserProductController extends Controller
     }
 
     // お気に入り登録・削除
-    public function favorite(Request $request)
+    public function favorite(Request $request,$id)
     {
-        $productId = $request->input('product_id');
+        $productId = Product::find($id)->id;
         $userId = auth()->id();
         $already_liked = Favorite::where('user_id', $userId)->where('product_id', $productId)->first();
 

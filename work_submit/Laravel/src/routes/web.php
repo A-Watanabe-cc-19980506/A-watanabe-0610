@@ -56,8 +56,10 @@ Route::group(['as'=>'user.'],function(){
 
   // 商品詳細画面
   Route::get('product/detail/{id}', [UserProductController::class, 'detail'])->name('product.detail');
-  // 商品お気に入り
-  Route::post('product/detail/favorite', [UserProductController::class, 'favorite']);
+  // 商品お気に入り登録
+  Route::post('product/detail/{id}', [UserProductController::class, 'favorite']);
+  // 商品お気に入り削除
+  Route::delete('product/detail/{id}', [UserProductController::class, 'favorite']);
   // 商品カテゴリ画面
   Route::get('product/category/{id}', [UserProductController::class, 'category'])->name('product.category');
   // お知らせ一覧画面
