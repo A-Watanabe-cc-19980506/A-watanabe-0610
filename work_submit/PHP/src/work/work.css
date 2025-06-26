@@ -295,7 +295,6 @@ body {
 .form_row {
     display: flex;
     min-height: 80px;
-    height: auto;
 }
 
 .form_row:last-child {
@@ -391,6 +390,17 @@ body {
 
 .sub_link {
     font-family: sans-serif;
+}
+
+.confirm_row {
+    max-height: auto;
+}
+
+.confirm_textarea {
+    white-space: pre-wrap;
+    word-break: break-all;
+    display: flex;
+    align-items: flex-start;
 }
 
 
