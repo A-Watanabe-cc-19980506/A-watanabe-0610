@@ -28,6 +28,7 @@ class User extends Authenticatable
         'role'
     ];
 
+    // ロール定義
     const ROLE = [
         'user'  => 0,
         'admin' => 1,
@@ -51,4 +52,10 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    // Favoriteモデルとリレーション
+    public function favorite()
+    {
+        return $this->hasMany('App\Models\Favorite');
+    }
 }

@@ -25,6 +25,7 @@ class Product extends Model
         'taxed_price'
     ];
 
+    // Categoryモデルとリレーション
     public function category(){
         return $this->belongsTo('App\Models\Category');
     }
@@ -36,5 +37,11 @@ class Product extends Model
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
-    
+
+    // favoriteモデルとリレーション
+    public function favorite()
+    {
+        return $this->hasMany('App\Models\Favorite');
+    }
+
 }

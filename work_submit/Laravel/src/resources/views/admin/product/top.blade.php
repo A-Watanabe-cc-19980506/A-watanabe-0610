@@ -19,7 +19,6 @@
                 <th>詳細</th>
                 <th>削除</th>
             </tr>
-            @if($products)
             @foreach ($products as $product)
             <tr>
                 <td>{{ $product->id }}</td>
@@ -36,7 +35,6 @@
                 </td>
             </tr>
             @endforeach
-            @endif
         </tbody>
     </table>
     <a href=" {{ route('admin.index') }}">戻る</a>

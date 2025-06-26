@@ -14,6 +14,7 @@ class Category extends Model
         'category_img_path',
     ];
 
+    // Productモデルとリレーション
     public function product(){
         return $this->hasMany('App\Models\Product');
     }
