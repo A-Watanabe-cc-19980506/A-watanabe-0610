@@ -4,6 +4,10 @@ if($_SERVER['REQUEST_METHOD'] !=='POST'){
     header('Location: work.php');
     exit();
 }
+if (!isset($_POST['form_token']) || $_POST['form_token'] !== $_SESSION['token']) {
+    header('Location: work.php');
+    exit();
+}
 session_unset();
 ?>
 

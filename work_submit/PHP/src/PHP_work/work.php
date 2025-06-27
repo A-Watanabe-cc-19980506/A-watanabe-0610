@@ -63,10 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $_SESSION['form'] = $_POST;
-    echo '<form id="post_form" action="confirm.php" method="post">';
-    echo '<input type="hidden" name="_token" value="1">';
-    echo '</form>';
-    echo '<script>document.getElementById("post_form").submit();</script>';
+    $_SESSION['token'] = 1;
+    header('Location: confirm.php');
     exit();
   }
 ?>

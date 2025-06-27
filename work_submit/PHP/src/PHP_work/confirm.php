@@ -1,12 +1,13 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['form'])) {
+if (!isset($_SESSION['form']) || !isset($_SESSION['token'])) {
     header('Location: work.php');
     exit();
 }
 
 $form = $_SESSION['form'];
+$token = $_SESSION['token'];
 
 function escapeHtml($str){
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
@@ -64,11 +65,7 @@ $gender_number = [
                     </div>
                     <div class="form_content_right"><p class="long_text"><?= nl2br(escapeHtml($form['content'])) ?></p></div>
                 </div>
-                
-                <input type="hidden" name="name" value="<?= escapeHtml($form['name']) ?>">
-                <input type="hidden" name="age" value="<?= escapeHtml($form['age']) ?>">
-                <input type="hidden" name="gender" value="<?= escapeHtml($form['gender']) ?>">
-                <input type="hidden" name="content" value="<?= escapeHtml($form['content']) ?>">
+                <input type="hidden" name="form_token" value="<?= $token ?>">
                 
                 <p class="confirm_php">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button_div">
