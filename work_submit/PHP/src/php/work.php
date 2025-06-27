@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <html>
 
 <head>
@@ -5,7 +9,7 @@
   <meta charset="utf-8">
   <meta name="description" content="野菜のある生活">
   <link rel="stylesheet" href="work.css" type="text/css">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body>
@@ -199,10 +203,13 @@
     </div>
 
     <!-- 問い合わせ -->
+
+
     <h2 id="toiawase_link" class="sub_title">お問い合わせ</h2>
     <div class="inquiry">
-      <form id="main_form">
+      <form id="main_form" method="post" action="work_2.php">
         <div class="form_content">
+
           <!-- 名前 -->
           <div class="frame_div">
             <div class="frame_1">
@@ -210,7 +217,7 @@
               </strong>
             </div>
             <div class="frame_2">
-              <input class="form_input" type="text" name="name">
+              <input class="form_input" type="text" name="name" required maxlength="30">
               <p class="form_text">例)山田 太郎</p>
             </div>
           </div>
@@ -223,7 +230,7 @@
             </strong>
           </div>
           <div class="frame_2">
-            <select class="form_select" type="select" name="age">
+            <select class="form_select" type="select" name="age" required>
               <option value="1">20歳未満</option>
               <option value="2">20~29歳</option>
               <option value="3">30~39歳</option>
@@ -242,7 +249,7 @@
           </div>
           <div class="frame_2">
             <div>
-              <input class="form_radio" id="radio1" type="radio" name="gender" value="1">
+              <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>
               <label for="radio1">男性</label>
             </div>
             <div>
@@ -258,12 +265,12 @@
             </strong>
           </div>
           <div class="frame_2">
-            <textarea class="form_textarea" name="content"></textarea>
+            <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
           </div>
         </div>
         <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">
-          <input class="form_button" type="button" value="送信">
+          <input class="form_button" type="submit" value="送信">
         </div>
       </form>
     </div>
