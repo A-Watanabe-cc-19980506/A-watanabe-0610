@@ -21,6 +21,8 @@ if (!empty($errors)) {
     $_SESSION['old'] = [
         'name' => $name,
         'age' => $age,
+        'gender' => $age,
+        'content' => $age,
     ];
 
     header('Location: work1.php');
@@ -103,17 +105,28 @@ if (!empty($errors)) {
                 <strong class="item_name">年齢</strong>
             </div>
             <div class="from_content">
-                <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES) ?>">
+
                 <p class="long_text"><?= htmlspecialchars($label, ENT_QUOTES) ?></p>
             </div>
         </div>
+
+
         <!-- 性別 -->
 
         <?php
+        $errors = [];
         $gender = $_POST['gender'] ?? '';
         $labels = ['1' => '男性', '2' => '女性'];
-        $label = $labels[$gender] ?? '';
-        $errors = [];
+
+        // 必須チェック
+        if ($gender === '') {
+            $errors['gender'] = 'この項目は必須です。';
+        }
+        // 有効かチェック
+        elseif (!array_key_exists($gender, $labels)) {
+            $errors['gender'] = '値が不正です。';
+        }
+        $data['gender'] = $gender;
         ?>
 
         <div class="from_box">
@@ -121,14 +134,23 @@ if (!empty($errors)) {
                 <strong class="item_name">性別</strong>
             </div>
             <div class="from_content">
-                <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES) ?>">
                 <p class="long_text"><?= htmlspecialchars($label, ENT_QUOTES) ?></p>
             </div>
         </div>
         <!-- お問い合わせ内容 -->
 
         <?php
-        $content = $_POST['content'] ?? '';
+       $content = $_POST['content'] ?? '';
+        $errors = [];
+
+        // 必須チェック
+        if ($content === '') {
+            $errors['content'] = 'この項目は必須です。';
+        }
+        // 100文字以内チェック
+        elseif (mb_strlen($content, 'UTF-8') > 100) {
+            $errors['content'] = '100文字以内で入力してください。';
+        }
         ?>
 
 
@@ -137,8 +159,7 @@ if (!empty($errors)) {
                 <strong class="item_name">お問い合わせ内容</strong>
             </div>
             <div class="from_content">
-                <input type="hidden" name="content" value="<?= htmlspecialchars($content, ENT_QUOTES) ?>">
-                <p class="long_text"><?= htmlspecialchars($content, ENT_QUOTES) ?></p>
+                <p class="long_text"><?php echo htmlspecialchars($content ?? '', ENT_QUOTES); ?></p>
             </div>
         </div>
     </div>
