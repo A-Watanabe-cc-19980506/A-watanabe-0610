@@ -55,7 +55,9 @@
     font-size: 0.9rem;
     font-weight:bold;
 }
-
+#product_img_div{
+    margin-top: 30px;
+}
 .submit_btn{
     width: 100%;
     border:none;
@@ -64,6 +66,9 @@
     font-weight: bold;
     height:5.6%;
     font-size: 0.85rem;
+}
+p{
+    margin: 0;
 }
 
 .back_btn{
@@ -79,11 +84,16 @@
     font-size: 0.85rem;
     text-decoration: underline;
     text-decoration-color: white;
+    cursor: pointer;
 }
 
 .product_table th{
     text-align: left;
     padding-right: 40px;
+}
+.news_table thead th{
+    text-align: left;
+    padding-right: 60px;
 }
 
 .error-message{
@@ -159,4 +169,55 @@ input[name="list"]{
     height:5.6%;
     font-size: 0.85rem;
     text-decoration: underline;
+}
+#product_id{
+    width: 12%; 
+}
+#product_name{
+    max-width: 30%;
+}
+.back_button{
+    cursor: pointer;
+    color: blue;
+    text-decoration: underline;
+}
+.delete_button{
+    cursor: pointer;
+    color: blue;
+    text-decoration: underline;
+    border: none;
+    background-color: white;
+    font-size: 1rem;
+}
+img{
+    object-fit: contain;
+    width: 50%;
+}
+.update_btn{
+    margin-top: 30px;
+    width: 100%;
+    border:none;
+    background-color: red;
+    color:white;
+    font-weight: bold;
+    height:5.6%;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.edit_form{
+    margin-bottom: 16px;
+}
+.back_section{
+    width: 100%;
+    margin: auto;
+}
+button{
+    padding: 0;
+}
+tr{
+    height: 23px;
+}
+.delete_form{
+    margin: 0;
 }

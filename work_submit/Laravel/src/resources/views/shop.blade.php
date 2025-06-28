@@ -14,7 +14,7 @@
             <div class="nav_section">
                 <nav>
                     <ul class="nav_list">
-                        <li class="header_list"><a class="li_a" href="{{ route('admin.product.newsAll') }}">お知らせ</a></li>
+                        <li class="header_list"><a class="li_a" href="{{ route('admin.news') }}">お知らせ</a></li>
                         @auth
                             <li class="header_list"><a class="li_a" href="{{ route('logout.shop') }}">ログアウト</a></li>
                         @else

@@ -5,6 +5,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NewsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,18 +20,26 @@ use App\Http\Controllers\Admin\ProductController;
 
 // 管理者用のルート
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
+
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
-  Route::get('/product/add', function () {
-    return view('admin.product.add');
-  })->name('product.add');
+  // ⚪︎商品管理のルート 
+  Route::get('/product', [ProductController::class, 'index'])->name('product');
+  Route::get('/product/create', [ProductController::class, 'create'])->name('product.create');
+  Route::post('/product/add/store', [ProductController::class, 'store'])->name('product.store');
+  Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
+  Route::get('/product/{product}/edit', [ProductController::class, 'edit'])->name('product.edit');
+  Route::put('/product/{product}/update', [ProductController::class, 'update'])->name('product.update');
+  Route::delete('/product/{product}', [ProductController::class, 'destroy'])->name('product.destroy');
 
-  Route::post('/product/add/process', [ProductController::class, 'create'])->name('product.create');
-
-  Route::get('/product/all', [ProductController::class, 'index'])->name('product.all');
-
-  Route::get('/news/add', [ProductController::class, 'newsAdd'])->name('product.newsAdd');
-  Route::get('/news/all', [ProductController::class, 'newsAll'])->name('product.newsAll');
+  // ⚪︎ニュース管理のルート
+  Route::get('/news', [NewsController::class, 'index'])->name('news');
+  Route::get('/news/create', [NewsController::class, 'create'])->name('news.create');
+  Route::post('/news/store', [NewsController::class, 'store'])->name('news.store');
+  Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.show');
+  Route::get('/news/{news}/edit', [NewsController::class, 'edit'])->name('news.edit');
+  Route::put('/news/{news}/update', [NewsController::class, 'update'])->name('news.update');
+  Route::delete('/news/{news}', [NewsController::class, 'destroy'])->name('news.destroy');
 
 });
 

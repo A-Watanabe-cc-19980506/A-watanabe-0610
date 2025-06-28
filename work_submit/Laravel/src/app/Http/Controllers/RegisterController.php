@@ -20,7 +20,6 @@ class RegisterController extends Controller
 
     public function processRegistration(Request $request)
     {
-
         $registerData = $request->session()->get('form_data');
 
         if (!$registerData) 
@@ -29,7 +28,6 @@ class RegisterController extends Controller
         }
 
         try {
-
             $user = User::create([
                 'last_name_kana' => $registerData['last_name_kana'],
                 'first_name_kana' => $registerData['first_name_kana'],

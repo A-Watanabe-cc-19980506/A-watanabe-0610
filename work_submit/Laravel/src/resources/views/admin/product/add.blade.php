@@ -6,31 +6,47 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{ route('admin.product.create') }}" enctype="multipart/form-data">
+      <form method="post" action="{{ route('admin.product.store') }}" enctype="multipart/form-data">
         @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" required>
-          <option value= "fashion">ファッション</option>
-          <option value= "hobby">ホビー</option>
-          <option value= "book">書籍</option> 
+          @foreach ($categories as $category)
+            <option value="{{ $category->id }}">
+            {{ $category->category }}
+            </option>
+          @endforeach
         </select>
+        @error('category_id')
+          <div class="error-message">{{ $message }}</div>
+        @enderror
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
         <input class="text_input_w100" type="text" name="name" required>
+        @error('name')
+          <div class="error-message">{{ $message }}</div>
+        @enderror
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
         <input class="text_input_w100" type="number" name="price" required>
+        @error('price')
+          <div class="error-message">{{ $message }}</div>
+        @enderror
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control">
+        <input type="file" id="file" name="image_path" class="form-control" required>
+        @error('image_path')
+          <div class="error-message">{{ $message }}</div>
+        @enderror
         <br>
         <input class="add_btn" type="submit" value="登録">
       </form>
-      <button class="back_btn" type="submit" onclick="history.back()">戻る</button>
+      <form method="get" action="{{ route('admin.index') }}">
+        @csrf
+        <button class="back_btn" type="submit">戻る</button>
     </div>
   </body>
 </html>

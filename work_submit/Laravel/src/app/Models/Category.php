@@ -11,7 +11,11 @@ class Category extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name'];
+    protected $fillable = [
+        'category',
+        'category_img_path',
+    ];
+
 
     public function product(){
         return $this->hasMany('App\Models\Product');

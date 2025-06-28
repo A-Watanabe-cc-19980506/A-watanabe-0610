@@ -13,11 +13,10 @@ class Product extends Model
     use SoftDeletes;
 
     protected $fillable = [
+        'category_id',
         'name',
         'price',
         'image_path',
-        'category_id',
-        'description',
     ];
 
     protected $appends = [
