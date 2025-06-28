@@ -78,7 +78,7 @@ if (!empty($errors)) {
         <?php
         $errors = [];
         $age = $_POST['age'] ?? '';
-        $labels = [
+        $age_labels = [
             '1' => '20歳未満',
             '2' => '20～29歳',
             '3' => '30～39歳',
@@ -88,15 +88,16 @@ if (!empty($errors)) {
             '7' => '70～79歳'
         ];
 
-
         // 必須チェック
         if ($age === '') {
             $errors['age'] = 'この項目は必須です。';
         }
         // 有効かチェック
-        elseif (!array_key_exists($age, $labels)) {
+        elseif (!array_key_exists($age, $age_labels)) {
             $errors['age'] = '値が不正です。';
         }
+
+       $age_label= $age_labels[$age]?? '';
 
         ?>
 
@@ -106,7 +107,7 @@ if (!empty($errors)) {
             </div>
             <div class="from_content">
 
-                <p class="long_text"><?= htmlspecialchars($label, ENT_QUOTES) ?></p>
+                <p class="long_text"><?= htmlspecialchars($age_label, ENT_QUOTES) ?></p>
             </div>
         </div>
 
@@ -116,17 +117,21 @@ if (!empty($errors)) {
         <?php
         $errors = [];
         $gender = $_POST['gender'] ?? '';
-        $labels = ['1' => '男性', '2' => '女性'];
+        $gender_labels = [
+            '1' => '男性',
+            '2' => '女性'
+        ];
 
         // 必須チェック
         if ($gender === '') {
             $errors['gender'] = 'この項目は必須です。';
         }
         // 有効かチェック
-        elseif (!array_key_exists($gender, $labels)) {
+        elseif (!array_key_exists($gender, $gender_labels)) {
             $errors['gender'] = '値が不正です。';
         }
-        $data['gender'] = $gender;
+
+        $gender_label = $gender_labels[$gender] ?? '';
         ?>
 
         <div class="from_box">
@@ -134,13 +139,16 @@ if (!empty($errors)) {
                 <strong class="item_name">性別</strong>
             </div>
             <div class="from_content">
-                <p class="long_text"><?= htmlspecialchars($label, ENT_QUOTES) ?></p>
+                <p class="long_text"><?= htmlspecialchars($gender_label , ENT_QUOTES) ?></p>
             </div>
         </div>
+
+
+
         <!-- お問い合わせ内容 -->
 
         <?php
-       $content = $_POST['content'] ?? '';
+        $content = $_POST['content'] ?? '';
         $errors = [];
 
         // 必須チェック
