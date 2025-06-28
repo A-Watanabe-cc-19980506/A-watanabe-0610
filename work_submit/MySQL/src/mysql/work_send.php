@@ -35,7 +35,6 @@
         <link rel="stylesheet" href="work_php.css">
     </head>
     <body>
-        <?php var_dump($_SESSION); ?>
         <form action="work_index.php" method="POST" class="form-main">
         <h2 class="sub" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
         <a href="http://localhost:8080/mysql/work_index.php">トップへ戻る</a>
