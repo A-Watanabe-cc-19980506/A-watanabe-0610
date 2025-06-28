@@ -3,25 +3,29 @@
 session_start();
 
 //GETアクセス回避
-if (empty($_SESSION['step']) || $_SESSION['step'] < 2) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: work.php');
     exit;
 }
 
+// フォームデータをセッションに保存
+$_SESSION['form_data']['name'] = $_POST['name'] ?? '';
+$_SESSION['form_data']['age'] = $_POST['age'] ?? '';
+$_SESSION['form_data']['gender'] = $_POST['gender'] ?? '';
+$_SESSION['form_data']['content'] = $_POST['content'] ?? '';
 
-//トークン
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
-        die('CSRF token mismatch');
-    }
-    $_SESSION['form_data'] = $_POST;
-    $_SESSION['step'] = 3;
-    header('Location: work_3.php');
+
+if (!empty($errors)) {
+    // エラーをセッションに保存とリダイレクト
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = [
+        'name' => $name,
+        'age' => $age,
+    ];
+
+    header('Location: work1.php');
     exit;
 }
-
-$token = $_SESSION['csrf_token'];
-$data = $_SESSION['form_data'] ?? [];
 ?>
 
 
@@ -38,6 +42,9 @@ $data = $_SESSION['form_data'] ?? [];
 <body>
     <div class="inquiry">
 
+
+
+        <!-- 名前 -->
         <?php
 
 
@@ -53,27 +60,21 @@ $data = $_SESSION['form_data'] ?? [];
             $errors['name'] = '30文字以内で入力してください。';
         }
 
-        if (!empty($errors)) {
-            // セッションにエラーを保存して入力ページへ
-            $_SESSION['errors'] = $errors;
-            $_SESSION['old'] = ['name' => $name];
-            header('Location: work.php');
-            exit;
-        }
         ?>
-
-        <!-- 名前 -->
         <div class="from_box">
             <div class="from_item">
                 <strong class="item_name">お名前</strong>
             </div>
             <div class="from_content">
-                <input type="hidden" name="name" value="<?php echo htmlspecialchars($name ?? '', ENT_QUOTES); ?>">
                 <p class="long_text"><?php echo htmlspecialchars($name ?? '', ENT_QUOTES); ?></p>
             </div>
         </div>
 
+
+
+        <!-- 年齢 -->
         <?php
+        $errors = [];
         $age = $_POST['age'] ?? '';
         $labels = [
             '1' => '20歳未満',
@@ -84,10 +85,19 @@ $data = $_SESSION['form_data'] ?? [];
             '6' => '60～69歳',
             '7' => '70～79歳'
         ];
-        $label = $labels[$age] ?? '';
+
+
+        // 必須チェック
+        if ($age === '') {
+            $errors['age'] = 'この項目は必須です。';
+        }
+        // 有効かチェック
+        elseif (!array_key_exists($age, $labels)) {
+            $errors['age'] = '値が不正です。';
+        }
+
         ?>
 
-        <!-- 年齢 -->
         <div class="from_box">
             <div class="from_item">
                 <strong class="item_name">年齢</strong>
