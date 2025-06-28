@@ -16,14 +16,14 @@
         </div>
         <div class="light_area">
           <ul class="top_3">
-            <li class="top_li">
-              <a href="">お知らせ</a>
+            <li class="top_li li_1">
+              <a class="li_3" href="">お知らせ</a>
             </li>
             <li class="top_li">
-              <a href="{{ route('login') }}">ログイン</a>
+              <a class="li_3" href="{{ route('login') }}">ログイン</a>
             </li>
             <li class="top_li">
-              <a href="{{ route('register') }}">会員登録</a>
+              <a class="li_3" href="{{ route('register') }}">会員登録</a>
             </li>
           </ul>
         </div>

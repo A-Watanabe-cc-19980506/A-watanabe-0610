@@ -62,6 +62,7 @@ use App\Http\Controllers\MypageController;
 
 Route::get('/mypage', [MypageController::class, 'mypage'])->middleware('auth')->name('mypage');
 
+use App\Http\Controllers\admin\AdminController;
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');

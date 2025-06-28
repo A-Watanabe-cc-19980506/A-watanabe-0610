@@ -23,7 +23,12 @@ class LoginController extends Controller
     // ログイン
      if (Auth::attempt($user_name)) {
         $request->session()->regenerate();
-        return redirect()->intended('/mypage'); // ログイン後のリダイレクト先
+$user = Auth::user();
+    if ($user->role === 1) {
+        return redirect('/admin'); // 管理者なら管理画面へ
+    } else {
+        return redirect('/mypage'); // 一般ユーザーは通常画面へ
+    }
     }
 
     return back()->withErrors([
@@ -46,13 +51,5 @@ public function logout(Request $request)
 
     return redirect('/top'); // トップページなどへリダイレクト
 }
-// 管理者ログイン
-    protected function authenticated(Request $request, $user)
-{
-    if ($user->role === '1') {
-        return redirect('/admin'); // 管理者なら管理画面へ
-    }
 
-    return redirect('/mypage'); // 一般ユーザーは通常画面へ
-}
 }
