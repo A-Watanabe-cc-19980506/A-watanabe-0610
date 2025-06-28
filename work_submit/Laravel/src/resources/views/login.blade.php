@@ -6,7 +6,8 @@
   <body>
     <div id="login_body">
       <p class="title">ログイン</p>
-      <form method="post" action="">
+      <form method="post" action="{{ route('login_go') }}">
+         @csrf
         <input type="hidden" name="login_form" value="login_value">
           <label class="label" for="email">メールアドレス</label>
           <br>

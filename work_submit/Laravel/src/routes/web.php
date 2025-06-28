@@ -42,11 +42,28 @@ Route::get('/users', [UserController::class, 'index']);
 // ログイン
 use App\Http\Controllers\LoginController;
 
-Route::post('/login', [LoginController::class, 'login'])->name('login');
-Route::post('/login', [LoginController::class, 'login_go']);
+Route::get('/login', [LoginController::class, 'login'])->name('login');
+Route::post('/login', [LoginController::class, 'login_go'])->name('login_go');
+
+// ログアウト
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// マイページ
+Route::get('/mypage', [LoginController::class, 'mypage'])->middleware('auth')->name('mypage');
 
 
 // top画面
 use App\Http\Controllers\TopController;
 
 Route::get('/top', [TopController::class, 'top'])->name('top');
+
+// Mypageにログイン
+use App\Http\Controllers\MypageController;
+
+Route::get('/mypage', [MypageController::class, 'mypage'])->middleware('auth')->name('mypage');
+
+
+Route::middleware(['auth', 'is_admin'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
+});
+
