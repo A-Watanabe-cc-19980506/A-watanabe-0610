@@ -1,5 +1,17 @@
 <?php
 session_start();
+
+if (empty($_SESSION['step'])) {
+    $_SESSION['step'] = 1;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    
+    $_SESSION['form_data'] = $_POST;
+    $_SESSION['step'] = 2;
+    header('Location: work_2.php');
+    exit;
+}
 ?>
 
 <html>

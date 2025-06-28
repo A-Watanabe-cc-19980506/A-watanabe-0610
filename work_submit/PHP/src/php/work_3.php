@@ -1,3 +1,13 @@
+<?php
+// セッションの開始
+session_start();
+//GETアクセス回避
+if (empty($_SESSION['step']) || $_SESSION['step'] < 2) {
+    header('Location: work.php');
+    exit;
+}
+?>
+
 <html>
 
 <head>
