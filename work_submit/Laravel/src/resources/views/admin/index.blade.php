@@ -1,6 +1,3 @@
-<?php
-//dd(session());
-?>
 <html>
   <head>
     <title>管理画面トップ</title>

@@ -10,7 +10,7 @@
             <div class="complete">ユーザー登録が完了しました。</div>
             <div class="branch">
                 <div class="box">
-                    <a href="{{ route('admin.users')}}"><input class="button" id="users" type="submit" value="トップへ戻る"></a>
+                    <a href="{{ route('users')}}"><input class="button" id="users" type="submit" value="トップへ戻る"></a>
                 </div>
                 <div class="box">
                     <a href="{{ route('logout')}}"><input class="button" id="login" type="submit" value="ログイン"></a>

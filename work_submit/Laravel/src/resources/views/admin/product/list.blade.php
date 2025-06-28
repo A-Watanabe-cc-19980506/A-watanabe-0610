@@ -14,20 +14,20 @@
         <th>詳細</th>
         <th>削除</th>
       </tr>
-      <?php for($i = 0; $i < count($Product_info['id_data']); $i++): ?>
+      <?php for($i = 0; $i < count($product_info['id']); $i++): ?>
         <tr>
-          <td><?php echo $Product_info['id_data'][$i]; ?></td>
+          <td><?php echo $product_info['id'][$i]; ?></td>
           <td>
             <?php 
-              if(mb_strlen($Product_info['name_data'][$i],'UTF-8') > 7){
-                $title = mb_substr($Product_info['name_data'][$i],0,7);
+              if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
+                $title = mb_substr($product_info['name'][$i],0,7);
                 echo $title.'…' ;
               }else{
-                echo  $Product_info['name_data'][$i];}
+                echo  $product_info['name'][$i];}
             ?>
           </td>
-          <td><?php echo $Product_info['price_data'][$i]; ?></td>
-          <td><?php echo $Product_info['category_name'][$i]['category']; ?></td>
+          <td><?php echo $product_info['price'][$i]; ?></td>
+          <td><?php echo $product_info['category'][$i]['category']; ?></td>
           <td><a href="{{ route('admin.product.detail',"id=$i")}}">詳細</a></td>
           <td>
             <div class="blank"></div>
@@ -39,6 +39,6 @@
         </tr>
       <?php endfor;?>
     </table>
-    <a href="{{ route('admin.back')}}">戻る</a>
+    <a href="{{ route('index')}}">戻る</a>
   </body>
 </html>

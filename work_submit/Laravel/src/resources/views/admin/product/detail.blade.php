@@ -1,6 +1,3 @@
-<?php 
-//dd($record_info);
-?>
 <html>
   <head>
     <title>商品詳細</title>

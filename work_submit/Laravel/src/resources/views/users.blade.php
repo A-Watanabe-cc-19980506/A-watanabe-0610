@@ -27,7 +27,7 @@
                         </a>
                     </li>
                     <li class="header_li">
-                        <a class="li_a" href="{{ route('filter')}}">
+                        <a class="li_a" href="{{ route('undo')}}">
                             <?php
                                 if (Auth::id() != NULL && Auth::user()->role == 1) {
                                     echo '管理画面';
@@ -52,33 +52,33 @@
     <div id="container">
       <!-- 一覧 -->
         <div id="list_content">
-            <?php for($i = 0; $i < count($Product_info['id_data']); $i++): 
-                $id = $Product_info['id_data'][$i];?>
+            <?php for($i = 0; $i < count($product_info['id']); $i++): 
+                $id = $product_info['id'][$i];?>
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
                         <a class="product_link" href="{{ route('product_info',"id=$id")}}">
                             <div class="product_list_div">
                                 <div class="product_upper">
-                                    <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i])}}" class="product_img">
+                                    <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">
                                 </div>
                                 <div class="product_bottom">
                                     <span class="product_name">
                                         <?php 
-                                            if(mb_strlen($Product_info['name_data'][$i],'UTF-8') > 7){
-                                                $title = mb_substr($Product_info['name_data'][$i],0,7);
+                                            if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
+                                                $title = mb_substr($product_info['name'][$i],0,7);
                                                 echo $title.'…' ;
                                             }else{
-                                                echo $Product_info['name_data'][$i] ;}
+                                                echo $product_info['name'][$i] ;}
                                         ?>
                                     </span>
-                                    <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
+                                    <span class="product_price">&yen;<?php echo number_format($product_info['price'][$i]) ?></span>
                                 </div>
                             </div>
                         </a>
                     </div>
                 </div>
             <?php endfor;?>
-            <?php for($i = 0; $i < 3-count($Product_info['id_data'])%3; $i++): ?>
+            <?php for($i = 0; $i < 3-count($product_info['id'])%3; $i++): ?>
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
                     </div>
@@ -95,19 +95,19 @@
                                     <a class="product_link" href="{{ route('product_info',"id=$favorite[$i]")}}">
                                         <div class="product_list_div">
                                             <div class="product_upper">
-                                                <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i])}}" class="product_img">
+                                                <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">
                                             </div>
                                             <div class="product_bottom">
                                                 <span class="product_name">
                                                 <?php 
-                                                    if(mb_strlen($Product_info['name_data'][$i],'UTF-8') > 7){
-                                                        $title = mb_substr($Product_info['name_data'][$i],0,7);
+                                                    if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
+                                                        $title = mb_substr($product_info['name'][$i],0,7);
                                                         echo $title.'…' ;
                                                     }else{
-                                                        echo  $Product_info['name_data'][$i];}
+                                                        echo  $product_info['name'][$i];}
                                                 ?>
                                                 </span>
-                                                <span class="product_price">&yen;<?php echo number_format($Product_info['price_data'][$i]) ?></span>
+                                                <span class="product_price">&yen;<?php echo number_format($product_info['price'][$i]) ?></span>
                                             </div>
                                         </div>
                                     </a>
@@ -117,7 +117,7 @@
                         }
                     endfor;
                     ?>
-                    <?php for($i = 0; $i < 3-count($Product_info['id_data'])%3; $i++): ?>
+                    <?php for($i = 0; $i < 3-count($product_info['id'])%3; $i++): ?>
                         <div class="triple_div_parent">
                             <div class="triple_div_child">
                             </div>
@@ -133,7 +133,7 @@
         <div id="category_content">
             <div class="category">
                 <div class="category_child">
-                    <a class="product_link" href="{{ route('fashion')}}">
+                    <a class="product_link" href="">
                         <div class="product_upper">
                             <div class="img_space"></div>
                                 <img src="{{asset('/img/category/fashion.jpg')}}" class="product_img">
@@ -147,7 +147,7 @@
                     </a>
                 </div>
                 <div class="category_child">
-                <a class="product_link" href="{{ route('hobby')}}">
+                <a class="product_link" href="">
                     <div class="product_upper">
                         <div class="img_space"></div>
                             <img src="{{asset('/img/category/toys.jpg')}}" class="product_img">
@@ -161,7 +161,7 @@
                 </a>
             </div>
             <div class="category_child">
-                <a class="product_link" href="{{ route('book')}}">
+                <a class="product_link" href="">
                     <div class="product_upper">
                         <div class="img_space"></div>
                             <img src="{{asset('/img/category/books.jpg')}}" class="product_img">

@@ -12,10 +12,8 @@ use App\Models\Favorite;
 class UserController extends Controller
 {
     public function product_info (Request $request){
-        //パラメータから製品IDを定義
-        $id = $request -> input('id');
         //連想配列定義
-        $product_info = Product::where('id',$id)->first();
+        $product_info = Product::where('id',$request -> input('id'))->first();
         $product_info['price'] = number_format($product_info['price']*1.1);
 
         //各ユーザーのお気に入り情報を取得
@@ -25,7 +23,7 @@ class UserController extends Controller
         }
         
         //お気に入りリストに今見ようとしてる商品があればハートを赤にする
-        if(in_array("$id",$favorite)){
+        if(in_array($request -> input('id'),$favorite)){
             $favorite['toggle'] = true;
         }else{
             $favorite['toggle'] = false;
@@ -34,16 +32,12 @@ class UserController extends Controller
         return view('product_info',['product_info' => $product_info],['favorite' => $favorite]);
     }
 
-    public function filter (Request $request){
+    public function  undo(){
         if(Auth::id() != NULL && Auth::user()->role == 1){
             return redirect()->route('admin.index');
         }else{
             return redirect()->route('register');
         }
-    }
-
-    public function back (Request $request){
-        return redirect()->route('users');
     }
 
     public function notification (Request $request){
@@ -64,21 +58,19 @@ class UserController extends Controller
         $notification_info = $active_notification;
         $notification_info['created_at'] = $created_at;
 
-        return view('notification',['Notification_info' => $notification_info]);
+        return view('notification',['notification_info' => $notification_info]);
     }
 
     public function notification_info (Request $request){
-        //パラメータ取得
-        $id = $request -> input('id');
         //お知らせ一覧を取得
         $today = Carbon::today();
         $start_day = Notification::whereDate('start_at', '<=', $today)->get();
         $end_day = Notification::whereDate('end_at', '>=', $today)->get();
         $active_notification = $start_day -> intersect($end_day);
 
-        $notification_info = $active_notification[$id];
+        $notification_info = $active_notification[$request -> input('id')];
         
-        return view('notification_info',['Notification_info' => $notification_info]);
+        return view('notification_info',['notification_info' => $notification_info]);
     }
 
     public function fashion (){
@@ -101,4 +93,13 @@ class UserController extends Controller
 
         return view('fashion',['product_info' => $product_info]);
     }
+    
+    public function logout(){
+        if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+          Auth::logout();
+          return redirect()->route('users');
+        }else{
+          return view('login');
+        }
+      }
 }

@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
-//お気に入り登録関連
+//お気に入り登録
 Route::post('/api/favorite/store', 'FavoriteController@store')->name('store');
   
+//お気に入り削除
+Route::delete('/api/favorite/destroy', 'FavoriteController@destroy')->name('destroy');

@@ -1,6 +1,6 @@
 <html>
     <head>
-        <title><?php echo $product_data['name'] ?></title>
+        <title><?php echo $product_info['name'] ?></title>
         <!-- ajax用にjQuery読み込み -->
         <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
         <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -17,7 +17,7 @@
             </div>
             <div class="end-section">
                 <ul class="header_ul">
-                    <li class="header_li"><a class="li_a" href="{{route('announcement_list')}}">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{route('notification')}}">お知らせ</a></li>
                     <li class="header_li">
                       <a class="li_a" href="{{ route('logout')}}">
                         <?php
@@ -47,14 +47,14 @@
         <div id="container">
           <div class="product_div">
             <div class="left_div">
-              <img class="detail_image" src="{{asset('storage/img/category/'.$product_data['image_path'])}}">
+              <img class="detail_image" src="{{asset('storage/img/category/'.$product_info['image_path'])}}">
             </div>
             <div class="right_div">
-              <p class="product_name"><?php echo $product_data['name'] ?></p>
+              <p class="product_name"><?php echo $product_info['name'] ?></p>
               <?php if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){?>
                 <span class="material-symbols-outlined fav_on" id="fav_icon">favorite</span>
               <?php }?>
-                <p><span class="price">&yen;<?php echo $product_data['price'] ?></span>(税込)</p>
+                <p><span class="price">&yen;<?php echo $product_info['price'] ?></span>(税込)</p>
               <div class="note">
                 <p><strong>注意事項</strong></p>
                 <p>発送にはご注文から最長で1週間かかります。</p>
@@ -70,7 +70,7 @@
             </div>
           </div>
         </div>
-        <span hidden id="hidden_product_id" data-product-id="<?php echo $product_data['id'] ?>"></span>
+        <span hidden id="hidden_product_id" data-product-id="<?php echo $product_info['id'] ?>"></span>
         <span hidden id="hidden_user_id" data-user-id=""></span>
         <script src="{{ asset('/js/favorite.js') }}"></script>
         <script>

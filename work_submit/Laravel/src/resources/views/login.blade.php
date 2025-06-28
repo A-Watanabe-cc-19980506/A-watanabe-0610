@@ -7,7 +7,7 @@
     <body>
         <div id="container">
             <p class="title">ログイン</p>
-            <form method="post" action="{{ route('auth')}}">
+            <form method="post" action="{{ route('users')}}">
                 @csrf
                 <div style="color:red;">
                     <div class="error_msg"><?php echo $errors->first('email') ?></div>
