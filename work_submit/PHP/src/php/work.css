@@ -675,3 +675,12 @@ footer {
     text-align: center;
     font-family: Serif;
 }
+
+
+/* エラーの時 */
+.error {
+     color: red; margin-top: 4px; 
+    }
+.item { 
+    margin-bottom: 16px;
+}

@@ -1,5 +1,3 @@
-
-
 <html>
 
 <head>
@@ -217,6 +215,9 @@
             <div class="frame_2">
               <input class="form_input" type="text" name="name" required maxlength="30">
               <p class="form_text">例)山田 太郎</p>
+              <?php if (isset($errors['name'])): ?>
+                <p class="error"><?= htmlspecialchars($errors['name'], ENT_QUOTES) ?></p>
+              <?php endif; ?>
             </div>
           </div>
         </div>
@@ -237,6 +238,9 @@
               <option value="6">60~69歳</option>
               <option value="7">70~79歳</option>
             </select>
+            <?php if (isset($errors['age'])): ?>
+              <p class="error"><?= htmlspecialchars($errors['age'], ENT_QUOTES) ?></p>
+            <?php endif; ?>
           </div>
         </div>
         <!-- 性別 -->
@@ -254,6 +258,9 @@
               <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
               <label for="radio2">女性</label>
             </div>
+            <?php if (isset($errors['gender'])): ?>
+              <p class="error"><?= htmlspecialchars($errors['gender'], ENT_QUOTES) ?></p>
+            <?php endif; ?>
           </div>
         </div>
         <!-- お問い合わせ -->
@@ -264,6 +271,9 @@
           </div>
           <div class="frame_2">
             <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+            <?php if (isset($errors['content'])): ?>
+              <p class="error"><?= htmlspecialchars($errors['content'], ENT_QUOTES) ?></p>
+            <?php endif; ?>
           </div>
         </div>
         <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
