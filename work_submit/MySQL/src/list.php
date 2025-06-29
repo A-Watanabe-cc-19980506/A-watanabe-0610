@@ -13,7 +13,12 @@ $gender_number = [
     "1" => "男性", 
     "2" => "女性"];
 try {
-    $stmt = $pdo->query("SELECT * FROM contact_info WHERE display_flg=1 ORDER BY id DESC");
+    $stmt = $pdo->query(
+        "SELECT id, name, age, gender, question, display_flg, request
+         FROM contact_info
+         WHERE display_flg=1
+         ORDER BY id DESC"
+    );
     $contacts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     echo "データ取得に失敗しました: " . htmlspecialchars($e->getMessage());
