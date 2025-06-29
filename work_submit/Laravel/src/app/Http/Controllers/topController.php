@@ -6,8 +6,8 @@ use App\Models\User;
 
 class TopController extends Controller
 {
-    public function top()
-    {
-        return view('top');
-    }
+  public function top()
+  {
+    return view('top');
+  }
 }

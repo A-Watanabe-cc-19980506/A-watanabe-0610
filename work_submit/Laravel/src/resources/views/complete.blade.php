@@ -15,6 +15,5 @@
         <a href="{{ route('login') }}">ログイン</a>
       </div>
     </div>
-    
   </body>
 </html>
