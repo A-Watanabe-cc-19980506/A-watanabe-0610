@@ -48,7 +48,7 @@
         <input type="hidden" name="password" value="{{ $data['password'] }}">
       <input class="register_form_button button_1" type="submit" value="登録">
 </form>
-      <div class="register_form_button button_2">
+      <div class="return_form_button button_2">
         <a href="{{ route('register') }}">戻る</a>
       </div>
     </div>
