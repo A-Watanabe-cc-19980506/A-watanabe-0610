@@ -1,18 +1,12 @@
 // フェードイン発火処理
-//onloadいらない(今回はbodyの一番下に <script src="work.js"></script>を入れたいる
-//よって読み込んだ時点で必要なclassタグ（ph_titleなど）がscriptよりも上にいるから自動的に発火できる)
-//ただし、html内でbody前に <script src="work.js"></script>を入れた場合は読み込まれるタイミングの指定が必要だからいる
-// window.onload = function(){
-    document.getElementById("ph_title").classList.add("fadein")
-    document.getElementById("kenkou").classList.add("fadein")
-    document.getElementById("biyou").classList.add("fadein")
-    document.getElementById("zouhin").classList.add("fadein")
-// }
-/*
-  スクロールイベント発火処理
-  1024px以下の場合（レスポンシブ対応処理）
-  1025px以上の場合（レスポンシブ対応処理）
-*/
+document.getElementById("ph_title").classList.add("fadein")
+document.getElementById("kenkou").classList.add("fadein")
+document.getElementById("biyou").classList.add("fadein")
+document.getElementById("zouhin").classList.add("fadein")
+
+// スクロールイベント発火処理
+// 1024px以下の場合（レスポンシブ対応処理）
+// 1025px以上の場合（レスポンシブ対応処理）
 let inner = window.innerHeight
 let scroll = window.scrollY
 let Height = document.documentElement.clientHeight;
@@ -24,7 +18,6 @@ window.addEventListener('scroll' , function(){
     if(this.window.matchMedia('(max-width: 1024px)').matches){
       if(inner < targetTop + this.window.scrollY){
         text[i].classList.add('text_aft')
-        // console.log(this.window.scrollY + "plus")
       }
       text[i].classList.add('text_aft')
     }
@@ -46,12 +39,11 @@ window.addEventListener('scroll' , function(){
   const orange_btn = select_btns[0]
   const grape_btn = select_btns[1]
   const strawberry_btn = select_btns[2]
-  /*
-    オレンジ・ブドウ・ストロベリーそれぞれの切り替え処理
-    containsメソッドで、showクラスがすでに付与されているか判定
-    showクラスがついている場合、showクラス削除
-    showクラスがついていない場合、showクラス追加
-  */
+
+// オレンジ・ブドウ・ストロベリーそれぞれの切り替え処理
+// containsメソッドで、showクラスがすでに付与されているか判定
+// showクラスがついている場合、showクラス削除
+// showクラスがついていない場合、showクラス追加
     orange_btn.addEventListener('click', () => {
       if(orange.classList.contains('show')){
       grape.classList.remove('show')
@@ -79,7 +71,7 @@ window.addEventListener('scroll' , function(){
         strawberry.classList.add('show')
       }
     })
-// 　ハンバーガー処理
+// ハンバーガー処理
   // ハンバーガーメニュー開閉
     const navInput = document.getElementById('drawer_input')
   // ハンバーガーメニュー内のリンクタグを全部取得

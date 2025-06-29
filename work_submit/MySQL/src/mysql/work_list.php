@@ -1,27 +1,16 @@
 <?php
-    //ダミー連想配列
-    $user = [
-        0 => [
-            'no' => 1,
-            'age' => 1,
-            'gender' => '女性',
-            'question' => 'サンプル１'
-        ],
-        1 => [
-            'no' => 2,
-            'age' => 3,
-            'gender' => '男性',
-            'question' => 'サンプル２'
-        ],
-        2 => [
-            'no' => 3,
-            'age' => 6,
-            'gender' => '女性',
-            'question' => 'サンプル３'
-        ]
-    ];
+    //DB接続専用ファイルを読み込む
+    require_once 'db.php';
+    $PDO = getDbConnection();
+
+    //SQL文 'display_flg = 1'のみ降順で'id, age, gender, question'を取得
+    $sql = "SELECT id, age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
+    //queryで実行 結果セットを$sthに代入
+    $sth = $PDO -> query($sql);
+    //結果セットから配列を取得
+    $list = $sth -> fetchAll(PDO::FETCH_ASSOC);
     
-    //年齢リスト(age_list)
+    //年齢リスト($age_list)
     $age_list = [
         1 => '20歳未満',
         2 => '20~29歳',
@@ -36,12 +25,12 @@
     <head>
         <title>お問い合わせ一覧画面</title>
         <meta charset="utf-8">
-        <link rel="stylesheet" href="../MySQL/work_list.css">
+        <link rel="stylesheet" href="work_list.css">
     </head>
     <body>
-        <!-- ダミーループ処理 -->
-        <?php foreach ($user as $list => $value): ?>
-            <p> No. <?= $value['no']; ?> </p>
+        <!-- ループ処理・表示 -->
+        <?php foreach ($list as $value): ?>
+            <p> No. <?= $value['id'] ?></p>
             <div class="list_box">
                 <!-- 年齢 -->
                 <div class="form_row style_row">

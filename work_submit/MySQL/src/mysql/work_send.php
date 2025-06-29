@@ -22,7 +22,7 @@
     
     //二重登録防止
     if($token != "" && $token == $session_token){
-    //テーブルにデータ登録
+        //テーブルにデータ登録
         $sql = "INSERT INTO contact_info (name,age,gender,question,display_flg,request) 
         VALUES ('$name', '$age', '$gender', '$question','$display_flg','$request')";
         $PDO->query($sql);

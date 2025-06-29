@@ -1,10 +1,11 @@
 <?php
     session_start();
-    if($_SERVER['REQUEST_METHOD'] !== 'POST'){ // 望んでいないパターンの分岐を先に書いて、 
+    if($_SERVER['REQUEST_METHOD'] !== 'POST'){
         header('Location: work_index.php'); 
-        exit(); // 当てはまったら処理を抜ける
+        exit();
     }
 
+    // それぞれを＄_POSTで取得・格納
     $name = $_POST["name"];
     $age = $_POST["age"];
     $gender = $_POST["gender"];
@@ -12,12 +13,14 @@
     $request = $_POST["request"];
     $display_flg = $_POST["display_flg"];
     
+    // お問い合わせ公開/非公開　表示処理
     if($_POST['display_flg'] == 1){
         $display_flg_message = "<span style='color: red;'>問い合わせを公開する </span>";
     }else{
         $display_flg_message = '問い合わせを公開しない';
     }
-    
+
+    // エラー文
     $errors = [];
     $empty = 'この項目は必須です。';
     $wrong = '不正な値です。';
@@ -30,6 +33,7 @@
     if($_POST['age'] === ''){
         $errors['age_error'] = $empty;
     }
+    // 年齢リスト
     $age_list = [
         1 => '20歳未満',
         2 => '20~29歳',
@@ -45,6 +49,7 @@
     if(empty($_POST['gender'])){
         $errors['gender_error'] = $empty;
     }
+    // 性別タイプ
     $gender_type = [
         1 => "男性",
         2 => "女性"
@@ -83,7 +88,6 @@
         <link rel="stylesheet" href="work_php.css">
     </head>
     <body>
-        <?php var_dump($_POST); ?>
         <div class="form-link">
             <form action="work_send.php" method="POST" class="form-main">
                 <div class="form">
@@ -147,7 +151,7 @@
                         </div>
                     </div>
                 </div>
-                <!--お問合せ公開非公開-->
+                <!--お問合せ公開/非公開-->
                 <div style="text-align: center; font-family: serif;">
                    <p name="display_flg">
                         <?php echo $display_flg_message; ?>

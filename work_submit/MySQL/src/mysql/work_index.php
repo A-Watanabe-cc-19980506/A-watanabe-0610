@@ -3,7 +3,6 @@
     $errors = $_SESSION['errors'] ?? [];
     session_destroy(); 
 ?>
-
 <html>
     <head>
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
@@ -279,7 +278,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <!--お問合せ公開非公開-->
+                            <!--お問合せ公開/非公開-->
                             <p style="text-align: center; font-family: serif;">
                                 <input type="hidden" name="display_flg" value="0">
                                 <input type="checkbox" name="display_flg" value="1">
@@ -293,7 +292,7 @@
                         </form>
                     </div>
             </div>   
-        <!--フッター-->
+            <!--フッター-->
             <footer>
                 <p class="footer_p">2022 ©Carecon</p>
             </footer>
