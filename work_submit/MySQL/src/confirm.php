@@ -37,7 +37,7 @@ $display_flg_color = $display_flg_text === '公開する' ? 'red' : 'black';
     <head>
         <meta charset="UTF-8">
         <title>確認画面</title>
-        <link rel="stylesheet" href="work.css?dummy=20240628">
+        <link rel="stylesheet" href="work.css">
     </head>
     <body>
         <div class="inquiry">

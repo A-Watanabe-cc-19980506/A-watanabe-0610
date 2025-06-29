@@ -26,7 +26,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <title>お問い合わせ一覧</title>
-    <link rel="stylesheet" href="work.css?dummy=20240628">
+    <link rel="stylesheet" href="work.css">
 </head>
 <body>
     <? $no = count($contacts);

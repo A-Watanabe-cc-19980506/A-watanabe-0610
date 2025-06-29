@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
-    <link rel="stylesheet" href="work.css?dummy=20240628">
+    <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
