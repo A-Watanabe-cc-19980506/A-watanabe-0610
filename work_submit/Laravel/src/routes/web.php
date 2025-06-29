@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 // 会員登録・ログイン
-Route::group(['prefix' => '', 'as' => '' ,['middleware' => ['guest']]], function(){
   //ログイン画面または未ログインのユーザー画面から会員登録
   Route::get('/register','AuthController@register')->name('register');
   //会員登録画面から確認画面
@@ -27,13 +26,15 @@ Route::group(['prefix' => '', 'as' => '' ,['middleware' => ['guest']]], function
   //ログイン画面からの情報を精査しリダイレクト
   Route::post('/login', 'AuthController@auth')->name('login.auth');
   Route::post('/logout', 'AuthController@logout')->name('logout');
-});
 
 Route::get('/', 'AdminController@index')->name('index')->middleware('auth, is_admin');
 
-Route::resource('products', ProductsController::class);
 
-Route::resource('notifications', NotificationsController::class);
+Route::Resources([
+  'product' => AdminProductController::class,
+  'notification' => AdminNotificationController::class,
+]);
+
 
 //ユーザー画面
   Route::get('/', 'UserController@index')->name('index');

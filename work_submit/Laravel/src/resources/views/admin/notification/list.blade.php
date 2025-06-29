@@ -1,6 +1,3 @@
-<?php
-//dd($notification_info);
-?>
 <html>
   <head>
     <title>お知らせ一覧</title>
@@ -29,10 +26,10 @@
           ?></td>
           <td><?php echo $notification_info['start'][$i]; ?></td>
           <td><?php echo $notification_info['end'][$i]; ?></td>
-          <td><a href="{{ route('admin.notification.detail',"id=$i")}}">詳細</a></td>
+          <td><a href="{{ route('notifications.show',"id=$i")}}">詳細</a></td>
           <td>
             <div class="blank"></div>
-            <form method="post" action="{{ route('admin.notification.delete')}}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('notifications.destroy')}}" enctype="multipart/form-data">
               @csrf
               <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
             </form>

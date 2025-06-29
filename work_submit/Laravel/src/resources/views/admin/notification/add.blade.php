@@ -6,7 +6,7 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{ route('admin.notification.regist')}}">
+      <form method="post" action="{{ route('notifications.store')}}">
         @csrf
         <label class="input_label" for="title" >タイトル</label>
         <br>

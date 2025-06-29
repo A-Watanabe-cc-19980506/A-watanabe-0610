@@ -28,10 +28,10 @@
           </td>
           <td><?php echo $product_info['price'][$i]; ?></td>
           <td><?php echo $product_info['category'][$i]['category']; ?></td>
-          <td><a href="{{ route('admin.product.detail',"id=$i")}}">詳細</a></td>
+          <td><a href="{{ route('products.show',"id=$i")}}">詳細</a></td>
           <td>
             <div class="blank"></div>
-            <form method="post" action="{{ route('admin.product.delete',"id=$i")}}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('products.delete',"id=$i")}}" enctype="multipart/form-data">
               @csrf
               <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
             </form>

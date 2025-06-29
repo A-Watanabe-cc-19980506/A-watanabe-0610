@@ -11,7 +11,29 @@ use App\Models\Favorite;
 
 class UserController extends Controller
 {
-    public function product_info (Request $request){
+    public function index(){
+        //商品情報
+        $products = Product::select('id', 'name', 'price', 'image_path')->get();
+        $product_info = [
+            'id' => $products->pluck('id')->toArray(),
+            'name' => $products->pluck('name')->toArray(), 
+            'price' => $products->pluck('price')->toArray(),
+            'image' => $products->pluck('image_path')->toArray()
+        ];
+        //税金の計算
+        for( $i = 0 ;$i < count($product_info['id']) ;$i++){
+            $product_info['price'][$i] = round($product_info['price'][$i]*1.1);
+        }
+
+        //各ユーザーのお気に入り情報を取得
+        $favorite = [];
+        if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+            $favorite = Favorite::all()->where('user_id',Auth::user()->id)->pluck('product_id')->toArray();
+        }
+        
+        return view('users',['product_info' => $product_info],['favorite' => $favorite]);
+    }
+    public function productDetail (Request $request){
         //連想配列定義
         $product_info = Product::where('id',$request -> input('id'))->first();
         $product_info['price'] = number_format($product_info['price']*1.1);
@@ -32,15 +54,7 @@ class UserController extends Controller
         return view('product_info',['product_info' => $product_info],['favorite' => $favorite]);
     }
 
-    public function  undo(){
-        if(Auth::id() != NULL && Auth::user()->role == 1){
-            return redirect()->route('admin.index');
-        }else{
-            return redirect()->route('register');
-        }
-    }
-
-    public function notification (Request $request){
+    public function notifications (Request $request){
         //お知らせ一覧の情報を取得し、お知らせ一覧へ渡す
         $today = Carbon::today();
         $start_day = Notification::whereDate('start_at', '<=', $today)->get();
@@ -61,7 +75,7 @@ class UserController extends Controller
         return view('notification',['notification_info' => $notification_info]);
     }
 
-    public function notification_info (Request $request){
+    public function notificationDetail (Request $request){
         //お知らせ一覧を取得
         $today = Carbon::today();
         $start_day = Notification::whereDate('start_at', '<=', $today)->get();
@@ -73,7 +87,7 @@ class UserController extends Controller
         return view('notification_info',['notification_info' => $notification_info]);
     }
 
-    public function fashion (){
+    public function productsByCategory (){
         //商品情報
         $id = Product::select('id')->where('category_id',1)->get();
         $name = Product::select('name')->where('category_id',1)->get();
@@ -93,13 +107,4 @@ class UserController extends Controller
 
         return view('fashion',['product_info' => $product_info]);
     }
-    
-    public function logout(){
-        if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
-          Auth::logout();
-          return redirect()->route('users');
-        }else{
-          return view('login');
-        }
-      }
 }

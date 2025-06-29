@@ -1,6 +1,3 @@
-<?php
-//dd($notification_info);
-?>
 <html>
     <head>
         <title>お知らせ一覧</title>
@@ -11,7 +8,7 @@
         <?php for($i = 0; $i < count($notification_info)-1; $i++): ?>
         <div>
             <div>
-                <p><?php echo $notification_info['created_at'][$i]; ?>&nbsp;&nbsp;<a href="{{route('notification', ['notification_id' => $i])}}">
+                <p><?php echo $notification_info['created_at'][$i]; ?>&nbsp;&nbsp;<a href="{{route('notifications.show', ['notification_id' => $i])}}">
                 <?php 
                     if(mb_strlen($notification_info[$i]['title'],'UTF-8') > 25){
                         $title = mb_substr($notification_info[$i]['title'],0,25);
@@ -23,7 +20,7 @@
             </div>
         </div>
         <?php endfor;?>
-        <a href="{{route('users_top')}}">トップへ戻る</a>
+        <a href="{{route('index')}}">トップへ戻る</a>
     </body>
     <script src="{{ asset('/js/text_limit.js') }}"></script>
 </html>

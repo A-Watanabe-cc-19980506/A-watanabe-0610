@@ -8,13 +8,13 @@
     <header class="top_area">
         <div class="header_list">
             <div class="start-section">
-            <a href="{{ route('users')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
+            <a href="{{ route('index')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
             </div>
             <div class="end-section">
                 <ul class="header_ul">
-                    <li class="header_li"><a class="li_a" href="{{route('notification')}}">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{route('notifications')}}">お知らせ</a></li>
                     <li class="header_li">
                         <a class="li_a" href="{{ route('logout')}}">
                             <?php
@@ -27,7 +27,7 @@
                         </a>
                     </li>
                     <li class="header_li">
-                        <a class="li_a" href="{{ route('undo')}}">
+                        <a class="li_a" href="">
                             <?php
                                 if (Auth::id() != NULL && Auth::user()->role == 1) {
                                     echo '管理画面';
@@ -56,7 +56,7 @@
                 $id = $product_info['id'][$i];?>
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
-                        <a class="product_link" href="{{ route('product_info',"id=$id")}}">
+                        <a class="product_link" href="{{ route('products.show',"id=$id")}}">
                             <div class="product_list_div">
                                 <div class="product_upper">
                                     <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">
@@ -92,7 +92,7 @@
                     for($i = 0; $i < count($favorite); $i++): {?>
                             <div class="triple_div_parent">
                                 <div class="triple_div_child" style="">
-                                    <a class="product_link" href="{{ route('product_info',"id=$favorite[$i]")}}">
+                                    <a class="product_link" href="{{ route('products.show',"id=$favorite[$i]")}}">
                                         <div class="product_list_div">
                                             <div class="product_upper">
                                                 <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">

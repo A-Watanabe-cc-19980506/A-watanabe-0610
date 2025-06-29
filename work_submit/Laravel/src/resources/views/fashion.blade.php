@@ -8,13 +8,13 @@
         <header class="top_area" style="height: 3rem;">
             <div class="header_list" style="padding-top: 8px;">
                 <div class="start-section">
-                    <a href="{{ route('users')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
+                    <a href="{{ route('index')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
                 </div>
                 <div class="center-section">
                 </div>
                 <div class="end-section">
                     <ul class="header_ul">
-                        <li class="header_li"><a class="li_a" href="{{route('announcement_list')}}">お知らせ</a></li>
+                        <li class="header_li"><a class="li_a" href="{{route('notifications')}}">お知らせ</a></li>
                         <li class="header_li">
                             <a class="li_a" href="{{ route('logout')}}">
                                 <?php
@@ -27,7 +27,7 @@
                             </a>
                         </li>
                         <li class="header_li">
-                            <a class="li_a" href="{{ route('filter')}}">
+                            <a class="li_a" href="">
                                 <?php
                                     if (Auth::id() != NULL && Auth::user()->role == 1) {
                                         echo '管理画面';
@@ -47,7 +47,7 @@
                 $id = $Product_info['id_data'][$i]['id'];?>
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
-                        <a class="product_link" href="{{ route('product_info',"id=$id")}}">
+                        <a class="product_link" href="{{ route('productDetail',"id=$id")}}">
                             <div class="product_upper">
                                 <div class="img_space"></div>
                                 <img src="{{asset('storage/img/category/'.$Product_info['image_data'][$i]['image_path'])}}" class="product_img">
