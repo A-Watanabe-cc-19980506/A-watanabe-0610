@@ -15,33 +15,33 @@ use Illuminate\Support\Facades\Route;
 */
 
 // 会員登録・ログイン
-Route::group(['prefix' => '/', 'as' => '' ,['middleware' => ['users']]], function(){
+Route::group(['prefix' => '', 'as' => '' ,['middleware' => ['guest']]], function(){
   //ログイン画面または未ログインのユーザー画面から会員登録
   Route::get('/register','AuthController@register')->name('register');
   //会員登録画面から確認画面
-  Route::post('/confirm','AuthController@confirm')->name('confirm');
+  Route::post('/register/confirm','AuthController@confirm')->name('confirm');
   //確認画面から完了画面
-  Route::post('/complete','AuthController@complete')->name('complete');
-  //ゲットでログイン画面へ
+  Route::post('/register/complete','AuthController@complete')->name('complete');
+  //ログイン画面または未ログインのユーザー画面から会員登録
   Route::get('/login', 'AuthController@login')->name('login');
   //ログイン画面からの情報を精査しリダイレクト
-  Route::get('/', 'AuthController@auth')->name('auth');
-  Route::get('/admin', 'AuthController@index')->name('index');
+  Route::post('/login', 'AuthController@auth')->name('login.auth');
+  Route::post('/logout', 'AuthController@logout')->name('logout');
 });
 
-Route::resources([
-  'products' => ProductsController::class,
-  'notifications' => NotificationsController::class,
-]);
+Route::get('/', 'AdminController@index')->name('index')->middleware('auth, is_admin');
+
+Route::resource('products', ProductsController::class);
+
+Route::resource('notifications', NotificationsController::class);
 
 //ユーザー画面
+  Route::get('/', 'UserController@index')->name('index');
   //ユーザートップから商品一覧へ
-  Route::get('/products/{id}', 'UserController@product_info')->name('product_info')->middleware('users');
+  Route::get('/products/{id}', 'UserController@productDetail')->name('products.show');
   //ユーザートップからお知らせ一覧画面へ
-  Route::get('/notifications', 'UserController@notification')->name('notification')->middleware('users');
+  Route::get('/notifications', 'UserController@notifications')->name('notifications.index');
   //お知らせ一覧画面から各お知らせ詳細へ
-  Route::get('/notifications/{id}', 'UserController@notification')->name('notification')->middleware('users');
-  //ログアウト
-  Route::get('/logout', 'UserController@logout')->name('logout');
+  Route::get('/notifications/{id}', 'UserController@notificationDetail')->name('notifications.show');
   //カテゴリ別から各カテゴリ画面へ
-  Route::get('/category/{id}', 'UserController@fashion')->name('fashion')->middleware('users');
+  Route::get('/category/{id}', 'UserController@productsByCategory')->name('category.products');
