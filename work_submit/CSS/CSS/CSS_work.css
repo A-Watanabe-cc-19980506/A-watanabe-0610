@@ -7,27 +7,6 @@ td {
     border-collapse: collapse;
     text-align: center;
 }
-
-.table_th {
-    border-top: solid 1px gray;
-    border-left: solid 1px gray;
-    border-right: solid 1px gray;
-}
-
-.table_td {
-    border-top: solid 1px gray;
-    border-left: solid 1px gray;
-    text-align: center;
-}
-
-.table_td_bottom {
-    border-top: solid 1px gray;
-}
-
-.table_td_right {
-    border-top: solid 1px gray;
-}
-
 /*imgの装飾*/
 .kadomaru {
     border-radius: 10%;
@@ -149,16 +128,16 @@ li {
 }
 
 /*背景のグレー化*/
-#main_table {
+.table_back {
     width: 100%;
     background-color: lightgray;
 }
+
 
 .ul_back {
     width: 100%;
     background-color: lightgray;
 }
-
 /*文字の色変更と中央化*/
 .text_red {
     color: red;
