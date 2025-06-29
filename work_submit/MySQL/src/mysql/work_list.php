@@ -1,3 +1,37 @@
+<?php
+    //ダミー連想配列
+    $user = [
+        0 => [
+            'no' => 1,
+            'age' => 1,
+            'gender' => '女性',
+            'question' => 'サンプル１'
+        ],
+        1 => [
+            'no' => 2,
+            'age' => 3,
+            'gender' => '男性',
+            'question' => 'サンプル２'
+        ],
+        2 => [
+            'no' => 3,
+            'age' => 6,
+            'gender' => '女性',
+            'question' => 'サンプル３'
+        ]
+    ];
+    
+    //年齢リスト(age_list)
+    $age_list = [
+        1 => '20歳未満',
+        2 => '20~29歳',
+        3 => '30~39歳',
+        4 => '40~49歳',
+        5 => '50~59歳',
+        6 => '60~69歳',
+        7 => '70歳以上'
+    ];
+?>
 <html>
     <head>
         <title>お問い合わせ一覧画面</title>
@@ -5,41 +39,8 @@
         <link rel="stylesheet" href="../MySQL/work_list.css">
     </head>
     <body>
-        <!-- ダミー -->
-        <?php
-            //連想配列
-            $user = [
-                0 => [
-                    'no' => 1,
-                    'age' => 1,
-                    'gender' => '女性',
-                    'question' => 'サンプル１'
-                ],
-                1 => [
-                    'no' => 2,
-                    'age' => 3,
-                    'gender' => '男性',
-                    'question' => 'サンプル２'
-                ],
-                2 => [
-                    'no' => 3,
-                    'age' => 6,
-                    'gender' => '女性',
-                    'question' => 'サンプル３'
-                ]
-            ];
-
-            //ループ処理(foreach)
-            foreach ($user as $list => $value){
-                echo "No.". $value['no']. '</br>';
-                echo "年齢". $value['age']. "性別". $value['gender']. "質問". $value['question'];
-                echo '</br>';
-            }
-        ?>
-
-        <!-- ダミーループ処理をHTMLタグ内に入れる -->
+        <!-- ダミーループ処理 -->
         <?php foreach ($user as $list => $value): ?>
-            <!-- <p>No.1</p> -->
             <p> No. <?= $value['no']; ?> </p>
             <div class="list_box">
                 <!-- 年齢 -->
@@ -48,8 +49,7 @@
                         <strong class="item_text">年齢</strong>
                     </div>
                     <div class="form_content form_text">
-                        <!-- <p> 20歳未満 </p> -->
-                        <?= $value['age']; ?>
+                        <?= $age_list[$value['age']]; ?>
                     </div>
                 </div>
                 <!-- 性別 -->
@@ -58,7 +58,6 @@
                         <strong class="item_text">性別</strong>
                     </div>
                     <div class="form_content form_text">
-                        <!-- <p>女性</p> -->
                         <?= $value['gender']; ?>
                     </div>
                 </div>
@@ -68,7 +67,6 @@
                         <strong class="item_text">質問</strong>
                     </div>
                     <div class="form_content" style="width:100%;">
-                        <!-- <p class="long_text">サンプル</p> -->
                         <p class="long_text">
                             <?= $value['question']; ?>
                         </p>
