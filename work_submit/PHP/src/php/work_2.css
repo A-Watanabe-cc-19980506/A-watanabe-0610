@@ -11,9 +11,13 @@
 /* 問い合わせ */
 
 .from_box {
-    display: flex;
     min-height: 80px;
     height: auto;
+}
+
+.frame_div {
+    display: flex;
+    height: 80px;
 }
 
 .from_item {
@@ -58,10 +62,9 @@
 
 /* 確認画面 */
 
-.sub_title{
-    height: 1px;
+.sub_title {
     padding-top: 40px;
-    margin-top: -20px;
+    margin-top: 0;
     padding-bottom: 35px;
     text-align: center;
     font-family: Serif;

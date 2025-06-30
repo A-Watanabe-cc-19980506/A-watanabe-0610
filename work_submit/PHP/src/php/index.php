@@ -219,7 +219,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 
     <h2 id="toiawase_link" class="sub_title">お問い合わせ</h2>
     <div class="inquiry">
-      <form id="main_form" method="post" action="work_2.php">
+      <form id="main_form" method="post" action="confirm.php">
         <div class="form_content">
 
           <!-- 名前 -->
