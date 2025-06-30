@@ -54,7 +54,7 @@ if ($gender === '') {
 if ($content === '') {
   $errors['content'] = 'この項目は必須です。';
 } elseif (mb_strlen($content) > 100) {
-  $errors['content'] = '100文字以内で入力してください。';
+  $errors['content'] = '1000文字以内で入力してください。';
 }
 
 // エラーがあれば入力画面にリダイレクト
