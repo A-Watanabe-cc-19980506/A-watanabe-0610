@@ -618,3 +618,27 @@ footer {
     margin: 0;
 }
 
+/*追加*/
+.form_border {
+    border-bottom: 1px solid silver;
+}
+
+.release_area {
+    width: 100%; 
+    height: 50px; 
+    text-align: center;
+}
+
+.release_box {
+    width: 500px; 
+    margin: 20px auto;
+}
+
+.checkbox_scale {
+transform:scale(1);
+}
+
+.release_a {
+    font-family: serif;
+    display: inline;
+}

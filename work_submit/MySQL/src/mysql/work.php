@@ -1,8 +1,8 @@
 <?php
 session_start();
 
-$errors = array();
-$old = array();
+$errors = [];
+$old = [];
 
 if (isset($_SESSION['errors'])) {
     $errors = $_SESSION['errors'];
@@ -244,7 +244,7 @@ unset($_SESSION['old']);
                         <div class="form_content">
                             <select class="form_select" name="age" required>
                                 <?php 
-                            $ageSelect = array(
+                            $age_select = [
                             "1" => "20歳未満",
                             "2" => "20~29歳",
                             "3" => "30~39歳",
@@ -252,9 +252,9 @@ unset($_SESSION['old']);
                             "5" => "50~59歳",
                             "6" => "60~69歳",
                             "7" => "70歳以上"
-                            );   
+                            ];   
                             $selected_age = $_SESSION['old']['age'] ?? '';
-            foreach ($ageSelect as $value => $label) {
+            foreach ($age_select as $value => $label) {
                 $selected = ($value === $selected_age) ? 'selected' : '';
                 echo "<option value=\"$value\" $selected>$label</option>";
             }
@@ -309,7 +309,7 @@ unset($_SESSION['old']);
                         </div>
                     </div>
                     <!--ご要望-->
-                   <div class="form_row" style="border-bottom: 1px solid silver;">
+                   <div class="form_row form_border">
                         <div class="form_item">
                             <strong class="form_item_text">ご要望</strong>
                         </div>
@@ -323,11 +323,11 @@ unset($_SESSION['old']);
                         </div>
                     </div>
                             <!--公開/非公開-->
-                            <div style="width: 100%; height: 50px; text-align: center;">
+                            <div class="release_area">
                         <input type="hidden" name="display_flg" value="0">
-                        <div style="width: 500px; margin: 20px auto;">
-                            <input style="transform:scale(1);" type="checkbox" name="display_flg" value="1">
-                            <p style="font-family: serif;display:inline;">問い合わせ内容を公開する</p>
+                        <div class="release_box">
+                            <input class="checkbox_scale" type="checkbox" name="display_flg" value="1">
+                            <div class="release_a">問い合わせ内容を公開する</div>
                         </div>
                     </div>
                     <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>

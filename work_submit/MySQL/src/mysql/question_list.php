@@ -4,7 +4,7 @@ require_once('pdo.php');
 $sql = "SELECT * FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
 $stmt = $pdo->query($sql);
 
-$ageSelect = [
+$age_select = [
              "1" => '20歳未満',
              "2" => '20~29歳',
              "3" => '30~39歳',
@@ -35,17 +35,17 @@ $gender_array = [
         <?= htmlspecialchars($row["id"]) ?>
     </p>
     <!--年齢-->
-    <div style="display: flex; width: 100%;">
-        <div class="form_row style=" border-bottom: solid silver 1px; width: 10%;">
+        <div class="form_style">
+        <div class="form_row form_border">
             <div class="form_item">
                 <strong class="form_item_text">年齢</strong>
             </div>
             <div class="form_content samll_form_content">
-                <?= $ageSelect[$row["age"]] ?>
+                <?= $age_select[$row["age"]] ?>
             </div>
         </div>
         <!--性別-->
-        <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
+        <div class="form_row form_border">
             <div class="form_item">
                 <strong class="form_item_text">性別</strong>
             </div>
@@ -54,17 +54,17 @@ $gender_array = [
             </div>
         </div>
         <!--質問-->
-        <div class="form_row" style="border-bottom: solid silver 1px; width: 80%;">
-            <div class="form_item" style="width:2.4%;">
+        <div class="form_row question_border">
+            <div class="form_item question_item">
                 <strong class="form_item_text">質問</strong>
             </div>
-            <div class="form_content" style="width:100%;">
+            <div class="form_content question_content">
                 <?= nl2br(htmlspecialchars($row["question"])) ?>
             </div>
         </div>
     </div>
     <?php endforeach; ?>
-    <div style="width: 150px; margin: 50px auto;">
+    <div class="link_item">
         <a href="work.php" class="back_link">メインページに戻る</a>
     </div>
 </body>

@@ -30,3 +30,32 @@
     border-top: 1px solid silver;
     border-left: 1px solid silver;
 }
+
+.form_style {
+    display: flex;
+    width: 100%;
+}
+
+.form_border {
+border-bottom: solid silver 1px; 
+width: 10%;
+}
+
+.question_border {
+    border-bottom: solid silver 1px; 
+    width: 80%;
+}
+
+.question_item {
+    width:2.4%;
+}
+
+.question_content {
+    width:100%;
+}
+
+.link_item {
+    width: 150px; 
+    margin: 50px auto;
+}
+

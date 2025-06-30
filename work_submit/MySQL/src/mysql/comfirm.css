@@ -61,3 +61,21 @@ word-break: break-all;
     color: red;
     margin: 0;
 }
+
+.form_boeder {
+    border-bottom: 1px solid silver;
+}
+
+.check_on {
+    font-family: Serif; 
+    color: red;
+    margin: 0 auto; 
+    text-align: center;
+}
+
+.check_off {
+    font-family: Serif;
+    color: black; 
+    margin: 0 auto;
+    text-align: center;
+}
