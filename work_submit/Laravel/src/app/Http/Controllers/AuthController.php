@@ -12,7 +12,19 @@ use App\Models\Favorite;
 
 class AuthController extends Controller
 {
-    //
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+            $this->middleware('guest')
+                 ->only(['register', 'confirm', 'complete', 'login', 'login.auth']);
+            $this->middleware('auth')
+                 ->only([ 'logout']);
+    }
+
     public function register(){
         return view('register');
       }

@@ -29,11 +29,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', 'AdminController@index')->name('index')->middleware('auth, is_admin');
 
+Route::prefix('admin')->group(function () {
+  Route::resources([
+    'products' => ProductController::class,
+    'notifications' => NotificationController::class,
+  ]);
+});
 
-Route::Resources([
-  'product' => AdminProductController::class,
-  'notification' => AdminNotificationController::class,
-]);
+
 
 
 //ユーザー画面
