@@ -679,35 +679,33 @@ footer {
 
 /* エラーの時 */
 .input_wrapper {
-  position: relative;
+    position: relative;
 }
 
 .form_input {
-  width: 100%;
-  padding: 10px;
-  box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
-.form_select{
-  width: 100%;
-  box-sizing: border-box;
+.form_select {
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .form_textarea {
-  width: 100%;
-  padding: 10px;
-  box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
 .error_inside {
-  position: absolute;
-  top: 50%;
-  left: 10px;
-  color: red;
-  font-size: 13px;
-  transform: translateY(-50%);
-  background-color: white;
-  pointer-events: none;
-  padding: 0 5px;
+    top: 50%;
+    left: 10px;
+    color: red;
+    font-size: 13px;
+    transform: translateY(-50%);
+    background-color: white;
+    pointer-events: none;
+    padding: 0 5px;
 }
-

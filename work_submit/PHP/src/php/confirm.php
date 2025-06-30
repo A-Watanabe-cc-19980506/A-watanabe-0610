@@ -15,26 +15,42 @@ $content = trim($_POST['content'] ?? '');
 $errors = [];
 
 // バリデーション
+// 名前
 if ($name === '') {
   $errors['name'] = 'この項目は必須です。';
 } elseif (mb_strlen($name) > 30) {
   $errors['name'] = '30文字以内で入力してください。';
 }
 
-$age_labels = ['1' => '20歳未満', '2' => '20〜29歳', '3' => '30〜39歳', '4' => '40〜49歳', '5' => '50〜59歳', '6' => '60〜69歳', '7' => '70〜79歳'];
+// 年齢
+$age_labels = [
+  '1' => '20歳未満',
+  '2' => '20〜29歳',
+  '3' => '30〜39歳',
+  '4' => '40〜49歳',
+  '5' => '50〜59歳',
+  '6' => '60〜69歳',
+  '7' => '70〜79歳',
+];
 if ($age === '') {
   $errors['age'] = 'この項目は必須です。';
 } elseif (!isset($age_labels[$age])) {
   $errors['age'] = '値が不正です。';
 }
 
-$gender_labels = ['1' => '男性', '2' => '女性'];
+// 性別
+$gender_labels = [
+  '1' => '男性',
+  '2' => '女性',
+];
 if ($gender === '') {
   $errors['gender'] = 'この項目は必須です。';
 } elseif (!isset($gender_labels[$gender])) {
   $errors['gender'] = '値が不正です。';
 }
 
+
+// 問い合わせ
 if ($content === '') {
   $errors['content'] = 'この項目は必須です。';
 } elseif (mb_strlen($content) > 100) {

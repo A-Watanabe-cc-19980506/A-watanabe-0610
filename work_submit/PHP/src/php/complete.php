@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['form_data'])) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   header('Location: index.php');
   exit;
 }
