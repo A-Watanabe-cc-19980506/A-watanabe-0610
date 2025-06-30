@@ -277,12 +277,12 @@ unset($_SESSION['errors'], $_SESSION['old']);
             </div>
             <div class="frame_2 input_wrapper">
               <div>
-                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?= ($old['gender'] ?? '') === '1' ? 'checked' : '' ?>>
-                <label for="radio1" name="gender" value="1" required>男性</label>
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?= ($old['gender'] ?? '') === '1' ? 'checked' : '' ?> required>
+                <label for="radio1">男性</label>
               </div>
               <div>
                 <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?= ($old['gender'] ?? '') === '2' ? 'checked' : '' ?>>
-                <label for="radio2" name="gender" value="2">女性</label>
+                <label for="radio2">女性</label>
               </div>
               <?php if (isset($errors['gender'])): ?>
                 <p class="error_inside"><?= htmlspecialchars($errors['gender'], ENT_QUOTES) ?></p>
