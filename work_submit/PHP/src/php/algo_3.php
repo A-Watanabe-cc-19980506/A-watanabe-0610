@@ -75,3 +75,137 @@ $info = [
 
 
 -->
+
+<?php
+$person  = [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ],
+  ];
+$failCount = 0;
+
+echo "{$person['name']}さんの試験結果は以下になります。<br>\n";
+
+foreach ($person['point'] as $subject => $score) {
+
+   if ($score >= 80) {
+        $grade = '優';
+   }elseif ($score >= 60) {  
+        $grade = '良';
+    } elseif ($score >= 30) {
+        $grade = '可';
+    } else {
+        $grade = '不可';
+        $failCount++;
+    }
+
+    
+    echo "{$subject}は{$score}点で、成績は{$grade}です。<br>\n";
+
+    $total += $score;
+}
+
+echo "合計点数が{$total}点なので、";
+
+if ($total < 200) {
+    echo "落第です。";
+} else {
+    echo "合格です。";
+}
+
+
+echo "<br>";
+
+echo "<br>";
+?>
+
+
+<?php
+$person  = [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ],
+  ];
+$failCount = 0;
+
+echo "{$person['name']}さんの試験結果は以下になります。<br>\n";
+
+foreach ($person['point'] as $subject => $score) {
+
+   if ($score >= 80) {
+        $grade = '優';
+   }elseif ($score >= 60) {  
+        $grade = '良';
+    } elseif ($score >= 30) {
+        $grade = '可';
+    } else {
+        $grade = '不可';
+        $failCount++;
+    }
+
+    
+    echo "{$subject}は{$score}点で、成績は{$grade}です。<br>\n";
+
+    $total += $score;
+    $grades[] = $grade;
+}
+
+$countValues = array_count_values($grades);
+$failCount = $countValues['不可'] ?? 0;
+
+
+if ($failCount >= 2) {
+    echo "不可が{$failCount}つあるので、落第です。";
+}
+
+
+echo "<br>";
+
+echo "<br>";
+?>
+
+<?php
+$person  = [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ],
+  ];
+$failCount = 0;
+
+echo "{$person['name']}さんの試験結果は以下になります。<br>\n";
+
+foreach ($person['point'] as $subject => $score) {
+
+   if ($score >= 80) {
+        $grade = '優';
+   }elseif ($score >= 60) {  
+        $grade = '良';
+    } elseif ($score >= 30) {
+        $grade = '可';
+    } else {
+        $grade = '不可';
+        $failCount++;
+    }
+
+    
+    echo "{$subject}は{$score}点で、成績は{$grade}です。<br>\n";
+  
+  }
+echo "<br>";
+
+?>
