@@ -53,7 +53,7 @@ if ($gender === '') {
 // 問い合わせ
 if ($content === '') {
   $errors['content'] = 'この項目は必須です。';
-} elseif (mb_strlen($content) > 100) {
+} elseif (mb_strlen($content) > 1000) {
   $errors['content'] = '1000文字以内で入力してください。';
 }
 
