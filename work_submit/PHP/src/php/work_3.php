@@ -1,15 +1,12 @@
 <?php
-// セッションの開始
 session_start();
 
-
-//GETアクセス回避
-if ($_SERVER['REQUEST_METHOD']!=='POST' || empty($_SESSION['form_data'])) {
-    header('Location: work.php');
-    exit;
+if (!isset($_SESSION['form_data'])) {
+  header('Location: work.php');
+  exit;
 }
-$data = $_SESSION['form_data'];
 
+// セッションから削除
 unset($_SESSION['form_data']);
 ?>
 

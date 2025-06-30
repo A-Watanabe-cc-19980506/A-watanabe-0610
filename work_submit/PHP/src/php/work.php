@@ -1,4 +1,20 @@
+<?php
+session_start();
+
+// 入力値・エラーの復元
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+
+$name = $old['name'] ?? '';
+$age = $old['age'] ?? '';
+$gender = $old['gender'] ?? '';
+$content = $old['content'] ?? '';
+
+// セッションのクリア
+unset($_SESSION['errors'], $_SESSION['old']);
+?>
 <html>
+
 
 <head>
   <title>株式会社LWF</title>
@@ -209,72 +225,85 @@
           <!-- 名前 -->
           <div class="frame_div">
             <div class="frame_1">
-              <strong class="frame_1_text">お名前
-              </strong>
+              <strong class="frame_1_text">お名前</strong>
             </div>
-            <div class="frame_2">
-              <input class="form_input" type="text" name="name" required maxlength="30">
-              <p class="form_text">例)山田 太郎</p>
+            <div class="frame_2 input_wrapper">
+              <input class="form_input" type="text" name="name" required maxlength="30"
+                value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>">
+
               <?php if (isset($errors['name'])): ?>
-                <p class="error"><?= htmlspecialchars($errors['name'], ENT_QUOTES) ?></p>
+                <p class="error_inside"><?= htmlspecialchars($errors['name'], ENT_QUOTES) ?></p>
+              <?php else: ?>
+                <p class="form_text">例)山田 太郎</p>
               <?php endif; ?>
             </div>
           </div>
-        </div>
 
-        <!-- 年齢 -->
-        <div class="frame_div">
-          <div class="frame_1">
-            <strong class="frame_1_text">ご年齢
-            </strong>
-          </div>
-          <div class="frame_2">
-            <select class="form_select" type="select" name="age" required>
-              <option value="1">20歳未満</option>
-              <option value="2">20~29歳</option>
-              <option value="3">30~39歳</option>
-              <option value="4">40~49歳</option>
-              <option value="5">50~59歳</option>
-              <option value="6">60~69歳</option>
-              <option value="7">70~79歳</option>
-            </select>
-            <?php if (isset($errors['age'])): ?>
-              <p class="error"><?= htmlspecialchars($errors['age'], ENT_QUOTES) ?></p>
-            <?php endif; ?>
-          </div>
-        </div>
-        <!-- 性別 -->
-        <div class="frame_div">
-          <div class="frame_1">
-            <strong class="frame_1_text">性別
-            </strong>
-          </div>
-          <div class="frame_2">
-            <div>
-              <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>
-              <label for="radio1">男性</label>
+
+          <!-- ご年齢 -->
+          <div class="frame_div">
+            <div class="frame_1">
+              <strong class="frame_1_text">ご年齢</strong>
             </div>
-            <div>
-              <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
-              <label for="radio2">女性</label>
+            <div class="frame_2 input_wrapper">
+              <select class="form_select" name="age" required>
+                <?php
+                $age_options = [
+                  '1' => '20歳未満',
+                  '2' => '20~29歳',
+                  '3' => '30~39歳',
+                  '4' => '40~49歳',
+                  '5' => '50~59歳',
+                  '6' => '60~69歳',
+                  '7' => '70~79歳'
+                ];
+                foreach ($age_options as $value => $label):
+                  ?>
+                  <option value="<?= $value ?>" <?= ($old['age'] ?? '') === $value ? 'selected' : '' ?>>
+                    <?= $label ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
+              <?php if (isset($errors['age'])): ?>
+                <p class="error_inside"><?= htmlspecialchars($errors['age'], ENT_QUOTES) ?></p>
+              <?php endif; ?>
             </div>
-            <?php if (isset($errors['gender'])): ?>
-              <p class="error"><?= htmlspecialchars($errors['gender'], ENT_QUOTES) ?></p>
-            <?php endif; ?>
           </div>
-        </div>
-        <!-- お問い合わせ -->
-        <div class="frame_div frame_div1">
-          <div class="frame_1">
-            <strong class="frame_1_text">お問い合わせ内容
-            </strong>
+
+          <!-- 性別 -->
+          <div class="frame_div">
+            <div class="frame_1">
+              <strong class="frame_1_text">性別</strong>
+            </div>
+            <div class="frame_2 input_wrapper">
+              <div>
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?= ($old['gender'] ?? '') === '1' ? 'checked' : '' ?>>
+                <label for="radio1">男性</label>
+              </div>
+              <div>
+                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?= ($old['gender'] ?? '') === '2' ? 'checked' : '' ?>>
+                <label for="radio2">女性</label>
+              </div>
+              <?php if (isset($errors['gender'])): ?>
+                <p class="error_inside"><?= htmlspecialchars($errors['gender'], ENT_QUOTES) ?></p>
+              <?php endif; ?>
+            </div>
           </div>
-          <div class="frame_2">
-            <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
-            <?php if (isset($errors['content'])): ?>
-              <p class="error"><?= htmlspecialchars($errors['content'], ENT_QUOTES) ?></p>
-            <?php endif; ?>
+
+          <!-- お問い合わせ -->
+          <div class="frame_div frame_div1">
+            <div class="frame_1">
+              <strong class="frame_1_text">お問い合わせ内容</strong>
+            </div>
+            <div class="frame_2 input_wrapper">
+              <textarea class="form_textarea" name="content" required
+                maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES) ?></textarea>
+              <?php if (isset($errors['content'])): ?>
+                <p class="error_inside"><?= htmlspecialchars($errors['content'], ENT_QUOTES) ?></p>
+              <?php endif; ?>
+            </div>
           </div>
+
         </div>
         <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">
