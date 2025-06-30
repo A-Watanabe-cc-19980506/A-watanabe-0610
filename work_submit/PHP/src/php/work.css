@@ -632,11 +632,10 @@ input:not([type="image" i]) {
 /* お問い合わせ */
 .form_textarea {
     width: 100%;
-    height: 100%;
+    height: 80%;
     resize: none;
     border: solid 1px silver;
 }
-
 .send_text {
     margin-top: 50px;
     text-align: center;
@@ -680,23 +679,6 @@ footer {
 /* エラーの時 */
 .input_wrapper {
     position: relative;
-}
-
-.form_input {
-    width: 100%;
-    padding: 10px;
-    box-sizing: border-box;
-}
-
-.form_select {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.form_textarea {
-    width: 100%;
-    padding: 10px;
-    box-sizing: border-box;
 }
 
 .error_inside {
