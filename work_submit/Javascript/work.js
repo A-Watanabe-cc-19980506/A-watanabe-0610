@@ -1,5 +1,4 @@
 /*果物紹介*/
-
 document.getElementById("orange_button").onclick = function() {
 	// hideコンテンツの取得
 	const hidden_orange_introduction = document.getElementById('hidden_orange_introduction');
@@ -35,19 +34,13 @@ document.getElementById("strawberry_button").onclick = function() {
 
 /*フェードイン*/
 
-/*トップタイトル
+/*トップタイトル*/
 window.addEventListener("load", function() {
 	const title = document.getElementsByClassName("fadein_title");
 
 	title[0].classList.add('fade_in');
 
 },false);
-*/
-
-$(document).ready( function(){
-    $('.fadein_title').toggleClass('fade_in');
-    $(this).toggleClass('active');
-});
 
 
 /*健康*/
@@ -113,6 +106,9 @@ document.addEventListener("scroll", function () {
 },false);
 
 
+/*ハンバーガー*/
+
+// 表示/非表示(画面幅)
 function switchByWidth(){
 	const header = document.getElementById('header');
 	const hamburger = document.getElementById('hamburger');
@@ -132,12 +128,12 @@ function switchByWidth(){
 window.onload = switchByWidth;
 window.onresize = switchByWidth;
 
-$(function() {
-  $('#hamburger').click(function() {
-    // メニューの開閉状態切り替え
-    $('#information_div_ham').toggleClass('open');
-    $(this).toggleClass('active');
-	$('.open_bg_ham').toggleClass('open');
-    $(this).toggleClass('active');
-  });
-});
+//クリックにて開閉
+document.getElementById("hamburger").onclick = function() {
+	const information_div_ham = document.getElementById("information_div_ham");
+	const open_bg_ham = document.getElementById("open_bg_ham");
+
+	//toggleでクリック毎に切替
+	information_div_ham.classList.toggle('open');
+	open_bg_ham.classList.toggle('open');
+};

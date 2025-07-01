@@ -94,7 +94,7 @@ html{
   background-color: #1d191794;
 }
 
-.open_bg_ham{
+#open_bg_ham{
   opacity: 1;
   position: fixed;
   top: 0;
@@ -107,7 +107,7 @@ html{
   justify-content: space-between;
 }
 
-.open_bg_ham.open{
+#open_bg_ham.open{
   transform: translateX(0);
 }
 
@@ -133,7 +133,7 @@ html{
 }
 
 
-/*コンテンツのタイトル・画像*/
+/*コンテンツのタイトル&画像*/
 
 .Fruits_img{
   width: 100%;
