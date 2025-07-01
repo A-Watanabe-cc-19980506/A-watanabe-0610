@@ -18,7 +18,6 @@
 }
 
 .samll_form_content {
-    border-right: none;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -29,6 +28,8 @@
     width: 70%;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    word-break: break-all;
 }
 
 .form_style {
@@ -58,4 +59,3 @@ width: 10%;
     width: 150px; 
     margin: 50px auto;
 }
-

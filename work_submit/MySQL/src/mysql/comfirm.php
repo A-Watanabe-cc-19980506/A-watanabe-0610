@@ -62,7 +62,7 @@ $_SESSION['form'] = [
     'gender' => $gender,
     'question' => $question,
     'request' => $request,
-    'display_flg' => isset($_POST['display_flg']) ? 1 : 0
+    'display_flg' => (isset($_POST['display_flg']) && $_POST['display_flg'] === '1') ? 1 : 0
 ];
 ?>
 
@@ -71,7 +71,7 @@ $_SESSION['form'] = [
 <head>
     <meta charset="utf-8">
     <title>お問い合わせ-確認</title>
-    <link rel="stylesheet" href="comfirm.css">
+    <link rel="stylesheet" href="comfirm.css?v=<?= time() ?>">
 </head>
 
 <body>

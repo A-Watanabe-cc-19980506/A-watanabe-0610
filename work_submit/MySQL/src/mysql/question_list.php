@@ -3,7 +3,7 @@ require_once('pdo.php');
 
 $sql = "SELECT * FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
 $stmt = $pdo->query($sql);
-
+$list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $age_select = [
              "1" => '20歳未満',
              "2" => '20~29歳',
@@ -17,6 +17,7 @@ $gender_array = [
     "1" => '男性',
     "2" => '女性'
 ];
+$i = count($list);
 ?>
 
 <!DOCTYPE html>
@@ -24,16 +25,16 @@ $gender_array = [
 
 <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="question_list.css" />
+    <link rel="stylesheet" href="question_list.css?v=<?= time() ?>" />
     <title>お問い合わせ 一覧画面</title>
 </head>
 
 <body>
 
-    <?php foreach ($stmt as $row): ?>
-    <p>No.
-        <?= htmlspecialchars($row["id"]) ?>
-    </p>
+ <?php
+foreach ($list as $row): ?>
+    <div class="question_box">
+        <p>No. <?= $i ?></p>
     <!--年齢-->
         <div class="form_style">
         <div class="form_row form_border">
@@ -63,7 +64,10 @@ $gender_array = [
             </div>
         </div>
     </div>
-    <?php endforeach; ?>
+    <?php
+$i--; 
+endforeach;
+?>
     <div class="link_item">
         <a href="work.php" class="back_link">メインページに戻る</a>
     </div>
