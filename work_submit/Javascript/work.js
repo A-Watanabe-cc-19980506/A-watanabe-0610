@@ -35,14 +35,19 @@ document.getElementById("strawberry_button").onclick = function() {
 
 /*フェードイン*/
 
-/*トップタイトル*/
+/*トップタイトル
 window.addEventListener("load", function() {
 	const title = document.getElementsByClassName("fadein_title");
 
 	title[0].classList.add('fade_in');
 
 },false);
+*/
 
+$(document).ready( function(){
+    $('.fadein_title').toggleClass('fade_in');
+    $(this).toggleClass('active');
+});
 
 
 /*健康*/
@@ -128,9 +133,11 @@ window.onload = switchByWidth;
 window.onresize = switchByWidth;
 
 $(function() {
-  $('.hamburger').click(function() {
+  $('#hamburger').click(function() {
     // メニューの開閉状態切り替え
     $('#information_div_ham').toggleClass('open');
+    $(this).toggleClass('active');
+	$('.open_bg_ham').toggleClass('open');
     $(this).toggleClass('active');
   });
 });
