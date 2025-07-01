@@ -36,7 +36,7 @@
   list-style-type: none;
   justify-content: center;
   height: 100%;
-  margin: 0;
+  margin: 0 -20px 0 0px;
 }
 
 .link_whole_li{
@@ -85,7 +85,7 @@
 }
 
 #information_div_ham.open {
-  opacity: 1; /* 不透明にする */
+  opacity: 1;
   pointer-events: auto; /* クリック可能にする */
   background-color: #1d191794;
 }
@@ -93,11 +93,24 @@
 .open_bg_ham{
   position: fixed;
   top: 0;
+  transform: translateX(-105%);
+  animation: fadeInLeft 2s ease-in-out forwards;
   z-index: 10000000;
   width: 100%;
   height: 10%;
   background-color: rgb(255, 255, 255);
   justify-content: space-between;
+}
+
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .information_ham{
@@ -135,6 +148,12 @@
   margin: 0;
 }
 
+@media screen and (max-width: 1024px){
+  .Fruits_img {
+    background-size: 100%;
+  }
+}
+
 .Fruits_title_text_div{
   position: absolute;
   left: 50%;
@@ -144,7 +163,7 @@
 
 .Fruits_title_text{
   color: white;
-  font-size: 5vw;
+  font-size: 6vw;
   align-items: center;
   font-family: Serif;
   font-weight: bold;
@@ -266,7 +285,7 @@
     width: 100px;
     height: 100px;
     text-align: center;
-    background-color: #f97f53;    
+    background-color: #f97f53;
     border-radius: 50%;
   }
 
@@ -731,7 +750,6 @@ footer{
 
 /*フェードイン*/
 
-
 /*トップタイトル*/
 
 .fadein_title{
@@ -771,7 +789,7 @@ footer{
 
 /*サークル*/
 .fadein_beauty_circle{
-  transition: 1s;
+  transition: 3s;
   opacity: 0;
 }
 
@@ -794,7 +812,7 @@ footer{
 
 /*サークル*/
 .fadein_gift_circle{
-  transition: 0.5s;
+  transition: 5s;
   opacity: 0;
 }
 
@@ -811,4 +829,3 @@ footer{
 .fadein_gift_text.fade_in{
   opacity: 1;
 }
-
