@@ -21,3 +21,12 @@ Route::middleware('auth:sanctum')->group(function (Request $request) {
     Route::delete('/favorite/{product}', 'FavoriteController@destroy')->name('api.favorite.destroy');
     return $request->user();
 });
+
+Route::prefix('api') //prefixを削除
+         ->middleware('auth:sanctum')->group(function (Request $request) {
+            //お気に入り登録
+            Route::post('/favorite/{product}', 'FavoriteController@store')->name('api.favorite.store ');
+            //お気に入り削除
+            Route::delete('/favorite/{product}', 'FavoriteController@destroy')->name('api.favorite.destroy');
+            return $request->user();
+        });
