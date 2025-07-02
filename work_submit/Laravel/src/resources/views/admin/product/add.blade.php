@@ -12,7 +12,7 @@
         <br>
         <select class="text_input_w100" name="category_id" required>
           @foreach ($categories as $category)
-            <option value="{{ $category->id }}">
+            <option value="{{ $category->id }}" @if(old('category_id') == $category->id) selected @endif>
             {{ $category->category }}
             </option>
           @endforeach
@@ -23,14 +23,14 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required>
+        <input class="text_input_w100" type="text" name="name" value="{{ old('name') }}"required>
         @error('name')
           <div class="error-message">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" required>
+        <input class="text_input_w100" type="number" name="price" min="0" max="999999999" value="{{ old('price')}}" required>
         @error('price')
           <div class="error-message">{{ $message }}</div>
         @enderror
