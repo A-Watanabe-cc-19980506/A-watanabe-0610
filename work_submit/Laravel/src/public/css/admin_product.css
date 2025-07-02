@@ -221,3 +221,15 @@ tr{
 .delete_form{
     margin: 0;
 }
+.over_text{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 170px;
+}
+.over_name{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 320px
+}

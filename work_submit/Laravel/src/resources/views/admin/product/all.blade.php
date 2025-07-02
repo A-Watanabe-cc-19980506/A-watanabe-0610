@@ -20,7 +20,7 @@
             @foreach ($products as $product)
             <tr>
                 <td>{{ $product->id }}</td>
-                <td>{{ $product->name }}</td>
+                <td class="over_name">{{ $product->name }}</td>
                 <td>
                     @switch ($product->category_id)
                         @case(1)
@@ -39,8 +39,7 @@
                 <td>{{ $product->price }}</td>
                 <td><a href="{{route('admin.product.edit', $product->id) }}">詳細</a></td>
                 <td id="delete_td">
-                    <form class="delete_form" method="post" action="{{ route('admin.product.destroy', $product->id) }} id="delete_form">
-                        <input type="hidden" name="id" value="{{ $product->id }}">
+                    <form class="delete_form" method="post" action="{{ route('admin.product.destroy', $product->id) }}">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="delete_button" onclick="return confirm('本当に削除しますか？')">削除</button>
