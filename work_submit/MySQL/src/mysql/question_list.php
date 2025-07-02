@@ -22,55 +22,53 @@ $i = count($list);
 
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="question_list.css?v=<?= time() ?>" />
+    <link rel="stylesheet" href="question_list.css" />
     <title>お問い合わせ 一覧画面</title>
 </head>
-
 <body>
-
- <?php
-foreach ($list as $row): ?>
+    <?php 
+    foreach ($list as $row): ?>
     <div class="question_box">
-        <p>No. <?= $i ?></p>
-    <!--年齢-->
+        <p>No.
+            <?= $i ?>
+        </p>
+        <!--年齢-->
         <div class="form_style">
-        <div class="form_row form_border">
-            <div class="form_item">
-                <strong class="form_item_text">年齢</strong>
+            <div class="form_row form_border">
+                <div class="form_item">
+                    <strong class="form_item_text">年齢</strong>
+                </div>
+                <div class="form_content samll_form_content">
+                    <?= $age_select[$row["age"]] ?>
+                </div>
             </div>
-            <div class="form_content samll_form_content">
-                <?= $age_select[$row["age"]] ?>
+            <!--性別-->
+            <div class="form_row form_border">
+                <div class="form_item">
+                    <strong class="form_item_text">性別</strong>
+                </div>
+                <div class="form_content samll_form_content">
+                    <?= $gender_array[$row["gender"]] ?>
+                </div>
+            </div>
+            <!--質問-->
+            <div class="form_row question_border">
+                <div class="form_item question_item">
+                    <strong class="form_item_text">質問</strong>
+                </div>
+                <div class="form_content question_content">
+                    <?= nl2br(htmlspecialchars($row["question"])) ?>
+                </div>
             </div>
         </div>
-        <!--性別-->
-        <div class="form_row form_border">
-            <div class="form_item">
-                <strong class="form_item_text">性別</strong>
-            </div>
-            <div class="form_content samll_form_content">
-                <?= $gender_array[$row["gender"]] ?>
-            </div>
-        </div>
-        <!--質問-->
-        <div class="form_row question_border">
-            <div class="form_item question_item">
-                <strong class="form_item_text">質問</strong>
-            </div>
-            <div class="form_content question_content">
-                <?= nl2br(htmlspecialchars($row["question"])) ?>
-            </div>
-        </div>
-    </div>
     <?php
-$i--; 
-endforeach;
-?>
-    <div class="link_item">
-        <a href="work.php" class="back_link">メインページに戻る</a>
-    </div>
+   $i--; 
+  endforeach;
+ ?>
+        <div class="link_item">
+            <a href="work.php" class="back_link">メインページに戻る</a>
+        </div>
 </body>
-
 </html>

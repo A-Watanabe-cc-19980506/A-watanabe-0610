@@ -67,18 +67,15 @@ $_SESSION['form'] = [
 ?>
 
 <!DOCTYPE html>
-
 <head>
     <meta charset="utf-8">
     <title>お問い合わせ-確認</title>
-    <link rel="stylesheet" href="comfirm.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="comfirm.css">
 </head>
-
 <body>
     <div class="inquiry">
         <form id="main_form" action="complete.php" method="post">
             <div class="form_contents">
-
                 <!-- お名前 -->
                 <div class="form_row">
                     <div class="form_item">
@@ -90,7 +87,6 @@ $_SESSION['form'] = [
                         </p>
                     </div>
                 </div>
-
                 <!-- 年齢 -->
                 <div class="form_row">
                     <div class="form_item">
@@ -102,7 +98,6 @@ $_SESSION['form'] = [
                         </p>
                     </div>
                 </div>
-
                 <!-- 性別 -->
                 <div class="form_row">
                     <div class="form_item">
@@ -114,7 +109,6 @@ $_SESSION['form'] = [
                         </p>
                     </div>
                 </div>
-
                 <!-- お問い合わせ内容 -->
                 <div class="form_row">
                     <div class="form_item">
@@ -139,13 +133,13 @@ $_SESSION['form'] = [
                 </div>
                 <!--公開/非公開-->
                 <?php
-    if (!empty($_POST['display_flg'])) {
-        $release = '<p class="check_on">問い合わせを公開する</p>';
-    }else{
-        $release = '<p class="check_off">問い合わせを公開しない</p>';
-    };
-    echo $release;
-    ?>
+                   if (!empty($_POST['display_flg'])) {
+                       $release = '<p class="check_on">問い合わせを公開する</p>';
+                   }else{
+                       $release = '<p class="check_off">問い合わせを公開しない</p>';
+                  };
+                    echo $release;
+                ?>
                 <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
                 <div class="button_div">

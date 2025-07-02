@@ -6,7 +6,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   exit();
 }
 
-
 $form = $_SESSION['form'];
 unset($_SESSION['form']);
 unset($_SESSION['old']);
@@ -34,12 +33,10 @@ $stmt->execute($data);
     <link rel="stylesheet" href="complete.css">
 </head>
 <body>
-        <h1 class="sub_title" div class="finish_comtent">
-            お問い合わせいただき、誠にありがとうございました。
-        </h1>
-            <a href="work.php" class="back_link">トップへ戻る</a>
-        </div>
-    </div>
-
-</body>
+    <h1 class="sub_title" div class="finish_comtent">
+        お問い合わせいただき、誠にありがとうございました。
+    </h1>
+    <a href="work.php" class="back_link">トップへ戻る</a>
+   </div>
+ </body>
 </html>

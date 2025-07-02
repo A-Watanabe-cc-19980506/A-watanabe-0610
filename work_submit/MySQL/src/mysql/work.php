@@ -18,15 +18,13 @@ unset($_SESSION['old']);
 
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
-    <link rel="stylesheet" href="work.css">
+    <link rel="stylesheet" href="work.css?v=<?= time() ?>">
     <!-----ビューポート---------->
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
-
 <body>
     <!-----グローバルナビ---------->
     <nav id="global_nav">
@@ -218,7 +216,6 @@ unset($_SESSION['old']);
 
             <form id="main_form" method="post" action="comfirm.php">
                 <div class="form_contents">
-
                     <!-- 名前-->
                     <div class="form_row">
                         <div class="form_item">
@@ -227,15 +224,14 @@ unset($_SESSION['old']);
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" maxlength="30"
                              value="<?php if (isset($old['name']))  {echo htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8');
-                    } else { echo '';}
-                    ?>" required>
+                             } else { echo '';}
+                             ?>" required>
                     <?php if(!empty($errors['name'])): ?>
                         <p class="error name_error"><?=$errors['name']?></p>
                         <?php endif;?>
-                            <p class="form_text">
+                        <p class="form_text">
                         </div>
                     </div>
-
                     <!-- ご年齢 -->
                     <div class="form_row">
                         <div class="form_item">
@@ -254,18 +250,17 @@ unset($_SESSION['old']);
                             "7" => "70歳以上"
                             ];   
                             $selected_age = $_SESSION['old']['age'] ?? '';
-            foreach ($age_select as $value => $label) {
-                $selected = ($value === $selected_age) ? 'selected' : '';
-                echo "<option value=\"$value\" $selected>$label</option>";
-            }
-            ?>
+                            foreach ($age_select as $value => $label) {
+                               $selected = ($value === $selected_age) ? 'selected' : '';
+                               echo "<option value=\"$value\" $selected>$label</option>";
+                            }
+                            ?>
                             </select>
                             <?php if (!empty($errors['age'])): ?>
-            <p class="error"><?= $errors['age'] ?></p>
-        <?php endif; ?>
+                          <p class="error"><?= $errors['age'] ?></p>
+                       <?php endif; ?>
                         </div>
                     </div>
-
                     <!-- 性別 -->
                     <div class="form_row">
                         <div class="form_item">
@@ -275,18 +270,18 @@ unset($_SESSION['old']);
                             <div>
                                 <input class="form_radio" id="radio1" type="radio" name="gender" required value="1"
                                 <?php if (isset($old['gender']) && $old['gender'] === '1') {
-                        echo 'checked';
-                    }
-                    ?>>
+                                  echo 'checked';
+                                  }
+                                ?>>
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
                                 <input class="form_radio" id="radio2" type="radio" name="gender" required value="2"
                                 <?php
-                    if (isset($old['gender']) && $old['gender'] === '2') {
-                        echo 'checked';
-                    }
-                    ?>>
+                                    if (isset($old['gender']) && $old['gender'] === '2') {
+                                         echo 'checked';
+                                    }
+                                ?>>
                                 <label for="radio2">女性</label>
                             </div>
                             <?php if(!empty($errors['gender'])): ?>
@@ -294,7 +289,6 @@ unset($_SESSION['old']);
                         <?php endif;?>
                         </div>
                     </div>
-
                     <!-- お問い合わせ内容 -->
                     <div class="form_row">
                         <div class="form_item">
@@ -337,11 +331,9 @@ unset($_SESSION['old']);
                     </div>
             </form>
     </div>
-
     <footer>
         <p class="footer_text">2022 ©Carecon</p>
     </footer>
-
     <script src="work.js"></script>
-</body>
+ </body>
 </html>
