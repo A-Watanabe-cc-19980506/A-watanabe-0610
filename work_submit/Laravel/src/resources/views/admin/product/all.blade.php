@@ -22,24 +22,12 @@
                 <td>{{ $product->id }}</td>
                 <td class="over_name">{{ $product->name }}</td>
                 <td>
-                    @switch ($product->category_id)
-                        @case(1)
-                            ファッション
-                            @break
-                        @case(2)
-                            ホビー
-                            @break
-                        @case(3)
-                            書籍
-                            @break
-                        @default
-                            その他
-                    @endswitch
+                {{ $categoryNames[$product->category_id] ?? 'その他' }}
                 </td>
                 <td>{{ $product->price }}</td>
-                <td><a href="{{route('admin.product.edit', $product->id) }}">詳細</a></td>
+                <td><a href="{{route('admin.products.edit', $product->id) }}">詳細</a></td>
                 <td id="delete_td">
-                    <form class="delete_form" method="post" action="{{ route('admin.product.destroy', $product->id) }}">
+                    <form class="delete_form" method="post" action="{{ route('admin.products.destroy', $product->id) }}">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="delete_button" onclick="return confirm('本当に削除しますか？')">削除</button>

@@ -6,7 +6,7 @@
     </head>
     <body>
         <div id="container">
-            <form class="edit_form" action="{{ route('admin.news.update', $notification->id) }}" method="POST" enctype="multipart/form-data">
+            <form class="edit_form" action="{{ route('admin.notifications.update', $notification->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="form_section">

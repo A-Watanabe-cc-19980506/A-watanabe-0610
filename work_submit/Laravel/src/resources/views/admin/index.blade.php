@@ -6,16 +6,16 @@
   <body>
     <div id="container">
       <div class="btns">
-        <a class="btn_product" href="{{ route('admin.product.create') }}">商品登録</a>
+        <a class="btn_product" href="{{ route('admin.products.create') }}">商品登録</a>
       </div>  
       <div class="btns">
-        <a class="btn_product" href="{{ route('admin.product.index') }}">商品一覧</a>
+        <a class="btn_product" href="{{ route('admin.products.index') }}">商品一覧</a>
       </div>  
       <div class="btns">
-        <a class="btn_notification" href="{{ route('admin.news.create' )}}">お知らせ登録</a>
+        <a class="btn_notification" href="{{ route('admin.notifications.create' )}}">お知らせ登録</a>
       </div>
       <div class="btns">
-        <a class="btn_notification" href="{{ route('admin.news.index') }}">お知らせ一覧</a>
+        <a class="btn_notification" href="{{ route('admin.notifications.index') }}">お知らせ一覧</a>
       </div>  
       <div class="btns">
         <a class="btn_user_index" href="{{ route('shop') }}">ユーザー画面</a>

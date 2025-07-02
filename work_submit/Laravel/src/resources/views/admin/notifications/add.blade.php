@@ -6,7 +6,7 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{route('admin.news.store')}}" enctype="multipart/form-data">
+      <form method="post" action="{{route('admin.notifications.store')}}" enctype="multipart/form-data">
         @csrf
         <label class="input_label" for="title">タイトル</label>
         <br>

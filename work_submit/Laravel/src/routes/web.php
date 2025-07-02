@@ -5,7 +5,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,10 +23,10 @@ Route::prefix('admin')->name('admin.')->middleware('admin.check')->group(functio
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
   // ⚪︎商品管理のルート 
-  Route::resource('product', ProductController::class);
+  Route::resource('products', ProductController::class);
 
   // ⚪︎ニュース管理のルート
-  Route::resource('news', NewsController::class);
+  Route::resource('notifications', NotificationController::class);
 
 });
 

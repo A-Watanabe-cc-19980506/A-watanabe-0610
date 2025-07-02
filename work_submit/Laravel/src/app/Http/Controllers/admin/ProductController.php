@@ -21,7 +21,8 @@ class ProductController extends Controller
     }
     public function index(){
         $products = Product::get();
-        return view('admin.product.all', compact('products'));
+        $categoryNames = Category::CATEGORY_NAMES;
+        return view('admin.product.all', compact('products', 'categoryNames'));
     }
     /**
      * Store a newly created resource in storage.
@@ -38,10 +39,10 @@ class ProductController extends Controller
             }
 
             Product::create($validatedData);
-            return redirect()->route('admin.product.index')
+            return redirect()->route('admin.products.index')
             ->with('success_message', '商品を登録しました。');
         }catch (\Exception $e) {
-            return redirect()->route('admin.product.index');
+            return redirect()->route('admin.products.index');
         }
     }
 
@@ -65,9 +66,10 @@ class ProductController extends Controller
     public function edit($id){
         try {
             $product = Product::findOrFail($id);
-            return view('admin.product.edit', compact('product'));
+            $categoryNames = Category::CATEGORY_NAMES;
+            return view('admin.product.edit', compact('product', 'categoryNames'));
         } catch (\Exception $e) {
-            return redirect()->route('admin.product.index')
+            return redirect()->route('admin.products.index')
                 ->with('error_message', '商品が見つかりません。');
         }
     }
@@ -87,10 +89,10 @@ class ProductController extends Controller
                 $validatedData['image_path'] = $request->file('image_path')->store('products', 'public');
             }
             $product->update($validatedData);
-            return redirect()->route('admin.product.index')
+            return redirect()->route('admin.products.index')
                 ->with('success_message', '商品を更新しました。');
         }catch (\Exception $e) {
-            return redirect()->route('admin.product.index')
+            return redirect()->route('admin.products.index')
             -with('error_message', '商品更新に失敗しました。');
         }
     }
@@ -106,10 +108,10 @@ class ProductController extends Controller
             $product = Product::findOrFail($id);
             $product->delete();
 
-            return view('admin.product.index')
+            return view('admin.products.index')
                 ->with('success_message', '商品を削除しました。');
         } catch (\Exception $e) {
-            return redirect()->route('admin.product.index')
+            return redirect()->route('admin.products.index')
             ->with('error_message', '商品削除に失敗しました。');
         }
     }

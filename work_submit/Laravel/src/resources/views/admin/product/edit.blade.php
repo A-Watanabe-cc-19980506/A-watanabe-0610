@@ -6,7 +6,7 @@
     </head>
     <body>
         <div id="container">
-            <form class="edit_form" action="{{ route('admin.product.update', $product->id) }}" method="POST" enctype="multipart/form-data">
+            <form class="edit_form" action="{{ route('admin.products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="form_section">
@@ -26,19 +26,7 @@
                 <div class="form_section">
                     <label class="input_label">カテゴリ</label><br>
                     <div>
-                        @switch($product->category_id)
-                            @case(1)
-                                ファッション
-                                @break
-                            @case(2)
-                                ホビー
-                                @break
-                            @case(3)
-                                書籍
-                                @break
-                            @default
-                                その他
-                        @endswitch
+                    {{ $categoryNames[$product->category_id] ?? 'その他' }}
                     </div>
                     <input type="hidden" name="category_id" value="{{ $product->category_id }}">
                 </div>
@@ -56,7 +44,7 @@
                     </div>
                 </div>
             </form>
-            <form method=GET action="{{route('admin.product.index')}}">
+            <form method=GET action="{{route('admin.products.index')}}">
                 <button class="back_btn" type="button" onclick="history.back()">戻る</button>
             </form>
         </div>
