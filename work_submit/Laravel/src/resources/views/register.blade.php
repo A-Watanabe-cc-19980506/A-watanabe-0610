@@ -2,13 +2,13 @@
 <!-- 会員登録 register-->
 <html>
   <head>
-    <title>会員登録</title>
+  <title>会員登録</title>
   <link rel="stylesheet" href="{{ asset('css/register.css') }}">
   </head>
   <body>
     <div class="register_form">
       <p class="register_title">会員登録</p>
-      <form method="post" action="{{ route('register.confirm') }}">
+      <form method="post" action="{{ route('confirm') }}">
         @csrf
         <input type="hidden" name="register_form"value="register_value">
         <div class="separate_name">
@@ -63,7 +63,7 @@
         @enderror
         <label class="register_label">パスワード</label>
         <input class="register_input register_input_large" id="password" type="password" name="password" required>
-         @error('password')
+        @error('password')
           <div class="error">{{ $message }}</div>
         @enderror
         <input class="log_form_button" type="submit" value="送信">
