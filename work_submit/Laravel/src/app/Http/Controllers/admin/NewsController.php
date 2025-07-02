@@ -17,10 +17,6 @@ class NewsController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index(){
-        if (!Auth::check() || Auth::user()->role != '1') {
-            return redirect()->route('shop')
-                ->withErrors(['authorization' => 'この操作を実行する権限がありません。']);
-        }
         $notifications = Notification::all();
         return view('admin.news.newsAll', compact('notifications'));
     }
@@ -31,10 +27,6 @@ class NewsController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function create(){
-        if (!Auth::check() || Auth::user()->role != '1') {
-            return redirect()->route('shop')
-                ->withErrors(['authorization' => 'この操作を実行する権限がありません。']);
-        }
         $notifications = Notification::all();
         return view('admin.news.newsAdd', compact('notifications'));
     }
@@ -46,12 +38,15 @@ class NewsController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(StoreNewsRequest $request){
-        $validatedData = $request->validated();
-        Notification::create($validatedData);
-        // $categories = Category::all()->toArray();
-        // return view('admin.product.add', compact('categories'));
-        return redirect()->route('admin.news')
-        ->with('success_message', '商品を登録しました。');
+        try{
+            $validatedData = $request->validated();
+            Notification::create($validatedData);
+            return redirect()->route('admin.news.index')
+            ->with('success_message', 'お知らせを登録しました。');
+        }catch (\Exception $e) {
+            return redirect()->route('admin.news.index')
+            ->with('error_message', 'お知らせの登録に失敗しました');
+        }
     }
     /**
      * Show the form for editing the specified resource.
@@ -60,16 +55,12 @@ class NewsController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit($id){
-        if (!Auth::check() || Auth::user()->role != '1') {
-            return redirect()->route('shop')
-                ->withErrors(['authorization' => 'この操作を実行する権限がありません。']);
-        }
         try {
             $notification = Notification::findOrFail($id);
             return view('admin.news.newsEdit', compact('notification'));
         } catch (\Exception $e) {
-            return redirect()->route('admin.news')
-                ->with('error_message', 'お知らせが見つかりません。');
+            return redirect()->route('admin.news.index')
+            ->with('error_message', 'お知らせが見つかりません。');
         }
     }
 
@@ -86,13 +77,12 @@ class NewsController extends Controller
             $notification = Notification::findOrFail($id);
             $validatedData = $request->validated();
             $notification->update($validatedData);
-            return redirect()->route('admin.news')
-                ->with('success_message', 'お知らせを更新しました。');
+            return redirect()->route('admin.news.index')
+            ->with('success_message', 'お知らせを更新しました。');
         } catch (\Exception $e) {
-            return redirect()->route('admin.news')
-                ->with('error_message', 'お知らせが見つかりません。');
+            return redirect()->route('admin.news.index')
+            ->with('error_message', 'お知らせが見つかりません。');
         }
-        //
     }
 
     /**
@@ -106,11 +96,11 @@ class NewsController extends Controller
         try {
             $notification = Notification::findOrFail($id);
             $notification->delete();
-            return redirect()->route('admin.news')
-                ->with('success_message', 'お知らせを削除しました。');
+            return redirect()->route('admin.news.index')
+            ->with('success_message', 'お知らせを削除しました。');
         } catch (\Exception $e) {
-            return redirect()->route('admin.news')
-                ->with('error_message', 'お知らせが見つかりません。');
+            return redirect()->route('admin.news.index')
+            ->with('error_message', 'お知らせが見つかりません。');
         }
     }
 }

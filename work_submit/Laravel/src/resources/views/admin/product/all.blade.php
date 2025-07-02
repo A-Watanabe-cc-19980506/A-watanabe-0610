@@ -43,7 +43,7 @@
                         <input type="hidden" name="id" value="{{ $product->id }}">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="delete_button">削除</button>
+                        <button type="submit" class="delete_button" onclick="return confirm('本当に削除しますか？')">削除</button>
                     </form>
                 </td>
             </tr>

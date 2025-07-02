@@ -49,9 +49,9 @@ class StoreNewsRequest extends FormRequest
             'text.string' => '内容は文字列でなければなりません。',
             'text.max' => '内容は255文字以内で入力してください。',
             'start_at.required' => '開始日は必ず入力してください。',
-            'start_at.date' => '開始日は有効な日付形式で入力してください。',
+            'start_at.date' => '開始日は日付形式で入力してください。',
             'end_at.required' => '終了日は必ず入力してください。',
-            'end_at.date' => '終了日は有効な日付形式で入力してください。',
+            'end_at.date' => '終了日は日付形式で入力してください。',
             'end_at.after_or_equal' => '終了日は開始日以降の日付を指定してください。',
         ];
     }

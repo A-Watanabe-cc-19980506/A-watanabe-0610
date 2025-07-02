@@ -16,19 +16,10 @@ class ProductController extends Controller
 {
     public function create(){
 
-        if (!Auth::check() || Auth::user()->role != '1') {
-            return redirect()->route('shop')
-                ->withErrors(['authorization' => 'この操作を実行する権限がありません。']);
-        }
         $categories = Category::all();
         return view('admin.product.add', compact('categories'));
     }
     public function index(){
-        
-        if (!Auth::check() || Auth::user()->role != '1') {
-            return redirect()->route('shop')
-                ->withErrors(['authorization' => 'この操作を実行する権限がありません。']);
-        }
         $products = Product::get();
         return view('admin.product.all', compact('products'));
     }
@@ -38,20 +29,20 @@ class ProductController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreProductRequest $request)
-    {
-        $validatedData = $request->validated();
+    public function store(StoreProductRequest $request){
+        try{
+            $validatedData = $request->validated();
 
-        if ($request->hasFile('image_path')) {
-            $validatedData['image_path'] = $request->file('image_path')->store('products', 'public');
+            if ($request->hasFile('image_path')) {
+                $validatedData['image_path'] = $request->file('image_path')->store('products', 'public');
+            }
+
+            Product::create($validatedData);
+            return redirect()->route('admin.product.index')
+            ->with('success_message', '商品を登録しました。');
+        }catch (\Exception $e) {
+            return redirect()->route('admin.product.index');
         }
-
-        Product::create($validatedData);
-
-        // $categories = Category::all()->toArray();
-        // return view('admin.product.add', compact('categories'));
-        return redirect()->route('admin.product')
-        ->with('success_message', '商品を登録しました。');
     }
 
     /**
@@ -72,15 +63,11 @@ class ProductController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit($id){
-        if (!Auth::check() || Auth::user()->role != '1') {
-            return redirect()->route('shop')
-                ->withErrors(['authorization' => 'この操作を実行する権限がありません。']);
-        }
         try {
             $product = Product::findOrFail($id);
             return view('admin.product.edit', compact('product'));
         } catch (\Exception $e) {
-            return redirect()->route('admin.product')
+            return redirect()->route('admin.product.index')
                 ->with('error_message', '商品が見つかりません。');
         }
     }
@@ -92,16 +79,20 @@ class ProductController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateProductRequest $request, $id)
-    {
-        $validatedData = $request->validated();
-        $product = Product::findOrFail($id);
-        if ($request->hasFile('image_path')) {
-            $validatedData['image_path'] = $request->file('image_path')->store('products', 'public');
+    public function update(UpdateProductRequest $request, $id){
+        try{
+            $validatedData = $request->validated();
+            $product = Product::findOrFail($id);
+            if ($request->hasFile('image_path')) {
+                $validatedData['image_path'] = $request->file('image_path')->store('products', 'public');
+            }
+            $product->update($validatedData);
+            return redirect()->route('admin.product.index')
+                ->with('success_message', '商品を更新しました。');
+        }catch (\Exception $e) {
+            return redirect()->route('admin.product.index')
+            -with('error_message', '商品更新に失敗しました。');
         }
-        $product->update($validatedData);
-        return redirect()->route('admin.product')
-            ->with('success_message', '商品を更新しました。');
     }
 
     /**
@@ -115,11 +106,11 @@ class ProductController extends Controller
             $product = Product::findOrFail($id);
             $product->delete();
 
-            return view('admin.product')
+            return view('admin.product.index')
                 ->with('success_message', '商品を削除しました。');
         } catch (\Exception $e) {
-            return redirect()->route('admin.product')
-                ->with('error_message', '商品削除に失敗しました。');
+            return redirect()->route('admin.product.index')
+            ->with('error_message', '商品削除に失敗しました。');
         }
     }
 }

@@ -54,13 +54,13 @@ class StoreProductRequest extends FormRequest
     {
         return [
             'category_id.required' => 'カテゴリは必ず選択してください。',
-            'category_id.exists' => '選択されたカテゴリは存在しません。',
+            'category_id.exists' => '存在しないカテゴリです。',
             'name.required' => '商品名は必ず入力してください。',
             'name.string' => '商品名は文字列で入力してください。',
             'name.max' => '商品名は255文字以内で入力してください。',
             'price.required' => '価格は必ず入力してください。',
             'price.integer' => '価格は整数で入力してください。',
-            'price.digits_between' => '価格は1から9桁の整数で入力してください。',
+            'price.digits_between' => '価格は1から9桁の間で指定してください。',
             'image_path.required' => '商品画像は必ず選択してください。',
             'image_path.image' => '商品画像は画像ファイルでなければなりません。',
             'image_path.mimes' => '商品画像はjpeg, png, jpg, gif, svgのいずれかの形式を使用してください。',

@@ -56,7 +56,7 @@
                     </div>
                 </div>
             </form>
-            <form method=GET action="{{route('admin.product')}}">
+            <form method=GET action="{{route('admin.product.index')}}">
                 <button class="back_btn" type="button" onclick="history.back()">戻る</button>
             </form>
         </div>

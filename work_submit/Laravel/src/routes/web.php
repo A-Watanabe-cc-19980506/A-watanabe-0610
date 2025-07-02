@@ -19,27 +19,14 @@ use App\Http\Controllers\Admin\NewsController;
 */
 
 // 管理者用のルート
-Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
-
+Route::prefix('admin')->name('admin.')->middleware('admin.check')->group(function (){
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
   // ⚪︎商品管理のルート 
-  Route::get('/product', [ProductController::class, 'index'])->name('product');
-  Route::get('/product/create', [ProductController::class, 'create'])->name('product.create');
-  Route::post('/product/add/store', [ProductController::class, 'store'])->name('product.store');
-  Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
-  Route::get('/product/{product}/edit', [ProductController::class, 'edit'])->name('product.edit');
-  Route::put('/product/{product}/update', [ProductController::class, 'update'])->name('product.update');
-  Route::delete('/product/{product}', [ProductController::class, 'destroy'])->name('product.destroy');
+  Route::resource('product', ProductController::class);
 
   // ⚪︎ニュース管理のルート
-  Route::get('/news', [NewsController::class, 'index'])->name('news');
-  Route::get('/news/create', [NewsController::class, 'create'])->name('news.create');
-  Route::post('/news/store', [NewsController::class, 'store'])->name('news.store');
-  Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.show');
-  Route::get('/news/{news}/edit', [NewsController::class, 'edit'])->name('news.edit');
-  Route::put('/news/{news}/update', [NewsController::class, 'update'])->name('news.update');
-  Route::delete('/news/{news}', [NewsController::class, 'destroy'])->name('news.destroy');
+  Route::resource('news', NewsController::class);
 
 });
 
