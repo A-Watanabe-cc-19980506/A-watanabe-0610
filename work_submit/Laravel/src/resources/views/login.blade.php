@@ -8,6 +8,14 @@
       <p class="title">ログイン</p>
       <form method="post" action="{{ route('login_go') }}">
          @csrf
+
+        @if ($errors->any())
+        <div>
+          <!-- 最初の1つだけ表示 -->
+          <p class="error_mes">{{ $errors->first() }}</p>
+        </div>
+        @endif
+
         <input type="hidden" name="login_form" value="login_value">
           <label class="label" for="email">メールアドレス</label>
           <br>

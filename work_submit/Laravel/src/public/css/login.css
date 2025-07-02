@@ -44,3 +44,7 @@
   width: 50%;
   margin: auto;
 }
+
+.error_mes{
+  color: red;
+}

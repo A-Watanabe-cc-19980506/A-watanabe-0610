@@ -20,7 +20,7 @@
               <a href="">お知らせ</a>
             </li>
             <li class="top_li">
-              <form id="logout" action="{{ route('logout') }}" method="POST">
+              <form method="POST" id="logout" action="{{ route('logout') }}" >
                 @csrf
                   <button type="submit">
                   ログアウト

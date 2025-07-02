@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
+
 
 class LoginController extends Controller
 {
@@ -11,36 +13,38 @@ class LoginController extends Controller
   {
     return view('login');
   }
+
   public function login_go(Request $request)
   {
-    // バリデーション
-    $user_name = $request->validate([
+    $request->validate([
     'email' => 'required|email',
     'password' => 'required',
-    ]);
+]);
 
+    $email = $request->input('email');
+    $password = $request->input('password');
 
+    $user_name = [
+      'email' => $email,
+      'password' => $password,
+    ];
     // ログイン
     if (Auth::attempt($user_name)) {
       $request->session()->regenerate();
+
       $user = Auth::user();
-      if ($user->role === 1) {
+      if ($user->role == 1) {
         return redirect('/admin'); // 管理者なら管理画面へ
       } else {
         return redirect('/mypage'); // 一般ユーザーは通常画面へ
       }
     }
-
     return back()->withErrors([
     'email' => '入力された情報に誤りがあります。',
     'password' => '入力された情報に誤りがあります。',
-    ]);
+    ])->withInput();
   }
 
-  public function mypage()
-  {
-    return view('mypage'); 
-  }
   // ログアウト
   public function logout(Request $request)
   {
@@ -49,6 +53,6 @@ class LoginController extends Controller
     $request->session()->invalidate(); // セッション無効化
     $request->session()->regenerateToken(); // CSRFトークン再生成（セキュリティ対策）
 
-    return redirect('/top'); // トップページなどへリダイレクト
+   return redirect()->route('top'); // トップページなどへリダイレクト
   }
 }
