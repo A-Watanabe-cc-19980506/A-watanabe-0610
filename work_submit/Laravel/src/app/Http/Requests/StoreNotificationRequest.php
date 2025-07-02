@@ -8,7 +8,7 @@ use App\Models\Notification;
 use App\Models\User;
 
 
-class StoreNewsRequest extends FormRequest
+class StoreNotificationRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.

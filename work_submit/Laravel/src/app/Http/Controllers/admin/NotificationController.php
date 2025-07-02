@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Http\Requests\StoreNewsRequest;
+use App\Http\Requests\StoreNotificationRequest;
 use App\Http\Requests\UpdateNewsRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Notification;
@@ -37,7 +37,7 @@ class NotificationController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreNewsRequest $request){
+    public function store(StoreNotificationRequest $request){
         try{
             $validatedData = $request->validated();
             Notification::create($validatedData);
@@ -71,7 +71,7 @@ class NotificationController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateNewsRequest $request, $id)
+    public function update(UpdateNotificationRequest $request, $id)
     {
         try {
             $notification = Notification::findOrFail($id);
