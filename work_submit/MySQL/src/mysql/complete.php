@@ -2,8 +2,8 @@
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header('Location: work.php');
-  exit();
+    header('Location: work.php');
+    exit();
 }
 
 $form = $_SESSION['form'];
@@ -17,26 +17,29 @@ $sql = "INSERT INTO contact_info (name, age, gender, question, request, display_
         VALUES (:name, :age, :gender, :question, :request, :display_flg)";
 $stmt = $pdo->prepare($sql);
 $data = [
-   ':name' => $form['name'],
+    ':name' => $form['name'],
     ':age' => $form['age'],
     ':gender' => $form['gender'],
     ':question' => $form['question'],
     ':request' => $form['request'],
     ':display_flg' => $form['display_flg'],
-    ];
+];
 $stmt->execute($data);
 ?>
 
 <!DOCTYPE html>
+
 <head>
     <title>お問い合わせ完了</title>
     <link rel="stylesheet" href="complete.css">
 </head>
+
 <body>
     <h1 class="sub_title" div class="finish_comtent">
         お問い合わせいただき、誠にありがとうございました。
     </h1>
     <a href="work.php" class="back_link">トップへ戻る</a>
-   </div>
- </body>
+    </div>
+</body>
+
 </html>

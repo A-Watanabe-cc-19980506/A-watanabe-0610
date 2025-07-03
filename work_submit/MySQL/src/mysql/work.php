@@ -18,6 +18,7 @@ unset($_SESSION['old']);
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
@@ -25,6 +26,7 @@ unset($_SESSION['old']);
     <!-----ビューポート---------->
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
+
 <body>
     <!-----グローバルナビ---------->
     <nav id="global_nav">
@@ -223,13 +225,16 @@ unset($_SESSION['old']);
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" maxlength="30"
-                             value="<?php if (isset($old['name']))  {echo htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8');
-                             } else { echo '';}
-                             ?>" required>
-                    <?php if(!empty($errors['name'])): ?>
-                        <p class="error name_error"><?=$errors['name']?></p>
-                        <?php endif;?>
-                        <p class="form_text">
+                                value="<?php if (isset($old['name'])) {
+                                            echo htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8');
+                                        } else {
+                                            echo '';
+                                        }
+                                        ?>" required>
+                            <?php if (!empty($errors['name'])): ?>
+                                <p class="error name_error"><?= $errors['name'] ?></p>
+                            <?php endif; ?>
+                            <p class="form_text">
                         </div>
                     </div>
                     <!-- ご年齢 -->
@@ -239,26 +244,26 @@ unset($_SESSION['old']);
                         </div>
                         <div class="form_content">
                             <select class="form_select" name="age" required>
-                                <?php 
-                            $age_select = [
-                            "1" => "20歳未満",
-                            "2" => "20~29歳",
-                            "3" => "30~39歳",
-                            "4" => "40~49歳",
-                            "5" => "50~59歳",
-                            "6" => "60~69歳",
-                            "7" => "70歳以上"
-                            ];   
-                            $selected_age = $_SESSION['old']['age'] ?? '';
-                            foreach ($age_select as $value => $label) {
-                               $selected = ($value === $selected_age) ? 'selected' : '';
-                               echo "<option value=\"$value\" $selected>$label</option>";
-                            }
-                            ?>
+                                <?php
+                                $age_select = [
+                                    "1" => "20歳未満",
+                                    "2" => "20~29歳",
+                                    "3" => "30~39歳",
+                                    "4" => "40~49歳",
+                                    "5" => "50~59歳",
+                                    "6" => "60~69歳",
+                                    "7" => "70歳以上"
+                                ];
+                                $selected_age = $_SESSION['old']['age'] ?? '';
+                                foreach ($age_select as $value => $label) {
+                                    $selected = ($value === $selected_age) ? 'selected' : '';
+                                    echo "<option value=\"$value\" $selected>$label</option>";
+                                }
+                                ?>
                             </select>
                             <?php if (!empty($errors['age'])): ?>
-                          <p class="error"><?= $errors['age'] ?></p>
-                       <?php endif; ?>
+                                <p class="error"><?= $errors['age'] ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <!-- 性別 -->
@@ -269,24 +274,24 @@ unset($_SESSION['old']);
                         <div class="form_content">
                             <div>
                                 <input class="form_radio" id="radio1" type="radio" name="gender" required value="1"
-                                <?php if (isset($old['gender']) && $old['gender'] === '1') {
-                                  echo 'checked';
-                                  }
-                                ?>>
+                                    <?php if (isset($old['gender']) && $old['gender'] === '1') {
+                                        echo 'checked';
+                                    }
+                                    ?>>
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
                                 <input class="form_radio" id="radio2" type="radio" name="gender" required value="2"
-                                <?php
+                                    <?php
                                     if (isset($old['gender']) && $old['gender'] === '2') {
-                                         echo 'checked';
+                                        echo 'checked';
                                     }
-                                ?>>
+                                    ?>>
                                 <label for="radio2">女性</label>
                             </div>
-                            <?php if(!empty($errors['gender'])): ?>
-                        <p class="error"><?=$errors['gender']?></p>
-                        <?php endif;?>
+                            <?php if (!empty($errors['gender'])): ?>
+                                <p class="error"><?= $errors['gender'] ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <!-- お問い合わせ内容 -->
@@ -295,29 +300,29 @@ unset($_SESSION['old']);
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                 <textarea class="form_textarea" name="question" required
+                            <textarea class="form_textarea" name="question" required
                                 maxlength="1000"><?= htmlspecialchars($old['question'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
-                            <?php if(!empty($errors['question'])): ?>
-                        <p class="error"><?=$errors['question']?></p>
-                        <?php endif;?>
+                            <?php if (!empty($errors['question'])): ?>
+                                <p class="error"><?= $errors['question'] ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <!--ご要望-->
-                   <div class="form_row form_border">
+                    <div class="form_row form_border">
                         <div class="form_item">
                             <strong class="form_item_text">ご要望</strong>
                         </div>
                         <div class="form_content">
                             <textarea class="form_textarea" name="request"
                                 maxlength="1000"><?= htmlspecialchars($old['request'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
-                            <?php if(!empty($errors['request'])): ?>
-                        <p class="error"><?=$errors['request']?></p>
-                        <?php endif;?>
-                            </textarea>       
+                            <?php if (!empty($errors['request'])): ?>
+                                <p class="error"><?= $errors['request'] ?></p>
+                            <?php endif; ?>
+                            </textarea>
                         </div>
                     </div>
-                            <!--公開/非公開-->
-                            <div class="release_area">
+                    <!--公開/非公開-->
+                    <div class="release_area">
                         <input type="hidden" name="display_flg" value="0">
                         <div class="release_box">
                             <input class="checkbox_scale" type="checkbox" name="display_flg" value="1">
@@ -335,5 +340,6 @@ unset($_SESSION['old']);
         <p class="footer_text">2022 ©Carecon</p>
     </footer>
     <script src="work.js"></script>
- </body>
+</body>
+
 </html>
