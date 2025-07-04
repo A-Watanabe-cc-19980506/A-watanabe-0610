@@ -1,0 +1,128 @@
+<?php
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    $name = $_POST["name"];
+    $age = $_POST["age"];
+    $gender = $_POST["gender"];
+    $content = $_POST["content"];
+} else {
+    header("Location: work.php");
+    exit();
+}
+
+$errors = [];
+
+if (empty($_POST["name"])) {
+    $errors["name"] = "この項目は必須です。";
+} elseif (mb_strlen($_POST["name"]) > 30) {
+    $errors["name"] = "30文字以内で入力してください。";
+} else {
+    $name = htmlspecialchars($_POST["name"]);
+}
+
+
+$ages = [
+    "20歳未満",
+    "20～29歳",
+    "30～39歳",
+    "40～49歳",
+    "50～59歳",
+    "60～69歳",
+    "70歳以上"
+];
+if (empty($_POST["age"]) || !in_array($_POST["age"], $ages, true)) {
+    $errors["age"] = "この項目は必須です。";
+} else {
+    $age = htmlspecialchars($_POST["age"], ENT_QUOTES);
+}
+
+$genders = ["男性", "女性"];
+if (empty($_POST["gender"]) || !in_array($_POST["gender"], $genders, true)) {
+    $errors["gender"] = "この項目は必須です。";
+} else {
+    $gender = htmlspecialchars($_POST["gender"], ENT_QUOTES);
+}
+
+if (empty($_POST["content"])) {
+    $errors["content"] = "この項目は必須です。";
+} elseif (mb_strlen($_POST["content"]) > 1000) {
+    $errors["content"] = "1000文字以内で入力してください。";
+} else {
+    $content = htmlspecialchars($_POST["content"], ENT_QUOTES);
+}
+
+if (!empty($errors)) {
+    session_start();
+    $_SESSION["errors"] = $errors;
+    $_SESSION["old"] = $_POST;
+    header("location: work.php");
+    exit();
+}
+?>
+
+
+
+<html>
+
+<head>
+    <link rel="stylesheet" href="work.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ-確認</title>
+</head>
+
+<body>
+    <div class="inquiry">
+        <div id="main_form">
+
+            <div class="row">
+                <div class="formframe">
+                    <strong class="formtext">お名前</strong>
+                </div>
+                <div class="contentbox">
+                   <p><?php echo $name; ?></p> 
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="formframe">
+                    <strong class="formtext">ご年齢</strong>
+                </div>
+                <div class="contentbox">
+                   <p> <?php echo $age; ?></p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="formframe">
+                    <strong class="formtext">性別</strong>
+                </div>
+                <div class="contentbox">
+                  <p> <?php echo $gender; ?></p> 
+                </div>
+            </div>
+            <div class="row">
+                <div class="formframe">
+                    <strong class="formtext">お問い合わせ内容</strong>
+                </div>
+                <div class="contentbox">
+                    <p><?php echo $content; ?></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <form action="complete.php" method="post" id="main_form">
+        <input type="hidden" name="name" value="<?php echo $name; ?>">
+        <input type="hidden" name="age" value="<?php echo $age; ?>">
+        <input type="hidden" name="gender" value="<?php echo $gender; ?>">
+        <input type="hidden" name="content" value="<?php echo $content; ?>">
+        <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <div class="button">
+            <input type="submit" value="送信" class="formbutton">
+            <input type="button" value="戻る" onclick="history.back();" class="formbutton">
+        </div>
+    </form>
+</body>
+
+</html>
