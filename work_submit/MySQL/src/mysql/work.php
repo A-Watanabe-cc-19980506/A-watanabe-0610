@@ -212,7 +212,6 @@ unset($_SESSION['old']);
                 <div class="select_button select_3"></div>
             </div>
         </div>
-        <!-- お問い合わせハリボテ -->
         <section id="inquiry_link" class="inquiry">
             <h2 class="sub_title">お問い合わせ</h2>
 
@@ -335,6 +334,7 @@ unset($_SESSION['old']);
                         <input class="form_button" type="submit" value="送信">
                     </div>
             </form>
+        </section>
     </div>
     <footer>
         <p class="footer_text">2022 ©Carecon</p>

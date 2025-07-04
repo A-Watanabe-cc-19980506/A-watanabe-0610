@@ -35,11 +35,10 @@ $stmt->execute($data);
 </head>
 
 <body>
-    <h1 class="sub_title" div class="finish_comtent">
+    <h1 class="sub_title finish_comtent">
         お問い合わせいただき、誠にありがとうございました。
     </h1>
     <a href="work.php" class="back_link">トップへ戻る</a>
-    </div>
 </body>
 
 </html>
