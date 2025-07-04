@@ -9,7 +9,7 @@ td {
 }
 
 /*imgの装飾*/
-.kadomaru {
+.curve {
     border-radius: 10%;
 
 }
@@ -44,7 +44,7 @@ li {
 }
 
 /*丸の要素*/
-.maru {
+.circle {
     position: absolute;
     width: 100px;
     height: 100px;
@@ -62,22 +62,22 @@ li {
 }
 
 /*上下左右の配置(丸)*/
-.maru1 {
+.circle1 {
     top: 0px;
     left: 0px;
 }
 
-.maru2 {
+.circle2 {
     top: 0px;
     right: 0px;
 }
 
-.maru3 {
+.circle3 {
     bottom: 0px;
     left: 0px;
 }
 
-.maru4 {
+.circle4 {
     bottom: 0px;
     right: 0px;
 }
@@ -104,16 +104,16 @@ li {
 }
 
 /*図形の中に文字を挿入する*/
-.position_text_div {
+.position_text_div{
     position: absolute;
-    top: 1250px;
-    left: 550px;
-}
-
-.position_text {
+    bottom: 200px;
+    right: 300px;
+  }
+  
+  .position_text{
     color: white;
     text-shadow: 2px 2px black;
-}
+  }
 
 /*背景のグレー化*/
 .table_back {
