@@ -19,20 +19,16 @@ td {
 }
 
 /*ulの装飾*/
-ul {
+ .language_ul{
+    list-style: none;  
     padding-left: 0;
-}
-
-li {
-    list-style: none;
-}
-
-.hover-red:hover {
-    color: red;
-}
+  }
+  
+  .language_li:hover{
+    color: red;  
+  }
 
 /*要素の装飾*/
-
 /*親要素*/
 .main_div {
     display: flex;
@@ -104,16 +100,16 @@ li {
 }
 
 /*図形の中に文字を挿入する*/
-.position_text_div{
+.position_text_div {
     position: absolute;
-    bottom: 200px;
-    right: 300px;
-  }
-  
-  .position_text{
+    top: 200px;
+    left: 350px;
+}
+
+.position_text {
     color: white;
     text-shadow: 2px 2px black;
-  }
+}
 
 /*背景のグレー化*/
 .table_back {
