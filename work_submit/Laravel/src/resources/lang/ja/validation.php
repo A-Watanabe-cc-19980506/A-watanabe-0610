@@ -162,7 +162,7 @@ return [
         'last_name_kana' => 'セイ',
         'frist_name_kana' => 'メイ',
         'last_name_kanji' => '姓',
-        'last_name_kanji' => '名',
+        'frist_name_kanji' => '名',
         'email' => 'メールアドレス',
         'password' => 'パスワード',
     ],

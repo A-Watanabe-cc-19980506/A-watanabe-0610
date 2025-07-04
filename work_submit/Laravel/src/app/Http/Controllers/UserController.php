@@ -20,32 +20,38 @@ class UserController extends Controller
     //ログイン
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required']
-        ]);
+        $credentials = $request->validate(
+            [
+                'email' => ['required', 'email'],
+                'password' => ['required','']
+            ],
+            [
+                'email.required' => 'メールアドレスは必ず入力してください。',
+                'password.required' => 'パスワードは必ず入力してください。',
+            ]
+        );
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             $users = DB::table('users')
                 ->where('email', $request->email)
                 ->value('role');
-            if($users == User::users){
-            return redirect('top'); //0
-            }else
-            return redirect('admin/index'); //1
+            if ($users == User::users) {
+                return redirect('/'); //0
+            } else
+                return redirect('admin'); //1
         }
 
         return back()->withErrors([
-            'email' => '入力された情報に誤りがあります。'
+            'login_err' => '入力された情報に誤りがあります。'
         ])->withInput();
     }
 
-       public function showlogout()
+    public function showlogout()
     {
         Auth::logout();
-        return redirect('top');
-        
+        return redirect('/');
+
     }
 
 
@@ -77,14 +83,17 @@ class UserController extends Controller
     //登録完了
     public function completed(Request $request)
     {
+
         $usersData = session()->get('users');
         if (!$usersData) {
             return redirect('/register')->withErrors(['error' => 'セッションデータがありません']);
         }
+
         $user = new User();
         $user->fill($usersData);
         $user->password = bcrypt($request->password); // パスワードはここで暗号化
         $user->save();
+
 
         // セッションを削除（不要な情報を保持しない）
         session()->forget('users');

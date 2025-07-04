@@ -13,17 +13,24 @@
     <p class="title">ログイン</p>
     <form method="post" action="{{ route('login')}}">
       @csrf
-      @error('email')
-        <div class="error_message">{{ $message }}</div>
-      @enderror
+      @error('login_err')
+      <div class="error_message">{{ $message }}</div>
+    @enderror
       <label class="input_label" for="email">メールアドレス</label>
       <br>
-      <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" value="" required>
+      <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email"
+      value="{{ old('email') }}" required>
+      @error('email')
+      <div class="error_message">{{ $message }}</div>
+    @enderror
       <br>
       <label class="input_label" for="password">パスワード</label>
       <br>
       <input class="text_input" id="password" type="password" name="password" required>
       <br>
+      @error('password')
+      <div class="error_message">{{ $message }}</div>
+    @enderror
       <input class="submit_btn" type="submit" value="ログイン">
     </form>
     <a class="regist_link" href="{{ route('register') }}">会員登録がまだの方はコチラ</a>

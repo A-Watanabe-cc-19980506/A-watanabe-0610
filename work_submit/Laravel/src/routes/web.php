@@ -9,7 +9,7 @@ use App\Http\Controllers\UserController\admin\ProductController;
 // 管理画面 枠内全てにadmin
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
-  Route::get('/index', 'admin\AdminController@index')->name('index');
+  Route::get('/', 'admin\AdminController@index')->name('admin');
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
   // 商品一覧
@@ -28,7 +28,7 @@ Route::get('/register', 'UserController@register')->name('register');
 Route::post('/confirm', 'UserController@confirm')->name('confirm');
 Route::post('/completed', 'UserController@completed')->name('completed');
 
-Route::get('/top', 'TopController@top')->name('top');
+Route::get('/', 'TopController@top')->name('top');
 
 
 //hand_on_1(Blade)
