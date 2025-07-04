@@ -1,0 +1,130 @@
+/*tableの装飾*/
+table,
+th,
+td {
+    padding: 1px 2px;
+    border: 1px solid black;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+/*imgの装飾*/
+.curve {
+    border-radius: 10%;
+
+}
+
+.center_img {
+    text-align: center;
+}
+
+/*ulの装飾*/
+ .language_ul{
+    list-style: none;  
+    padding-left: 0;
+  }
+  
+  .language_li:hover{
+    color: red;  
+  }
+
+/*要素の装飾*/
+/*親要素*/
+.main_div {
+    display: flex;
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+
+/*丸の要素*/
+.circle {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray
+}
+
+/*ひし形の要素*/
+.diamond {
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+/*上下左右の配置(丸)*/
+.circle1 {
+    top: 0px;
+    left: 0px;
+}
+
+.circle2 {
+    top: 0px;
+    right: 0px;
+}
+
+.circle3 {
+    bottom: 0px;
+    left: 0px;
+}
+
+.circle4 {
+    bottom: 0px;
+    right: 0px;
+}
+
+/*上下左右の配置(ひし形)*/
+.diamond1 {
+    top: 14.3px;
+    left: 114.3px;
+}
+
+.diamond2 {
+    top: 114.3px;
+    right: 14.3px;
+}
+
+.diamond3 {
+    bottom: 114.3px;
+    left: 14.3px;
+}
+
+.diamond4 {
+    bottom: 14.3px;
+    right: 114.3px;
+}
+
+/*図形の中に文字を挿入する*/
+.position_text_div {
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.position_text {
+    color: white;
+    text-shadow: 2px 2px black;
+}
+
+/*背景のグレー化*/
+.table_back {
+    width: 100%;
+    background-color: lightgray;
+}
+
+
+.ul_back {
+    width: 100%;
+    background-color: lightgray;
+}
+
+/*文字の色変更と中央化*/
+.text_red {
+    color: red;
+    font-weight: bold;
+}
