@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use App\Http\Requests\CheckRequest;
+use App\Http\Requests\loginCheckRequest;
 use App\Models\User;
 
 
@@ -18,20 +20,10 @@ class UserController extends Controller
     }
 
     //ログイン
-    public function login(Request $request)
+    public function login(LoginCheckRequest $request)
     {
-        $credentials = $request->validate(
-            [
-                'email' => ['required', 'email'],
-                'password' => ['required','']
-            ],
-            [
-                'email.required' => 'メールアドレスは必ず入力してください。',
-                'password.required' => 'パスワードは必ず入力してください。',
-            ]
-        );
-
-        if (Auth::attempt($credentials)) {
+            $validated = $request->validated();
+        if (Auth::attempt($validated)) {
             $request->session()->regenerate();
             $users = DB::table('users')
                 ->where('email', $request->email)
@@ -72,11 +64,11 @@ class UserController extends Controller
             'last_name_kanji' => $request->last_name_kanji,
             'first_name_kanji' => $request->first_name_kanji,
             'email' => $request->email,
-            'password' => bcrypt($request->password),
-            'role' => 0,
+            'password' =>Hash::make($request->input('password')),
+            'role' => User::users,
         ];
         session()->put('users', $users);
-        // dd(session()->all());
+        
         return view('login.confirm_form', ['users' => session()->get('users')]);
 
     }
@@ -91,7 +83,6 @@ class UserController extends Controller
 
         $user = new User();
         $user->fill($usersData);
-        $user->password = bcrypt($request->password); // パスワードはここで暗号化
         $user->save();
 
 

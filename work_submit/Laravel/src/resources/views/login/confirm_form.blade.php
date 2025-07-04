@@ -43,9 +43,9 @@
     <br>
     <form method="post" action="{{ route('completed') }}">
       @csrf
-      <input class="submit_btn" type="submit" name='submit' value="登録">
-      <input class="back_btn" type="button" name='back' onclick="history.back()" value="戻る">
+      <input class="submit_btn" type="submit" value="登録">
     </form>
+      <input class="back_btn" type="button" name='back' onclick="history.back()" value="戻る">
   </div>
 </body>
 
