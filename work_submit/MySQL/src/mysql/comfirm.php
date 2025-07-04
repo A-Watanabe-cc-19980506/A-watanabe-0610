@@ -148,6 +148,7 @@ $_SESSION['form'] = [
                     <input type="submit" value="送信" class="send">
                     <input type="button" value="戻る" onclick="history.back()">
                 </div>
+            </div>
         </form>
     </div>
  </body>
