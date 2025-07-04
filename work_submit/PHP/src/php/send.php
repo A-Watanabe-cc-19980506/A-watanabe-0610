@@ -79,7 +79,7 @@ if (!empty($errors)) {
                     <strong class="formtext">お名前</strong>
                 </div>
                 <div class="contentbox">
-                   <p><?php echo $name; ?></p> 
+                    <p><?php echo $name; ?></p>
                 </div>
             </div>
 
@@ -88,7 +88,7 @@ if (!empty($errors)) {
                     <strong class="formtext">ご年齢</strong>
                 </div>
                 <div class="contentbox">
-                   <p> <?php echo $age; ?></p>
+                    <p> <?php echo $age; ?></p>
                 </div>
             </div>
 
@@ -97,7 +97,7 @@ if (!empty($errors)) {
                     <strong class="formtext">性別</strong>
                 </div>
                 <div class="contentbox">
-                  <p> <?php echo $gender; ?></p> 
+                    <p> <?php echo $gender; ?></p>
                 </div>
             </div>
             <div class="row">

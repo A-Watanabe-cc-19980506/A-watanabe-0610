@@ -155,7 +155,6 @@ session_start();
                         </ul>
                     </div>
                 </div>
-
             </div>
             <div class="select_area">
                 <div class="button_cover">
@@ -168,6 +167,7 @@ session_start();
                     <div class="cbutton buttun_3"></div>
                 </div>
             </div>
+            
             <h2 id="link" class="subt">お問い合わせ</h2>
             <div class="inquiry">
                 <form id="main_form" action="send.php" method="post">
@@ -208,8 +208,6 @@ session_start();
                         </div>
                     </div>
 
-                  
-
                     <div class="form_row">
                         <div class="form_item">
                             <strong class="form_item_text">性別</strong>
@@ -228,6 +226,7 @@ session_start();
                             <?php endif; ?>
                         </div>
                     </div>
+
                     <div class="form_row">
                         <div class="form_item">
                             <strong class="form_item_text">お問い合わせ内容</strong>
@@ -240,6 +239,7 @@ session_start();
                         </div>
                     </div>
             </div>
+
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
                 <input class="form_button" type="submit" value="送信">
