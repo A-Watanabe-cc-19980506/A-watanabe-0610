@@ -67,12 +67,12 @@ $i = count($list);
             </div>
         </div>
     <?php
-     $i--;
+    $i--;
     endforeach;
     ?>
-        <div class="link_item">
-            <a href="work.php" class="back_link">メインページに戻る</a>
-        </div>
+    <div class="link_item">
+        <a href="work.php" class="back_link">メインページに戻る</a>
+    </div>
 </body>
 
 </html>

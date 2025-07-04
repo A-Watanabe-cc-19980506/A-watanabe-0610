@@ -28,7 +28,7 @@
 }
 
 .form_item_text {
-     font-family: Serif;
+    font-family: Serif;
     text-align: center;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .long-text {
-word-break: break-all;
+    word-break: break-all;
 }
 
 .error {
@@ -67,15 +67,15 @@ word-break: break-all;
 }
 
 .check_on {
-    font-family: Serif; 
+    font-family: Serif;
     color: red;
-    margin: 0 auto; 
+    margin: 0 auto;
     text-align: center;
 }
 
 .check_off {
     font-family: Serif;
-    color: black; 
+    color: black;
     margin: 0 auto;
     text-align: center;
 }
