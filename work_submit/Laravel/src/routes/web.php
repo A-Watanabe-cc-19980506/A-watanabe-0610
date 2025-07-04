@@ -10,15 +10,6 @@ use App\Http\Controllers\UserController\admin\ProductController;
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
   Route::get('/', 'admin\AdminController@index')->name('admin');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
-  // 商品一覧
-  Route::get('/product/list', 'admin\ProductController@list')->name('product.list');  
-  // お知らせ登録
-  Route::get('/notice/add', 'admin\NoticeController@add')->name('notice.add');
-  // お知らせ一覧
-  Route::get('/notice/list', 'admin\NoticeController@list')->name('notice.list');
-
 });
 
 Route::get('/login', 'UserController@showlogin')->name('showlogin');
@@ -29,19 +20,3 @@ Route::post('/confirm', 'UserController@confirm')->name('confirm');
 Route::post('/completed', 'UserController@completed')->name('completed');
 
 Route::get('/', 'TopController@top')->name('top');
-
-
-//hand_on_1(Blade)
-// Route::get('/', function () {
-//  return view('hand_on/loop');
-// });
-
-//hand_on_2(Controller)
-// use App\Http\Controllers\hand_on\TryController;
-
-// Route::match(['get', 'post'], '/try', [TryController::class, 'handleRequest']);
-
-//hand_on_3(Controller)
-// use App\Http\Controllers\hand_on\SampleController;
-
-// Route::get('/sample', [SampleController::class, 'show']);
