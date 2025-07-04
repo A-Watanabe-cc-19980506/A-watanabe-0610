@@ -71,7 +71,7 @@ $i = count($list);
     endforeach;
     ?>
     <div class="link_item">
-        <a href="work.php" class="back_link">メインページに戻る</a>
+        <a href="work.php" >メインページに戻る</a>
     </div>
 </body>
 
