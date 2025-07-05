@@ -17,12 +17,12 @@ class ProductController extends Controller
     public function create(){
 
         $categories = Category::all();
-        return view('admin.product.add', compact('categories'));
+        return view('admin.products.add', compact('categories'));
     }
     public function index(){
         $products = Product::get();
         $categoryNames = Category::CATEGORY_NAMES;
-        return view('admin.product.all', compact('products', 'categoryNames'));
+        return view('admin.products.all', compact('products', 'categoryNames'));
     }
     /**
      * Store a newly created resource in storage.
@@ -67,7 +67,7 @@ class ProductController extends Controller
         try {
             $product = Product::findOrFail($id);
             $categoryNames = Category::CATEGORY_NAMES;
-            return view('admin.product.edit', compact('product', 'categoryNames'));
+            return view('admin.products.edit', compact('product', 'categoryNames'));
         } catch (\Exception $e) {
             return redirect()->route('admin.products.index')
                 ->with('error_message', '商品が見つかりません。');

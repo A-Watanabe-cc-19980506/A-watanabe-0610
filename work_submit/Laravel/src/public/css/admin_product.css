@@ -233,3 +233,9 @@ tr{
     text-overflow: ellipsis;
     max-width: 320px
 }
+.textarea_height{
+    height: 11.2%;
+    width: 100%;
+    border: solid 1px lightgray;
+    margin-bottom: 30px;
+}
