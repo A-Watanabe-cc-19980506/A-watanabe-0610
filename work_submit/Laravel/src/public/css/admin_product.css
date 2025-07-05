@@ -125,14 +125,21 @@ p{
 }
 
 .nav_list{
+    width: 100%;
+    height: 100%;
     display: flex;
+    justify-content: space-evenly;
     align-items: center;
-    padding-inline-start: 40px;
+    list-style: none;
 }
 
 .header_list{
-    margin-left: 20px;
     list-style: none;
+    justify-content: flex-start;
+}
+
+.header_li{
+    margin-left: 20px;
 }
 
 .logo_section{
@@ -140,7 +147,10 @@ p{
 }
 
 .nav_section{
+    display: inline-flex;
+    height: 100%;
     width: 35%;
+    align-items: center;
 }
 
 .header_list{
@@ -153,12 +163,32 @@ p{
 .li_a{
     text-decoration: none;
     color: black;
+    font-size: 0.8rem;　　　
+}
+
+.header_tub{
+    height: 50%;
+    width: 35%;
+    display: flex;
+}
+.list_label{
+    padding-top: 12px;
+    font-weight: bold;
+    color: gray;
+    width: calc(100% / 3);
+    text-align: center;
+}
+.list_label:hover{
+    background-color: lightgray;
+}
+.header_tub input[name="list"]:checked + .list_label {
+    border-bottom: 2px solid red;
+    background-color: transparent; 
 }
 
 input[name="list"]{
     display: none;
 }
-
 .add_btn{
     margin-top: 30px;
     width: 100%;
@@ -238,4 +268,8 @@ tr{
     width: 100%;
     border: solid 1px lightgray;
     margin-bottom: 30px;
+}
+.null_section{
+    display: flex;
+    width: 50%;
 }
