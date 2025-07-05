@@ -6,7 +6,7 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{route('admin.notification.update')}}">
+      <form method="post" action="{{route('notifications.update')}}">
         @csrf
         <label class="input_label" for="title">タイトル</label>
         <input type="text" class="text_input_w100" name="title" value="<?php echo $record_info['title']; ?>" required maxlength="255">
@@ -38,7 +38,7 @@
         <input class="submit_btn" type="submit" value="更新">
       </form>
       <div class="back_btn">
-        <a href="{{route('admin.notification.list')}}">戻る</a>
+        <a href="{{route('notifications.index')}}">戻る</a>
       </div>  
     </div>
   </body>

@@ -1,6 +1,3 @@
-<?php 
-//dd($record_info);
-?>
 <html>
   <head>
     <title>商品詳細</title>
@@ -9,7 +6,7 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{route('admin.product.update')}}" enctype="multipart/form-data">
+      <form method="post" action="{{route('products.update')}}" enctype="multipart/form-data">
       @csrf
         <input type="hidden" name="id" id="id" value="<?php echo $record_info['id']; ?>">
         <label class="input_label" for="name">商品名</label>
@@ -36,7 +33,7 @@
         <input class="submit_btn" type="submit" value="更新">
       </form>
       <div class="back_btn">
-        <a href="{{route('admin.product.list')}}">戻る</a>
+        <a href="{{route('products.index')}}">戻る</a>
       </div>
     </div>
   </body>

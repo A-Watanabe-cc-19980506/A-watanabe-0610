@@ -15,7 +15,7 @@ class FavoriteController extends Controller {
         return view('favorite.index');
     }
 
-    public function store(Request $request): JsonResponse
+    public function toggle_favorite(Request $request): JsonResponse
     {
         if(Favorite::where('product_id', $request->product_id)->where('user_id', Auth::user()->id)->exists()){
             Favorite::where('product_id', $request->product_id)->where('user_id', Auth::user()->id)->delete();

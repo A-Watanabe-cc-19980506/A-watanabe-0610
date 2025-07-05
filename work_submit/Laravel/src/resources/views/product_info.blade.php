@@ -1,6 +1,6 @@
 <html>
     <head>
-        <title><?php echo $product_data['name'] ?></title>
+        <title><?php echo $product_info['name'] ?></title>
         <!-- ajax用にjQuery読み込み -->
         <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
         <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -11,13 +11,13 @@
         <header class="top_area" style="height: 3rem;">
           <div class="header_list" style="padding-top: 8px;">
             <div class="start-section">
-              <a href="{{ route('users')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
+              <a href="{{ route('index')}}"><img src="{{asset('/img/category/No_Name.png')}}" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
             </div>
             <div class="end-section">
                 <ul class="header_ul">
-                    <li class="header_li"><a class="li_a" href="{{route('announcement_list')}}">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{route('notifications')}}">お知らせ</a></li>
                     <li class="header_li">
                       <a class="li_a" href="{{ route('logout')}}">
                         <?php
@@ -30,7 +30,7 @@
                       </a>
                     </li>
                     <li class="header_li">
-                        <a class="li_a" href="{{ route('filter')}}">
+                        <a class="li_a" href="">
                           <?php
                               if (Auth::id() != NULL && Auth::user()->role == 1) {
                                   echo '管理画面';
@@ -47,14 +47,14 @@
         <div id="container">
           <div class="product_div">
             <div class="left_div">
-              <img class="detail_image" src="{{asset('storage/img/category/'.$product_data['image_path'])}}">
+              <img class="detail_image" src="{{asset('storage/img/category/'.$product_info['image_path'])}}">
             </div>
             <div class="right_div">
-              <p class="product_name"><?php echo $product_data['name'] ?></p>
+              <p class="product_name"><?php echo $product_info['name'] ?></p>
               <?php if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){?>
                 <span class="material-symbols-outlined fav_on" id="fav_icon">favorite</span>
               <?php }?>
-                <p><span class="price">&yen;<?php echo $product_data['price'] ?></span>(税込)</p>
+                <p><span class="price">&yen;<?php echo $product_info['price'] ?></span>(税込)</p>
               <div class="note">
                 <p><strong>注意事項</strong></p>
                 <p>発送にはご注文から最長で1週間かかります。</p>
@@ -70,7 +70,7 @@
             </div>
           </div>
         </div>
-        <span hidden id="hidden_product_id" data-product-id="<?php echo $product_data['id'] ?>"></span>
+        <span hidden id="hidden_product_id" data-product-id="<?php echo $product_info['id'] ?>"></span>
         <span hidden id="hidden_user_id" data-user-id=""></span>
         <script src="{{ asset('/js/favorite.js') }}"></script>
         <script>

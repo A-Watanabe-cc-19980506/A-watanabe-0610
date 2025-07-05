@@ -6,7 +6,7 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{ route('admin.product.regist')}}" enctype="multipart/form-data">
+      <form method="post" action="{{ route('products.store')}}" enctype="multipart/form-data">
         @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
@@ -47,7 +47,7 @@
         <input class="submit_btn" type="submit" value="登録">
       </form>
       <div class="back_btn">
-        <a href="{{ route('admin.back')}}">戻る</a>
+        <a href="{{ route('index')}}">戻る</a>
       </div>  
     </div>
   </body>
