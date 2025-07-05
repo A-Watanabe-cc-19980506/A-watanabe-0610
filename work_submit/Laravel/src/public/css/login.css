@@ -40,11 +40,15 @@
 
 .register_non{
   position: absolute;
-  right: 0px;
+  right: -110px;
   width: 50%;
   margin: auto;
 }
 
 .error_mes{
+  color: red;
+}
+
+.error{
   color: red;
 }

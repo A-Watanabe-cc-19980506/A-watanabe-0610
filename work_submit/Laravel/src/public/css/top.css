@@ -22,10 +22,10 @@
 }
 
 .center_area{
-display: flex;
-height: 100%;
-width: 50%;
-align-items: center;
+  display: flex;
+  height: 100%;
+  width: 50%;
+  align-items: center;
 }
 
 .light_area{

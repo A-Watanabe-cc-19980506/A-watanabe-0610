@@ -43,6 +43,7 @@ class RegisterRequest extends FormRequest
       //メール
       'email.required' => 'メールアドレスは必須です。',
       'email.unique' => 'このメールアドレスはすでに使用されています。',
+      'email.email' => 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
       //   パスワード
       'password.min' => 'パスワードは7~50文字で入力してください。',
       'password.max' => 'パスワードは7~50文字で入力してください。',

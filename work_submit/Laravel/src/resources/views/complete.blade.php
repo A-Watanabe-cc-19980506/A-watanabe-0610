@@ -9,7 +9,7 @@
     <div class="complete_body">
       <p class="complete_user">ユーザー登録が完了しました。</p>
       <div class="complete_btn btn_1">
-        <a href="{{ route('register') }}">トップへ戻る</a>
+        <a href="{{ route('top') }}">トップへ戻る</a>
       </div>
       <div class="complete_btn btn_2">
         <a href="{{ route('login') }}">ログイン</a>

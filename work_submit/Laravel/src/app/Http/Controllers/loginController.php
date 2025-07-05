@@ -14,7 +14,7 @@ class LoginController extends Controller
     return view('login');
   }
 
-  public function login_go(Request $request)
+  public function login_go(LoginRequest $request)
   {
     $request->validate([
       'email' => 'required|email',
@@ -41,8 +41,7 @@ class LoginController extends Controller
       }
     }
     return back()->withErrors([
-      'email' => '入力された情報に誤りがあります。',
-      'password' => '入力された情報に誤りがあります。',
+      'login' => '入力された情報に誤りがあります。',
     ])->withInput();
   }
 

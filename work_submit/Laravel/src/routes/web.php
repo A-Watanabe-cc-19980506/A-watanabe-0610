@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\TopController;
-use App\Http\Controllers\MypageController;
 use App\Http\Controllers\admin\AdminController;
 
 /*
@@ -38,7 +37,7 @@ Route::post('/register/complete',[RegisterController::class, 'complete']
 )->name('complete');
 
 // ログイン
-Route::get('/login', [LoginController::class, 'login'])->name('login');
+Route::get('/login', [LoginController::class, 'login'])->middleware('guest')->name('login');
 Route::post('/login', [LoginController::class, 'login_go'])->name('login_go');
 // ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');

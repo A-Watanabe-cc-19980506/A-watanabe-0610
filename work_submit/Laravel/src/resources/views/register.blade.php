@@ -57,7 +57,7 @@
           </div>
         </div>
         <label class="register_label">メールアドレス</label>
-        <input class="register_input register_input_large" id="email" type="text" name="email" value="{{ old('email') }}" required>
+        <input class="register_input register_input_large" id="email" type="email" name="email" value="{{ old('email') }}" required>
         @error('email')
           <div class="error">{{ $message }}</div>
         @enderror
