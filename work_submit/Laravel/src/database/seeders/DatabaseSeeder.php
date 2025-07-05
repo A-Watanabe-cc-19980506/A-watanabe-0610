@@ -14,7 +14,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // ユーザーデータのシーダーを実行
-        $this->call(UserSeeder::class);
+        $this->call([
+            CategorySeeder::class,
+            UserSeeder::class,
+        ]);
     }
 }

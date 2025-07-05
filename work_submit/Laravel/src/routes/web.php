@@ -5,6 +5,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,19 +19,14 @@ use App\Http\Controllers\Admin\ProductController;
 */
 
 // 管理者用のルート
-Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
+Route::prefix('admin')->name('admin.')->middleware('admin.check')->group(function (){
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
-  Route::get('/product/add', function () {
-    return view('admin.product.add');
-  })->name('product.add');
+  // ⚪︎商品管理のルート 
+  Route::resource('products', ProductController::class);
 
-  Route::post('/product/add/process', [ProductController::class, 'create'])->name('product.create');
-
-  Route::get('/product/all', [ProductController::class, 'index'])->name('product.all');
-
-  Route::get('/news/add', [ProductController::class, 'newsAdd'])->name('product.newsAdd');
-  Route::get('/news/all', [ProductController::class, 'newsAll'])->name('product.newsAll');
+  // ⚪︎ニュース管理のルート
+  Route::resource('notifications', NotificationController::class);
 
 });
 

@@ -15,8 +15,10 @@ class CreateCategoriesTable extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->string('category')->unique();
+            $table->string('category_img_path')->nullable();
             $table->timestamps();
+            $table->softDeletes(); 
         });
     }
 
