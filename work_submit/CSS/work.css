@@ -1,0 +1,147 @@
+.back-gray{
+    width: 100%;
+    background-color: lightgray;
+}
+
+#表メイン{
+    border-collapse: collapse;
+}
+
+.表-th{
+   border-top: solid 1px gray; 
+   border-left: solid 1px gray;
+   border-right: solid 1px gray;
+}
+
+.表-td{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    text-align: center;
+}
+
+.表-td_bottom{
+    border-bottom: solid 1px gray;
+}
+
+.表-td_right{
+    border-right: solid 1px gray;
+}
+
+.text-red{
+    color: red;
+    font-weight: bold;
+}
+
+.イメージ{
+    margin: auto;
+    text-align: center;
+}
+
+.main_img{
+    border-radius: 10%;
+    margin: auto;
+}
+
+.コンテンツ{
+    list-style: none;
+    padding-left: 0;
+}
+
+.li:hover{
+    color: red;
+}
+
+.トップ{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+
+.円左トップ{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+
+.ダイヤモンド左トップ{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 114.3px;
+    top: 14.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.ダイヤモンド右トップ{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    right: 0px;
+}
+
+.円右トップ{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 14.3px;
+    top: 114.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.ダイヤモンド左下{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    bottom: 114.3px;
+    left: 14.3px;
+    transform: rotate(45deg);
+}
+
+.円左下{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    bottom: 0px;
+    background-color: lightgray;
+}
+
+.ダイヤモンド右下{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    bottom: 14.3px;
+    right: 114.3px;
+    transform: rotate(45deg);
+}
+
+.円右下{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    bottom: 0px;
+    right: 0px;
+    background-color: lightgray;
+}
+
+.配置{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.配置-text{
+    color: white;
+    text-shadow: 2px 2px black;
+}
