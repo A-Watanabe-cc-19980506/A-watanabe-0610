@@ -1,0 +1,17 @@
+p {
+    font-size: 10px;
+ }
+ ul {
+    width: 100px;
+ }
+ li {
+    color: blue;
+ }
+ #title{
+   color: red;
+   font-family: "Times";
+ }
+ .sample_text{
+   font-size: 12px;
+   text-align: center;
+ }
