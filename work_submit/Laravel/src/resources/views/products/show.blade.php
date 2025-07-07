@@ -5,33 +5,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
     </head>
     <body>
-    <header class="top_area">
-        <div class="header_list">
-            <div class="start-section">
-                <a href="{{ route('home') }}">
-                    <img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像" class="logo">
-                </a>
-            </div>
-            <div class="center-section"></div>
-            <div class="end-section">
-                <ul class="header_ul">
-                    <li class="header_li">
-                        <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
-                    </li>
-                    <!-- <li class="header_li">
-                    <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                    </li> -->
-                <li class="header_li">
-                <form method="POST" action="{{ route('logout') }}" style="display:inline;">
-                 @csrf
-                 <button type="submit" class="li_a" style="background:none; border:none; padding:0; color:inherit; cursor:pointer;">
-                 ログアウト
-                </button>
-                </form>
-                </li>
-            </div>
-        </div>
-    </header>
+    @include('layouts.header')
     <div id="container" style="height: calc(100% - 49px);">
         <div class="product_div" style="display: flex; gap: 32px;">
             <div class="left_div" style="width: 50%; position: relative; background-color: #f5f5f5;">
@@ -64,7 +38,7 @@
             </div>
         </div>
     </div>
-    <script src="{{ asset('js/home.js') }}"></script>
-    <script src="{{ asset('js/heart.js') }}"></script>
+   <script src="{{ asset('js/home.js') }}"></script>
+   <script src="{{ asset('js/heart.js') }}"></script>
 </body>
 </html>

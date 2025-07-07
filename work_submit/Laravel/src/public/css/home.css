@@ -1,16 +1,14 @@
 .top_area {
     width: 100%;
-    height: 6rem;
-    max-height: 200px;
     border-bottom: solid 1px lightgray;
 }
 
 .header_list {
     width: 100%;
-    height: 50%;
     display: flex;
     align-items: center;
     justify-content: flex-start;
+    padding-bottom: 8px;
 }
 
 .start-section {
@@ -45,6 +43,7 @@
     list-style: none;
     align-items: center;
     justify-content: space-evenly;
+    margin: 0;
 }
 
 .header_li:first-child {
@@ -64,7 +63,6 @@ li {
 }
 
 .products_tub_list {
-    height: 50%;
     width: 35%;
     display: flex;
 }
