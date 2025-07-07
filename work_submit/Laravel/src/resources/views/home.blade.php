@@ -3,6 +3,7 @@
         <meta charset="UTF-8">
         <title>No Name</title>
         <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/header.css') }}">
         <meta name="viewport" content="width=device-width, initial-scale=1.0 minimum-scale=1.0">
     </head>
     <body>

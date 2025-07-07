@@ -2,6 +2,7 @@
     <head>
         <title>{{ $product->name }}</title>
         <link rel="stylesheet" href="{{ asset('css/show.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/header.css') }}">
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
     </head>
     <body>
