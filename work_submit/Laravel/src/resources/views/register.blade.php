@@ -11,7 +11,7 @@
             @csrf
             <div class="input_row">
                 <div class="input_part">
-                    <div class="div_w_95">           
+                    <div class="div_w_95">          
                         <label class="input_label" for="last_name_kana">セイ</label>
                         <input class="text_input" type="text" value = "{{ old('last_name_kana') }}" name="last_name_kana" id="last_name_kana" required maxlength="30">
                         <div style="color:red;">

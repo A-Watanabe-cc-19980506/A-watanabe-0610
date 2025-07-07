@@ -14,27 +14,24 @@
             </div>
             <div class="end-section">
                 <ul class="header_ul">
-                    <li class="header_li"><a class="li_a" href="{{route('notifications')}}">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{route('notifications.index')}}">お知らせ</a></li>
+                    <?php if (Auth::check()) { ?>
+                        <form  class="li_a" action="{{ route('logout') }}" method="post" style="margin-top:1rem">
+                            @csrf
+                            <label for="logout">ログアウト</label>
+                            <input type="submit" id="logout" hidden>
+                        </form>
+                    <?}else{?>
+                        <a class="li_a" href="{{route('login')}}">ログイン</a>
+                    <?}?>
                     <li class="header_li">
-                        <a class="li_a" href="{{ route('logout')}}">
-                            <?php
-                                if (Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0) {
-                                    echo 'ログアウト';
-                                }else{
-                                    echo 'ログイン';
-                                }
-                            ?>
-                        </a>
-                    </li>
-                    <li class="header_li">
-                        <a class="li_a" href="">
-                            <?php
-                                if (Auth::id() != NULL && Auth::user()->role == 1) {
-                                    echo '管理画面';
-                                }else{
-                                    echo '会員登録';
-                                }
-                            ?>
+                        <a class="li_a" href="{{route('register')}}">
+                            <?php if (Auth::check() != NULL && Auth::user()->role == 1) { ?>
+                                <a class="li_a" href="{{route('admin.index')}}">管理画面</a>
+                            </form>
+                            <?}else{?>
+                                <a class="li_a" href="{{route('register')}}">会員登録</a>
+                            <?}?>
                         </a>
                     </li>
                 </ul>  

@@ -74,9 +74,9 @@ class AuthController extends Controller
       if($auth){
         //管理者かどうかチェック
         if (Auth::user()->role == 1) {
-          return redirect()->route('index');
+          return redirect()->route('admin.index');
         }else{
-          return redirect()->route('users');}
+          return redirect()->route('index');}
       }else{
         // ログインに失敗
         $error_msg = [];
@@ -86,11 +86,11 @@ class AuthController extends Controller
     }
 
     public function logout(){
-      if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+      if(Auth::check()){
         Auth::logout();
-        return redirect()->route('users');
+        return redirect()->route('index');
       }else{
         return view('login');
       }
     }
-    }
+  }

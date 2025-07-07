@@ -26,10 +26,9 @@ use Illuminate\Support\Facades\Route;
   //ログイン画面からの情報を精査しリダイレクト
   Route::post('/login', 'AuthController@auth')->name('login.auth');
   Route::post('/logout', 'AuthController@logout')->name('logout');
-
   
-  Route::prefix('admin')->group(function () {
-    Route::get('/', 'AdminController@index')->name('index')->middleware('auth, is_admin');
+  Route::group(['prefix' => 'admin', 'as' => 'admin.'],function () {
+    Route::get('/', 'admin\AdminController@index')->name('index')->middleware('auth','is_admin');
     Route::resources([
       'products' => ProductController::class,
       'notifications' => NotificationController::class,
