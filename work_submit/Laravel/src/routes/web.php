@@ -4,7 +4,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\NotificationController as UserNotificationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController as AdminProductController; 
 use App\Http\Controllers\admin\NotificationController as AdminNotificationController;
@@ -29,8 +29,8 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/category/{id}', [ProductController::class, 'category'])->name('products.category');
-Route::get('/notifications', [UserNotificationController::class, 'index'])->name('notification.index');
-Route::get('/notifications/{id}', [UserNotificationController::class, 'show'])->name('notification.show'); 
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+Route::get('/notifications/{id}', [NotificationController::class, 'show'])->name('notifications.show'); 
 
 // 管理画面
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'admin.redirect']], function() {

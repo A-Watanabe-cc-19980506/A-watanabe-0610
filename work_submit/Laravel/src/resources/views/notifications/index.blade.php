@@ -1,8 +1,10 @@
 <html>
-    <link rel="stylesheet" href="{{ asset('css/notification.css') }}">
+<link rel="stylesheet" href="{{ asset('css/notification.css') }}">
+
 <head>
     <title>お知らせ一覧</title>
 </head>
+
 <body>
     <h1>お知らせ一覧</h1>
     <div>
@@ -12,7 +14,8 @@
             @foreach ($notifications as $notification)
                 <div class="notification-row">
                     <span class="notification-date">
-                        {{ $notification->created_at->format('Y/m/d') }}
+                        {{ $notification->start_at }}
+
                     </span>
                     <span class="notification-title">
                         <a href="{{ route('notifications.show', $notification->id) }}">
@@ -25,4 +28,5 @@
     </div>
     <a href="{{ route('home') }}">トップへ戻る</a>
 </body>
+
 </html>
