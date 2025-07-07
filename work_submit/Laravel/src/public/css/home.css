@@ -235,6 +235,7 @@ element.style {
     display: flex;
     margin: auto;
     justify-content: flex-start;
+    flex-wrap: wrap;
 }
 
 .triple_div_child {
