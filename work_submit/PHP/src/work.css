@@ -522,6 +522,7 @@ html {
 
 .form_frame_4 {
     border-bottom: 1px solid silver;
+    align-items: center;
 }
 
 .form_item {
