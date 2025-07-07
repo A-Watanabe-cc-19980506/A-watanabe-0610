@@ -9,12 +9,12 @@ class NotificationController extends Controller
     public function index()
     {
         $notifications = Notification::latest()->get();
-        return view('notification.index', compact('notifications'));
+        return view('notifications.index', compact('notifications'));
     }
 
     public function show($id)
     {
        $notification = Notification::findOrFail($id);
-        return view('notification.show', compact('notification'));
+        return view('notifications.show', compact('notification'));
     }
 }

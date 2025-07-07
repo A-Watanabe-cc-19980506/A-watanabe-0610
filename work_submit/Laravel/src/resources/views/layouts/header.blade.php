@@ -8,19 +8,14 @@
         <div class="center-section"></div>
         <div class="end-section">
             <ul class="header_ul">
+                <li class="header_li">
+                    <a class="li_a" href="{{ route('notifications.index') }}">お知らせ</a>
+                </li>
                 @auth
                     @if (Auth::user()->role == 1)
                         <!-- 管理者 -->
                         <li class="header_li">
-                            <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
-                        </li>
-                        <li class="header_li">
                             <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                        </li>
-                    @else
-                        <!-- 一般 -->
-                        <li class="header_li">
-                            <a class="li_a" href="{{ route('notifications.index') }}">お知らせ</a>
                         </li>
                     @endif
                     <!-- ログアウト-->
@@ -33,9 +28,6 @@
                     </li>
                 @endauth
                 @guest
-                    <li class="header_li">
-                        <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
-                    </li>
                     <li class="header_li">
                         <a class="li_a" href="{{ route('login') }}">ログイン</a>
                     </li>
