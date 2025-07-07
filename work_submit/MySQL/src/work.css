@@ -773,3 +773,100 @@ padding: 0 15px;
   word-break: break-word;
   white-space: pre-wrap;
 }
+
+/* お問い合わせ一覧ページのスタイル */
+.contact-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.contact-item {
+  margin-bottom: 30px;
+}
+
+.contact-number {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.contact-data {
+  width: 100%;
+  display: flex;
+}
+
+.age-gender-section {
+  border-bottom: solid silver 1px;
+  width: 10%;
+  display: flex;
+  min-height: 80px;
+  height: auto;
+}
+
+.age-gender-header {
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.age-gender-header h4 {
+  font-family: Serif;
+  text-align: center;
+  margin: 0;
+}
+
+.age-gender-data {
+  border-right: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+}
+
+.age-gender-data p {
+  margin: 0;
+}
+
+.question-section {
+  border-bottom: solid silver 1px;
+  width: 80%;
+  display: flex;
+  min-height: 80px;
+  height: auto;
+}
+
+.question-header {
+  width: 2.4%;
+  padding: 10px;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.question-header h4 {
+  font-family: Serif;
+  text-align: center;
+  margin: 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.question-data {
+  padding: 10px;
+  width: 100%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.question-data p {
+  word-break: break-all;
+  margin: 0;
+}
