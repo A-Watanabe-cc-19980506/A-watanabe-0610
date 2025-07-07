@@ -29,8 +29,7 @@ $genderLabels = [1 => '男性', 2 => '女性'];
   </head>
   <body>
     <div class="contact-list">
-      <h2>公開されたお問い合わせ一覧</h2>
-      
+      <h2>公開されたお問い合わせ一覧</h2>      
       <?php if (empty($contacts)): ?>
         <p>公開中のお問い合わせはありません。</p>
       <?php else: ?>
@@ -40,8 +39,7 @@ $genderLabels = [1 => '男性', 2 => '女性'];
             <!-- 番号表示 -->
             <div class="contact-number">
               <?= $totalContacts - $i ?>
-            </div>
-            
+            </div>            
             <!-- データ表示 -->
             <div class="contact-data">
               <!-- 年齢・性別セクション -->
@@ -61,8 +59,7 @@ $genderLabels = [1 => '男性', 2 => '女性'];
                 <div class="age-gender-data">
                   <p><?= $genderLabels[$row['gender']] ?? '未選択' ?></p>
                 </div>
-              </div>
-              
+              </div>             
               <!-- 質問セクション -->
               <div class="question-section">
                 <div class="question-header">
@@ -76,7 +73,6 @@ $genderLabels = [1 => '男性', 2 => '女性'];
           </div>
         <?php endforeach; ?>
       <?php endif; ?>
-      
       <div style="width: 150px; margin: 50px auto;">
         <a href="work.php">メインページに戻る</a>
       </div>
