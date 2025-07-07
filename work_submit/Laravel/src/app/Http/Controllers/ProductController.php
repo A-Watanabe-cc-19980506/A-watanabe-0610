@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -14,7 +15,8 @@ class ProductController extends Controller
 
     public function show($id) {
         $product = Product::where('display_flg', 1)->findOrFail($id);
-        return view('product.show', compact('product'));
+        $categories = Category::all();
+        return view('products.show', compact('product','categories'));
     }
     public function category($id)
     {
@@ -22,7 +24,7 @@ class ProductController extends Controller
        $products = \App\Models\Product::where('category_id', $id)
         ->where('display_flg', 1)
         ->get();
-    return view('product.category', compact('category', 'products'));
+    return view('products.category', compact('category', 'products'));
     }
     public function userIndex() {
      $products = \App\Models\Product::all();
