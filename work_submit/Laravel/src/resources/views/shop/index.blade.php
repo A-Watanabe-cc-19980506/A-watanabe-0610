@@ -30,8 +30,8 @@
             </div>
         </div>
         <div class="header_tub">
-            <input id="list" type="radio" name="list" checked>
-            <label for="list" class="list_label">一覧</label>
+            <input id="product" type="radio" name="list" checked>
+            <label for="product" class="list_label">一覧</label>
             <input id="favorite" type="radio" name="list">
             <label for="favorite" class="list_label">お気に入り</label>
             <input id="category" type="radio" name="list">
@@ -41,7 +41,7 @@
     <main>
         <div class="container">
             <!-- 一覧画面 -->
-            <div class="product_section">
+            <div class="product_section" id="product_section">
                 @foreach ($products as $product)
                         <div class="product_content">
                             <a class="product_link" href="{{route('shop.show', ['product' => $product->id])}}">
@@ -58,12 +58,17 @@
                         </div>
                 @endforeach
             </div>
-            <div class="favorite_section">
+            <!-- お気に入り画面 -->
+            <div class="favorite_section" id="favorite_section">
+                favorite
+            </div>
+            <!-- カテゴリ別画面 -->
+            <div class="category_section" id="category_section">
+                category
             </div>
         </div>
     </main>
-    <footer>
-    </footer>
+<script src="{{ asset ('js/shop.js') }}"></script>
 </body>
 </html>
 
