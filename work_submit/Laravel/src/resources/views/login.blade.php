@@ -6,9 +6,18 @@
     </head>
     <body>
         <?php if(Auth::check()) { ?>
-            <div>
-                <p class="title" href="{{route('logout')}}">ログアウト</p>
+        <div class="branch">    
+            <div class="box">
+                <p class="logout" href="{{route('logout')}}">ログアウト</p>
             </div>
+            <div class="box">
+                <form action="{{ route('logout') }}" method="post">
+                    @csrf
+                    <label for="logout"></label>
+                    <input  class="button" type="submit" id="logout" value="ログアウト">
+                </form>
+            </div>
+        </div>
         <?}else{?>
             <div id="container">
                 <p class="title">ログイン</p>

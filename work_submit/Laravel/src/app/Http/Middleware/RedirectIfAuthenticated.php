@@ -19,7 +19,7 @@ class RedirectIfAuthenticated
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+        if(Auth::check()){
             return redirect()->route('index');
         }
         // リクエストの前に処理したい内容を書く

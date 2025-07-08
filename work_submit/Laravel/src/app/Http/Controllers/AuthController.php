@@ -19,10 +19,10 @@ class AuthController extends Controller
      */
     public function __construct()
     {
-            $this->middleware('guest')
-                 ->only(['register', 'confirm', 'complete', 'login', 'login.auth']);
-            $this->middleware('auth')
-                 ->only([ 'logout']);
+      $this->middleware('guest')
+            ->only(['register', 'confirm', 'complete', 'login.auth']);
+      $this->middleware('auth')
+            ->only([ 'logout']);
     }
 
     public function register(){

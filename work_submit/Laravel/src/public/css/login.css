@@ -37,3 +37,31 @@
     bottom: -2rem;
     right: 0px;
 }
+
+.branch {
+    margin-top: 5rem;
+    text-align: center;
+}
+.box {
+    margin-bottom: 3.8rem;
+}
+
+.logout {
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.button {
+    width: 50%;
+    color:white;
+    border:none;
+    height: 7.5%;
+    font-weight: bold;
+    text-decoration: none;
+    text-decoration-color: white;
+}
+
+#logout {
+    background-color: red;
+}

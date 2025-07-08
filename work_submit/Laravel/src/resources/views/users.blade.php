@@ -29,8 +29,6 @@
                             <?php if (Auth::check() != NULL && Auth::user()->role == 1) { ?>
                                 <a class="li_a" href="{{route('admin.index')}}">管理画面</a>
                             </form>
-                            <?}else{?>
-                                <a class="li_a" href="{{route('register')}}">会員登録</a>
                             <?}?>
                         </a>
                     </li>
