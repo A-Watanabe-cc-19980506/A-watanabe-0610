@@ -12,7 +12,6 @@ use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\NotificationController;
 
-
 //管理画面
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     //トップページ
