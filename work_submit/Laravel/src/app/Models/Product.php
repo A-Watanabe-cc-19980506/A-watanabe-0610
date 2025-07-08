@@ -35,5 +35,17 @@ class Product extends Model
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
+
+    public function favorites(){
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function favoritedUsers(){
+        return $this->belongsToMany(User::class, 'favorites', 'product_id', 'user_id');
+    }
+
+    public function isFavoritedBy(User $user){
+        return $this->favoritedUsers()->where('user_id', $user->id)->exists();
+    }
     
 }

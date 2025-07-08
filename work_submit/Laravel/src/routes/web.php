@@ -6,6 +6,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\ShopController;
+use App\Http\Controllers\FavoriteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,9 +32,9 @@ Route::prefix('admin')->name('admin.')->middleware('admin.check')->group(functio
 
 });
 
-Route::get('/', function () {
-  return view('shop'); 
-})->name('shop');
+Route::get('/',[ShopController::class,'index'])->name('shop');
+Route::get('product/detail/{product}', [ShopController::class, 'show'])->name('shop.show');
+
 
 Route::get('/register', function () {
   return view('form'); 
@@ -55,3 +57,5 @@ Route::post('/login/process',[LoginController::class, 'login'])->name('login.sho
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout.shop');
 
 Route::get('/login/check', [LoginController::class, 'loginCheck'])->name('login.check');
+
+Route::post('/products/{product}/favorite', [FavoriteController::class, 'toggle'])->name('products.favorite.toggle')->middleware('auth');

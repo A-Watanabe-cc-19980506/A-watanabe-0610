@@ -40,6 +40,7 @@
     </header>
     <main>
         <div class="container">
+            <!-- 一覧画面 -->
             <div class="product_section">
                 @foreach ($products as $product)
                         <div class="product_content">
@@ -56,6 +57,8 @@
                             </a>
                         </div>
                 @endforeach
+            </div>
+            <div class="favorite_section">
             </div>
         </div>
     </main>
