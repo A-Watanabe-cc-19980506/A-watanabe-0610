@@ -8,6 +8,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Models\Product;
+
 
 class User extends Authenticatable
 {
@@ -53,10 +55,9 @@ class User extends Authenticatable
     public function favorites(): BelongsToMany
     {
         return $this->belongsToMany(
-            Product::class,    
-            'favorites',       
-            'user_id',         
-            'product_id'       
+            Product::class, 
+            'favorites', 
+            'user_id', 
+            'product_id'
         )->withTimestamps();
-    }
-}
+    }}

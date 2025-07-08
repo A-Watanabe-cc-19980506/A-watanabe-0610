@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
@@ -18,5 +19,21 @@ class ProductController extends Controller
             : false;
 
         return view('products.show', compact('product','isFavorited'));
+    }
+
+    public function favoriteList()
+    {
+        $user = Auth::user();
+        $products = $user->favorites()->with('product')->get()->pluck('product');
+
+        return view('products.favorite', compact('products'));
+    }
+
+    public function category($id)
+    {
+        $category = Category::findOrFail($id);
+        $products = $category->products()->get();
+
+        return view('category.index', compact('category', 'products'));
     }
 }

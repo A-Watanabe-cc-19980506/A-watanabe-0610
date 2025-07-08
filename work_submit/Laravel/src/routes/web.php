@@ -6,8 +6,12 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\ProductController as FrontProductController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\NotificationController;
+
 
 //管理画面
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -16,7 +20,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     //お知らせ管理
     Route::resource('product', AdminProductController::class);
     //更新
-    Route::resource('notification', NotificationController::class);
+    Route::resource('notification', AdminNotificationController::class);
 });
 
 // ログイン
@@ -33,6 +37,21 @@ Route::post('/register/complete', [RegisterController::class, 'complete'])->name
 
 // ログイン後のホーム
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/top', [HomeController::class, 'index'])->name('user.top');
 
+//商品詳細
 Route::get('/product/{id}', [FrontProductController::class, 'show'])->name('products.show');
+//カテゴリ別
+Route::get('/category/{id}', [ProductController::class, 'category'])->name('user.product.category');
+//お気に入り
+Route::middleware('auth')->group(function () {
+    // 登録・解除
+    Route::match(['post', 'delete'], '/favorite-toggle/{product}', [FavoriteController::class, 'toggle'])->name('favorite.toggle');
+    //一覧
+    Route::get('/favorites', [FrontProductController::class, 'favoriteList'])->name('products.favorites');
+});
+
+//お知らせ
+Route::get('/notifications', [NotificationController::class, 'index'])->name('user.notification.list');
+Route::get('/notifications/{id}', [NotificationController::class, 'show'])->name('user.notification.detail');
 

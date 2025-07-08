@@ -20,6 +20,10 @@ class HomeController extends Controller
         $products   = Product::all();
         $user = Auth::user();
 
-        return view('home', compact('categories','products','user')); 
+        $favoriteProducts = $user
+            ? $user->favorites()->get()
+            : collect();
+
+        return view('home', compact('categories','products','user', 'favoriteProducts')); 
     }
 }
