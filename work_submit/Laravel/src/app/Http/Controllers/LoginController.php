@@ -14,6 +14,12 @@ class LoginController extends Controller
     return view('login');
   }
 
+  // ログアウト画面
+    public function logout_show()
+    {
+        return view('logout');
+    }
+
   public function login_go(LoginRequest $request)
   {
     $request->validate([

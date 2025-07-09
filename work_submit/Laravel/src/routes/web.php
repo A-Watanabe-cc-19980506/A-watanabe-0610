@@ -5,6 +5,8 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\TopController;
 use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,8 +26,20 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function ()
   Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
   });
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  // 商品一覧
+  Route::get('/product', [ProductController::class, 'product'])->name('product');
+  // 商品一覧post
+  Route::post('/product', [ProductController::class, 'product_post'])->name('product.post');
+  // 商品登録画面を表示
+  Route::get('/product/add', [ProductController::class, 'see'])->name('product.see');
+  // 商品を登録
+  Route::post('/product/add', [ProductController::class, 'add'])->name('product.add');
+  // 商品詳細
+  Route::get('/product/detail', [ProductController::class, 'product_detail'])->name('product.detail');
+  // お知らせ登録
+  Route::get('/notification/add', [NotificationController::class, 'notification_add'])->name('notification.add');
+  // お知らせ一覧
+  Route::get('/notification', [NotificationController::class, 'notification'])->name('notification');
 });
 
 // 登録画面
@@ -33,7 +47,7 @@ Route::get('/register', [RegisterController::class, 'register'])->name('register
 // 確認画面
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('confirm');
 // 完了画面
-Route::post('/register/complete',[RegisterController::class, 'complete']
+Route::get('/register/complete',[RegisterController::class, 'complete']
 )->name('complete');
 
 // ログイン
@@ -41,7 +55,8 @@ Route::get('/login', [LoginController::class, 'login'])->middleware('guest')->na
 Route::post('/login', [LoginController::class, 'login_go'])->name('login_go');
 // ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+// ログアウト画面
+Route::get('/logout/info', [LoginController::class, 'logout_show'])->name('logout.show');
 
 // top画面
 Route::get('/', [TopController::class, 'top'])->name('top');
-

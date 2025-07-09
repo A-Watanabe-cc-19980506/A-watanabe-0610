@@ -40,9 +40,10 @@
 
 .register_non{
   position: absolute;
-  right: -110px;
+  right: 0px;
   width: 50%;
-  margin: auto;
+  margin-top: -5px;
+  margin-right: -36px;
 }
 
 .error_mes{
@@ -51,4 +52,8 @@
 
 .error{
   color: red;
+}
+
+.logout_title{
+  margin-bottom: 55px;
 }
