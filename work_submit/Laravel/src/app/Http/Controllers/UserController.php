@@ -28,10 +28,10 @@ class UserController extends Controller
             $users = DB::table('users')
                 ->where('email', $request->email)
                 ->value('role');
-            if ($users == User::users) {
-                return redirect('/'); //0
+            if ($users == User::USERS) {
+                return redirect('/'); //ユーザー
             } else
-                return redirect('admin'); //1
+                return redirect('admin'); //管理者
         }
 
         return back()->withErrors([
@@ -65,7 +65,7 @@ class UserController extends Controller
             'first_name_kanji' => $request->first_name_kanji,
             'email' => $request->email,
             'password' =>Hash::make($request->input('password')),
-            'role' => User::users,
+            'role' => User::USERS,
         ];
         session()->put('users', $users);
         

@@ -27,8 +27,8 @@ class User extends Authenticatable
         'password',
     ];
 
-    public const manager = 1;
-    public const users = 0;
+    public const ADMIN = 1;
+    public const USERS = 0;
 
     /**
      * The attributes that should be hidden for serialization.
