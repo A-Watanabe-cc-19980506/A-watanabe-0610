@@ -38,14 +38,13 @@
     </div>
     <label class="input_label" for="email">メールアドレス</label>
     <br>
-    <input class="text_input" value="{{$users['email']}}" style="margin-bottom:20px;" id="email" type="email"
-      name="email" readonly>
+    <input class="text_input" value="{{$users['email']}}" id="email" type="email" name="email" readonly>
     <br>
     <form method="post" action="{{ route('completed') }}">
       @csrf
       <input class="submit_btn" type="submit" value="登録">
     </form>
-      <input class="back_btn" type="button" name='back' onclick="history.back()" value="戻る">
+    <input class="back_btn" type="button" name='back' onclick="history.back()" value="戻る">
   </div>
 </body>
 

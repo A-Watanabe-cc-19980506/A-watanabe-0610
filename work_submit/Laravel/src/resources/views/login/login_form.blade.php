@@ -18,15 +18,14 @@
     @enderror
       <label class="input_label" for="email">メールアドレス</label>
       <br>
-      <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email"
-      value="{{ old('email') }}" required>
+      <input class="text_input" id="email" type="email" name="email" value="{{ old('email') }}" required>
       @error('email')
       <div class="error_message">{{ $message }}</div>
     @enderror
       <br>
       <label class="input_label" for="password">パスワード</label>
       <br>
-      <input class="text_input" id="password" type="password" name="password" required>
+      <input class="text_input_pass" id="password" type="password" name="password" required>
       <br>
       @error('password')
       <div class="error_message">{{ $message }}</div>
