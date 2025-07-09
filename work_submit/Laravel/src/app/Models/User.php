@@ -13,6 +13,10 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
      protected $table = 'users';
+
+    public const ROLE_GENERAL = 0;
+    public const ROLE_ADMIN = 1;
+
     /**
      * The attributes that are mass assignable.
      *

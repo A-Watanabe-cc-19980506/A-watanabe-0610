@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
+use App\Models\User;
 
 
 class LoginController extends Controller
@@ -40,7 +41,7 @@ class LoginController extends Controller
       $request->session()->regenerate();
 
       $user = Auth::user();
-      if ($user->role == 1) {
+      if ($user->role == User::ROLE_ADMIN) {
         return redirect('/admin'); // 管理者なら管理画面へ
       } else {
         return redirect('/'); // 一般ユーザーは通常画面へ

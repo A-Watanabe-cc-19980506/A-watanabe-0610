@@ -37,7 +37,7 @@ class RegisterController extends Controller
       'first_name_kanji' => $data['first_name_kanji'],
       'email' => $data['email'],
       'password' => Hash::make($data['password']),
-      'role' => 0, // 例: 一般ユーザー
+      'role' => User::ROLE_GENERAL, // 一般ユーザー
     ]);
     $request->session()->forget('register_data');
     return view('complete');
