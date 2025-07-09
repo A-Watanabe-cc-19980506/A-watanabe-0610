@@ -15,10 +15,10 @@ class LoginController extends Controller
   }
 
   // ログアウト画面
-    public function logout_show()
-    {
-        return view('logout');
-    }
+  public function logout_show()
+  {
+    return view('logout');
+  }
 
   public function login_go(LoginRequest $request)
   {

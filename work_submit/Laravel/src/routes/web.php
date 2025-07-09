@@ -20,12 +20,11 @@ use App\Http\Controllers\Admin\NotificationController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () 
+Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' => ['auth', 'is_admin'],
+], function ()
 {
   // 管理者なら管理者画面へ
-  Route::middleware(['auth', 'is_admin'])->group(function () {
-    Route::get('/', [AdminController::class, 'index'])->name('index');
-  });
+  Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品一覧
   Route::get('/product', [ProductController::class, 'product'])->name('product');
   // 商品一覧post
@@ -47,7 +46,7 @@ Route::get('/register', [RegisterController::class, 'register'])->name('register
 // 確認画面
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('confirm');
 // 完了画面
-Route::get('/register/complete',[RegisterController::class, 'complete']
+Route::post('/register/complete',[RegisterController::class, 'complete']
 )->name('complete');
 
 // ログイン
@@ -56,7 +55,7 @@ Route::post('/login', [LoginController::class, 'login_go'])->name('login_go');
 // ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // ログアウト画面
-Route::get('/logout/info', [LoginController::class, 'logout_show'])->name('logout.show');
+Route::get('/logout', [LoginController::class, 'logout_show'])->name('logout.show');
 
 // top画面
 Route::get('/', [TopController::class, 'top'])->name('top');
