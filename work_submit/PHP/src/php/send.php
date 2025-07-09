@@ -17,7 +17,6 @@ if (empty($_POST["name"])) {
     $name = htmlspecialchars($_POST["name"]);
 }
 
-
 $ages = [
     "20歳未満",
     "20～29歳",
