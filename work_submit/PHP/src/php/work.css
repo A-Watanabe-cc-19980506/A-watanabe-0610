@@ -501,7 +501,7 @@ html {
   height: 80px;
 }
 
-.formrow:last-child {
+.form_row:last-child {
   border-bottom: 1px solid silver;
 }
 
@@ -703,4 +703,9 @@ footer {
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   border-right: 1px solid silver;
+}
+
+.error {
+  margin: 0;
+  color: red !important;
 }

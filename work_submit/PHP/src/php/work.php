@@ -1,5 +1,9 @@
 <?php
 session_start();
+$errors = $_SESSION["errors"] ?? [];
+$old = $_SESSION["old"] ?? [];
+unset($_SESSION["errors"]);
+unset($_SESSION["old"]);
 ?>
 
 <html>
@@ -167,19 +171,23 @@ session_start();
                     <div class="cbutton buttun_3"></div>
                 </div>
             </div>
-            
+
             <h2 id="link" class="subt">お問い合わせ</h2>
             <div class="inquiry">
                 <form id="main_form" action="send.php" method="post">
+                    <input type="hidden" name="inquiry" value="お問合せ内容">
                     <div class="row">
                         <div class="form_item">
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" required maxlength="30">
+                            <?php if (!empty($errors['name'])): ?>
+                                <p class="error"><?= htmlspecialchars($errors['name']) ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
-                      <?php
+                    <?php
                     $ages = [
                         "20歳未満",
                         "20～29歳",
@@ -195,7 +203,7 @@ session_start();
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                            <select class="form_select" name="age">
+                            <select class="form_select" name="age" value="age">
                                 <?php foreach ($ages as $age): ?>
                                     <option value="<?= htmlspecialchars($age) ?>">
                                         <?= htmlspecialchars($age) ?>
@@ -214,12 +222,12 @@ session_start();
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性"><label
-                                    for="radio1">男性</label>
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性"
+                                    required><label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"><label
-                                    for="radio2">女性</label>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"
+                                    required><label for="radio2">女性</label>
                             </div>
                             <?php if (!empty($errors['gender'])): ?>
                                 <p class="error"><?= htmlspecialchars($errors['gender']) ?></p>

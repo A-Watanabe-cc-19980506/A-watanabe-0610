@@ -1,15 +1,13 @@
 <?php
+session_start();
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $name = $_POST["name"];
     $age = $_POST["age"];
     $gender = $_POST["gender"];
     $content = $_POST["content"];
 } else {
-    header("Location: work.php");
-    exit();
+   header("Location: work.php");
 }
-
-$errors = [];
 
 if (empty($_POST["name"])) {
     $errors["name"] = "この項目は必須です。";
@@ -54,7 +52,7 @@ if (!empty($errors)) {
     session_start();
     $_SESSION["errors"] = $errors;
     $_SESSION["old"] = $_POST;
-    header("location: work.php");
+    header("location: work.php#link");
     exit();
 }
 ?>
@@ -120,9 +118,10 @@ if (!empty($errors)) {
         <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button">
             <input type="submit" value="送信" class="formbutton">
+  
+</form>
             <input type="button" value="戻る" onclick="history.back();" class="formbutton">
         </div>
-    </form>
 </body>
 
 </html>

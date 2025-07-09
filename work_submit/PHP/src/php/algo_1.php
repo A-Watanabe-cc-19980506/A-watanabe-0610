@@ -8,7 +8,7 @@ $list3 = array(2000,2010,2030,2040); -->
 
 <?php
 $list1 = array(1,91,111,201);
-function sumlist1($list1){
+function sumList1($list1){
     $sum1 = 0;
     for($i = 0; $i < count($list1); $i++){
         $sum1 += $list1[$i];
@@ -16,12 +16,12 @@ function sumlist1($list1){
     return $sum1;
 }
 
-echo sumlist1($list1)."<br>";
+echo sumList1($list1)."<br>";
 ?>
 
 <?php
 $list2 = array(1,100,101,301);
-function sumlist2($list2){
+function sumList2($list2){
     $sum2 = 0;
     $i = 0;
     while($i< count($list2)){
@@ -30,12 +30,12 @@ function sumlist2($list2){
     }
     return $sum2;
 }
-echo sumlist2($list2)."<br>";
+echo sumList2($list2)."<br>";
 ?>
 
 <?php
 $list3 = array(2000,2010,2030,2040);
-function sumlist3($list3){
+function sumList3($list3){
     $sum3 = 0;
     foreach($list3 as $num){
         $sum3
@@ -43,5 +43,5 @@ function sumlist3($list3){
     }
     return $sum3;
 }
-echo sumlist3($list3)."<br>";
+echo sumList3($list3)."<br>";
 ?>

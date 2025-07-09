@@ -143,7 +143,7 @@ function grade($score){
 
     if($bad >= 2){
       echo "不可が{$bad}つあるので、落第です。<br>";
-    }elseif($bad >=1 and $total >= 150){
+    }elseif($total >= 150){
       echo "合計点数が{$total}点なので、落第です。<br>";
     }
     echo "<br>";
