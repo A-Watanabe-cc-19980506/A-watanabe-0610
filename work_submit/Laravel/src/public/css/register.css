@@ -1,0 +1,161 @@
+/* 会員登録画面、確認画面 */
+
+.register_form{
+  padding-top: 50px;
+  width: 50%;
+  margin: auto;
+}
+
+.register_title{
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.register_label{
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.register_input{
+  border: solid 1px lightgray;
+  width: 100%;
+  background-color: white; 
+  margin: 0%;
+  font-size: 0.85rem;
+}
+
+.confirm_p{
+  display: flex;
+  align-items: center;
+}
+
+.separate_name{
+  width: 100%;
+  display: flex;
+  height: 7%;
+  margin-bottom: 30px;
+}
+
+.separate_name_small{
+  width: 50%;
+  display: flex;
+  height: 100%;
+}
+
+.name_95{
+  width: 95%;
+}
+
+.name_5{
+  width: 5%;
+}
+
+.register_input_large{
+  margin-bottom: 30px;
+  height: 5.6%;
+}
+
+.register_input_small{
+  weight: 100%;
+  height: 80%;
+}
+
+.register_form_button{
+  color: white;
+  width: 100%;
+  height: 7%;
+  border: none;
+  font-weight: bold;
+}
+
+.log_form_button{
+  background-color: red;
+  width: 100%;
+  color: white;
+  border: none;
+  height: 5.6%;
+  font-weight: bold;
+}
+.return_form_button{
+  width: 100%;
+  color: white;
+  border: none;
+  height: 5.6%;
+  font-weight: bold;
+  margin-top: 15px;
+  font-size: 0.85rem;
+  align-items: center;
+  display: flex;
+  justify-content: space-around;
+}
+.button_1 {
+  display: flex;
+  background-color: red;
+  height: 5.6%;
+  color: white;
+  width: 100%;
+  border: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  justify-content: space-around;
+  align-items: center;
+  text-decoration: none;
+}
+
+.button_2 a{
+  display: flex;
+  color: white;
+  font-weight: bold;
+  font-size: 0.85rem;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.button_2{
+  background-color: rgb(0,100,255);
+}
+
+.register_confirm_p{
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.error{
+  color: red;
+  font-size: 12px;
+}
+
+/* 完了画面 */
+.complete_body{
+  padding-top: 50px;
+  width: 50%;
+  margin: auto;
+}
+
+.complete_btn{
+  width: 100%;
+  height: 5.6%;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.complete_btn a{
+  color: white;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+.btn_1{
+  background-color: red;
+}
+.btn_2{
+  background-color: rgb(0,100,255);;
+}
+.complete_user{
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
