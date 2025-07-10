@@ -73,7 +73,7 @@ class AuthController extends Controller
       //ログイン認証
       if($auth){
         //管理者かどうかチェック
-        if (Auth::user()->role == 1) {
+        if (Auth::user()->role == User::ADMIN) {
           return redirect()->route('admin.index');
         }else{
           return redirect()->route('index');}
