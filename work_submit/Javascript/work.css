@@ -64,8 +64,6 @@ html {
   .nav-unshown {
     display:none;
   }
-  
-  /*アイコンのスペース*/
   #nav-open {
     display: inline-block;
     width: 30px;
