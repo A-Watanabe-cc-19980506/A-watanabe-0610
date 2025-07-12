@@ -41,7 +41,7 @@
     <main>
         <div class="container">
             <!-- 一覧画面 -->
-            <div class="product_section" id="product_section">
+            <div class="list_section" id="product_section">
                 @foreach ($products as $product)
                         <div class="product_content">
                             <a class="product_link" href="{{route('shop.show', ['product' => $product->id])}}">
@@ -59,12 +59,44 @@
                 @endforeach
             </div>
             <!-- お気に入り画面 -->
-            <div class="favorite_section" id="favorite_section">
-                favorite
+            <div class="list_section" id="favorite_section">
+                @auth
+                    @foreach ($favorites as $favorite)
+                            <div class="product_content">
+                                <a class="product_link" href="{{route('shop.show', ['product' => $favorite->product->id])}}">
+                                    <div class="product_link_div">
+                                        <div class="product_img">
+                                            <img src="{{ asset('storage/' . $favorite->product->image_path) }}" alt="現在の商品画像" class="current-image">
+                                        </div>
+                                        <div class="product_info">
+                                            <div class="product_name">{{ $favorite->product->name }}</div>
+                                            <div class="product_price">¥{{round($favorite->product->price * 1.1)}}</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                    @endforeach
+                @endauth
+                @guest
+                <div>お気に入り機能はログインするとご利用できます。</div>
+                @endguest
             </div>
             <!-- カテゴリ別画面 -->
-            <div class="category_section" id="category_section">
-                category
+            <div class="list_section" id="category_section">
+                @foreach ($categories as $category)
+                    <div class="product_content">
+                        <a class="product_link" href="#">
+                            <div class="product_link_div">
+                                <div class="product_img">
+                                    <img src="{{ asset($category->category_img_path) }}" alt="現在の商品画像" class="current-image">
+                                </div>
+                                <div class="product_info">
+                                    <div class="product_name">{{ $category->category }}</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
             </div>
         </div>
     </main>

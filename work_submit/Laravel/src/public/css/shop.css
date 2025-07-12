@@ -52,7 +52,7 @@ a{
 .li_a{
     text-decoration: none;
     color: black;
-    font-size: 0.8rem;　　　
+    font-size: 0.8rem;
 }
 
 .header_tub{
@@ -91,7 +91,7 @@ img{
     padding-top: 50px;
 }
 
-.product_section{
+.list_section{
     display: flex;
     flex-wrap: wrap;
     column-gap: 20px;
