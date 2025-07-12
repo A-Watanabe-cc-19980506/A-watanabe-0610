@@ -13,7 +13,7 @@
             <div class="null_section"></div>
             <div class="nav_section">
                 <ul class="nav_list">
-                    <li class="header_li"><a class="li_a" href="{{ route('shop') }}">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{ route('notification.list') }}">お知らせ</a></li>
                     @auth
                         @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
                             <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
@@ -61,21 +61,23 @@
             <!-- お気に入り画面 -->
             <div class="list_section" id="favorite_section">
                 @auth
-                    @foreach ($favorites as $favorite)
-                            <div class="product_content">
-                                <a class="product_link" href="{{route('shop.show', ['product' => $favorite->product->id])}}">
-                                    <div class="product_link_div">
-                                        <div class="product_img">
-                                            <img src="{{ asset('storage/' . $favorite->product->image_path) }}" alt="現在の商品画像" class="current-image">
-                                        </div>
-                                        <div class="product_info">
-                                            <div class="product_name">{{ $favorite->product->name }}</div>
-                                            <div class="product_price">¥{{round($favorite->product->price * 1.1)}}</div>
-                                        </div>
+                    @forelse ($favorites as $favorite)
+                        <div class="product_content">
+                            <a class="product_link" href="{{route('shop.show', ['product' => $favorite->product->id])}}">
+                                <div class="product_link_div">
+                                    <div class="product_img">
+                                        <img src="{{ asset('storage/' . $favorite->product->image_path) }}" alt="現在の商品画像" class="current-image">
                                     </div>
-                                </a>
-                            </div>
-                    @endforeach
+                                    <div class="product_info">
+                                        <div class="product_name">{{ $favorite->product->name }}</div>
+                                        <div class="product_price">¥{{round($favorite->product->price * 1.1)}}</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    @empty
+                        <p>お気に入り登録されている商品はありません。</p>
+                    @endforelse
                 @endauth
                 @guest
                 <div>お気に入り機能はログインするとご利用できます。</div>
@@ -85,13 +87,13 @@
             <div class="list_section" id="category_section">
                 @foreach ($categories as $category)
                     <div class="product_content">
-                        <a class="product_link" href="{{route('category_list', ['category' => $category->id])}}">
+                        <a class="product_link" href="{{route('category.list', ['category' => $category->id])}}">
                             <div class="product_link_div">
                                 <div class="product_img">
                                     <img src="{{ asset($category->category_img_path) }}" alt="現在の商品画像" class="current-image">
                                 </div>
                                 <div class="product_info">
-                                    <div class="product_name">{{ $category->category }}</div>
+                                    <div>{{ $category->category }}</div>
                                 </div>
                             </div>
                         </a>

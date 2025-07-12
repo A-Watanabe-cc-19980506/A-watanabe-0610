@@ -15,7 +15,7 @@
             <div class="null_section"></div>
             <div class="nav_section">
                 <ul class="nav_list">
-                    <li class="header_li"><a class="li_a" href="{{ route('shop') }}">お知らせ</a></li>
+                    <li class="header_li"><a class="li_a" href="{{ route('notification.list') }}">お知らせ</a></li>
                     @auth
                         @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
                             <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>

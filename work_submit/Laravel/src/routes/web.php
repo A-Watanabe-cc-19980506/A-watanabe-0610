@@ -5,7 +5,8 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\NotificationController; 
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\FavoriteController;
 
@@ -28,14 +29,15 @@ Route::prefix('admin')->name('admin.')->middleware('admin.check')->group(functio
   Route::resource('products', ProductController::class);
 
   // ⚪︎ニュース管理のルート
-  Route::resource('notifications', NotificationController::class);
+  Route::resource('notifications', AdminNotificationController::class);
 
 });
 
 Route::get('/',[ShopController::class,'index'])->name('shop');
 Route::get('/product/detail/{product}', [ShopController::class, 'show'])->name('shop.show');
-Route::get('/category/{category}',[ShopController::class,'categoryList'])->name('category_list');
-
+Route::get('/category/{category}',[ShopController::class,'category_list'])->name('category.list');
+Route::get('/notification',[NotificationController::class,'index'])->name('notification.list');
+Route::get('/notification/{notification}',[NotificationController::class,'show'])->name('notification.detail');
 
 
 Route::get('/register', function () {

@@ -205,3 +205,22 @@ img{
 .category_title {
     text-align: center;
 }
+.product_name{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px;
+}
+.notification_title{
+    margin-block-start: 0;
+}
+.blue_link{
+    color: blue;
+    text-decoration: underline;
+}
+.notification_list{
+    display: flex;
+}
+.notification_text{
+    white-space: pre-line;
+}
