@@ -20,4 +20,11 @@ class ShopController extends Controller
     public function show(Product $product){
         return view('shop.show', compact('product'));
     }
+
+    public function categoryList(Category $category){
+
+        $products = $category->products()->get();
+
+        return view('shop.category.list', compact('products', 'category'));
+    }
 }

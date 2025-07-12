@@ -85,7 +85,7 @@
             <div class="list_section" id="category_section">
                 @foreach ($categories as $category)
                     <div class="product_content">
-                        <a class="product_link" href="#">
+                        <a class="product_link" href="{{route('category_list', ['category' => $category->id])}}">
                             <div class="product_link_div">
                                 <div class="product_img">
                                     <img src="{{ asset($category->category_img_path) }}" alt="現在の商品画像" class="current-image">
