@@ -3,27 +3,27 @@
     background-color: lightgray;
 }
 
-#表メイン{
+#list-maine{
     border-collapse: collapse;
 }
 
-.表-th{
+.list-th{
    border-top: solid 1px gray; 
    border-left: solid 1px gray;
    border-right: solid 1px gray;
 }
 
-.表-td{
+.list-td{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     text-align: center;
 }
 
-.表-td_bottom{
+.list-td_bottom{
     border-bottom: solid 1px gray;
 }
 
-.表-td_right{
+.list-td_right{
     border-right: solid 1px gray;
 }
 
@@ -32,7 +32,7 @@
     font-weight: bold;
 }
 
-.イメージ{
+.image{
     margin: auto;
     text-align: center;
 }
@@ -42,7 +42,7 @@
     margin: auto;
 }
 
-.コンテンツ{
+.content{
     list-style: none;
     padding-left: 0;
 }
@@ -51,7 +51,7 @@
     color: red;
 }
 
-.トップ{
+.top{
     width: 1000px;
     height: 500px;
     background-color: gray;
@@ -59,7 +59,7 @@
     position: relative;
 }
 
-.円左トップ{
+.yen-left-top{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -67,7 +67,7 @@
     background-color: lightgray;
 }
 
-.ダイヤモンド左トップ{
+.diamond-left-top{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -77,7 +77,7 @@
     background-color: lightgray;
 }
 
-.ダイヤモンド右トップ{
+.diamond-right-top{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -86,7 +86,7 @@
     right: 0px;
 }
 
-.円右トップ{
+.yen-right-top{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -96,7 +96,7 @@
     background-color: lightgray;
 }
 
-.ダイヤモンド左下{
+.diamond-bottom-left{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -106,7 +106,7 @@
     transform: rotate(45deg);
 }
 
-.円左下{
+.yen-bottom-left{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -115,7 +115,7 @@
     background-color: lightgray;
 }
 
-.ダイヤモンド右下{
+.diamond-bottom-right{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -125,7 +125,7 @@
     transform: rotate(45deg);
 }
 
-.円右下{
+.yen-bottom-right{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -135,13 +135,13 @@
     background-color: lightgray;
 }
 
-.配置{
+.arrangement{
     position: absolute;
     top: 200px;
     left: 350px;
 }
 
-.配置-text{
+.arrangement-text{
     color: white;
     text-shadow: 2px 2px black;
 }
