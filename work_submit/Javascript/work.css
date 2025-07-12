@@ -1,0 +1,558 @@
+#link_minbox{ /*ナビ全体*/
+    background-color: aliceblue;
+    position: fixed; /*固定*/
+    top: 0; /*画面の一番上に表示し余白消し*/
+    width: 100%;
+    height: 10%;
+    z-index: 1000; /*要素の前面に表示画像が重ならない用に*/
+   display: flex;
+   justify-content: space-between;
+}
+.link_namebox{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.link_name{ /*株式会社*/
+    font-family: serif;
+    font-size: 1.5vw;
+}
+.link_1box{ /*ナビ部分余白*/
+    margin: 10px 20px 0 0;
+    width: 15px 7.94px 0 0;
+}
+#link_box{ /*横並び*/
+    display: flex;
+    list-style-type: none;
+    padding: 0 ;
+    align-items: center;
+}
+.link_box1{ /*ナビ*/
+    font-family: serif;
+    font-size: 1.1vw;
+    text-decoration: none;
+    color: black;
+}
+.link_1{
+    padding: 0 15px;
+}
+#nav_box{/*ハンバーガー*/
+    position: fixed;
+}
+.input_box_min{
+    display: none;
+}
+#label_box{
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    vertical-align: middle;
+}
+#label_box span,
+#label_box span:before,
+#label_box span:after {
+    position: absolute;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background: #555;
+    display: block;
+    content: '';
+    cursor: pointer;
+}
+#label_box span:before {
+    bottom: -8px;
+}
+#label_box span:after {
+    bottom: -16px;
+}
+#input_box2{
+    display: none;
+    position: fixed;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    transition: .3s ease-in-out;
+}
+#nav_minbox{
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background: #fff;
+    transition: .3s ease-in-out;
+    -webkit-transform: translateX(-105%);
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+}
+.ul_mainbox{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+.li_navbox{
+    padding: 0 15px;
+}
+.li_navminbox{
+    text-decoration: none;
+    font-family: serif;
+    font-size: 3vw;
+    color: black;
+}
+#input_box:checked ~ 
+#input_box2 {
+    display: block;
+    opacity: .5;
+}
+#input_box:checked ~ 
+#nav_minbox {
+    -webkit-transform: translateX(0%);
+    transform: translateX(0%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, 15);
+}
+.title_box{
+    filter: opacity(80%);
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 38vw;
+    position: relative;
+}
+.img_box{
+    position: absolute;
+    transform: translate(-50%,-50%);
+    top: 50%;
+    left: 50%;
+}
+.title_1{
+    color: white;
+    font-family: serif;
+    font-size: 6vw;
+    font-weight: bold;
+    opacity: 0;
+}
+.title_1_after{
+}
+.title_box2_min{
+    height: 1px;
+    display: block;
+    padding-top: 120px;
+    margin-top: -105px;
+/*    padding-top: 40px;*/
+/*    margin-top: -20px;*/
+    padding-bottom: 35px;
+    font-family: serif;
+    text-align: center;
+}
+#life_main{
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+.life_box{
+    width: 33%;
+    border-radius: 8%;
+    border: solid 3px silver;
+    margin-top: 50px;
+}
+.life_box_2{
+    width: 33%;
+    border-radius: 8%;
+    border: solid 3px silver;
+    margin-top: 50px;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+.life_1_box{
+    width: 100px;
+    height: 100px;
+    background: #ff7f50;
+    border-radius: 50%;
+    margin: auto;
+}
+.life_1{/*健康*/
+    text-align: center;
+    font-family: serif;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+.life_2{
+    font-family: serif;
+    text-align: center;
+}
+.life_memobox{
+    width: 85%;
+    margin: auto;
+    font-family: serif;
+}
+/*.life_memo{
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}*/
+/*.life_memo.active{
+    opacity: 1;
+}*/
+.life_7_box{
+    width: 100px;
+    height: 100px;
+    background: #e0c0c0;
+    border-radius: 50%;
+    margin: auto;
+}
+.life_7{/*美容*/
+    font-family: serif;
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+.life_8{
+    font-family: serif;
+    text-align: center;
+}
+.life_14_box{
+    width: 100px;
+    height: 100px;
+    background: #D5EAD8;
+    border-radius: 50%;
+    margin: auto;
+}
+.life_14{/*贈品*/
+    font-family: serif;
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+.life_15{
+    font-family: serif;
+    text-align: center;
+}
+.scroll-trigger{
+    opacity: 0;
+    animation: fade-in 1s ease-in-out forwards;
+    animation-play-state: paused;
+}
+.fade-in-active{
+    animation-play-state: running;
+}
+@keyframes fade-in {
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+#title_box3{/*果物紹介*/
+    height: 1px;
+    display: block;
+    padding-top: 120px;
+    margin-top: -105px;
+/*    padding-top: 40px;*/
+/*    margin-top: -20px;*/
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+    /*font-family: serif;
+    text-align: center;
+    padding-top: 18px;
+    font-size: 24px;*/
+}
+#fruits_box{/*フルーツ全体*/
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+.content {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    visibility: hidden;
+}
+.content.active {
+    visibility: visible;
+}
+.fruits_box1{
+}
+.fruits_box2{
+}
+.fruits_box3{
+}
+.fruits_imgbox{
+    width: 50%;
+    
+}
+.fruits_img{
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;   
+}
+.orenge_text{
+    background-color: orange;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+    outline: none;
+}
+.fruits_title{
+    font-family: serif;
+    text-align: center;
+    color: white;
+    font-size: 2.6vw;
+}
+.fruits_mintitle{
+    font-family: serif;
+    color: white;
+    font-size: 1.6vw;
+    margin: 0;
+}
+.grapes_text{
+    background-color: #ba55d3;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+    outline: none;
+}
+.strawberry_text{
+    background-color: #dc143c;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+    outline: none;
+}
+.ul_box{
+    list-style: none;
+    padding: 0;
+    flex-direction: column;
+}
+.text_box{
+    font-family: serif;
+    color: white;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+    text-align: left;
+}
+.button_box{
+    width: 50%;
+    height: 50px;
+    display: flex;
+    margin: 50px auto;
+    justify-content: center;
+}
+.box_button{
+    width: 90px;
+    text-align: center;
+}
+.orenge_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    background-color: orange;
+    transform-origin: center;
+    border: none;
+}
+.orenge_button:hover{
+    transform: scale(2.0);
+}
+.grapes_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    background-color: #ba55d3;
+    transform-origin: center;
+    border: none;
+}
+.grapes_button:hover{
+    transform: scale(2.0);
+}
+.strawberry_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    background-color: #dc143c;
+    transform-origin: center;
+    border: none;
+}
+.strawberry_button:hover{
+    transform: scale(2.0);
+}
+#title_box4{
+    height: 1px;
+    display: block;
+    padding-top: 60px;
+    margin-top: -45px;
+/*    padding-top: 40px;*/
+/*    margin-top: -20px;*/
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+    /*font-family: serif;
+    text-align: center;
+    padding-top: 21px;*/
+}
+.question_box{
+    width: 100%;
+    margin: auto;
+}
+.form_box{
+    width: 90%;
+    margin: auto;
+}
+.question_min_box{
+}
+.question_min_box1{
+    display: flex;
+    height: 80px;
+}
+.question_1{
+    width: 30%;
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+.question_2{
+    font-family: serif;
+}
+.question_3{
+    width: 70%;
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    
+}
+.name{
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+
+}
+.name_1{
+    font-size: 8px;
+}
+.select_age{
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+.input_box{
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: 1px solid silver;
+}
+.question_min_box1_last{
+    display: flex;
+    height: 80px;
+    border-bottom: 1px solid silver;
+}
+.p_box{
+    text-align: center;
+    font-family: serif;
+    margin-top: 50px;
+}
+.gender_male{
+    
+}
+.submit_box{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.send_box{
+    border: 1px solid silver;
+}
+.end_box{
+    border-top: 1px solid silver;
+    height: 50px;
+}
+.end_1{
+    text-align: center;
+    font-family: serif;
+    line-height: 25px;
+}
+@media screen and (max-width: 1024px){
+    .title_box{
+        background-size: 100%;
+    }
+    #life_main{
+        display: block;
+    }
+    .life_box_2{
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+    }
+    .life_box{
+        width: 100%;
+    }
+}
+@media screen and (max-width: 400px){
+    #link_minbox{
+        display: none;
+    }
+    #nav_box{
+        z-index: 10002;
+    }
+    .fruits_imgbox{
+        display: none;
+    }
+    .orenge_text{
+        background-image: url(../Javascript/img/orange.jpg);
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .fruits_title{
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .fruits_mintitle{
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .ul_box{
+        list-style: none;
+        padding: 0;
+    }
+    .text_box{
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+    .grapes_text{
+        background-image: url(../Javascript/img/grape.jpg);
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .strawberry_text{
+        background-image: url(../Javascript/img/strawberry.jpg);
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+}
