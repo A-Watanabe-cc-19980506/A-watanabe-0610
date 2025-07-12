@@ -19,10 +19,10 @@ class AuthController extends Controller
      */
     public function __construct()
     {
-            $this->middleware('guest')
-                 ->only(['register', 'confirm', 'complete', 'login', 'login.auth']);
-            $this->middleware('auth')
-                 ->only([ 'logout']);
+      $this->middleware('guest')
+            ->only(['register', 'confirm', 'complete', 'login.auth']);
+      $this->middleware('auth')
+            ->only([ 'logout']);
     }
 
     public function register(){
@@ -73,10 +73,10 @@ class AuthController extends Controller
       //ログイン認証
       if($auth){
         //管理者かどうかチェック
-        if (Auth::user()->role == 1) {
-          return redirect()->route('index');
+        if (Auth::user()->role == User::ADMIN) {
+          return redirect()->route('admin.index');
         }else{
-          return redirect()->route('users');}
+          return redirect()->route('index');}
       }else{
         // ログインに失敗
         $error_msg = [];
@@ -86,11 +86,11 @@ class AuthController extends Controller
     }
 
     public function logout(){
-      if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+      if(Auth::check()){
         Auth::logout();
-        return redirect()->route('users');
+        return redirect()->route('index');
       }else{
         return view('login');
       }
     }
-    }
+  }

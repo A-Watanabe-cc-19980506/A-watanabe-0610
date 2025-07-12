@@ -10,6 +10,6 @@ use App\Models\Favorite;
 class AdminController extends Controller
 {
   public function index(){
-    return redirect()->route('index');
+    return view('admin.index');
   }
 }

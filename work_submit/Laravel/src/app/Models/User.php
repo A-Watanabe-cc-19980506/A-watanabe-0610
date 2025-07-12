@@ -27,6 +27,10 @@ class User extends Authenticatable
         'role'
     ];
 
+    const ADMIN = '1';
+    const NORMAL = '0';
+    const GUEST = null;
+
     /**
      * The attributes that should be hidden for serialization.
      *

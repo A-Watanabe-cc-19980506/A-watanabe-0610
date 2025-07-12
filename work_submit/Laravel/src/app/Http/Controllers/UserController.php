@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\Notification;
 use Carbon\Carbon;
 use App\Models\Favorite;
+use App\Models\User;
 
 class UserController extends Controller
 {
@@ -27,11 +28,13 @@ class UserController extends Controller
 
         //各ユーザーのお気に入り情報を取得
         $favorite = [];
-        if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+        if(Auth::check()){
             $favorite = Favorite::all()->where('user_id',Auth::user()->id)->pluck('product_id')->toArray();
         }
         
-        return view('users',['product_info' => $product_info],['favorite' => $favorite]);
+        $auth_info = User::all();
+
+        return view('users',['product_info' => $product_info],['favorite' => $favorite],['auth_info' => $auth_info]);
     }
     public function productDetail (Request $request){
         //連想配列定義
@@ -40,7 +43,7 @@ class UserController extends Controller
 
         //各ユーザーのお気に入り情報を取得
         $favorite = [];
-        if(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0){
+        if(Auth::check()){
             $favorite = Favorite::all()->where('user_id',Auth::user()->id)->pluck('product_id')->toArray();
         }
         

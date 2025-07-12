@@ -6,7 +6,7 @@ use Auth;
 use Closure;
 use Illuminate\Http\Request;
 
-class Users
+class Is_admin
 {
     /**
      * Handle an incoming request.
@@ -17,8 +17,8 @@ class Users
      */
     public function handle(Request $request, Closure $next)
     {
-        if(!(Auth::id() != NULL && Auth::user()->role == 1 || Auth::id() != NULL && Auth::user()->role == 0)){
-            return redirect()->route('users');
+        if(!(Auth::id() != NULL && Auth::user()->role == 1)){
+            return redirect()->route('index');
         }
         // リクエストの前に処理したい内容を書く
         $response = $next($request);

@@ -7,16 +7,16 @@
     @csrf
     <div id="container">
       <div class="btns">
-        <a class="btn_product" href="{{ route('products.create') }}">商品登録</a>
+        <a class="btn_product" href="{{ route('admin.products.create') }}">商品登録</a>
       </div>  
       <div class="btns">
-        <a class="btn_product" href="{{ route('products.index') }}">商品一覧</a>
+        <a class="btn_product" href="{{ route('admin.products.index') }}">商品一覧</a>
       </div>  
       <div class="btns">
-        <a class="btn_notification" href="{{ route('notifications.create') }}">お知らせ登録</a>
+        <a class="btn_notification" href="{{ route('admin.notifications.create') }}">お知らせ登録</a>
       </div>  
       <div class="btns">
-        <a class="btn_notification" href="{{ route('notifications.index') }}">お知らせ一覧</a>
+        <a class="btn_notification" href="{{ route('admin.notifications.index') }}">お知らせ一覧</a>
       </div>  
       <div class="btns">
         <a class="btn_user_index"  href="{{ route('index') }}">ユーザー画面</a>
