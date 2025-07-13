@@ -45,17 +45,5 @@ class ProductController extends Controller
         $products = \App\Models\Product::all();
         return view('admin.user.index', compact('products'));
     }
-    public function favoriteList()
-    {
-        if (!auth()->check()) {
-            return redirect()->route('login');
-        }
-        $user = auth()->user();
-
-        $favoriteProductIds = $user->favorites()->pluck('product_id');
-
-        $favorite_products = \App\Models\Product::whereIn('id', $favoriteProductIds)->get();
-
-        return view('favorites.index', compact('favorite_products'));
-    }
+  
 }

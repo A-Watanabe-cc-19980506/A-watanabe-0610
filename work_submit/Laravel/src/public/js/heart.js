@@ -2,8 +2,13 @@ window.addEventListener('DOMContentLoaded', function () {
     const heart = document.getElementById('fav_icon');
     if (!heart) return;
 
+    let isProcessing = false; 
+
     heart.addEventListener('click', function (e) {
         e.preventDefault();
+
+        if (isProcessing) return; 
+        isProcessing = true;     
 
         const productId = heart.dataset.productId;
 
@@ -24,6 +29,11 @@ window.addEventListener('DOMContentLoaded', function () {
                 heart.classList.remove('fav_on');
             }
         })
-    
+        .catch(error => {
+            console.error('error:', error);
+        })
+        .finally(() => {
+            isProcessing = false; 
+        });
     });
 });
