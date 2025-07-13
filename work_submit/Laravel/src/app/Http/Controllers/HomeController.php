@@ -9,20 +9,28 @@ use App\Models\Notification;
 
 class HomeController extends Controller
 {
-    public function show($id) {
-        $notification = Notification::find($id);
-        return view('admin.notifications.show', compact('notification'));
-    }
     public function index()
     {
-        $categories = Category::all();
-        $products = Product::all();
-        $notifications = \App\Models\Notification::orderBy('created_at', 'desc')->get();
+        $categories = \App\Models\Category::all();
+        $products = \App\Models\Product::where('display_flg', 1)->with('category')->get();
 
-        if (auth()->check() && auth()->user()->is_admin) {
-        return view('admin.home', compact('categories', 'products', 'notifications'));
-        } else {
-        return view('home', compact('categories', 'notifications', 'products'));
+        $favorite_products = [];
+        if (auth()->check()) {
+            $favoriteProductIds = auth()->user()->favorites()->pluck('product_id');
+            $favorite_products = \App\Models\Product::whereIn('id', $favoriteProductIds)->get();
         }
+
+        return view('home', compact('categories', 'products', 'favorite_products'));
+    }
+    public function favoriteList()
+    {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+        $user = auth()->user();
+
+        $favorite_products = Product::whereIn('id', $user->favorites()->pluck('product_id'))->get();
+
+        return view('favorites.index', compact('favorite_products'));
     }
 }

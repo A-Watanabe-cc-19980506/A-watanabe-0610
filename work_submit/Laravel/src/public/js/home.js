@@ -1,8 +1,8 @@
-window.addEventListener('DOMContentLoaded', function() {
-    
+window.addEventListener('DOMContentLoaded', function () {
     const listTab = document.getElementById('list');
     const favoriteTab = document.getElementById('favorite');
     const categoryTab = document.getElementById('category');
+
     const listContent = document.getElementById('list_content');
     const favoriteContent = document.getElementById('favorite_content');
     const categoryContent = document.getElementById('category_content');
@@ -18,6 +18,4 @@ window.addEventListener('DOMContentLoaded', function() {
     [listTab, favoriteTab, categoryTab].forEach(tab => {
         tab.addEventListener('change', toggleContent);
     });
-    
 });
-

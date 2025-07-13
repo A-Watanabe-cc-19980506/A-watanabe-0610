@@ -1,0 +1,14 @@
+.notification-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.notification-date {
+    min-width: 100px;
+    margin-right: 10px;
+}
+
+.notification-title {
+    word-break: break-all;
+}

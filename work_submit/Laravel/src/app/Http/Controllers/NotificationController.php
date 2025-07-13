@@ -8,13 +8,18 @@ class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = Notification::latest()->get();
-        return view('notification.index', compact('notifications'));
+        $now = now(); 
+        $notifications = Notification::where('start_at', '<=', $now)
+        ->where('end_at', '>=', $now)
+        ->orderBy('start_at', 'desc')
+        ->get();
+        
+        return view('notifications.index', compact('notifications'));
     }
 
     public function show($id)
     {
        $notification = Notification::findOrFail($id);
-        return view('notification.show', compact('notification'));
+        return view('notifications.show', compact('notification'));
     }
 }

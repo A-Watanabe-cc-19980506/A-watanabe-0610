@@ -1,41 +1,19 @@
 <html>
-    <head>
-        <title>{{ $product->name }}</title>
-        <link rel="stylesheet" href="{{ asset('css/show.css') }}">
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-    </head>
-    <body>
-    <header class="top_area">
-        <div class="header_list">
-            <div class="start-section">
-                <a href="{{ route('home') }}">
-                    <img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像" class="logo">
-                </a>
-            </div>
-            <div class="center-section"></div>
-            <div class="end-section">
-                <ul class="header_ul">
-                    <li class="header_li">
-                        <a class="li_a" href="{{ route('admin.notifications.index') }}">お知らせ</a>
-                    </li>
-                    <!-- <li class="header_li">
-                    <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                    </li> -->
-                <li class="header_li">
-                <form method="POST" action="{{ route('logout') }}" style="display:inline;">
-                 @csrf
-                 <button type="submit" class="li_a" style="background:none; border:none; padding:0; color:inherit; cursor:pointer;">
-                 ログアウト
-                </button>
-                </form>
-                </li>
-            </div>
-        </div>
-    </header>
+
+<head>
+    <title>{{ $product->name }}</title>
+    <link rel="stylesheet" href="{{ asset('css/show.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body>
+    @include('layouts.header')
     <div id="container" style="height: calc(100% - 49px);">
         <div class="product_div" style="display: flex; gap: 32px;">
             <div class="left_div" style="width: 50%; position: relative; background-color: #f5f5f5;">
-                @if($product->image_path)
+                @if ($product->image_path)
                     <img src="{{ asset($product->image_path) }}" class="detail_image">
                 @else
                     <img src="{{ asset('img/category/no-image.png') }}" class="detail_image">
@@ -43,11 +21,17 @@
             </div>
             <div class="right_div" style="width: 50%; padding: 10px;">
                 <h2 class="product_name">{{ $product->name }}</h2>
-                <span class="material-symbols-outlined fav_on" id="fav_icon">
-                    favorite
-                </span>
+                {{-- favoritesテーブルに該当のレコードが存在したら、最初からactiveクラスを付ける --}}
+                @if (auth()->check())
+                    <span class="material-symbols-outlined {{ $is_favorite ? 'fav_on' : '' }}" id="fav_icon"
+                        data-product-id="{{ $product->id }}"
+                        style="color: {{ $is_favorite ? 'red' : '#aaa' }}; cursor:pointer;">
+                        favorite
+                    </span>
+                @endif
                 <p>
-                    <span class="product_price" style="color: red; font-size: 1.5rem;">¥{{ number_format($product->price) }}</span>
+                    <span class="product_price"
+                        style="color: red; font-size: 1.5rem;">¥{{ number_format($product->price) }}</span>
                     (税込)
                 </p>
                 <div class="note">
@@ -67,4 +51,5 @@
     <script src="{{ asset('js/home.js') }}"></script>
     <script src="{{ asset('js/heart.js') }}"></script>
 </body>
+
 </html>
