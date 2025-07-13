@@ -34,7 +34,7 @@ Route::prefix('admin')->name('admin.')->middleware('admin.check')->group(functio
 });
 
 Route::get('/',[ShopController::class,'index'])->name('shop');
-Route::get('/product/detail/{product}', [ShopController::class, 'show'])->name('shop.show');
+Route::get('/product/{product}', [ShopController::class, 'show'])->name('shop.show');
 Route::get('/category/{category}',[ShopController::class,'category_list'])->name('category.list');
 Route::get('/notification',[NotificationController::class,'index'])->name('notification.list');
 Route::get('/notification/{notification}',[NotificationController::class,'show'])->name('notification.detail');

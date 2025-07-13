@@ -18,17 +18,16 @@ class FavoriteController extends Controller
 
         $user = Auth::user();
 
-        if ($user->isFavoriting($product)) {
-            Favorite::where('user_id', $user->id)
-                    ->where('product_id', $product->id)
-                    ->delete();
-            return response()->json(['message' => 'お気に入りから削除しました。', 'status' => 'removed']);
+        $result = $user->favoritedProducts()->toggle($product->id);
+
+
+        if (count($result['attached']) > 0) {
+            $status = 'added';
+            $message = 'お気に入りに追加しました。';
         } else {
-            Favorite::create([
-                'user_id' => $user->id,
-                'product_id' => $product->id,
-            ]);
-            return response()->json(['message' => 'お気に入りに追加しました。', 'status' => 'added']);
+            $status = 'removed';
+            $message = 'お気に入りから削除しました。';
         }
-    }
+            return response()->json(['message' => $message, 'status' => $status]);
+        }
 }
