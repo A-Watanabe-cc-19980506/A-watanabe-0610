@@ -2,10 +2,11 @@
 
 body {
     margin: 8px;
-    padding: 8px;
+    padding: 0;
     background-color: white;
-    height: 100vh 
-    display: flex;
+    height: 100vh;
+    width: auto
+    display: block;
     justify-content: center;
     align-items: center;
 }
@@ -26,6 +27,13 @@ body {
 
 .separate_section {
     width: 100%;
+    unicode-bidi: isolate;
+    display: block;
+    background-color: lightgray;
+}
+
+.section1 {
+    height: 203.25px;
     background-color: lightgray;
 }
 
@@ -64,10 +72,11 @@ body {
 
 .main_img {
     display: block;
-    width: 650px;
+    width: auto;
     height: auto;
-    margin: 20px auto;
+    margin: auto;
     border-radius: 10%;
+    unicode-bidi: isolate;
 }
 
 .text_decorate_red {
