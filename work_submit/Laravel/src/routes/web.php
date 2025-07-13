@@ -32,6 +32,9 @@ Route::delete('/favorites/{product_id}', [FavoriteController::class, 'destroy'])
 // お気に入り一覧（マイページ or TOP用）
 Route::get('/favorites', [ProductController::class, 'favoriteList'])->name('favorites.index');
 
+ Route::post('/products/{product}/favorite', [FavoriteController::class, 'toggle'])
+    ->middleware('auth')
+    ->name('favorites.toggle');
 // ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
@@ -49,5 +52,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'a
         'products' => AdminProductController::class,    // 商品管理
         'notifications' => AdminNotificationController::class,  // お知らせ管理
     ]);
+   
 });
 ?>

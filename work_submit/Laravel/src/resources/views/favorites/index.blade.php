@@ -1,4 +1,3 @@
-@dd($favorite_products)
 @extends('layouts.header')
 @section('content')
     <h2>お気に入り商品一覧</h2>

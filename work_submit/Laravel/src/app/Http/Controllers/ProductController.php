@@ -7,11 +7,18 @@ use App\Models\Product;
 class ProductController extends Controller
 {
     public function index()
-    {
-        $categories = \App\Models\Category::all();
-        $products = \App\Models\Product::where('display_flg', 1)->with('category')->get();
-        return view('product.index', compact('categories', 'products'));
+{
+    $categories = \App\Models\Category::all();
+    $products = \App\Models\Product::where('display_flg', 1)->with('category')->get();
+
+    $favorite_products = [];
+    if (auth()->check()) {
+        $favoriteProductIds = auth()->user()->favorites()->pluck('product_id');
+        $favorite_products = \App\Models\Product::whereIn('id', $favoriteProductIds)->get();
     }
+
+    return view('home', compact('categories', 'products', 'favorite_products'));
+}
 
     public function show($id)
     {
