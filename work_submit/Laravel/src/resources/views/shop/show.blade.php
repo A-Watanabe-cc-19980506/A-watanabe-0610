@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <body>
-    <x-header />
+    @include('header')
     <main>
         <div class="product_detail_container">
             <div class="product_detail_img">

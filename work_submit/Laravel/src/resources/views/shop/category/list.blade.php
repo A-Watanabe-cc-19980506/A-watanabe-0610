@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/shop.css') }}">
 </head>
 <body>
-    <x-header />
+   @include('header')
     <main>
         <div class="container" >  
             <h1 class="category_title">{{$category->category}}</h1>
