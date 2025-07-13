@@ -19,7 +19,7 @@ class LoginController extends Controller{
         // 1. ログイン状態の確認
         if (auth()->check()) 
         {
-            return view('shop', ['user' => auth()->user()]);
+            return redirect()->route('shop', ['user' => auth()->user()]);
         }
         return view('login');
     }
@@ -67,7 +67,7 @@ class LoginController extends Controller{
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return view('shop')->with('success_message', 'ログアウトしました。');
+        return redirect()->route('shop');
     }
 }
 
