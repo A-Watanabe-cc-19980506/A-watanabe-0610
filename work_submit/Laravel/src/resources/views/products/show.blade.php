@@ -18,9 +18,30 @@
             </div>
             <div class="right_div" style="width: 50%; padding: 10px;">
                 <h2 class="product_name">{{ $product->name }}</h2>
-                <span class="material-symbols-outlined fav_on" id="fav_icon">
+                {{-- favoritesテーブルに該当のレコードが存在したら、最初からactiveクラスを付ける --}}
+                @if(auth()->check())
+    @if($is_favorite ?? false)
+        <form method="POST" action="{{ route('favorites.destroy', $product->id) }}" style="display:inline;">
+            @csrf
+            @method('DELETE')
+            <button type="submit" style="background:none;border:none;">
+                <span class="material-symbols-outlined fav_on" id="fav_icon" style="color: red;">
                     favorite
                 </span>
+            </button>
+        </form>
+    @else
+        <form method="POST" action="{{ route('favorites.store') }}" style="display:inline;">
+            @csrf
+            <input type="hidden" name="product_id" value="{{ $product->id }}">
+            <button type="submit" style="background:none;border:none;">
+                <span class="material-symbols-outlined" id="fav_icon" style="color: #aaa;">
+                    favorite
+                </span>
+            </button>
+        </form>
+    @endif
+@endif 
                 <p>
                     <span class="product_price" style="color: red; font-size: 1.5rem;">¥{{ number_format($product->price) }}</span>
                     (税込)

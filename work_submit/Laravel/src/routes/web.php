@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\admin\ProductController as AdminProductController; 
 use App\Http\Controllers\admin\NotificationController as AdminNotificationController;
 
@@ -21,6 +22,15 @@ Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->na
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
 Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
+
+// お気に入り登録
+Route::post('/favorites', [FavoriteController::class, 'store'])->name('favorites.store');
+
+// お気に入り解除
+Route::delete('/favorites/{product_id}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+
+// お気に入り一覧（マイページ or TOP用）
+Route::get('/favorites', [ProductController::class, 'favoriteList'])->name('favorites.index');
 
 // ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');

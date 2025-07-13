@@ -16,4 +16,15 @@ class HomeController extends Controller
 
         return view('home', compact('categories', 'products'));
     }
+    public function favoriteList()
+    {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+        $user = auth()->user();
+
+        $favorite_products = Product::whereIn('id', $user->favorites()->pluck('product_id'))->get();
+
+        return view('favorites.index', compact('favorite_products'));
+    }
 }

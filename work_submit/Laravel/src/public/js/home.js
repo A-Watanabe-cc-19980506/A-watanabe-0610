@@ -7,6 +7,10 @@ window.addEventListener('DOMContentLoaded', function() {
     const favoriteContent = document.getElementById('favorite_content');
     const categoryContent = document.getElementById('category_content');
 
+     if (!listTab || !favoriteTab || !categoryTab || !listContent || !favoriteContent || !categoryContent) {
+        return;
+    }
+
     function toggleContent() {
         listContent.style.display = listTab.checked ? 'block' : 'none';
         favoriteContent.style.display = favoriteTab.checked ? 'block' : 'none';
