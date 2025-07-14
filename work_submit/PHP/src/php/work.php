@@ -1,8 +1,15 @@
 <?php
 session_start();
-// errorとoldを取得
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  var_dump($_POST);
+  exit;
+}
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
+
+$_SESSION['errors'] = [];
+$_SESSION['old'] = [];
+
 ?>
 <html>
 
@@ -216,9 +223,10 @@ $old = $_SESSION['old'] ?? [];
               <strong class="form_item_text">お名前</strong>
             </div>
             <div class="form_content">
-              <input class="form_input" type="text" name="name" maxlength="30" value="<?php echo isset($_POST['name']) ? htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8') : ''; ?>">
+              <input class="form_input" type="text" name="name"
+                value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>" required maxlength="30">
               <?php if (isset($errors['name'])): ?>
-                <div class="error"><?php echo htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8'); ?></div>
+                <p class="error"><?= $errors['name'] ?></p>
               <?php endif; ?>
               <p class="form_text">例）山田 太郎</p>
             </div>
@@ -232,14 +240,25 @@ $old = $_SESSION['old'] ?? [];
             <div class="form_content">
               <select class="form_select" name="age">
                 <option value="">選択してください</option>
-                <option value="1" <?php if (isset($_POST['age']) && $_POST['age'] === '1') echo 'selected'; ?>>20歳未満</option>
-                <option value="2" <?php if (isset($_POST['age']) && $_POST['age'] === '2') echo 'selected'; ?>>20~29歳</option>
-                <option value="3" <?php if (isset($_POST['age']) && $_POST['age'] === '3') echo 'selected'; ?>>30~39歳</option>
-                <option value="4" <?php if (isset($_POST['age']) && $_POST['age'] === '4') echo 'selected'; ?>>40~49歳</option>
-                <option value="5" <?php if (isset($_POST['age']) && $_POST['age'] === '5') echo 'selected'; ?>>50~59歳</option>
-                <option value="6" <?php if (isset($_POST['age']) && $_POST['age'] === '6') echo 'selected'; ?>>60~69歳</option>
-                <option value="7" <?php if (isset($_POST['age']) && $_POST['age'] === '7') echo 'selected'; ?>>70歳以上</option>
+                <?php
+                $age = [
+                  1 => '20歳未満',
+                  2 => '20歳~29歳',
+                  3 => '30歳~39歳',
+                  4 => '40歳~49歳',
+                  5 => '50歳~59歳',
+                  6 => '60歳~69歳',
+                  7 => '70歳以上',
+                ];
+                foreach ($age as $value => $label) {
+                  $selected = (($old['age'] ?? '') === $label) ? 'selected' : '';
+                  echo "<option value=\"{$label}\"{$selected}>{$label}</option>";
+                }
+                ?>
               </select>
+              <?php if (!empty($errors['age'])): ?>
+                <p class="error"><?= $errors['age'] ?></p>
+              <?php endif; ?>
             </div>
           </div>
 
@@ -250,13 +269,18 @@ $old = $_SESSION['old'] ?? [];
             </div>
             <div class="form_content">
               <div>
-                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?php if (isset($_POST['gender']) && $_POST['gender'] === '1') echo 'checked'; ?>>
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性"
+                  <?= ($old['gender'] ?? '') === '男性' ? 'checked' : '' ?> required>
                 <label for="radio1">男性</label>
-              </div>
-              <div>
-                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php if (isset($_POST['gender']) && $_POST['gender'] === '2') echo 'checked'; ?>>
+
+                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"
+                  <?= ($old['gender'] ?? '') === '女性' ? 'checked' : '' ?>>
                 <label for="radio2">女性</label>
               </div>
+
+              <?php if (!empty($errors['gender'])): ?>
+                <p class="error"><?= $errors['gender'] ?></p>
+              <?php endif; ?>
             </div>
           </div>
 
@@ -266,13 +290,13 @@ $old = $_SESSION['old'] ?? [];
               <strong class="form_item_text">お問い合わせ内容</strong>
             </div>
             <div class="form_content">
-              <textarea class="form_textarea" name="content"><?php echo isset($_POST['content']) ? htmlspecialchars($_POST['content'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-              <?php if (isset($errors['content'])): ?>
-                <div class="error"><?php echo htmlspecialchars($errors['content'], ENT_QUOTES, 'UTF-8'); ?></div>
+              <textarea class="form_textarea" name="content" required maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES) ?></textarea>
+              <?php if (!empty($errors['content'])): ?>
+                <p class="error"><?= $errors['content'] ?></p>
               <?php endif; ?>
             </div>
-          </div>
 
+          </div>
         </div>
         <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">

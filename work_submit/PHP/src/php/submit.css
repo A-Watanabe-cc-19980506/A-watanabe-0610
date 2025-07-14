@@ -1,14 +1,179 @@
-body{
-    font-family: serif;
+html {
+  scroll-padding-top: 72px;
+}
+/*グローバルナビ*/
+#global_nav{
+  position: fixed;
+  width: 100%;
+  height: 10%;
+  top: 0;
+  z-index: 10000;  
+  display: flex;
+  justify-content: space-between;
+  background-color: aliceblue;
+}
+.logo_div{
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.company_name{
+  font-size: 1.5vw;
+  font-weight: bold;
+  display: inline;
+  font-family: Serif;
+}
+.inner_grobal_nav{
+  margin: 10px 20px 0 0;
+}
+.link_collection{
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  padding: 0;
+}
+.grobal_link{
+  padding: 0 15px;
+}
+.grobal_anchor{
+  text-decoration: none;
+  color: black;
+  font-family: Serif;
+  font-size: 1.1vw;
+}
+/* お問い合わせ */
+
+.long_text {
+  word-break: break-all;
+}
+.sub_title{
+  height:1px;
+  padding-top: 40px;
+  margin-top: -20px;
+  padding-bottom: 35px;
+  text-align: center;
+  font-family: Serif;
+}
+.inquiry{
+  width: 100%;
+  margin: auto;
+}
+#main_form{
+  margin: auto;
+  width: 90%;
+}
+.form_row{
+  display: flex;
+  height: 80px;
+}
+.form_item{
+  padding: 10px;
+  width:30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+.form_row:last-child{
+  border-bottom: 1px solid silver;
+}
+.form_item_text{
+  font-family: Serif;
+}
+.form_content{
+  padding: 10px;
+  width:70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+.form_input{
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+.form_select{
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+.form_text{
+  font-size: 8px;
+}
+.form_textarea{
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: solid 1px silver;
+}
+.form_button{
+  margin: auto;
+}
+.confirm_text{
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+}
+.button_div{
+  width: 50%;
+  margin: 30px auto;
+  text-align: center;
+}
+.form_button{
+  border: solid 1px silver;
+}
+footer{
+  border-top: solid 1px silver;
+  height: 50px;
+}
+.footer_text{
+  font-family: Serif;
+  text-align:center;
+  line-height: 25px;
+}
+.to_complete {
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+  font-size: 25px;
+}
+
+/* 401~1024 */
+@media screen and (max-width: 1024px) {
+  .top_area {
+    background-size: 100%;
+  }
+  .content_1{
     display: block;
-    margin: 8px;
+  }
+  .content_child{
+    width: 100%;
+  }
+  .content_child:nth-child(2){
+    margin-right: 0px;
+    margin-left: 0px;
+  }
 }
-.text{
-    text-align: center;
-    font-family: Serif;
-    padding-top: 40px;
-}
-.top{
-    height: 1px;
-    padding-bottom: 35px;
+/* 400px以下の幅の場合に適応される */
+@media screen and (max-width: 400px) {
+  #nav-drawer{
+    z-index: 10002;
+  }
+  .top_text {
+    font-size: 5.5vw;
+  }
+  #global_nav{
+    display: none;
+  }
+  .photo_div{
+    display: none;
+  }
+  .slider_content{
+    width: 100%;
+    background-repeat : no-repeat;  
+    background-size: cover;
+  }
+  .grobal_anchor{
+    font-size: 3vw;
+  }
 }

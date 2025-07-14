@@ -1,80 +1,148 @@
 <?php
 session_start();
 
+function h($str)
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $_SESSION['form_data'] = [
-        'name' => $_POST['name'] ?? '',
-        'age' => $_POST['age'] ?? '',
-        'gender' => $_POST['gender'] ?? '',
-        'message' => $_POST['message'] ?? '',
-    ];
-} elseif (!isset($_SESSION['form_data'])) {
-    header('Location: error.php');
-    exit;
+    // POSTデータをセッションに保存
+    $_SESSION['old'] = $_POST;
+    // 何かの処理やリダイレクト
 }
 
-function h($str){
-    return htmlspecialchars($str,ENT_QUOTES,'UTF-8');
-}
-$name = $_SESSION['form_data']['name'] ?? '';
-$age = $_SESSION['form_data']['age'] ?? '';
-$gender = $_SESSION['form_data']['gender'] ?? '';
-$message = $_SESSION['form_data']['message'] ?? '';
+$old = $_SESSION['old'] ?? [];
+$content = $old['content'] ?? '';
 
-$gender_label = '';
-if ($gender === 'male'){
-    $gender_label = '男性';
-}elseif($gender === 'female'){
-    $gender_label = '女性';
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // データ取得
+    $name = $_POST['name'] ?? '';
+    $age = $_POST['age'] ?? '';
+    $gender = $_POST['gender'] ?? '';
+    $content = $_POST['content'] ?? '';
+
+    // バリデーション
+    // 名前
+    if (empty($name)) {
+        $errors['name'] = '名前を入力してください。';
+    } elseif (mb_strlen($name) > 30) {
+        $errors['name'] = '名前は30文字以内でお願いします。';
+    }
+
+    // 性別
+    if ($gender !== '男性' && $gender !== '女性') {
+        $errors['gender'] = '性別を選択してください。';
+    }
+
+    // エラーがあればセッションに保存して戻る
+    if (!empty($errors)) {
+        $_SESSION['errors'] = $errors;
+        $_SESSION['form_data'] = $_POST;
+        header('Location: confirm.php');
+        exit;
+    } else {
+        // 正常なら次ページへ
+        $_SESSION['form_data'] = $_POST;
+        header('Location: confirm.php');
+        exit;
+    }
+} else {
+    // 前のデータをセッションから復元
+    $errors = $_SESSION['errors'] ?? [];
+    unset($_SESSION['errors']);
+
+    $old_data = $_SESSION['form_data'] ?? [];
+    unset($_SESSION['form_data']);
+
+    $name = $old_data['name'] ?? '';
+    $age = $old_data['age'] ?? '';
+    $gender = $old_data['gender'] ?? '';
+    $message = $old_data['message'] ?? '';
+
+    // 性別
+    $gender_label = '';
+    if ($gender === '男性') {
+        $gender_label = '男性';
+    } elseif ($gender === '女性') {
+        $gender_label = '女性';
+    }
 }
 ?>
 
+<!-- HTML -->
 <html lang="ja">
-    <head>
-        <meta charset="UTF-8">
-        <title>お問い合わせ-確認</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="submit.css">
-    </head>
-    <body>
-    <div class="contact">
-        <form action="submit.php" method="post">
-            <table class="form">
-                <tr>
-                    <th class="form_left">お名前</th>
-                    <td>
-                        <p class="form_text"><?=h($name)?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th class="form_left">ご年齢</th>
-                    <td>
-                        <p class="form_text"><?=h($age)?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th class="form_left">性別</th>
-                    <td>
-                        <p class="form_text"><?=h($gender_label)?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th class="form_left">お問い合わせ内容</th>
-                    <td>
-                        <p class="form_text"><?=nl2br(h($message))?></p>
-                    </td>
-                </tr>
-            </table>
-            <input type="hidden" name="name" value="<?= h($name) ?>">
-            <input type="hidden" name="age" value="<?= h($age) ?>">
-            <input type="hidden" name="gender" value="<?= h($gender_label) ?>">
-            <input type="hidden" name="message" value="<?= h($message) ?>">
 
-            <div class="check">上記の内容でお間違いなければ、送信ボタンを押してください。</div>
-            <div class="btn_box">
-                <button type="submit" class="btn4">送信</button>
-                <button type="button" class="btn4" onclick="history.back();">戻る</button>
+<head>
+    <meta charset="UTF-8" />
+    <title>お問い合わせ-確認</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="submit.css" />
+</head>
+
+<body>
+    <div class="form_contents">
+        <?php if (!empty($errors)): ?>
+            <div class="errors">
+                <ul>
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= h($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
-        </form>
-    </body>
+        <?php endif; ?>
+        <form action="submit.php" method="post">
+            <div class="form_row">
+                <div class="form_item">
+                    <strong class="form_item_text">お名前</strong>
+                </div>
+                <div class="form_content">
+                    <p class="long_text"><?= h($name) ?></p>
+                    <input type="hidden" name="name" value="<?= h($name) ?>">
+                </div>
+            </div>
+
+            <!-- 年齢 -->
+            <div class="form_row">
+                <div class="form_item">
+                    <strong class="form_item_text">ご年齢</strong>
+                </div>
+                <div class="form_content">
+                    <p><?= h($age) ?></p>
+                    <input type="hidden" name="age" value="<?= h($age) ?>">
+                </div>
+            </div>
+
+            <!-- 性別 -->
+            <div class="form_row">
+                <div class="form_item">
+                    <strong class="form_item_text">性別</strong>
+                </div>
+                <div class="form_content">
+                    <p><?= h($gender_label) ?></p>
+                    <input type="hidden" name="gender" value="<?= h($gender) ?>">
+                </div>
+            </div>
+
+            <!-- 問い合わせ -->
+            <div class="form_row">
+                <div class="form_item">
+                    <strong class="form_item_text">お問い合わせ内容</strong>
+                </div>
+                <div class="form_content">
+                    <p class="long_text"><?= h($content) ?></p>
+                    <input type="hidden" name="content" value="<?= h($content) ?>">
+                </div>
+            </div>
+
+    </div>
+    <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+    <div class="button_div">
+        <input class="form_button" type="submit" value="送信">
+        <input class="form_button" type="button" onclick="history.back()" value="戻る">
+    </div>
+    </form>
+</body>
+
 </html>
