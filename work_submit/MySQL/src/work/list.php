@@ -41,7 +41,7 @@ $genders = [
     <div class="contact_row">
         <?php $no = count($contacts); ?>
         <?php foreach ($contacts as $contact): ?>
-            <div class="contact_number sans-serif">
+            <div class="contact_number sans_serif">
                 <p>No.<?= $no ?></p>
             </div>
             <div class="contact_data">
@@ -50,7 +50,7 @@ $genders = [
                     <div class="item_title">
                         <span>年齢</span>
                     </div>
-                    <div class="item_content sans-serif">
+                    <div class="item_content sans_serif">
                         <p><?= htmlspecialchars($ages[$contact['age']], ENT_QUOTES) ?></p>
                     </div>
                 </div>
@@ -59,7 +59,7 @@ $genders = [
                     <div class="item_title">
                         <span>性別</span>
                     </div>
-                    <div class="item_content sans-serif">
+                    <div class="item_content sans_serif">
                         <p><?= htmlspecialchars($genders[$contact['gender']], ENT_QUOTES) ?></p>
                     </div>
                 </div>
@@ -68,7 +68,7 @@ $genders = [
                     <div class="item_title question_title">
                         <span>質問</span>
                     </div>
-                    <div class="item_content question_content sans-serif">
+                    <div class="item_content question_content sans_serif">
                         <p class="long_text"><?= nl2br(htmlspecialchars($contact['question'], ENT_QUOTES)) ?></p>
                     </div>
                 </div>
@@ -76,7 +76,7 @@ $genders = [
             <?php $no--; ?>
         <?php endforeach; ?>
     </div>
-    <div class="main_back sans-serif">
+    <div class="main_back sans_serif">
         <a href="work.php">メインページに戻る</a>
     </div>
 </body>
