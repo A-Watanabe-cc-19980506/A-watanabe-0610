@@ -39,9 +39,10 @@ $genders = [
 
 <body>
     <div class="contact_row">
+        <?php $no = count($contacts); ?>
         <?php foreach ($contacts as $contact): ?>
             <div class="contact_number sans-serif">
-                <p>No.<?= htmlspecialchars($contact['id'], ENT_QUOTES) ?></p>
+                <p>No.<?= $no ?></p>
             </div>
             <div class="contact_data">
                 <!-- 年齢 -->
@@ -72,6 +73,7 @@ $genders = [
                     </div>
                 </div>
             </div>
+            <?php $no--; ?>
         <?php endforeach; ?>
     </div>
     <div class="main_back sans-serif">
