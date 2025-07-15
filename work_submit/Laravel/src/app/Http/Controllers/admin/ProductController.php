@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Requests\ProductRequest;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
@@ -25,13 +26,9 @@ class ProductController extends Controller
     return redirect()->route('admin.index');
     }
 
-    public function product(){
-    return view('admin.product.product');
-  }
-
 public function product_post(ProductRequest $request)
   {
-    $validated = $request->validate();
+    $validated = $request->validated();
 
 
      // 画像ファイルの保存処理
@@ -44,6 +41,10 @@ public function product_post(ProductRequest $request)
     Product::create($validated);
 
     // 登録後は管理画面トップや商品一覧へリダイレクト
-    return redirect()->route('admin.product.detail');
+    return redirect()->route('admin.product');
+  }
+
+  public function product(){
+    return view('admin.product');
   }
 }
