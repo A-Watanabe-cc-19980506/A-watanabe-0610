@@ -1,40 +1,64 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8" />
-  <title>HTMLとCSSで装飾してみよう</title>
-  <link rel="stylesheet" href="work.css" />
-</head>
-<body>
-  <h2>tableを装飾してみよう</h2>
-  <table>
-    <tr><th>名前</th><th>年齢</th><th>出身</th></tr>
-    <tr><td>田中</td><td>20</td><td>東京</td></tr>
-    <tr><td>山田</td><td>30</td><td>大阪</td></tr>
-  </table>
 
-  <h2>imgを装飾してみよう</h2>
-  <p>画像が表示されない場合のaltも設定してください。</p>
-  <img src="code.png" alt="カラフルなコードの画像" class="rounded-img">
-
-  <h2>ulを装飾してみよう</h2>
-  <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
-  <ul>
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>Javascript</li>
-  </ul>
-
-  <h2>要素を配置してみよう</h2>
-  <div class="frame">
-    <div class="circle top-left"></div>
-    <div class="diamond top-right"></div>
-    <div class="diamond bottom-left"></div>
-    <div class="circle bottom-right"></div>
-    <p class="center-text">
-      各要素のpx値は自由に指定してください。<br>
-      一番大きいdivのdivの横幅と円の直径は10:1です。
-    </p>
-  </div>
-</body>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>HTMLをCSSで装飾してみよう！</title>
+    <link rel="stylesheet" href="work.css">
+  </head>
+  <body>
+    <div class="separate_section">
+      <h2>tableを装飾してみよう</h2>  
+      <table id="main_table">
+        <tr class="table_tr">
+          <th class="table_th">名前</th>
+          <th class="table_th">年齢</th>
+          <th class="table_th">出身</th>
+        </tr>
+        <tr class="table_tr">
+          <td class="table_td">田中</td>
+          <td class="table_td">20</td>
+          <td class="table_td table_td_right">東京</td>
+        </tr>
+        <tr class="table_tr">
+          <td class="table_td table_td_bottom">山田</td>
+          <td class="table_td table_td_bottom">30</td>
+          <td class="table_td table_td_bottom table_td_right">大阪</td>
+        </tr>
+      </table>
+    </div>
+    <br>
+    <h2>imgを装飾してみよう</h2>  
+    <div class="justify_img">
+        <p>画像が表示されない場合の<span class="text_decorate_red">alt</span>も設定してください。</p>
+        <img class="main_img" src="img/code.jpg" alt="text">
+    </div>
+    <br>
+    <div class="separate_section">
+      <h2>ulを装飾してみよう</h2>  
+      <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+      <ul class="language_ul">
+        <li><span class="language_li">HTML</span></li>
+        <li><span class="language_li">CSS</span></li>
+        <li><span class="language_li">Javascript</span></li>
+      </ul>
+      <br>
+    </div>
+    <h2>要素を配置してみよう</h2>  
+    <div class="top_div">
+      <div class="div_circle_left_top"></div>
+      <div class="div_diamond_left_top"></div>
+      <div class="div_diamond_right_top"></div>
+      <div class="div_circle_right_top"></div>
+      <div class="div_diamond_left_bottom"></div>
+      <div class="div_circle_left_bottom"></div>
+      <div class="div_diamond_right_bottom"></div>
+      <div class="div_circle_right_bottom"></div>
+      <div class="position_text_div">
+        <p class="position_text">各要素のpxは自由に指定してください。</p>
+        <p class="position_text">一番大きいdivの横幅と円の直径は10:1です。</p>
+      </div>
+    </div>
+    <br>
+    <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+  </body>
 </html>
