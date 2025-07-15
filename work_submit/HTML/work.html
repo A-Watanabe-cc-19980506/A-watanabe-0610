@@ -5,12 +5,11 @@
     <title>HTMLを書いてみよう</title>
     <!DOCTYPE html>
     <html lang="en">
+</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTMLを書いてみよう</title>
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>HTMLを書いてみよう</title>
-    </head>
 
 <body>
     <h1>よく使うタグをいくつか使ってみましょう</h1>
@@ -43,13 +42,13 @@
                     </tr>
                 </tbody>
             </table>
-            <div></div><br>
+            <br>
         </li>
         <ol></ol>
         <li>imgタグ
             <p>画像が表示されない場合のaltも設定してください。</p>
             <div class="example3">&nbsp;
-                <img src="code.jpg" width="640" height="427">
+                <img src="code.jpg" olt="text">
         </li>
 
         <ol><br></ol>
@@ -64,7 +63,7 @@
 
         <ol><br></ol>
         <li>formタグ
-            <p>会登録やお問い合わせなどでよく見る入力欄は、formで実装します。
+            <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。
             <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
             <form method="get" action="#">
                 <label for="name">お名前：</label>
@@ -72,10 +71,10 @@
                     date-nlok-ref-guid="a6c532da-4531-4c97-993f-9d7d841f7da8" autocomplete="off">
                 <br>
                 <label for="sex">性別：</label>
-                <label for="man">男性</label>
-                <input type="radio" id="man" namae="sex">
-                <label for="man">女性</label>
-                <input type="radio" id="woman" namae="sex">
+                <label for="male">男性</label>
+                <input id="male" type="radio" name="gender" value="0">
+                <label for="female">女性</label>
+                <input id="female" type="radio" name="gender" value="1">
                 <br>
                 <label for="age">年齢：</label>
                 <select id="age">
