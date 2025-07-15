@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -14,7 +15,7 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'email' => ['email'],
+            'email' => ['required', 'email'],
             'password' => ['required', 'between:7,50'],
         ]);
 
@@ -23,7 +24,7 @@ class LoginController extends Controller
         if (Auth::attempt($userData)) {
             $user = Auth::user();
 
-            if ($user->role === 1) {
+            if ($user->role === User::ROLE_ADMIN) {
                 return redirect()->route('admin.index');
             } else {
                 return redirect()->route('home');
