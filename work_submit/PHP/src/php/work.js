@@ -1,5 +1,6 @@
 window.onload = function () {
 
+    
     const navclick = document.querySelectorAll('#nav a');
     const navclose = document.getElementById('nav-input');
     navclick.forEach(link => {

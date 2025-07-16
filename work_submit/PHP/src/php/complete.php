@@ -1,5 +1,6 @@
 
 <html>
+
 <head>
     <title>お問合せ完了</title>
     <link rel="stylesheet" href="work.css">
@@ -9,4 +10,5 @@
     </h2>
     <a href="work.php">トップへ戻る</a>
 </body>
+
 </html>
