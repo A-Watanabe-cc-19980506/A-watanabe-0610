@@ -37,4 +37,12 @@ class Product extends Model
         return $this->price * 1.10;
     }
     
+    public function getCategoryNameAttribute()
+{
+    return match ($this->category_id) {
+        1 => 'ファッション',
+        2 => 'ホビー',
+        3 => '書籍',
+    };
+}
 }

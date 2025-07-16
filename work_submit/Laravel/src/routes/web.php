@@ -29,16 +29,23 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' => ['auth', 'i
   Route::get('/product', [ProductController::class, 'product'])->name('product');
   // 商品一覧post
   Route::post('/product', [ProductController::class, 'product_post'])->name('product.post');
+  // 商品詳細
+  Route::get('/product/detail/{id}', [ProductController::class, 'product_detail'])->name('product.detail');
+  // 更新
+  Route::post('/product/detail/{id}/update', [ProductController::class, 'update'])->name('product.update');
+  // 削除
+  Route::delete('/product/{id}', [ProductController::class, 'delete'])->name('products.delete');
   // 商品登録画面を表示
   Route::get('/product/add', [ProductController::class, 'see'])->name('product.see');
   // 商品を登録
   Route::post('/product/add', [ProductController::class, 'add'])->name('product.add');
-  // 商品詳細
-  Route::get('/product/detail', [ProductController::class, 'product_detail'])->name('product.detail');
   // お知らせ登録
   Route::get('/notification/add', [NotificationController::class, 'notification_add'])->name('notification.add');
+  Route::post('/notification', [NotificationtController::class, 'notification_post'])->name('notification.post');
   // お知らせ一覧
   Route::get('/notification', [NotificationController::class, 'notification'])->name('notification');
+  // お知らせ詳細
+  Route::get('/notification/detail/{id}', [NotificationController::class, 'notification_detail'])->name('notification.detail');
 });
 
 // 登録画面

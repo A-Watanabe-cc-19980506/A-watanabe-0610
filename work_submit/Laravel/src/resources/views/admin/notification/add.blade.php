@@ -6,12 +6,12 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="" enctype="multipart/form-data">
-        {{ csrf_field() }}
+      <form method="post" action="{{ route('admin.notification.post') }}" enctype="multipart/form-data">
+        @csrf
         <label class="input_label" for="category_id">タイトル</label>
         <br>
-        <select class="text_input_w100" name="category_id" required>
-        </select>
+        <input class="text_input_w100" name="category_id" required>
+        </input>
         <br>
         <label class="input_label" for="name">お知らせ内容</label>
         <br>
@@ -28,7 +28,7 @@
         <input class="submit_btn" type="submit" value="登録">
       </form>
       <div class="back_btn">
-        <a href="">戻る</a>
+        <a href="{{ route('admin.index') }}">戻る</a>
       </div>  
     </div>
   </body>

@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Requests\ProductRequest;
+use App\Http\Requests\ProductUpdateRequest;
 use App\Models\Product;
+
 
 class ProductController extends Controller
 {
@@ -45,6 +47,45 @@ public function product_post(ProductRequest $request)
   }
 
   public function product(){
-    return view('admin.product');
+    $products = Product::all(); 
+    return view('admin.product.product', ['products' => $products]);
   }
+// 削除
+  public function delete($id)
+{
+    Product::findOrFail($id)->delete();
+    return response()->json(['success' => true]);
+}
+// 詳細表示
+public function product_detail($id)
+{
+    $product = Product::findOrFail($id);
+    return view('admin.product.detail', ['product' => $product]);
+}
+// 更新
+public function update(ProductUpdateRequest $request, $id)
+{
+    $product = Product::findOrFail($id);
+
+    $product->update($request->only(['name', 'price']));
+
+    return redirect()->route('admin.product');
+}
+
+public function notification(){
+    return view('admin.notification');
+  }
+
+public function notification_add(){
+    return view('admin.notification.add');
+  }
+
+  public function notification_post(){
+    return view('admin.notification.post');
+  }
+  
+public function notification_detail(){
+    return view('admin.notification.detail');
+  }
+
 }
