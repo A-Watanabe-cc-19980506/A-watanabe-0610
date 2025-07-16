@@ -5,7 +5,7 @@ $list1 = array(1,91,111,201);
 $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); -->
 
-<!-- for文
+<!-- for文-->
 <?php
 function sumWithFor($list) {
     $sum = 0;
@@ -41,7 +41,7 @@ $list2 = array(1, 100, 101, 301);
 $list3 = array(2000, 2010, 2030, 2040);
 
 // 結果
-echo "list1の合計（for）： " . sumWithFor($list1) . "\n";
-echo "list2の合計（while）： " . sumWithWhile($list2) . "\n";
-echo "list3の合計（foreach）： " . sumWithForeach($list3) . "\n";
+echo sumWithFor($list1) . "<br>";
+echo sumWithWhile($list2) . "<br>";
+echo sumWithForeach($list3) . "<br>";
 ?>

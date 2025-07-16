@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -116,7 +116,7 @@ foreach ($info as $student) {
     $failCount = 0;
     $results = [];
 
-    echo $name."さんの試験結果は以下になります。\n";
+    echo $name."さんの試験結果は以下になります。"."<br>";
 
     // 各科目ごと処理
     foreach ($points as $subject => $score) {
@@ -133,19 +133,15 @@ foreach ($info as $student) {
             $failCount++;
         }
 
-        echo $subject."は".$score."点で、成績は".$grade."です。\n";
+        echo $subject."は".$score."点で、成績は".$grade."です。"."<br>";
     }
 
     // 判定
     $result = "";
-    if ($failCount >= 2) {
-        $result .= "不可が".$failCount."つあるので、落第です。\n";
+     if ($failCount >= 2) {
+        echo "不可が".$failCount."つあるので、落第です。<br><br>";
     } elseif ($totalPoints < 200 && $failCount < 2) {
-        $result .= "合計点数が".$totalPoints."点なので、落第です。\n";
-    } else {
-        $result .= "合計点数が".$totalPoints."点なので、合格です。\n";
-    }
-
-    echo $result."\n";
+        echo "合計点数が".$totalPoints."点なので、落第です。<br><br>";
+    } 
 }
 ?>

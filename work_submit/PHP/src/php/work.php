@@ -1,16 +1,75 @@
 <?php
 session_start();
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  var_dump($_POST);
-  exit;
-}
+
+// セッションからエラーと旧値を取得
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 
-$_SESSION['errors'] = [];
-$_SESSION['old'] = [];
+
+// 入力値設定
+$name = $old['name'] ?? '';
+$age = $old['age'] ?? '';
+$gender = $old['gender'] ?? '';
+$content = $old['content'] ?? '';
+
+//　バリデーション
+function escapeHtml($str) {
+  return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+$age_number = [
+      "1" => "20歳未満",
+      "2" => "20~29歳",
+      "3" => "30~39歳",
+      "4" => "40~49歳",
+      "5" => "50~59歳",
+      "6" => "60~69歳",
+      "7" => "70歳以上"
+    ];
+
+  $gender_number = [
+      "1" => "男性", 
+      "2" => "女性"
+    ];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $name = $_POST['name'] ?? '';
+  $age = $_POST['age'] ?? '';
+  $gender = $_POST['gender'] ?? '';
+  $content = $_POST['content'] ?? '';
+
+  $errors = [];
+
+  if (trim($name) === '') {
+    $errors['name'] = 'この項目は必須です。';
+  } elseif (mb_strlen($name) > 30) {
+  $errors['name'] = '30文字以内で入力してください。';
+}
+  if (!array_key_exists($age, $age_number)) {
+    $errors['age'] = 'この項目は必須です。';
+  }
+  if (!array_key_exists($gender, $gender_number)) {
+    $errors['gender'] = 'この項目は必須です。';
+  }
+  if (trim($content) === '') {
+  $errors['content'] = 'この項目は必須です。';
+} elseif (mb_strlen($content) > 1000) {
+  $errors['content'] = '1000文字以内で入力してください。';
+}
+
+  if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    $_SESSION['form'] = $_POST;
+    header('Location: work.php#inquiry_link');
+    exit();
+  }
+
+  $_SESSION['form'] = $_POST;
+  header('Location: confirm.php');
+  exit();
+}
 
 ?>
+
 <html>
 
 <head>
@@ -215,7 +274,7 @@ $_SESSION['old'] = [];
     <!-- お問い合わせハリボテ -->
     <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
     <div class="inquiry">
-      <form id="main_form" action="confirm.php" method="post">
+      <form id="main_form" action="submit.php" method="post">
         <div class="form_contents">
           <!-- 名前 -->
           <div class="form_row">
@@ -223,12 +282,12 @@ $_SESSION['old'] = [];
               <strong class="form_item_text">お名前</strong>
             </div>
             <div class="form_content">
-              <input class="form_input" type="text" name="name"
-                value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>" required maxlength="30">
+              <input class="form_input" type="text" name="name" maxlength="30" required value
+                value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>">
               <?php if (isset($errors['name'])): ?>
                 <p class="error"><?= $errors['name'] ?></p>
               <?php endif; ?>
-              <p class="form_text">例）山田 太郎</p>
+              <p class="form_text"></p>
             </div>
           </div>
 
@@ -239,7 +298,6 @@ $_SESSION['old'] = [];
             </div>
             <div class="form_content">
               <select class="form_select" name="age">
-                <option value="">選択してください</option>
                 <?php
                 $age = [
                   1 => '20歳未満',
@@ -269,11 +327,11 @@ $_SESSION['old'] = [];
             </div>
             <div class="form_content">
               <div>
-                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性"
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="1"
                   <?= ($old['gender'] ?? '') === '男性' ? 'checked' : '' ?> required>
-                <label for="radio1">男性</label>
+                <label for="radio1">男性</label><br>
 
-                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"
+                <input class="form_radio" id="radio2" type="radio" name="gender" value="2"
                   <?= ($old['gender'] ?? '') === '女性' ? 'checked' : '' ?>>
                 <label for="radio2">女性</label>
               </div>

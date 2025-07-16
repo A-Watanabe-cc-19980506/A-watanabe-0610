@@ -65,7 +65,8 @@ html {
 }
 .form_row{
   display: flex;
-  height: 80px;
+  min-height: 80px;
+  height: auto;
 }
 .form_item{
   padding: 10px;
@@ -137,7 +138,18 @@ footer{
   font-family: Serif;
   font-size: 25px;
 }
-
+.long_text {
+  word-break: break-all;
+}
+.error-message {
+  color: red;
+  margin: 0;
+}
+.error {
+  color: red;
+  margin: 0;
+  padding: 0;
+}
 /* 401~1024 */
 @media screen and (max-width: 1024px) {
   .top_area {
