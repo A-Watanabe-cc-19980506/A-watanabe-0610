@@ -52,13 +52,6 @@
         <!--完了画面へ-->
         <form method="post" action="{{ route('complete') }}">
             @csrf
-            <input type="hidden" name="last_name_kana" value="{{ $data['last_name_kana'] }}">
-            <input type="hidden" name="first_name_kana" value="{{ $data['first_name_kana'] }}">
-            <input type="hidden" name="last_name_kanji" value="{{ $data['last_name_kanji'] }}">
-            <input type="hidden" name="first_name_kanji" value="{{ $data['first_name_kanji'] }}">
-            <input type="hidden" name="email" value="{{ $data['email'] }}">
-            <input type="hidden" name="password" value="{{ $data['password'] }}">
-
             <input class="submit_btn" type="submit" value="登録">
         </form>
         <!--値保持で登録画面へ戻る-->

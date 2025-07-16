@@ -10,6 +10,9 @@ class LoginController extends Controller
 {
     public function loginForm()
     {
+        if (auth()->check()) {
+            return redirect()->route('logout');
+        }
         return view('user.login');
     }
     public function login(Request $request)
