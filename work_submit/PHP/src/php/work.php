@@ -203,7 +203,7 @@ unset($_SESSION["old"]);
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                            <select class="form_select" name="age" value="age">
+                            <select class="form_select" name="age">
                                 <?php foreach ($ages as $age): ?>
                                     <option value="<?= htmlspecialchars($age) ?>">
                                         <?= htmlspecialchars($age) ?>
@@ -223,14 +223,16 @@ unset($_SESSION["old"]);
                         <div class="form_content">
                             <div>
                                 <input class="form_radio" id="radio1" type="radio" name="gender" value="男性"
-                                    required><label for="radio1">男性</label>
+                                required><label
+                                    for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"
-                                    required><label for="radio2">女性</label>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"><label
+                                    for="radio2" required>女性</label>
                             </div>
                             <?php if (!empty($errors['gender'])): ?>
                                 <p class="error"><?= htmlspecialchars($errors['gender']) ?></p>
+
                             <?php endif; ?>
                         </div>
                     </div>

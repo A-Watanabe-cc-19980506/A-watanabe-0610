@@ -1,62 +1,64 @@
 <?php
 session_start();
+
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    $name = $_POST["name"];
-    $age = $_POST["age"];
-    $gender = $_POST["gender"];
-    $content = $_POST["content"];
-} else {
-   header("Location: work.php");
-}
 
-if (empty($_POST["name"])) {
-    $errors["name"] = "この項目は必須です。";
-} elseif (mb_strlen($_POST["name"]) > 30) {
-    $errors["name"] = "30文字以内で入力してください。";
-} else {
-    $name = htmlspecialchars($_POST["name"]);
-}
+    $valid_genders = ["男性", "女性"];
+    $ages = [
+        "20歳未満",
+        "20～29歳",
+        "30～39歳",
+        "40～49歳",
+        "50～59歳",
+        "60～69歳",
+        "70歳以上"
+    ];
 
-$ages = [
-    "20歳未満",
-    "20～29歳",
-    "30～39歳",
-    "40～49歳",
-    "50～59歳",
-    "60～69歳",
-    "70歳以上"
-];
-if (empty($_POST["age"]) || !in_array($_POST["age"], $ages, true)) {
-    $errors["age"] = "この項目は必須です。";
-} else {
-    $age = htmlspecialchars($_POST["age"], ENT_QUOTES);
-}
+    $errors = [];
+    if (empty($_POST["name"])) {
+        $errors["name"] = "この項目は必須です。";
+    } elseif (mb_strlen($_POST["name"]) > 30) {
+        $errors["name"] = "30文字以内で入力してください。";
+    } else {
+        $name = htmlspecialchars($_POST["name"]);
+    }
 
-$genders = ["男性", "女性"];
-if (empty($_POST["gender"]) || !in_array($_POST["gender"], $genders, true)) {
-    $errors["gender"] = "この項目は必須です。";
-} else {
-    $gender = htmlspecialchars($_POST["gender"], ENT_QUOTES);
-}
+    if (!isset($_POST["age"]) || $_POST["age"] === "") {
+        $errors["age"] = "この項目は必須です。";
+    } elseif (!in_array($_POST["age"], $ages, true)) {
+        $errors["age"] = "値が不正です。";
+    } else {
+        $age = htmlspecialchars($_POST["age"], ENT_QUOTES);
+    }
 
-if (empty($_POST["content"])) {
-    $errors["content"] = "この項目は必須です。";
-} elseif (mb_strlen($_POST["content"]) > 1000) {
-    $errors["content"] = "1000文字以内で入力してください。";
-} else {
-    $content = htmlspecialchars($_POST["content"], ENT_QUOTES);
-}
+    if (!isset($_POST["gender"]) || $_POST["gender"] === "") {
+        $errors["gender"] = "この項目は必須です。";
+    } elseif (!in_array($_POST["gender"], $valid_genders, true)) {
+        $errors["gender"] = "値が不正です。";
+    } else {
+        $gender = htmlspecialchars($_POST["gender"], ENT_QUOTES);
+    }
 
-if (!empty($errors)) {
-    session_start();
-    $_SESSION["errors"] = $errors;
-    $_SESSION["old"] = $_POST;
-    header("location: work.php#link");
-    exit();
+    if (empty($_POST["content"])) {
+        $errors["content"] = "この項目は必須です。";
+    } elseif (mb_strlen($_POST["content"]) > 1000) {
+        $errors["content"] = "1000文字以内で入力してください。";
+    } else {
+        $content = htmlspecialchars($_POST["content"], ENT_QUOTES);
+    }
+
+    if (!empty($errors)) {
+        $_SESSION["errors"] = $errors;
+        $_SESSION["old"] = $_POST;
+        header("Location: work.php#link");
+        exit;
+    }
+
+} else {
+    header("Location: work.php");
+    exit;
 }
 ?>
-
-
 
 <html>
 
@@ -102,7 +104,7 @@ if (!empty($errors)) {
                     <strong class="formtext">お問い合わせ内容</strong>
                 </div>
                 <div class="contentbox">
-                    <p><?php echo $content; ?></p>
+                    <p class="message"><?php echo $content; ?></p>
                 </div>
             </div>
         </div>
@@ -117,10 +119,10 @@ if (!empty($errors)) {
         <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button">
             <input type="submit" value="送信" class="formbutton">
-  
-</form>
-            <input type="button" value="戻る" onclick="history.back();" class="formbutton">
-        </div>
+
+    </form>
+    <input type="button" value="戻る" onclick="history.back();" class="formbutton">
+    </div>
 </body>
 
 </html>
