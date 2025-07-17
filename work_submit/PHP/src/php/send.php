@@ -112,10 +112,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     </div>
 
     <form action="complete.php" method="post" id="main_form">
-        <input type="hidden" name="name" value="<?php echo $name; ?>">
-        <input type="hidden" name="age" value="<?php echo $age; ?>">
-        <input type="hidden" name="gender" value="<?php echo $gender; ?>">
-        <input type="hidden" name="content" value="<?php echo $content; ?>">
+
+
         <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button">
             <input type="submit" value="送信" class="formbutton">
@@ -123,6 +121,15 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     </form>
     <input type="button" value="戻る" onclick="history.back();" class="formbutton">
     </div>
+
 </body>
 
 </html>
+<?php $_SESSION['form_data'] = [
+    'name' => $name,
+    'age' => $age,
+    'gender' => $gender,
+    'content' => $content
+];
+
+?>

@@ -4,7 +4,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: work.php");
     exit;
 }
+
+    $_SESSION['form_data'] = [
+    'name' => $name,
+    'age' => $age,
+    'gender' => $gender,
+    'content' => $content,
+];
 ?>
+
 
 
 
