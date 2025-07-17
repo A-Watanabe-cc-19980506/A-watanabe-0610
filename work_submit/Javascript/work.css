@@ -1,46 +1,52 @@
-#link_minbox{ /*ナビ全体*/
+/*ナビ全体*/
+#nav_top{
     background-color: aliceblue;
-    position: fixed; /*固定*/
-    top: 0; /*画面の一番上に表示し余白消し*/
+    position: fixed;
+    top: 0;
     width: 100%;
     height: 10%;
-    z-index: 1000; /*要素の前面に表示画像が重ならない用に*/
+    z-index: 1000;
    display: flex;
    justify-content: space-between;
 }
-.link_namebox{
+.company_box{
     height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.link_name{ /*株式会社*/
+ /*会社名*/
+.company_name{
     font-family: serif;
     font-size: 1.5vw;
 }
-.link_1box{ /*ナビ部分余白*/
+/*ナビ部分余白*/
+.inner_nav{
     margin: 10px 20px 0 0;
     width: 15px 7.94px 0 0;
 }
-#link_box{ /*横並び*/
+ /*横並び*/
+#menu_list{
     display: flex;
     list-style-type: none;
     padding: 0 ;
     align-items: center;
 }
-.link_box1{ /*ナビ*/
+/*ナビ*/
+.link_box{
     font-family: serif;
     font-size: 1.1vw;
     text-decoration: none;
     color: black;
 }
-.link_1{
+.menu_link{
     padding: 0 15px;
 }
-#nav_box{/*ハンバーガー*/
+/*ハンバーガー*/
+#nav_open{
     position: fixed;
 }
-.input_box_min{
+.nav_unshown{
     display: none;
 }
 #label_box{
@@ -67,7 +73,7 @@
 #label_box span:after {
     bottom: -16px;
 }
-#input_box2{
+#nav_close{
     display: none;
     position: fixed;
     z-index: 99;
@@ -94,7 +100,7 @@
     display: flex;
     justify-content: center;
 }
-.ul_mainbox{
+.link_collection{
     display: flex;
     align-items: center;
     list-style-type: none;
@@ -109,12 +115,12 @@
     font-size: 3vw;
     color: black;
 }
-#input_box:checked ~ 
-#input_box2 {
+#nav-input:checked ~ 
+#nav_close {
     display: block;
     opacity: .5;
 }
-#input_box:checked ~ 
+#nav-input:checked ~ 
 #nav_minbox {
     -webkit-transform: translateX(0%);
     transform: translateX(0%);
@@ -136,22 +142,18 @@
     top: 50%;
     left: 50%;
 }
-.title_1{
+.top_title{
     color: white;
     font-family: serif;
     font-size: 6vw;
     font-weight: bold;
     opacity: 0;
 }
-.title_1_after{
-}
-.title_box2_min{
+.sub_title{
     height: 1px;
     display: block;
     padding-top: 120px;
     margin-top: -105px;
-/*    padding-top: 40px;*/
-/*    margin-top: -20px;*/
     padding-bottom: 35px;
     font-family: serif;
     text-align: center;
@@ -162,13 +164,13 @@
     display: flex;
     justify-content: space-between;
 }
-.life_box{
+.life_top{
     width: 33%;
     border-radius: 8%;
     border: solid 3px silver;
     margin-top: 50px;
 }
-.life_box_2{
+.life_top_center{
     width: 33%;
     border-radius: 8%;
     border: solid 3px silver;
@@ -176,21 +178,21 @@
     margin-left: 50px;
     margin-right: 50px;
 }
-.life_1_box{
+.health_box{
     width: 100px;
     height: 100px;
     background: #ff7f50;
     border-radius: 50%;
     margin: auto;
 }
-.life_1{/*健康*/
+.health_text{/*健康*/
     text-align: center;
     font-family: serif;
     width: 100px;
     height: 100px;
     line-height: 100px;
 }
-.life_2{
+.health_sub_title{
     font-family: serif;
     text-align: center;
 }
@@ -199,46 +201,39 @@
     margin: auto;
     font-family: serif;
 }
-/*.life_memo{
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}*/
-/*.life_memo.active{
-    opacity: 1;
-}*/
-.life_7_box{
+.beauty_box{
     width: 100px;
     height: 100px;
     background: #e0c0c0;
     border-radius: 50%;
     margin: auto;
 }
-.life_7{/*美容*/
+.beauty_text{/*美容*/
     font-family: serif;
     text-align: center;
     width: 100px;
     height: 100px;
     line-height: 100px;
 }
-.life_8{
+.beauty_sub_title{
     font-family: serif;
     text-align: center;
 }
-.life_14_box{
+.gift_box{
     width: 100px;
     height: 100px;
     background: #D5EAD8;
     border-radius: 50%;
     margin: auto;
 }
-.life_14{/*贈品*/
+.gift_text{/*贈品*/
     font-family: serif;
     text-align: center;
     width: 100px;
     height: 100px;
     line-height: 100px;
 }
-.life_15{
+.gift_sub_title{
     font-family: serif;
     text-align: center;
 }
@@ -258,20 +253,14 @@
         opacity: 1;
     }
 }
-#title_box3{/*果物紹介*/
+#refer_title{/*果物紹介*/
     height: 1px;
     display: block;
     padding-top: 120px;
     margin-top: -105px;
-/*    padding-top: 40px;*/
-/*    margin-top: -20px;*/
     padding-bottom: 35px;
     text-align: center;
     font-family: serif;
-    /*font-family: serif;
-    text-align: center;
-    padding-top: 18px;
-    font-size: 24px;*/
 }
 #fruits_box{/*フルーツ全体*/
     width: 90%;
@@ -287,12 +276,6 @@
 }
 .content.active {
     visibility: visible;
-}
-.fruits_box1{
-}
-.fruits_box2{
-}
-.fruits_box3{
 }
 .fruits_imgbox{
     width: 50%;
@@ -398,45 +381,38 @@
 .strawberry_button:hover{
     transform: scale(2.0);
 }
-#title_box4{
+#inquiry_link{
     height: 1px;
     display: block;
     padding-top: 60px;
     margin-top: -45px;
-/*    padding-top: 40px;*/
-/*    margin-top: -20px;*/
     padding-bottom: 35px;
     text-align: center;
     font-family: serif;
-    /*font-family: serif;
-    text-align: center;
-    padding-top: 21px;*/
 }
-.question_box{
+.inquiry{
     width: 100%;
     margin: auto;
 }
-.form_box{
+.main_form{
     width: 90%;
     margin: auto;
 }
-.question_min_box{
-}
-.question_min_box1{
+.form_row{
     display: flex;
     height: 80px;
 }
-.question_1{
+.form_item{
     width: 30%;
     padding: 10px;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     background-color: #D5EAD8;
 }
-.question_2{
+.form_item_text{
     font-family: serif;
 }
-.question_3{
+.form_content{
     width: 70%;
     padding: 10px;
     border-top: 1px solid silver;
@@ -458,38 +434,35 @@
     height: 50%;
     border: 1px solid silver;
 }
-.input_box{
+.form_textarea{
     width: 100%;
     height: 100%;
     resize: none;
     border: 1px solid silver;
 }
-.question_min_box1_last{
+.form_row_last{
     display: flex;
     height: 80px;
     border-bottom: 1px solid silver;
 }
-.p_box{
+.confirm_text{
     text-align: center;
     font-family: serif;
     margin-top: 50px;
 }
-.gender_male{
-    
-}
-.submit_box{
+.button_div{
     width: 50%;
     margin: 30px auto;
     text-align: center;
 }
-.send_box{
+.form_button{
     border: 1px solid silver;
 }
-.end_box{
+.footer_box{
     border-top: 1px solid silver;
     height: 50px;
 }
-.end_1{
+.footer_text{
     text-align: center;
     font-family: serif;
     line-height: 25px;
@@ -501,21 +474,24 @@
     #life_main{
         display: block;
     }
-    .life_box_2{
+    .life_top_center{
         margin-left: 0;
         margin-right: 0;
         width: 100%;
     }
-    .life_box{
+    .life_top{
         width: 100%;
     }
 }
 @media screen and (max-width: 400px){
-    #link_minbox{
+    #nav_top{
         display: none;
     }
-    #nav_box{
+    #nav_open{
         z-index: 10002;
+    }
+    .top_title{
+        font-size: 5.5vw;
     }
     .fruits_imgbox{
         display: none;

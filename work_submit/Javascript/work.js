@@ -1,4 +1,7 @@
-const fade = document.querySelector('.title_1');
+
+
+//果物のある生活
+const fade = document.querySelector('.top_title');
 
 const fadeKeyframes = {
     opacity: [0, 1],
@@ -11,7 +14,9 @@ const fadeOptions = {
 
 fade.animate(fadeKeyframes, fadeOptions);
 
-const circle = document.querySelector('.life_1_box');
+
+//健康
+const circle = document.querySelector('.health_box');
 
 const circleKeyframes = {
     opacity: [0, 1],
@@ -24,7 +29,9 @@ const circleOptions = {
 
 circle.animate(circleKeyframes, circleOptions);
 
-const circlemin = document.querySelector('.life_7_box');
+
+//美容
+const circlemin = document.querySelector('.beauty_box');
 
 const circleminKeyframes = {
     opacity: [0, 1],
@@ -37,7 +44,9 @@ const circleminOptions = {
 
 circlemin.animate(circleminKeyframes, circleminOptions);
 
-const circleminbox = document.querySelector('.life_14_box');
+
+//贈品
+const circleminbox = document.querySelector('.gift_box');
 
 const circleminboxKeyframes = {
     opacity: [0, 1],
@@ -50,11 +59,10 @@ const circleminboxOptions = {
 
 circleminbox.animate(circleminboxKeyframes, circleminboxOptions);
 
+
 //テキストフェードイン//
-//allはこの要素を全部探す//
-//二文字目はこの名前を動かず//
 const scrollTrigger = document.querySelectorAll('.scroll-trigger'); 
-//!は動かないときの指示//
+
 let hasScrolled = false; 
 window.addEventListener('scroll',() => {
     if(!hasScrolled){
@@ -64,7 +72,7 @@ window.addEventListener('scroll',() => {
     }
 });
 
-
+//ボタンの入れ替え
 document.addEventListener('DOMContentLoaded', function() {
     const contents = document.querySelectorAll('.content');
     const buttons = document.querySelectorAll('.button_1');
