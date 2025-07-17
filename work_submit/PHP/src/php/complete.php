@@ -6,11 +6,6 @@ if (!isset($_SESSION['form_data'])) {
   exit;
 }
 
-if (!isset($_SESSION['can_access_confirmation'])) {
-  header('Location: work.php'); //フラグがなければ入力ページへ
-  exit();
-}
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   header('Location: work.php'); //POST以外ならリダイレクト
   exit();
