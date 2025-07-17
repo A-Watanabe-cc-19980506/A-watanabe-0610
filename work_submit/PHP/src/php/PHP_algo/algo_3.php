@@ -110,38 +110,38 @@ $info = [
 ];
 
 foreach ($info as $student) {
-    $name = $student['name'];
-    $points = $student['point'];
-    $totalPoints = 0;
-    $failCount = 0;
-    $results = [];
+  $name = $student['name'];
+  $points = $student['point'];
+  $totalPoints = 0;
+  $failCount = 0;
+  $results = [];
 
-    echo $name."さんの試験結果は以下になります。"."<br>";
+  echo $name . "さんの試験結果は以下になります。" . "<br>";
 
-    // 各科目ごと処理
-    foreach ($points as $subject => $score) {
-        $totalPoints += $score;
+  // 各科目ごと処理
+  foreach ($points as $subject => $score) {
+    $totalPoints += $score;
 
-        if ($score >= 80) {
-            $grade = '優';
-        } elseif ($score >= 60) {
-            $grade = '良';
-        } elseif ($score >= 30) {
-            $grade = '可';
-        } else {
-            $grade = '不可';
-            $failCount++;
-        }
-
-        echo $subject."は".$score."点で、成績は".$grade."です。"."<br>";
+    if ($score >= 80) {
+      $grade = '優';
+    } elseif ($score >= 60) {
+      $grade = '良';
+    } elseif ($score >= 30) {
+      $grade = '可';
+    } else {
+      $grade = '不可';
+      $failCount++;
     }
 
-    // 判定
-    $result = "";
-     if ($failCount >= 2) {
-        echo "不可が".$failCount."つあるので、落第です。<br><br>";
-    } elseif ($totalPoints < 200 ) {
-        echo "合計点数が".$totalPoints."点なので、落第です。<br><br>";
-    } 
+    echo $subject . "は" . $score . "点で、成績は" . $grade . "です。" . "<br>";
+  }
+
+  // 判定
+  $result = "";
+  if ($failCount >= 2) {
+    echo "不可が" . $failCount . "つあるので、落第です。<br><br>";
+  } elseif ($totalPoints < 200) {
+    echo "合計点数が" . $totalPoints . "点なので、落第です。<br><br>";
+  }
 }
 ?>
