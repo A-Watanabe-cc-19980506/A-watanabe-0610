@@ -2,14 +2,20 @@
 session_start();
 
 if (!isset($_SESSION['form_data'])) {
-    header('Location: work.php'); // 入力ページに戻す
-    exit;
+  header('Location: work.php'); // 入力ページに戻す
+  exit;
 }
 
-if($_SERVER['REQUEST_METHOD'] !=='POST'){
-    header('Location: work.php');
-    exit();
+if (!isset($_SESSION['can_access_confirmation'])) {
+  header('Location: work.php'); //フラグがなければ入力ページへ
+  exit();
 }
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Location: work.php'); //POST以外ならリダイレクト
+  exit();
+}
+
 session_unset();
 ?>
 
@@ -24,7 +30,7 @@ session_unset();
 
 <body>
   <div>
-    <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+    <h2 class="sub_title2">お問い合わせいただき、誠にありがとうございました。</h2>
     <a href="work.php">トップへ戻る</a>
   </div>
 </body>

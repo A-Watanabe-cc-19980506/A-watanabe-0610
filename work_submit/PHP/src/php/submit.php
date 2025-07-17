@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Location: work.php'); //POST以外ならリダイレクト
+  exit();
+}
+
 $old = $_SESSION['form'] ?? [];
 $content = $old['content'] ?? '';
 
@@ -9,7 +14,7 @@ $age = $_SESSION['form_data']['age'];
 $gender = $_SESSION['form_data']['gender'];
 $content = $_SESSION['form_data']['content'];
 
-function h($str)
+function loadConfig($str)
 {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
@@ -105,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="errors">
                 <ul>
                     <?php foreach ($errors as $error): ?>
-                        <li><?= h($error) ?></li>
+                        <li><?= loadConfig($error) ?></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
@@ -116,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <strong class="form_item_text">お名前</strong>
                 </div>
                 <div class="form_content">
-                    <p class="long_text"><?= h($name) ?></p>
+                    <p class="long_text"><?= loadConfig($name) ?></p>
                 </div>
             </div>
 
@@ -126,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <strong class="form_item_text">ご年齢</strong>
                 </div>
                 <div class="form_content">
-                    <p><?= h($age) ?></p>
+                    <p><?= loadConfig($age) ?></p>
                 </div>
             </div>
 
@@ -136,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <strong class="form_item_text">性別</strong>
                 </div>
                 <div class="form_content">
-                    <p><?= h($gender_label) ?></p>
+                    <p><?= loadConfig($gender_label) ?></p>
                 </div>
             </div>
 
@@ -146,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <strong class="form_item_text">お問い合わせ内容</strong>
                 </div>
                 <div class="form_content">
-                    <p class="long_text"><?= h($content) ?></p>
+                    <p class="long_text"><?= loadConfig($content) ?></p>
                 </div>
             </div>
 

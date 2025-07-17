@@ -49,12 +49,30 @@ html {
 }
 .sub_title{
   height:1px;
-  padding-top: 40px;
-  margin-top: -20px;
+  padding-top: -20px;
+  margin-top: 50px;
   padding-bottom: 35px;
   text-align: center;
   font-family: Serif;
 }
+.sub_title2{
+  display: block;
+  margin-top: 50px;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  font-weight: bold;
+  unicode-bidi: isolate;
+  height:1px;
+  padding-top: 40px;
+  
+  padding-bottom: 35px;
+  font-size: 1.5em;
+  text-align: center;
+  font-family: Serif;
+}
+
 .inquiry{
   width: 100%;
   margin: auto;
@@ -148,6 +166,7 @@ footer{
 .error {
   color: red;
 }
+
 /* 401~1024 */
 @media screen and (max-width: 1024px) {
   .top_area {
