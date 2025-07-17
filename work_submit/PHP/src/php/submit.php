@@ -2,8 +2,8 @@
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header('Location: work.php'); //POST以外ならリダイレクト
-  exit();
+    header('Location: work.php'); //POST以外ならリダイレクト
+    exit();
 }
 
 $old = $_SESSION['form'] ?? [];
@@ -105,17 +105,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-    <div class="form_contents">
-        <?php if (!empty($errors)): ?>
-            <div class="errors">
-                <ul>
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= loadConfig($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        <?php endif; ?>
-        <form action="complete.php" method="post">
+    <form action="complete.php" method="post">
+        <div class="form_contents">
+            <?php if (!empty($errors)): ?>
+                <div class="errors">
+                    <ul>
+                        <?php foreach ($errors as $error): ?>
+                            <li><?= loadConfig($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+
+            <!-- 名前 -->
             <div class="form_row">
                 <div class="form_item">
                     <strong class="form_item_text">お名前</strong>
@@ -155,12 +157,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
 
-    </div>
-    <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-    <div class="button_div">
-        <input class="form_button" type="submit" value="送信">
-        <input class="form_button" type="button" onclick="history.back()" value="戻る">
-    </div>
+        </div>
+        <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <div class="button_div">
+            <input class="form_button" type="submit" value="送信">
+            <input class="form_button" type="button" onclick="history.back()" value="戻る">
+        </div>
     </form>
 </body>
 
