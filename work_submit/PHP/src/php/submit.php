@@ -1,6 +1,13 @@
 <?php
 session_start();
 
+$old = $_SESSION['form'] ?? [];
+$content = $old['content'] ?? '';
+
+$name = $_SESSION['form_data']['name'];
+$age = $_SESSION['form_data']['age'];
+$gender = $_SESSION['form_data']['gender'];
+$content = $_SESSION['form_data']['content'];
 
 function h($str)
 {
@@ -9,9 +16,6 @@ function h($str)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['old'] = $_POST;
 }
-
-$old = $_SESSION['old'] ?? [];
-$content = $old['content'] ?? '';
 
 $errors = [];
 
@@ -40,6 +44,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         '60歳~69歳',
         '70歳以上'
     ];
+    if (empty($age) || !in_array($age, $ageOptions)) {
+        $errors['age'] = '値が不正です。';
+    }
 
     // 性別
     $gender_label = '';
@@ -49,12 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $gender_label = '女性';
     }
 
-    if (empty($age) || !in_array($age, $ageOptions)) {
-        $errors['age'] = '値が不正です。';
-    }
-
-    // 性別
-    if ($gender !== '1' && $gender !== '2' ) {
+    if ($gender !== '1' && $gender !== '2') {
         $errors['gender'] = 'この項目は必須です。';
     }
 
@@ -68,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // エラーがあればセッションに保存して戻る
     if (!empty($errors)) {
         $_SESSION['errors'] = $errors;
-        header('Location: work.php');
+        header('Location: work.php#inquiry_link');
         exit;
     }
     $_SESSION['form_data'] = $_POST;
@@ -84,8 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $age = $old_data['age'] ?? '';
     $gender = $old_data['gender'] ?? '';
     $content = $old_data['content'] ?? '';
-
-    
 }
 ?>
 
@@ -117,7 +117,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="form_content">
                     <p class="long_text"><?= h($name) ?></p>
-                    <input type="hidden" name="name" value="<?= h($name) ?>">
                 </div>
             </div>
 
@@ -128,7 +127,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="form_content">
                     <p><?= h($age) ?></p>
-                    <input type="hidden" name="age" value="<?= h($age) ?>">
                 </div>
             </div>
 
@@ -139,7 +137,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="form_content">
                     <p><?= h($gender_label) ?></p>
-                    <input type="hidden" name="gender" value="<?= h($gender) ?>">
                 </div>
             </div>
 
@@ -150,7 +147,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="form_content">
                     <p class="long_text"><?= h($content) ?></p>
-                    <input type="hidden" name="content" value="<?= h($content) ?>">
                 </div>
             </div>
 

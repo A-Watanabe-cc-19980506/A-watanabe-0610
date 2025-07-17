@@ -103,7 +103,7 @@ html {
 }
 .form_textarea{
   width: 100%;
-  height: 100%;
+  height: 80%;
   resize: none;
   border: solid 1px silver;
 }
@@ -147,8 +147,6 @@ footer{
 }
 .error {
   color: red;
-  margin: 0;
-  padding: 0;
 }
 /* 401~1024 */
 @media screen and (max-width: 1024px) {

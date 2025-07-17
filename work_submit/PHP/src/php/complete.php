@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['form_data'])) {
+    header('Location: work.php'); // 入力ページに戻す
+    exit;
+}
+
 if($_SERVER['REQUEST_METHOD'] !=='POST'){
     header('Location: work.php');
     exit();
