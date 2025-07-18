@@ -186,6 +186,10 @@ html {
   font-family: Serif;
 }
 
+.page-complete .content_title {
+  margin-top: 50px;
+}
+
 .benefit_cards {
   width: 85%;
   margin: 50px auto;
