@@ -8,27 +8,6 @@ $errMsgLabel = $_SESSION["errors"];
 
 unset($_SESSION["errors"]);
 
-//年齢リスト定義
-$array_Age = [
-  "1" => "20歳未満",
-  "2" => "20~29歳",
-  "3" => "30~39歳",
-  "4" => "40~49歳",
-  "5" => "50~59歳",
-  "6" => "60~69歳",
-  "7" => "70歳以上"
-];
-
-//年齢リスト生成関数
-function createAgeList($array_Age)
-{
-  $string = "";
-  foreach ($array_Age as $key => $value) {
-    $string = $string . "<option value='{$key}'>{$value}</option>";
-  }
-  return $string;
-}
-
 ?>
 
 <html lang="ja">
@@ -232,7 +211,9 @@ function createAgeList($array_Age)
             </div>
             <div class="form_input_container">
               <input class="input_text" type="text" name="name" required maxlength="30">
-              <p class="errorMsg"><?= $errMsgLabel["name"] ?></p>
+              <?php if (!empty($errMsgLabel["name"])) {
+                echo '<p class="errorMsg">' . $errMsgLabel["name"] . '</p>';
+              } ?>
             </div>
           </div>
           <!-- 年齢 -->
@@ -242,9 +223,15 @@ function createAgeList($array_Age)
             </div>
             <div class="form_input_container">
               <select class="select_age" name="age" required>
-                <?= createAgeList($array_Age) ?>
+                <?php
+                require "array_data.php";
+                require "functions.php";
+                echo createAgeList($arrayAge);
+                ?>
               </select>
-              <p class="errorMsg"><?= $errMsgLabel["age"] ?></p>
+              <?php if (!empty($errMsgLabel["age"])) {
+                echo '<p class="errorMsg">' . $errMsgLabel["age"] . '</p>';
+              } ?>
             </div>
           </div>
           <!-- 性別 -->
@@ -261,16 +248,21 @@ function createAgeList($array_Age)
                 <input class="input_radio" id="input_radio2" type="radio" name="gender" value="2">
                 <label for="input_radio2">女性</label>
               </div>
-              <p class="errorMsg"><?= $errMsgLabel["gender"] ?></p>
+              <?php if (!empty($errMsgLabel["gender"])) {
+                echo '<p class="errorMsg">' . $errMsgLabel["gender"] . '</p>';
+              } ?>
             </div>
           </div>
+          <!-- お問い合わせ内容 -->
           <div class="form_group">
             <div class="form_label_container">
               <strong class="form_label">お問い合わせ内容</strong>
             </div>
             <div class="form_input_container">
               <textarea class="input_textarea" name="content" required maxlength="1000"></textarea>
-              <p class="errorMsg"><?= $errMsgLabel["content"] ?></p>
+              <?php if (!empty($errMsgLabel["content"])) {
+                echo '<p class="errorMsg">' . $errMsgLabel["content"] . '</p>';
+              } ?>
             </div>
           </div>
         </div>
