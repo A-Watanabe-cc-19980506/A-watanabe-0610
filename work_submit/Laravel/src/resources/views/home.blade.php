@@ -21,7 +21,8 @@
             <a class="li_a" href="">お知らせ</a>
           </li>
           @if(auth()->check())
-          <li class="header_li"><a class="li_a" href="{{route('logout')}}">ログアウト</a></li>
+          <li class="header_li">
+            <a class="li_a" href="{{route('logout')}}">ログアウト</a></li>
           @else
           <li class="header_li"><a class="li_a" href="{{ route('login')}}">ログイン</a></li>
           <li class="header_li"><a class="li_a" href="{{route('register')}}">会員登録</a></li>
@@ -42,7 +43,7 @@
     <!-- 一覧 -->
     <div id="list_content">
       <div class="triple_div_parent">
-        <div class="triple_div_child" style="">
+        <div class="triple_div_child">
           <a class="product_link" href="">
             <div class="product_list_div">
               <div class="product_upper">

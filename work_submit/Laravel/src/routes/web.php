@@ -16,7 +16,6 @@ Route::post('/login', [LoginController::class, 'login']);
 
 // 入力フォーム
 Route::get('/register', [RegisterController::class, 'register'])->name('register');
-Route::post('/register', [RegisterController::class, 'register']);
 
 // 確認画面
 Route::post('/confirm', [RegisterController::class, 'confirm'])->name('confirm');
@@ -25,6 +24,9 @@ Route::post('/complete', [RegisterController::class, 'complete'])->name('complet
 
 //ログアウト
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('/logout-re', function () {
+  return view('user.logout_re');
+})->name('logout.re');
 
 //管理画面
 Route::prefix('admin')->middleware(['auth', 'is_admin'])->name('admin.')->group(function () {

@@ -31,9 +31,7 @@ class RegisterController extends Controller
         }
 
         $data['password'] = Hash::make($data['password']);
-
         $data['role'] = User::ROLE_USER;
-
         User::create($data);
 
         $request->session()->forget('userData');

@@ -11,16 +11,12 @@ class LoginController extends Controller
     public function loginForm()
     {
         if (auth()->check()) {
-            return redirect()->route('logout');
+            return redirect()->route('logout.re');
         }
         return view('user.login');
     }
     public function login(Request $request)
     {
-        $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'between:7,50'],
-        ]);
 
         $userData = $request->only('email', 'password');
 
