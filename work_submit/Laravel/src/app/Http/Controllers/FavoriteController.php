@@ -8,29 +8,33 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    public function favorite(Product $product)
-    {
-        Auth::user()->favorites()->syncWithoutDetaching([$product->id]);
-        return response()->json(['status' => 'favorited']);
-    }
-
-    public function unfavorite(Product $product)
-    {
-        Auth::user()->favorites()->detach($product->id);
-        return response()->json(['status' => 'unfavorited']);
-    }
-
     public function toggle(Request $request, Product $product)
     {
-        $user = auth()->user();
+        $user = $request->user();
 
-        if ($request->input('_method') === 'DELETE') {
-            $user->favorites()->detach($product->id);
-            return response()->json(['status' => 'removed']);
-        } else {
-            $user->favorites()->syncWithoutDetaching([$product->id]);
-            return response()->json(['status' => 'added']);
+        if (!$user) {
+            \Log::error('★ ユーザー未認証');
+            return response()->json(['error' => 'Unauthenticated'], 401);
         }
+
+        $action = $request->input('action');
+
+        if ($action === 'add') {
+            $user->favorites()->syncWithoutDetaching([$product->id]);
+            $status = 'added';
+        } elseif ($action === 'remove') {
+            $user->favorites()->detach($product->id);
+            $status = 'removed';
+        } else {
+            \Log::warning('★ 無効なアクション: ' . $action);
+            return response()->json(['error' => 'Invalid action'], 400);
+        }
+
+        \Log::info("★ お気に入り {$status}：Product ID {$product->id}");
+
+        return response()->json([
+            'status' => $status,
+            'product_id' => $product->id
+        ]);
     }
 }
-

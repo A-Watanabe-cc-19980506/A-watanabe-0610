@@ -44,10 +44,9 @@ Route::get('/product/{id}', [FrontProductController::class, 'show'])->name('prod
 Route::get('/category/{id}', [ProductController::class, 'category'])->name('user.product.category');
 //お気に入り
 Route::middleware('auth')->group(function () {
-    // 登録・解除
-    Route::match(['post', 'delete'], '/favorite-toggle/{product}', [FavoriteController::class, 'toggle'])->name('favorite.toggle');
     //一覧
     Route::get('/favorites', [FrontProductController::class, 'favoriteList'])->name('products.favorites');
+    Route::post('/favorite-toggle/{product}', [FavoriteController::class, 'toggle'])->name('favorite.toggle');
 });
 
 //お知らせ
