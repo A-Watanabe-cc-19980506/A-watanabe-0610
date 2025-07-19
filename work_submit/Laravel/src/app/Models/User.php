@@ -25,11 +25,6 @@ class User extends Authenticatable
         'role',
     ];
 
-const ROLE = [
-        'user'  => 0,
-        'admin' => 1,
-    ];
-
     /**
      * The attributes that should be hidden for serialization.
      *
