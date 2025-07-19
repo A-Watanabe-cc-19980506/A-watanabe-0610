@@ -3,20 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Notification;
+use Carbon\Carbon;
 
 class NotificationController extends Controller
 {
     public function index()
     {
-        $now = now();
+        $today = Carbon::today();
 
-        $notifications = Notification::where('start_at', '<=', $now)
-            ->where(function ($query) use ($now) {
-                $query->whereNull('end_at')
-                      ->orWhere('end_at', '>=', $now);
-            })
-            ->orderBy('start_at', 'desc')
-            ->get();
+        $notifications = Notification::where('start_at', '<=', $today)
+                                     ->where('end_at', '>=', $today)
+                                     ->get();
 
         return view('notifications.index', compact('notifications'));
     }
