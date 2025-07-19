@@ -137,7 +137,7 @@ foreach ($info as $student) {
   // 最後に落第のチェック
   if ($failCount >= 2) {
     echo "不可が{$failCount}つあるので、落第です。<br>";
-  } elseif ($failCount <= 1 && $total < 200) {
+  } elseif ($total < 200) {
     echo "合計点数が{$total}点なので、落第です。<br>";
   }
 

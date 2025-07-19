@@ -16,5 +16,5 @@ foreach ($fib as $num) {
   $sum += $num;
 }
 
-echo "フィボナッチ数列の最初の100個の合計は {$sum} です。";
+echo " {$sum} ";
 ?>
