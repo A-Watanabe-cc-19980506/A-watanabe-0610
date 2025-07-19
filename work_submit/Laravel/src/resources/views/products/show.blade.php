@@ -5,63 +5,7 @@
 @endsection
 
 @section('content')
-    <header class="top_area">
-        <div class="header_list">
-            <div class="header_logo">
-                <a href="{{ route('home') }}">
-                    <img src="{{ asset('img/logo.png') }}" alt="ロゴ画像" class="logo">
-                </a>
-            </div>
-            <div class="center_space"></div>
-            <div class="header_menu">
-            <ul class="menu_ul">
-                    @auth
-                        @if(Auth::user()->role === \App\Models\User::ROLE_ADMIN)
-                            <li class="menu_li">
-                                <a class="li_a" href="{{ route('user.notification.list') }}">お知らせ</a>
-                            </li>
-                            <li class="menu_li">
-                                <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                            </li>
-                            <li class="menu_li">
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="li_a" style="background: none; border: none; padding: 0; cursor: pointer;">
-                                        ログアウト
-                                    </button>
-                                </form>
-                            </li>
-
-                        @elseif(Auth::user()->role === \App\Models\User::ROLE_USER)
-                            <li class="menu_li">
-                                <a class="li_a" href="{{ route('user.notification.list') }}">お知らせ</a>
-                            </li>
-                            <li class="menu_li">
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="li_a" style="background: none; border: none; padding: 0; cursor: pointer;">
-                                        ログアウト
-                                    </button>
-                                </form>
-                            </li>
-                        @endif
-                    @endauth
-
-                    @guest
-                        <li class="menu_li">
-                            <a class="li_a" href="{{ route('user.notification.list') }}">お知らせ</a>
-                        </li>
-                        <li class="menu_li">
-                            <a class="li_a" href="{{ route('login') }}">ログイン</a>
-                        </li>
-                        <li class="menu_li">
-                            <a class="li_a" href="{{ route('register.form') }}">会員登録</a>
-                        </li>
-                    @endguest
-                </ul>
-            </div>
-        </div>
-    </header>
+@include('components.header')
 
     <div id="container">
         <div class="product_detail">
@@ -77,13 +21,13 @@
                 @if(Auth::check())
                     <span class="material-symbols-outlined fav_icon {{ $isFavorited ? 'fav_on' : '' }}" 
                         id="fav_icon"
-                        data-toggle-url="{{ route('favorite.toggle', ['product' => $product->id]) }}"
+                        data-toggle-url="{{ url('/api/favorite-toggle/' . $product->id) }}"
                         data-csrf-token="{{ csrf_token() }}">
                         favorite
                     </span>
                 @endif
                 <div>
-                    <p><span class="price">¥{{ number_format($product->price)}}</span>(税込)</p>
+                    <p><span class="price">¥{{ number_format(round($product->price * 1.1))}}</span>(税込)</p>
                 </div>
 
                 <div class="note">
@@ -106,4 +50,5 @@
 @endsection
 @section('js')
     <script src="{{ mix('js/app.js') }}"></script>
+    <script src="{{ mix('js/favorite.js') }}"></script>
 @endsection
