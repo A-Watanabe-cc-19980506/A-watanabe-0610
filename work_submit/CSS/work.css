@@ -1,29 +1,5 @@
 /* work.css */
 
-body {
-    margin: 8px;
-    padding: 0;
-    background-color: white;
-    height: 100vh;
-    width: auto
-    display: block;
-    justify-content: center;
-    align-items: center;
-}
-
-.p {
-    display: block;
-    margin-inline-start: 1em;
-    margin-inline-end: 1em;
-    margin-inline-start: 0px;
-    margin-inline-end: 0px;
-    unicode-bidi: isolate;
-}
-
-.div {
-    display: block;
-    unicode-bidi: isolate;
-}
 
 .separate_section {
     width: 100%;
@@ -33,8 +9,8 @@ body {
 }
 
 .section1 {
-    height: 203.25px;
     background-color: lightgray;
+    text-align: left;
 }
 
 .h2 {
@@ -77,6 +53,7 @@ body {
     margin: auto;
     border-radius: 10%;
     unicode-bidi: isolate;
+
 }
 
 .text_decorate_red {
@@ -85,26 +62,25 @@ body {
 }
 
 .justify_img {
-    mardin: auto;
+    margin: auto;
     text-align: center;
 }
+
 
 .language_ul {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: inline-block;
-    text-align: left;
+    text-align: left !important;
 }
 
 .language_li {
     font-size: 16px;
+    text-align: left;
     color: #333;
-    padding: 8px 16px;
     border-radius: 8px;
     transition: background-color 0.3s ease;
     color: 0.3s ease;
-    text-align: left;
 }
 
 .language_li:hover {
