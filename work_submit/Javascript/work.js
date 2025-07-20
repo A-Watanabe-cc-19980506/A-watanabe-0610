@@ -74,6 +74,5 @@ for (const hbgLinkValue of hbgLink) {
     hbgLinkValue.addEventListener('click', () => {
         hbgTarget.classList.toggle("hbg_open");
         hbgCover.style.display = 'none';
-        console.log('動いてる')
     })
 }

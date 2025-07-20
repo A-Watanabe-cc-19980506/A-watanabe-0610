@@ -1,5 +1,6 @@
 body {
     font-family: serif;
+    font-size: 16px;
 }
 
 h2 {
@@ -13,9 +14,6 @@ a:visited {
     color: black;
 }
 
-
-
-
 /* ハンバーガーボタン */
 .hamburger {
     position: fixed;
@@ -26,6 +24,7 @@ a:visited {
     height: 32px;
     z-index: 1000;
     background-color: rgba(255, 255, 255, 0.7);
+    display: none;
 }
 
 .hamburger span {
@@ -49,8 +48,6 @@ a:visited {
     top: 24px;
 }
 
-
-
 /* ハンバーガー中身 */
 
 #hbg_menu {
@@ -68,11 +65,8 @@ a:visited {
 }
 
 #hbg_menu li {
-    /* display: inline-block; */
     padding: 10px;
-
 }
-
 
 .hbg_menu_items {
     justify-content: space-between;
@@ -94,19 +88,16 @@ a:visited {
 #hbg_menu.hbg_open {
     transition: 0.5s;
     left: 0;
-
 }
-
-
 
 /* ヘッダー */
 .header_main {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: lightgray;
-    height: 80px;
+    background-color: aliceblue;
     width: 100%;
+    height: 10%;
     top: 0;
     position: fixed;
     z-index: 100;
@@ -115,14 +106,20 @@ a:visited {
 .header_menu {
     display: flex;
     justify-content: space-between;
-    width: 300px;
+    width: 20%;
     margin-right: 30px;
 }
 
-.header_menu_items {
-    display: flex;
-    width: 100%;
+.header_menu_item {
+    display: inline-block;
+    /* width: 100%; */
     color: black;
+    font-size: 1.1vw;
+}
+
+.co_name {
+    font-size: 1.5vw;
+    font-weight: bold;
 }
 
 
@@ -131,7 +128,7 @@ a:visited {
 .header_images {
     position: relative;
     width: 90%;
-    margin: 80px auto;
+    margin: 40px auto 0;
 }
 
 .header_images_title {
@@ -139,7 +136,8 @@ a:visited {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 80px;
+    font-size: 6vw;
+    font-weight: bold;
     color: white;
     white-space: nowrap;
     animation-name: header_title_animation;
@@ -161,41 +159,42 @@ a:visited {
 
 .link_anchor {
     padding-top: 70px;
-    margin-top: -70px;
+    margin-top: -100px;
+    /* padding-bottom: 35px; */
 }
 
 .three_descs_main {
     position: relative;
-    /* width: 1200px; */
-    width: 80%;
+    width: 90%;
     margin: 0 auto;
 }
 
 .desc_title {
     margin: auto;
+    height: 10%;
 }
 
 .three_descs {
     display: flex;
     justify-content: space-between;
     width: 100%;
+    margin: 0 auto;
 }
 
 .three_descs>div {
-    border: solid gray;
-    width: 80%;
-    /* height: 450px; */
+    border: solid silver;
+    width: 90%;
     display: flex;
     flex-direction: column;
     margin: 20px;
-    border-radius: 20px;
+    border-radius: 8%;
 }
 
 .three_desc_circles {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    margin: 20px auto;
+    margin: 1% auto;
     text-align: center;
     line-height: 100px;
     font-size: 25px;
@@ -214,9 +213,9 @@ a:visited {
 }
 
 .tri_desc_details {
-    font-size: 14px;
+    /* font-size: 14px; */
     line-height: 2;
-    margin: 20px 25px;
+    margin: 1% 5%;
     opacity: 0;
     transition: opacity 1s ease-in-out;
 }
@@ -264,8 +263,8 @@ a:visited {
 
 #fruit_banner {
     position: relative;
-    width: 65%;
-    height: 65%;
+    width: 90%;
+    height: 75vh;
     display: flex;
     margin: 0 auto;
 }
@@ -316,19 +315,25 @@ a:visited {
 }
 
 .desc_grape {
-    background-color: #742083;
+    background-color: #ba55d3;
 }
 
 .desc_strawberry {
-    background-color: #c92c2c;
+    background-color: #dc143c;
 }
 
 .fruit_desc_top {
     text-align: center;
 }
 
+.fruit_desc_detail>h2 {
+    font-size: 1.6vw;
+    text-align: left;
+}
+
 .fruit_desc_detail {
-    padding-left: 10px;
+    padding-left: 3%;
+    font-size: 1.3vw;
 }
 
 /* banner用ボタン */
@@ -357,11 +362,11 @@ a:visited {
 }
 
 #button_grape {
-    background-color: #a417bd;
+    background-color: #ba55d3;
 }
 
 #button_strawberry {
-    background-color: #fd4a4a;
+    background-color: #dc143c;
 }
 
 /* 問い合わせフォーム */
@@ -372,16 +377,14 @@ table {
 
 th,
 td {
-    border: 1px solid #000000;
+    border: 1px solid silver;
     vertical-align: top;
     padding-top: 10px;
-
 }
 
 th {
     height: 60px;
 }
-
 
 .contact_form {
     width: 65%;
@@ -423,14 +426,40 @@ th {
     text-align: center;
 }
 
-.footer {
-    text-align: center;
+textarea{
+    resize: none;
+    width: 100%;
+    height: 100%;
 }
 
+.footer {
+    text-align: center;
+    border-top: solid 1px silver;
+}
+
+/* 幅1024px以下のレスポンシブ対応 */
+
+@media screen and (max-width: 1024px) {
+    .three_descs {
+        width: 90%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
 
 /* 幅400px以下のレスポンシブ対応 */
 
 @media screen and (max-width:400px) {
+
+    /* ハンバーガー */
+    .hamburger {
+        display: block;
+    }
+
+    /* ヘッダー */
+    .header_main {
+        display: none;
+    }
 
     /* トップ画像 */
     .header_images_img {
@@ -440,11 +469,6 @@ th {
     /* 説明3つ */
     .three_descs_main {
         width: 90%;
-    }
-
-    .three_descs {
-        width: 90%;
-        display: block;
     }
 
     .three_descs>div {
@@ -472,9 +496,18 @@ th {
         background-color: transparent;
     }
 
+    .fruit_desc_detail>h2 {
+        font-size: 3vw;
+        text-align: left;
+    }
+
+    .fruit_desc_detail {
+        padding-left: 3%;
+        font-size: 4vw;
+    }
+
+    h1,
     .fruit_desc_detail {
         text-shadow: 1px 2px 3px #222222;
     }
 }
-
-
