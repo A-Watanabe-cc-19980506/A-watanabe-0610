@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\NotificationController;
 
 Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.index');
+    Route::resource('products', App\Http\Controllers\Admin\ProductController::class)->names('admin.products');
     Route::get('/products/create', [ProductController::class, 'create'])->name('admin.products.create');
     Route::post('/products/store', [ProductController::class, 'store'])->name('admin.products.store');
 });
