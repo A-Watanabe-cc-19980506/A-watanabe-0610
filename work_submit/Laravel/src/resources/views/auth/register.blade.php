@@ -12,8 +12,8 @@
       <div class="input_part">
         <div class="div_w_95">
           <label class="input_label" for="last_name_kana">セイ</label>
-          <input class="text_input" type="text" value="{{ old('sei') }}" name="sei" id="last_name_kana" required maxlength="30">
-          @error('sei') <div class="error_msg">{{ $message }}</div> @enderror
+          <input class="text_input" type="text" value="{{ old('last_name_kana') }}" name="last_name_kana" id="last_name_kana" required maxlength="30">
+          @error('last_name_kana') <div class="error_msg">{{ $message }}</div> @enderror
         </div>
         <div class="div_w_5"></div>
       </div>
@@ -21,8 +21,8 @@
         <div class="div_w_5"></div>
         <div class="div_w_95">
           <label class="input_label" for="first_name_kana">メイ</label>
-          <input class="text_input" type="text" value="{{ old('mei') }}" name="mei" id="first_name_kana" required maxlength="30">
-          @error('mei') <div class="error_msg">{{ $message }}</div> @enderror
+          <input class="text_input" type="text" value="{{ old('first_name_kana') }}" name="first_name_kana" id="first_name_kana" required maxlength="30">
+          @error('first_name_kana') <div class="error_msg">{{ $message }}</div> @enderror
         </div>
       </div>
     </div>

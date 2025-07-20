@@ -15,11 +15,17 @@ class RegisterController extends Controller
 
     public function confirm(RegisterRequest $request){
         $validated = $request->validated();
+        session(['register_data' => $validated]);
         return view('auth.register_confirm', ['data' => $validated]);
     }
 
     public function complete(Request $request, RegistrationService $service){
-        $service->register($request->all());
+        $data = session('register_data');
+        if (!$data) {
+            return redirect()->route('register.form')->with('error', '登録情報が見つかりません。');
+        }
+        $service->register($data);
+        session()->forget('register_data');
         return view('auth.register_complete');
     }
 

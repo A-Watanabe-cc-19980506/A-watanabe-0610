@@ -24,8 +24,8 @@ class RegisterRequest extends FormRequest
     public function rules()
     {
         return [
-            'sei' => ['required', 'max:30', 'regex:/^[ァ-ヶー　]+$/u'],
-            'mei' => ['required', 'max:30', 'regex:/^[ァ-ヶー　]+$/u'],
+            'last_name_kana' => ['required', 'max:30', 'regex:/^[ァ-ヶー　]+$/u'],
+            'first_name_kana' => ['required', 'max:30', 'regex:/^[ァ-ヶー　]+$/u'],
             'last_name' => 'required|max:30',
             'first_name' => 'required|max:30',
             'email' => 'required|email|unique:users,email',
@@ -35,12 +35,12 @@ class RegisterRequest extends FormRequest
     public function messages()
     {
     return [
-        'sei.regex' => '全角カタカナで入力してください。',
-        'mei.regex' => '全角カタカナで入力してください。',
-        'sei.required' => 'セイは必ず入力してください。',
-        'mei.required' => 'メイは必ず入力してください。',
-        'sei.max' => 'セイは30文字以内で入力してください。',
-        'mei.max' => 'メイは30文字以内で入力してください。',
+        'last_name_kana.regex' => '全角カタカナで入力してください。',
+        'first_name_kana.regex' => '全角カタカナで入力してください。',
+        'last_name_kana.required' => 'セイは必ず入力してください。',
+        'first_name_kana.required' => 'メイは必ず入力してください。',
+        'last_name_kana.max' => 'セイは30文字以内で入力してください。',
+        'first_name_kana.max' => 'メイは30文字以内で入力してください。',
         'last_name.max' => '姓は30文字以内で入力してください。',
         'first_name.max' => '名は30文字以内で入力してください。',
         'last_name.required' => '姓は必ず入力してください。',
@@ -51,7 +51,6 @@ class RegisterRequest extends FormRequest
         'password.required' => 'パスワードは必ず入力してください。',
         'password.min' => 'パスワードは7~50文字で入力してください。',
         'password.max' => 'パスワードは7~50文字で入力してください。',
-
     ];
     }
 }

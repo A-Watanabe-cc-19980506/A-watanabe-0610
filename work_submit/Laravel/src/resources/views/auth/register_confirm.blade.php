@@ -11,7 +11,7 @@
     <div class="input_part">
       <div class="div_w_95">
         <label class="input_label">セイ</label>
-        <input class="text_input" value="{{ $data['sei'] }}" type="text" readonly>
+        <input class="text_input" value="{{ $data['last_name_kana'] }}" type="text" readonly>
       </div>
       <div class="div_w_5"></div>
     </div>
@@ -19,7 +19,7 @@
       <div class="div_w_5"></div>
       <div class="div_w_95">
         <label class="input_label">メイ</label>
-        <input class="text_input" value="{{ $data['mei'] }}" type="text" readonly>
+        <input class="text_input" value="{{ $data['first_name_kana'] }}" type="text" readonly>
       </div>
     </div>
   </div>
@@ -46,8 +46,8 @@
 
   <form method="POST" action="{{ route('register.complete') }}">
     @csrf
-    <input type="hidden" name="last_name_kana" value="{{ $data['sei'] }}">
-    <input type="hidden" name="first_name_kana" value="{{ $data['mei'] }}">
+    <input type="hidden" name="last_name_kana" value="{{ $data['last_name_kana'] }}">
+    <input type="hidden" name="first_name_kana" value="{{ $data['first_name_kana'] }}">
     <input type="hidden" name="last_name" value="{{ $data['last_name'] }}">
     <input type="hidden" name="first_name" value="{{ $data['first_name'] }}">
     <input type="hidden" name="email" value="{{ $data['email'] }}">
@@ -57,8 +57,8 @@
 
   <form method="POST" action="{{ route('register.back') }}">
     @csrf
-    <input type="hidden" name="sei" value="{{ $data['sei'] }}">
-    <input type="hidden" name="mei" value="{{ $data['mei'] }}">
+    <input type="hidden" name="sei" value="{{ $data['last_name_kana'] }}">
+    <input type="hidden" name="mei" value="{{ $data['first_name_kana'] }}">
     <input type="hidden" name="last_name" value="{{ $data['last_name'] }}">
     <input type="hidden" name="first_name" value="{{ $data['first_name'] }}">
     <input type="hidden" name="email" value="{{ $data['email'] }}">
