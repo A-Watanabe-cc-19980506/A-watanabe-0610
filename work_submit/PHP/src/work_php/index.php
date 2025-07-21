@@ -1,11 +1,18 @@
 <?php
+//外部ファイルの読み込み
+require "array_data.php";
+require "functions.php";
 
 //セッションの開始
 session_start();
 
+//ワンタイムトークンを生成
+$_SESSION["csrftoken"] = bin2hex(random_bytes(32));
+
 //エラーメッセージ表示用
 $errMsgLabel = $_SESSION["errors"];
 
+//セッションから破棄
 unset($_SESSION["errors"]);
 
 ?>
@@ -203,6 +210,7 @@ unset($_SESSION["errors"]);
     <h2 id="inquiry_form_link" class="content_title">お問い合わせ</h2>
     <div class="inquiry_form">
       <form id="main_form" action="confirm.php" method="POST">
+        <input type="hidden" name="token" value="<?= escapeHtml($_SESSION["csrftoken"]); ?>">
         <div class="form_body">
           <!-- 名前 -->
           <div class="form_group">
@@ -223,11 +231,7 @@ unset($_SESSION["errors"]);
             </div>
             <div class="form_input_container">
               <select class="select_age" name="age" required>
-                <?php
-                require "array_data.php";
-                require "functions.php";
-                echo createAgeList($arrayAge);
-                ?>
+                <?= createAgeList($arrayAge); ?>
               </select>
               <?php if (!empty($errMsgLabel["age"])) {
                 echo '<p class="errorMsg">' . $errMsgLabel["age"] . '</p>';

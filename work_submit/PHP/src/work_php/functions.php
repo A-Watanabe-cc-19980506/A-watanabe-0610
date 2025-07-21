@@ -63,3 +63,9 @@ function escapeHtml($string)
 {
   return htmlspecialchars($string, ENT_QUOTES, "UTF-8");
 }
+
+//トークンチェック関数
+function isValidToken($postTokenKey, $sessionTokenKey)
+{
+  return isset($postTokenKey, $sessionTokenKey) && hash_equals($postTokenKey, $sessionTokenKey);
+}
