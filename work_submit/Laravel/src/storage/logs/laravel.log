@@ -645,3 +645,30 @@
 #43 /Users/yuuki/Desktop/curriculum/code-strategy-work2/work_submit/Laravel/src/artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
 #44 {main}
 "} 
+[2025-07-20 12:21:31] local.ERROR: Command "lang:publish" is not defined.
+
+Did you mean one of these?
+    lang:add
+    lang:reset
+    lang:rm
+    lang:update
+    sail:publish
+    stub:publish
+    vendor:publish {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"lang:publish\" is not defined.
+
+Did you mean one of these?
+    lang:add
+    lang:reset
+    lang:rm
+    lang:update
+    sail:publish
+    stub:publish
+    vendor:publish at /Users/yuuki/Desktop/curriculum/code-strategy-work2/work_submit/Laravel/src/vendor/symfony/console/Application.php:720)
+[stacktrace]
+#0 /Users/yuuki/Desktop/curriculum/code-strategy-work2/work_submit/Laravel/src/vendor/symfony/console/Application.php(259): Symfony\\Component\\Console\\Application->find('lang:publish')
+#1 /Users/yuuki/Desktop/curriculum/code-strategy-work2/work_submit/Laravel/src/vendor/symfony/console/Application.php(171): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#2 /Users/yuuki/Desktop/curriculum/code-strategy-work2/work_submit/Laravel/src/vendor/laravel/framework/src/Illuminate/Console/Application.php(94): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#3 /Users/yuuki/Desktop/curriculum/code-strategy-work2/work_submit/Laravel/src/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(129): Illuminate\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#4 /Users/yuuki/Desktop/curriculum/code-strategy-work2/work_submit/Laravel/src/artisan(35): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#5 {main}
+"} 

@@ -41,3 +41,8 @@ a{
   position: absolute;
   right: 0px;
 }
+
+.error{
+  color: red;
+  margin-bottom: 4px;
+}
