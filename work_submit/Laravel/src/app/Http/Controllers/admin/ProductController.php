@@ -72,20 +72,5 @@ public function update(ProductUpdateRequest $request, $id)
     return redirect()->route('admin.product');
 }
 
-public function notification(){
-    return view('admin.notification');
-  }
-
-public function notification_add(){
-    return view('admin.notification.add');
-  }
-
-  public function notification_post(){
-    return view('admin.notification.post');
-  }
-  
-public function notification_detail(){
-    return view('admin.notification.detail');
-  }
 
 }
