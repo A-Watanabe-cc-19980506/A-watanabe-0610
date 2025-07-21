@@ -16,6 +16,8 @@ window.addEventListener('scroll', () => {
 
 // 変数の定義
 
+//果物ごとに定義 
+
 const buttonOrange = document.getElementById('button_orange');
 const buttonGrape = document.getElementById('button_grape');
 const buttonStrawberry = document.getElementById('button_strawberry');
