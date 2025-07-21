@@ -75,3 +75,79 @@ $info = [
 
 
 -->
+
+ <?php
+  //多次元配列の作成
+  $info = [
+    [
+      'name' => '米田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 30,
+        '英語' => 30,
+        '理科' => 20,
+        '社会' => 30,
+      ]
+    ],
+    [
+      'name' => '麦田',
+      'point' => ['国語' => 40, '数学' => 20, '英語' => 10, '理科' => 100, '社会' => 70,]
+    ],
+    [
+      'name' => '肉倉',
+      'point' => ['国語' => 80, '数学' => 90, '英語' => 70, '理科' => 100, '社会' => 70,]
+    ]
+  ];
+
+  //評価基準定数
+  const gradeAMin = 80;
+  const gradeBMin  = 60;
+  const gradeCMin  = 30;
+  const failGradeCount = 2; //不可がこの数以上で落第
+  const passingScoreMin = 200; //合格に必要な合計点の最低ライン
+
+  //評価判定関数
+  function gradeJudgment($score)
+  {
+    if ($score >= gradeAMin) {
+      $grade = "優";
+    } elseif ($score >= gradeBMin) {
+      $grade = "良";
+    } elseif ($score >= gradeCMin) {
+      $grade = "可";
+    } else {
+      $grade = "不可";
+    }
+    return $grade;
+  }
+
+  //各生徒ごとの情報を取り出し
+  foreach ($info as $student) {
+    echo "$student[name]さんの試験結果は以下になります。<br>";
+
+    //1教科ずつ点数を取り出して評価判定と出力
+    $sumScore = 0;
+    $failedGrade = 0;
+    foreach ($student["point"] as $key => $value) {
+
+      $resultGrade =  gradeJudgment($value);
+
+      if ($resultGrade == "不可") {
+        $failedGrade++;
+      }
+
+      $sumScore += $value;
+
+      echo "{$key}は{$value}点で、成績は{$resultGrade}です。<br>";
+    }
+
+    //落第の判定と出力
+    if ($failedGrade >= failGradeCount) {
+      echo "不可が{$failedGrade}つあるので、落第です。<br><br>";
+    } elseif ($failedGrade <= failGradeCount && $sumScore < passingScoreMin) {
+      echo "合計点数が{$sumScore}点なので、落第です。<br><br>";
+    } else {
+      echo "<br><br>";
+    }
+  }
+  ?>
