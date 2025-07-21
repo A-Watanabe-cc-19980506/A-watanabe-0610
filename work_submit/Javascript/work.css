@@ -1,0 +1,527 @@
+body {
+    font-family: serif;
+    font-size: 16px;
+}
+
+h2 {
+    text-align: center;
+}
+
+a,
+a:hover,
+a:visited {
+    text-decoration: none;
+    color: black;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* ハンバーガーボタン */
+.hamburger {
+    position: fixed;
+    top: 0;
+    left: 2%;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    z-index: 1000;
+    display: none;
+}
+
+.hamburger span {
+    position: absolute;
+    height: 3px;
+    background-color: #222222;
+    width: 100%;
+    z-index: 1000;
+    margin-left: 5%;
+}
+
+.hamburger span:nth-of-type(1) {
+    top: 8px;
+}
+
+.hamburger span:nth-of-type(2) {
+    top: 16px;
+}
+
+.hamburger span:nth-of-type(3) {
+    top: 24px;
+}
+
+/* ハンバーガー中身 */
+
+#hbg_menu {
+    background-color: white;
+    width: 100%;
+    height: 10vh;
+    z-index: 10000;
+    position: fixed;
+    top: 0;
+    left: -100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    transition: 0.5s;
+}
+
+#hbg_menu li {
+    margin: 0 10px;
+    font-size: 3vw;
+}
+
+.hbg_menu_items {
+    justify-content: space-between;
+    z-index: inherit;
+}
+
+#hbg_cover {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    background: rgba(3, 3, 3, .5);
+    display: none;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+#hbg_menu.hbg_open {
+    transition: 0.5s;
+    left: 0;
+}
+
+/* ヘッダー */
+.header_main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: aliceblue;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    position: fixed;
+    z-index: 100;
+}
+
+.header_menu {
+    display: flex;
+    justify-content: space-between;
+    width: 25%;
+    margin-right: 30px;
+}
+
+.header_menu_item {
+    display: inline-block;
+    /* width: 100%; */
+    color: black;
+    font-size: 1.1vw;
+}
+
+.co_name {
+    font-size: 1.5vw;
+    font-weight: bold;
+}
+
+
+/* トップ画像 */
+
+.header_images {
+    position: relative;
+    width: 100%;
+    margin: 0 auto ;
+    opacity: 0.8;
+}
+
+.header_images_title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 6vw;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+    animation-name: header_title_animation;
+    animation-duration: 1s;
+    animation-timing-function: ease;
+    animation-delay: 0.5s;
+    animation-direction: alternate;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+
+@keyframes header_title_animation {
+    to {
+        opacity: 1;
+    }
+}
+
+/* 説明三つ */
+
+.link_anchor {
+    scroll-margin-top: 100px;
+}
+
+.three_descs_main {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.three_descs {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.three_descs>div {
+    border: solid 3px silver;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 20px 0;
+    border-radius: 8%;
+}
+
+.three_desc_circles {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 4vh auto 0;
+    text-align: center;
+    line-height: 100px;
+    font-size: 25px;
+    animation-name: circle_animation;
+    animation-duration: 1.5s;
+    animation-timing-function: ease;
+    animation-direction: alternate;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+
+@keyframes circle_animation {
+    to {
+        opacity: 1;
+    }
+}
+
+.tri_desc_details {
+    margin: 0 6vw;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.tri_desc_details.visible {
+    opacity: 1;
+}
+
+.tri_desc_details p {
+    line-height: 1.2;
+}
+
+.tri_desc_details span {
+    font-weight: bold;
+}
+
+.desc1_title {
+    text-align: center;
+}
+
+.desc1_circle {
+    background-color: #ff7f50;
+    animation-delay: 0.8s;
+}
+
+.desc2_title {
+    text-align: center;
+}
+
+.desc2_circle {
+    background-color: #e0c0c0;
+    animation-delay: 1.2s;
+}
+
+.desc3_title {
+    text-align: center;
+}
+
+.desc3_circle {
+    background-color: #d5ead8;
+    animation-delay: 1.6s;
+}
+
+/* 果物紹介 */
+
+.fruit_descs_main {
+    margin: 0 auto;
+}
+
+#fruit_banner {
+    position: relative;
+    width: 90%;
+    height: 75vh;
+    display: flex;
+    margin: 0 auto;
+}
+
+#banner_orange {
+    position: absolute;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+}
+
+#banner_grape {
+    position: absolute;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+#banner_strawberry {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.fruit_images {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    top: 0px;
+    left: 0px;
+    z-index: inherit;
+}
+
+.banner_of_fruit>div {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    top: 0px;
+    right: 0px;
+    color: white;
+    z-index: inherit;
+}
+
+.desc_orange {
+    background-color: orange;
+}
+
+.desc_grape {
+    background-color: #ba55d3;
+}
+
+.desc_strawberry {
+    background-color: #dc143c;
+}
+
+.fruit_desc_top {
+    text-align: center;
+}
+
+.fruit_desc_detail>h2 {
+    font-size: 1.6vw;
+    text-align: left;
+}
+
+.fruit_desc_detail {
+    padding-left: 3%;
+    font-size: 1.3vw;
+}
+
+/* banner用ボタン */
+
+#button_for_banner {
+    width: 240px;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+
+}
+
+#button_for_banner>button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    padding: 10;
+    margin: 10px;
+}
+
+#button_for_banner>button:hover {
+    transform: scale(2);
+    cursor: pointer;
+}
+
+#button_orange {
+    background-color: orange;
+}
+
+#button_grape {
+    background-color: #ba55d3;
+}
+
+#button_strawberry {
+    background-color: #dc143c;
+}
+
+/* 問い合わせフォーム */
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid silver;
+    vertical-align: top;
+    padding-top: 10px;
+}
+
+th {
+    height: 60px;
+}
+
+.contact_form {
+    width: 90%;
+    /* max-width:800px; */
+    margin: 0 auto;
+}
+
+.contact_form table {
+    width: 100%;
+    height: 35vh;
+}
+
+.contact_form th {
+    text-align: left;
+    width: 30%;
+    padding-left: 10px;
+    background-color: #d6ebd9;
+}
+
+.contact_form td {
+    width: 70%;
+    padding: 1% 2%;
+}
+
+.contact_form label {
+    display: block;
+}
+
+.contact_form input[type="text"],
+.contact_form select,
+.contact_form textarea {
+    width: 100%;
+}
+
+.name_example {
+    font-size: 12px;
+    color: #888888;
+}
+
+.contact_form_detail {
+    text-align: center;
+}
+
+textarea {
+    resize: none;
+    width: 100%;
+    height: 100%;
+}
+
+.form_submit{
+    margin: 5vh auto;
+}
+
+.footer {
+    text-align: center;
+    border-top: solid 1px silver;
+}
+
+/* 幅1024px以下のレスポンシブ対応 */
+
+@media screen and (max-width: 1024px) {
+    .three_descs {
+        width: 90%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* 幅400px以下のレスポンシブ対応 */
+
+@media screen and (max-width:400px) {
+
+    /* ハンバーガー */
+    .hamburger {
+        display: block;
+    }
+
+    /* ヘッダー */
+    .header_main {
+        display: none;
+    }
+
+    /* トップ画像 */
+    .header_images_img {
+        width: 100%;
+    }
+
+    /* 説明3つ */
+    .three_descs_main {
+        width: 95%;
+    }
+
+    .three_descs>div {
+        width: 100%;
+    }
+
+    /* バナー */
+
+    #fruit_banner {
+        width: 90%;
+    }
+
+    .fruit_images,
+    .banner_of_fruit>div {
+        width: 100%;
+        right: auto;
+    }
+
+    .fruit_desc_detail {
+        text-shadow: 1px 2px 3px #222222;
+    }
+
+    .banner_of_fruit>div {
+        right: auto;
+        background-color: transparent;
+    }
+
+    .fruit_desc_detail>h2 {
+        font-size: 4.9vw;
+        text-align: left;
+    }
+
+    .fruit_desc_detail {
+        padding-left: 3%;
+        font-size: 4vw;
+    }
+
+    h1,
+    .fruit_desc_detail {
+        text-shadow: 1px 1px 2px black;
+    }
+}
