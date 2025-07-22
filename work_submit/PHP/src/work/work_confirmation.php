@@ -13,22 +13,37 @@
     die('お問い合わせの送信に失敗しました');
   }
 
-  // 必須項目の確認
+  // 必須項目、違反の確認
+
+  //お名前
   if(empty($_POST['name'])) {
     $_SESSION['flash']['name'] = 'この項目は必須です。';
+  } elseif (30 < mb_strlen($_POST['name'], 'UTF-8') ) {
+    $_SESSION['flash']['name'] = '30文字以内で入力してください。';
   }
+  
 
+  //年齢
   if(empty($_POST['age'])) {
     $_SESSION['flash']['age'] = 'この項目は必須です。';
+  } elseif ($_POST['age'] <= 0 || $_POST['age'] >= 8) {
+    $_SESSION['flash']['age'] = '値が不正です。';
   }
 
-  if(empty($_POST['aspiration'])) {
-    $_SESSION['flash']['aspiration'] = 'この項目は必須です。';
-  }
-
+  //性別
   if(empty($_POST['gender'])) {
     $_SESSION['flash']['gender'] = 'この項目は必須です。';
+  } elseif ($_POST['gender'] <= 0 || $_POST['gender'] >= 3) {
+    $_SESSION['flash']['gender'] = '値が不正です。';
   }
+
+  //お問い合わせ内容
+  if(empty($_POST['aspiration'])) {
+    $_SESSION['flash']['aspiration'] = 'この項目は必須です。';
+  } elseif (1000 < mb_strlen($_POST['aspiration'], 'UTF-8') ) {
+    $_SESSION['flash']['aspiration'] = '1000文字以内で入力してください。';
+  }
+
 
   // お問い合わせ項目のエラーメッセージが代入されていれば、リダイレクト
   if(isset($_SESSION['flash'])) {
@@ -87,6 +102,33 @@
         </div>
 
         <!--入力欄-->
+        <?php
+          
+          $age_val = '';
+          if($_POST["age"] == 1){
+            $age_val = '20歳未満';
+          } elseif($_POST["age"] == 2){
+            $age_val = '20~29歳';
+          } elseif($_POST["age"] == 3){
+            $age_val = '30~39歳';
+          } elseif($_POST["age"] == 4){
+            $age_val = '40~49歳';
+          } elseif($_POST["age"] == 5){
+            $age_val = '50~59歳';
+          } elseif($_POST["age"] == 6){
+            $age_val = '60~69歳';
+          } elseif($_POST["age"] == 7){
+            $age_val = '70歳以上';
+          }
+
+          $gender_val = '';
+          if($_POST["gender"] == 1){
+            $gender_val = '男性';
+          } elseif($_POST["gender"] == 2){
+            $gender_val = '女性';
+          }
+
+        ?>
         <div class="inquiry_input_fields">
 
           <div class="name_input_field_div">
@@ -97,12 +139,12 @@
 
           <div class="age_input_field_div">
             <div class="age_input_field">
-              <p class="answer_text"><?php echo $_POST["age"]; ?></p>
+              <p class="answer_text"><?php echo $age_val; ?></p>
             </div >
           </div>
 
           <div class="gender_div">
-            <p class="answer_text"><?php echo $_POST["gender"]; ?></p>
+            <p class="answer_text"><?php echo $gender_val; ?></p>
           </div>
 
           <div class="details_div">
@@ -110,7 +152,7 @@
           </div>
         </div>
 
-        </div>
+      </div>
       
       <!--送信前の確認-->
 

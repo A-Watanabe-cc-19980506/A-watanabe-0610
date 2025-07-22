@@ -449,7 +449,7 @@ html{
   .orange_introduction{
     box-sizing: border-box;
     width: 100%;
-    background-image: url('img/orange.jpg');
+    background-image: url('../img/orange.jpg');
     background-repeat : no-repeat;
     background-size: cover;
   }
@@ -457,7 +457,7 @@ html{
   .grape_introduction{
     box-sizing: border-box;
     width: 100%;
-    background-image: url('img/grape.jpg');
+    background-image: url('../img/grape.jpg');
     background-repeat : no-repeat;
     background-size: cover;
   }
@@ -465,7 +465,7 @@ html{
   .strawberry_introduction{
     box-sizing: border-box;
     width: 100%;
-    background-image: url('img/strawberry.jpg');
+    background-image: url('../img/strawberry.jpg');
     background-repeat : no-repeat;
     background-size: cover;
   }
@@ -706,6 +706,13 @@ html{
   color: red;
   margin-top: -10px;
   margin-left: 10px;
+}
+
+.error_message_age{
+  color: red;
+  margin-top: -40px;
+  margin-left: 10px;
+  margin-bottom: 17px;
 }
 
 .error_message_gender{

@@ -246,7 +246,7 @@
             <!--名前-->
             <div class="name_div">
               <div class="name_input_field_div">
-                <input id="name_input_field" type="text" name="name" value="<?php echo isset($original['name']) ? $original['name'] : null;?>" maxlength="30" >
+                <input id="name_input_field" type="text" name="name" value="<?php echo isset($original['name']) ? $original['name'] : null;?>" maxlength="30" required>
               </div>
               <?php
                 if(isset($flash['name'])){
@@ -259,43 +259,47 @@
 
             <!--年齢-->
             <div class="age_div">
-              <select id="age_select" name="age" type="select" value="<?php echo isset($original['age']) ? $original['age'] : null;?>" >
+              <select id="age_select" name="age" type="select" value="<?php echo isset($original['age']) ? $original['age'] : null;?>" required>
                 <?php
                   $age_data = [
-                              '20歳未満',
-                              '20~29歳',
-                              '30~39歳',
-                              '40~49歳',
-                              '50~59歳',
-                              '60~69歳',
-                              '70歳以上'
+                              '1' => '20歳未満',
+                              '2' => '20~29歳',
+                              '3' => '30~39歳',
+                              '4' => '40~49歳',
+                              '5' => '50~59歳',
+                              '6' => '60~69歳',
+                              '7' => '70歳以上'
                               ];
-                  // 配列データ→プルダウン内に繰り返し設定
-                  foreach($age_data as $age_data_val){
-                    $age_data .= "<option value='". $age_data_val;
-                    $age_data .= "'>". $age_data_val. "</option>";
+                ?>
+                <!--配列データからプルダウン内に繰り返し設定-->
+                <?php 
+                  foreach($age_data as $age_data_key => $age_data_val){
+                    if($original['age'] == $age_data_key){
+                      echo "<option value='{$age_data_key}' selected>".$age_data_val."</option>";
+                    } else {
+                      echo "<option value='{$age_data_key}'>".$age_data_val."</option>";
+                    }
                   }
-                  echo $age_data;
                 ?>
               </select>
-              <?php
-                if(isset($flash['age'])){
-                  echo '<p class="error_message_age">';
-                  echo $flash['age'];
-                  echo '</p>';
-                }
-              ?>
             </div>
+            <?php
+              if(isset($flash['age'])){
+                echo '<p class="error_message_age">';
+                echo $flash['age'];
+                echo '</p>';
+              }
+            ?>
 
             <!--性別-->
             <div class="gender_div">
               <div class="gender_radio_div">
                 <div class="gender_radio">
-                  <input id="man" type="radio" value="男性" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null;?>" >
+                  <input id="man" type="radio" value="1" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null; ?>" <?php if (isset($original['gender']) && $original['gender'] == "1") echo 'checked'; ?> required>
                   <label for="man">男性</label>
                 </div>
                 <div class="gender_radio">
-                  <input id="woman" type="radio" value="女性" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null;?>" >
+                  <input id="woman" type="radio" value="2" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null; ?>" <?php if (isset($original['gender']) && $original['gender'] == "2") echo 'checked'; ?> required>
                   <label for="woman">女性</label>
                 </div>
                 <?php
@@ -310,7 +314,7 @@
 
             <!--お問い合わせ内容-->
             <div class="details_div">
-              <textarea id="aspiration" type="text" name="aspiration" maxlength="1000" ><?php echo isset($original['aspiration']) ? $original['aspiration'] : null;?></textarea>
+              <textarea id="aspiration" type="text" name="aspiration" maxlength="1000" required><?php echo isset($original['aspiration']) ? $original['aspiration'] : null;?></textarea>
             </div>
             <?php
               if(isset($flash['aspiration'])){
