@@ -92,9 +92,17 @@ input[name="tab_item"] {
 #list_content,
 #favorite_content,
 #category_content {
-    display: none;
-    padding: 20px;
-    width: 100%;
+  padding: 20px;
+  width: 100%;
+}
+
+#list_content{
+  display: block;
+}
+
+#favorite_content,
+#category_content {
+  display: none;
 }
 
 .triple_div{
@@ -165,4 +173,12 @@ input[name="tab_item"] {
   display: flex;
   align-items: center;
   background-color: #f5f5f5;
+}
+
+h1{
+  text-align:center;
+}
+
+.notice{
+  word-break: break-all;
 }

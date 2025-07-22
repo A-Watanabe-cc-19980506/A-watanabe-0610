@@ -5,9 +5,9 @@
 @endsection
 
 @section('content')
-    <h1 style="word-break: break-all;">{{$notification->title}}</h1>
+    <h1 class="notice">{{$notification->title}}</h1>
     <div>
-        <p style="word-break: break-all;">{!! nl2br(htmlspecialchars($notification->text)) !!}</p>
+        <p class="notice">{!! nl2br(htmlspecialchars($notification->text)) !!}</p>
     </div>
     <a href="{{route('user.notification.list')}}">お知らせ一覧へ戻る</a>
 @endsection

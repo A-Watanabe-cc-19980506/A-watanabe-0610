@@ -17,7 +17,7 @@
         
       <label class="input_label" for="text">お知らせ内容</label>
       <br>
-      <textarea style="height:70px" class="text_input_w100" type="text" name="text" required maxlength="255">{{ old('text') }}</textarea>
+      <textarea class="text_input_w100 notice" type="text" name="text" required maxlength="255">{{ old('text') }}</textarea>
       @error('text')
         <div class="error_msg">{{ $message }}</div>
       @enderror

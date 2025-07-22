@@ -17,14 +17,14 @@
             <br>
             <input class="form__input" type="email" name="email" required>
             @error('email')
-                <div style="color: red;">{{ $message }}</div>
+                <div class="error">{{ $message }}</div>
             @enderror
             <br>
             <label><b>パスワード</b></label>
             <br>
             <input class="form__input" type="password" name="password" required>
             @error('password')
-                <div style="color: red;">{{ $message }}</div>
+                <div class="error">{{ $message }}</div>
             @enderror
 
             <input class="btn" type="submit" value="ログイン">

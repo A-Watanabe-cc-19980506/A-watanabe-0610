@@ -7,7 +7,7 @@
 @section('content')
 @include('components.header')
     <div id="container">
-        <h1 style="text-align:center;">{{$category->name}}</h1>
+        <h1>{{$category->name}}</h1>
         @foreach($products as $product)
         @if ($loop->index % 3 == 0)
         <div class="triple_div">

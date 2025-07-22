@@ -28,7 +28,7 @@
       <p class="label">カテゴリ</p>
       <span class="category">{{ $product->category->name ?? '未分類' }}</span>
 
-      <p class="label" style="margin-top: 30px;">商品画像</p>
+      <p class="label image">商品画像</p>
       <img src="{{ asset($product->image_path) }}" class="product_div">
       
       <input class="submit_btn" type="submit" value="更新">

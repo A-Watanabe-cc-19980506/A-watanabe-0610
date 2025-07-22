@@ -18,7 +18,7 @@
 
     <div id="container">
         <!-- 一覧 -->
-        <div id="list_content" style="display: block;">
+        <div id="list_content">
             @foreach ($products->chunk(3) as $chunk)
                 <div class="triple_div">
                     @foreach ($chunk as $product)
@@ -45,7 +45,7 @@
 
         <!-- お気に入り -->
         @php $isGuest = !Auth::check(); @endphp
-        <div id="favorite_content" style="display: none;">          
+        <div id="favorite_content">          
              @if($isGuest)
                 <p>お気に入り機能はログインするとご利用できます。</p>
             @elseif($favoriteProducts->isEmpty())
@@ -77,7 +77,7 @@
         </div>
 
         <!-- カテゴリ別 -->
-        <div id="category_content" style="display: none;">
+        <div id="category_content">
             <div class="triple_div">
                 @foreach($categories as $category)
                 <div class="triple_div_child">
