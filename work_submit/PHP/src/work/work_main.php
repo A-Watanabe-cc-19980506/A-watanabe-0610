@@ -1,5 +1,5 @@
 <?php
-  // セッションの利用を開始
+
   session_start();
 
   // セッションのflashメッセージをクリア
@@ -11,12 +11,11 @@
   unset($_SESSION['original']);
 
   // ワンタイムトークン生成
-  $token_byte = openssl_random_pseudo_bytes(16);
-  $csrf_token = bin2hex($token_byte);
+  $toke_byte = openssl_random_pseudo_bytes(16);
+  $csrf_token = bin2hex($toke_byte);
 
   // トークンをセッションに保存
   $_SESSION['csrf_token'] = $csrf_token;
-
 ?>
 
 <!DOCTYPE html>
@@ -236,7 +235,6 @@
             <div class="introduce_labels_div">
               <p class="introduce">性別</p>
             </div>
-
             <div class="details_label_div">
               <p class="introduce">お問い合わせ内容</p>
             </div>
@@ -248,54 +246,71 @@
             <!--名前-->
             <div class="name_div">
               <div class="name_input_field_div">
-                <input id="name_input_field" type="text" name="name" value="<?php echo isset($original['name']) ? $original['name'] : null;?>" maxlength="30" required>
+                <input id="name_input_field" type="text" name="name" value="<?php echo isset($original['name']) ? $original['name'] : null;?>" maxlength="30" >
               </div>
-              <p class="error_message_name"><?php echo isset($flash['name']) ? $flash['name'] : null ?></p>
+              <?php
+                echo '<p class="error_message_name">';
+                echo isset($flash['name']) ? $flash['name'] : null;
+                echo '</p>';
+              ?>
             </div>
 
             <!--年齢-->
             <div class="age_div">
-              <select id="age_select" name="age" type="select" value="<?php echo isset($original['age']) ? $original['age'] : null;?>" required>
+              <select id="age_select" name="age" type="select" value="<?php echo isset($original['age']) ? $original['age'] : null;?>" >
                 <?php
                   $age_data = [
-                              '20歳未満'=>'20歳未満',
-                              '20~29歳'=>'20~29歳',
-                              '30~39歳'=>'30~39歳',
-                              '40~49歳'=>'40~49歳',
-                              '50~59'=>'50~59歳',
-                              '60~69歳'=>'60~69歳',
-                              '70歳以上'=>'70歳以上'
+                              '20歳未満',
+                              '20~29歳',
+                              '30~39歳',
+                              '40~49歳',
+                              '50~59歳',
+                              '60~69歳',
+                              '70歳以上'
                               ];
                   // 配列データ→プルダウン内に繰り返し設定
-                  foreach($age_data as $age_data_key => $age_data_val){
-                    $age_data .= "<option value='". $age_data_key;
+                  foreach($age_data as $age_data_val){
+                    $age_data .= "<option value='". $age_data_val;
                     $age_data .= "'>". $age_data_val. "</option>";
                   }
                   echo $age_data;
                 ?>
               </select>
+              <?php
+                echo '<p class="error_message_age">';
+                echo isset($flash['age']) ? $flash['age'] : null;
+                echo '</p>';
+              ?>
             </div>
 
             <!--性別-->
             <div class="gender_div">
               <div class="gender_radio_div">
                 <div class="gender_radio">
-                  <input id="man" type="radio" value="男性" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null;?>" required>
+                  <input id="man" type="radio" value="男性" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null;?>" >
                   <label for="man">男性</label>
                 </div>
                 <div class="gender_radio">
-                  <input id="woman" type="radio" value="女性" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null;?>" required>
+                  <input id="woman" type="radio" value="女性" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null;?>" >
                   <label for="woman">女性</label>
                 </div>
-                <p class="error_message_gender"><?php echo isset($flash['gender']) ? $flash['gender'] : null ?></p>
+                <?php
+                  echo '<p class="error_message_gender">';
+                  echo isset($flash['gender']) ? $flash['gender'] : null;
+                  echo '</p>';
+                ?>
               </div>
             </div>
 
             <!--お問い合わせ内容-->
             <div class="details_div">
-              <textarea id="aspiration" type="text" name="aspiration" maxlength="1000" required><?php echo isset($original['aspiration']) ? $original['aspiration'] : null;?></textarea>
+              <textarea id="aspiration" type="text" name="aspiration" maxlength="1000" ><?php echo isset($original['aspiration']) ? $original['aspiration'] : null;?></textarea>
             </div>
-            <p class="error_message_aspiration"><?php echo isset($flash['aspiration']) ? $flash['aspiration'] : null ?></p>
+            <?php
+              echo '<p class="error_message_aspiration">';
+              echo isset($flash['aspiration']) ? $flash['aspiration'] : null;
+              echo '</p>';
+            ?>
           </div>
         </div>
 
@@ -303,9 +318,10 @@
         <p class="Confirmation">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
         <!--送信ボタン-->
-          <div class="send_button_div">
-            <input id="send_button" type="submit" value="送信">
-          </div>
+        <div class="send_button_div">
+          <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
+          <input id="send_button" type="submit" value="送信">
+        </div>
 
       </form>
 

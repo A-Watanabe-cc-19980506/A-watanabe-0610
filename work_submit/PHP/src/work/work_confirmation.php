@@ -2,6 +2,17 @@
 
   session_start();
 
+  // POST以外でのアクセスで入力画面にリダイレクト
+  if($_SERVER["REQUEST_METHOD"] != "POST") {
+    header('Location: work_main.php'); 
+    exit;
+  }
+
+  if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+    // トークンが一致しなかったら以下失敗
+    die('お問い合わせの送信に失敗しました');
+  }
+
   // 必須項目の確認
   if(empty($_POST['name'])) {
     $_SESSION['flash']['name'] = 'この項目は必須です。';
@@ -15,28 +26,27 @@
     $_SESSION['flash']['gender'] = 'この項目は必須です。';
   }
 
+  // お名前,性別,お問い合わせ内容のいずれかに上記エラーメッセージが代入されていれば、リダイレクト
+  if($_SESSION['flash']['name'] || $_SESSION['flash']['aspiration'] || $_SESSION['flash']['gender']) {
+    header('Location: work_main.php#inquiry_title');
+    exit;
+  }
+
   // 入力があった場合、一旦セッションに保存
   $_SESSION['original']['name'] = $_POST['name'];
   $_SESSION['original']['age'] = $_POST['age'];
   $_SESSION['original']['gender'] = $_POST['gender'];
   $_SESSION['original']['aspiration'] = $_POST['aspiration'];
 
-
-  // お名前,性別,お問い合わせ内容のいずれかが入力されていなければ、リダイレクト
-  if(empty($_POST['name']) || empty($_POST['gender']) || empty($_POST['aspiration'])) {
-    header('Location: work_main.php#inquiry_title');
-    exit();
-  }
-
-  // POST以外でのアクセスで入力画面にリダイレクト
-  if($_SERVER["REQUEST_METHOD"] != "POST"){
-    header('Location: work_main.php'); 
-    exit;
-  }
-
   mb_language("Japanese");
   mb_internal_encoding("UTF-8");
 
+  // ワンタイムトークン生成
+  $toke_byte = openssl_random_pseudo_bytes(16);
+  $csrf_token = bin2hex($toke_byte);
+
+  // トークンをセッションに保存
+  $_SESSION['csrf_token'] = $csrf_token;
 ?>
 
 <!DOCTYPE html>
@@ -73,7 +83,6 @@
         </div>
 
         <!--入力欄-->
-
         <div class="inquiry_input_fields">
 
           <div class="name_input_field_div">
@@ -96,7 +105,8 @@
             <p class="answer_text"><?php echo $_POST["aspiration"]; ?></p>
           </div>
         </div>
-      </div>
+
+        </div>
       
       <!--送信前の確認-->
 
@@ -104,9 +114,12 @@
 
       <!--送信ボタン-->
       <div class="send_button_div">
-        <a href="work_completion.php">
-          <input id="send_button" type="submit" value="送信">
-        </a>
+        <form action="work_completion.php" method="POST">
+          <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
+          <a href="work_completion.php">
+            <input id="send_button" type="submit" value="送信">
+          </a>
+        </form>
         <a href="work_main.php#inquiry_title">
           <input id="send_button" type="submit" value="戻る">
         </a>
