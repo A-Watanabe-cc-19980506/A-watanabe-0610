@@ -249,9 +249,11 @@
                 <input id="name_input_field" type="text" name="name" value="<?php echo isset($original['name']) ? $original['name'] : null;?>" maxlength="30" >
               </div>
               <?php
-                echo '<p class="error_message_name">';
-                echo isset($flash['name']) ? $flash['name'] : null;
-                echo '</p>';
+                if(isset($flash['name'])){
+                  echo '<p class="error_message_name">';
+                  echo $flash['name'];
+                  echo '</p>';
+                }
               ?>
             </div>
 
@@ -277,9 +279,11 @@
                 ?>
               </select>
               <?php
-                echo '<p class="error_message_age">';
-                echo isset($flash['age']) ? $flash['age'] : null;
-                echo '</p>';
+                if(isset($flash['age'])){
+                  echo '<p class="error_message_age">';
+                  echo $flash['age'];
+                  echo '</p>';
+                }
               ?>
             </div>
 
@@ -295,9 +299,11 @@
                   <label for="woman">女性</label>
                 </div>
                 <?php
+                if(isset($flash['gender'])){
                   echo '<p class="error_message_gender">';
-                  echo isset($flash['gender']) ? $flash['gender'] : null;
+                  echo $flash['gender'];
                   echo '</p>';
+                }
                 ?>
               </div>
             </div>
@@ -307,9 +313,11 @@
               <textarea id="aspiration" type="text" name="aspiration" maxlength="1000" ><?php echo isset($original['aspiration']) ? $original['aspiration'] : null;?></textarea>
             </div>
             <?php
-              echo '<p class="error_message_aspiration">';
-              echo isset($flash['aspiration']) ? $flash['aspiration'] : null;
-              echo '</p>';
+              if(isset($flash['aspiration'])){
+                echo '<p class="error_message_aspiration">';
+                echo $flash['aspiration'];
+                echo '</p>';
+              }
             ?>
           </div>
         </div>

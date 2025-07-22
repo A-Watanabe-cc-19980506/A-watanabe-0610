@@ -18,6 +18,10 @@
     $_SESSION['flash']['name'] = 'この項目は必須です。';
   }
 
+  if(empty($_POST['age'])) {
+    $_SESSION['flash']['age'] = 'この項目は必須です。';
+  }
+
   if(empty($_POST['aspiration'])) {
     $_SESSION['flash']['aspiration'] = 'この項目は必須です。';
   }
@@ -26,8 +30,8 @@
     $_SESSION['flash']['gender'] = 'この項目は必須です。';
   }
 
-  // お名前,性別,お問い合わせ内容のいずれかに上記エラーメッセージが代入されていれば、リダイレクト
-  if($_SESSION['flash']['name'] || $_SESSION['flash']['aspiration'] || $_SESSION['flash']['gender']) {
+  // お問い合わせ項目のエラーメッセージが代入されていれば、リダイレクト
+  if(isset($_SESSION['flash'])) {
     header('Location: work_main.php#inquiry_title');
     exit;
   }
@@ -116,9 +120,7 @@
       <div class="send_button_div">
         <form action="work_completion.php" method="POST">
           <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
-          <a href="work_completion.php">
-            <input id="send_button" type="submit" value="送信">
-          </a>
+          <input id="send_button" type="submit" value="送信">
         </form>
         <a href="work_main.php#inquiry_title">
           <input id="send_button" type="submit" value="戻る">
