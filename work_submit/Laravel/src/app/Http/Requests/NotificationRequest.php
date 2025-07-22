@@ -14,9 +14,9 @@ class NotificationRequest extends FormRequest
   {
     return [
       'title' => 'required|max:255',
-      'content' => 'required|max:255',
-      'start_date' => 'required|date',
-      'end_date' => 'required|date|after:start_date',
+      'text' => 'required|max:255',
+      'start_at' => 'required|date',
+      'end_at' => 'required|date|after:start_date',
     ];
   }
   public function messages()
@@ -25,15 +25,15 @@ class NotificationRequest extends FormRequest
       'title.required' => 'タイトルは必須です。',
       'title.max' => 'タイトルは２５５文字以内で入力してください。',
 
-      'content.required' => 'お知らせ内容は必須です。',
-      'content.max' => 'お知らせ内容は255文字以内で入力してください。',
+      'text.required' => 'お知らせ内容は必須です。',
+      'text.max' => 'お知らせ内容は255文字以内で入力してください。',
 
-      'start_date.required' => 'お知らせ開始日は必須です。',
-      'start_date.date' => 'お知らせ開始日は日付形式で入力してください。',
+      'start_at.required' => 'お知らせ開始日は必須です。',
+      'start_at.date' => 'お知らせ開始日は日付形式で入力してください。',
 
-      'end_date.required' => 'お知らせ終了日は必須です。',
-      'end_date.date' => 'お知らせ終了日は日付形式で入力してください。',
-      'end_date.after' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
+      'end_at.required' => 'お知らせ終了日は必須です。',
+      'end_at.date' => 'お知らせ終了日は日付形式で入力してください。',
+      'end_at.after' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
     ];
   }
 }

@@ -131,3 +131,12 @@ p{
 .photo{
   margin-top: 60px;
 }
+
+.error{
+  color: red;
+}
+
+.notification_table th{
+    text-align: left;
+    padding-right: 60px;
+}

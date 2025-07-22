@@ -8,22 +8,33 @@
     <div id="container">
       <form method="post" action="{{ route('admin.notification.post') }}" enctype="multipart/form-data">
         @csrf
-        <label class="input_label" for="category_id">タイトル</label>
+        <label class="input_label">タイトル</label>
         <br>
-        <input class="text_input_w100" name="category_id" required>
-        </input>
+        <input class="text_input_w100" type='text' name="title" required>
+        @error('title')
+        <div class="error">{{ $message }}</div>
+        @enderror
         <br>
-        <label class="input_label" for="name">お知らせ内容</label>
+        <label class="input_label">お知らせ内容</label>
         <br>
-        <input class="text_input_w100 notification_content" type="text" name="content" required>
+        <input class="text_input_w100 notification_content" type="text" name="text" required>
+        @error('text')
+        <div class="error">{{ $message }}</div>
+        @enderror
         <br>
-        <label class="input_label" for="price">お知らせ開始日</label>
+        <label class="input_label">お知らせ開始日</label>
         <br>
-        <input class="text_input_w100" type="date" id="start_date" name="start_date" required>
+        <input class="text_input_w100" type="date" name="start_at" required>
+        @error('start_at')
+        <div class="error">{{ $message }}</div>
+        @enderror
         <br>
-        <label class="input_label" for="image_path">お知らせ終了日</label>
+        <label class="input_label">お知らせ終了日</label>
         <br>
-        <input type="date" id="end_data" name="end_data" class="text_input_w100" required>
+        <input type="date" name="end_at" class="text_input_w100" required>
+        @error('end_at')
+        <div class="error">{{ $message }}</div>
+        @enderror
         <br>
         <input class="submit_btn" type="submit" value="登録">
       </form>

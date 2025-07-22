@@ -35,7 +35,7 @@
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control">
+        <input type="file" id="image_path" name="image_path" class="form-control">
         @error('image_path')
         <div class="error">{{ $message }}</div>
         @enderror

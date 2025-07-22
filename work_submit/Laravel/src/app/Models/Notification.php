@@ -14,13 +14,13 @@ class Notification extends Model
 
     protected $fillable = [
         'title',
-        'content',
-        'start_date',
-        'end_date',
+        'text',
+        'start_at',
+        'end_at',
     ];
     protected $casts = [
-        'start_date' => 'datetime',
-        'end_date' => 'datetime',
+        'start_at' => 'datetime',
+        'end_at' => 'datetime',
     ];
 
 }

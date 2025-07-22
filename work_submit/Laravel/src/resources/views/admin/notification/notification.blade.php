@@ -2,7 +2,7 @@
   <head>
      <title>お知らせ一覧</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="stylesheet" href="{{ asset('/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('/css/admin_notification.css') }}">
 </head>
 <body>
   <table class="notification_table">
@@ -13,6 +13,7 @@
         <th class="head">開始日</th>
         <th class="head">終了日</th>
         <th class="head">詳細</th>
+        <th class="head">削除</th>
       </tr>
     </thead>
     <tbody>
@@ -20,8 +21,8 @@
       <tr>
         <td>{{ $notification->id }}</td>
         <td>{{ $notification->title }}</td>
-        <td>{{ $notification->start }}</td>
-        <td>{{ $notification->end }}</td>
+        <td>{{ $notification->start_at->format('Y/m/d') }}</td>
+        <td>{{ $notification->end_at->format('Y/m/d') }}</td>
         <td>
         <a href="{{ route('admin.notification.detail', $notification->id) }}">詳細</a>
         </td>
