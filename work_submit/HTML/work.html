@@ -1,0 +1,69 @@
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>HTMLを書いてみよう</title>
+    <link rel="stylesheet" href="../CSS/a.css">
+  </head>
+  <body>
+      <h1>よく使うタグをいくつか使ってみましょう</h1>
+      <p>はじめはtableタグ</p>
+      <p>次にimgタグ</p>
+      <p>その次にulタグ</p>
+      <p>最後にformタグを使いましょう</p>
+      <br>
+       <ol>
+          <table border="0">
+          <tr>
+           <th>名前</th>
+           <th>年齢</th>
+           <th>出身</th>
+          </tr>
+          <tr>
+           <td>田中</td>
+           <td>20</td>
+           <td>東京</td>
+          </tr>
+          <tr>
+           <td>山田</td>
+           <td>30</td>
+           <td>大阪</td>
+          </tr>
+          </table>
+          <br>
+         <img src="code.jpg">
+          <br>
+          <br>
+         <div>
+          <ul>
+            <li>HTML</li>  
+            <li>CSS</li>  
+            <li>Javascript</li>  
+          </ul>
+         </div>
+         <br>
+         <label for="name">お名前 : </label>
+         <input type="text" id="name"> 
+         <div style="display: flex; align-items: center;">
+         <label for="myInput">性別   : </label>
+         <label for="r_male">男性 <input id="r_male" type="radio" name="gender" value= "男性"></label>
+         <label for="r_female">女性 <input id="r_female" type="radio" name="gender" value="女性"></label>
+         </div>
+         <label for="age">年齢 : </label> 
+         <select name="age">
+          <option>20歳未満</option>
+          <option>20〜29歳</option>
+          <option>30〜39歳</option>
+          <option>40〜49歳</option>
+          <option>50〜59歳</option>
+          <option>60歳以上</option>
+         </select> 
+         <br>
+         <label for="aspirations">抱負 : </label> 
+         <textarea id="aspiration"></textarea>
+	       <p><input type="submit" value="送信"></p>
+        </ol>
+         <ul>
+           <a href="#top">トップへ戻る</a>
+         </ul>
+  </body>
+</html>
