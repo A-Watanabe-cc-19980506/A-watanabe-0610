@@ -120,4 +120,11 @@ body{
     width: 100%;
     background-color: lightgrey;
     padding-bottom: 25px;
+    margin-top: 40px;
+}
+.last{
+    margin-top: 40px;
+}
+.h2class{
+    margin-top: 45px;
 }
