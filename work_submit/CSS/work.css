@@ -1,0 +1,130 @@
+body{
+    margin: 8px;
+}
+.table{
+    width: 100%;
+    background-color: lightgray;
+}
+.subtable{
+    border-collapse: collapse;
+    text-align: center;
+}
+.border{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;
+    border-bottom: solid 1px gray;
+}
+.text-red{
+    color: red;
+    font-weight: bold;
+}
+.center{
+    text-align: center;
+}
+.smart{
+    border-radius: 10%;
+}
+.list{
+    list-style-type: none;
+    padding-left: 0%;
+}
+.list1:hover{
+    color: red;
+}
+.back{
+    width: 1000px;
+    height: 500px;
+    background-color: grey;
+    margin: auto;
+    position: relative;
+}
+.circle-left1{
+    position:absolute;
+    width: 100px;
+    height: 100px;
+    border-radius:50%;
+    background-color: lightgrey;
+}
+.diamond-left1{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 114.3px;
+    top: 14.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.diamond-right1{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    right: 0px;
+}
+.circle-right1{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 14.3px;
+    top: 114.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.diamond-left2{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    bottom: 114.3px;
+    left: 14.3px;
+    transform: rotate(45deg);
+}
+.circle-left2{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    bottom: 0px;
+    background-color: lightgray;
+}
+.diamond-right2{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    bottom: 14.3px;
+    right: 114.3px;
+    transform: rotate(45deg);
+}
+.circle-right2{
+        position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    bottom: 0px;
+    right: 0px;
+    background-color: lightgray;
+}
+.center-txt-div{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+.center-txt{
+    color: white;
+    text-shadow: 2px 2px black;
+}
+.table1{
+    width: 100%;
+    background-color: lightgrey;
+    padding-bottom: 25px;
+    margin-top: 40px;
+}
+.last{
+    margin-top: 40px;
+}
+.h2class{
+    margin-top: 45px;
+}
