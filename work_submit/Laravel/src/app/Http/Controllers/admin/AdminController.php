@@ -11,8 +11,8 @@ class AdminController extends Controller
     return view('admin.index');
   }
 
-
-
-
+  public function admin_top(){
+    return view('top');
+  }
 }
 

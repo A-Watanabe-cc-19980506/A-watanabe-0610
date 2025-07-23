@@ -1,10 +1,10 @@
 <html>
   <head>
-     <title>お知らせ一覧</title>
+    <title>お知らせ一覧</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="{{ asset('/css/admin_notification.css') }}">
-</head>
-<body>
+  </head>
+  <body>
   <table class="notification_table">
     <thead>
       <tr>
@@ -34,27 +34,27 @@
 
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
-$.ajaxSetup({
-  headers: {
-    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-   }
+  $.ajaxSetup({
+    headers: {
+      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
   });
 
-    $('.delete-button').click(function(){
-      let id = $(this).data('id');
-      let button = $(this);
+  $('.delete-button').click(function(){
+    let id = $(this).data('id');
+    let button = $(this);
 
-      $.ajax({
-        url: '/admin/notification/' + id,
-        type: 'POST',
-        data: {
-          _method: 'DELETE',
-        },
-        success: function(){
-          button.closest('tr').remove();
-        }
-      });
+    $.ajax({
+      url: '/admin/notification/' + id,
+      type: 'POST',
+      data: {
+        _method: 'DELETE',
+      },
+      success: function(){
+        button.closest('tr').remove();
+      }
     });
+  });
   </script>
 
   <a href="{{ route('admin.index') }}">戻る</a>

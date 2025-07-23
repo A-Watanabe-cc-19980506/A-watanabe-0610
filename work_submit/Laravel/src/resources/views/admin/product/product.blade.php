@@ -3,8 +3,8 @@
     <title>商品一覧</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="{{ asset('/css/admin_product.css') }}">
-</head>
-<body>
+  </head>
+  <body>
   <table class="product_table">
     <thead>
       <tr>
@@ -34,27 +34,31 @@
 
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
-$.ajaxSetup({
-  headers: {
-    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-   }
+  $.ajaxSetup({
+    headers: {
+      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
   });
 
-    $('.delete-button').click(function(){
-      let id = $(this).data('id');
-      let button = $(this);
+  $('.delete-button').click(function(){
+    if (!confirm('削除しますか？')) {
+    return; 
+  }
 
-      $.ajax({
-        url: '/admin/product/' + id,
-        type: 'POST',
-        data: {
-          _method: 'DELETE',
-        },
-        success: function(){
-          button.closest('tr').remove();
-        }
-      });
+    let id = $(this).data('id');
+    let button = $(this);
+
+    $.ajax({
+      url: '/admin/product/' + id,
+      type: 'POST',
+      data: {
+        _method: 'DELETE',
+      },
+      success: function(){
+        button.closest('tr').remove();
+      }
     });
+  });
   </script>
   <a href="{{ route('admin.index')}}">戻る</a>
 </body>

@@ -10,14 +10,14 @@
         @csrf
         <label class="input_label">タイトル</label>
         <br>
-        <input class="text_input_w100" type='text' name="title" required>
+        <input class="text_input_w100" type='text' name="title" required maxlength="255">
         @error('title')
         <div class="error">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label">お知らせ内容</label>
         <br>
-        <input class="text_input_w100 notification_content" type="text" name="text" required>
+        <textarea class="text_input_w100 notification_content" type="text" name="text" required maxlength="255"></textarea>
         @error('text')
         <div class="error">{{ $message }}</div>
         @enderror
