@@ -1,6 +1,7 @@
 .back-gray{
     width: 100%;
     background-color: lightgray;
+    padding-bottom: 25px;
 }
 
 #list-maine{
@@ -144,4 +145,10 @@
 .arrangement-text{
     color: white;
     text-shadow: 2px 2px black;
+}
+
+.back-gray2{
+    width: 100%;
+    background-color: lightgray;
+    margin-bottom: 45px;
 }
