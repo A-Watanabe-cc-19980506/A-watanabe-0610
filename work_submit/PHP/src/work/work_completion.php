@@ -27,16 +27,9 @@
   <head>
     <meta charset="utf-8">
     <title>完了画面</title>
-    <style>
-        p{
-            margin-top: 90px;
-            margin-bottom: 20px;
-            text-align: center;
-            font-family: serif;
-            font-weight: bold;
-            font-size: 24px;
-        }
-    </style>
+    <link rel="stylesheet" href="css/work_completion.css">
+    <!--スマホ等の画面読み込み-->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <p>お問い合わせいただき、誠にありがとうございました。</p>

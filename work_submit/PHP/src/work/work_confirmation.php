@@ -81,77 +81,73 @@
     <main>
 
       <!--お問い合わせフォーム-->
-      
+      <?php
+        $age_val = '';
+        if($_POST["age"] == 1){
+          $age_val = '20歳未満';
+        } elseif($_POST["age"] == 2){
+          $age_val = '20~29歳';
+        } elseif($_POST["age"] == 3){
+          $age_val = '30~39歳';
+        } elseif($_POST["age"] == 4){
+          $age_val = '40~49歳';
+        } elseif($_POST["age"] == 5){
+          $age_val = '50~59歳';
+        } elseif($_POST["age"] == 6){
+          $age_val = '60~69歳';
+        } elseif($_POST["age"] == 7){
+          $age_val = '70歳以上';
+        }
+
+        $gender_val = '';
+        if($_POST["gender"] == 1){
+          $gender_val = '男性';
+        } elseif($_POST["gender"] == 2){
+          $gender_val = '女性';
+        }
+      ?>
+
       <div class="inquiry_all">
 
-        <!--ラベル-->
-
-        <div class="inquiry_labels_div">
-          <div class="introduce_labels_div">
-            <p class="introduce">お名前</p>
+      <!--お名前-->
+        <div class="introduce">
+          <div class="labels_div">
+            <p class="lebels">お名前</p>
           </div>
-          <div class="introduce_labels_div">
-            <p class="introduce">ご年齢</p>
-          </div>
-          <div class="introduce_labels_div">
-            <p class="introduce">性別</p>
-          </div>
-          <div class="details_label_div">
-            <p class="introduce">お問い合わせ内容</p>
+          <div class="answers_text_div">
+            <p class="answers_text"><?php echo $_POST["name"]; ?></p>
           </div>
         </div>
 
-        <!--入力欄-->
-        <?php
-          
-          $age_val = '';
-          if($_POST["age"] == 1){
-            $age_val = '20歳未満';
-          } elseif($_POST["age"] == 2){
-            $age_val = '20~29歳';
-          } elseif($_POST["age"] == 3){
-            $age_val = '30~39歳';
-          } elseif($_POST["age"] == 4){
-            $age_val = '40~49歳';
-          } elseif($_POST["age"] == 5){
-            $age_val = '50~59歳';
-          } elseif($_POST["age"] == 6){
-            $age_val = '60~69歳';
-          } elseif($_POST["age"] == 7){
-            $age_val = '70歳以上';
-          }
-
-          $gender_val = '';
-          if($_POST["gender"] == 1){
-            $gender_val = '男性';
-          } elseif($_POST["gender"] == 2){
-            $gender_val = '女性';
-          }
-
-        ?>
-        <div class="inquiry_input_fields">
-
-          <div class="name_input_field_div">
-            <div class="name_input_field">
-              <p class="answer_text"><?php echo $_POST["name"]; ?></p>
-            </div>
+        <!--ご年齢-->
+        <div class="introduce">
+          <div class="labels_div">
+            <p class="lebels">ご年齢</p>
           </div>
-
-          <div class="age_input_field_div">
-            <div class="age_input_field">
-              <p class="answer_text"><?php echo $age_val; ?></p>
-            </div >
-          </div>
-
-          <div class="gender_div">
-            <p class="answer_text"><?php echo $gender_val; ?></p>
-          </div>
-
-          <div class="details_div">
-            <p class="answer_text"><?php echo $_POST["aspiration"]; ?></p>
+          <div class="answers_text_div">
+            <p class="answers_text"><?php echo $age_val; ?></p>
           </div>
         </div>
 
+        <!--性別-->
+        <div class="introduce">
+          <div class="labels_div">
+            <p class="lebels">性別</p>
+          </div>
+          <div class="answers_text_div">
+            <p class="answers_text"><?php echo $gender_val; ?></p>
+          </div>
+        </div>
+
+        <!--お問い合わせ内容-->
+        <div class="introduce">
+          <div class="aspiration_labels_div">
+            <p class="lebels">お問い合わせ内容</p>
+          </div>
+          <div class="aspiration_text_div">
+            <p class="answers_text"><?php echo $_POST["aspiration"]; ?></p>
+          </div>
+        </div>
       </div>
       
       <!--送信前の確認-->
