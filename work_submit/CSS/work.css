@@ -2,6 +2,7 @@ body{
     margin: 8px;
 }
 .table{
+    width: 100%;
     background-color: lightgray;
 }
 .subtable{
@@ -114,4 +115,9 @@ body{
 .center-txt{
     color: white;
     text-shadow: 2px 2px black;
+}
+.table1{
+    width: 100%;
+    background-color: lightgrey;
+    padding-bottom: 25px;
 }
