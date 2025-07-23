@@ -15,7 +15,7 @@
             <div class="triple_div_child">
                 <a class="product_link" href="{{ route('products.show', $product->id) }}">
                     <div class="product_upper">
-                        <img src="{{ asset($category->category_img_path) }}" alt="{{$category->name}}" class="product_img">
+                        <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="product_img">
                     </div>
                     <div class="product_bottom">
                         <span>{{Str::limit($product->name, 10, '...')}}</span>&nbsp;&nbsp;
