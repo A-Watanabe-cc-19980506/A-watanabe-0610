@@ -54,3 +54,11 @@
     display: block;
     margin-top: -15px;
 }
+
+.error_msg{
+    color: red;
+}
+
+.image{
+    margin-top: 30px;
+}

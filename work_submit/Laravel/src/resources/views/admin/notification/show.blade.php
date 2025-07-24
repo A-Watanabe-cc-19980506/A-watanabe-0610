@@ -18,7 +18,7 @@
         @enderror
         <label class="input_label" for="text">お知らせ内容</label>
         <br>
-        <textarea  style="height:200px; resize: none;" class="text_input_w100" type="text" name="text" required maxlength="255">{{ strlen(old('text')) ? old('text') : $notification->text }}</textarea>
+        <textarea class="text_input_w100 updatecontent" type="text" name="text" required maxlength="255">{{ strlen(old('text')) ? old('text') : $notification->text }}</textarea>
         @error('text')
           <div class="error_msg">{{ $message }}</div>
         @enderror

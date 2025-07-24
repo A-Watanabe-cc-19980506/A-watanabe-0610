@@ -79,3 +79,16 @@ p{
   .error_msg {
     color: red;
   }
+
+  .notice{
+    height: 70px
+  }
+
+  .delete{
+    display: inline;
+  }
+
+  .updatecontent{
+    height: 200px;
+    resize: none;
+  }
