@@ -22,9 +22,9 @@
                         <a class="li_a" href="">お知らせ</a>
                     </li>
                     <li class="header_li">
-                        <form method="POST" action="{{ route('logout') }}">
+                        <a class="li_a" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                             @csrf
-                            <button type="submit" class="li_a logout-button" style="background:none;border:none;cursor:pointer;">ログアウト</button>
                         </form>
                     </li>
                     @else

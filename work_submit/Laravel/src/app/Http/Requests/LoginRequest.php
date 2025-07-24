@@ -13,7 +13,7 @@ class LoginRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,8 +24,8 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email'    => ['required', 'email', 'unique:users,email'], // メールアドレス
-            'password' => ['required', 'min:7', 'max:50'], // パスワード
+            'email'    => ['required', 'email', ], // メールアドレス
+            'password' => ['required'], // パスワード
         ];
     }
 
@@ -33,6 +33,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'email.required' => 'メールアドレスは必須です。',
+            'email.email'       => 'メールアドレスの形式で入力してください。',
             'password.required' => 'パスワードは必須です。',
            
         ];

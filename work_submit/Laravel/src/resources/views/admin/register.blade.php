@@ -70,7 +70,7 @@
             <div class="error_msg">{{ $errors->first('password') }}</div>
             @endif
             <div></div>
-            <input class="submit_btn" type="submit" value="確認画面へ">
+            <input class="submit_btn" type="submit" value="送信">
         </form>
     </div>
 </body>

@@ -55,7 +55,6 @@
     margin-left: 20px;
 }
 
-
 .li_a{
     text-decoration: none;
     color: black;
@@ -94,15 +93,4 @@ input[name="tab_item"]{
 #category_content{
     display: none;
     width: 100%;
-}
-
-.logout-button {
-    font-size: 0.8rem;
-    color: black;
-    text-decoration: none;
-    padding: 0;
-}
-
-.logout-button:hover {
-    text-decoration: underline;
 }

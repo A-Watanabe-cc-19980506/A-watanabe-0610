@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
@@ -12,7 +14,7 @@ class LoginController extends Controller
         return view('admin.login');
     }
 
-    public function authenticate(Request $request)
+    public function authenticate(LoginRequest $request)
     {
         $credentials = $request->only('email', 'password');
 
@@ -26,9 +28,9 @@ class LoginController extends Controller
             }
         }
 
-        return back()->witherrors([
-            'login_error'=> 'メールアドレスまたはパスワードが間違っています。',
-        ]);
+        return back()
+            ->withErrors(['login_error' => '入力された情報に誤りがあります。'])
+            ->withInput($request->except('password'));
     }
 
     public function logout(Request $request)
