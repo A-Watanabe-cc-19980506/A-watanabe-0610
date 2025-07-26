@@ -24,17 +24,16 @@ class ProductController extends Controller
         $id = Product::all()->pluck('id')->toArray();
         $name = Product::all()->pluck('name')->toArray();
         $price = Product::all()->pluck('price')->toArray();
-
         $category = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
         for( $i = 0 ;$i < count($id) ;$i++){
             $category[$i] = (array)$category[$i];
         }
 
         $product_info = [
-        'id' => $id,
-        'name' => $name,
-        'price' => $price,
-        'category' => $category
+            'id' => $id,
+            'name' => $name,
+            'price' => $price,
+            'category' => $category
         ];
 
         return view('admin.product.list', ['product_info' => $product_info]);
@@ -64,46 +63,37 @@ class ProductController extends Controller
         $category_id = Category::all()->where('category',$request -> category_id)->first();
 
         if(isset($category_id)){
-        Product::create([
-            "name" =>  $request -> get('name'),
-            "price" => $request -> get('price'),
-            "image_path" => $request->file('image_path') -> hashName(),
-            "category_id" => $category_id['id']
-        ]);
+            Product::create([
+                "name" =>  $request -> get('name'),
+                "price" => $request -> get('price'),
+                "image_path" => $request->file('image_path') -> hashName(),
+                "category_id" => $category_id['id']
+            ]);
 
-        //データベースの商品情報をまとめて取得
-        $id = Product::all()->pluck('id')->toArray();
-        $name = Product::all()->pluck('name')->toArray();
-        $price = Product::all()->pluck('price')->toArray();
+            //データベースの商品情報をまとめて取得
+            $id = Product::all()->pluck('id')->toArray();
+            $name = Product::all()->pluck('name')->toArray();
+            $price = Product::all()->pluck('price')->toArray();
 
-        $category = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
-        for( $i = 0 ;$i < count($id) ;$i++){
-            $category[$i] = (array)$category[$i];
-        }
-        $products = Product::select('id', 'name', 'price', 'image_path')->get();
+            $category = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
+            for( $i = 0 ;$i < count($id) ;$i++){
+                $category[$i] = (array)$category[$i];
+            }
+            $products = Product::select('id', 'name', 'price', 'image_path')->get();
 
-        $product_info = [
-        'id' => $id,
-        'name' => $name, 
-        'price' => $price,
-        'image' => $products->pluck('image_path')->toArray()
-        ];
-        //税金の計算
-        for( $i = 0 ;$i < count($product_info['id']) ;$i++){
-        $price[$i] = round($price[$i]*1.1);
-        }
-        $product_info = [
-        'id' => $id,
-        'name' => $name,
-        'price' => $price,
-        'category' => $category,
-        'error_msg' => []
-        ];
+            $product_info = [
+                'id' => $id,
+                'name' => $name, 
+                'price' => $price,
+                'image' => $products->pluck('image_path')->toArray(),
+                'category' => $category,
+                'error_msg' => []
+            ];
 
-        return view('admin.product.list', ['product_info' => $product_info]);
+            return view('admin.product.list', ['product_info' => $product_info]);
         }else{
-        $error_msg = '存在しないカテゴリです。';
-        return view('admin.product.create', ['error_msg' => $error_msg]);
+            $error_msg = '存在しないカテゴリです。';
+            return view('admin.product.create', ['error_msg' => $error_msg]);
         }
     }
 
@@ -142,24 +132,7 @@ class ProductController extends Controller
             "price" => $request->price,  
         ]);
 
-        //連想配列定義
-        $id = Product::all()->pluck('id')->toArray();
-        $name = Product::all()->pluck('name')->toArray();
-        $price = Product::all()->pluck('price')->toArray();
-        //カテゴリ情報を取得
-        $category = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
-        for( $i = 0 ;$i < count($id) ;$i++){
-        $category[$i] = (array)$category[$i];
-        }
-
-        $product_info = [
-        'id' => $id,
-        'name' => $name,
-        'price' => $price,
-        'category' => $category
-        ];
-
-        return view('admin.product.list',['product_info' => $product_info]);
+        return $this->index();
     }
 
     /**
@@ -174,23 +147,6 @@ class ProductController extends Controller
         $record_info = Product::where('id',$product)->first();
         $record_info->forceDelete();
 
-        //連想配列定義
-        $id = Product::all()->pluck('id')->toArray();
-        $name = Product::all()->pluck('name')->toArray();
-        $price = Product::all()->pluck('price')->toArray();
-        //カテゴリ情報を取得
-        $category = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
-        for( $i = 0 ;$i < count($id) ;$i++){
-            $category[$i] = (array)$category[$i];
-        }
-
-        $product_info = [
-        'id' => $id,
-        'name' => $name,
-        'price' => $price,
-        'category' => $category
-        ];
-
-        return view('admin.product.list',['product_info' => $product_info]);
+        return $this->index();
     }
 }
