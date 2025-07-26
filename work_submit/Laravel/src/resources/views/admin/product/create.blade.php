@@ -19,32 +19,32 @@
           <?}?>
         </select>
         <div class="error_msg" style="color:red;">
-            <?php
-                if(!empty($error_msg)){
-                    echo $error_msg;
-                }
-            ?>
+          <?php
+              if(!empty($error_msg)){
+                  echo $error_msg;
+              }
+          ?>
         </div>
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
         <input class="text_input_w100" type="text" name="name" id="name" required>
         <div style="color:red;">
-            <div class="error_msg"><?php echo $errors->first('name') ?></div>
+          <div class="error_msg"><?php echo $errors->first('name') ?></div>
         </div>
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
         <input class="text_input_w100" type="number" name="price" id="price" required>
         <div style="color:red;">
-            <div class="error_msg"><?php echo $errors->first('price') ?></div>
+          <div class="error_msg"><?php echo $errors->first('price') ?></div>
         </div>
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
         <input type="file" id="file" name="image_path" class="form-control" required>
         <div style="color:red;">
-            <div class="error_msg"><?php echo $errors->first('image_path') ?></div>
+          <div class="error_msg"><?php echo $errors->first('image_path') ?></div>
         </div>
         <br>
         <input class="submit_btn" type="submit" value="登録">
