@@ -195,106 +195,109 @@ unset($_SESSION['errors'], $_SESSION['old']);
           <div class="select_button select_3"></div>
         </div>  
       </div>
-        
-    <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
-<div class="inquiry">
-  <form id="main_form" method="post" action="confirm.php">
-    <input type="hidden" name="_token" value="<?php echo htmlspecialchars($_SESSION['_token'], ENT_QUOTES, 'UTF-8'); ?>">
+ 
+      <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
+      <div class="inquiry">
+        <form id="main_form" method="post" action="confirm.php">
+          <input type="hidden" name="_token" value="<?php echo htmlspecialchars($_SESSION['_token'], ENT_QUOTES, 'UTF-8'); ?>">
 
-    <div class="form_row">
-      <div class="form_item">
-        <strong class="form_item_text">お名前</strong>
-      </div>
-      <div class="form_content">
-        <input id="name" class="form_input" type="text" name="name" required maxlength="30" value="<?= isset($errors['name']) ? '' : htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-        <?php if (!empty($errors['name'])): ?>
-          <span id="nameError" class="error_msg"><?= htmlspecialchars($errors['name']) ?></span>
-        <?php endif; ?>
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">お名前</strong>
+            </div>
+            <div class="form_content">
+              <input id="name" class="form_input" type="text" name="name" required maxlength="30"
+                     value="<?= isset($errors['name']) ? '' : htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+              <?php if (!empty($errors['name'])): ?>
+                <span id="nameError" class="error_msg"><?= htmlspecialchars($errors['name']) ?></span>
+              <?php endif; ?>
+            </div>
+          </div>
+              
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">ご年齢</strong>
+            </div>
+            <div class="form_content">
+              <select class="form_select" name="age" required>
+                <option value="1" <?= (isset($old['age']) && $old['age'] === '1' && !isset($errors['age'])) ? 'selected' : '' ?>>20歳未満</option>
+                <option value="2" <?= (isset($old['age']) && $old['age'] === '2' && !isset($errors['age'])) ? 'selected' : '' ?>>20~29歳</option>
+                <option value="3" <?= (isset($old['age']) && $old['age'] === '3' && !isset($errors['age'])) ? 'selected' : '' ?>>30~39歳</option>
+                <option value="4" <?= (isset($old['age']) && $old['age'] === '4' && !isset($errors['age'])) ? 'selected' : '' ?>>40~49歳</option>
+                <option value="5" <?= (isset($old['age']) && $old['age'] === '5' && !isset($errors['age'])) ? 'selected' : '' ?>>50~59歳</option>
+                <option value="6" <?= (isset($old['age']) && $old['age'] === '6' && !isset($errors['age'])) ? 'selected' : '' ?>>60~69歳</option>
+                <option value="7" <?= (isset($old['age']) && $old['age'] === '7' && !isset($errors['age'])) ? 'selected' : '' ?>>70歳以上</option>
+              </select>
+              <?php if (!empty($errors['age'])): ?>
+                <span class="error_msg"><?= htmlspecialchars($errors['age']) ?></span>
+              <?php endif; ?>
+            </div>
+          </div>
+              
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">性別</strong>
+            </div>
+            <div class="form_content">
+              <div>
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required
+                       <?= ($old['gender'] ?? '') === '1' && !isset($errors['gender']) ? 'checked' : '' ?>>
+                <label for="radio1">男性</label>
+              </div>
+              <div>
+                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required
+                       <?= ($old['gender'] ?? '') === '2' && !isset($errors['gender']) ? 'checked' : '' ?>>
+                <label for="radio2">女性</label>
+              </div>
+              <?php if (!empty($errors['gender'])): ?>
+                <span class="error_msg"><?= htmlspecialchars($errors['gender']) ?></span>
+              <?php endif; ?>
+            </div>
+          </div>
+              
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">お問い合わせ内容</strong>
+            </div>
+            <div class="form_content">
+              <textarea class="form_textarea" name="content" required maxlength="1000"><?= isset($errors['content']) ? '' : htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+              <?php if (!empty($errors['content'])): ?>
+                <span class="error_msg"><?= htmlspecialchars($errors['content']) ?></span>
+              <?php endif; ?>
+            </div>
+          </div>
+              
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">ご要望</strong>
+            </div>
+            <div class="form_content">
+              <textarea class="form_textarea" name="request" maxlength="1000"><?= isset($errors['request']) ? '' : htmlspecialchars($old['request'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+              <?php if (!empty($errors['request'])): ?>
+                <span class="error_msg"><?= htmlspecialchars($errors['request']) ?></span>
+              <?php endif; ?>
+            </div>
+          </div>
+              
+          <div class="box-container">
+            <input type="hidden" name="display_flg" value="0">
+            <div class="inner-box">
+              <input class="checkbox-scale" type="checkbox" name="display_flg" value="1"
+                     <?= (isset($old['display_flg']) && $old['display_flg'] === '1') ? 'checked' : '' ?>>
+              <p class="displayText displayClass">問い合わせ内容を公開する</p>
+            </div>
+          </div>
+              
+          <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+          <div class="button_div">
+            <input class="form_button" type="submit" value="送信">
+          </div>
+        </form>
       </div>
     </div>
-
-    <div class="form_row">
-      <div class="form_item">
-        <strong class="form_item_text">ご年齢</strong>
-      </div>
-      <div class="form_content">
-        <select class="form_select" name="age" required>
-          <option value="1" <?= (isset($old['age']) && $old['age'] === '1' && !isset($errors['age'])) ? 'selected' : '' ?>>20歳未満</option>
-          <option value="2" <?= (isset($old['age']) && $old['age'] === '2' && !isset($errors['age'])) ? 'selected' : '' ?>>20~29歳</option>
-          <option value="3" <?= (isset($old['age']) && $old['age'] === '3' && !isset($errors['age'])) ? 'selected' : '' ?>>30~39歳</option>
-          <option value="4" <?= (isset($old['age']) && $old['age'] === '4' && !isset($errors['age'])) ? 'selected' : '' ?>>40~49歳</option>
-          <option value="5" <?= (isset($old['age']) && $old['age'] === '5' && !isset($errors['age'])) ? 'selected' : '' ?>>50~59歳</option>
-          <option value="6" <?= (isset($old['age']) && $old['age'] === '6' && !isset($errors['age'])) ? 'selected' : '' ?>>60~69歳</option>
-          <option value="7" <?= (isset($old['age']) && $old['age'] === '7' && !isset($errors['age'])) ? 'selected' : '' ?>>70歳以上</option>
-        </select>
-        <?php if (!empty($errors['age'])): ?>
-          <span class="error_msg"><?= htmlspecialchars($errors['age']) ?></span>
-        <?php endif; ?>
-      </div>
-    </div>
-
-    <div class="form_row">
-      <div class="form_item">
-        <strong class="form_item_text">性別</strong>
-      </div>
-      <div class="form_content">
-        <div>
-          <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?= ($old['gender'] ?? '') === '1' && !isset($errors['gender']) ? 'checked' : '' ?>>
-          <label for="radio1">男性</label>
-        </div>
-        <div>
-          <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required <?= ($old['gender'] ?? '') === '2' && !isset($errors['gender']) ? 'checked' : '' ?>>
-          <label for="radio2">女性</label>
-        </div>
-        <?php if (!empty($errors['gender'])): ?>
-          <span class="error_msg"><?= htmlspecialchars($errors['gender']) ?></span>
-        <?php endif; ?>
-      </div>
-    </div>
-
-    <div class="form_row">
-      <div class="form_item">
-        <strong class="form_item_text">お問い合わせ内容</strong>
-      </div>
-      <div class="form_content">
-        <textarea class="form_textarea" name="content" required maxlength="1000"><?= isset($errors['content']) ? '' : htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
-        <?php if (!empty($errors['content'])): ?>
-          <span class="error_msg"><?= htmlspecialchars($errors['content']) ?></span>
-        <?php endif; ?>
-      </div>
-    </div>
-
-    <div class="form_row">
-      <div class="form_item">
-        <strong class="form_item_text">ご要望</strong>
-      </div>
-      <div class="form_content">
-        <textarea class="form_textarea" name="request" maxlength="1000"><?= isset($errors['request']) ? '' : htmlspecialchars($old['request'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
-        <?php if (!empty($errors['request'])): ?>
-          <span class="error_msg"><?= htmlspecialchars($errors['request']) ?></span>
-        <?php endif; ?>
-      </div>
-    </div>
-
-    <div class="box-container">
-      <input type="hidden" name="display_flg" value="0">
-      <div class="inner-box">
-        <input class="checkbox-scale" type="checkbox" name="display_flg" value="1" <?= (isset($old['display_flg']) && $old['display_flg'] === '1') ? 'checked' : '' ?>>
-        <p class="displayText displayClass">問い合わせ内容を公開する</p>
-      </div>
-    </div>
-
-    <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-    <div class="button_div">
-      <input class="form_button" type="submit" value="送信">
-    </div>
-  </form>
-</div>
-
-      <footer>
-        <p class="footer_text">2022 ©Carecon</p>
-      </footer>
-    </div>
+    <footer>
+      <p class="footer_text">2022 ©Carecon</p>
+    </footer>
 
     <script src="work.js"></script>
   </body>
