@@ -18,7 +18,7 @@ class ProductController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    private function getProducts()
     {
         //商品情報
         $id = Product::all()->pluck('id')->toArray();
@@ -35,6 +35,13 @@ class ProductController extends Controller
             'price' => $price,
             'category' => $category
         ];
+
+        return $product_info;
+    }
+    public function index()
+    {
+        $product_info = [];
+        $this->getProducts();
 
         return view('admin.product.list', ['product_info' => $product_info]);
     }

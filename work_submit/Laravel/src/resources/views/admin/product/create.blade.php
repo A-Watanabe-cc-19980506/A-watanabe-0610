@@ -35,7 +35,7 @@
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" id="price" value = "{{ old('price') }}" required maxlength="9">
+        <input class="text_input_w100" type="number" name="price" id="price" value = "{{ old('price') }}" required min="0" max="999999999">
         <div style="color:red;">
           <div class="error_msg"><?php echo $errors->first('price') ?></div>
         </div>

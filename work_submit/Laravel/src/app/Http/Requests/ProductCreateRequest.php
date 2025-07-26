@@ -25,7 +25,7 @@ class ProductCreateRequest extends FormRequest
     {
         return [
             'category_id' => 'required',
-            'name' => 'required',
+            'name' => 'required|max:255',
             'price' => 'required|digits_between:1,9',
             'image_path' => 'required'
         ];
