@@ -11,9 +11,12 @@
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" id="category_id" required>
-          <option>ファッション</option>
-          <option>ホビー</option>
-          <option>書籍</option>
+          <?php
+            use  App\Models\Category;
+            $category = Category::all()->pluck('category')->toArray();
+            for( $i = 0 ; $i < Category::count('category') ; $i++){?>
+              <option><?php echo $category[$i] ?></option>
+          <?}?>
         </select>
         <div class="error_msg" style="color:red;">
             <?php
