@@ -17,7 +17,7 @@
         </div>
         <br>
         <label class="input_label" for="price">値段</label>
-        <input type="number" class="text_input_w100" name="price" id="price" value="<?php echo $record_info['price']; ?>" required min="0" max="9">
+        <input type="number" class="text_input_w100" name="price" id="price" value="<?php echo $record_info['price']; ?>" required min="0" maxlength="9">
         <div style="color:red;">
           <div class="error_msg"><?php echo $errors->first('price') ?></div>
         </div>
