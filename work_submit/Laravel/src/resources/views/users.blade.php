@@ -90,7 +90,6 @@
             <?php 
             use App\Models\Category;
             $category = Category::all()->toArray();
-            dd($category);
             ?>
             <div id="category_content">
                 <div class="category">
