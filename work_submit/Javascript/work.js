@@ -72,6 +72,22 @@ window.addEventListener('scroll',() => {
     }
 });
 
+//ハンバーガーリンク開閉
+document.addEventListener('DOMContentLoaded', function() {
+
+    const menuLinks = document.querySelectorAll('#nav_minbox a[href^="#"]');
+    const menuToggle = document.getElementById('nav-input');
+
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function(event) {
+            if (this.getAttribute('href').startsWith('#')) {
+
+                menuToggle.checked = false;
+            }
+        });
+    });
+});
+
 //ボタンの入れ替え
 document.addEventListener('DOMContentLoaded', function() {
     const contents = document.querySelectorAll('.content');

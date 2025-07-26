@@ -497,7 +497,7 @@
         display: none;
     }
     .orenge_text{
-        background-image: url(../Javascript/img/orange.jpg);
+        background-image: url(img/orange.jpg);
         width: 100%;
         background-repeat: no-repeat;
         background-size: cover;
@@ -520,13 +520,13 @@
         padding-bottom: 0px;
     }
     .grapes_text{
-        background-image: url(../Javascript/img/grape.jpg);
+        background-image: url(img/grape.jpg);
         width: 100%;
         background-repeat: no-repeat;
         background-size: cover;
     }
     .strawberry_text{
-        background-image: url(../Javascript/img/strawberry.jpg);
+        background-image: url(img/strawberry.jpg);
         width: 100%;
         background-repeat: no-repeat;
         background-size: cover;
