@@ -1,0 +1,180 @@
+p {
+  font-size: 10px;
+}
+
+ul {
+  width: 100px;
+}
+
+li {
+  color: blue;
+}
+
+#title {
+  color: red;
+  font-family: "Times";
+}
+
+.sample_text {
+  font-size: 12px;
+  text-align: center;
+}
+
+.display_test {
+  background-color: #e2ff06;
+  /* 背景色 */
+  height: 30px;
+  /* 高さ指定 */
+}
+
+.absolute_test {
+  position: absolute;
+  /* 要素の配置方法を指定 */
+  background-color: #b71313;
+  /* 背景色指定 */
+  padding: 10px;
+  /* 余白指定 */
+  left: 180px;
+  /* 左からの位置指定 */
+  top: 50px;
+  /* 上からの位置指定 */
+}
+
+#example {
+  position: relative;
+}
+
+/*3つともabsoluteに*/
+.one,
+.two,
+.three {
+  position: absolute;
+}
+
+.one {
+  z-index: 30;
+  left: 0;
+  top: 0;
+}
+
+.two {
+  z-index: 20;
+  left: 20px;
+  top: 20px;
+}
+
+.three {
+  z-index: 10;
+  left: 40px;
+  top: 40px;
+}
+
+#sample {
+  background-color: red;
+}
+
+@media screen and (max-width:1000px) {
+  #sample {
+    background-color: blue;
+  }
+}
+
+@media screen and (max-width:600px) {
+  #sample {
+    background-color: black;
+  }
+}
+
+div {
+  width: 100px;
+  height: 100px;
+  background-color: red;
+}
+
+@media (min-width: 800px) {
+  div {
+    width: 200px;
+    height: 200px;
+    background-color: blue;
+  }
+}
+
+p {
+  font-size: 16px;
+  color: red;
+  text-align: center;
+}
+
+/* 画面幅が768px以上のときのスタイル（タブレット以上のサイズ向け） */
+@media (min-width: 768px) {
+  p {
+    font-size: 20px;
+    color: blue;
+  }
+}
+
+/* 画面幅が1280px以上のときのスタイル（デスクトップ向け） */
+@media (min-width: 1280px) {
+  p {
+    font-size: 24px;
+    color: black;
+  }
+}
+
+.sample {
+  animation: sampleAnimation 10s ease;
+}
+
+@keyframes sampleAnimation {
+  from {
+    color: blue;
+  }
+
+  to {
+    color: red;
+  }
+}
+
+.aniamtion {
+  margin-bottom: 20px;
+}
+
+/*fadeinの記述*/
+.fadein {
+  animation: fadein 3s infinite;
+  /*fadeinが3秒かけてアニメーション、無限ループ*/
+  font-size: 30px;
+}
+
+@keyframes fadein {
+
+  /*fadeinの変化を記述*/
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.text {
+  animation: color-Change 3s linear infinite;
+  margin: 20px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+@keyframes color-Change {
+  0% {
+    color: red;
+  }
+
+  50% {
+    color: blue;
+  }
+
+  100% {
+    color: green;
+  }
+}
