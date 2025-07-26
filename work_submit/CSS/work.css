@@ -1,0 +1,156 @@
+.back-gray{
+    width: 100%;
+    background-color: lightgray;
+    padding-bottom: 25px;
+}
+
+#list-maine{
+    border-collapse: collapse;
+}
+
+.list-th{
+   border-top: solid 1px gray; 
+   border-left: solid 1px gray;
+   border-right: solid 1px gray;
+}
+
+.list-td{
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    text-align: center;
+}
+
+.list-td_bottom{
+    border-bottom: solid 1px gray;
+}
+
+.list-td_right{
+    border-right: solid 1px gray;
+}
+
+.text-red{
+    color: red;
+    font-weight: bold;
+}
+
+.image{
+    margin: auto;
+    text-align: center;
+}
+
+.main_img{
+    border-radius: 10%;
+    margin: auto;
+    margin-bottom: 25px;
+}
+
+.content{
+    list-style: none;
+    padding-left: 0;
+}
+
+.li:hover{
+    color: red;
+}
+
+.top{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.yen-left-top{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+
+.diamond-left-top{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 114.3px;
+    top: 14.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.diamond-right-top{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    right: 0px;
+}
+
+.yen-right-top{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 14.3px;
+    top: 114.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.diamond-bottom-left{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    bottom: 114.3px;
+    left: 14.3px;
+    transform: rotate(45deg);
+}
+
+.yen-bottom-left{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    bottom: 0px;
+    background-color: lightgray;
+}
+
+.diamond-bottom-right{
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    background-color: lightgray;
+    bottom: 14.3px;
+    right: 114.3px;
+    transform: rotate(45deg);
+}
+
+.yen-bottom-right{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    bottom: 0px;
+    right: 0px;
+    background-color: lightgray;
+}
+
+.arrangement{
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.arrangement-text{
+    color: white;
+    text-shadow: 2px 2px black;
+}
+
+.back-gray2{
+    width: 100%;
+    background-color: lightgray;
+    margin-bottom: 45px;
+}
