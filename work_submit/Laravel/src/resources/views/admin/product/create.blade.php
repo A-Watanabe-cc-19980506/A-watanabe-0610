@@ -10,7 +10,7 @@
         @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
-        <select class="text_input_w100" name="category_id" id="category_id" required>
+        <select class="text_input_w100" name="category_id" id="category_id" value = "{{ old('category_id') }}" required>
           <?php
             use  App\Models\Category;
             $category = Category::all()->pluck('category')->toArray();
@@ -28,21 +28,21 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" id="name" required>
+        <input class="text_input_w100" type="text" name="name" id="name" value = "{{ old('name') }}" required maxlength="255">
         <div style="color:red;">
           <div class="error_msg"><?php echo $errors->first('name') ?></div>
         </div>
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" id="price" required>
+        <input class="text_input_w100" type="number" name="price" id="price" value = "{{ old('price') }}" required maxlength="9">
         <div style="color:red;">
           <div class="error_msg"><?php echo $errors->first('price') ?></div>
         </div>
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control" required>
+        <input type="file" name="image_path" id="image_path" value = "{{ old('image_path') }}" class="form-control" required>
         <div style="color:red;">
           <div class="error_msg"><?php echo $errors->first('image_path') ?></div>
         </div>

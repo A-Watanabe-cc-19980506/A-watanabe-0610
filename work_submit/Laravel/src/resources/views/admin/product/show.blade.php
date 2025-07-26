@@ -13,13 +13,13 @@
         <label class="input_label" for="name">商品名</label>
         <input type="text" class="text_input_w100" name="name" id="name" value="<?php echo $record_info['name']; ?>" required maxlength="255">
         <div style="color:red;">
-            <div class="error_msg"><?php echo $errors->first('name') ?></div>
+          <div class="error_msg"><?php echo $errors->first('name') ?></div>
         </div>
         <br>
         <label class="input_label" for="price">値段</label>
-        <input type="number" class="text_input_w100" name="price" id="price" value="<?php echo $record_info['price']; ?>" required min="0" max="999999999">
+        <input type="number" class="text_input_w100" name="price" id="price" value="<?php echo $record_info['price']; ?>" required min="0" max="9">
         <div style="color:red;">
-            <div class="error_msg"><?php echo $errors->first('price') ?></div>
+          <div class="error_msg"><?php echo $errors->first('price') ?></div>
         </div>
         <br>
         <p class="label">カテゴリ</p>
