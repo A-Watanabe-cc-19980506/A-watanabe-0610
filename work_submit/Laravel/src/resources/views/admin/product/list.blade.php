@@ -26,19 +26,20 @@
                 echo  $product_info['name'][$i];}
             ?>
           </td>
-          <td><?php echo $product_info['price'][$i]; ?></td>
           <td><?php echo $product_info['category'][$i]['category']; ?></td>
-          <td><a href="{{ route('products.show',"id=$i")}}">詳細</a></td>
+          <td><?php echo $product_info['price'][$i]; ?></td>
+          <td><a href="{{ route('admin.products.show', ['product' => $product_info['id'][$i]]) }}">詳細</a></td>
           <td>
             <div class="blank"></div>
-            <form method="post" action="{{ route('products.delete',"id=$i")}}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('admin.products.destroy',['product' => $product_info['id'][$i]]) }}" enctype="multipart/form-data">
               @csrf
+              @method('DELETE')
               <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
             </form>
           </td>
         </tr>
       <?php endfor;?>
     </table>
-    <a href="{{ route('index')}}">戻る</a>
+    <a href="{{ route('admin.index')}}">戻る</a>
   </body>
 </html>

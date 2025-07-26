@@ -26,17 +26,18 @@
           ?></td>
           <td><?php echo $notification_info['start'][$i]; ?></td>
           <td><?php echo $notification_info['end'][$i]; ?></td>
-          <td><a href="{{ route('notifications.show',"id=$i")}}">詳細</a></td>
+          <td><a href="{{ route('admin.notifications.show',['notification' => $notification_info['id'][$i]])}}">詳細</a></td>
           <td>
             <div class="blank"></div>
-            <form method="post" action="{{ route('notifications.destroy')}}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('admin.notifications.destroy',['notification' => $notification_info['id'][$i]])}}" enctype="multipart/form-data">
               @csrf
+              @method('DELETE')
               <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
             </form>
           </td>
         </tr>
       <?php endfor;?>
     </table>
-    <a href="{{ route('index')}}">戻る</a>
+    <a href="{{ route('admin.index')}}">戻る</a>
   </body>
 </html>

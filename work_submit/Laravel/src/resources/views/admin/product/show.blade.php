@@ -1,13 +1,14 @@
 <html>
   <head>
     <title>商品詳細</title>
-    <link rel="stylesheet" href="{{ asset('/css/product_detail.css') }}">
+    <link rel="stylesheet" href="{{ asset('/css/product_show.css') }}">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div id="container">
-      <form method="post" action="{{route('products.update')}}" enctype="multipart/form-data">
+      <form method="post" action="{{route('admin.products.update',['product' => $record_info['id']])}}" enctype="multipart/form-data">
       @csrf
+      @method('PUT')
         <input type="hidden" name="id" id="id" value="<?php echo $record_info['id']; ?>">
         <label class="input_label" for="name">商品名</label>
         <input type="text" class="text_input_w100" name="name" id="name" value="<?php echo $record_info['name']; ?>" required maxlength="255">
@@ -26,14 +27,11 @@
         <br>
         <p class="label" style="margin-top:30px;">商品画像</p>
         <img src="{{asset('storage/img/category/'.$record_info['image_path'])}}" alt="test" class="product_div">
-        <div style="color:red;">
-            <div class="error_msg"><?php echo $errors->first('image_path') ?></div>
-        </div>
         <br>
         <input class="submit_btn" type="submit" value="更新">
       </form>
       <div class="back_btn">
-        <a href="{{route('products.index')}}">戻る</a>
+        <a href="{{route('admin.products.index')}}">戻る</a>
       </div>
     </div>
   </body>
