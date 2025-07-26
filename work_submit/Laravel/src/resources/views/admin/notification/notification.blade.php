@@ -24,9 +24,10 @@
         <td>{{ $notification->start_at->format('Y/m/d') }}</td>
         <td>{{ $notification->end_at->format('Y/m/d') }}</td>
         <td>
-        <a href="{{ route('admin.notification.detail', $notification->id) }}">詳細</a>
+        <a href="{{ route('admin.notification.edit', $notification->id) }}">詳細</a>
         </td>
-        <td><button class="delete-button" data-id="{{ $notification->id }}">削除</button></td>
+        <td><button class="delete-button" data-id="{{ $notification->id }}">削除</button>
+        </td>
       </tr>
       @endforeach
     </tbody>

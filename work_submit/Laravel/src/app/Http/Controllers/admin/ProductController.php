@@ -12,18 +12,18 @@ use App\Models\Product;
 class ProductController extends Controller
 {
 // 登録画面の表示
-  public function see(){
+  public function create(){
     return view('admin.product.add');
   }
 // 登録処理
-  public function add(ProductRequest $request){
+  public function store(ProductRequest $request){
     $validated = $request->validated();
 // データベースに登録
     Product::create($validated);
-    return redirect()->route('admin.index');
+    return redirect()->route('admin.product.index');
   }
 
-  public function product_post(ProductRequest $request){
+  public function store(ProductRequest $request){
     $validated = $request->validated();
 
      // 画像ファイルの保存処理
@@ -34,20 +34,20 @@ class ProductController extends Controller
     }
     // 商品データの登録
     Product::create($validated);
-    return redirect()->route('admin.product');
+    return redirect()->route('admin.product.index');
   }
 
-  public function product(){
+  public function index(){
     $products = Product::all();
     return view('admin.product.product', ['products' => $products]);
   }
 // 削除
-  public function delete($id){
+  public function destroy($id){
     Product::findOrFail($id)->delete();
     return response()->json(['success' => true]);
   }
 // 詳細表示
-  public function product_detail($id){
+  public function edit($id){
     $product = Product::findOrFail($id);
     return view('admin.product.detail', ['product' => $product]);
   }
@@ -56,7 +56,7 @@ class ProductController extends Controller
     $product = Product::findOrFail($id);
 
     $product->update($request->only(['name', 'price']));
-    return redirect()->route('admin.product');
+    return redirect()->route('admin.product.index');
   }
 }
 

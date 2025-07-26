@@ -11,29 +11,29 @@ use App\Models\Product;
 class NotificationController extends Controller
 {
   // お知らせ登録
-  public function see(){
+  public function create(){
     return view('admin.notification.add');
   }
 
-  public function notification_post(NotificationRequest $request){
+  public function store(NotificationRequest $request){
     $validated = $request->validated();
     // データベースに登録
     Notification::create($validated);
-    return redirect()->route('admin.notification');
+    return redirect()->route('admin.notification.index');
   }
   // データを一覧ページに渡す
-  public function notification(){
+  public function index(){
     $notifications = Notification::all();
     return view('admin.notification.notification', ['notifications' => $notifications]);
   }
 
   // 削除
-  public function delete($id){
+  public function destroy($id){
     Notification::findOrFail($id)->delete();
     return response()->json(['success' => true]);
   }
   // 詳細表示
-  public function notification_detail($id){
+  public function edit($id){
     $notification = Notification::findOrFail($id);
     return view('admin.notification.detail', ['notification' => $notification]);
   }

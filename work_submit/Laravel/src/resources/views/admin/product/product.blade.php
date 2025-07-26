@@ -24,7 +24,7 @@
         <td>{{ $product->category_name }}</td>
         <td>{{ $product->price }}円</td>
         <td>
-        <a href="{{ route('admin.product.detail', $product->id) }}">詳細</a>
+        <a href="{{ route('admin.product.edit', $product->id) }}">詳細</a>
         </td>
         <td><button class="delete-button" data-id="{{ $product->id }}">削除</button></td>
       </tr>

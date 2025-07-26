@@ -7,6 +7,7 @@
     <div id="detail_body">
       <form method="post" action="{{ route('admin.notification.update', $notification->id) }}">
         @csrf
+        @method('PUT')
         <label class="input_label">タイトル</label>
         <input type="text" class="input_text" name="title" required maxlength="255" value="{{ $notification->title }}">
         @error('title')
@@ -35,7 +36,7 @@
         <input class="upload" type="submit" value="更新">
       </form>
       <div class="back_btn">
-        <a href="{{ route('admin.notification') }}">戻る</a>
+        <a href="{{ route('admin.notification.index') }}">戻る</a>
       </div>
     </div>
   </body>

@@ -7,6 +7,7 @@
     <div id="detail_body">
       <form method="post" action="{{ route('admin.product.update', $product->id) }}">
         @csrf
+        @method('PUT')
         <label class="input_label">商品名</label>
         <input type="text" class="input_text" name="name" required maxlength="255" value="{{ $product->name }}">
         <br>
@@ -25,7 +26,7 @@
         <input class="upload" type="submit" value="更新">
       </form>
       <div class="back_btn">
-        <a href="{{ route('admin.product') }}">戻る</a>
+        <a href="{{ route('admin.product.index') }}">戻る</a>
       </div>
     </div>
   </body>
