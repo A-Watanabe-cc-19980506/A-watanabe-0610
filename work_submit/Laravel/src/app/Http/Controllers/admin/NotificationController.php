@@ -23,7 +23,7 @@ class NotificationController extends Controller
         $start = Notification::all()->pluck('start_at')->toArray();
         $end = Notification::all()->pluck('end_at')->toArray();
 
-        $notification_info = [
+        $notificationInfo = [
           'id' => $id,
           'title' => $title, 
           'text' => $text,
@@ -31,7 +31,7 @@ class NotificationController extends Controller
           'end' => $end
         ];
 
-        return view('admin.notification.list',['notification_info' => $notification_info]);
+        return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 
     /**
@@ -66,7 +66,7 @@ class NotificationController extends Controller
         $start = Notification::all()->pluck('start_at')->toArray();
         $end = Notification::all()->pluck('end_at')->toArray();
    
-        $notification_info = [
+        $notificationInfo = [
           'id' => $id,
           'title' => $title, 
           'text' => $text,
@@ -74,7 +74,7 @@ class NotificationController extends Controller
           'end' => $end
         ];
    
-          return view('admin.notification.list',['notification_info' => $notification_info]);
+          return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 
     /**
@@ -85,9 +85,9 @@ class NotificationController extends Controller
      */
     public function show(Request $request,$notification)
     {
-        $record_info = Notification::where('id',$notification)->first();
+        $recordInfo = Notification::where('id',$notification)->first();
 
-        return view('admin.notification.show',['record_info' => $record_info]);
+        return view('admin.notification.show',['recordInfo' => $recordInfo]);
     }
 
     /**
@@ -114,7 +114,7 @@ class NotificationController extends Controller
         $start = Notification::all()->pluck('start_at')->toArray();
         $end = Notification::all()->pluck('end_at')->toArray();
    
-        $notification_info = [
+        $notificationInfo = [
           'id' => $id,
           'title' => $title, 
           'text' => $text,
@@ -122,7 +122,7 @@ class NotificationController extends Controller
           'end' => $end
         ];
 
-        return view('admin.notification.list',['notification_info' => $notification_info]);
+        return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 
     /**
@@ -133,8 +133,8 @@ class NotificationController extends Controller
      */
     public function destroy(Request $request,$notification)
     {
-        $record_info = Notification::where('id',$notification)->first();
-        $record_info->forceDelete();
+        $recordInfo = Notification::where('id',$notification)->first();
+        $recordInfo->forceDelete();
 
         //連想配列定義
         $id = Notification::all()->pluck('id')->toArray();
@@ -143,7 +143,7 @@ class NotificationController extends Controller
         $start = Notification::all()->pluck('start_at')->toArray();
         $end = Notification::all()->pluck('end_at')->toArray();
    
-        $notification_info = [
+        $notificationInfo = [
           'id' => $id,
           'title' => $title, 
           'text' => $text,
@@ -151,6 +151,6 @@ class NotificationController extends Controller
           'end' => $end
         ];
 
-        return view('admin.notification.list',['notification_info' => $notification_info]);
+        return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 }

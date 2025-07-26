@@ -29,21 +29,20 @@ class ProductController extends Controller
             $category[$i] = (array)$category[$i];
         }
 
-        $product_info = [
+        $productInfo = [
             'id' => $id,
             'name' => $name,
             'price' => $price,
             'category' => $category
         ];
 
-        return $product_info;
+        return array($productInfo);
     }
     public function index()
     {
-        $product_info = [];
-        $this->getProducts();
+        $productInfo = $this->getProducts();
 
-        return view('admin.product.list', ['product_info' => $product_info]);
+        return view('admin.product.list', ['productInfo' => $productInfo]);
     }
 
     /**
@@ -88,7 +87,7 @@ class ProductController extends Controller
             }
             $products = Product::select('id', 'name', 'price', 'image_path')->get();
 
-            $product_info = [
+            $productInfo = [
                 'id' => $id,
                 'name' => $name, 
                 'price' => $price,
@@ -97,7 +96,7 @@ class ProductController extends Controller
                 'error_msg' => []
             ];
 
-            return view('admin.product.list', ['product_info' => $product_info]);
+            return view('admin.product.list', ['productInfo' => $productInfo]);
         }else{
             $error_msg = '存在しないカテゴリです。';
             return view('admin.product.create', ['error_msg' => $error_msg]);
@@ -113,13 +112,13 @@ class ProductController extends Controller
     public function show(Request $request,$product)
     {
        //製品IDからレコードを取得
-       $record_info = Product::where('id',$product)->first();
+       $recordInfo = Product::where('id',$product)->first();
        //カテゴリー情報取得
-       $category = Category::where('id',$record_info['category_id'])->first();
+       $category = Category::where('id',$recordInfo['category_id'])->first();
        //レコードのカテゴリーを数字から文字列へ変換
-       $record_info['category_id'] = $category['category'];
+       $recordInfo['category_id'] = $category['category'];
 
-       return view('admin.product.show',['record_info' => $record_info]);
+       return view('admin.product.show',['recordInfo' => $recordInfo]);
     }
 
     /**
@@ -139,7 +138,9 @@ class ProductController extends Controller
             "price" => $request->price,  
         ]);
 
-        return $this->index();
+        $productInfo = $this->getProducts();
+
+        return view('admin.product.list', ['productInfo' => $productInfo]);
     }
 
     /**
@@ -154,6 +155,8 @@ class ProductController extends Controller
         $record_info = Product::where('id',$product)->first();
         $record_info->forceDelete();
 
-        return $this->index();
+        $productInfo = $this->getProducts();
+
+        return view('admin.product.list', ['productInfo' => $productInfo]);
     }
 }

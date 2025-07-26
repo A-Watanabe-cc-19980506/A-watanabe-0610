@@ -14,22 +14,22 @@
         <th>詳細</th>
         <th>削除</th>
       </tr>
-      <?php for($i = 0; $i < count($notification_info['id']); $i++): ?>
+      <?php for($i = 0; $i < count($notificationInfo['id']); $i++): ?>
         <tr>
-          <td><?php echo $notification_info['id'][$i]; ?></td>
+          <td><?php echo $notificationInfo['id'][$i]; ?></td>
           <td><?php 
-          if(mb_strlen($notification_info['title'][$i],'UTF-8') > 7){
-            $title = mb_substr($notification_info['title'][$i],0,7);
+          if(mb_strlen($notificationInfo['title'][$i],'UTF-8') > 7){
+            $title = mb_substr($notificationInfo['title'][$i],0,7);
             echo $title.'…' ;
           }else{
-            echo $notification_info['title'][$i] ;}
+            echo $notificationInfo['title'][$i] ;}
           ?></td>
-          <td><?php echo $notification_info['start'][$i]; ?></td>
-          <td><?php echo $notification_info['end'][$i]; ?></td>
-          <td><a href="{{ route('admin.notifications.show',['notification' => $notification_info['id'][$i]])}}">詳細</a></td>
+          <td><?php echo $notificationInfo['start'][$i]; ?></td>
+          <td><?php echo $notificationInfo['end'][$i]; ?></td>
+          <td><a href="{{ route('admin.notifications.show',['notification' => $notificationInfo['id'][$i]])}}">詳細</a></td>
           <td>
             <div class="blank"></div>
-            <form method="post" action="{{ route('admin.notifications.destroy',['notification' => $notification_info['id'][$i]])}}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('admin.notifications.destroy',['notification' => $notificationInfo['id'][$i]])}}" enctype="multipart/form-data">
               @csrf
               @method('DELETE')
               <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
