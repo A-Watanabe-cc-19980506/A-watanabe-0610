@@ -17,6 +17,10 @@
     border: solid 1px lightgray;
 }
 
+.text_input_ma{
+    margin-bottom: 20px;
+}
+
 .input_label{
     font-size: 0.9rem;
     font-weight: bold;

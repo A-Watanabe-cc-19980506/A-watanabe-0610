@@ -46,22 +46,11 @@
 
   <form method="POST" action="{{ route('register.complete') }}">
     @csrf
-    <input type="hidden" name="last_name_kana" value="{{ $data['last_name_kana'] }}">
-    <input type="hidden" name="first_name_kana" value="{{ $data['first_name_kana'] }}">
-    <input type="hidden" name="last_name" value="{{ $data['last_name'] }}">
-    <input type="hidden" name="first_name" value="{{ $data['first_name'] }}">
-    <input type="hidden" name="email" value="{{ $data['email'] }}">
-    <input type="hidden" name="password" value="{{ $data['password'] }}">
     <input class="submit_btn" type="submit" value="登録">
   </form>
 
   <form method="POST" action="{{ route('register.back') }}">
     @csrf
-    <input type="hidden" name="sei" value="{{ $data['last_name_kana'] }}">
-    <input type="hidden" name="mei" value="{{ $data['first_name_kana'] }}">
-    <input type="hidden" name="last_name" value="{{ $data['last_name'] }}">
-    <input type="hidden" name="first_name" value="{{ $data['first_name'] }}">
-    <input type="hidden" name="email" value="{{ $data['email'] }}">
     <div class="back_btn">
     <button type="submit">戻る</button>
     </div>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'ログイン')
 @section('head')
-  <link rel="stylesheet" href="{{ asset('css/login.css') }}?v=1.1">
+  <link rel="stylesheet" href="{{ asset('css/login.css') }}?v=1.3">
 @endsection
 @section('content')
 <div id="container">
@@ -14,7 +14,7 @@
   <form method="POST" action="{{ route('login.submit') }}">
     @csrf
     <label class="input_label" for="email">メールアドレス</label><br>
-    <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" value="{{ old('email') }}" required><br>
+    <input class="text_input text_input_ma" id="email" type="email" name="email" value="{{ old('email') }}" required><br>
 
     <label class="input_label" for="password">パスワード</label><br>
     <input class="text_input" id="password" type="password" name="password" required><br>
