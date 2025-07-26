@@ -1,5 +1,4 @@
 <?php
-
 session_start();
 session_regenerate_id(true);
 
@@ -14,38 +13,40 @@ if (!isset($_POST['_token'], $_SESSION['_token']) || $_POST['_token'] !== $_SESS
 
 unset($_SESSION['_token']);
 
+if (empty($_SESSION['form_data'])) {
+    header('Location: input.php');
+    exit;
+}
+
+$form = $_SESSION['form_data'];
+
 require_once 'pdo_connect.php';
 
-$name = $_POST['name'] ?? '';
-$age = $_POST['age'] ?? '' ;
-if ($age === '') {
-    $age = 0;  
-} else {
-    $age = (int)$age; 
+$name = $form['name'];
+$age = (int)$form['age'];
+$gender = (int)$form['gender'];
+$content = $form['content'];
+$request = $form['request'];
+$display_flg = isset($form['display_flg']) && $form['display_flg'] === '1' ? 1 : 0;
+
+try {
+    $stmt = $pdo->prepare('
+        INSERT INTO contact_info (name, age, gender, question, request, display_flg)
+        VALUES (:name, :age, :gender, :question, :request, :display_flg)
+    ');
+    $stmt->bindValue(':name', $name, PDO::PARAM_STR);
+    $stmt->bindValue(':age', $age, PDO::PARAM_INT);
+    $stmt->bindValue(':gender', $gender, PDO::PARAM_INT);
+    $stmt->bindValue(':question', $content, PDO::PARAM_STR);
+    $stmt->bindValue(':request', $request, PDO::PARAM_STR);
+    $stmt->bindValue(':display_flg', $display_flg, PDO::PARAM_INT);
+
+    $stmt->execute();
+
+    unset($_SESSION['form_data']);
+} catch (PDOException $e) {
+    die('データベースエラー: ' . $e->getMessage());
 }
-$gender = $_POST['gender'] ?? '';
-if ($gender === '') {
-    $gender = 0; 
-} else {
-    $gender = (int)$gender;
-}
-$content = $_POST['content'] ?? '';
-$request = $_POST['request'] ?? '';
-$display_flg = isset($_POST['display_flg']) && $_POST['display_flg'] === '1' ? 1 : 0;
-
-
-$stmt = $pdo->prepare('
-    INSERT INTO contact_info (name, age, gender, question, request, display_flg)
-    VALUES (:name, :age, :gender, :question, :request, :display_flg)
-');
-$stmt->bindValue(':name', $name, PDO::PARAM_STR);
-$stmt->bindValue(':age', $age, PDO::PARAM_INT);
-$stmt->bindValue(':gender', $gender, PDO::PARAM_INT);
-$stmt->bindValue(':question', $content, PDO::PARAM_STR);
-$stmt->bindValue(':request', $request, PDO::PARAM_STR);
-$stmt->bindValue(':display_flg', $display_flg, PDO::PARAM_INT);
-
-$stmt->execute(); 
 ?>
 
 <!DOCTYPE html>

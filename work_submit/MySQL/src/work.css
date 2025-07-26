@@ -400,6 +400,7 @@ html {
   display: flex;
   min-height: 80px;
   height: auto;
+  border-bottom: 1px solid silver;
 }
 
 .form_item{
