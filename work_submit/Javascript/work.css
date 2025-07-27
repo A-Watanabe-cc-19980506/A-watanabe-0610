@@ -269,7 +269,6 @@ html {
   font-family: Serif;
 }
 
-/*アニメーション化*/
 .content_text {
   opacity: 0;
   overflow-wrap: normal;
@@ -338,6 +337,22 @@ html {
     opacity: 1;
   }
 }
+
+/*スライドすると文字が表示するアニメーション*/
+.content_text {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.content_text_after {
+  transform: translateY(20px); /* 少し上から */
+}
+
+.content_text.show {
+  opacity: 1;
+  transform: translateY(0); /* 元の位置 */
+}
+
 
 /*スライドセクション*/
 .gallery {
@@ -415,46 +430,8 @@ html {
   padding-bottom: 10px;
 }
 
-/*スライド切り替えスイッチ*/
-.select_area {
-  width: 50%;
-  height: 50px;
-  margin: 50px auto;
-  display: flex;
-  justify-content: center;
-}
+/*スライドの切り替わり*/
 
-.select_button {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  margin: auto;
-  border: none;
-}
-
-.select_button:hover {
-  position: relative;
-  top: -10px;
-  /* scale: 2; */
-  width: 40px;
-  height: 40px;
-}
-
-.button_cover {
-  width: 90px;
-}
-
-.select_1 {
-  background-color: orange;
-}
-
-.select_2 {
-  background-color: #ba55d3;
-}
-
-.select_3 {
-  background-color: #dc143c;
-}
 
 /*フォームの場所*/
 .sub_title {
