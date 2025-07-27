@@ -36,7 +36,7 @@ class ProductController extends Controller
             'category' => $category
         ];
 
-        return array($productInfo);
+        return $productInfo;
     }
     public function index()
     {
