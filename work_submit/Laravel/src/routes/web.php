@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\loginController;
+use App\Http\Controllers\registerController;
+use App\Http\Controllers\userController;
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
@@ -14,24 +14,24 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
 });
 
 // ログイン
-Route::get('/admin/login', [LoginController::class, 'login'])->name('login');
+Route::get('/login', [loginController::class, 'login'])->name('login');
 // ログイン処理
-Route::post('/admin/login', [LoginController::class, 'authenticate'])->name('login.post');
+Route::post('/login', [loginController::class, 'authenticate'])->name('login.post');
 // ログアウト
-Route::post('/admin/logout', [LoginController::class, 'logout'])->name('logout');
+Route::post('/logout', [loginController::class, 'logout'])->name('logout');
 
 // 登録関連
-Route::get('/admin/register', [RegisterController::class, 'register'])->name('register');
-Route::post('/admin/register/confirm', [RegisterController::class, 'confirm'])->name('confirm');
-Route::post('/admin/register/complete', [RegisterController::class, 'complete'])->name('complete');
+Route::get('/register', [registerController::class, 'register'])->name('register');
+Route::post('/register/confirm', [registerController::class, 'confirm'])->name('confirm');
+Route::post('/register/complete', [registerController::class, 'complete'])->name('complete');
 
 //ユーザー画面（トップページ）
-Route::get('/admin/top', [UserController::class, 'user'])->name('user');
+Route::get('/top', [userController::class, 'user'])->name('user');
 
 
 
 // 確認画面から登録画面へ戻る
-Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
+Route::post('/register/back', [registerController::class, 'back'])->name('register.back');
 
 
 

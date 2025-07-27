@@ -7,7 +7,7 @@ use App\Http\Requests\LoginRequest;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Auth;
 
-class LoginController extends Controller
+class loginController extends Controller
 {
     public function login()
     {

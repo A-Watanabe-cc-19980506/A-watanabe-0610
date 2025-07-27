@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 
 
-class RegisterController extends Controller
+class registerController extends Controller
 {
     public function register()
     {
