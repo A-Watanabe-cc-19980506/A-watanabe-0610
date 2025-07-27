@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\admin;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
@@ -16,13 +16,6 @@ class ProductController extends Controller
     return view('admin.product.add');
   }
 // 登録処理
-  public function store(ProductRequest $request){
-    $validated = $request->validated();
-// データベースに登録
-    Product::create($validated);
-    return redirect()->route('admin.product.index');
-  }
-
   public function store(ProductRequest $request){
     $validated = $request->validated();
 

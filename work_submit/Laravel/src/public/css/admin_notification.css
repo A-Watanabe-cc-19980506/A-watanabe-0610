@@ -78,6 +78,13 @@ p{
   height: 11.2%;
 }
 
+.notification_name{
+  max-width: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 
 /* detail.blade */
 #detail_body{

@@ -2,7 +2,7 @@
 <head>
   <title>No Name</title>
   <link rel="stylesheet" href="{{ asset('css/top.css') }}">
-  <mate>
+  <meta>
 </head>
 <body>
   <header class="header">
@@ -37,7 +37,7 @@
 
           @guest
           <li class="top_li li_1">
-            <a class="li_3" href="{{ route('admin.notification') }}">お知らせ</a>
+            <a class="li_3" href="{{ route('admin.notification.index') }}">お知らせ</a>
           </li>
           <li class="top_li">
             <a class="li_3" href="{{ route('login') }}">ログイン</a>

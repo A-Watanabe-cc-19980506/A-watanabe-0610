@@ -20,7 +20,7 @@
     @foreach($notifications as $notification)
       <tr>
         <td>{{ $notification->id }}</td>
-        <td>{{ $notification->title }}</td>
+        <td class="notification_name">{{ $notification->title }}</td>
         <td>{{ $notification->start_at->format('Y/m/d') }}</td>
         <td>{{ $notification->end_at->format('Y/m/d') }}</td>
         <td>
@@ -35,6 +35,14 @@
 
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
+  $('.notification_name').each(function () {
+  const text = $(this).text();
+  const maxLength = 19;
+  if (text.length > maxLength) {
+    $(this).text(text.slice(0, maxLength) + '…');
+  }
+});
+
   $.ajaxSetup({
     headers: {
       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

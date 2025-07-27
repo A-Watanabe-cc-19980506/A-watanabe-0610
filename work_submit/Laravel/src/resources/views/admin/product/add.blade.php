@@ -28,14 +28,14 @@
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" required value="{{ old('price') }}">
+        <input class="text_input_w100" type="number" name="price" required min="1" max="999999999" value="{{ old('price') }}">
         @error('price')
         <div class="error">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
-        <input type="file" id="image_path" name="image_path" class="form-control" required>
+        <input type="file" id="image_path" name="image_path" class="form-control" required value="{{ old('image_path') }}">
         @error('image_path')
         <div class="error">{{ $message }}</div>
         @enderror

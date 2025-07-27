@@ -41,7 +41,7 @@ class NotificationController extends Controller
   public function update(NotificationRequest $request, $id){
     $notification = Notification::findOrFail($id);
     $notification->update($request->validated());
-    return redirect()->route('admin.notification');
+    return redirect()->route('admin.notification.index');
   }
 }
 

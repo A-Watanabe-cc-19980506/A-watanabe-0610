@@ -10,28 +10,28 @@
         @csrf
         <label class="input_label">タイトル</label>
         <br>
-        <input class="text_input_w100" type='text' name="title" required maxlength="255">
+        <input class="text_input_w100" type='text' name="title" required maxlength="255" value="{{ old('title') }}">
         @error('title')
         <div class="error">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label">お知らせ内容</label>
         <br>
-        <textarea class="text_input_w100 notification_content" type="text" name="text" required maxlength="255"></textarea>
+        <textarea class="text_input_w100 notification_content" type="text" name="text" required maxlength="255" value="{{ old('text') }}"></textarea>
         @error('text')
         <div class="error">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label">お知らせ開始日</label>
         <br>
-        <input class="text_input_w100" type="date" name="start_at" required>
+        <input class="text_input_w100" type="date" name="start_at" required value="{{ old('start_at') }}">
         @error('start_at')
         <div class="error">{{ $message }}</div>
         @enderror
         <br>
         <label class="input_label">お知らせ終了日</label>
         <br>
-        <input type="date" name="end_at" class="text_input_w100" required>
+        <input type="date" name="end_at" class="text_input_w100" required value="{{ old('end_at') }}">
         @error('end_at')
         <div class="error">{{ $message }}</div>
         @enderror
