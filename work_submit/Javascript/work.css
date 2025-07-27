@@ -91,6 +91,7 @@ html {
 #nav-open span:after {
   bottom: -16px;
 }
+
 /*閉じる用の薄黒箇所*/
 #nav-close {
   display: none;
@@ -115,23 +116,23 @@ html {
   height: 10%;
   background: #fff;
   transition: .3s ease-in-out;
-  transform:  translateX(-105%);
+  transform: translateX(-105%);
   display: flex;
   justify-content: center;
 }
 
 /*チェックがついたら表示させる*/
-#nav-input:checked ~ #nav-close {
-    display: block;
-    opacity: .5;
-  }
-  
-  #nav-input:checked ~ #nav-content {
-    -webkit-transform: translateX(0%);
-    transform: translateX(0%);
-    box-shadow: 6px 0 25px rgba(0,0,0,.15);
-  }
-  
+#nav-input:checked~#nav-close {
+  display: block;
+  opacity: .5;
+}
+
+#nav-input:checked~#nav-content {
+  -webkit-transform: translateX(0%);
+  transform: translateX(0%);
+  box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+}
+
 /*メイン要素*/
 /*画像のセクション*/
 /*トップに画像と文字の挿入*/
@@ -139,7 +140,7 @@ html {
   filter: opacity(80%);
   width: 100%;
   height: 38vw;
-  background-image: url('../img/main.jpg');
+  background-image: url('img/main.jpg');
   background-position: center;
   background-repeat: no-repeat;
   position: relative;
@@ -166,6 +167,22 @@ html {
 .top_text_after {
   opacity: 1;
   transition: opacity 3s;
+}
+
+/*画像にアニメーションをつける*/
+.top_text {
+  animation: fadeIn 2.5s ease 0.5s 1 normal;
+}
+
+@keyframes fadeIn {
+
+  0% {
+    opacity: 0
+  }
+
+  100% {
+    opacity: 1
+  }
 }
 
 /*健康・美容・贈品のセクション*/
@@ -198,6 +215,11 @@ html {
   margin: auto;
   text-align: center;
   line-height: 100px;
+  opacity: 0;
+  animation-name: fadeIn;
+  animation-duration: 1s;
+  animation-fill-mode: forwards;
+  /* アニメーション終了時に最終状態を維持 */
 }
 
 .bg_color_1 {
@@ -219,6 +241,7 @@ html {
   text-align: center;
   font-family: Serif;
   opacity: 0;
+  transition: opacity 0.5s;
 }
 
 .circle_title_after1 {
@@ -290,6 +313,30 @@ html {
 .side_box:hover {
   right: 0px;
   transition: right 0.3s;
+}
+
+/*丸の図形表示アニメーション*/
+
+.bg_color_1 {
+  animation-delay: 1s;
+}
+
+.bg_color_2 {
+  animation-delay: 2s;
+}
+
+.bg_color_3 {
+  animation-delay: 3s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /*スライドセクション*/
