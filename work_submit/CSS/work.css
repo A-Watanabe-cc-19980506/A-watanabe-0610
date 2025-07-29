@@ -155,8 +155,17 @@ h3 {
     background-color:white; 
     font-size:20px; 
     color:dimgray;
+  }
+
+
+ul {
+  padding-bottom: 40px; /* 下に40pxの余白 */
 }
 
+.example-class {
+padding-top: 20px; /* 上に20pxの余白 */
+}
 
-
-
+.main_img {
+  padding-bottom: 20px; /* 下に20pxの余白 */
+}
