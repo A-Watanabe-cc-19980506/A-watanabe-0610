@@ -1,3 +1,4 @@
+--　contact_infoのsql文
 CREATE TABLE contact_info (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
