@@ -12,7 +12,7 @@ try {
     $pdo = new PDO($dsn, $user, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $sql = "SELECT id, age, gender, question FROM inquiries WHERE display_flg = 1 ORDER BY id DESC";
+    $sql = "SELECT id, age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
     $stmt = $pdo->query($sql);
     $inquiries = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {

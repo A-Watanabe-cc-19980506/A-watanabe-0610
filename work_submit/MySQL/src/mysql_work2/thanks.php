@@ -28,7 +28,7 @@ try {
   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
   // 保存
-  $sql = "INSERT INTO inquiries (name, age, gender, question, request, display_flg)
+  $sql = "INSERT INTO contact_info (name, age, gender, question, request, display_flg)
             VALUES (:name, :age, :gender, :question, :request, :display_flg)";
   $stmt = $pdo->prepare($sql);
   $stmt->bindValue(':name', $_POST['name'], PDO::PARAM_STR);
