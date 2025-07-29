@@ -1,55 +1,55 @@
 .separate_section {
     width: 100%;
     background-color: lightgray;  
-  }
+}
   
 #main_table {
     border-collapse: collapse;
-  }
+}
   
 .table_th {
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     border-right: solid 1px gray;  
-  }
+}
   
 .table_td {
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     text-align: center;
-  }
+}
   
 .table_td_bottom {
     border-bottom: solid 1px gray;  
-  }
+}
   
 .table_td_right {
     border-right: solid 1px gray;  
-  }
+}
   
 .text_decorate_red {
     color: red;
     font-weight: bold;
-  }
+}
   
 .justify_img {
     margin: auto;
     text-align: center;
-  }
+}
   
 .main_img {
     border-radius: 10%;
     margin: auto;  
-  }
+}
   
 .language_ul {
     list-style: none;  
     padding-left: 0;
-  }
+}
   
 .language_li:hover {
     color: red;  
-  }
+}
   
 .top_div {
     width: 1000px;
@@ -57,7 +57,7 @@
     background-color: gray;
     margin: auto;
     position: relative;
-  }
+}
   
 .div_circle_left_top {
     position: absolute;
@@ -65,7 +65,7 @@
     height: 100px;
     border-radius: 50%;
     background-color: lightgray;
-  }
+}
   
 .div_diamond_left_top {
     position: absolute;
@@ -75,7 +75,7 @@
     top: 14.3px;
     transform: rotate(45deg);
     background-color: lightgray;
-  }
+}
   
 .div_diamond_right_top {
     position: absolute;
@@ -84,7 +84,7 @@
     border-radius: 50%;
     background-color: lightgray;
     right: 0px;
-  }
+}
   
 .div_circle_right_top {
     position: absolute;
@@ -94,7 +94,7 @@
     top: 114.3px;
     transform: rotate(45deg);
     background-color: lightgray;
-  }
+}
   
 .div_diamond_left_bottom {
     position: absolute;
@@ -104,7 +104,7 @@
     bottom: 114.3px;
     left: 14.3px;
     transform: rotate(45deg);
-  }
+}
     
 .div_circle_left_bottom {
     position: absolute;
@@ -113,7 +113,7 @@
     border-radius: 50%;
     bottom: 0px;
     background-color: lightgray;
-  }
+}
   
 .div_diamond_right_bottom {
     position: absolute;
@@ -123,7 +123,7 @@
     bottom: 14.3px;
     right: 114.3px;
     transform: rotate(45deg);    
-  }
+}
   
 .div_circle_right_bottom {
     position: absolute;
@@ -133,18 +133,18 @@
     bottom: 0px;
     right: 0px;
     background-color: lightgray;    
-  }
+}
   
 .position_text_div {
     position: absolute;
     top: 200px;
     left: 350px;
-  }
+}
   
 .position_text {
     color: white;
     text-shadow: 2px 2px black;
-  }
+}
 
 
 h3 {
@@ -155,17 +155,17 @@ h3 {
     background-color:white; 
     font-size:20px; 
     color:dimgray;
-  }
+}
 
 
 ul {
-  padding-bottom: 40px; /* 下に40pxの余白 */
+    padding-bottom: 40px; /* 下に40pxの余白 */
 }
 
 .example-class {
-padding-top: 20px; /* 上に20pxの余白 */
+    padding-top: 20px; /* 上に20pxの余白 */
 }
 
 .main_img {
-  padding-bottom: 20px; /* 下に20pxの余白 */
+    padding-bottom: 20px; /* 下に20pxの余白 */
 }
