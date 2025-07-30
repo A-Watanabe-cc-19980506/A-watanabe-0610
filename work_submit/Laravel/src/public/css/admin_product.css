@@ -89,3 +89,11 @@ p {
   max-width: 300px;
   display: inline-block;
 }
+
+.label_margin_top {
+    margin-top: 30px;
+}
+
+.d_hidden_form {
+    display: none;
+}

@@ -25,7 +25,7 @@
         </td>
         <td>
             <a href="#" onclick="event.preventDefault(); if(confirm('削除してもよろしいですか？')) { document.getElementById('delete-form-{{ $notification->id }}').submit(); }">削除</a>
-            <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notification.destroy', $notification->id) }}" method="POST" style="display: none;">
+            <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notification.destroy', $notification->id) }}" method="POST" class="d_hidden_form">
                 @csrf
                 @method('DELETE')
             </form>

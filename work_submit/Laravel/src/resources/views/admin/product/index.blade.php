@@ -19,13 +19,13 @@
         <td>{{ $product->id }}</td>
         <td><span class="p_limit">{{ $product->name }}</span></td>
         <td>{{ $product->category->category }}</td>
-        <td>{{ $product->price }}円</td>
+        <td>{{ $product->price }}</td>
         <td>
             <a href="{{ route('admin.product.show', $product->id) }}">詳細</a>
         </td>
         <td>
             <a href="#" onclick="event.preventDefault(); if(confirm('削除してもよろしいですか？')) { document.getElementById('delete-form-{{ $product->id }}').submit(); }">削除</a>
-            <form id="delete-form-{{ $product->id }}" action="{{ route('admin.product.destroy', $product->id) }}" method="POST" style="display: none;">
+            <form id="delete-form-{{ $product->id }}" action="{{ route('admin.product.destroy', $product->id) }}" method="POST" class="d_hidden_form">
                 @csrf
                 @method('DELETE')
             </form>
