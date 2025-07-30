@@ -40,7 +40,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+    'admin' => [
+        'driver' => 'session',
+        'provider' => 'admins',
     ],
+],
 
     /*
     |--------------------------------------------------------------------------
@@ -105,7 +110,4 @@ return [
     | confirmation screen. By default, the timeout lasts for three hours.
     |
     */
-
-    'password_timeout' => 10800,
-
 ];

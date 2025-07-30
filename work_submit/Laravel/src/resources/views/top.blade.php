@@ -1,11 +1,9 @@
 <html>
-
 <head>
   <title>No Name</title>
   <link rel="stylesheet" href="{{ asset('css/top.css') }}">
-  <mate>
+  <meta>
 </head>
-
 <body>
   <header class="header">
     <div class="top_area">
@@ -20,8 +18,14 @@
         <ul class="top_3">
           @auth
           <li class="top_li">
-            <a href="">お知らせ</a>
+            <a href="{{ route('admin.notification.index') }}">お知らせ</a>
           </li>
+          <!-- 管理者の時 -->
+          @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
+          <li class="top_li">
+            <a href="{{ route('admin.index') }}">管理画面</a>
+          </li>
+          @endif
           <li class="top_li">
             <form method="POST" id="logout" action="{{ route('logout') }}">
             @csrf
@@ -33,7 +37,7 @@
 
           @guest
           <li class="top_li li_1">
-            <a class="li_3" href="">お知らせ</a>
+            <a class="li_3" href="{{ route('admin.notification.index') }}">お知らせ</a>
           </li>
           <li class="top_li">
             <a class="li_3" href="{{ route('login') }}">ログイン</a>
@@ -45,7 +49,17 @@
         </ul>
       </div>
     </div>
+    <div class="top_body">
+      <div class="three_content">
+        <div class="frame_btn">
+          <a class="select_btn" href="">
+            <div class="frame_content">
+              <div class="content">
+                <img src>
+              </div>
+              <div class="content_buttom">
+                
+
   </header>
 </body>
-
 </html>
