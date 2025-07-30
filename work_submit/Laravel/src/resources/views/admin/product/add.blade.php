@@ -23,7 +23,7 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required value="{{ old('name') }}" malength="255">
+        <input class="text_input_w100" type="text" name="name" required value="{{ old('name') }}" maxlength="255">
         @error('name')
         <div class="error">{{ $message }}</div>
         @enderror
