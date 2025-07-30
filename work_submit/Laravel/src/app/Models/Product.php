@@ -21,20 +21,14 @@ class Product extends Model
     ];
 
     protected $appends = [
-        'category',
         'taxed_price'
     ];
 
     public function category(){
-        return $this->belongsTo('App\Models\Category');
-    }
-
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+        return $this->belongsTo(Category::class);
     }
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
-    
 }
