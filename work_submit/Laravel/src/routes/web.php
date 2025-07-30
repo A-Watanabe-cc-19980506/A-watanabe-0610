@@ -48,5 +48,3 @@ Route::get('/logout', [LoginController::class, 'logout_show'])->name('logout.sho
 
 // top画面
 Route::get('/', [TopController::class, 'top'])->name('top');
-
-Route::get('/', [AdminController::class, 'admin_top'])->name('top');

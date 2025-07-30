@@ -18,7 +18,7 @@
         <ul class="top_3">
           @auth
           <li class="top_li">
-            <a href="{{ route('admin.notification') }}">お知らせ</a>
+            <a href="{{ route('admin.notification.index') }}">お知らせ</a>
           </li>
           <!-- 管理者の時 -->
           @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
@@ -52,14 +52,12 @@
     <div class="top_body">
       <div class="three_content">
         <div class="frame_btn">
-          <a class="select_btn" href="">
-            <div class="frame_content">
-              <div class="content">
-                <img src>
-              </div>
-              <div class="content_buttom">
-                
-
+          <a class="select_btn" href=""></a>
+          <div class="frame_content">
+            <div class="content">
+              <img src>
+            </div>
+            <div class="content_buttom">
   </header>
 </body>
 </html>
