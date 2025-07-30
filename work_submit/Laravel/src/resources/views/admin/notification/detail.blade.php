@@ -15,7 +15,7 @@
         @enderror
         <br>
         <label class="input_label">お知らせ内容</label>
-        <textarea type="text" class="input_text notification_detail_content" name="text" required> {{ $notification->text }}</textarea>
+        <textarea type="text" class="input_text notification_detail_content" name="text" required>{{ $notification->text }}</textarea>
         @error('text')
         <div class="error">{{ $message }}</div>
         @enderror

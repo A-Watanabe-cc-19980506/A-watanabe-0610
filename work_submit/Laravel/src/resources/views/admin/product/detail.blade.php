@@ -12,7 +12,7 @@
         <input type="text" class="input_text" name="name" required maxlength="255" value="{{ $product->name }}">
         <br>
         <label class="input_label">値段</label>
-        <input type="number" class="input_text" name="price" required min="0" max="999999999" value="{{ $product->price }}">
+        <input type="number" class="input_text" name="price" required min="0" max="999999999" value="{{ $product->price}}">
         <br>
         <label class="input_label">カテゴリ</label>
         <br>

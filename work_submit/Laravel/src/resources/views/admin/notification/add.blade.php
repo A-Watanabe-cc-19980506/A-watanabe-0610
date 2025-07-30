@@ -17,7 +17,7 @@
         <br>
         <label class="input_label">お知らせ内容</label>
         <br>
-        <textarea class="text_input_w100 notification_content" type="text" name="text" required maxlength="255" value="{{ old('text') }}"></textarea>
+        <textarea class="text_input_w100 notification_content" type="text" name="text" required maxlength="255">{{ old('text') }}</textarea>
         @error('text')
         <div class="error">{{ $message }}</div>
         @enderror
@@ -40,7 +40,7 @@
       </form>
       <div class="back_btn">
         <a href="{{ route('admin.index') }}">戻る</a>
-      </div>  
+      </div>
     </div>
   </body>
 </html>
