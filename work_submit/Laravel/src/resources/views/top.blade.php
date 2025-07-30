@@ -49,17 +49,36 @@
         </ul>
       </div>
     </div>
-    <div class="top_body">
-      <div class="three_content">
-        <div class="frame_btn">
-          <a class="select_btn" href="">
-            <div class="frame_content">
-              <div class="content">
-                <img src>
-              </div>
-              <div class="content_buttom">
-                
-
+    <div class="category_3">
+      <input id="list" type="radio" name="category_item">
+      <label class="category_label">一覧</label>
+      <input id="favorite" type="radio" name="category_item">
+      <label class="category_label">お気に入り</label>
+      <input id="category" type="radio" name="category_item">
+      <labe class="category_label">カテゴリ別</labe>
+    </div>
   </header>
+
+    <div class="body_content">
+        <div class="three_content">
+          @foreach($products as $product)
+          <div class="frame_btn">
+            <a class="select_btn" href="">
+              <div class="frame_content">
+                <div class="content">
+                  <img src="{{ asset('storage/' . $product->image_path) }}">
+                </div>
+                <div class="content_buttom">
+                  <span class>{{ $product->name }}</span>
+                  <span class>{{ number_format($product->price) }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+          @endforeach
+        
+
+
+ 
 </body>
 </html>

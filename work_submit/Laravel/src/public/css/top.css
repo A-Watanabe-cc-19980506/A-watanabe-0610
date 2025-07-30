@@ -49,8 +49,35 @@
 }
 
 .li_3{
-  writing-mode: vertical-rl;
   text-decoration: none;
   color: black;
   font-size: 0.8rem;
+}
+
+.category_3{
+  height: 50%;
+  width: 35%;
+  display: flex;
+}
+
+.category_label{
+  color: gray;
+  font-weight: bold;
+  width: calc(100% / 3);
+  height: 100%;
+  line-height: 300%;
+  text-align: center;
+  display: block;
+}
+
+#list{
+  display: none;
+}
+
+#favorite{
+  display: none;
+}
+
+#category{
+  display: none;
 }
