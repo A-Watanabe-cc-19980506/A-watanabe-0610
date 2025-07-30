@@ -17,7 +17,7 @@
     @foreach($notifications as $notification)
     <tr>
         <td>{{ $notification->id }}</td>
-        <td>{{ $notification->title }}</td>
+        <td><span class="n_limit">{{ $notification->title }}</span></td>
         <td>{{ $notification->start_at }}</td>
         <td>{{ $notification->end_at }}</td>
         <td>

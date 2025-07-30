@@ -66,6 +66,26 @@ p {
     padding-right: 40px;
 }
 
+.notification_table th {
+    text-align: left;
+    padding-right: 40px;
+}
 .error_msg {
  color : red;
+}
+
+.n_limit {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+  display: inline-block;
+}
+
+.p_limit {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+  display: inline-block;
 }
