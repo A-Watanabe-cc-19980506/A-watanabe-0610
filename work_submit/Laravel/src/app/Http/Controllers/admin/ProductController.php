@@ -13,7 +13,8 @@ class ProductController extends Controller
 {
 // 登録画面の表示
   public function create(){
-    return view('admin.product.add');
+    $categories = Category::all();
+    return view('admin.product.add',compact('categories'));
   }
 // 登録処理
   public function store(ProductRequest $request){

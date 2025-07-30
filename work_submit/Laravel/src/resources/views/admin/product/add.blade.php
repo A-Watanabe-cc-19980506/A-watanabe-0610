@@ -11,9 +11,11 @@
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" required>
-          <option value="1" {{ old('category_id') == 1 ? 'selected' : '' }}>ファッション</option>
-          <option value="2" {{ old('category_id') == 2 ? 'selected' : '' }}>ホビー</option>
-          <option value="3" {{ old('category_id') == 3 ? 'selected' : '' }}>書籍</option>
+        @foreach($categories as $category)
+        <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+        {{ $category->category }}
+        </option>
+        @endforeach
         </select>
         @error('category_id')
         <div class="error">{{ $message }}</div>
@@ -21,7 +23,7 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required value="{{ old('name') }}" max="255">
+        <input class="text_input_w100" type="text" name="name" required value="{{ old('name') }}" malength="255">
         @error('name')
         <div class="error">{{ $message }}</div>
         @enderror
