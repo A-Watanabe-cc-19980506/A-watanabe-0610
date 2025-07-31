@@ -59,24 +59,25 @@
     </div>
   </header>
 
-    <div class="body_content">
+    <div id="body_content">
+      <div id="inbody_content">
         <div class="three_content">
-          @foreach($products as $product)
+        @foreach($products as $product)
           <div class="frame_btn">
             <a class="select_btn" href="">
               <div class="frame_content">
                 <div class="content">
-                  <img src="{{ asset('storage/' . $product->image_path) }}">
+                  <img src="{{ asset($product->image_path) }}" class="photo">
                 </div>
                 <div class="content_buttom">
                   <span class>{{ $product->name }}</span>
-                  <span class>{{ number_format($product->price) }}</span>
+                  <span class>¥{{ number_format($product->price) }}</span>
                 </div>
               </div>
             </a>
           </div>
           @endforeach
-        
+</div>
 
 
  

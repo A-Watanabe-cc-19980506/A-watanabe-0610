@@ -81,3 +81,49 @@
 #category{
   display: none;
 }
+
+#body_content{
+  padding-top: 50px;
+}
+
+#inbody_content{
+  display: block;
+  width: 100%;
+}
+
+.three_content{
+  width: 90%;
+  display: flex;
+  flex-wrap: wrap;
+  margin: auto;
+  justify-content: flex-start;
+}
+
+.frame_btn{
+  width: calc((100% - 20px) / 3);
+  height: 300px;
+}
+
+.select_btn{
+  text-decoration: none;
+  color: black;
+}
+
+.frame_content{
+  width: 80%;
+  margin: 0 auto;
+}
+
+.content{
+  height: 80%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: #f5f5f5;
+}
+
+.photo{
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
