@@ -5,10 +5,10 @@
         $user = 'user';
         $password = 'password';
         try {
-            $PDO = new PDO($dsn, $user, $password); //PDOでMySQLのデータベースに接続
-            return $PDO;
+            $pdo = new PDO($dsn, $user, $password); //PDOでMySQLのデータベースに接続
+            return $pdo;
         } catch (PDOException $e) {
-            echo 'データベースに接続できませんでした。' . $e->getMessage();
+            echo 'エラー:' . $e->getMessage();
             exit();
         }
     }

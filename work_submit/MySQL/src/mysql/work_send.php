@@ -1,5 +1,6 @@
 <?php
     session_start();
+    
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $name = $_SESSION["name"];
         $age = $_SESSION["age"];
@@ -14,7 +15,7 @@
     
     //DB接続専用ファイルを読み込む
     require_once 'db.php';
-    $PDO = getDbConnection();
+    $pdo = getDbConnection();
     
     //トークンの取得と削除
     $token = isset($_POST["token"]) ? $_POST["token"] : "";
@@ -23,11 +24,10 @@
     //二重登録防止
     if($token != "" && $token == $session_token){
         //テーブルにデータ登録
-        $sql = "INSERT INTO contact_info (name,age,gender,question,display_flg,request) 
-        VALUES ('$name', '$age', '$gender', '$question','$display_flg','$request')";
-        $PDO->query($sql);
-    }  
-    unset($_SESSION["token"]);
+        $result = $pdo->prepare("INSERT INTO contact_info ( name, age, gender, question, request, display_flg) VALUES (?, ?, ?, ?, ?, ?)");
+        $result->execute([$name, $age, $gender, $question, $request, $display_flg]);
+        unset($_SESSION["token"]);
+    }
 ?>
 <html>
     <head>

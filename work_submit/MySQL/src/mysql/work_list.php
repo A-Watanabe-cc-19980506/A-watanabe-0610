@@ -20,6 +20,10 @@
         6 => '60~69歳',
         7 => '70歳以上'
     ];
+    $gender_list = [
+        1 => "男性",
+        2 => "女性"
+    ];
 ?>
 <html>
     <head>
@@ -47,7 +51,7 @@
                         <strong class="item_text">性別</strong>
                     </div>
                     <div class="form_content form_text">
-                        <?= $value['gender']; ?>
+                        <?= $gender_list[$value['gender']]; ?>
                     </div>
                 </div>
                 <!-- 質問 -->
