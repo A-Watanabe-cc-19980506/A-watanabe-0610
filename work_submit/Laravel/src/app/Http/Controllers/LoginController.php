@@ -7,7 +7,7 @@ use App\Http\Requests\LoginRequest;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Auth;
 
-class loginController extends Controller
+class LoginController extends Controller
 {
     public function login()
     {
@@ -24,7 +24,7 @@ class loginController extends Controller
             if (Auth::user()->isAdmin()) {
                 return redirect()->route('admin.index');
             } else {
-                return redirect()->route('user');
+                return redirect()->route('top');
             }
         }
 
@@ -38,6 +38,6 @@ class loginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('user');
+        return redirect()->route('top');
     }
 }

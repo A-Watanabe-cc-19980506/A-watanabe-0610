@@ -4,15 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class userController extends Controller
+class UserController extends Controller
 {
     public function user()
     {
-        return view('admin.top');
+        return view('top');
     }
 
-    public function adminTop()
-    {
-        return view('admin');
-    }
 }

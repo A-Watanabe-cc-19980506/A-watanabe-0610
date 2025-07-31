@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 
 
-class registerController extends Controller
+class RegisterController extends Controller
 {
     public function register()
     {
@@ -25,22 +25,28 @@ class registerController extends Controller
 
     public function complete(Request $request)
     {
-        $data = $request->session()->get('form_data');
+        $validated = $request->session()->get('form_data');
+        if (!$validated) {
+            return redirect()->route('register')->with('error', '不正なアクセスです。');
+        }
+
         $request->session()->forget('form_data');
-        $user = new User();
-        $user->last_name_kana = $data['last_name_kana'];
-        $user->first_name_kana = $data['first_name_kana'];
-        $user->last_name_kanji = $data['last_name_kanji'];
-        $user->first_name_kanji = $data['first_name_kanji'];
-        $user->email = $data['email'];
-        $user->password = Hash::make($data['password']); 
-        $user->role = 0;
-        $user->save();
+
+        User::create([
+            'last_name_kana'  => $validated['last_name_kana'],
+            'first_name_kana' => $validated['first_name_kana'],
+            'last_name_kanji' => $validated['last_name_kanji'],
+            'first_name_kanji' => $validated['first_name_kanji'],
+            'email'           => $validated['email'],
+            'password'        => Hash::make($validated['password']),
+            'role'            => User::ROLE_USER,
+        ]);
+
         return view('admin.complete');
     }
 
     public function back(Request $request)
     {
-        return redirect()->route('register')->withInput();
+        return redirect()->route('register')->withInput(session('form_data'));
     }
 }

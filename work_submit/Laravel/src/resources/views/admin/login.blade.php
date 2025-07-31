@@ -14,7 +14,7 @@
                 {{ $errors->first('login_error') }}
             </div>
         @endif
-        <form method="POST" action="{{route('login.post')}}">
+        <form method="POST" action="{{route('login.form')}}">
             @csrf
             <label class="input_label" for="email">メールアドレス</label>
             <br>

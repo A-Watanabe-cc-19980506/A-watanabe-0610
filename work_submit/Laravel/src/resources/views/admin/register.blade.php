@@ -9,7 +9,7 @@
 <body>
     <div id="container">
         <p class="title">会員登録</p>
-        <form method="post" action="{{ route('confirm') }}">
+        <form method="post" action="{{ route('register.confirm') }}">
             @csrf
 
             <div class="input_row">

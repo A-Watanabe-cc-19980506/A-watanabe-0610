@@ -29,7 +29,7 @@ class RegisterRequest extends FormRequest
             'first_name_kana' => ['required', 'max:30', 'regex:/^[ァ-ヶー　]+$/u'], // メイ（全角カタカナ）
             'last_name_kanji'      => ['required', 'max:30'], // 姓
             'first_name_kanji'      => ['required', 'max:30'], // 名
-            'email'    => ['required', 'unique:users,email'], // メールアドレス
+            'email'    => ['required', 'email', 'unique:users,email'], // メールアドレス
             'password' => ['required', 'min:7', 'max:50'], // パスワード
         ];
     }
@@ -52,27 +52,13 @@ class RegisterRequest extends FormRequest
             'first_name_kanji.max' => '名は30文字以内で入力してください。',
 
             'email.required' => 'メールアドレスは必須です。',
-            'email.email' => 'ご入力いただいたメールアドレスは正しいメールアドレス形式ではありません。',
+            'email.email' =>  'ご入力いただいた:inputは正しいメールアドレス形式ではありません。',
             'email.unique' => 'このメールアドレスはすでに登録されています。',
 
             'password.required' => 'パスワードは必須です。',
             'password.min' => 'パスワードは7~50文字で入力してください。',
             'password.max' => 'パスワードは7~50文字で入力してください。',
         ];
-    }
-
-     public function withValidator($validator)
-    {
-        $validator->after(function ($validator) {
-            $email = $this->input('email');
-
-            if ($email && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $validator->errors()->add(
-                    'email',
-                    'ご入力いただいた' . $email . 'は正しいメールアドレス形式ではありません。'
-                );
-            }
-        });
     }
 
 }

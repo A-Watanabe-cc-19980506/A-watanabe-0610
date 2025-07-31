@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
       'role' => 1,
     ]);
 
-    DB::table('user')->insert([
+    DB::table('users')->insert([
       'last_name_kana' => 'リヨウシャ',
       'first_name_kana' => 'ジロウ',
       'last_name_kanji' => '利用者',
