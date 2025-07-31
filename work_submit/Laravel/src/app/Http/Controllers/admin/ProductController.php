@@ -70,8 +70,8 @@ class ProductController extends Controller
 
         if(isset($category_id)){
             Product::create([
-                "name" =>  $request -> get('name'),
-                "price" => $request -> get('price'),
+                "name" =>  $request->get('name'),
+                "price" => $request->get('price'),
                 "image_path" => $request->file('image_path') -> hashName(),
                 "category_id" => $category_id['id']
             ]);
