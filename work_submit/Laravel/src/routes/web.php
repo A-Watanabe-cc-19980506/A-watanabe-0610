@@ -7,7 +7,7 @@ use App\Http\Controllers\UserController;
 use GuzzleHttp\Middleware;
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['admin']], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', 'admin']], function(){
   // 管理画面トップ
   Route::get('/', 'admin\AdminController@index')->name('index');
   // 商品登録画面

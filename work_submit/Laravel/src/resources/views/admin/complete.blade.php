@@ -8,10 +8,10 @@
         <div id="container">
             <p class="title">ユーザー登録が完了しました。</p>
             <div class="top_btn a">
-                <a href="{{ route('user') }}">トップへ戻る</a>
+                <a href="{{ route('top') }}">トップへ戻る</a>
             </div>
             <div class="login_btn a">
-                <a href="{{ route('login') }}">ログイン</a>
+                <a href="{{ route('login.form') }}">ログイン</a>
                 @csrf
             </div>
         </div>

@@ -17,10 +17,16 @@
             <div class="center-section"></div>
             <div class="end-section">
                 <ul class="header_ul">
+
                     @auth
                     <li class="header_li">
                         <a class="li_a" href="">お知らせ</a>
                     </li>
+                    @if(Auth::user()->isAdmin())
+                    <li class="header_li">
+                        <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+                    </li>
+                    @endif
                     <li class="header_li">
                         <a class="li_a" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
                         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
