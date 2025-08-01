@@ -159,7 +159,7 @@
                 </div>
                 <p class="complete_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="submit_button">
-                    <input type="hidden" name="token" value="<?php echo $token;?>">
+                    <input type="hidden" value="<?php echo $token;?>">
                     <input class="submit" type="submit" value="送信">
                     <input class="submit" type="button" onclick="history.back(-1)" value="戻る">
                 </div>

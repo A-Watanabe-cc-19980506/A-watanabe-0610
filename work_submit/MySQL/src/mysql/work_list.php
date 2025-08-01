@@ -56,10 +56,10 @@
                 </div>
                 <!-- 質問 -->
                 <div class="form_row question_row">
-                    <div class="form_item" style="width:2.4%;">
+                    <div class="form_item form_item_question">
                         <strong class="item_text">質問</strong>
                     </div>
-                    <div class="form_content" style="width:100%;">
+                    <div class="form_content form_content_question">
                         <p class="long_text">
                             <?= $value['question']; ?>
                         </p>
@@ -68,7 +68,7 @@
             </div>
         <?php endforeach; ?>
         <div style = "width: 150px; margin:50px auto;">
-            <a href="http://localhost:8080/mysql/work_index.php">メインページに戻る</a>
+            <a href="work_index.php">メインページに戻る</a>
         </div>
     </body>
 </html>
