@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // サニタイズ関数
-function h($str)
+function escapeHtml($str)
 {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
@@ -294,7 +294,7 @@ function h($str)
                     <div class="form-row">
                         <div class="form-item"><strong>お名前</strong></div>
                         <div class="edit-box">
-                            <input class="form-input" type="text" name="name" maxlength="30" value="<?= h($old['name'] ?? '') ?>" required>
+                            <input class="form-input" type="text" name="name" maxlength="30" value="<?= escapeHtml($old['name'] ?? '') ?>" required>
                             <?php if (!empty($error['name'])): ?>
                                 <p class="form-text" style="color:red;"><?= $error['name'] ?></p>
                             <?php endif; ?>
@@ -353,7 +353,7 @@ function h($str)
                     <div class="form-row">
                         <div class="form-item"><strong>お問い合わせ内容</strong></div>
                         <div class="edit-box">
-                            <textarea class="form-textarea" name="content" maxlength="1000" required><?= h($old['content'] ?? '') ?></textarea>
+                            <textarea class="form-textarea" name="content" maxlength="1000" required><?= escapeHtml($old['content'] ?? '') ?></textarea>
                             <?php if (!empty($error['content'])): ?>
                                 <p class="form-text" style="color:red;"><?= $error['content'] ?></p>
                             <?php endif; ?>
@@ -364,7 +364,7 @@ function h($str)
                     <div class="form-row">
                         <div class="form-item"><strong>ご要望</strong></div>
                         <div class="edit-box">
-                            <textarea class="form-textarea" name="request" maxlength="1000"><?= h($old['request'] ?? '') ?></textarea>
+                            <textarea class="form-textarea" name="request" maxlength="1000"><?= escapeHtml($old['request'] ?? '') ?></textarea>
                             <?php if (!empty($error['request'])): ?>
                                 <p class="form-text" style="color:red;"><?= $error['request'] ?></p>
                             <?php endif; ?>

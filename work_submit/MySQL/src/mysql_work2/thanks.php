@@ -20,7 +20,19 @@ if (
 unset($_SESSION['csrf_token']);
 
 require_once('db_connect.php');
+$sql = 'INSERT INTO contact_info (name, age, gender, question, request, display_flg)
+            VALUES (:name, :age, :gender, :question, :request, :display_flg)';
+
+$stmt = $pdo->prepare($sql);
+$stmt->bindValue(':name', $_POST['name'], PDO::PARAM_STR);
+$stmt->bindValue(':age', $_POST['age'], PDO::PARAM_INT);
+$stmt->bindValue(':gender',$_POST['gender'], PDO::PARAM_STR);
+$stmt->bindValue(':question', $_POST['content'], PDO::PARAM_STR);
+$stmt->bindValue(':request',$_POST['request'], PDO::PARAM_STR);
+$stmt->bindValue(':display_flg',$_POST['display_flg'], PDO::PARAM_INT);
+$stmt->execute();
 ?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -31,7 +43,7 @@ require_once('db_connect.php');
 </head>
 
 <body>
-  <h2 class="sub-title" style="margin-top: 50px;">
+  <h2 class="sub-title thanks-content">
     お問い合わせいただき、誠にありがとうございました。
   </h2>
   <p class="back-top">

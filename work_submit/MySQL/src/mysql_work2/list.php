@@ -28,10 +28,10 @@ try {
 
     <?php foreach ($inquiries as $inquiry): ?>
         <p>No.<?= escapeHtml($inquiry['id']) ?></p>
-        <div style="display: flex; width: 100%;">
+        <div class="inquiry-list-row">
 
             <!-- 年齢 -->
-            <div class="form-row" style="border-bottom: solid silver 1px; width: 10%;">
+            <div class="form-row age-block">
                 <div class="form-item">
                     <strong class="form-item-text">年齢</strong>
                 </div>
@@ -54,7 +54,7 @@ try {
             </div>
 
             <!-- 性別 -->
-            <div class="form-row" style="border-bottom: solid silver 1px; width: 10%;">
+            <div class="form-row gender-block">
                 <div class="form-item">
                     <strong class="form-item-text">性別</strong>
                 </div>
@@ -70,11 +70,11 @@ try {
             </div>
 
             <!-- 質問 -->
-            <div class="form-row" style="border-bottom: solid silver 1px; width: 80%;">
-                <div class="form-item" style="width:2.4%;">
+            <div class="form-row question-block">
+                <div class="form-item question-label">
                     <strong class="form-item-text">質問</strong>
                 </div>
-                <div class="form-content" style="width:100%;">
+                <div class="form-content question-content">
                     <p class="long-text"><?= nl2br(escapeHtml($inquiry['question'])) ?></p>
                 </div>
             </div>

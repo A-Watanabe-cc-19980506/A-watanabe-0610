@@ -402,14 +402,19 @@ footer {
     font-family: Serif;
     font-size: 25px;
 }
-
+/*お問い合わせ完了画面*/
+.thanks-content{
+    margin-top: 50px;
+}
 /*お問い合わせ一覧画面*/
-.back-pages{
-    width: 150px;
-    margin: 50px auto;
+.inquiry-list-row {
+    display: flex;
+    width: 100%;
 }
 
-/*お問い合わせ一覧画面*/
+.if-display{
+    text-align: center;
+}
 .form-content {
     padding: 10px;
     width: 70%;
@@ -417,13 +422,33 @@ footer {
     border-left: 1px solid silver;
     border-right: 1px solid silver;
 }
+.age-block,
+.gender-block {
+    border-bottom: solid silver 1px;
+    width: 10%;
+}
+.question-block {
+    border-bottom: solid silver 1px;
+    width: 80%;
+}
+.question-label {
+    width: 2.4%;
+}
+.question-content {
+    width: 100%;
+}
 
 .small-form-content {
-        border-right: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+    border-right: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-pages {
+    width: 150px;
+    margin: 50px auto;
+}
 
 /*ハンバーガーメニュー*/
 #ham-menu {
