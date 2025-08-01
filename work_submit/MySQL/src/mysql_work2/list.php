@@ -1,22 +1,16 @@
 <?php
-function h($str)
+function escapeHtml($str)
 {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
-$dsn = 'mysql:host=db;dbname=my_form_db;charset=utf8mb4';
-$user = 'user';
-$password = 'password';
-
+require_once('db_connect.php');
 try {
-    $pdo = new PDO($dsn, $user, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-    $sql = "SELECT id, age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
-    $stmt = $pdo->query($sql);
+    $stmt = $pdo->prepare('SELECT * FROM contact_info WHERE display_flg = 1 ORDER BY id DESC');
+    $stmt->execute();
     $inquiries = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    echo 'エラー: ' . h($e->getMessage());
+} catch (PDOException $exception) {
+    echo 'データの取得に失敗しました: ' . $exception->getMessage();
     exit;
 }
 ?>
@@ -33,7 +27,7 @@ try {
 <body>
 
     <?php foreach ($inquiries as $inquiry): ?>
-        <p>No.<?= h($inquiry['id']) ?></p>
+        <p>No.<?= escapeHtml($inquiry['id']) ?></p>
         <div style="display: flex; width: 100%;">
 
             <!-- 年齢 -->
@@ -53,7 +47,7 @@ try {
                             "6" => "60〜69歳",
                             "7" => "70歳以上",
                         ];
-                        echo h($ages[$inquiry['age']] );
+                        echo escapeHtml($ages[$inquiry['age']] );
                         ?>
                     </p>
                 </div>
@@ -81,7 +75,7 @@ try {
                     <strong class="form-item-text">質問</strong>
                 </div>
                 <div class="form-content" style="width:100%;">
-                    <p class="long-text"><?= nl2br(h($inquiry['question'])) ?></p>
+                    <p class="long-text"><?= nl2br(escapeHtml($inquiry['question'])) ?></p>
                 </div>
             </div>
 
@@ -89,7 +83,7 @@ try {
     <?php endforeach; ?>
 
     <!-- メインページに戻る -->
-    <div style="width: 150px; margin: 50px auto;">
+    <div class= back-pages>
         <a href="work.php">メインページに戻る</a>
     </div>
 

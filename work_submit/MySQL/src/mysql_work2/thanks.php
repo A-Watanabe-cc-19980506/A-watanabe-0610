@@ -19,29 +19,7 @@ if (
 // トークンは一度使ったら削除するで
 unset($_SESSION['csrf_token']);
 
-$dsn = 'mysql:host=db;dbname=my_form_db;charset=utf8mb4';
-$user = 'user';
-$password = 'password';
-
-try {
-  $pdo = new PDO($dsn, $user, $password);
-  $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-  // 保存
-  $sql = "INSERT INTO contact_info (name, age, gender, question, request, display_flg)
-            VALUES (:name, :age, :gender, :question, :request, :display_flg)";
-  $stmt = $pdo->prepare($sql);
-  $stmt->bindValue(':name', $_POST['name'], PDO::PARAM_STR);
-  $stmt->bindValue(':age', $_POST['age'], PDO::PARAM_INT);
-  $stmt->bindValue(':gender', $_POST['gender'], PDO::PARAM_INT);
-  $stmt->bindValue(':question', $_POST['content'], PDO::PARAM_STR);
-  $stmt->bindValue(':request', $_POST['request'], PDO::PARAM_STR);
-  $stmt->bindValue(':display_flg', $_POST['display_flg'], PDO::PARAM_INT);
-  $stmt->execute();
-} catch (PDOException $e) {
-  echo 'エラー: ' . $e->getMessage();
-  exit;
-}
+require_once('db_connect.php');
 ?>
 <!DOCTYPE html>
 <html lang="ja">

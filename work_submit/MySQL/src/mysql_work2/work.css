@@ -404,6 +404,12 @@ footer {
 }
 
 /*お問い合わせ一覧画面*/
+.back-pages{
+    width: 150px;
+    margin: 50px auto;
+}
+
+/*お問い合わせ一覧画面*/
 .form-content {
     padding: 10px;
     width: 70%;
