@@ -79,7 +79,5 @@
           @endforeach
 </div>
 
-
- 
 </body>
 </html>
