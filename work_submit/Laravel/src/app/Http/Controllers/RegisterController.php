@@ -45,8 +45,4 @@ class RegisterController extends Controller
         return view('admin.complete');
     }
 
-    public function back(Request $request)
-    {
-        return redirect()->route('register')->withInput(session('form_data'));
-    }
 }

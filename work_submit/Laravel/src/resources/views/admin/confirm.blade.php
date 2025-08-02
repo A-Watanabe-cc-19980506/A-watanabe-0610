@@ -52,10 +52,8 @@
             <input class="submit_btn" type="submit" value="登録">
         </form>
 
-        <form method="POST" action="{{ route('register.back') }}">
-            @csrf
-            <button class="back_btn" type="submit">戻る</button>
-        </form>
+        <button class="back_btn" type="submit" onclick="history.back()">戻る</button>
+    
     </div>
 </body>
 

@@ -31,9 +31,6 @@ Route::get('/', [UserController::class, 'user'])->name('top');
 
 
 
-// 確認画面から登録画面へ戻る
-Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
-
 
 
 /*
