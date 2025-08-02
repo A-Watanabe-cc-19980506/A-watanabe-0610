@@ -110,7 +110,7 @@ if (!empty($error)) {
                 </div>
                 <p class="confirm-message">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button-div">
-                    <input class="form-button" type="submit"  onclick="location.href=thanks.php" value="送信">
+                    <input class="form-button" type="submit" value="送信">
                     <button class="form-button" type="button" onclick="history.back();">戻る</button>
                 </div>
             </form>
