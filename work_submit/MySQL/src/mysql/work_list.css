@@ -56,3 +56,7 @@ html {
 .long_text{
     word-break: break-all;
 }
+.end {
+    width: 150px;
+    margin:50px auto;
+}

@@ -67,7 +67,7 @@
                 </div>
             </div>
         <?php endforeach; ?>
-        <div style = "width: 150px; margin:50px auto;">
+        <div class="end">
             <a href="work_index.php">メインページに戻る</a>
         </div>
     </body>
