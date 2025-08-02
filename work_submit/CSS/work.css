@@ -168,11 +168,16 @@ h3 {
     background: linear-gradient(0deg, transparent 0 10%, var(--accent-color) 0 90%, transparent 90%),
         repeating-linear-gradient(-45deg, #444444 0 6px, var(--accent-color) 6px 12px);
     /*上下線 カラー*/
-    color;
-    #555555;
+    color:
+        #555555;
     /*テキストカラー*/
     font-weight: bold;
     /*太字*/
     font-size: 22px;
     /*フォントサイズ*/
+}
+
+.background {
+    background-color: lightgray;
+    height: 200px;
 }
