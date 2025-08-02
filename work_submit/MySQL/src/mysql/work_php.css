@@ -485,7 +485,6 @@ footer {
     transition: .3s ease-in-out;
     overflow: auto;
     transform: translateX(-105%);
-    /* -webkit-transform: translateX(-105%); */
 }
 
 #drawer_input:checked ~ .drawer_close {
