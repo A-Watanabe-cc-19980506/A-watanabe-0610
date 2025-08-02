@@ -31,6 +31,7 @@
             @enderror
             <br>
             <input class="submit_btn" type="submit" value="ログイン">
+            @csrf
         </form>
         <a class="regist_link" href="{{route('register')}}">会員登録がまだの方はコチラ</a>
         @csrf

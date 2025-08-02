@@ -22,7 +22,7 @@ class AdminMiddleware
        }
 
        if(Auth::user()->role !== \App\Models\User::ROLE_ADMIN) {
-          return redirect()->route('user');
+          return redirect()->route('top');
        }
         return $next($request);
     }
