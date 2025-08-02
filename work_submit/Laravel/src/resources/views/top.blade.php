@@ -60,7 +60,7 @@
   </header>
 
     <div id="body_content">
-      <div id="inbody_content">
+      <div id="list_page" class="inbody_content">
         <div class="three_content">
         @foreach($products as $product)
           <div class="frame_btn">
@@ -76,8 +76,56 @@
               </div>
             </a>
           </div>
-          @endforeach
+        @endforeach
+        </div>
+      </div>
+    </div>
+
+<div class="body_content">
+      <div id="favorite_page" class="inbody_content">
+       <span>あああ</span>
+      
 </div>
+
+    <div class="body_content">
+      <div id="category_page" class="inbody_content">
+        <div class="three_content">
+       
+          <div class="frame_btn">
+            <a class="select_btn" href="">
+              <div class="frame_content">
+                <div class="content">
+                  <img src="" class="photo">
+                </div>
+                <div class="content_buttom">
+                 
+                </div>
+              </div>
+            </a>
+          </div>
+        
+        </div>
+      </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('input[name="category_item"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const selected = radio.value;
+
+      // 全部非表示にする
+      document.querySelectorAll('.inbody_content').forEach(el => el.style.display = 'none');
+
+      // 選ばれた項目だけ表示する
+      const targetId = `${selected}_page`;
+      const target = document.getElementById(targetId);
+      if (target) target.style.display = 'block';
+    });
+  });
+   });
+</script>
+
 
 </body>
 </html>

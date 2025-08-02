@@ -127,3 +127,16 @@
   width: 100%;
   object-fit: contain;
 }
+
+
+#list_page{
+  display: block;
+}
+
+#favorite_page{
+  display: none;
+}
+
+#category_page{
+  display: none;
+}
