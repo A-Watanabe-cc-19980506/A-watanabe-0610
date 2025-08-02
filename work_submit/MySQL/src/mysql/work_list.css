@@ -1,0 +1,62 @@
+html {
+    scroll-padding-top: 72px;
+}
+.list_box {
+    display: flex;
+    width: 100%;
+}
+.form_row {
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+.form_row:last-child{
+  border-bottom: 1px solid silver;
+}
+.style_row {
+    border-bottom: solid silver 1px;
+    width: 10%;
+}
+.form_item {
+    padding: 10px;
+    width:30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+.form_item_question {
+    width: 2.4%;
+}
+.question_row {
+    border-bottom: solid silver 1px;
+    width: 80%;
+}
+.item_text {
+    font-family: Serif;
+    text-align: center;
+}
+.form_content {
+    display: flex;
+    border-top: solid silver 1px;
+    border-left: solid silver 1px;
+    border-right: solid silver 1px;
+    padding: 10px;
+    width: 70%;
+    align-items: center;
+}
+.form_text {
+    border-right: none;
+    display:flex;
+    align-items: center;
+    justify-content:center;
+}
+.form_content_question {
+    width: 100%;
+}
+.long_text{
+    word-break: break-all;
+}
+.end {
+    width: 150px;
+    margin:50px auto;
+}

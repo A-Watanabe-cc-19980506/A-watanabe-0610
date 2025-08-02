@@ -1,0 +1,563 @@
+html {
+    scroll-padding-top: 72px;
+    display: block;
+}
+
+body {
+    display: block;
+    margin: 8px;
+}
+
+.globalnav {
+    font-family: serif;
+    position: fixed;
+    display: flex;
+    background-color: aliceblue;
+    justify-content: space-between;
+    height: 10%;
+    width: 100%;
+    top: 0;
+    z-index: 10000;
+}
+
+.div {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-name {
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+    font-family: serif;
+}
+
+.menu-div {
+    margin: 10px 20px 0 0;
+}
+
+.area-nav {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.area-li {
+    padding: 0 15px;
+}
+
+.area {
+    text-decoration: none;
+    color: black;
+    font-size: 1.1vw;
+    font-family: serif;
+}
+
+.top {
+    filter: opacity(80%);
+    width: 100%;
+    height: 38vw;
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.toptitle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.photo_title {
+    margin: 38.1px 0px;
+    font-size: 6vw;
+    font-family: serif;
+    font-weight: bold;
+    color: white;
+    top: 50%;
+    left: 50%;
+    transition-duration: 3s;
+    opacity: 0;
+}
+
+.photo_title.fadein {
+    opacity: 1;
+}
+
+.area_title {
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+}
+
+.area1_content {
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+    font-family: serif;
+}
+
+.square:nth-child(2) {
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.square {
+    border: 3px solid silver;
+    width: 33%;
+    border-radius: 8%;
+    margin-top: 50px;
+}
+
+.title {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    line-height: 100px;
+}
+
+#kenkou {
+    background-color: coral;
+    transition-duration: 1s;
+    opacity: 0;
+}
+
+#kenkou.fadein {
+    opacity: 1;
+}
+
+#biyou {
+    background-color: #e0c0c0;
+    transition-duration: 2s;
+    opacity: 0;
+}
+
+#biyou.fadein{
+    opacity: 1;
+}
+
+#zouhin {
+    background-color: #d5ead8;
+    transition-duration: 3s;
+    opacity: 0;
+}
+
+#zouhin.fadein {
+    opacity: 1;
+}
+
+.circle {
+    text-align: center;
+    font-family: serif;
+}
+
+.content {
+    margin: auto;
+    width: 85%;
+}
+
+.content_title {
+    text-align: center;
+}
+
+.text {
+    font-family: serif;
+    overflow-wrap: normal;
+}
+
+.text_contents {
+    opacity: 0;
+    transform: translateY(0);
+    transition: 2s;
+}
+
+.text_contents.text_aft{
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.area2_content {
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+
+.content-fruits {
+    display: none;
+}
+
+.content-fruits.show {
+    width: 100%;
+    position: absolute;
+    display: flex;
+}
+
+.photo {
+    width: 50%;
+}
+
+.image {
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+}
+
+.area_content {
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.content1 {
+    background-color: orange;
+}
+
+.content2 {
+    background-color: #ba55d3;
+}
+
+.content3 {
+    background-color: #dc143c;
+}
+
+.fruits {
+    color: white;
+    font-family: serif;
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+
+.subtitle {
+    color: white;
+    font-family: serif;
+    font-size: 1.6vw;
+    margin: 0;
+}
+
+.area2_ul {
+    list-style: none;
+    padding: 0;
+}
+
+.content_li {
+    color: white;
+    font-family: serif;
+    overflow-wrap: normal;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+}
+
+.select {
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.select_button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    border: none;
+    overflow: hidden;
+    transition: 0s;
+}
+
+.button {
+    width: 90px;
+}
+
+.select_button:hover {
+    transform: scale(2,2);
+}
+
+.orange {
+    background-color: orange;
+}
+
+.grape {
+    background-color: #ba55d3;
+}
+
+.strawberry {
+    background-color: #dc143c;
+}
+
+.inquiry_link {
+    width: 100%;
+    margin: auto;
+}
+
+.form-main {
+    margin: auto;
+    width: 90%;
+}
+
+.form-line {
+    display: flex;
+    height: auto;
+    min-height: 80px;
+}
+
+.form-item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #d5ead8;
+}
+
+.form-line:last-child {
+    border-bottom: 1px solid silver;
+}
+
+.inqury {
+    font-family: serif;
+}
+
+.form-content {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.input_form {
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+
+.break {
+    word-break: break-all;
+}
+
+.age_select {
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+
+.name {
+    font-size: 8px;
+}
+
+.textarea {
+    width: 100%;
+    height: 80%;
+    resize: none;
+    border: 1px solid silver;
+}
+
+.submit {
+    margin: auto;
+    border: 1px solid silver;
+}
+
+.submit_text {
+    margin-top: 50px;
+    text-align: center;
+    font-family: serif;
+}
+
+.submit_button {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+footer {
+    border-top: 1px solid silver;
+    height: 50px;
+}
+
+.footer_p {
+    font-family: serif;
+    text-align: center;
+    line-height: 25px;
+}
+
+.display_flg_style{
+    text-align: center; 
+    font-family: serif;
+}
+
+.red_color {
+    color: red;
+}
+
+.complete_text {
+    margin-top: 50px;
+    text-align: center;
+    font-family: serif;
+    font-size: 25px;
+}
+
+.sub {
+    height:1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: Serif;
+}
+
+.sub_margin {
+    margin-top: 50px;
+}
+
+.hamburger {
+    position: fixed;
+}
+
+.drawer_hidden {
+    display: none;
+}
+
+.drawer_open {
+    display: inline-block;
+    height: 22px;
+    width: 30px;
+    vertical-align: middle;
+}
+
+.drawer_close {
+    display: none;
+    position: fixed;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    transition: .3s ease-in-out;
+}
+
+.drawer_open span,
+.drawer_open span:before,
+.drawer_open span:after {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background: #555;
+    cursor: pointer;
+    position: absolute;
+}
+
+.drawer_open span:before {
+    bottom: 8px;
+}
+
+.drawer_open span:after {
+    top: 8px;
+}
+
+#hamburger_menu {
+    width: 100%;
+    height: 10%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    transition: .3s ease-in-out;
+    overflow: auto;
+    transform: translateX(-105%);
+}
+
+#drawer_input:checked ~ .drawer_close {
+    display: block;
+    opacity: .5;
+}
+
+#drawer_input:checked ~ #hamburger_menu {
+    transform: translateX(0%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+}
+
+/* 1024px以下の時 */
+    @media screen and (max-width:1024px) {
+        .top {
+            background-size: 100%;
+        }
+        .area1_content {
+            display: block;
+        }
+        .square {
+            width: 100%;
+        }
+        .square:nth-child(2) {
+            margin-right: auto;
+            margin-left: auto;
+        }
+    }
+
+/* 400px以下の時 */
+    @media screen and (max-width:400px) {
+        .globalnav {
+            display: none;
+        }
+        .area {
+            font-size: 3vw;
+        }
+        .photo_title {
+            font-size: 5.5vw;
+        }
+        .hamburger {
+            z-index: 10001;
+            top: 16px;
+        }
+        .content1 {
+            background-image: url(img/orange.jpg);
+        }
+        .content2 {
+            background-image: url(img/grape.jpg);
+        }
+        .content3 {
+            background-image: url(img/strawberry.jpg);
+        }
+        .area_content {
+            width: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .photo {
+            display: none;
+        }
+        .area_content {
+            text-shadow: 1px 1px 2px black;
+        }
+        .fruits {
+            font-size: 8vw;
+            text-shadow: 1px 1px 2px black;
+        }
+        .subtitle {
+         font-size: 5vw;
+        }
+        .content_li {
+            font-size: 4vw;
+            padding-bottom: 0;
+        }
+    } 
