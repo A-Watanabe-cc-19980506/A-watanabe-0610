@@ -15,7 +15,7 @@
     
     // お問い合わせ公開/非公開　表示処理
     if($_POST['display_flg'] == 1){
-        $display_flg_message = "<span style='color: red;'>問い合わせを公開する </span>";
+        $display_flg_message = '<span class="red_color"> 問い合わせを公開する </span>';
     }else{
         $display_flg_message = '問い合わせを公開しない';
     }
@@ -152,14 +152,13 @@
                     </div>
                 </div>
                 <!--お問合せ公開/非公開-->
-                <div style="text-align: center; font-family: serif;">
-                   <p name="display_flg">
+                <div class="display_flg_style">
+                    <p name="display_flg">
                         <?php echo $display_flg_message; ?>
                     </p>
                 </div>
                 <p class="complete_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="submit_button">
-                    <input type="hidden" value="<?php echo $token;?>">
                     <input class="submit" type="submit" value="送信">
                     <input class="submit" type="button" onclick="history.back(-1)" value="戻る">
                 </div>

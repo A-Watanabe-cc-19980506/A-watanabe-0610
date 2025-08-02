@@ -238,7 +238,6 @@ body {
     font-family: serif;
     text-align: center;
     font-size: 2.6vw;
-    /* font-size: 40px; */
     margin: 20px 0 0 0;
 }
 
@@ -395,6 +394,15 @@ footer {
     line-height: 25px;
 }
 
+.display_flg_style{
+    text-align: center; 
+    font-family: serif;
+}
+
+.red_color {
+    color: red;
+}
+
 .complete_text {
     margin-top: 50px;
     text-align: center;
@@ -410,9 +418,11 @@ footer {
     text-align: center;
     font-family: Serif;
 }
+
 .sub_margin {
     margin-top: 50px;
 }
+
 .hamburger {
     position: fixed;
 }
@@ -497,8 +507,6 @@ footer {
             display: block;
         }
         .square {
-            /* padding: 1em;
-            margin: 0.5em; */
             width: 100%;
         }
         .square:nth-child(2) {

@@ -201,7 +201,7 @@
                                     </div>
                                     <div class="form-content">
                                         <input class="input_form" type="text" name="name" required maxlength="30">
-                                        <span style="color: red;">
+                                        <span class="red_color">
                                         <?php if(isset($errors['name_error'])) 
                                             echo $errors['name_error'];
                                         ?>
@@ -229,7 +229,7 @@
                                                 }
                                             ?>
                                         </select><br>
-                                        <span style="color: red;">
+                                        <span class="red_color">
                                         <?php if(isset($errors['age_error'])) 
                                             echo $errors['age_error'];
                                         ?>
@@ -249,7 +249,7 @@
                                             <input id="radio2" class="radio" type="radio" name="gender" value="2">
                                             <label for="radio2">女性</label>
                                         </div>
-                                        <span style="color: red;">
+                                        <span class="red_color">
                                         <?php if(isset($errors['gender_error'])) 
                                             echo $errors['gender_error'];
                                         ?>
@@ -262,7 +262,7 @@
                                     </div>
                                     <div class="form-content">
                                         <textarea class="textarea" name="question" required maxlength="1000"></textarea>
-                                        <span style="color: red;">
+                                        <span class="red_color">
                                         <?php if(isset($errors['question_error'])) 
                                             echo $errors['question_error'];
                                         ?>
@@ -279,7 +279,7 @@
                                 </div>
                             </div>
                             <!--お問合せ公開/非公開-->
-                            <p style="text-align: center; font-family: serif;">
+                            <p class="display_flg_style">
                                 <input type="hidden" name="display_flg" value="0">
                                 <input type="checkbox" name="display_flg" value="1">
                                 問い合わせ内容を公開する
