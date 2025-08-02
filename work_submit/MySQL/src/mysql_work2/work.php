@@ -373,11 +373,11 @@ function escapeHtml($str)
                 </div>
 
                 <!-- お問い合わせ内容の公開　-->
-                <div style="width: 100%; height: 50px; text-align: center;">
+                <div class ="display-wrapper">
                     <input type="hidden" name="display_flg" value="0">
-                    <div style="width: 500px; margin: 20px auto;">
+                    <div class ="display-inner">
                         <input style="transform:scale(1);" type="checkbox" name="display_flg" value="1">
-                        <p style="font-family: Serif; display:inline;">問い合わせ内容を公開する</p>
+                        <p class ="display-label">問い合わせ内容を公開する</p>
                     </div>
                 </div>
 

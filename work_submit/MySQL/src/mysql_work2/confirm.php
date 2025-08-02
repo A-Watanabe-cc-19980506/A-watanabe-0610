@@ -143,9 +143,9 @@ if (!empty($error)) {
             <!-- 問い合わせ公開の表示 -->
                 <div>
                     <?php if ($_POST['display_flg'] == '1'): ?>
-                        <p class="if-display" style="color:red;">問い合わせを公開</p>
+                        <p class="if-display public">問い合わせを公開</p>
                     <?php else: ?>
-                         <p class="if-display" style="color:black;">問い合わせを公開しない</p>
+                         <p class="if-display private">問い合わせを公開しない</p>
                     <?php endif; ?>
                     <input type="hidden" name="display_flg" value="<?= escapeHtml($_POST['display_flg']) ?>">
                 </div>

@@ -383,7 +383,18 @@ body {
 .form-text {
     margin: -4px;
 }
-
+.display-wrapper{
+    width: 100%;
+    height: 50px;
+    text-align: center;
+}
+.display-inner{
+    width: 500px;
+    margin: 20px auto;
+}
+.display-label{
+    display:inline;
+}
 /*footer*/
 footer {
     border-top: solid 1px silver;
@@ -402,6 +413,16 @@ footer {
     font-family: Serif;
     font-size: 25px;
 }
+.if-display{
+    text-align: center;
+}
+.public{
+    color: red;
+}
+.private{
+    color: black;
+}
+
 /*お問い合わせ完了画面*/
 .thanks-content{
     margin-top: 50px;
@@ -412,9 +433,6 @@ footer {
     width: 100%;
 }
 
-.if-display{
-    text-align: center;
-}
 .form-content {
     padding: 10px;
     width: 70%;
