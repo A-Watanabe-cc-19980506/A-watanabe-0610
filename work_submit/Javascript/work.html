@@ -22,30 +22,18 @@
             </ul>
         </div>
     </nav>
-    <!-- ハンバーガー -->
-    <div id="global_drawer">
-        <input id="nav-input" type="checkbox" class="nav-unshown">
-        <label id="nav-open" for="nav-input">
-            <span>
-                ::before
-                ::after
-            </span>
-        </label>
-        <label class="nav-unshown" id="nav-clouse" for="nav-input">
-        </label>
-        <div id="nav-content">
-            <ul class="link_collection">
-                <li class="grobal_link">
-                    <a href="#lwf_link" class="grobal_anchor">果物のある生活</a>
-                </li>
-                <li class="grobal_link">
-                    <a href="#introduction_link" class="grobal_anchor">果物紹介</a>
-                </li>
-                <li class="grobal_link">
-                    <a href="#inquiry_link" class="grobal_anchor">お問い合わせ</a>
-                </li>
-            </ul>
-        </div>
+      <!-- ハンバーガー -->
+    <div id="nav-drawer">
+      <input id="nav-input" type="checkbox" class="nav-unshown">
+      <label id="nav-open" for="nav-input"><span></span></label>
+      <label class="nav-unshown" id="nav-close" for="nav-input"></label>
+      <div id="nav-content">
+        <ul class="link_collection">
+          <li class="grobal_link"><a href="#lwf_link" class="grobal_anchor">果物のある生活</a></li>
+          <li class="grobal_link"><a href="#introduction_link" class="grobal_anchor">果物紹介</a></li>
+          <li class="grobal_link"><a href="#inquiry_link" class="grobal_anchor">お問い合わせ</a></li>
+        </ul>
+      </div>
     </div>
     <!--　メインコンテンツ　-->
     <div id="main">
@@ -134,9 +122,9 @@
         </div>
         <!--果物紹介-->
         <h2 id="introduction_link" class="sub_title">果物紹介</h2>
-        <div class="gallery">
+        <div class="slide-container">
             <!-- オレンジ -->
-            <div class="slider_div">
+            <div class="slide" id="slide1" style="display: flexbox;">
                 <div class="photo_div">
                     <img class="photo" src="img/orange.jpg">
                 </div>
@@ -157,7 +145,7 @@
                 </div>
             </div>
             <!--ぶどう-->
-            <div class="slider_div slider_div_hide">
+            <div class="slide" id="slide2" style="display: none;">
                 <div class="photo_div">
                     <img class="photo" src="img/grape.jpg">
                 </div>
@@ -179,7 +167,7 @@
                 </div>
             </div>
             <!--イチゴ-->
-            <div class="slider_div slider_div_hide">
+            <div class="slide" id="slide3" style="display: none;">
                 <div class="photo_div">
                     <img class="photo" src="img/strawberry.jpg">
                 </div>
@@ -202,15 +190,15 @@
         </div>
         <!--ギャラリーここまで-->
         <!--ギャラリー選択エリア-->
-        <div class="select_area">
+        <div class="button-container">
             <div class="button_cover">
-                <div class="select_button select_1"></div>
+                <button class="slide-button select_1" data-slide="1"></button>
             </div>
             <div class="button_cover">
-                <div class="select_button select_2"></div>
+                <button class="slide-button select_2" data-slide="2"></button>
             </div>
             <div class="button_cover">
-                <div class="select_button select_3"></div>
+                <button class="slide-button select_3" data-slide="3"></button>
             </div>
         </div>
         <!--お問い合わせハリボテ-->

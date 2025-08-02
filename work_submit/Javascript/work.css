@@ -51,12 +51,14 @@ html {
 }
 
 /*ハンバーガー実装*/
+/* ハンバーガー ここから */
+
 #nav-drawer {
   position: fixed;
 }
 
 /*チェックボックス等は非表示に*/
-.nav-unshow {
+.nav-unshown {
   display: none;
 }
 
@@ -74,10 +76,8 @@ html {
 #nav-open span:after {
   position: absolute;
   height: 3px;
-  /*/線の太さ/*/
-  width: 25px;
-  /*長さ*/
-  border-radius: 3px;
+  width: 25px;/*線の太さ*/
+  border-radius: 3px;/*長さ*/
   background: #555;
   display: block;
   content: '';
@@ -113,6 +113,7 @@ html {
   top: 0;
   left: 0;
   z-index: 9999;
+  width: 100%;
   height: 10%;
   background: #fff;
   transition: .3s ease-in-out;
@@ -338,31 +339,33 @@ html {
   }
 }
 
-/*スライドすると文字が表示するアニメーション*/
+/*スクロールすると文字が表示するアニメーション*/
 .content_text {
   opacity: 0;
   transition: opacity 1s ease;
 }
 
 .content_text_after {
-  transform: translateY(20px); /* 少し上から */
+  transform: translateY(20px);
+  /* 少し上から */
 }
 
 .content_text.show {
   opacity: 1;
-  transform: translateY(0); /* 元の位置 */
+  transform: translateY(0);
+  /* 元の位置 */
 }
 
 
 /*スライドセクション*/
-.gallery {
+.slide-container {
   width: 90%;
   height: 75vh;
-  margin: auto;
   position: relative;
+  margin: auto;
 }
 
-.slider_div {
+.slide {
   width: 100%;
   position: absolute;
   display: flex;
@@ -428,6 +431,48 @@ html {
   overflow-wrap: normal;
   font-size: 1.3vw;
   padding-bottom: 10px;
+}
+
+.button-container {
+  width: 50%;
+  height: 50px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.slide-button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: auto;
+  border: none;
+  cursor: pointer;
+}
+
+.slide-button:hover {
+  position: relative;
+  top: -10px;
+  /* scale: 2; */
+  width: 40px;
+  height: 40px;
+}
+
+.button_cover {
+  cursor: pointer;
+  width: 90px;
+}
+
+.select_1 {
+  background-color: orange;
+}
+
+.select_2 {
+  background-color: #ba55d3;
+}
+
+.select_3 {
+  background-color: #dc143c;
 }
 
 /*スライドの切り替わり*/
