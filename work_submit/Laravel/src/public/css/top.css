@@ -5,6 +5,21 @@
   border-bottom: solid 1px lightgray;
 }
 
+.detail_header{
+  width: 100%;
+  height: 3rem;
+  max-height: 200px;
+  border-bottom: solid 1px lightgray;
+}
+
+.logo{
+  font-size: 2vw;
+  text-decoration: none;
+  font-family: serif;
+  color: black;
+  padding-left: 3px;
+}
+
 .top_area{
   width: 100%;
   height: 50%;
@@ -18,7 +33,6 @@
   height: 100%;
   width: 15%;
   align-items: center;
-  justify-content: center;
 }
 
 .center_area{
@@ -41,7 +55,7 @@
   width: 100%;
   list-style: none;
   align-items: center;
-  justify-content: center;
+  justify-content: space-evenly;
 }
 
 .li_1{
@@ -68,6 +82,12 @@
   line-height: 300%;
   text-align: center;
   display: block;
+}
+
+#list:checked + label[for="list"],
+#favorite:checked + label[for="favorite"],
+#category:checked + label[for="category"] {
+  border-bottom: 3px solid red;
 }
 
 #list{
@@ -140,3 +160,76 @@
 #category_page{
   display: none;
 }
+
+/* detail */
+#detail_body{
+  min-height: 100vh;
+  width: 90%;
+  margin: auto;
+  margin-top: 0;
+}
+
+.body_two{
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.body_left{
+  width: 50%;
+  height: 100%;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center; 
+}
+
+.detail_photo{
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.body_right{
+  width: 50%;
+  height: 100%;
+  padding: 10px;
+}
+
+.detail_name{
+  font-size: 1.5rem;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.price_color{
+  color: red;
+  font-size: 1.5rem;
+}
+
+.price_bottom{
+  margin-top: 50px;
+}
+
+.buy_btn{
+  margin-top: 50px;
+}
+
+.buy_btn a{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: red;
+  padding: 10px 25px;
+  color: white;
+  font-weight: 600;
+}
+
+.detail_top_3{
+  display: flex;
+  height: 100%;
+  width: 100%;
+  list-style: none;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+/* category */

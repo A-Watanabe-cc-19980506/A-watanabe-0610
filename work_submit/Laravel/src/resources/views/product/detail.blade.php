@@ -3,18 +3,17 @@
     <link rel="stylesheet" href="{{ asset('css/top.css') }}">
 </head>
 <body>
-  <header>
-    <header class="header">
+  <header class="detail_header">
     <div class="top_area">
       <div class="office_name">
-        <a href="{{ route('top') }}">
+        <a href="{{ route('top') }}" class="logo">
           No Name
         </a>
       </div>
       <div class="center_area">
       </div>
       <div class="light_area">
-        <ul class="top_3">
+        <ul class="detail_top_3">
           @auth
           <li class="top_li">
             <a href="{{ route('admin.notification.index') }}">お知らせ</a>
@@ -48,38 +47,32 @@
         </ul>
       </div>
     </div>
-    <div class="category_3">
-      <input id="list" type="radio" name="category_item">
-      <label class="category_label">一覧</label>
-      <input id="favorite" type="radio" name="category_item">
-      <label class="category_label">お気に入り</label>
-      <input id="category" type="radio" name="category_item">
-      <labe class="category_label">カテゴリ別</labe>
-    </div>
   </header>
+
   <div id="detail_body">
     <div class="body_two">
       <div class="body_left">
-        <img>
+        <img src="{{ asset($product->image_path) }}" class="detail_photo">
       </div>
       <div class="body_right">
         <p class="detail_name">{{ $product->name }}</p>
         <p class="detail_price">
-          <span class="price_color">¥{{ number_format($product->price) }}</span></p>
+          <span class="price_color">¥{{ number_format($product->price) }}</span>(税込)</p>
         <div class="price_bottom">
-          <div class="precautions">
-            <p class="danger">注意事項</p>
+            <strong>注意事項</strong>
             <p>発送にはご注文からご到着まで最長で1週間かかります。
-            <p>お住いの地域によっては、発送からで最長3日間かかります。</p>
+            <p>お住いの地域によっては、発送からご到着まで最長3日間かかります。</p>
             <p>離島への配送は、別途料金をいただく場合がございます。</p>
-          </div>
-          <div calss="">
-            <a class="">購入に進む</a>
-          </div>
+        </div>
+        <div class="buy_btn">
+          @if(Auth::check())
+          <a href="#">購入に進む</a>
+          @else
+          <a href="javascript:void(0);" onclick="alert('購入するにはログインが必要です。')">購入に進む</a>
+          @endif
         </div>
       </div>
     </div>
   </diV>
-</div>
 </body>
 </html>

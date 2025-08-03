@@ -5,8 +5,10 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\TopController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,7 +28,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' => ['auth', 'i
   // 管理者なら管理者画面へ
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
-  Route::resource('product', ProductController::class);
+  Route::resource('product', AdminProductController::class);
   Route::resource('notification', NotificationController::class);
 });
 
@@ -48,3 +50,7 @@ Route::get('/logout', [LoginController::class, 'logout_show'])->name('logout.sho
 
 // top画面
 Route::get('/', [TopController::class, 'top'])->name('top');
+// 詳細
+Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
+// カテゴリー
+Route::get('/category/{id}', [CategoryController::class, 'category'])->name('category.show');

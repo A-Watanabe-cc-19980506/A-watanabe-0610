@@ -8,7 +8,7 @@
   <header class="header">
     <div class="top_area">
       <div class="office_name">
-        <a href="{{ route('top') }}">
+        <a href="{{ route('top') }}" class="logo">
           No Name
         </a>
       </div>
@@ -50,12 +50,12 @@
       </div>
     </div>
     <div class="category_3">
-      <input id="list" type="radio" name="category_item">
-      <label class="category_label">一覧</label>
-      <input id="favorite" type="radio" name="category_item">
-      <label class="category_label">お気に入り</label>
-      <input id="category" type="radio" name="category_item">
-      <labe class="category_label">カテゴリ別</labe>
+      <input id="list" type="radio" name="category_item" value="list" checked>
+      <label class="category_label" for="list">一覧</label>
+      <input id="favorite" type="radio" name="category_item" value="favorite">
+      <label class="category_label" for="favorite">お気に入り</label>
+      <input id="category" type="radio" name="category_item" value="category">
+      <label class="category_label" for="category">カテゴリ別</label>
     </div>
   </header>
 
@@ -64,7 +64,7 @@
         <div class="three_content">
         @foreach($products as $product)
           <div class="frame_btn">
-            <a class="select_btn" href="">
+            <a class="select_btn" href="{{ route('product.show', $product->id) }}">
               <div class="frame_content">
                 <div class="content">
                   <img src="{{ asset($product->image_path) }}" class="photo">
@@ -83,29 +83,38 @@
 
 <div class="body_content">
       <div id="favorite_page" class="inbody_content">
-       <span>あああ</span>
+      
+         @if(Auth::check())
+   <!-- ログイン済み -->
+    <p>あなたのお気に入り商品を表示します。</p>
+  @else
+    <!-- ログインしていない -->
+    <p>
+      お気に入り機能はログインするとご利用できます。
+    </p>
+  @endif
       
 </div>
 
     <div class="body_content">
       <div id="category_page" class="inbody_content">
         <div class="three_content">
-       
+          @foreach($categories as $category)
           <div class="frame_btn">
-            <a class="select_btn" href="">
+            <a href="{{ route('category.show', ['id' => $category->id]) }}">
               <div class="frame_content">
                 <div class="content">
-                  <img src="" class="photo">
+                  <img src="{{ asset('img/category/' . $category->category_img_path) }}" class="photo">
                 </div>
                 <div class="content_buttom">
-                 
+                  <span class>{{ $category->category }}</span>
                 </div>
               </div>
             </a>
           </div>
-        
+          @endforeach
         </div>
-      </div>
+</div>
 </div>
 
 <script>
