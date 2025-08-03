@@ -1,0 +1,662 @@
+body {
+    font-family: serif;
+}
+
+/*グローバルなび*/
+#global-nav {
+    position: fixed;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: space-between;
+    background-color: aliceblue;
+}
+
+.logo-div {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.company-name {
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+    margin: 0;
+}
+
+.main-nav {
+    margin: 10px 20px 0 0;
+}
+
+.link-nav {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.global-link {
+    padding: 0 15px;
+}
+
+.global-anchor {
+    text-decoration: none;
+    color: #333;
+    font-size: 1.1vw;
+}
+
+/*トップの画像とテキスト*/
+.top-area {
+    filter: opacity(80%);
+    width: 100%;
+    height: 38vw;
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.text-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.inner-text {
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+}
+
+/*サブタイトル*/
+.sub-title {
+    height: 1px;
+    padding-top: 40px;
+    margin: -20px 0px 19.92px;
+    padding: 40px 0px 35px;
+    text-align: center;
+}
+
+.content-1 {
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content-child:nth-child(2) {
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
+.content-child {
+    width: 33%;
+    border-radius: 8%;
+    margin-top: 50px;
+    border: solid 3px silver;
+}
+
+.cc-title {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    line-height: 100px;
+}
+
+
+/*果物のある生活サブタイトルフェードイン*/
+.cc-color-health {
+    background-color: #ff7f50;
+    transition: background-color 1s;
+    opacity: 0;
+    animation: fade-in 0.8s ease-in-out forwards;
+    animation-delay: 0s;
+}
+
+.cc-color-beauty {
+    background-color: #e0c0c0;
+    transition: background-color 2s;
+    opacity: 0;
+    animation: fade-in 0.8s ease-in-out forwards;
+    animation-delay: 0.3s;
+}
+
+.cc-color-gift {
+    background-color: #D5EAD8;
+    transition: background-color 3s;
+    opacity: 0;
+    animation: fade-in 0.8s ease-in-out forwards;
+    animation-delay: 0.6s;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/*説明文*/
+.explain-section {
+    width: 85%;
+    margin: auto;
+}
+
+.explain-content {
+    text-align: center;
+}
+
+.text-content {
+    overflow-wrap: normal;
+    /*文字が溢れないようにするやつ*/
+}
+
+/*テキストフェードイン*/
+.tx-effection {
+    opacity: 0;
+    animation: fade-in 1s ease-in-out forwards;
+    animation-play-state: paused;
+}
+
+.fade-in-active {
+    animation-play-state: running;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/*果物紹介*/
+.gallery {
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+
+.slider-div {
+    width: 100%;
+    position: absolute;
+    display: flex;
+}
+
+.sd-hide {
+    display: none;
+}
+
+.photo-div {
+    width: 50%;
+}
+
+.photo {
+    width: 100%;
+    height: 75vh;
+    /*check*/
+    object-fit: cover;
+    /*check*/
+}
+
+.slider-content {
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+    /*check*/
+}
+
+.slider-orange {
+    background-color: orange;
+}
+
+.slider-grape {
+    background-color: #ba55d3;
+}
+
+.slider-strawberry {
+    background-color: #dc143c;
+}
+
+.content-title {
+    color: white;
+    text-align: center;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+
+.content-subtitle {
+    color: white;
+    font-size: 1.6vw;
+    margin: 0;
+}
+
+.content-ul {
+    list-style: none;
+    padding: 0;
+}
+
+.slider-text {
+    color: white;
+    overflow-wrap: normal;
+    /*check*/
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+}
+
+.select-area {
+    width: 50%;
+    height: 50px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+    /*check*/
+}
+
+.button-cover {
+    width: 90px;
+}
+
+.select-button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    border: none;
+}
+
+.select-button:hover {
+    position: relative;
+    /*check*/
+    top: -10px;
+    width: 40px;
+    height: 40px;
+}
+
+.select-yellow {
+    background-color: orange;
+}
+
+.select-purple {
+    background-color: #ba55d3;
+}
+
+.select-red {
+    background-color: #dc143c;
+}
+
+/*果物紹介ここまで*/
+
+/*お問い合わせ*/
+.inquiry {
+    width: 100%;
+    margin: auto;
+}
+
+#main-form {
+    margin: auto;
+    width: 90%;
+}
+
+.form-row {
+    display: flex;
+    /*height: 80px;*/
+    min-height: 80px;
+    height: auto;
+}
+
+.form-row:last-child {
+    border-bottom: 1px solid silver;
+}
+
+.form-item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.edit-box {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.form-input {
+    width: 99.1%;
+    height: 43.5%;
+    border: solid 1px silver;
+}
+
+.form-example {
+    font-size: 8px;
+}
+
+.form-select {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.form-textarea {
+    width: 99.1%;
+    height: 70%;
+    resize: none;
+    border: solid 1px silver;
+}
+
+.form-button {
+    margin: auto;
+}
+
+.confirm-text {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.button-div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form-button {
+    border: solid 1px silver;
+}
+
+.form-text {
+    margin: -4px;
+    color: red;
+}
+.display-wrapper{
+    width: 100%;
+    height: 50px;
+    text-align: center;
+}
+.display-inner{
+    width: 500px;
+    margin: 20px auto;
+}
+.display-label{
+    display:inline;
+}
+/*footer*/
+footer {
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+.footer-text {
+    text-align: center;
+    line-height: 25px;
+}
+
+/*確認画面*/
+.confirm-message {
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
+}
+.long-text{
+    word-break: break-all;
+}
+.if-display{
+    text-align: center;
+}
+.public{
+    color: red;
+}
+.private{
+    color: black;
+}
+
+/*お問い合わせ完了画面*/
+.thanks-content{
+    margin-top: 50px;
+}
+/*お問い合わせ一覧画面*/
+.inquiry-list-row {
+    display: flex;
+    width: 100%;
+}
+
+.form-content {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+.age-block,
+.gender-block {
+    border-bottom: solid silver 1px;
+    width: 10%;
+}
+.question-block {
+    border-bottom: solid silver 1px;
+    width: 80%;
+}
+.question-label {
+    width: 2.4%;
+}
+.question-content {
+    width: 100%;
+}
+
+.small-form-content {
+    border-right: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-pages {
+    width: 150px;
+    margin: 50px auto;
+}
+
+/*ハンバーガーメニュー*/
+#ham-menu {
+    position: fixed;
+    z-index: 10000;
+}
+
+/* チェックボックスと閉じるボタンは非表示 */
+.ham-invisible {
+    display: none;
+}
+
+#ham-open {
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    vertical-align: middle;
+}
+
+#ham-open span,
+#ham-open span::before,
+#ham-open span::after {
+    position: absolute;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background-color: #555;
+    display: block;
+    content: '';
+    cursor: pointer;
+}
+
+#ham-open span {
+    top: 9px;
+    /* 真ん中の線 */
+}
+
+#ham-open span::before {
+    content: '';
+    top: -8px;
+    /* 上の線 */
+}
+
+#ham-open span::after {
+    content: '';
+    top: 8px;
+    /* 下の線 */
+}
+
+#ham-close {
+    display: none;
+    position: fixed;
+    z-index: 9998;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ← 全体を覆うように */
+    background: black;
+    opacity: 0;
+    transition: .3s ease-in-out;
+}
+
+#ham-content {
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background: #fff;
+    transition: .3s ease-in-out;
+    /* -webkit-transform: translateX(-105%); */
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+}
+
+#ham-input:checked~#ham-close {
+    display: block;
+    opacity: 0.5;
+}
+
+#ham-input:checked~#ham-content {
+    transform: translateX(0%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+}
+
+/*サイズ*/
+
+@media screen and (max-width: 400px) {
+    /* 400px以下 */
+
+    #ham-menu {
+        display: block;
+        z-index: 10002;
+    }
+
+    .inner-text {
+        font-size: 5.5vw;
+    }
+
+    #global-nav {
+        display: none !important;
+    }
+
+    .photo-div {
+        display: none;
+    }
+
+    .slider-content {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .global-anchor {
+        font-size: 3vw;
+    }
+
+    .slider-orange {
+        background-image: url('img/orange.jpg');
+    }
+
+    .slider-grape {
+        background-image: url('img/grape.jpg');
+    }
+
+    .slider-strawberry {
+        background-image: url('img/strawberry.jpg');
+    }
+
+    .content-title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .content-subtitle {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .slider-text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+
+    .content-ul {
+        list-style: none;
+        padding: 0;
+    }
+
+}
+
+@media screen and (min-width: 401px) {
+    #ham-menu {
+        display: none !important;
+    }
+
+    #global-nav {
+        display: flex !important;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+
+    /* ~1024px */
+    .top-area {
+        background-size: 100%;
+    }
+
+    .content-1 {
+        display: block;
+    }
+
+    .content-child {
+        width: 100%;
+    }
+
+    .content-child:nth-child(2) {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+
+}
