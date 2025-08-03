@@ -68,10 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // サニタイズ関数
-function escapeHtml($str)
-{
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
+require_once 'functions.php';
 ?>
 
 <!DOCTYPE html>
@@ -296,7 +293,7 @@ function escapeHtml($str)
                         <div class="edit-box">
                             <input class="form-input" type="text" name="name" maxlength="30" value="<?= escapeHtml($old['name'] ?? '') ?>" required>
                             <?php if (!empty($error['name'])): ?>
-                                <p class="form-text" style="color:red;"><?= $error['name'] ?></p>
+                                <p class="form-text"><?= $error['name'] ?></p>
                             <?php endif; ?>
                         </div>
                     </div>

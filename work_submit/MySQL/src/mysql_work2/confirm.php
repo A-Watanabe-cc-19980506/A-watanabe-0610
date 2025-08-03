@@ -1,10 +1,7 @@
 <?php
 session_start();
 
-function escapeHtml($str)
-{
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
+require_once 'functions.php';
 
 // POST以外のアクセスなら戻す
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -125,7 +122,7 @@ if (!empty($error)) {
                         <strong class="form-item-text">お問い合わせ内容</strong>
                     </div>
                     <div class="edit-box">
-                        <p><?= nl2br(escapeHtml($_POST['content'])) ?></p>
+                        <p class=long-text><?= nl2br(escapeHtml($_POST['content'])) ?></p>
                         <input type="hidden" name="content" value="<?= escapeHtml($_POST['content']) ?>">
                     </div>
                 </div>
@@ -135,7 +132,7 @@ if (!empty($error)) {
                         <strong class="form-item-text">ご要望</strong>
                     </div>
                     <div class="edit-box">
-                        <p><?= nl2br(escapeHtml($_POST['request'])) ?></p>
+                        <p class=long-text><?= nl2br(escapeHtml($_POST['request'])) ?></p>
                         <input type="hidden" name="request" value="<?= escapeHtml($_POST['request']) ?>">
                     </div>
                 </div>

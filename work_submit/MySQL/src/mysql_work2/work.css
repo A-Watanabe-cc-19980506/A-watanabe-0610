@@ -315,7 +315,9 @@ body {
 
 .form-row {
     display: flex;
-    height: 80px;
+    /*height: 80px;*/
+    min-height: 80px;
+    height: auto;
 }
 
 .form-row:last-child {
@@ -382,6 +384,7 @@ body {
 
 .form-text {
     margin: -4px;
+    color: red;
 }
 .display-wrapper{
     width: 100%;
@@ -412,6 +415,9 @@ footer {
     text-align: center;
     font-family: Serif;
     font-size: 25px;
+}
+.long-text{
+    word-break: break-all;
 }
 .if-display{
     text-align: center;
