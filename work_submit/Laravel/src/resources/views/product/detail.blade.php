@@ -16,18 +16,18 @@
         <ul class="detail_top_3">
           @auth
           <li class="top_li">
-            <a href="{{ route('admin.notification.index') }}">お知らせ</a>
+            <a href="{{ route('admin.notification.index') }}" class="li_3">お知らせ</a>
           </li>
           <!-- 管理者の時 -->
           @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
           <li class="top_li">
-            <a href="{{ route('admin.index') }}">管理画面</a>
+            <a href="{{ route('admin.index') }}" class="li_3">管理画面</a>
           </li>
           @endif
           <li class="top_li">
             <form method="POST" id="logout" action="{{ route('logout') }}">
             @csrf
-              <button type="submit">ログアウト
+              <button type="submit" class="logout_button">ログアウト
               </button>
             </form>
           </li>

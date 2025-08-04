@@ -53,4 +53,4 @@ Route::get('/', [TopController::class, 'top'])->name('top');
 // 詳細
 Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
 // カテゴリー
-Route::get('/category/{id}', [CategoryController::class, 'category'])->name('category.show');
+Route::get('/category/{id}', [CategoryController::class, 'show'])->name('category.show');

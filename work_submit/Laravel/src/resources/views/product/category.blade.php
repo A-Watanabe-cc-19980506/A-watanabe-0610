@@ -5,7 +5,7 @@
   <meta>
 </head>
 <body>
-  <header class="header">
+  <header class="detail_header">
     <div class="top_area">
       <div class="office_name">
         <a href="{{ route('top') }}" class="logo">
@@ -18,18 +18,18 @@
         <ul class="top_3">
           @auth
           <li class="top_li">
-            <a href="{{ route('admin.notification.index') }}">お知らせ</a>
+            <a href="{{ route('admin.notification.index') }}" class="li_3">お知らせ</a>
           </li>
           <!-- 管理者の時 -->
           @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
           <li class="top_li">
-            <a href="{{ route('admin.index') }}">管理画面</a>
+            <a href="{{ route('admin.index') }}" class="li_3">管理画面</a>
           </li>
           @endif
           <li class="top_li">
             <form method="POST" id="logout" action="{{ route('logout') }}">
             @csrf
-              <button type="submit">ログアウト
+              <button type="submit" class="logout_button">ログアウト
               </button>
             </form>
           </li>
@@ -52,7 +52,7 @@
 
 
     <div id="body_content">
-      <h1 class=big_category_name>{{ $product->category }}</h1>
+      <h1 class=big_category_name>{{ $category->category }}</h1>
         <div class="three_content">
         @foreach($products as $product)
           <div class="frame_btn">
