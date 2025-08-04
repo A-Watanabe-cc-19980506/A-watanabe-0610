@@ -1,0 +1,10 @@
+CREATE TABLE connect (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(30) NOT NULL,
+    age VARCHAR(20) NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    content TEXT NOT NULL,
+    display_flg TINYINT(1) NOT NULL DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
