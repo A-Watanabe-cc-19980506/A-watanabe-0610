@@ -114,12 +114,24 @@
     <div class="body_content">
       <div id="category_page" class="inbody_content">
         <div class="three_content">
+
+          @php
+          $images = [
+          'ファッション' => 'fashion.jpg',
+          'ホビー' => 'toys.jpg',
+          '書籍' => 'books.jpg',
+          ];
+          @endphp
+
           @foreach($categories as $category)
+          @php
+          $img = $images[$category->category] ?? 'default.jpg';
+          @endphp
           <div class="category_frame_btn">
             <a href="{{ route('category.show', ['id' => $category->id]) }}">
               <div>
                 <div class="category_content">
-                  <img src="{{ asset('img/category/' . $category->category_img_path) }}" class="photo">
+                  <img src="{{ asset('img/category/' . $img) }}" class="photo">
                 </div>
                 <div class="content_buttom">
                   <span class="category_buttom">{{ $category->category }}</span>
