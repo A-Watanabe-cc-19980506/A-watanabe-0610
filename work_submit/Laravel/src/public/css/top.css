@@ -128,6 +128,13 @@
   height: 300px;
 }
 
+.frame_btn_favorite{
+  width: calc((100% - 20px) / 3);
+  height: 300px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
 .select_btn{
   text-decoration: none;
   color: black;
@@ -265,4 +272,25 @@
 a{
   text-decoration: none;
   color: black;
+}
+
+/* faborite */
+
+.favorite_btn{
+  font-size: 24px;
+  cursor: pointer;
+  color: black;
+}
+.favorite_btn.on_favorite{
+  color: red;
+}
+
+/* category */
+.body_content{
+  padding-top: 50px;
+}
+
+.big_category_name{
+  display: flex;
+  justify-content: center;
 }

@@ -43,6 +43,11 @@ class Product extends Model{
       3 => '書籍',
     };
   }
+
+  public function favoritedBy()
+{
+    return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+}
 }
 
 ?>

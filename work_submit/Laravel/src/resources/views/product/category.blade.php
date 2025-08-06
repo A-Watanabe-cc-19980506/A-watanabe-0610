@@ -18,7 +18,7 @@
         <ul class="top_3">
           @auth
           <li class="top_li">
-            <a href="{{ route('admin.notification.index') }}" class="li_3">お知らせ</a>
+            <a href="{{ route('notification.list') }}" class="li_3">お知らせ</a>
           </li>
           <!-- 管理者の時 -->
           @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
@@ -37,7 +37,7 @@
 
           @guest
           <li class="top_li li_1">
-            <a class="li_3" href="{{ route('admin.notification.index') }}">お知らせ</a>
+            <a class="li_3" href="{{ route('notification.list') }}">お知らせ</a>
           </li>
           <li class="top_li">
             <a class="li_3" href="{{ route('login') }}">ログイン</a>
@@ -49,8 +49,8 @@
         </ul>
       </div>
     </div>
-
-
+  </header>
+  <body>
     <div id="body_content">
       <h1 class=big_category_name>{{ $category->category }}</h1>
         <div class="three_content">
@@ -72,3 +72,5 @@
         </div>
       </div>
     </div>
+  </body>
+</html>

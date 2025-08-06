@@ -5,10 +5,12 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\TopController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\ProductController as AdminProductController;;
-use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\FavoriteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,7 +31,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' => ['auth', 'i
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
   Route::resource('product', AdminProductController::class);
-  Route::resource('notification', NotificationController::class);
+  Route::resource('notification', AdminNotificationController::class);
 });
 
 // 登録画面
@@ -54,3 +56,11 @@ Route::get('/', [TopController::class, 'top'])->name('top');
 Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
 // カテゴリー
 Route::get('/category/{id}', [CategoryController::class, 'show'])->name('category.show');
+// お知らせ一覧
+Route::get('/notification/list', [NotificationController::class, 'list'])->name('notification.list');
+// お知らせ詳細
+Route::get('/notification/{id}', [NotificationController::class, 'show'])->name('notification.show');
+// お気に入り
+Route::middleware(['auth'])->group(function () {
+Route::post('/favorite/{id}', [FavoriteController::class, 'add'])->name('favorites.add');
+});

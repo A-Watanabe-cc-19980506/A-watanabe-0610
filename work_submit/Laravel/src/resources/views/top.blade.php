@@ -18,7 +18,7 @@
         <ul class="top_3">
           @auth
           <li class="top_li">
-            <a href="{{ route('admin.notification.index') }}" class="li_3">お知らせ</a>
+            <a href="{{ route('notification.list') }}" class="li_3">お知らせ</a>
           </li>
           <!-- 管理者の時 -->
           @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
@@ -37,7 +37,7 @@
 
           @guest
           <li class="top_li li_1">
-            <a class="li_3" href="{{ route('admin.notification.index') }}">お知らせ</a>
+            <a class="li_3" href="{{ route('notification.list') }}">お知らせ</a>
           </li>
           <li class="top_li">
             <a class="li_3" href="{{ route('login') }}">ログイン</a>
@@ -58,7 +58,7 @@
       <label class="category_label" for="category">カテゴリ別</label>
     </div>
   </header>
-
+  <body>
     <div id="body_content">
       <div id="list_page" class="inbody_content">
         <div class="three_content">
@@ -81,20 +81,35 @@
       </div>
     </div>
 
-<div class="body_content">
+    <div class="body_content">
       <div id="favorite_page" class="inbody_content">
-      
-         @if(Auth::check())
-   <!-- ログイン済み -->
-    <p>あなたのお気に入り商品を表示します。</p>
-  @else
-    <!-- ログインしていない -->
-    <p>
-      お気に入り機能はログインするとご利用できます。
-    </p>
-  @endif
-      
-</div>
+        @if(!Auth::check())
+        <p class="not_login">お気に入り機能はログインするとご利用できます。</p>
+        @else
+        @if($favorites->isEmpty())
+        <p class="not_login">お気に入り登録されている商品はありません。</p>
+        @else
+        <div class="three_content">
+        @foreach($favorites as $product)
+          <div class="frame_btn_favorite">
+            <a class="select_btn" href="{{ route('product.show', $product->id) }}">
+              <div>
+                <div class="content">
+                  <img src="{{ asset($product->image_path) }}" class="photo">
+                </div>
+                <div class="content_buttom">
+                  <span class>{{ $product->name }}</span>
+                  <span class>¥{{ number_format($product->price) }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        @endforeach
+        </div>
+        @endif
+        @endif
+      </div>
+    </div>
 
     <div class="body_content">
       <div id="category_page" class="inbody_content">
@@ -114,27 +129,24 @@
           </div>
           @endforeach
         </div>
-</div>
-</div>
+      </div>
+    </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('input[name="category_item"]').forEach((radio) => {
-    radio.addEventListener('change', () => {
-      const selected = radio.value;
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('input[name="category_item"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          const selected = radio.value;
+          // 全部非表示にする
+          document.querySelectorAll('.inbody_content').forEach(el => el.style.display = 'none');
 
-      // 全部非表示にする
-      document.querySelectorAll('.inbody_content').forEach(el => el.style.display = 'none');
-
-      // 選ばれた項目だけ表示する
-      const targetId = `${selected}_page`;
-      const target = document.getElementById(targetId);
-      if (target) target.style.display = 'block';
+          // 選ばれた項目だけ表示する
+          const targetId = `${selected}_page`;
+          const target = document.getElementById(targetId);
+          if (target) target.style.display = 'block';
+        });
+      });
     });
-  });
-   });
-</script>
-
-
-</body>
+    </script>
+  </body>
 </html>

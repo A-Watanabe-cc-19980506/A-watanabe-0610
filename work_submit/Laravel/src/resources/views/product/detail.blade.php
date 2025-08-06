@@ -1,6 +1,7 @@
 <html>
   <head>
     <link rel="stylesheet" href="{{ asset('css/top.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <body>
   <header class="detail_header">
@@ -16,7 +17,7 @@
         <ul class="detail_top_3">
           @auth
           <li class="top_li">
-            <a href="{{ route('admin.notification.index') }}" class="li_3">お知らせ</a>
+            <a href="{{ route('notification.list') }}" class="li_3">お知らせ</a>
           </li>
           <!-- 管理者の時 -->
           @if (Auth::user()->role === \App\Models\User::ROLE_ADMIN)
@@ -35,7 +36,7 @@
 
           @guest
           <li class="top_li li_1">
-            <a class="li_3" href="{{ route('admin.notification.index') }}">お知らせ</a>
+            <a class="li_3" href="{{ route('notification.list') }}">お知らせ</a>
           </li>
           <li class="top_li">
             <a class="li_3" href="{{ route('login') }}">ログイン</a>
@@ -56,6 +57,12 @@
       </div>
       <div class="body_right">
         <p class="detail_name">{{ $product->name }}</p>
+        @if(Auth::check())
+        @php
+        $onFavorite = Auth::user()->favorites->contains($product->id);
+        @endphp
+        <span class="favorite_btn {{ $onFavorite ? 'on_favorite' : '' }}" data-product-id="{{ $product->id }}">♡</span>
+        @endif
         <p class="detail_price">
           <span class="price_color">¥{{ number_format($product->price) }}</span>(税込)</p>
         <div class="price_bottom">
@@ -74,5 +81,33 @@
       </div>
     </div>
   </diV>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const token = document.querySelector('meta[name="csrf-token"]').content;
+
+    document.querySelectorAll('.favorite_btn').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const productId = el.getAttribute('data-product-id');
+
+        fetch(`/favorite/${productId}`, {
+          method: 'POST',
+          headers: {
+            'X-CSRF-TOKEN': token,
+            'Content-Type': 'application/json',
+          },
+          credentials: 'same-origin',
+          body: JSON.stringify({})
+        })
+        .then(response => {
+          if (response.ok) {
+            el.classList.toggle('on_favorite');
+          }
+        });
+      });
+    });
+  });
+</script>
 </body>
 </html>
