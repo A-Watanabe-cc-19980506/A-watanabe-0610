@@ -13,7 +13,7 @@ class Category extends Model
         'category',
     ];
 
-    public function product(){
+    public function products(){
         return $this->hasMany('App\Models\Product');
     }
 }

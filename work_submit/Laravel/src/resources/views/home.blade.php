@@ -18,11 +18,17 @@
       <div class="end-section">
         <ul class="header_ul">
           <li class="header_li">
-            <a class="li_a" href="">お知らせ</a>
+            <a class="li_a" href="{{ route('notification.index') }}">お知らせ</a>
           </li>
           @if(auth()->check())
+          @if(auth()->user()->role === 1)
           <li class="header_li">
-            <a class="li_a" href="{{route('logout')}}">ログアウト</a></li>
+            <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+          </li>
+          @endif
+          <li class="header_li">
+            <a class="li_a" href="{{ route('logout') }}">ログアウト</a>
+          </li>
           @else
           <li class="header_li"><a class="li_a" href="{{ route('login')}}">ログイン</a></li>
           <li class="header_li"><a class="li_a" href="{{route('register')}}">会員登録</a></li>
@@ -43,75 +49,65 @@
     <!-- 一覧 -->
     <div id="list_content">
       <div class="triple_div_parent">
+        @foreach ($products as $product)
         <div class="triple_div_child">
-          <a class="product_link" href="">
+          <a class="product_link" href="{{ route('product.detail', $product->id) }}">
             <div class="product_list_div">
               <div class="product_upper">
-                <img src="{{ asset('img/suit.jpg') }}" class="product_img">
+                <img src="{{asset('storage/product/' . $product->image_path) }}" class="product_img" />
               </div>
               <div class="product_bottom">
-                <span class="product_name">a</span>&nbsp;&nbsp;
-                <span class="product_price">¥1</span>
+                <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                <span class="product_price">¥{{ number_format($product->price) }}</span>
               </div>
             </div>
           </a>
-        </div>
-        <!-- お気に入り -->
-        <div id="favorite_content">
-          お気に入り機能はログインするとご利用できます。
-        </div>
-        <!-- カテゴリ -->
-        <div id="category_content">
-          <div class="triple_div_parent">
-            <!--カテゴリ・ファッション-->
-            <div class="triple_div_child">
-              <a class="product_link" href="">
-                <div class="product_upper">
-                  <div class="img_space"></div>
-                  <img src="" class="product_img">
-                  <div class="img_space"></div>
-                </div>
-                <div class="product_bottom">
-                  <div class="img_space"></div>
-                  <span>ファッション</span>&nbsp;&nbsp;
-                  <div class="img_space"></div>
-                </div>
-              </a>
-            </div>
-            <!--カテゴリ・ホビー-->
-            <div class="triple_div_child">
-              <a class="product_link" href="">
-                <div class="product_upper">
-                  <div class="img_space"></div>
-                  <img src="" class="product_img">
-                  <div class="img_space"></div>
-                </div>
-                <div class="product_bottom">
-                  <div class="img_space"></div>
-                  <span>ホビー</span>&nbsp;&nbsp;
-                  <div class="img_space"></div>
-                </div>
-              </a>
-            </div>
-            <!--カテゴリ・書籍-->
-            <div class="triple_div_child">
-              <a class="product_link" href="">
-                <div class="product_upper">
-                  <div class="img_space"></div>
-                  <img src="" class="product_img">
-                  <div class="img_space"></div>
-                </div>
-                <div class="product_bottom">
-                  <div class="img_space"></div>
-                  <span>書籍</span>&nbsp;&nbsp;
-                  <div class="img_space"></div>
-                </div>
-              </a>
-            </div>
           </div>
-        </div>
+        @endforeach
       </div>
-      <script type="text/javascript" src="{{ asset('js/home.js')}}"></script>
+    </div>
+    <!-- お気に入り -->
+    <div id="favorite_content">
+      @auth
+        <div class="triple_div_parent">
+          @foreach (auth()->user()->favoriteProducts as $product)
+            <div class="triple_div_child">
+              <a class="product_link" href="{{ route('product.detail', $product->id) }}">
+                <div class="product_list_div">
+                  <div class="product_upper">
+                    <img src="{{ asset('storage/product/' . $product->image_path) }}" class="product_img" />
+                  </div>
+                  <div class="product_bottom">
+                    <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                    <span class="product_price">¥{{ number_format($product->price) }}</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          @endforeach
+        </div>
+      @else
+        <p>お気に入り機能はログインするとご利用できます。</p>
+      @endauth
+    </div>
+    <!-- カテゴリ -->
+    <div id="category_content">
+      <div class="triple_div_parent">
+        @foreach ($categories as $category)
+        <div class="triple_div_child">
+          <a class="product_link" href="{{ route('product.category', $category->id) }}">
+            <div class="product_upper">
+              <img src="{{ asset($category->category_img_path) }}" alt="{{ $category->category }}" class="product_img">
+            </div>
+            <div class="product_bottom">
+              <span>{{ $category->name }}</span>
+            </div>
+          </a>
+        </div>
+        @endforeach
+      </div>
+    </div>
+    <script type="text/javascript" src="{{ asset('js/home.js')}}"></script>
 
 </body>
 

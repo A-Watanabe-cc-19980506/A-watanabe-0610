@@ -119,6 +119,7 @@ input[name="tab_item"] {
 .triple_div_parent {
     width: 90%;
     display: flex;
+    flex-wrap: wrap;
     margin: auto;
     justify-content: flex-start;
 }
