@@ -1,6 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,9 +19,44 @@ use Illuminate\Support\Facades\Route;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
+Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], function () {
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+  Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
 });
+
+// ユーザー画面
+Route::get('/user/top', [UserController::class, 'top'])->name('user.top');
+
+
+/*
+|--------------------------------------------------------------------------
+| ログイン・ログアウト機能
+|--------------------------------------------------------------------------
+*/
+
+// ログイン画面の表示
+Route::get('/login', [LoginController::class, 'show'])->name('login');
+// ログイン認証
+Route::post('/login', [LoginController::class, 'authenticate'])->name('login.auth');
+
+// ログアウト処理
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout.exec');
+
+
+
+// -----------------------------
+// 会員登録機能
+// -----------------------------
+
+
+// 登録フォームの表示
+Route::get('/register', [RegisterController::class, 'show'])->name('register.show');
+// 確認画面への処理
+Route::post('/register', [RegisterController::class, 'confirm'])->name('register.confirm');
+
+// 確認画面の表示
+Route::get('/register/confirm', [RegisterController::class, 'showConfirmation'])->name('register.confirm.show');
+// 登録完了処理
+Route::post('/register/complete', [RegisterController::class, 'store'])->name('register.complete');
