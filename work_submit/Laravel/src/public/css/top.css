@@ -129,7 +129,7 @@
 }
 
 .frame_btn_favorite{
-  width: calc((100% - 20px) / 3);
+  width: calc((100% - 60px) / 3);
   height: 300px;
   margin-left: 10px;
   margin-right: 10px;
