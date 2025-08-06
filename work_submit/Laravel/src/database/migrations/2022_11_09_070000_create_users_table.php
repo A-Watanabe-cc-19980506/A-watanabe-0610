@@ -17,8 +17,8 @@ class CreateUsersTable extends Migration
             $table->increments('id');
             $table->string('last_name_kana');
             $table->string('first_name_kana');
-            $table->string('last_name_kanji');
-            $table->string('first_name_kanji');
+            $table->string('last_name');
+            $table->string('first_name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
