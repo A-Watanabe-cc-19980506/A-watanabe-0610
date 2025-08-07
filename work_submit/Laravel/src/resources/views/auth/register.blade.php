@@ -64,7 +64,7 @@
             <div></div>
             <label class="input_label2" for="password">パスワード</label>
             <div></div>
-            <input class="text_input_w100" id="password" value="{{ old('password') }}" type="password" name="password" required>
+            <input class="text_input_w100" id="password" type="password" name="password" required>
             @error('password')
                 <p class="error_msg">{{ $message }}</p>
             @enderror

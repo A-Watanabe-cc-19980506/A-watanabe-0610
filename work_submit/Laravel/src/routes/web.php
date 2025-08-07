@@ -1,44 +1,51 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController; // HomeControllerをインポート
-use App\Http\Controllers\AuthController; // AuthControllerをインポート
-use App\Http\Controllers\Admin\AdminController; // AdminControllerをインポート
-use App\Http\Controllers\Admin\ProductController; // ProductControllerをインポート
-
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ProductController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
 */
 
 // ユーザーのトップ画面
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // 公開されている商品一覧
-Route::get('/products', [AdminController::class, 'index'])->name('products.index');
-
-
-// 認証関連のルート
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
-Route::post('/confirm', [AuthController::class, 'confirm'])->name('confirm');
-Route::post('/complete', [AuthController::class, 'complete'])->name('complete');
-
+Route::get('/products', [HomeController::class, 'products'])->name('products.index');
 
 // 管理画面グループ
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', [AdminController::class, 'index'])->name('index');
-  // 商品登録画面
-  Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+Route::prefix('admin')->as('admin.')->group(function () {
+    // 管理画面トップ
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+
+    // 商品登録画面
+    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
 });
+
+// 登録画面表示
+Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+
+// 登録処理（フォーム送信）
+Route::post('register', [RegisterController::class, 'register']);
+
+//　登録確認
+Route::post('register/confirm', [RegisterController::class, 'confirm'])->name('confirm');
+
+// 会員登録完了処理
+Route::post('register/complete', [RegisterController::class, 'complete'])->name('complete');
+Route::get('register/complete', [RegisterController::class, 'completeSuccess'])->name('register.completeSuccess');
+
+// ログイン画面表示
+Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
+
+// ログイン処理（フォーム送信）
+Route::post('login', [LoginController::class, 'login']);
+
+// ログアウト
+Route::post('logout', [LoginController::class, 'logout'])->name('logout');

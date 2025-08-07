@@ -12,6 +12,9 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 1;   // 管理ユーザー
+    public const ROLE_GENERAL = 0;   // 一般ユーザー
+
     /**
      * The attributes that are mass assignable.
      *
