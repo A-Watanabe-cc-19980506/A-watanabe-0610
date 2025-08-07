@@ -1,0 +1,159 @@
+.section1 {
+  background-color: rgb(211, 211, 211);
+}
+
+.section1 h2 {
+  margin-top: 0px;
+}
+
+.section1 table {
+  border-collapse: collapse;
+}
+
+.section1 th,
+td {
+  border: solid 1px rgb(128, 128, 128);
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.section2 {
+  text-align: center;
+  margin: auto;
+  height: 467px;
+  padding-bottom: 20px;
+}
+
+.big-title {
+  padding-top: 25px;
+}
+
+.section2 .text-red {
+  color: red;
+  font-weight: bold;
+}
+
+.section2 .smart {
+  border-radius: 10%;
+}
+
+.section3 {
+  background-color: rgb(211, 211, 211);
+  width: 100%;
+}
+
+.section3 ul {
+  list-style: none;
+  padding-left: 0;
+  padding-bottom: 45px;
+}
+
+.section3 .language-red {
+  display: inline;
+}
+
+.section3 .language-red:hover {
+  color: red;
+}
+
+.section4 {
+  background-color: rgb(128, 128, 128);
+  height: 500px;
+  width: 1000px;
+  margin: auto;
+  position: relative;
+}
+
+.section4 .circle_left_top {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+
+}
+
+.section4 .diamond_left_top {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  transform: rotate(45deg);
+  height: 71.4px;
+  width: 71.4px;
+  left: 114.3px;
+  top: 14.3px;
+
+}
+
+.section4 .circle_right_top {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  right: 0;
+}
+
+.section4 .diamond_right_top {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  transform: rotate(45deg);
+  height: 71.4px;
+  width: 71.4px;
+  right: 14.3px;
+  top: 114.3px;
+
+}
+
+.section4 .diamond_left_bottom {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  transform: rotate(45deg);
+  height: 71.4px;
+  width: 71.4px;
+  left: 14.3px;
+  bottom: 114.3px;
+}
+
+.section4 .circle_left_bottom {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  bottom: 0px;
+}
+
+.section4 .diamond_right_bottom {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  transform: rotate(45deg);
+  height: 71.4px;
+  width: 71.4px;
+  right: 114.3px;
+  bottom: 14.3px;
+}
+
+.section4 .circle_right_bottom {
+  background-color: rgb(211, 211, 211);
+  position: absolute;
+  border-radius: 50%;
+  height: 100px;
+  bottom: 0px;
+  width: 100px;
+  right: 0px;
+}
+
+.section4 .position {
+  position: absolute;
+  top: 200px;
+  left: 350px;
+}
+
+.section4 .position p {
+  color: rgb(255, 255, 255);
+  text-shadow: 2px 2px black;
+}
+
+.big-text {
+  padding-top: 20px;
+}

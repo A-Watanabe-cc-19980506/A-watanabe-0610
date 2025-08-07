@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="jp">
+
+<head>
+  <meta charset="utf-8">
+  <title>HTMLをCSSで装飾してみよう!</title>
+  <link rel="stylesheet" href="work.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <div class="section1">
+    <h2>tableを装飾してみよう</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th>名前</th>
+          <th>年齢</th>
+          <th>出身</th>
+        </tr>
+
+        <tr>
+          <td>田中</td>
+          <td>20</td>
+          <td>東京</td>
+        </tr>
+
+        <tr>
+          <td>山田</td>
+          <td>30</td>
+          <td>大阪</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <h2 class="big-title">imgを装飾してみよう</h2>
+  <div class="section2">
+    <p>画像が表示されない場合の<span class="text-red">alt</span>も設定してください。</p>
+    <img src="./img/code.jpg" alt="パソコンの画像" class="smart">
+  </div>
+
+  <div class="section3">
+    <h2>ulを装飾してみよう</h2>
+    <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+    <ul>
+      <li>
+        <span class="language-red">HTML</span>
+      </li>
+      <li>
+        <span class="language-red">CSS</span>
+      </li>
+      <li>
+        <span class="language-red">Javascript</span>
+      </li>
+    </ul>
+  </div>
+
+  <h2>要素を配置してみよう</h2>
+  <div class="section4">
+    <div class="circle_left_top"></div>
+    <div class="diamond_left_top"></div>
+    <div class="circle_right_top"></div>
+    <div class="diamond_right_top"></div>
+    <div class="diamond_left_bottom"></div>
+    <div class="circle_left_bottom"></div>
+    <div class="diamond_right_bottom"></div>
+    <div class="circle_right_bottom"></div>
+
+    <div class="position">
+      <p>各要素のpxは自由に指定してください。</p>
+      <p>一番大きいdivの横幅と円の直径は10:1です。</p>
+    </div>
+  </div>
+  <p class="big-text">他に使ってみたいCSSがあったらこの下で書いてみてください !</p>
+</body>
+
+</html>
