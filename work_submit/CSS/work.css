@@ -17,15 +17,20 @@ td {
   text-align: center;
 }
 
-.text-red {
-  color: red;
-  font-weight: bold;
-}
-
 .section2 {
   text-align: center;
   margin: auto;
   height: 467px;
+  padding-bottom: 20px;
+}
+
+.big-title {
+  padding-top: 25px;
+}
+
+.section2 .text-red {
+  color: red;
+  font-weight: bold;
 }
 
 .section2 .smart {
@@ -40,6 +45,7 @@ td {
 .section3 ul {
   list-style: none;
   padding-left: 0;
+  padding-bottom: 45px;
 }
 
 .section3 .language-red {
@@ -146,4 +152,8 @@ td {
 .section4 .position p {
   color: rgb(255, 255, 255);
   text-shadow: 2px 2px black;
+}
+
+.big-text {
+  padding-top: 20px;
 }
