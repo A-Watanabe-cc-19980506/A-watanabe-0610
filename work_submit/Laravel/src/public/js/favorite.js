@@ -4,24 +4,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const productId = document.getElementById('hidden_product_id').dataset.productId;
     const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    let isSubmitting = false;
 
     favBtn.style.color = favBtn.dataset.liked === '1' ? 'red' : 'gray';
 
     favBtn.addEventListener('click', async () => {
-        const isFav = favBtn.dataset.liked === '1';
-        const method = isFav ? 'DELETE' : 'POST';
+        if (isSubmitting) return;
+        isSubmitting = true;
 
-        const response = await fetch(`/product/${productId}/favorite`, {
-            method,
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': token,
+        try {
+            const isFav = favBtn.dataset.liked === '1';
+            const method = isFav ? 'DELETE' : 'POST';
+
+            const response = await fetch(`/product/${productId}/favorite`, {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': token,
+                }
+            });
+
+            if (response.ok) {
+                favBtn.dataset.liked = isFav ? '0' : '1';
+                favBtn.style.color = isFav ? 'gray' : 'red';
             }
-        });
+        } catch (error) {
 
-        if (response.ok) {
-            favBtn.dataset.liked = isFav ? '0' : '1';
-            favBtn.style.color = isFav ? 'gray' : 'red';
+        } finally {
+            isSubmitting = false;
         }
     });
 });

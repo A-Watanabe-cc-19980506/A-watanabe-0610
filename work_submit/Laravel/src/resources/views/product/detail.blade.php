@@ -45,7 +45,7 @@
                 </button>
                 @endauth
 
-                <p><span class="price">¥{{ number_format($product->price) }}</span>(税込)</p>
+                <p><span class="price">¥{{ number_format($product->price * 1.1) }}</span>(税込)</p>
                 <div class="note">
                     <p><strong>注意事項</strong></p>
                     <p>発送にはご注文から最長で1週間かかります。</p>
@@ -67,7 +67,7 @@
     <span hidden id="hidden_product_id" data-product-id="{{ $product->id }}"></span>
     <span hidden id="hidden_user_id" data-user-id="{{ Auth::id() }}"></span>
 
-    <script src="{{ asset('js/favorite.js') }}"></script>
+    <script src="{{ asset('js/favorite.js') }}?v={{ time() }}"></script>
 </body>
 
 </html>

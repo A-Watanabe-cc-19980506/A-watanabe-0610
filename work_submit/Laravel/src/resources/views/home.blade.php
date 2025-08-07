@@ -57,37 +57,37 @@
                 <img src="{{asset('storage/product/' . $product->image_path) }}" class="product_img" />
               </div>
               <div class="product_bottom">
-                <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
-                <span class="product_price">¥{{ number_format($product->price) }}</span>
+                <span>{{ \Illuminate\Support\Str::limit($product->name, 15, '…') }}</span>&nbsp;&nbsp;
+                <span class="product_price">¥{{ number_format($product->price * 1.1) }}</span>
               </div>
             </div>
           </a>
-          </div>
+        </div>
         @endforeach
       </div>
     </div>
     <!-- お気に入り -->
     <div id="favorite_content">
       @auth
-        <div class="triple_div_parent">
-          @foreach (auth()->user()->favoriteProducts as $product)
-            <div class="triple_div_child">
-              <a class="product_link" href="{{ route('product.detail', $product->id) }}">
-                <div class="product_list_div">
-                  <div class="product_upper">
-                    <img src="{{ asset('storage/product/' . $product->image_path) }}" class="product_img" />
-                  </div>
-                  <div class="product_bottom">
-                    <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
-                    <span class="product_price">¥{{ number_format($product->price) }}</span>
-                  </div>
-                </div>
-              </a>
+      <div class="triple_div_parent">
+        @foreach (auth()->user()->favoriteProducts as $product)
+        <div class="triple_div_child">
+          <a class="product_link" href="{{ route('product.detail', $product->id) }}">
+            <div class="product_list_div">
+              <div class="product_upper">
+                <img src="{{ asset('storage/product/' . $product->image_path) }}" class="product_img" />
+              </div>
+              <div class="product_bottom">
+                <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                <span class="product_price">¥{{ number_format($product->price * 1.1) }}</span>
+              </div>
             </div>
-          @endforeach
+          </a>
         </div>
+        @endforeach
+      </div>
       @else
-        <p>お気に入り機能はログインするとご利用できます。</p>
+      <p>お気に入り機能はログインするとご利用できます。</p>
       @endauth
     </div>
     <!-- カテゴリ -->

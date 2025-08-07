@@ -8,7 +8,7 @@
 <body>
     <h1 style="overflow-wrap:anywhere;">{{ $notification->title }}</h1>
     <div>
-        <p>{{ $notification->text }}</p>
+        <p>{!! nl2br(e($notification->text)) !!}</p>
     </div>
     <a href="{{ route('notification.index') }}">お知らせ一覧へ戻る</a>
 </body>
