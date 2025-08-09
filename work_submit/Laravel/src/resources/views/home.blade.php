@@ -72,7 +72,7 @@
           <img src="{{ asset($category->category_img_path) }}" alt="{{ $category->category }}" class="product_img">
         </div>
         <div class="product_bottom">
-          <span>{{ $category->name }}</span>
+          <span>{{ $category->category }}</span>
         </div>
       </a>
     </div>
