@@ -64,7 +64,7 @@
         <span class="favorite_btn {{ $onFavorite ? 'on_favorite' : '' }}" data-product-id="{{ $product->id }}">♡</span>
         @endif
         <p class="detail_price">
-          <span class="price_color">¥{{ number_format($product->price) }}</span>(税込)</p>
+          <span class="price_color">¥{{ number_format($product->price_with_tax) }}</span>(税込)</p>
         <div class="price_bottom">
             <strong>注意事項</strong>
             <p>発送にはご注文からご到着まで最長で1週間かかります。
@@ -88,11 +88,14 @@
     document.querySelectorAll('.favorite_btn').forEach(function (el) {
       el.addEventListener('click', function (e) {
         e.preventDefault();
+          // 連打防止
+        el.style.pointerEvents = 'none';
 
         const productId = el.getAttribute('data-product-id');
+        const isFavorited = el.classList.contains('on_favorite');
 
         fetch(`/favorite/${productId}`, {
-          method: 'POST',
+          method: isFavorited ? 'DELETE' : 'POST',
           headers: {
             'X-CSRF-TOKEN': token,
             'Content-Type': 'application/json',
@@ -100,10 +103,19 @@
           credentials: 'same-origin',
           body: JSON.stringify({})
         })
-        .then(response => {
-          if (response.ok) {
-            el.classList.toggle('on_favorite');
+        .then(response => response.json())
+        .then(data => {
+          if (data.favorited) {
+            el.classList.add('on_favorite'); // 登録状態
+          } else {
+            el.classList.remove('on_favorite');
           }
+        })
+        .finally(() => {
+          // 1秒後に再度押せるように
+          setTimeout(() => {
+            el.style.pointerEvents = 'auto';
+          }, 1000);
         });
       });
     });

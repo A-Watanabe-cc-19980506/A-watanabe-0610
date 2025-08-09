@@ -48,6 +48,11 @@ class Product extends Model{
 {
     return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
 }
+
+public function getPriceWithTaxAttribute()
+{
+    return floor($this->price * 1.1);
+}
 }
 
 ?>

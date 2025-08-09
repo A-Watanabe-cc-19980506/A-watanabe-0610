@@ -70,8 +70,8 @@
                   <img src="{{ asset($product->image_path) }}" class="photo">
                 </div>
                 <div class="content_buttom">
-                  <span class>{{ $product->name }}</span>
-                  <span class>¥{{ number_format($product->price) }}</span>
+                  <span class="product_name">{{ $product->name }}</span>
+                  <span class>¥{{ number_format($product->price_with_tax) }}</span>
                 </div>
               </div>
             </a>
@@ -98,8 +98,8 @@
                   <img src="{{ asset($product->image_path) }}" class="photo">
                 </div>
                 <div class="content_buttom">
-                  <span class>{{ $product->name }}</span>
-                  <span class>¥{{ number_format($product->price) }}</span>
+                  <span class="product_name">{{ $product->name }}</span>
+                  <span class>¥{{ number_format($product->price_with_tax) }}</span>
                 </div>
               </div>
             </a>

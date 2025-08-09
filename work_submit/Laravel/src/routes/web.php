@@ -63,4 +63,5 @@ Route::get('/notification/{id}', [NotificationController::class, 'show'])->name(
 // お気に入り
 Route::middleware(['auth'])->group(function () {
 Route::post('/favorite/{id}', [FavoriteController::class, 'add'])->name('favorites.add');
+Route::delete('/favorite/{id}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
 });
