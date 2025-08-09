@@ -24,7 +24,6 @@ class UserSeeder extends Seeder
       'email' => 'admin000@sample.com',
       'password' => Hash::make('admin000'),
       'role' => User::ROLE_ADMIN,
-      'name' => '管理者太郎',
     ]);
 
     // 一般ユーザー
@@ -36,7 +35,6 @@ class UserSeeder extends Seeder
       'email' => 'user001@sample.com',
       'password' => Hash::make('user001'),
       'role' => User::ROLE_GENERAL,
-      'name' => '一般次郎',
   ]);
   }
 }

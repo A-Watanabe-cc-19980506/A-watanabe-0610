@@ -8,7 +8,7 @@
   <body>
     <div id="container">
         <p class="title">ログイン</p>
-        <form method="POST" action="{{ route('login.post') }}">
+        <form method="POST" action="{{ route('login') }}">
             @if ($errors->any())
                 <p class="alert alert-danger" style="color: red;">
                     入力された情報に誤りがあります。
@@ -17,7 +17,7 @@
             @csrf  
             <label class="input_label" for="email" style="font-size: 0.9rem; font-weight: bold;">メールアドレス</label>
             <br>
-            <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" value="" required>
+            <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" value="{{ old('email') }}" required>
             <br>
             <label class="input_label" for="password" style="font-size: 0.9rem; font-weight: bold;">パスワード</label>
             <br>

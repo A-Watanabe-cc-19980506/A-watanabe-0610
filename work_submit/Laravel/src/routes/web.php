@@ -16,9 +16,6 @@ use App\Http\Controllers\Admin\ProductController;
 // ユーザーのトップ画面
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// 公開されている商品一覧
-Route::get('/products', [HomeController::class, 'products'])->name('products.index');
-
 // 管理画面グループ
 Route::prefix('admin')->as('admin.')->group(function () {
     // 管理画面トップ

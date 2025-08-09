@@ -50,7 +50,6 @@
 
             <form method="post" action="{{ route('complete') }}">
                 @csrf
-                <input type="hidden" name="password" value="{{ $data['password'] ?? '' }}">
                 <input class="submit_btn2" type="submit" value="登録">
             </form>
         <div class="back_btn">

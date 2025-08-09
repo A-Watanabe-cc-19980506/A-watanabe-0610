@@ -58,7 +58,6 @@ public function complete(Request $request)
 
     User::create([
     
-        'name' => $userData['name'],
         'email' => $userData['email'],
         'password' => Hash::make($userData['password']),
         'last_name_kana' => $data['last_name_kana'],
