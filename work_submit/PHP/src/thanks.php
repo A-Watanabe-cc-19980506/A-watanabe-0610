@@ -4,7 +4,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: work.php');
     exit();
 }
-
 if (
     empty($_POST['csrf_token']) ||
     empty($_SESSION['csrf_token']) ||

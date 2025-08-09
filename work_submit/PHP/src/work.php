@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // トークンがないか違うときは処理を止める
         die('不正なアクセスです');
     }
-    $old = $_POST; // 入力値を保持
+    $old = $_POST; 
     if (empty($_POST["name"])) {
         $error['name'] = "この項目は必須です。";
     } elseif (mb_strlen($_POST["name"]) > 30) {
