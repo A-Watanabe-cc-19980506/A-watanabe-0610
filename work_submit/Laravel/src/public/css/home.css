@@ -67,6 +67,10 @@
     text-decoration: none;
     color: black;
     font-size: 0.8rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer
 }
 
 .products_tub_list {
@@ -98,18 +102,18 @@ input[name="tab_item"] {
 }
 
 #list_content {
-    display: block;
     width: 100%;
+    display: block;
 }
 
 #favorite_content {
-    display: none;
     width: 100%;
+    display: none;
 }
 
 #category_content {
-    display: none;
     width: 100%;
+    display: none;
 }
 
 .logo {
@@ -119,6 +123,7 @@ input[name="tab_item"] {
 .triple_div_parent {
     width: 90%;
     display: flex;
+    flex-wrap: wrap;
     margin: auto;
     justify-content: flex-start;
 }
@@ -140,6 +145,7 @@ input[name="tab_item"] {
 .product_list_div {
     width: 80%;
     margin: 0 auto;
+    height: 300px;
 }
 
 .product_img {
@@ -165,4 +171,15 @@ input[name="tab_item"] {
 
 #container {
     padding-top: 50px;
+    border-top: solid 1px lightgray;
+}
+
+.category-title {
+    text-align: center;
+}
+
+.category_list_div {
+    width: 100%;
+    margin: 0 auto;
+    height: 300px;
 }

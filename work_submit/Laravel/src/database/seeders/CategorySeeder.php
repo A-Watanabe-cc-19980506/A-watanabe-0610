@@ -8,9 +8,9 @@ class CategorySeeder extends Seeder
     public function run()
     {
         DB::table('categories')->insert([
-            ['category' => 'ファッション'],
-            ['category' => 'ホビー'],
-            ['category' => '書籍'],
+            ['category' => 'ファッション' ,'category_img_path' => 'img/fashion.jpg'],
+            ['category' => 'ホビー' , 'category_img_path' => 'img/toys.jpg'],
+            ['category' => '書籍' , 'category_img_path' => 'img/books.jpg'],
         ]);
     }
 }
