@@ -26,10 +26,10 @@ class Notification extends Model{
 
   public function scopeActive($query)
     {
-      $now = Carbon::now();
+      $today = Carbon::now()->toDateString();
 
-    return $query->where('start_at', '<=', $now)
-                 ->where('end_at', '>=', $now);
+    return $query->where('start_at', '<=', $today)
+                 ->where('end_at', '>=', $today);
 }
 }
 
