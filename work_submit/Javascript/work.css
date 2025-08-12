@@ -110,7 +110,7 @@ html {
     left: 0;
     z-index: 9999;
     width: 100%;
-    height: 10%;
+    height: 100%;
     background: #fff;
     transition: .3s ease-in-out;
     transform: translateX(-105%);
@@ -237,11 +237,13 @@ html {
     text-align: center;
     font-family: Serif;
   }
+  /*本文テキスト */
   .content_text{
     opacity: 0;
     overflow-wrap: normal;
     font-family: Serif;
   }
+  
   
   .content_text_after{
     opacity: 1;
