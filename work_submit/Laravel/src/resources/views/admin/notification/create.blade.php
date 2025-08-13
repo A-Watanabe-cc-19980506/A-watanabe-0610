@@ -3,7 +3,7 @@
 @section('title', 'お知らせ追加')
 
 @section('head')
-  <link rel="stylesheet" href="{{ asset('css/admin_notification.css') }}?v=1.4">
+  <link rel="stylesheet" href="{{ asset('css/admin/notification.css') }}?v=1.4">
 @endsection
 
 @section('content')

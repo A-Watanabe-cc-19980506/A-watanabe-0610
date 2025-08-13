@@ -3,12 +3,12 @@
 @section('title', '商品詳細')
 
 @section('head')
-  <link rel="stylesheet" href="{{ asset('css/admin_product.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/admin/product.css') }}">
 @endsection
 
 @section('content')
 <div id="container">
-  <form method="POST" action="{{ route('admin.products.update', ['id' => $product->id]) }}" enctype="multipart/form-data">
+  <form method="POST" action="{{ route('admin.products.update', ['product' => $product->id]) }}" enctype="multipart/form-data">
     @csrf
     @method('PUT')
 

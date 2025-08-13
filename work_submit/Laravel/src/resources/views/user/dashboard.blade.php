@@ -18,8 +18,8 @@
     <div class="end-section">
       <ul class="header_ul">
         <li class="header_li"><a class="li_a" href="{{ url('/work/laravel/notification/list') }}">お知らせ</a></li>
-        <li class="header_li"><a class="li_a" href="{{ url('/work/laravel/login') }}">ログイン</a></li>
-        <li class="header_li"><a class="li_a" href="{{ url('/work/laravel/registration/index') }}">会員登録</a></li>
+        <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
+        <li class="header_li"><a class="li_a" href="{{ route('register.form') }}">会員登録</a></li>
       </ul>
     </div>
   </div>

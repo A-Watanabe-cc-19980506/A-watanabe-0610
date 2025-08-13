@@ -3,7 +3,7 @@
 @section('title', '商品追加')
 
 @section('head')
-  <link rel="stylesheet" href="{{ asset('css/admin_product.css') }}?v=1.9">
+  <link rel="stylesheet" href="{{ asset('css/admin/product.css') }}?v=1.9">
 @endsection
 
 @section('content')

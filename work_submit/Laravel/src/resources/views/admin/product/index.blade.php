@@ -3,7 +3,7 @@
 @section('title', '商品一覧')
 
 @section('head')
-<link rel="stylesheet" href="{{ asset('css/admin_product.css') }}?v=1.5">
+<link rel="stylesheet" href="{{ asset('css/admin/product.css') }}?v=1.5">
 @endsection
 
 @section('content')
@@ -26,10 +26,10 @@
       <td>{{ $product->category->name ?? '不明' }}</td>
       <td>{{ $product->price }}円</td>
       <td>
-        <a href="{{ route('admin.products.show', $product->id) }}">詳細</a>
+        <a href="{{ route('admin.products.show', $product) }}">詳細</a>
       </td>
       <td>
-        <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" onsubmit="return confirm('削除しますか?')">
+        <form action="{{ route('admin.products.destroy', $product) }}" method="POST" onsubmit="return confirm('削除しますか?')">
          @csrf
          @method('DELETE')
          <button type="submit" class="delete_btn">削除</button>
