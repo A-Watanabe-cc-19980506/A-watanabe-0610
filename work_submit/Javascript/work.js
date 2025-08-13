@@ -8,18 +8,17 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 500);
 });
 
-  // 健康
+  // 〇の中の文字
 window.addEventListener('DOMContentLoaded', () => {
-  const circle = document.querySelectorAll('.circle_title');
+  const texts = document.querySelectorAll('.circle_title');
 
   setTimeout(() => {
-    circle.forEach((el) => {
-      el.classList.add('.circle_title_after2');
+    texts.forEach((el) => {
+      el.classList.add('circle_title_after');
     });
   }, 500); 
 });
-
-  // 本文
+  // 各本文
 window.addEventListener('DOMContentLoaded', () => {
   const texts = document.querySelectorAll('.content_text');
 
@@ -30,12 +29,37 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 500); 
 });
 
-   //健康〇の部分
-window.addEventListener('document.getElementsByClassName', () => {
-  const text = document.querySelector('.title_bg');
+   //各〇の部分
+window.addEventListener('DOMContentLoaded', () => {
+  const texts = document.querySelectorAll('.title_bg1');
 
   setTimeout(() => {
-    text.classList.remove('.title_bg');
-    text.classList.add('circle_title_after1');
-  }, 500);
+    texts.forEach((el) => {
+      el.classList.add('bg_color_1');
+    });
+  }, 500); 
 });
+
+window.addEventListener('DOMContentLoaded', () => {
+  const texts = document.querySelectorAll('.title_bg2');
+
+  setTimeout(() => {
+    texts.forEach((el) => {
+      el.classList.add('bg_color_2');
+    });
+  }, 500); 
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  const texts = document.querySelectorAll('.title_bg3');
+
+  setTimeout(() => {
+    texts.forEach((el) => {
+      el.classList.add('bg_color_3');
+    });
+  }, 500); 
+});
+
+//ボタンクリックで画像変化【作業途中】
+const btn1 = document.getElementById('select_1');
+const allButtons = document.getElementsByClassName('select_button');
