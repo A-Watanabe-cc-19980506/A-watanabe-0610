@@ -206,30 +206,30 @@ html {
     text-align: center;
     line-height: 100px;
   }
-  .bg_color_1{
+  .ball_1{
     opacity: 1;
     background-color: #ff7f50;
     transition: background-color 2s;
   } 
   
-  .bg_color_2{
+  .ball_2{
     opacity: 1;
     background-color: #e0c0c0;
     transition: background-color 2s;
   }
   
-  .bg_color_3{
+  .ball_3{
     opacity: 1;
     background-color: #D5EAD8;
     transition: background-color 2s;
   }
   
-  .circle_title{
+  .ballmozi{
     text-align: center;
     font-family: Serif;
     opacity: 0;
   }
-  .circle_title_after{
+  .ballmozi_after{
     opacity: 1;
     transition: opacity 3s;
   }
@@ -245,14 +245,14 @@ html {
     font-family: Serif;
   }
   /*本文テキスト */
-  .content_text{
+  .bun{
     opacity: 0;
     overflow-wrap: normal;
     font-family: Serif;
   }
   
   
-  .content_text_after{
+  .bun_after{
     opacity: 1;
     transition: opacity 3s;
   }
@@ -298,21 +298,21 @@ html {
     position: relative;
   }
   
-  .slider_div{
+  .kirikae{
     width: 100%;
     position: absolute;
     display:flex;
   }
   
-  .slider_div_hide{
+  .kirikae_hide{
     display:none;
   }
   
-  .photo_div{
+  .gazou_div{
     width: 50%;
   }
   
-  .photo{
+  .gazou{
     width: 100%;
     height: 75Vh;
     object-fit: cover;
@@ -537,7 +537,7 @@ html {
       display: none;
     }
   
-    .photo_div{
+    .gazou_div{
       display: none;
     }
   
