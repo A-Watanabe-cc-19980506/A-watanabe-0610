@@ -43,9 +43,6 @@
             <label class="input_label2" for="email">メールアドレス</label>
             <br>
             <input class="text_input_w100" value="{{ $data['email'] ?? '' }}" id="email" type="email" readonly>
-            <label class="input_label2" for="password">パスワード</label>
-            <br>
-            <input class="text_input_w100" value="********" type="password" readonly>
             <br>
 
             <form method="post" action="{{ route('complete') }}">
