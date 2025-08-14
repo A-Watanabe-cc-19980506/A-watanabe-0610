@@ -164,6 +164,8 @@ form {
   width: 100%;
   border: solid 1px lightgray;
   height: 80%;
+  align-items: center;
+  display: flex;
 }
 
 .text_input_w100 {

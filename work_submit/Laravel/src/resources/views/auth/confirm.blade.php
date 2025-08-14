@@ -11,7 +11,7 @@
                 <div class="input_part">
                     <div class="div_w_95">
                         <label class="input_label2" for="last_name_kana">セイ</label>
-                        <input class="text_input2" value="{{ $data['last_name_kana'] ?? '' }}" type="text" id="last_name_kana" readonly>
+                        <div class="text_input2">{{ $data['last_name_kana'] ?? '' }}</div>
                     </div>
                     <div class="div_w_5"></div>
                 </div>
@@ -19,7 +19,7 @@
                     <div class="div_w_5"></div>
                     <div class="div_w_95">
                         <label class="input_label2" for="first_name_kana">メイ</label>
-                        <input class="text_input2" value="{{ $data['first_name_kana'] ?? '' }}" type="text" id="first_name_kana" readonly>
+                        <div class="text_input2">{{ $data['first_name_kana']?? '' }}</div>
                     </div>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                 <div class="input_part">
                     <div class="div_w_95">
                         <label class="input_label2" for="last_name_kanji">姓</label>
-                        <input class="text_input2" value="{{ $data['last_name_kanji'] ?? '' }}" type="text" id="last_name_kanji" readonly>
+                        <div class="text_input2">{{ $data['last_name_kanji']?? '' }}</div>
                     </div>
                     <div class="div_w_5"></div>
                 </div>
@@ -36,13 +36,13 @@
                     <div class="div_w_95">
                         <label class="input_label2" for="first_name_kanji">名</label>
                         <br>
-                        <input class="text_input2" value="{{ $data['first_name_kanji'] ?? '' }}" type="text" id="first_name_kanji" readonly>
+                        <div class="text_input2">{{ $data['first_name_kanji']?? '' }}</div>
                     </div>
                 </div>
             </div>
             <label class="input_label2" for="email">メールアドレス</label>
             <br>
-            <input class="text_input_w100" value="{{ $data['email'] ?? '' }}" id="email" type="email" readonly>
+            <div class="text_input_w100">{{ $data['email']?? '' }}</div>
             <br>
 
             <form method="post" action="{{ route('complete') }}">
