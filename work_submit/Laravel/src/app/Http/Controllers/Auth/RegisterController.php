@@ -51,12 +51,12 @@ public function complete(Request $request)
         return redirect()->route('register');
     }
 
-    $userData['password'] = Session::get('register_password'); 
+    $password = Session::get('register_password'); 
 
     User::create([
     
         'email' => $data['email'],
-        'password' => Hash::make($userData['password']),
+        'password' => Hash::make($password),
         'last_name_kana' => $data['last_name_kana'],
         'first_name_kana' => $data['first_name_kana'],
         'last_name_kanji' => $data['last_name_kanji'],

@@ -14,7 +14,8 @@ use App\Http\Controllers\Admin\ProductController;
 */
 
 // ユーザーのトップ画面
-Route::get('/', [HomeController::class, 'index'])->name('home');
+// Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [AdminController::class, 'index'])->name('index');
 
 // 管理画面グループ
 Route::prefix('admin')->as('admin.')->group(function () {
