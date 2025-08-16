@@ -14,10 +14,16 @@
 
     <label class="input_label" for="name">商品名</label>
     <input type="text" class="text_input_w100" name="name" id="name" value="{{ $product->name }}" required maxlength="255">
+    @error('name')
+      <div class="error_msg">{{ $message }}</div>
+    @enderror
     <br>
 
     <label class="input_label" for="price">値段</label>
     <input type="number" class="text_input_w100" name="price" id="price" value="{{ $product->price }}" required min="0" max="999999999">
+    @error('price')
+      <div class="error_msg">{{ $message }}</div>
+    @enderror
     <br>
 
     <p class="label">カテゴリ</p>
@@ -29,6 +35,9 @@
     @if ($product->image_path)
       <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="product_div">
     @endif
+    @error('image_path')
+      <div class="error_msg">{{ $message }}</div>
+    @enderror
     <br>
 
     <input class="submit_btn" type="submit" value="更新">

@@ -91,9 +91,11 @@
 
 .error_msg_1{
     margin-bottom: 20px;
+    color: red;
 }
 
 .error_msg_2{
     margin-top: -27px;
     margin-bottom: 46px;
+    color: red;
 }
