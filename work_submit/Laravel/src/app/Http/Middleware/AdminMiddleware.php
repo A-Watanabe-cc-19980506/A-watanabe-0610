@@ -8,9 +8,12 @@ use App\Models\User;
 class AdminMiddleware
 {
     public function handle($request, Closure $next){
-        if (Auth::check() && Auth::user()->role === User::ROLE_ADMIN) {
-            return $next($request);
-        }
-         return redirect()->route('user.dashboard');
+    if (!Auth::check()) {
+        return redirect()->route('user.dashboard');
+    }
+    if (Auth::user()->role !== User::ROLE_ADMIN){
+        return redirect()->route('user.dashboard');
+    }
+    return $next($request);
     }
 }

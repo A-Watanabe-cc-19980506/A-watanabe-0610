@@ -13,8 +13,9 @@ class UserSeeder extends Seeder
    *
    * @return void
    */
-  public function run()
-  {
+  public function run(){
+    $email = 'admin000@sample.com';
+    if (!User::where('email', $email)->exists()) {
     DB::table('users')->insert([
       'last_name_kana' => 'カンリシャ',
       'first_name_kana' => 'タロウ',
@@ -25,4 +26,5 @@ class UserSeeder extends Seeder
       'role' => User::ROLE_ADMIN,
     ]);
   }
+}
 }
