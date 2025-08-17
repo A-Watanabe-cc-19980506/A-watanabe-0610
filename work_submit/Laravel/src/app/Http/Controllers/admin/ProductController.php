@@ -21,10 +21,10 @@ class ProductController extends Controller
     private function getProducts()
     {
         //商品情報
-        $id = Product::select('id')->get();
-        $name = Product::select('name')->get();
-        $price = Product::select('price')->get();
-        $image_path = Product::select('image_path')->get();
+        $id = Product::select('id')->get()->flatten()->toArray();
+        $name = Product::select('name')->get()->flatten()->toArray();
+        $price = Product::select('price')->get()->flatten()->toArray();
+        $image_path = Product::select('image_path')->get()->flatten()->toArray();
         $categoryId = Product::with('category:id,category')->get();
         $category = $categoryId->pluck('category')->flatten()->toArray();
 
