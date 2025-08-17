@@ -78,11 +78,7 @@ class ProductController extends Controller
 
             //データベースの商品情報をまとめて取得
             $productInfo = $this->getProducts();
-            $productInfo = [
-                'image' => $productInfo->input('image_path'),
-                'error_msg' => []
-            ];
-
+            
             return view('admin.product.list', ['productInfo' => $productInfo]);
         }else{
             $error_msg = '存在しないカテゴリです。';
