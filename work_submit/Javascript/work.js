@@ -1,13 +1,14 @@
 //スクロール
 const Fadelnelements = () => {
   const context = document.querySelectorAll(".content_text");
-  const displayPos = window.innerHeight * 0.8;""
+  const displayPos = window.innerHeight * 0.8;
 
   context.forEach((context) => {
     const contextPos = context.getBoundingClientRect().top;
-    if(displayPos > contextPos){
+    if(displayPos > contextPos)
+      {
         context.classList.add("after");
-    }
+      }
   });
 };
 
@@ -15,17 +16,31 @@ const Fadelnelements = () => {
 window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
 
-$(function(){
-const selectbutton =$(".select_button"),
-  sliderbutton = $(".slider_div");
+//画像きりかえ
+const btn = document.getElementsByClassName(".select_button");
 
-  selectbutton.on("click", function(){
-    let index = selectbutton.index(this);
+const slider = document.getElementsByClassName(".slider_div");
 
-    selectbutton.removeClass("is-active");
-    sliderbutton.removeClass("is-active");
-
-    selectbutton.eq(index).addClass("is-active");
-    sliderbutton.eq(index).addClass("is-active");
-  });
+btn.addEventListener('click',() =>{
+  if(slider.classList.contains(".slider_div_hide")){
+    slider.classList.remove(".slider_div_hide");
+  }
+    else
+  {
+    slider.classList.add(".slider_div_hide");
+  }
 });
+
+window.onload = function()
+{
+  const nav = document.getElementById('nav-wrapper');
+  const hamburger = document.getElementById('js-hamburger');
+  const blackBg = document.getElementById('js-black-bg');
+
+  hamburger.addEventListener('click',function(){
+    nav.classList.toggle('open');
+  });
+  blackBg.addEventListener('click',function(){
+    nav.classList.remove('open');
+  });
+};

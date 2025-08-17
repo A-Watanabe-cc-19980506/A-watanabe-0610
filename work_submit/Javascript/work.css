@@ -297,6 +297,9 @@ html {
     display: flex;
   }
 
+  .slider_div_hide{
+    display:none;
+  }
   .photo_div{
     width: 50%;
   }
