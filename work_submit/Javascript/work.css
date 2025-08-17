@@ -161,18 +161,9 @@ html {
   font-family: Serif;
 }
 
-.top_text_before {
-  opacity: 0;
-}
-
-.top_text_after {
-  opacity: 1;
-  transition: opacity 3s;
-}
-
 /*画像にアニメーションをつける*/
 .top_text {
-  animation: fadeIn 2.5s ease 0.5s 1 normal;
+  animation: fadeIn 6s ease 0.5s 1 normal;
 }
 
 @keyframes fadeIn {
@@ -318,15 +309,15 @@ html {
 /*丸の図形表示アニメーション*/
 
 .bg_color_1 {
-  animation-delay: 1s;
+  animation-delay: 0.5s;
 }
 
 .bg_color_2 {
-  animation-delay: 2s;
+  animation-delay: 1s;
 }
 
 .bg_color_3 {
-  animation-delay: 3s;
+  animation-delay: 1.5s;
 }
 
 @keyframes fadeIn {
@@ -474,9 +465,6 @@ html {
 .select_3 {
   background-color: #dc143c;
 }
-
-/*スライドの切り替わり*/
-
 
 /*フォームの場所*/
 .sub_title {
@@ -633,15 +621,15 @@ footer {
   }
 
   .slider_content_1 {
-    background-image: url('../img/orange.jpg');
+    background-image: url('img/orange.jpg');
   }
 
   .slider_content_2 {
-    background-image: url('../img/grape.jpg');
+    background-image: url('img/grape.jpg');
   }
 
   .slider_content_3 {
-    background-image: url('../img/strawberry.jpg');
+    background-image: url('img/strawberry.jpg');
   }
 
   .content_title {
