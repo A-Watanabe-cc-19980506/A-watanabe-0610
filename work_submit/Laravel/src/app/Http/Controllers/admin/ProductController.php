@@ -21,19 +21,19 @@ class ProductController extends Controller
     private function getProducts()
     {
         //商品情報
-        $id = Product::all()->pluck('id')->toArray();
-        $name = Product::all()->pluck('name')->toArray();
-        $price = Product::all()->pluck('price')->toArray();
-        $category = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
-        for( $i = 0 ;$i < count($id) ;$i++){
-            $category[$i] = (array)$category[$i];
-        }
+        $id = Product::select('id')->get();
+        $name = Product::select('name')->get();
+        $price = Product::select('price')->get();
+        $image_path = Product::select('image_path')->get();
+        $categoryId = Product::with('category:id,category')->get();
+        $category = $categoryId->pluck('category')->flatten()->toArray();
 
         $productInfo = [
             'id' => $id,
             'name' => $name,
             'price' => $price,
-            'category' => $category
+            'category' => $category,
+            'image_path' => $image_path
         ];
 
         return $productInfo;
@@ -77,22 +77,9 @@ class ProductController extends Controller
             ]);
 
             //データベースの商品情報をまとめて取得
-            $id = Product::all()->pluck('id')->toArray();
-            $name = Product::all()->pluck('name')->toArray();
-            $price = Product::all()->pluck('price')->toArray();
-
-            $category = DB::table('products')->join('categories','categories.id', '=', 'products.category_id')->select('category')->get()->toArray();
-            for( $i = 0 ;$i < count($id) ;$i++){
-                $category[$i] = (array)$category[$i];
-            }
-            $products = Product::select('id', 'name', 'price', 'image_path')->get();
-
+            $productInfo = $this->getProducts();
             $productInfo = [
-                'id' => $id,
-                'name' => $name, 
-                'price' => $price,
-                'image' => $products->pluck('image_path')->toArray(),
-                'category' => $category,
+                'image' => $productInfo->input('image_path'),
                 'error_msg' => []
             ];
 
