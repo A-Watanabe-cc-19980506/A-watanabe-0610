@@ -27,6 +27,7 @@ class CheckCategoryIdRule implements Rule
     public function passes($attribute, $value)
     {
         $checkCategoryId = Category::all()->where('id', $value)->isEmpty();
+        
         if($checkCategoryId){    
             return false;
         }else{
