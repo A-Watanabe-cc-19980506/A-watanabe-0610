@@ -22,7 +22,7 @@
       <td>{{ $notice->title }}</td>
       <td>{{ $notice->start_at }}</td>
       <td>{{ $notice->end_at }}</td>
-      <td><a href="{{ Route('admin.notice.details', $notice->id) }}">詳細</a></td>
+      <td><a href="{{ Route('admin.notice.edit', $notice->id) }}">詳細</a></td>
       <td><form action="{{ Route('admin.notice.destroy', $notice->id) }}" method="POST"
         onsubmit="return confirm('削除しますか?')" style="display:inline">
         @csrf
@@ -32,7 +32,7 @@
     </tr>
   @endforeach
   </table>
-  <a href="{{ route('admin.admin') }}">戻る</a>
+  <a href="{{ route('admin.index') }}">戻る</a>
 </body>
 
 </html>

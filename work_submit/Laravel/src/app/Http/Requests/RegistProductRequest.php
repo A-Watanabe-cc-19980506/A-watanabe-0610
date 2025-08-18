@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use App\Rules\CheckCategoryIdRule;
+use App\Rules\CheckCategoryidRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegistProductRequest extends FormRequest
@@ -25,7 +25,7 @@ class RegistProductRequest extends FormRequest
     public function rules()
     {
         return [
-            'category_id' => ['required', new CheckCategoryIdRule()],
+            'category_id' => ['required', new CheckCategoryidRule()],
             'name' => 'required|max:255',
             'price' => 'required|digits_between:1,9',
             'image_path' => 'required',

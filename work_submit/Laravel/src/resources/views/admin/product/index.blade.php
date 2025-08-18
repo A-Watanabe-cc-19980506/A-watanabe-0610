@@ -22,17 +22,15 @@
     <tr>
       <td>{{ $product->id }}</td>
       <td>{{ $product->name }}</td>
-      @if ($product->getCategoryAttribute() === '1')
-      <td>ファッション</td>
-    @elseif($product->getCategoryAttribute() === '2')
-      <td>ホビー</td>
-    @elseif($product->getCategoryAttribute() === '3')
-      <td>書籍</td>
-    @else
-      <td>その他</td>
+      @if ($product->category->category === 'ファッション')
+      <td>{{ $product->category->category }}</td>
+    @elseif ($product->category->category === 'ホビー')
+      <td>{{ $product->category->category }}</td>
+    @elseif ($product->category->category === '書籍')
+      <td>{{ $product->category->category }}</td>
     @endif
       <td>{{ $product->price }}</td>
-      <td><a href="{{ Route('admin.product.details', $product->id) }}">詳細</a></td>
+      <td><a href="{{ Route('admin.product.edit', $product->id) }}">詳細</a></td>
       <td>
       <form action="{{ Route('admin.product.destroy', $product->id) }}" method="POST"
         onsubmit="return confirm('削除しますか?')" style="display:inline">
@@ -44,7 +42,7 @@
     </tr>
   @endforeach
   </table>
-  <a href="{{ route('admin.admin') }}">戻る</a>
+  <a href="{{ route('admin.index') }}">戻る</a>
 </body>
 
 </html>

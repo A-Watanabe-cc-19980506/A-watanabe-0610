@@ -13,15 +13,15 @@ use Illuminate\Http\Request;
 // 登録画面
 class ProductController extends Controller
 {
-  public function add()
+  public function create()
   {
-    return view('admin.product.add');
+    $categories = Category::all();
+    return view('admin.product.create',compact('categories'));
   }
 
   //商品登録処理
-  public function register(RegistProductRequest $request)
+  public function store(RegistProductRequest $request)
   {
-
     $product = new Product();
     $product->category_id = $request->category_id;
     $product->name = $request->name;
@@ -29,22 +29,23 @@ class ProductController extends Controller
     $product->image_path = $request->file('image_path')->store('/tmp', 'public');
     $product->save();
 
-    return redirect()->route('admin.product.list');
+    return redirect()->route('admin.product.index');
   }
 
   // 一覧表示
-  public function list(Request $request)
+  public function index(Request $request)
   {
     $products = Product::all();
-
-    return view('admin.product.list', compact('products'));
+    $categories = Category::all();
+    return view('admin.product.index', compact('products','categories'));
   }
 
   //詳細更新画面
-  public function details($id)
+  public function edit($id)
     {
       $products =  Product::find($id); 
-      return view('admin.product.details', compact('products'));
+      $categories = Category::all();
+      return view('admin.product.edit', compact('products','categories'));
     }
 
   //削除
@@ -53,7 +54,7 @@ class ProductController extends Controller
     $products = Product::find($id);
         // レコードを削除
         $products->delete();
-    return redirect()->route('admin.product.list');
+    return redirect()->route('admin.product.index');
   }
 
   // 更新処理
@@ -61,7 +62,7 @@ class ProductController extends Controller
     {
         $products = Product::find($id);
         $updateProduct = $products->updateProduct($request, $products);
-        return redirect()->route('admin.product.list');
+        return redirect()->route('admin.product.index');
     }
 
 

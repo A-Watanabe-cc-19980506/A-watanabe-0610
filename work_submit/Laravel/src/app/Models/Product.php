@@ -21,27 +21,12 @@ class Product extends Model
     ];
 
     protected $appends = [
-        'category',
         'taxed_price'
     ];
 
     public function category()
     {
-        return $this->belongsTo('App\Models\Category');
-    }
-
-    public function getCategoryAttribute()
-    {
-        if ($this->category_id) {
-            return Category::find($this->category_id)?->category ?? '不明';
-        }
-
-        return match ($this->attributes['category']) {
-            '1' => 'ファッション',
-            '2' => 'ホビー',
-            '3' => '書籍',
-            default => 'その他',
-        };
+        return $this->belongsTo(Category::class);
     }
 
 // 削除処理

@@ -10,13 +10,13 @@ use Illuminate\Http\Request;
 class NoticeController extends Controller
 {
 // 登録画面
-  public function add()
+  public function create()
   {
-    return view('admin.notice.add');
+    return view('admin.notice.create');
   }
 
   // 登録処理
-  public function register(RegistNoticeRequest $request)
+  public function store(RegistNoticeRequest $request)
   {
 
     $Notifications = new Notification();
@@ -26,14 +26,14 @@ class NoticeController extends Controller
     $Notifications->end_at = $request->end_at;
     $Notifications->save();
 
-    return redirect()->route('admin.notice.list');
+    return redirect()->route('admin.notice.index');
   }
 
   // お知らせ一覧
-  public function list(Request $request)
+  public function index(Request $request)
   {
     $notifications = Notification::all();
-    return view('admin.notice.list', compact('notifications'));
+    return view('admin.notice.index', compact('notifications'));
   }
 
   // 削除処理
@@ -42,14 +42,14 @@ class NoticeController extends Controller
     $notifications =Notification ::find($id);
         // レコードを削除
         $notifications->delete();
-    return redirect()->route('admin.notice.list');
+    return redirect()->route('admin.notice.index');
   }
 
   // 更新画面
-  public function details($id)
+  public function edit($id)
     {
       $notifications =  Notification::find($id); 
-      return view('admin.notice.details', compact('notifications'));
+      return view('admin.notice.edit', compact('notifications'));
     }
 
   // 更新処理
@@ -57,6 +57,6 @@ class NoticeController extends Controller
     {
         $notifications =Notification ::find($id);
         $updatenotification = $notifications->updatenotifications($request, $notifications);
-        return redirect()->route('admin.notice.list');
+        return redirect()->route('admin.notice.index');
     }
 }

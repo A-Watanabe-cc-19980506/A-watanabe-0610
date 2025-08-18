@@ -8,6 +8,7 @@
     <div id="container">
       <form method="post" action="{{ Route('admin.product.update',$products->id) }}" enctype="multipart/form-data">
         @csrf
+        @method('PUT')
         <label class="input_label" for="name">商品名</label>
         <input type="text" class="text_input_w100" name="name" id="name" value="{{ $products->name }}" required maxlength="255">
         @error('name')
@@ -21,12 +22,12 @@
     @enderror
         <br>
         <p class="label">カテゴリ</p>
-        @if ($products->getCategoryAttribute()==='1')
-        <span>ファッション</span>
-        @elseif($products->getCategoryAttribute()==='2')
-        <span>ホビー</span>
-        @elseif($products->getCategoryAttribute()==='3')
-        <span>書籍</span>
+        @if ($products->category->category === 'ファッション')
+        <span>{{ $products->category->category }}</span>
+        @elseif($products->category->category === 'ホビー')
+        <span>{{ $products->category->category }}</span>
+        @elseif($products->category->category === '書籍')
+        <span>{{ $products->category->category }}</span>
         @else
         <span>その他</span>
         @endif
@@ -38,7 +39,7 @@
         <input class="submit_btn" type="submit" value="更新">
       </form>
       <div class="back_btn">
-        <a href="{{ route('admin.product.list') }}">戻る</a>
+        <a href="{{ route('admin.product.index') }}">戻る</a>
       </div>
     </div>
   </body>
