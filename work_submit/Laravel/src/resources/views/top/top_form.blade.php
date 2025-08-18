@@ -21,7 +21,7 @@
           <li class="header_li"><a href="">お知らせ</a></li>
           @if(Auth::check())
           @if(Auth::user()->role === 1)
-        <li class="header_li"><a href="{{ route('admin.admin') }}">管理画面</a></li>
+        <li class="header_li"><a href="{{ route('admin.index') }}">管理画面</a></li>
         @endif
           <li class="header_li"><a href="{{ route('logout')}}">ログアウト</a></li>
       @else
