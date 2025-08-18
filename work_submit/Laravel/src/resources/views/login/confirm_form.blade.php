@@ -11,7 +11,6 @@
   <div id="container">
     <p class="title">以下の内容で登録します。お間違いないですか？</p>
 
-    <!-- <input type="hidden" name="_token" value="M2kjtyGzpptXrLz54nmkJN1jiqAEeKrrb7vaEKoH"> -->
     <div class="input_row">
       <div class="input_part">
         <label class="input_label" for="last_name_kana">セイ<label>

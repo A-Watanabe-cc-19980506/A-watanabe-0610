@@ -17,7 +17,7 @@ class AdminAllowMiddleware
      */
     public function handle(Request $request, Closure $next): Response
 {
-    if(auth()->user()->role == User::ADMIN) {
+    if(auth()->user()?->role == User::ADMIN) {
         return $next($request);
     }
 

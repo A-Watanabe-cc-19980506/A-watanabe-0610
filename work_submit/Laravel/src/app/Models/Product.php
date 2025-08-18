@@ -21,20 +21,34 @@ class Product extends Model
     ];
 
     protected $appends = [
-        'category',
         'taxed_price'
     ];
 
-    public function category(){
-        return $this->belongsTo('App\Models\Category');
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
 
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+// 削除処理
+    public function deleteProductById($id)
+    {
+        return $this->destroy($id);
     }
 
-    public function getTaxedPriceAttribute(){
+// 更新処理
+public function updateproduct($request, $product)
+    {
+        $result = $product->fill([
+            'name' => $request->name,
+            'price' => $request->price
+        ])->save();
+
+        return $result;
+    }
+
+    public function getTaxedPriceAttribute()
+    {
         return $this->price * 1.10;
     }
-    
+
 }
