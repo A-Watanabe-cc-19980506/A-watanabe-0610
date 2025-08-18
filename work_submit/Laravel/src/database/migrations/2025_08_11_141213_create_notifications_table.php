@@ -19,7 +19,7 @@ class CreateNotificationsTable extends Migration
             $table->text('content');
             $table->date('start_date');
             $table->date('end_date');
-            $table->boolean('deleted_flag')-> default(false);
+            $table->softDeletes();
             $table->timestamps();
         });
     }
