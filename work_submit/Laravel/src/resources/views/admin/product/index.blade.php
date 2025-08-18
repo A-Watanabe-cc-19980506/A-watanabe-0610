@@ -22,18 +22,11 @@
     <tr>
       <td>{{ $product->id }}</td>
       <td>{{ $product->name }}</td>
-      @if ($product->category->category === 'ファッション')
       <td>{{ $product->category->category }}</td>
-    @elseif ($product->category->category === 'ホビー')
-      <td>{{ $product->category->category }}</td>
-    @elseif ($product->category->category === '書籍')
-      <td>{{ $product->category->category }}</td>
-    @endif
       <td>{{ $product->price }}</td>
       <td><a href="{{ Route('admin.product.edit', $product->id) }}">詳細</a></td>
       <td>
-      <form action="{{ Route('admin.product.destroy', $product->id) }}" method="POST"
-        onsubmit="return confirm('削除しますか?')" style="display:inline">
+      <form action="{{ Route('admin.product.destroy', $product->id) }}" method="POST" onsubmit="return confirm('削除しますか?')" class="delete_line">
         @csrf
         @method('DELETE')
         <button type="submit" class="btn_delete">削除</button>

@@ -12,28 +12,20 @@
         <label class="input_label" for="name">商品名</label>
         <input type="text" class="text_input_w100" name="name" id="name" value="{{ $products->name }}" required maxlength="255">
         @error('name')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+          <div class="error_message">{{ $message }}</div>
+        @enderror
         <br>
         <label class="input_label" for="price">値段</label>
         <input type="number" class="text_input_w100" name="price" id="price" value="{{ $products->price }}" required min="0" max="999999999">
         @error('price')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+          <div class="error_message">{{ $message }}</div>
+        @enderror
         <br>
         <p class="label">カテゴリ</p>
-        @if ($products->category->category === 'ファッション')
         <span>{{ $products->category->category }}</span>
-        @elseif($products->category->category === 'ホビー')
-        <span>{{ $products->category->category }}</span>
-        @elseif($products->category->category === '書籍')
-        <span>{{ $products->category->category }}</span>
-        @else
-        <span>その他</span>
-        @endif
         <input type="hidden" name="id" value="{{ $products->id }}">
         <br>
-        <p class="label" style="margin-top:30px;">商品画像</p>
+        <p class="image_label">商品画像</p>
         <img src="{{ asset('storage/'.$products->image_path) }}" alt="画像" class="product_div">
         <br>
         <input class="submit_btn" type="submit" value="更新">

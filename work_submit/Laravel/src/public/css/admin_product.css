@@ -26,6 +26,12 @@
     font-weight:bold;
 }
 
+.image_label{
+    font-size: 0.9rem;
+    font-weight:bold;
+    margin-top:30px
+}
+
 p{
     margin: 0;
 }
@@ -44,6 +50,10 @@ p{
 
 .submit_btn:hover{
     cursor:hand;
+}
+
+.delete_line{
+    display:inline
 }
 
 .back_btn a {

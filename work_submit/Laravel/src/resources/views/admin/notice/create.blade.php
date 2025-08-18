@@ -14,29 +14,29 @@
       <br>
       <input class="text_input_w100" type="text" name="title" value="{{ old('title') }}" required maxlength="255">
       @error('title')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <label class="input_label" for="text">お知らせ内容</label>
       <br>
       <textarea  class="text_input_w101" name="text"  required maxlength="255">{{ old('text') }}</textarea>
       @error('text')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <label class="input_label" for="start_at">お知らせ開始日</label>
       <br>
       <input class="text_input_w100" type="date" name="start_at" value="{{ old('start_at') }}" required>
       @error('start_at')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <label class="input_label" for="end_at">お知らせ終了日</label>
       <br>
       <input class="text_input_w100" type="date" name="end_at" value="{{ old('end_at') }}" required>
       @error('end_at')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <input class="submit_btn" type="submit" value="登録">
     </form>

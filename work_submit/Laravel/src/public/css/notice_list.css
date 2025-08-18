@@ -46,6 +46,10 @@ p{
     cursor:hand;
 }
 
+.delete_line{
+    display:inline
+}
+
 .back_btn a {
     position: relative;
     display: flex;

@@ -13,34 +13,34 @@
       <label class="input_label" for="category_id">カテゴリ</label>
       <select class="text_input_w100" name="category_id" required>
         @foreach ($categories as $category)
-      <option value="{{ $category->id }}">{{ $category->category }}</option>
-    @endforeach
+          <option value="{{ $category->id }}">{{ $category->category }}</option>
+        @endforeach
       </select>
       @error('category_id')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <label class="input_label" for="name">商品名</label>
       <br>
       <input class="text_input_w100" type="text" name="name" value="{{ old('name') }}" required maxlength="255">
       @error('name')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <label class="input_label" for="price">価格</label>
       <br>
       <input class="text_input_w100" type="number" name="price" value="{{ old('price') }}" required min="0"
         max="999999999">
       @error('price')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <label class="input_label" for="image_path">商品画像</label>
       <br>
       <input type="file" id="file" name="image_path" class="form-control" required>
       @error('image_path')
-      <div class="error_message">{{ $message }}</div>
-    @enderror
+        <div class="error_message">{{ $message }}</div>
+      @enderror
       <br>
       <input class="submit_btn" type="submit" value="登録">
     </form>
