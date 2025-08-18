@@ -169,14 +169,17 @@ html {
 
 .helth_circle {
     background-color: #ff7f50;
+    transition: 1s;
 }
 
 .beauty_circre {
     background-color: #e0c0c0;
+    transition: 2s;
 }
 
 .present_circle {
     background-color: #d5ead8;
+    transition: 3s;
 }
 
 /* 果物紹介 */

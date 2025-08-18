@@ -20,22 +20,21 @@ document.querySelectorAll('.photo_in_name').forEach(photo => {
 });
 
 //文字のアニメーション
-const articleParagraphs = document.querySelectorAll('.contents');
-const options = {
-    root: null,
-    rootMargin: '0px 0px -100px 0px',
-    threshold: 0
-};
+window.addEventListener('scroll', () => {
+    explainAppear();
+});
 
-const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            articleParagraphs.forEach(p => p.classList.add('show'));
-            obs.disconnect();
-        }
-    });
-}, options);
-observer.observe(articleParagraphs[0]);
+function explainAppear() {
+    const mainTop = document.getElementById('main').getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+    const contentTexts = document.querySelectorAll('.contents');
+
+    if (mainTop < windowHeight) {
+        contentTexts.forEach(text => {
+            text.classList.add('show');
+        });
+    }
+}
 
 //果物紹介ボタンクリック時の処理
 const buttons = document.querySelectorAll('.slide_button');
