@@ -17,7 +17,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::with('category')->where('delete', false)->get(); 
+        $products = Product::with('category')->get(); 
         return view('admin.product.index', compact('products')) ;
     }
 
@@ -48,8 +48,7 @@ class ProductController extends Controller
         'product_name'    => $request->input('product_name'),
         'category_id'        => $request->input('category_id'),
         'price'           => $request->input('price'),
-        'image_path'      => $imagePath,
-        'delete'          => false, 
+        'image_path'      => $imagePath, 
         ]);
        
         return redirect()->route('admin.product.index');
@@ -105,7 +104,7 @@ class ProductController extends Controller
     public function destroy($id)
     {
         $product = Product::findOrFail($id);
-        $product ->delete= true;
+        $product ->delete();
         $product ->save();
         return redirect()->route('admin.product.index')->with('success', '商品を削除しました。'); 
     }

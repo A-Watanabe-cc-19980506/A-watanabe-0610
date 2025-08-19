@@ -17,7 +17,7 @@ class NotificationController extends Controller
      */
     public function index() 
     {
-        $notifications = Notification::where('deleted_flag',false)->get();
+        $notifications = Notification::all();
         return view('admin.notification.index', compact('notifications'));
     }
 
@@ -98,8 +98,7 @@ class NotificationController extends Controller
     public function destroy($id)
     {
         $notification = Notification::findOrFail($id);
-        $notification ->deleted_flag= true;
-        $notification ->save();
+        $notification ->delete();
         return redirect()->route('admin.notification.index')->with('success', '商品を削除しました。');
     }
 }
