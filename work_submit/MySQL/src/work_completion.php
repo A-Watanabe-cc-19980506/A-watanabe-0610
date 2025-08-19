@@ -14,27 +14,18 @@
 
   require_once 'work_db.php';
 
-  // セッションのflashメッセージをクリア
-  $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
-  unset($_SESSION['flash']);
-
-  // 過去のPOSTデータをクリア
-  $original = isset($_SESSION['original']) ? $_SESSION['original'] : [];
-  unset($_SESSION['original']);
-
   try{
     $stmt = $pdo ->prepare
     ("INSERT INTO contact_info (name, age, gender, question, request, display_flg)
-      VALUES (:name, :age, :gender, :aspiration, :request, :checkbox)");
+      VALUES (:name, :age, :gender, :question, :request, :display_flg)");
 
-    $stmt->execute([
-      ':name' => $_POST['name'],
-      ':age' => $_POST['age'],
-      ':gender' => $_POST['gender'],
-      ':aspiration' => $_POST['aspiration'],
-      ':request' => $_POST['request'],
-      ':checkbox' => $_POST['checkbox'],
-    ]);
+    $stmt->bindValue(':name', $_SESSION['form_data']['name'], PDO::PARAM_STR);
+    $stmt->bindValue(':age', $_SESSION['form_data']['age'], PDO::PARAM_INT);
+    $stmt->bindValue(':gender', $_SESSION['form_data']['gender'], PDO::PARAM_INT);
+    $stmt->bindValue(':question', $_SESSION['form_data']['aspiration'], PDO::PARAM_STR);
+    $stmt->bindValue(':request', $_SESSION['form_data']['request'] ?? null, PDO::PARAM_STR);
+    $stmt->bindValue(':display_flg', isset($_SESSION['form_data']['checkbox']) && $_SESSION['form_data']['checkbox'] === '1' ? 1 : 0, PDO::PARAM_BOOL);
+    $stmt->execute();
 
   } catch (PDOException $e) {
     echo "失敗しました: " . $e->getMessage();

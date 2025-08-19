@@ -1,13 +1,13 @@
 <?php
   session_start();
-
-  // セッションのflashメッセージをクリア
-  $flash = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
-  unset($_SESSION['flash']);
+  
+  // セッションのエラーメッセージをクリア
+  $error = isset($_SESSION['error']) ? $_SESSION['error'] : [];
+  unset($_SESSION['error']);
 
   // 過去のPOSTデータをクリア
-  $original = isset($_SESSION['original']) ? $_SESSION['original'] : [];
-  unset($_SESSION['original']);
+  $form_data = isset($_SESSION['form_data']) ? $_SESSION['form_data'] : [];
+  unset($_SESSION['form_data']);
 
   // ワンタイムトークン生成
   $toke_byte = openssl_random_pseudo_bytes(16);
@@ -243,12 +243,12 @@
             <!--名前-->
             <div class="name_div">
               <div class="name_input_field_div">
-                <input id="name_input_field" type="text" name="name" value="<?php echo isset($original['name']) ? $original['name'] : null;?>" maxlength="30" required>
+                <input id="name_input_field" type="text" name="name" value="<?php echo isset($form_data['name']) ? $form_data['name'] : null;?>" maxlength="30" required>
               </div>
               <?php
-                if(isset($flash['name'])){
+                if(isset($error['name'])){
                   echo '<p class="error_message_name">';
-                  echo $flash['name'];
+                  echo $error['name'];
                   echo '</p>';
                 }
               ?>
@@ -256,7 +256,7 @@
 
             <!--年齢-->
             <div class="age_div">
-              <select id="age_select" name="age" type="select" value="<?php echo isset($original['age']) ? $original['age'] : null;?>" required>
+              <select id="age_select" name="age" type="select" value="<?php echo isset($form_data['age']) ? $form_data['age'] : null;?>" required>
                 <?php
                   $age_data = [
                               '1' => '20歳未満',
@@ -271,7 +271,7 @@
                 <!--配列データからプルダウン内に繰り返し設定-->
                 <?php 
                   foreach($age_data as $age_data_key => $age_data_val){
-                    if($original['age'] == $age_data_key){
+                    if($form_data['age'] == $age_data_key){
                       echo "<option value='{$age_data_key}' selected>".$age_data_val."</option>";
                     } else {
                       echo "<option value='{$age_data_key}'>".$age_data_val."</option>";
@@ -281,9 +281,9 @@
               </select>
             </div>
             <?php
-              if(isset($flash['age'])){
+              if(isset($error['age'])){
                 echo '<p class="error_message_age">';
-                echo $flash['age'];
+                echo $error['age'];
                 echo '</p>';
               }
             ?>
@@ -292,17 +292,17 @@
             <div class="gender_div">
               <div class="gender_radio_div">
                 <div class="gender_radio">
-                  <input id="man" type="radio" value="1" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null; ?>" <?php if (isset($original['gender']) && $original['gender'] == "1") echo 'checked'; ?> required>
+                  <input id="man" type="radio" value="1" name="gender" value="<?php echo isset($form_data['gender']) ? $form_data['gender'] : null; ?>" <?php if (isset($form_data['gender']) && $form_data['gender'] == "1") echo 'checked'; ?> required>
                   <label for="man">男性</label>
                 </div>
                 <div class="gender_radio">
-                  <input id="woman" type="radio" value="2" name="gender" value="<?php echo isset($original['gender']) ? $original['gender'] : null; ?>" <?php if (isset($original['gender']) && $original['gender'] == "2") echo 'checked'; ?> required>
+                  <input id="woman" type="radio" value="2" name="gender" value="<?php echo isset($form_data['gender']) ? $form_data['gender'] : null; ?>" <?php if (isset($form_data['gender']) && $form_data['gender'] == "2") echo 'checked'; ?> required>
                   <label for="woman">女性</label>
                 </div>
                 <?php
-                  if(isset($flash['gender'])){
+                  if(isset($error['gender'])){
                     echo '<p class="error_message_gender">';
-                    echo $flash['gender'];
+                    echo $error['gender'];
                     echo '</p>';
                   }
                 ?>
@@ -311,24 +311,24 @@
 
             <!--お問い合わせ内容-->
             <div class="details_div">
-              <textarea id="aspiration" type="text" name="aspiration" maxlength="1000" required><?php echo isset($original['aspiration']) ? $original['aspiration'] : null;?></textarea>
+              <textarea id="aspiration" type="text" name="aspiration" maxlength="1000" required><?php echo isset($form_data['aspiration']) ? $form_data['aspiration'] : null;?></textarea>
             </div>
             <?php
-              if(isset($flash['aspiration'])){
+              if(isset($error['aspiration'])){
                 echo '<p class="error_message_aspiration">';
-                echo $flash['aspiration'];
+                echo $error['aspiration'];
                 echo '</p>';
               }
             ?>
 
             <!--ご要望-->
             <div class="request_div">
-              <textarea id="aspiration" type="text" name="request" maxlength="1000"><?php echo isset($original['request']) ? $original['request'] : null;?></textarea>
+              <textarea id="aspiration" type="text" name="request" maxlength="1000"><?php echo isset($form_data['request']) ? $form_data['request'] : null;?></textarea>
             </div>
             <?php
-              if(isset($flash['request'])){
+              if(isset($error['request'])){
                 echo '<p class="error_message_request">';
-                echo $flash['request'];
+                echo $error['request'];
                 echo '</p>';
               }
             ?>
@@ -338,7 +338,8 @@
 
         <!--チェックボックス-->
         <div id="checkbox">
-          <input type="checkbox" name="checkbox" value="1" <?= ($original['checkbox'] ?? '') === '1' ? 'checked' : '' ?>>
+          <input type='hidden' value='0' name='checkbox'>
+          <input type="checkbox" name="checkbox" value="1" <?= ($form_data['checkbox'] ?? '') === '1' ? 'checked' : '' ?>>
           <span>問い合わせ内容を公開する</span>
         </div>
 
