@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController; 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\User\HomeController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -15,17 +17,15 @@ use App\Http\Controllers\Auth\LoginController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], function(){
+    Route::get('/', 'admin\AdminController@index')->name('index');
 });
 
-// 一般ユーザー向けのトップページ
-Route::get('/', function () {
-    return redirect()->route('user.home');
-});
+// 商品登録画面を表示
+Route::get('/admin/product/add', [App\Http\Controllers\Admin\ProductController::class, 'add'])->name('admin.product.add');
+// 商品登録処理
+Route::post('/admin/product/add', [App\Http\Controllers\Admin\ProductController::class, 'store'])->name('admin.product.store');
+
 
 ///registerのルートをGETとPOST両方受けるようにする
 Route::match(['get', 'post'], '/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');
@@ -39,12 +39,6 @@ Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.attempt');
 //ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('login.out');
-// 管理者トップ
-Route::get('/admin/home', function () {
-    return view('admin.index');
-})->name('admin.index');
 
 //  /home を「ユーザー用ホーム画面」に
-Route::get('/home', function () {
-    return view('user.home');
-})->name('user.home');
+Route::get('/', [HomeController::class, 'index'])->name('user.home');
