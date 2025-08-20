@@ -26,9 +26,10 @@ Route::get('/admin/product/add', [App\Http\Controllers\Admin\ProductController::
 // 商品登録処理
 Route::post('/admin/product/add', [App\Http\Controllers\Admin\ProductController::class, 'store'])->name('admin.product.store');
 
-
-///registerのルートをGETとPOST両方受けるようにする
-Route::match(['get', 'post'], '/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');
+// 会員登録画面表示
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');
+// 「戻る」
+Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
 //会員登録フォームから確認画面へ
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
 //確認画面から会員登録完了画面へ

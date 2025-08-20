@@ -13,11 +13,8 @@ class RegisterController extends Controller
     /**
      * 会員登録フォーム表示（入力保持対応）
      */
-    public function showRegistrationForm(Request $request)
+    public function showRegistrationForm()
     {
-        if ($request->isMethod('post')) {
-            $request->flash();
-        }
         return view('auth.register');
     }
 
@@ -26,24 +23,26 @@ class RegisterController extends Controller
      */
     public function confirm(RegisterRequest $request)
     {
-    $validatedData = $request->validated(); // FormRequest が自動でバリデーション
-    return view('auth.register_confirm', ['data' => $validatedData]);
+        $validatedData = $request->validated(); // FormRequest が自動でバリデーション
+        // Session に保存
+        $request->session()->put($validatedData); 
+        return view('auth.register_confirm',);
     }
+    public function back(Request $request)
+    {
+        // パスワードだけ除外して入力内容を保持
+        $data = $request->except('password');
+        $request->flash(); // 入力値をセッションに保存
 
+        return redirect()->route('register.form')->withInput($data);
+    }
     /**
      * 登録完了処理
      */
     public function complete(Request $request)
     {
-        // --- （安全に）受け取る部分だけを抜き出す ---
-        $data = $request->only([
-            'last_name_kana',
-            'first_name_kana',
-            'last_name_kanji',
-            'first_name_kanji',
-            'email',
-            'password',
-        ]);
+        // Session からデータを取り出す
+        $data = session('register_data');
 
         // パスワードのハッシュ化
         $data['password'] = Hash::make($data['password']);
