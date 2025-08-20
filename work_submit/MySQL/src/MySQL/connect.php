@@ -1,6 +1,7 @@
 <?php
+function connect(){
 $host = 'db';          
-$dbname = 'database';  
+$dbname = 'contact_db';  
 $user = 'user';       
 $pass = 'password';    
 $charset = 'utf8mb4';
@@ -16,10 +17,11 @@ $options = [
 
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
+    return $pdo;
 } catch (PDOException $e) {
     exit("DB接続失敗: " . htmlspecialchars($e->getMessage()));
 }
-
+}
 
 
 

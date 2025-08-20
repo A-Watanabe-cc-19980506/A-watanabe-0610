@@ -1,19 +1,19 @@
 <?php
 session_start();
-$_SESSION['form_data'] = [
-    'name' => $name,
-    'age' => $age,
-    'gender' => $gender,
-    'content' => $content,
-    'display_flg' => $_POST['display_flg'] ?? 0
-];
-
-
 $errors = $_SESSION["errors"] ?? [];
 $old = $_SESSION["old"] ?? [];
 unset($_SESSION["errors"]);
 unset($_SESSION["old"]);
+
+$_SESSION['form_data'] = [
+    'name' => $_POST['name'],
+    'age' => $_POST['age'],
+    'gender' => $_POST['gender'],
+    'content' => $_POST['content'],
+    'display_flg' => 1
+];
 ?>
+
 
 <html>
 
@@ -36,6 +36,7 @@ unset($_SESSION["old"]);
                 <li class="groballink"><a href="#kazitsu" class="grobalanchor">果物のある生活</a></li>
                 <li class="groballink"><a href="#shoukai" class="grobalanchor">果物紹介</a></li>
                 <li class="groballink"><a href="#link" class="grobalanchor">お問い合わせ</a></li>
+                <li class="groballink"><a href='http://localhost:8080/MySQL/inquiryList.php' class="grobalanchor">お問合せ一覧</a></li>
             </ul>
         </div>
     </nav>

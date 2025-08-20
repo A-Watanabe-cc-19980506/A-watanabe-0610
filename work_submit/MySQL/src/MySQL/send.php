@@ -1,39 +1,5 @@
 <?php
 session_start();
-require_once 'connect.php';
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['form_data'])) {
-    header("Location: work.php");
-    exit;
-}
-
-$form = $_SESSION['form_data'];
-
-try {
-    $stmt = $pdo->prepare("
-        INSERT INTO connect (name, age, gender, content, display_flg)
-        VALUES (:name, :age, :gender, :content, :display_flg)
-    ");
-    $stmt->execute([
-        ':name' => $form['name'],
-        ':age' => $form['age'],
-        ':gender' => $form['gender'],
-        ':content' => $form['content'],
-        ':display_flg' => $form['display_flg'] ?? 0
-    ]);
-
-    unset($_SESSION['form_data']);
-    header("Location: complete.php");
-    exit;
-
-} catch (PDOException $e) {
-    error_log("[DB ERROR] " . $e->getMessage());
-    unset($_SESSION['form_data']);
-    header("Location: complete.php");
-    exit;
-}
-
-
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
@@ -86,19 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $_SESSION["old"] = $_POST;
         header("Location: work.php#link");
         exit;
-    } else {
-    $_SESSION['form_data'] = [
-        'name' => $name,
-        'age' => $age,
-        'gender' => $gender,
-        'content' => $content,
-        'display_flg' => $_POST['display_flg'] ?? 0
-    ];
-    header("Location: complete.php"); 
-    exit;
-}
-
-
+    }
 
 } else {
     header("Location: work.php");
@@ -154,18 +108,19 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                 </div>
             </div>
         </div>
-
-    </div>
-    <div>
-        <?php if (isset($_POST['display_flg']) && $_POST['display_flg'] == '1'): ?>
-            <p style="font-family: Serif; text-align: center; color: red;">問い合わせを公開</p>
-        <?php else: ?>
-            <p style="font-family: Serif; text-align: center; color: black;">問い合わせを公開しない</p>
-        <?php endif; ?>
-        <input type="hidden" name="display_flg" value="<?= ($_POST['display_flg']) ?>">
+        <div>
+            <?php if (isset($_POST['display_flg']) && $_POST['display_flg'] == '1'): ?>
+                <p style="font-family: Serif; text-align: center; color: red;">問い合わせを公開する</p>
+            <?php else: ?>
+                <p style="font-family: Serif; text-align: center; color: black;">問い合わせを公開しない</p>
+            <?php endif; ?>
+            <input type="hidden" name="display_flg" value="<?= ($_POST['display_flg']) ?>">
+        </div>
     </div>
 
     <form action="complete.php" method="post" id="main_form">
+
+
         <p class="send_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button">
             <input type="submit" value="送信" class="formbutton">
@@ -177,4 +132,11 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 </body>
 
 </html>
-
+<?php  $_SESSION['form_data'] = [
+    'name' => $name,
+    'age' => $age,
+    'gender' => $gender,
+    'content' => $content,
+    'display_flg' => isset($_POST['display_flg']) && $_POST['display_flg'] === '1' ? 1 : 0
+]; 
+?>

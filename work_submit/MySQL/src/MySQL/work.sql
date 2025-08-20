@@ -1,4 +1,4 @@
-CREATE TABLE connect (
+CREATE TABLE contact_info (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
     age VARCHAR(20) NOT NULL,

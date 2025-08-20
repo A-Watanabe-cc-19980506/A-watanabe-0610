@@ -711,3 +711,10 @@ footer {
 .message {
   word-break: break-all;
 }
+
+.samll_form_content{
+  border-right: none;
+  display:flex;
+  align-items: center;
+  justify-content:center;
+}
