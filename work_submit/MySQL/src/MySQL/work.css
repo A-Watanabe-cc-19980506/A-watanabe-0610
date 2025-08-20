@@ -718,3 +718,39 @@ footer {
   align-items: center;
   justify-content:center;
 }
+
+.form_style{
+  border-bottom: solid silver 1px;
+  width: 10%;
+  display: flex;
+}
+
+.form_style2{
+border-bottom: solid silver 1px;
+  width: 80%;
+}
+
+.byside{
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form_block {
+  display: flex;
+  flex-direction: column;
+}
+
+.age_block {
+  width: 10%;
+}
+
+.gender_block {
+  width: 10%;
+}
+
+.content_block {
+  width: 80%;
+}
+

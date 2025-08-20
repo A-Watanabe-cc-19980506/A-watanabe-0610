@@ -20,16 +20,14 @@ try {
         $num = count($rows);
         foreach ($rows as $row) {
             echo "<p>No." . $num . "</p>";
-            echo "<div style='display: flex; width: 100%;'>";
-            echo "<div class='form_row' style='border-bottom: solid silver 1px; width: 10%;'>
-                    <div class='form_item'>
-                        <strong class='form_item_text'>年齢</strong>
-                    </div>
-                    <div class='form_content samll_form_content'>
-                        <p>" . htmlspecialchars($row["age"]) . "</p>
-                    </div>
-                  </div>";
-            echo "<div class='form_row' style='border-bottom: solid silver 1px; width: 10%;'>
+            echo "<div class='byside'>";
+            echo "<div class='form_row form_styale'>
+        <div class='form_item'><strong class='form_item_text'>年齢</strong></div>
+        <div class='form_content'><p>" . htmlspecialchars($row["age"]) . "</p></div>
+      </div>";
+
+
+            echo "<div class='form_row form_style'>
                     <div class='form_item'>
                         <strong class='form_item_text'>性別</strong>
                     </div>
@@ -37,16 +35,16 @@ try {
                         <p>" . htmlspecialchars($row["gender"]) . "</p>
                     </div>
                   </div>";
-            echo "<div class='form_row' style='border-bottom: solid silver 1px; width: 80%;'>
-                    <div class='form_item' style='width:2.4%;'>
+            echo "<div class='form_row form_style2'>
+                    <div class='form_item'>
                         <strong class='form_item_text'>質問</strong>
                     </div>
-                    <div class='form_content' style='width:100%;'>
-                        <p class='long_text'>" . nl2br(htmlspecialchars($row["content"])) . "</p>
+                    <div class='form_content'>
+                        <p class='message'>" . nl2br(htmlspecialchars($row["content"])) . "</p>
                     </div>
                   </div>";
 
-            echo "</div>"; // flex container
+            echo "</div>"; 
             $num--;
         }
 
