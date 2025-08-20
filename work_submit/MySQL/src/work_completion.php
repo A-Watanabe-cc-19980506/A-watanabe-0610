@@ -7,7 +7,7 @@
       exit;
   }
 
-  if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+  if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token'] || !isset($_SESSION['form_data'])) {
   // トークンが一致しなかったら以下失敗
   die('お問い合わせの送信に失敗しました');
   }
