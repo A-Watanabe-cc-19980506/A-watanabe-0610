@@ -21,7 +21,7 @@
             <br>
             <label class="input_label" for="content">お知らせ内容</label>
             <br>
-            <input class="text_input_w100" type="text" name="content" value="{{old('content', $notification->content)}}" value required maxlength="255">
+            <textarea class="notification_textarea" name="content" required maxlength="255">{{old('content', $notification->content)}}</textarea>
             @if ($errors->has('content'))
             <div class="error_msg">{{ $errors->first('content') }}</div>
             @endif

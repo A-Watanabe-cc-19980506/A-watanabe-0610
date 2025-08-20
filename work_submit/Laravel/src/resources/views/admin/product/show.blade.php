@@ -17,7 +17,7 @@
             <br>
             <label class="input_label" for="price">値段</label>
             <br>
-            <input class="text_input_w100" type="number" name="price" value="{{old('price', $product->price)}}">
+            <input class="text_input_w100" type="number" name="price" min="0" max="999999999" value="{{old('price', $product->price)}}">
             <br>
             <label class="input_label" for="category_id">カテゴリ</label>
             <br>

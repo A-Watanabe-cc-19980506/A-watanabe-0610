@@ -22,7 +22,7 @@
             @foreach($notifications as $notification)
             <tr>
                 <td>{{ $notification->id}}</td>
-                <td>{{ $notification->title}}</td>
+                <td class="title">{{ $notification->title}}</td>
                 <td>{{ $notification->start_date}}</td>
                 <td>{{ $notification->end_date}}</td>
                 <td>

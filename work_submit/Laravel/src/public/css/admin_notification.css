@@ -69,3 +69,17 @@ p{
     list-style: none;
     font-size: 12px;
 }
+
+.title{
+    max-width: 200px;
+    white-space: nowrap;    
+    overflow: hidden;        
+    text-overflow: ellipsis;
+}
+
+.notification_textarea{
+    width: 100%;
+    border: solid 1px lightgray;
+    resize: none;
+    height: 200px;
+}

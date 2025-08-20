@@ -10,15 +10,12 @@ use App\Http\Controllers\admin\NotificationController;
 use GuzzleHttp\Middleware;
 use Illuminate\Notifications\Notification;
 
-// 管理画面
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function(){
-  Route::get('/', [AdminController::class, 'index'])->name('index');
-});
 
 Route::prefix('admin')
      ->name('admin.')
      ->middleware(['auth','admin'])
      ->group(function (){
+        Route::get('/', [AdminController::class, 'index'])->name('index');
         Route::resource('product', ProductController::class);
         Route::resource('notification', NotificationController::class);
      });
