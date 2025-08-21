@@ -83,3 +83,7 @@ p{
     resize: none;
     height: 200px;
 }
+
+.destroy_display{
+    display:inline;
+}

@@ -13,14 +13,14 @@ class RegisterController extends Controller
 {
     public function register()
     {
-        return view('admin.register');
+        return view('register');
     }
 
     public function confirm(RegisterRequest $request)
     {
         $validated = $request->validated();
         $request->session()->put('form_data', $validated);
-        return view('admin.confirm', ['data' => $validated]);
+        return view('confirm', ['data' => $validated]);
     }
 
     public function complete(Request $request)
@@ -42,7 +42,7 @@ class RegisterController extends Controller
             'role'            => User::ROLE_USER,
         ]);
 
-        return view('admin.complete');
+        return view('complete');
     }
 
 }
