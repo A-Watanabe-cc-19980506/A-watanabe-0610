@@ -14,7 +14,7 @@
             <div class="input_part">
                 <div class="div_w_95">
                     <label class="input_label" for="last_name_kana">セイ</label>
-                    <input class="text_input" value="{{ session('last_name_kana') }}" type="text" name="last_name_kana" id="last_name_kana" readonly>
+                    <input class="text_input" value="{{ session('register_data.last_name_kana') }}" type="text" name="last_name_kana" id="last_name_kana" readonly>
                 </div>
                 <div class="div_w_5"></div>
             </div>
@@ -23,7 +23,7 @@
                 <div class="div_w_5"></div>
                 <div class="div_w_95">
                     <label class="input_label" for="first_name_kana">メイ</label>
-                    <input class="text_input" value="{{ session('first_name_kana') }}" type="text" name="first_name_kana" id="first_name_kana" readonly>
+                    <input class="text_input" value="{{ session('register_data.first_name_kana') }}" type="text" name="first_name_kana" id="first_name_kana" readonly>
                 </div>
             </div>
         </div>
@@ -32,7 +32,7 @@
             <div class="input_part">
                 <div class="div_w_95">
                     <label class="input_label" for="last_name_kanji">姓</label>
-                    <input class="text_input" value="{{ session('last_name_kanji') }}" type="text" name="last_name_kanji" id="last_name_kanji" readonly>
+                    <input class="text_input" value="{{ session('register_data.last_name_kanji') }}" type="text" name="last_name_kanji" id="last_name_kanji" readonly>
                 </div>
                 <div class="div_w_5"></div>
             </div>
@@ -41,13 +41,13 @@
                 <div class="div_w_5"></div>
                 <div class="div_w_95">
                     <label class="input_label" for="first_name_kanji">名</label>
-                    <input class="text_input" value="{{ session('first_name_kanji') }}" type="text" name="first_name_kanji" id="first_name_kanji" readonly>
+                    <input class="text_input" value="{{ session('register_data.first_name_kanji') }}" type="text" name="first_name_kanji" id="first_name_kanji" readonly>
                 </div>
             </div>
         </div>
 
         <label class="input_label" for="email">メールアドレス</label>
-        <input class="text_input_w100" value="{{ session('email') }}" id="email" type="email" name="email" readonly>
+        <input class="text_input_w100" value="{{ session('register_data.email') }}" id="email" type="email" name="email" readonly>
 
         {{-- 登録ボタンフォーム --}}
         <form method="post" action="{{ route('register.complete') }}">
@@ -58,11 +58,11 @@
         {{-- 戻るボタンフォーム --}}
         <form method="post" action="{{ route('register.back') }}">
             @csrf
-            <input type="hidden" name="last_name_kana" value="{{ session('last_name_kana') }}">
-            <input type="hidden" name="first_name_kana" value="{{ session('first_name_kana') }}">
-            <input type="hidden" name="last_name_kanji" value="{{ session('last_name_kanji') }}">
-            <input type="hidden" name="first_name_kanji" value="{{ session('first_name_kanji') }}">
-            <input type="hidden" name="email" value="{{ session('email') }}">
+            <input type="hidden" name="last_name_kana" value="{{ session('register_data.last_name_kana') }}">
+            <input type="hidden" name="first_name_kana" value="{{ session('register_data.first_name_kana') }}">
+            <input type="hidden" name="last_name_kanji" value="{{ session('register_data.last_name_kanji') }}">
+            <input type="hidden" name="first_name_kanji" value="{{ session('register_data.first_name_kanji') }}">
+            <input type="hidden" name="email" value="{{ session('register_data.email') }}">
             <button type="submit" class="submit_btn blue_btn">戻る</button>
         </form>
     </div>
