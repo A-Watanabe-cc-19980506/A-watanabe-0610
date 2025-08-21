@@ -27,7 +27,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], f
 });
 
 // ユーザー画面
-Route::get('/user/top', [UserController::class, 'top'])->name('user.top');
+Route::get('/', [UserController::class, 'top'])->name('user.top');
 
 
 /*
@@ -40,6 +40,11 @@ Route::get('/user/top', [UserController::class, 'top'])->name('user.top');
 Route::get('/login', [LoginController::class, 'show'])->name('login');
 // ログイン認証
 Route::post('/login', [LoginController::class, 'authenticate'])->name('login.auth');
+
+// ログアウト画面の表示
+Route::get('/logout', function () {
+  return view('auth.logout');
+})->name('logout.form');
 
 // ログアウト処理
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout.exec');

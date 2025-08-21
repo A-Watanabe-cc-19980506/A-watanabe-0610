@@ -12,6 +12,10 @@ class LoginController extends Controller
 
     public function show()
     {
+        if (Auth::check()) {
+            return redirect()->route('logout.form');
+        }
+
         return view('auth.login');
     }
 
