@@ -25,7 +25,7 @@ class RegisterController extends Controller
     {
         $validatedData = $request->validated(); // FormRequest が自動でバリデーション
         // Session に保存
-        $request->session()->put($validatedData); 
+        $request->session()->put('register_data', $validatedData); 
         return view('auth.register_confirm',);
     }
     public function back(Request $request)
