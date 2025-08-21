@@ -5,6 +5,7 @@ namespace App\Http\Controllers\admin;
 use Illuminate\Http\Request;
 use App\Http\Requests\RegistProductRequest;
 use App\Models\Product;
+use App\Models\Category;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateProductRequest;
 
@@ -28,7 +29,8 @@ class ProductController extends Controller
      */
     public function create()
     {
-         return view('admin.product.create');
+        $categories = Category::all(); 
+        return view('admin.product.create', compact('categories'));
     }
 
     /**
@@ -63,7 +65,8 @@ class ProductController extends Controller
     public function show(Product $product)
     {
         $product->load('category');
-        return view('admin.product.show',compact('product'));
+        $categories = Category::all();
+        return view('admin.product.show',compact('product','categories'));
     }
 
     /**

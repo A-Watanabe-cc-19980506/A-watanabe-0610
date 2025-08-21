@@ -19,7 +19,7 @@
       <br>
       <label class="input_label" for="content">お知らせ内容</label>
       <br>
-      <textarea style="height: 11.2%" class="text_input_w100" name="content" required maxlength="255">{{old('content')}}</textarea>
+      <textarea class="text_input_w100 textarea_content" name="content" required maxlength="255">{{old('content')}}</textarea>
       @if ($errors->has('content'))
       <div class="error_msg">{{ $errors->first('content') }}</div>
       @endif

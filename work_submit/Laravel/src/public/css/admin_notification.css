@@ -87,3 +87,7 @@ p{
 .destroy_display{
     display:inline;
 }
+
+.textarea_content{
+    height: 11.2%;
+}
