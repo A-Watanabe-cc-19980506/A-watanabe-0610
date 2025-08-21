@@ -12,6 +12,11 @@ class LoginController extends Controller
     // ログイン画面を表示
     public function showLoginForm()
     {
+        if (Auth::check()) {
+            return view('auth.logout');
+        }
+
+        // 未ログインなら通常のログイン画面
         return view('auth.login');
     }
 
@@ -19,7 +24,6 @@ class LoginController extends Controller
     public function login(LoginRequest $request)
     {
         $credentials = $request->only('email', 'password');
-
 
         // 認証
         if (Auth::attempt($credentials)) {
@@ -29,8 +33,6 @@ class LoginController extends Controller
                 return redirect()->route('admin.index');
             }
             return redirect()->route('user.home');
-
-            return redirect()->intended('/');
         }
 
         // 認証失敗
@@ -38,6 +40,7 @@ class LoginController extends Controller
             ->with(['login_error' => '入力された情報に誤りがあります。'])
             ->withInput($request->only('email'));
     }
+
     // ログアウト処理
     public function logout(Request $request)
     {
