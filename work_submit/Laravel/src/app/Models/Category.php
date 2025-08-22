@@ -8,12 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Category extends Model
 {
     use HasFactory;
+    protected $fillable= ['name'];
 
-    protected $fillable = [
-        'category',
-    ];
-
-    public function product(){
-        return $this->hasMany('App\Models\Product');
+    public function products()
+    {
+        return $this->hasMany(Product::class);
     }
 }

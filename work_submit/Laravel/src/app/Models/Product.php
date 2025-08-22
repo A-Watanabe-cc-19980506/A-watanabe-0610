@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Category;
 
 class Product extends Model
 {
@@ -13,28 +13,14 @@ class Product extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'name',
+        'product_name',
+        'category_id',
         'price',
         'image_path',
-        'category_id',
-        'description',
     ];
 
-    protected $appends = [
-        'category',
-        'taxed_price'
-    ];
-
-    public function category(){
-        return $this->belongsTo('App\Models\Category');
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
-
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
-    }
-
-    public function getTaxedPriceAttribute(){
-        return $this->price * 1.10;
-    }
-    
 }

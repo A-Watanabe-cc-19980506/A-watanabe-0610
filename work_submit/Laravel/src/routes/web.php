@@ -4,15 +4,21 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\admin\NotificationController;
 use GuzzleHttp\Middleware;
+use Illuminate\Notifications\Notification;
 
-// 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', 'admin']], function(){
-  // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
-});
+
+Route::prefix('admin')
+     ->name('admin.')
+     ->middleware(['auth','admin'])
+     ->group(function (){
+        Route::get('/', [AdminController::class, 'index'])->name('index');
+        Route::resource('product', ProductController::class);
+        Route::resource('notification', NotificationController::class);
+     });
 
 // ログイン
 Route::get('/login', [LoginController::class, 'login'])->name('login.form');

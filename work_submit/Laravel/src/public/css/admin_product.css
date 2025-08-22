@@ -63,3 +63,18 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.error_msg{
+    color: red;
+}
+
+.product_name{
+    max-width: 200px;
+    white-space: nowrap;    
+    overflow: hidden;        
+    text-overflow: ellipsis;
+}
+
+.destroy_display{
+    display:inline;
+}

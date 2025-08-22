@@ -11,7 +11,7 @@ class LoginController extends Controller
 {
     public function login()
     {
-        return view('admin.login');
+        return view('login');
     }
 
     public function authenticate(LoginRequest $request)
