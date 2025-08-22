@@ -47,7 +47,7 @@ class RegisterController extends Controller
         // パスワードのハッシュ化
         $data['password'] = Hash::make($data['password']);
 
-        $data['role'] = 0;
+        $data['role'] =  User::ROLE_USER;
 
         // 保存
         User::create($data);
