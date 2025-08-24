@@ -53,10 +53,10 @@ class NotificationController extends Controller
     public function store(NotificationRequest $request)
     {
         Notification::create([
-            "title" =>  $request -> get('title'),
-            "text" => $request -> get('text'),
-            "start_at" => $request -> get('start_at'),
-            "end_at" => $request -> get('end_at')
+            "title" =>  $request->get('title'),
+            "text" => $request->get('text'),
+            "start_at" => $request->get('start_at'),
+            "end_at" => $request->get('end_at')
           ]);
    
         //連想配列定義

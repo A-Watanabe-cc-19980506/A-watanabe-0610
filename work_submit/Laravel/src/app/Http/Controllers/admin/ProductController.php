@@ -69,13 +69,13 @@ class ProductController extends Controller
         //イメージパス
         $dir = 'img/category';
         $request->file('image_path')->store('public/' . $dir);
-        $category_id = Category::all()->where('category',$request -> category_id)->first();
+        $category_id = Category::all()->where('category',$request->category_id)->first();
 
         if(isset($category_id)){
             Product::create([
                 "name" =>  $request->get('name'),
                 "price" => $request->get('price'),
-                "image_path" => $request->file('image_path') -> hashName(),
+                "image_path" => $request->file('image_path')->hashName(),
                 "category_id" => $category_id['id']
             ]);
 
