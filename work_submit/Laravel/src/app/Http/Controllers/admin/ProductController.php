@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Http\Requests\ProductCreateRequest;
 use App\Http\Requests\ProductShowRequest;
+use Illuminate\Support\Arr;
 
 
 class ProductController extends Controller
@@ -21,10 +22,12 @@ class ProductController extends Controller
     private function getProducts()
     {
         //商品情報
-        $id = Product::select('id')->get()->flatten()->toArray();
-        $name = Product::select('name')->get()->flatten()->toArray();
-        $price = Product::select('price')->get()->flatten()->toArray();
-        $image_path = Product::select('image_path')->get()->flatten()->toArray();
+        $all = Product::all()->flatten();
+
+        $id = $all->pluck('id');
+        $name = $all->pluck('name');
+        $price = $all->pluck('price');
+        $image_path = $all->pluck('image_path');
         $categoryId = Product::with('category:id,category')->get();
         $category = $categoryId->pluck('category')->flatten()->toArray();
 
