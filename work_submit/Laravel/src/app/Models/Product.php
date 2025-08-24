@@ -6,6 +6,11 @@ use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+<<<<<<< HEAD
+=======
+use App\Models\Category;
+use App\Models\User;
+>>>>>>> 0a67eb8e (add: laravel3 work提出)
 
 class Product extends Model
 {
@@ -33,8 +38,16 @@ class Product extends Model
         return Category::find($this->category_id)->category;
     }
 
+<<<<<<< HEAD
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
     
+=======
+    public function favoredBy()
+    {
+    return $this->belongsToMany(User::class, 'favorites')
+        ->withTimestamps();
+    }
+>>>>>>> 0a67eb8e (add: laravel3 work提出)
 }

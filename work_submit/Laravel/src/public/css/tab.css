@@ -1,0 +1,86 @@
+.top_area{
+    width: 100%;
+    max-height: 200px;
+    border-bottom: solid 1px lightgray;
+}
+
+.header_list{
+    width: 100%;
+    height: 50%;
+    display:flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.start-section{
+    display: inline-flex;
+    height: 100%;
+    width: 15%;
+    align-items: center;
+}
+
+.center-section{
+    display: inline-flex;
+    height: 100%;
+    width: 50%;
+    align-items: center;
+}
+
+.end-section{
+    display: inline-flex;
+    height: 100%;
+    width: 35%;
+    align-items: center;
+}
+
+.header_ul{
+    display: flex;
+    height: 100%;
+    width: 100%;
+    list-style: none;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.header_li:first-child{
+    margin-left: 20px;
+}
+
+.li_a{
+    text-decoration: none;
+    color: black;
+    font-size: 0.8rem;
+}
+
+.products_tub_list{
+    height: 50%;
+    width: 35%;
+    display: flex;
+    border-bottom: solid 1px lightgray;
+}
+
+input[name="tab_item"]{
+    display: none;
+}
+
+.tab_label{
+    color: gray;
+    font-weight: bold;
+    width: calc(100%/3);
+    height: 100%;
+    line-height: 300%;
+    text-align: center;
+    display:block;
+}
+
+.tab_label:hover{
+    background-color: lightgray;
+}
+
+.products_tub_list input:checked + .tab_label{
+    background: linear-gradient(transparent 95%, red 95%);
+}
+
+.logo{
+    width: 70%;
+}
