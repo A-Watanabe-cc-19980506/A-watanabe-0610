@@ -55,8 +55,6 @@ html {
     font-size: 1.1vw;
   }
   
-  /* ハンバーガー ここから */
-  
   #nav-drawer {
     position: fixed;
   }
@@ -551,17 +549,12 @@ html {
       font-size: 3vw;
     }
   
-    .slider_content_1{
-      background-image: url('orange.jpg');
-    }
+    .slider_content_1{ background-image: url('img/orange.jpg'); }
   
-    .slider_content_2{
-      background-image: url('grape.jpg');
-    }
+    .slider_content_2{ background-image: url('img/grape.jpg'); }
   
-    .slider_content_3{
-      background-image: url('strawberry.jpg');
-    }
+    .slider_content_3{ background-image: url('img/strawberry.jpg'); }
+    
     .content_title{
       font-size: 8vw;
       text-shadow: 1px 1px 2px black;

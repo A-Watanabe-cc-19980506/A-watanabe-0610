@@ -1,87 +1,75 @@
-  // 果物のある生活をのテキスト表示
+// タイトル部分をゆっくり表示
 window.addEventListener('DOMContentLoaded', () => {
-  const text = document.querySelector('.top_text');
-
+  const titleEl = document.querySelector('.top_text');
   setTimeout(() => {
-    text.classList.remove('top_text_before');
-    text.classList.add('top_text_after');
+    titleEl.classList.remove('top_text_before');
+    titleEl.classList.add('top_text_after');
   }, 500);
 });
 
-  // 〇の中の文字
+//  ● と 丸の中の文字 はロード時にゆっくり
 window.addEventListener('DOMContentLoaded', () => {
-  const texts = document.querySelectorAll('.ballmozi');
-
   setTimeout(() => {
-    texts.forEach((el) => {
-      el.classList.add('ballmozi_after');
-    });
-  }, 500); 
-});
-  // 各本文
-window.addEventListener('DOMContentLoaded', () => {
-  const texts = document.querySelectorAll('.bun');
-
-  setTimeout(() => {
-    texts.forEach((el) => {
-      el.classList.add('bun_after');
-    });
-  }, 500); 
+    document.querySelectorAll('.title_bg1').forEach(el => el.classList.add('ball_1'));
+    document.querySelectorAll('.title_bg2').forEach(el => el.classList.add('ball_2'));
+    document.querySelectorAll('.title_bg3').forEach(el => el.classList.add('ball_3'));
+    document.querySelectorAll('.ballmozi').forEach(el => el.classList.add('ballmozi_after'));
+  }, 300); 
 });
 
-   //各〇の部分
-window.addEventListener('DOMContentLoaded', () => {
-  const texts = document.querySelectorAll('.title_bg1');
+// 本文(.bun) はスクロールが起きたらゆっくり
+const revealAllBun = () => {
+  document.querySelectorAll('.bun').forEach(el => el.classList.add('bun_after'));
+};
 
-  setTimeout(() => {
-    texts.forEach((el) => {
-      el.classList.add('ball_1');
-    });
-  }, 500); 
-});
+window.addEventListener('scroll', revealAllBun, { once: true, passive: true });
 
-window.addEventListener('DOMContentLoaded', () => {
-  const texts = document.querySelectorAll('.title_bg2');
-
-  setTimeout(() => {
-    texts.forEach((el) => {
-      el.classList.add('ball_2');
-    });
-  }, 500); 
-});
-
-window.addEventListener('DOMContentLoaded', () => {
-  const texts = document.querySelectorAll('.title_bg3');
-
-  setTimeout(() => {
-    texts.forEach((el) => {
-      el.classList.add('ball_3');
-    });
-  }, 500); 
-});
-
-
-// 全スライドと全ボタンを取得
+//スライド画像切り替え
 const slides = document.querySelectorAll('.kirikae');
-const buttons = document.querySelectorAll('.select_button');
+const dots = document.querySelectorAll('.select_button');
 
-// スライドを切り替える関数
-function showSlide(index) {
-  slides.forEach((slide, i) => {
-    slide.classList.toggle('kirikae_hide', i !== index);
-  });
-
-  // ボタンのアクティブ状態を更新
-  buttons.forEach((btn, i) => {
-    btn.style.transform = (i === index) ? 'scale(1.5)' : 'scale(1)';
-  });
+function showSlide(i) {
+  slides.forEach((s, idx) => s.classList.toggle('kirikae_hide', idx !== i));
+  dots.forEach((d, idx) => d.style.transform = (idx === i) ? 'scale(1.2)' : 'scale(1)');
 }
+dots.forEach((d, i) => d.addEventListener('click', () => showSlide(i)));
 
-// 各ボタンにクリックイベントを設定
-buttons.forEach((btn, index) => {
-  btn.addEventListener('click', () => {
-    showSlide(index);
-  });
+
+// ハンバーガーメニュー
+const navInput   = document.getElementById('nav-input');
+const navContent = document.getElementById('nav-content');
+const navClose   = document.getElementById('nav-close');
+
+navContent.style.position   = "fixed";
+navContent.style.top        = "0";
+navContent.style.left       = "0";
+ // 画面幅
+navContent.style.width      = "100vw";     
+
+navContent.style.maxWidth   = "420px";  
+navContent.style.minWidth   = "240px"; 
+navContent.style.height     = "10%";      
+navContent.style.transition = "transform 0.3s ease";
+navContent.style.transform  = "translateX(-105%)"; 
+
+// スライドのエフェクト
+navInput.addEventListener('change', () => {
+  if (navInput.checked) {
+    //スライド表示
+    navContent.style.transform = "translateX(0)";
+    navClose.style.display = "block";
+    navClose.style.opacity = "0.4";
+  } else {
+    //スライド隠す
+    navContent.style.transform = "translateX(-105%)";
+    navClose.style.display = "none";
+  }
 });
 
-
+// メニューを押したら閉じる
+navContent.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navInput.checked = false;
+    navInput.dispatchEvent(new Event('change'));
+  });
+});
