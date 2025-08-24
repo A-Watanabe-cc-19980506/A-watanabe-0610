@@ -8,35 +8,33 @@
 </head>
 
 <body>
-   <?php
-require_once 'connect.php';
-$pdo = connect();
-$sql = "SELECT id, gender, age, content FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
+    <?php
+    require_once 'connect.php';
+    $pdo = connect();
+    $sql = "SELECT id, gender, age, content FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
 
-try {
-    $result = $pdo->query($sql);
-    if ($result && $result->rowCount() > 0) {
-        $rows = $result->fetchAll(PDO::FETCH_ASSOC);
-        $num = count($rows);
-        foreach ($rows as $row) {
-            echo "<p>No." . $num . "</p>";
-            echo "<div class='byside'>";
-            echo "<div class='form_row form_styale'>
-        <div class='form_item'><strong class='form_item_text'>年齢</strong></div>
+    try {
+        $result = $pdo->query($sql);
+        if ($result && $result->rowCount() > 0) {
+            $rows = $result->fetchAll(PDO::FETCH_ASSOC);
+            $num = count($rows);
+            foreach ($rows as $row) {
+                echo "<p>No." . $num . "</p>";
+                echo "<div class='byside'>";
+                echo "<div class='form_row form_style'>
+                <div class='form_item2'><strong class='form_item_text'>年齢</strong></div>
         <div class='form_content'><p>" . htmlspecialchars($row["age"]) . "</p></div>
       </div>";
-
-
-            echo "<div class='form_row form_style'>
-                    <div class='form_item'>
+                echo "<div class='form_row form_style'>
+                    <div class='form_item2'>
                         <strong class='form_item_text'>性別</strong>
                     </div>
                     <div class='form_content samll_form_content'>
                         <p>" . htmlspecialchars($row["gender"]) . "</p>
                     </div>
                   </div>";
-            echo "<div class='form_row form_style2'>
-                    <div class='form_item'>
+                echo "<div class='form_row form_style2'>
+                    <div class='form_item2'>
                         <strong class='form_item_text'>質問</strong>
                     </div>
                     <div class='form_content'>
@@ -44,9 +42,9 @@ try {
                     </div>
                   </div>";
 
-            echo "</div>"; 
-            $num--;
-        }
+                echo "</div>";
+                $num--;
+            }
 
 
         } else {
@@ -60,7 +58,8 @@ try {
         }
     } ?>
 
-    <br><div id="top"><a href="work.php">メインページに戻る</a></div>
+    <br>
+    <div id="top"><a href="work.php">メインページに戻る</a></div>
 </body>
 
 </html>

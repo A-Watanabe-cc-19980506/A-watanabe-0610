@@ -10,6 +10,7 @@ $_SESSION['form_data'] = [
     'age' => $_POST['age'],
     'gender' => $_POST['gender'],
     'content' => $_POST['content'],
+    'request' => $_POST['request'],
     'display_flg' => 1
 ];
 ?>

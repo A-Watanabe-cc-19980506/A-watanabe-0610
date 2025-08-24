@@ -47,6 +47,18 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $content = htmlspecialchars($_POST["content"], ENT_QUOTES);
     }
 
+    if (!empty($_POST["request"])) {
+        if (mb_strlen($_POST["request"]) > 1000) {
+            $errors["request"] = "1000文字以内で入力してください。";
+        } else {
+            $request = htmlspecialchars($_POST["request"], ENT_QUOTES);
+        }
+    } else {
+        $request = "";
+    }
+
+
+
     if (!empty($errors)) {
         $_SESSION["errors"] = $errors;
         $_SESSION["old"] = $_POST;
@@ -107,6 +119,14 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                     <p class="message"><?php echo $content; ?></p>
                 </div>
             </div>
+            <div class="row">
+                <div class="formframe">
+                    <strong class="formtext">ご要望</strong>
+                </div>
+                <div class="contentbox">
+                    <p class="message"><?php echo $request; ?></p>
+                </div>
+            </div>
         </div>
         <div>
             <?php if (isset($_POST['display_flg']) && $_POST['display_flg'] == '1'): ?>
@@ -132,11 +152,12 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 </body>
 
 </html>
-<?php  $_SESSION['form_data'] = [
+<?php $_SESSION['form_data'] = [
     'name' => $name,
     'age' => $age,
     'gender' => $gender,
     'content' => $content,
+    'request' => $request,
     'display_flg' => isset($_POST['display_flg']) && $_POST['display_flg'] === '1' ? 1 : 0
-]; 
+];
 ?>

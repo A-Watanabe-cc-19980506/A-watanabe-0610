@@ -51,7 +51,7 @@ unset($_SESSION['form_data']);
 </head>
 <body>
     <h2 class="complete_text">お問い合わせいただき、誠にありがとうございました。</h2>
-    <a href="work.php">トップへ戻る</a>
+    <a href="work.php">トップへ戻る</a><br>
 </body>
 </html>
 
