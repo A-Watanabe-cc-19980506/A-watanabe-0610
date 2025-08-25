@@ -1,0 +1,50 @@
+
+<html>
+  <head>
+    <title>お知らせ詳細</title>
+    <link rel="stylesheet" href="{{ asset('/css/admin_notification.css') }}">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+  </head>
+  <body>
+    <div id="container">
+      <form method="post" action="{{ route('admin.notification.update') }}">
+      @csrf
+      @method('PUT')
+      <input type="hidden" name="id" value="{{ $notification->id }}">
+        <label class="input_label" for="title">タイトル</label>
+        <input type="text" class="text_input_w100" name="title" value="{{ $notification->title }}" required maxlength="255">
+        @error('title')
+            <li>{{ $message }}</li>
+            <br>
+        @enderror
+        <br>
+        <label class="input_label" for="text">お知らせ内容</label>
+        <br>
+        <textarea class="notification_textarea" name="text" required maxlength="255">{{ $notification->text }}</textarea>
+        @error('text')
+            <li>{{ $message }}</li>
+        @enderror
+        <br>
+        <br>
+        <label class="input_label" for="start_at">開始日</label>
+        <input type="date" class="text_input_w100" name="start_at" value="{{ $notification->start_at }}"required>
+        @error('start_at')
+            <li>{{ $message }}</li>
+            <br>
+        @enderror
+        <label class="input_label" for="end_at">終了日</label>
+        <input type="date" class="text_input_w100" name="end_at" value="{{ $notification->end_at }}"required>
+        <div class="end">
+        @error('end_at')
+            <li>{{ $message }}</li>
+            <br>
+        @enderror
+        </div>
+        <input class="submit_btn" type="submit" value="更新">
+      </form>
+      <div class="back_btn">
+        <a href="{{ route('admin.notification.index') }}">戻る</a>
+      </div>  
+    </div>
+  </body>
+</html>
