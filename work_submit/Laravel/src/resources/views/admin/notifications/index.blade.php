@@ -36,8 +36,7 @@
                         削除
                     </a>
                     <form method="POST" id="delete-form-{{ $notification->id }}"
-                        action="{{ route('admin.notifications.destroy', $notification->id) }}"
-                        style="display:none;">
+                        action="{{ route('admin.notifications.destroy', $notification->id) }}">
                         @csrf
                         @method('DELETE')
                     </form>

@@ -6,7 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\NotificationsController;
+use App\Http\Controllers\Admin\NotificationController;
 
 
 /*
@@ -28,7 +28,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], 
         ->parameters(['products' => 'product']);
 
     // お知らせ：Resource Controller
-    Route::resource('notifications', NotificationsController::class)
+    Route::resource('notifications', NotificationController::class)
         ->parameters(['notifications' => 'notification'])
         ->except(['show']); 
 });

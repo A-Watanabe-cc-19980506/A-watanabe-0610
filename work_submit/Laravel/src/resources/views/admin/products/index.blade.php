@@ -20,7 +20,7 @@
         @foreach($products as $product)
         <tr>
             <td>{{ $product->id }}</td>
-            <td>{{ $product->name }}</td>
+            <td>{{ \Illuminate\Support\Str::limit($product->name, 30, '...') }}</td>
             <td>{{ $product->category->category }}</td>
             <td>{{ $product->price }}</td>
             <td><a href="{{ route('admin.products.edit', $product->id) }}">詳細</a></td>
