@@ -39,6 +39,6 @@
                 <label class="tab_label" for="category">カテゴリ別</label>
             </div>
         </header>
-        <script type="" src=""></script>
+        <script type="text/javascript" src=""></script>
     </body>
 </html>

@@ -7,21 +7,33 @@
   </head>
   <body>
     <div id="container">
-        <form method="post" action="{{ route('admin.product.update') }}">
+        <form method="post" action="{{ route('admin.product.update', $product->id) }}">
             @csrf
             @method('PUT')
             <input type="hidden" name="id" value="{{ $product->id }}">
             <label class="input_label" for="title">商品名</label>
-            <input type="text" class="text_input_w100" name="name" value="{{ $product->name }}" required maxlength="255">
+            <input type="text" class="text_input_w100" name="name" value="{{ old('name', $product->name) }}" required maxlength="255">
+            @error('name')
+                <li>{{ $message }}</li>
+                <br>
+            @enderror
             <br>
             <label class="input_label" for="text">値段</label>
             <br>
-            <input type="number" class="text_input_w100" name="price" value="{{ $product->price }}" id="price" required min="0" max="999999999">
+            <input type="number" class="text_input_w100" name="price" value="{{ old('price', $product->price) }}" id="price" required min="0" max="999999999">
             <br>
+            @error('price')
+                <li>{{ $message }}</li>
+                <br>
+            @enderror
             <label class="input_label">カテゴリ</label>
             <br>
             <span>{{ $product->category }}</span>
             <br>
+            @error('category_id')
+                <li>{{ $message }}</li>
+                <br>
+            @enderror
             <p class="input_label" style="margin-top:30px;">商品画像</p>
             <img src="{{ $product->image_path }}" alt="{{ $product->name }}" style="width: 50%;">
             <br>

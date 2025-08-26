@@ -25,36 +25,11 @@ Route::prefix('admin')->as('admin.')->middleware('admin')->group(function () {
     // 管理画面トップ
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
-    // 商品一覧
-    Route::get('/product/index', [ProductController::class, 'index'])->name('product.index');
+    // 商品
+    Route::resource('product', ProductController::class);
 
-    // 商品登録
-    Route::get('/product/create', [ProductController::class, 'create'])->name('product.create');
-    Route::post('/product/create', [ProductController::class, 'store'])->name('product.store');
-
-    // 商品詳細
-    Route::get('/product/detail/{id}', [ProductController::class, 'show'])->name('product.show');
-
-    // 商品更新
-    Route::put('/product/update', [ProductController::class, 'update'])->name('product.update');
-
-    // 商品削除
-    Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product.destroy');
     // お知らせ
-    Route::get('/notification/index', [NotificationController::class, 'index'])->name('notification.index');
-
-    // お知らせ登録
-    Route::get('/notification/create', [NotificationController::class, 'create'])->name('notification.create');
-    Route::post('/notification/create', [NotificationController::class, 'store'])->name('notification.store');
-
-    // お知らせ詳細
-    Route::get('/notification/detail/{id}', [NotificationController::class, 'show'])->name('notification.show');
-    
-    // お知らせ更新
-    Route::put('/notification/update', [NotificationController::class, 'update'])->name('notification.update');
-
-    // お知らせ削除処理
-    Route::delete('/notification/{id}', [NotificationController::class, 'destroy'])->name('notification.destroy');
+    Route::resource('notification', NotificationController::class);
     
 });
 

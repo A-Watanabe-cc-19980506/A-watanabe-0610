@@ -19,7 +19,7 @@
     @foreach($notifications as $notification)
     <tr>
         <td>{{ $notification->id }}</td>
-        <td class="notification-title">{{ $notification->title }}</td>
+        <td>{{ \Illuminate\Support\Str::limit($notification->title, 20, '...') }}</td>
         <td>{{ $notification->start_at ? \Carbon\Carbon::parse($notification->start_at)->format('Y/m/d') : '' }}</td>
         <td>{{ $notification->end_at ? \Carbon\Carbon::parse($notification->end_at)->format('Y/m/d') : '' }}</td>
         <td><a href="{{ route('admin.notification.show', $notification->id) }}">詳細</a></td>
