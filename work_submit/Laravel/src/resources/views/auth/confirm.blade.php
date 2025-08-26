@@ -47,7 +47,7 @@
             @csrf
             <input class="button register_button red" type="submit" value="登録">
         </form>
-        <form action="{{ route('register.confirm.show') }}" method="GET">
+        <form action="{{ route('register.show') }}" method="get">
             <input type="hidden" name="back" value="true">
             <button class="button back_button blue" type="submit">戻る</button>
         </form>

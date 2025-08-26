@@ -10,8 +10,15 @@ use App\Models\User;
 
 class RegisterController extends Controller
 {
-    public function show()
+    public function show(Request $request)
     {
+        if ($request->query('back') === 'true') {
+            $data = $request->session()->get('register_data', []);
+            return redirect()->route('register.show')->withInput($data);
+        }
+
+        $request->session()->forget('register_data');
+
         return view('auth.register');
     }
 
@@ -19,23 +26,9 @@ class RegisterController extends Controller
     {
         $validated = $request->validated();
         $request->session()->put('register_data', $validated);
-
-        return redirect()->route('register.confirm.show');
+        return view('auth.confirm', ['data' => $validated]);
     }
 
-    public function showConfirmation(Request $request)
-    {
-        $data = $request->session()->get('register_data');
-
-        if (!$data) {
-            return redirect()->route('register.show');
-        }
-
-        if ($request->query('back') === 'true') {
-            return redirect()->route('register.show')->withInput($data);
-        }
-        return view('auth.confirm', ['data' => $data]);
-    }
 
     public function store(Request $request)
     {

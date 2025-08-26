@@ -59,9 +59,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout.exec');
 // 登録フォームの表示
 Route::get('/register', [RegisterController::class, 'show'])->name('register.show');
 // 確認画面への処理
-Route::post('/register', [RegisterController::class, 'confirm'])->name('register.confirm');
+Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
 
-// 確認画面の表示
-Route::get('/register/confirm', [RegisterController::class, 'showConfirmation'])->name('register.confirm.show');
 // 登録完了処理
 Route::post('/register/complete', [RegisterController::class, 'store'])->name('register.complete');
