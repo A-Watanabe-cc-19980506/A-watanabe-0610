@@ -16,22 +16,22 @@
       </tr>
       <?php for($i = 0; $i < count($productInfo['id']); $i++): ?>
         <tr>
-          <td><?php echo $productInfo['id'][$i]['id']; ?></td>
+          <td><?php echo $productInfo['id'][$i]; ?></td>
           <td>
             <?php 
-              if(mb_strlen($productInfo['name'][$i]['name'],'UTF-8') > 7){
-                $title = mb_substr($productInfo['name'][$i]['name'],0,7);
+              if(mb_strlen($productInfo['name'][$i],'UTF-8') > 7){
+                $title = mb_substr($productInfo['name'][$i],0,7);
                 echo $title.'…' ;
               }else{
-                echo  $productInfo['name'][$i]['name'];}
+                echo  $productInfo['name'][$i];}
             ?>
           </td>
           <td><?php echo $productInfo['category'][$i]; ?></td>
-          <td><?php echo $productInfo['price'][$i]['price']; ?></td>
-          <td><a href="{{ route('admin.products.show', ['product' => $productInfo['id'][$i]['id']]) }}">詳細</a></td>
+          <td><?php echo $productInfo['price'][$i]; ?></td>
+          <td><a href="{{ route('admin.products.show', ['product' => $productInfo['id'][$i]]) }}">詳細</a></td>
           <td>
             <div class="blank"></div>
-            <form method="post" action="{{ route('admin.products.destroy',['product' => $productInfo['id'][$i]['id']]) }}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('admin.products.destroy',['product' => $productInfo['id'][$i]]) }}" enctype="multipart/form-data">
               @csrf
               @method('DELETE')
               <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
