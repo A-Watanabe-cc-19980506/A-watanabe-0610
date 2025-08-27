@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Notifications;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -15,5 +16,11 @@ class DatabaseSeeder extends Seeder
     {
         // UserSeeder を呼び出して実行
         $this->call(UserSeeder::class);
+
+        // CategorySeederを呼び出して実行
+        $this->call(CategorySeeder::class);
+
+        // NotificationsSeederを呼び出して実行
+        $this->call(NotificationSeeder::class);
     }
 }

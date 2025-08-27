@@ -1,30 +1,37 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Auth\RegisterController; 
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\User\HomeController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
+
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
+| Here is where you can register web routes for your application. Now create something great!
 |
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], function(){
-    Route::get('/', 'admin\AdminController@index')->name('index');
-});
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], function () {
+    //管理トップ
+    Route::get('/', [AdminController::class, 'index'])->name('index');
 
-// 商品登録画面を表示
-Route::get('/admin/product/add', [App\Http\Controllers\Admin\ProductController::class, 'add'])->name('admin.product.add');
-// 商品登録処理
-Route::post('/admin/product/add', [App\Http\Controllers\Admin\ProductController::class, 'store'])->name('admin.product.store');
+    // 商品：Resource Controller
+    Route::resource('products', ProductController::class)
+        ->parameters(['products' => 'product']);
+
+    // お知らせ：Resource Controller
+    Route::resource('notifications', NotificationController::class)
+        ->parameters(['notifications' => 'notification'])
+        ->except(['show']); 
+});
 
 // 会員登録画面表示
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.form');
