@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Notification; 
 use App\Http\Requests\StoreNotificationRequest;
-use App\Http\Requests\UpdateNotificationRequest;
 
 class NotificationController extends Controller
 {
@@ -32,7 +31,7 @@ public function show(Notification $notification)
 
         return view('admin.notification.show', compact('notification'));
 }
-public function update(UpdateNotificationRequest $request)
+public function update(StoreNotificationRequest $request)
 {
 
     $notification = Notification::findOrFail($request->id);

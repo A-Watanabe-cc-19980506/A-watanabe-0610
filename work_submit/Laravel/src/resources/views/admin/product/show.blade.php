@@ -14,7 +14,7 @@
             <label class="input_label" for="title">商品名</label>
             <input type="text" class="text_input_w100" name="name" value="{{ old('name', $product->name) }}" required maxlength="255">
             @error('name')
-                <li>{{ $message }}</li>
+                <li class="error_msg">{{ $message }}</li>
                 <br>
             @enderror
             <br>
@@ -23,7 +23,7 @@
             <input type="number" class="text_input_w100" name="price" value="{{ old('price', $product->price) }}" id="price" required min="0" max="999999999">
             <br>
             @error('price')
-                <li>{{ $message }}</li>
+                <li class="error_msg">{{ $message }}</li>
                 <br>
             @enderror
             <label class="input_label">カテゴリ</label>
@@ -31,7 +31,7 @@
             <span>{{ $product->category }}</span>
             <br>
             @error('category_id')
-                <li>{{ $message }}</li>
+                <li class="error_msg">{{ $message }}</li>
                 <br>
             @enderror
             <p class="input_label" style="margin-top:30px;">商品画像</p>
