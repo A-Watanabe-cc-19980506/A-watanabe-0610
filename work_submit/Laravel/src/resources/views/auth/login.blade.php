@@ -30,7 +30,7 @@
             <p class="error_msg">{{ $message }}</p>
             @enderror
             <br>
-            <input class="login_btn" type="submit" value="ログイン">
+            <input class="submit_btn" type="submit" value="ログイン">
         </form>
         <a class="regist_link" href="{{ route('register.form') }}">会員登録がまだの方はコチラ</a>
     </div>
