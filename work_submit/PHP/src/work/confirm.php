@@ -2,6 +2,14 @@
 //セッションを開始
 session_start();
 
+//バリデーションリセット
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Location: form.php');
+  exit;
+}
+
+$_SESSION['flash'] = [];
+
 //名前のバリデーション
 $name = trim($_POST['name'] ?? '');
 if ($name === '') {

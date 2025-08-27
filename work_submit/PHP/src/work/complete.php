@@ -11,6 +11,14 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
   exit('お問い合わせの送信に失敗しました');
 }
+
+// flash
+$flash = $_SESSION['flash'] ?? [];
+unset($_SESSION['flash']);
+
+// original
+$original = $_SESSION['original'] ?? [];
+unset($_SESSION['original']);
 ?>
 
 <!DOCTYPE html>
