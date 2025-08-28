@@ -4,6 +4,7 @@ session_start();
 
 //バリデーションリセット
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  $_SESSION = array();
   header('Location: form.php');
   exit;
 }
@@ -42,7 +43,16 @@ if ($contact === '') {
   $_SESSION['flash']['contact'] = '1000文字以内で入力してください。';
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+if (!empty($_SESSION['flash'])) {
+  // 入力値を保持
+  $_SESSION['original'] = [
+    'name'       => $name,
+    'age'        => $age,
+    'gender'     => $gender,
+    'contact'    => $contact,
+  ];
+
+  // 入力画面（form.php）に戻す
   header('Location: form.php');
   exit;
 }
@@ -65,12 +75,6 @@ foreach ($fields as $field) {
   if (isset($_POST[$field])) {
     $_SESSION['original'][$field] = $_POST[$field];
   }
-}
-
-//リダイレクト
-if (isset($_SESSION['flash'])) {
-  header('Location: form.php');
-  exit;
 }
 
 // 完了画面のワンタイムトークン生成
