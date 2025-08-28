@@ -16,6 +16,14 @@
     margin-bottom: 30px;
     height: 5.6%;
 }
+.product-name {
+    display: inline-block;
+    width: 400px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 
 .product_div{
     width: 50%;
@@ -62,4 +70,12 @@ p{
 .product_table th{
     text-align: left;
     padding-right: 40px;
+}
+
+.error_msg {
+    color: red;
+    list-style: none;
+    font-size: 12px;
+    
+
 }

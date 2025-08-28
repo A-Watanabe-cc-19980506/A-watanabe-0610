@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 use Database\Seeders\UserSeeder;
+use Database\Seeders\CategorySeeder; // ✅ 追加
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -16,8 +17,10 @@ class DatabaseSeeder extends Seeder
         // UserSeederを実行する
         $this->call([
             UserSeeder::class,
+            CategorySeeder::class, // ✅ 追加
         ]);
 
+        
     }
 }
 

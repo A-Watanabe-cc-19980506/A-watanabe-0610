@@ -1,7 +1,7 @@
 <html>
     <head>
         <title>No Name</title>
-        <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+        <link href="{{ asset('css/home.css') }}" rel="stylesheet">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
@@ -15,6 +15,7 @@
                     <ul class="header_ul">
                         @auth {{-- ユーザーがログインしている場合 --}}
                             <li class="header_li"><a class="li_a" href="{{ route('home') }}">お知らせ</a></li>
+                            <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
                             <li class="logout_li">
                                 <form method="POST" action="{{ route('logout') }}" class="inline">
                                     @csrf
