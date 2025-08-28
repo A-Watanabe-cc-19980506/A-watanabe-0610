@@ -33,7 +33,7 @@ html {
     font-family: Serif;
   }
   
-  .inner_grobal_nav{
+  .inner_global_nav{
     margin: 10px 20px 0 0;
   }
   
@@ -44,11 +44,11 @@ html {
     padding: 0;
   }
   
-  .grobal_link{
+  .global_link{
     padding: 0 15px;
   }
   
-  .grobal_anchor{
+  .global_anchor{
     text-decoration: none;
     color: black;
     font-family: Serif;
@@ -222,12 +222,12 @@ html {
     transition: background-color 2s;
   }
   
-  .ballmozi{
+  .ballcharacter{
     text-align: center;
     font-family: Serif;
     opacity: 0;
   }
-  .ballmozi_after{
+  .ballcharacter_after{
     opacity: 1;
     transition: opacity 3s;
   }
@@ -243,14 +243,14 @@ html {
     font-family: Serif;
   }
   /*本文テキスト */
-  .bun{
+  .maincharacter{
     opacity: 0;
     overflow-wrap: normal;
     font-family: Serif;
   }
   
   
-  .bun_after{
+  .maincharacter_after{
     opacity: 1;
     transition: opacity 3s;
   }
@@ -296,23 +296,23 @@ html {
     position: relative;
   }
   
-  .kirikae{
+  .change{
     width: 100%;
     position: absolute;
     display:flex;
   }
   
-  .kirikae_hide{
+  .change_hide{
     display:none;
   }
   
-  .gazou_div{
+  .image_div{
     width: 50%;
   }
   
-  .gazou{
+  .image{
     width: 100%;
-    height: 75Vh;
+    height: 75vh;
     object-fit: cover;
   }
   
@@ -535,7 +535,7 @@ html {
       display: none;
     }
   
-    .gazou_div{
+    .image_div{
       display: none;
     }
   
@@ -545,7 +545,7 @@ html {
       background-size: cover;
     }
 
-    .grobal_anchor{
+    .global_anchor{
       font-size: 3vw;
     }
   
@@ -576,3 +576,21 @@ html {
     }
     
   }
+
+
+#nav-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  max-width: 420px;
+  min-width: 240px;
+  height: 10vh;
+  transform: translateX(-105%);
+  transition: transform 0.3s ease;
+  background-color: white;
+  z-index: 1000;
+}
+#nav-content.active {
+  transform: translateX(0);
+}
