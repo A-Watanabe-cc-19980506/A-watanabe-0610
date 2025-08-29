@@ -238,6 +238,7 @@ html {
  position: relative;
 }
 .slider_div{
+ z-index: 30;
  width: 100%;
  position: absolute;
  display:flex;
@@ -254,6 +255,7 @@ html {
  object-fit: cover;
 }
 .slider_content{
+ z-index: 10;
  width: 50%;
  height: 75vh;
  padding: 0 20px;
@@ -444,14 +446,14 @@ footer{
 .grobal_anchor{
  font-size: 3vw;
 }
-.slider_content_1{
- background-image: url('../img/orange.jpg');
+.slider_content_1{   
+ background-image: url('img/orange.jpg');
 }
 .slider_content_2{
- background-image: url('../img/grape.jpg');
+ background-image: url('img/grape.jpg');
 }
 .slider_content_3{
- background-image: url('../img/strawberry.jpg');
+ background-image: url('img/strawberry.jpg');
 }
 .content_title{
  font-size: 8vw;
