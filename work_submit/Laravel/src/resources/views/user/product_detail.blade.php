@@ -26,7 +26,7 @@
                   <span id="fav_icon" class="material-symbols-outlined {{ !empty($isFav) ? 'fav_on' : '' }}">favorite</span>
           </button>
         @endauth
-        <p><span class="price">¥{{ number_format($product->price) }}</span>(税込)</p>
+        <p><span class="price">¥{{ number_format($product->taxed_price) }}</span>(税込)</p>
         <div class="note">
           <p><strong>注意事項</strong></p>
           <p>発送にはご注文から最長で1週間かかります。</p>

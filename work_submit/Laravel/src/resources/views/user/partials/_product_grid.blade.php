@@ -14,7 +14,7 @@
               <span class="product_name">
                 {{ \Illuminate\Support\Str::limit($product->name, 8, '…') }}
               </span>&nbsp;&nbsp;
-              <span class="product_price">¥{{ number_format($product->price) }}</span>
+              <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
             </div>
           </div>
         </a>
