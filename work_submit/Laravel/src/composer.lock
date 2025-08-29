@@ -4912,7 +4912,7 @@
                 "symfony/console": "<5.4",
                 "symfony/dependency-injection": "<5.4",
                 "symfony/http-kernel": "<5.4",
-                "symfony/twig-maincharacterdle": "<5.4",
+                "symfony/twig-bundle": "<5.4",
                 "symfony/yaml": "<5.4"
             },
             "provide": {
