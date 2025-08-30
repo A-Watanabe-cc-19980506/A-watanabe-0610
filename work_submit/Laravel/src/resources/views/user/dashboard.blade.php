@@ -11,13 +11,13 @@
   <div id="list_content">
     @include('user.partials._product_grid', ['products' => $products])
   </div>
-  <div id="favorite_content" style="display:none;">
+  <div id="favorite_content">
     @guest
       <p>お気に入り機能はログインするとご利用できます。</p>
     @endguest
   </div>
 
-  <div id="category_content" style="display:none;">
+  <div id="category_content">
     @include('user.partials._category_grid', ['categories' => $categories])
   </div>
 </div>

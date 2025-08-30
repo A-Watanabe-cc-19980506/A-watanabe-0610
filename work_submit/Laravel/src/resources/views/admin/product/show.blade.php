@@ -31,7 +31,7 @@
     <input type="hidden" name="id" value="{{ $product->id }}">
     <br>
 
-    <p class="label" style="margin-top:30px;">商品画像</p>
+    <p class="label_mt">商品画像</p>
     @if ($product->image_path)
       <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="product_div">
     @endif

@@ -8,7 +8,7 @@
 
 @section('content')
 <div id="container">
-  <h1 style="text-align:center;">{{ $category->name }}</h1>
+  <h1 class="h1_text-align">{{ $category->name }}</h1>
 
   @forelse($products->chunk(3) as $row)
     <div class="triple_div_parent">

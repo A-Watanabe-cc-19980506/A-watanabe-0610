@@ -81,6 +81,18 @@
     color: #000;
 }
 
+#favorite_content{
+    display: none;
+}
+
+#category_content{
+    display: none;
+}
+
+.h1_text-align{
+    text-align: center;
+}
+
 @media (max-width: 768px) {
     .triple_div_parent {
         flex-wrap: wrap;

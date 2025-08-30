@@ -30,9 +30,9 @@
                 <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
             @endif
             <li class="header_li">
-                <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                <form class="style_header" action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="li_a" style="background:none;border:none;cursor:pointer;">ログアウト</button>
+                    <button type="submit" class="li_a_f">ログアウト</button>
                 </form>
             </li>
         @endguest

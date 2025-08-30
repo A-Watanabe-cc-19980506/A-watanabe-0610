@@ -52,6 +52,15 @@
     font-size: 0.8rem;
 }
 
+.li_a_f{
+    text-decoration: none;
+    color: black;
+    font-size: 0.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
 .products_tub_list{
     height: 50%;
     width: 35%;
@@ -83,4 +92,8 @@ input[name="tab_item"]{
 
 .logo{
     width: 70%;
+}
+
+.style_header{
+    display: inline;
 }
