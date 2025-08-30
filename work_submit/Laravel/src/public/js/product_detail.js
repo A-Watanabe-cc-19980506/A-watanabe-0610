@@ -6,7 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const token = document.querySelector('meta[name="csrf-token"]')?.content;
   const url   = btn.dataset.url;
 
+  let inFlight = false;
+
   btn.addEventListener('click', async () => {
+    if (inFlight) return;
+    inFlight = true;
+
     try {
       const res = await fetch(url, {
         method: 'POST',
@@ -19,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       if (res.status === 401 || res.redirected) {
-        window.location.href = '/login';
+        window.location.href = res.url || '/login';
         return;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -29,6 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', data.isFav ? 'true' : 'false');
     } catch (e) {
       alert('お気に入りの更新に失敗しました。');
+    }
+    finally {
+      inFlight = false;
     }
   });
 });

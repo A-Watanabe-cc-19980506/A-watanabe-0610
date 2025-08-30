@@ -13,7 +13,7 @@
           {{ \Carbon\Carbon::parse($notification->start_at)->format('Y/m/d') }}
           &nbsp;&nbsp;
           <a href="{{ route('notifications.show', $notification->id) }}">
-            {{ $notification->title }}
+            {{ Str::limit($notification->title, 20, '…') }}
           </a>
         </p>
       </div>

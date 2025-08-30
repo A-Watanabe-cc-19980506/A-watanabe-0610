@@ -6,7 +6,15 @@ use App\Models\Notification;class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = Notification::orderBy('start_at', 'desc')->get();
+        $now = now();
+        $notifications = Notification::query()
+        ->where('start_at', '<=', $now)
+        ->where(function ($q) use ($now) {
+            $q->whereNull('end_at')
+            ->orWhere('end_at', '>=', $now);
+            })
+            ->orderByDesc('start_at')
+            ->get();
         return view('user.notification_list', compact('notifications'));
     }
 
