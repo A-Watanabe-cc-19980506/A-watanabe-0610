@@ -21,7 +21,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($pdo) {
       //DB接続が成功した場合のみINSERT
+      //セッションから検証済みデータを取得
       $insertData = $_SESSION["validatedData"];
+
+      //DB登録前に公開フラグをboolean型に変換する
+      $insertData["display_flg"] = ($insertData["display_flg"] ?? null) === "1" ? true : false;
+
       $isSuccess = insertInquiryInfo($pdo, $insertData);
       $pdo = null;
     } else {
@@ -33,8 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $_SESSION["status"] = $isSuccess ? "success" : "error";
 
   //使用済みのセッションデータを破棄
-  unset($_SESSION["validatedData"]);
-  unset($_SESSION["csrftoken"]);
+  unset($_SESSION["validatedData"], $_SESSION["csrftoken"]);
 
   //自分自身にリダイレクト
   header("Location: complete.php");

@@ -16,16 +16,16 @@ if ($pdo) {
 
   if (count($inquiries) === 0) {
     // 取得データ0件の場合のメッセージ設定
-    $infoMsg = INFO_NO_INQUIRIES;
+    $infoMsg = "問い合わせはまだありません。";
     $inquiries = [];
   } elseif ($inquiries === false) {
     // SELECT処理失敗時のエラーメッセージ設定
-    $errorMsg = ERROR_FETCH_INQUIRIES;
+    $errorMsg = "お問い合わせ一覧の取得に失敗しました。";
     $inquiries = [];
   }
 } else {
   //DB接続失敗時のエラーメッセージ設定
-  $errorMsg = ERROR_ESTABLISHING_DATABASE_CONNECTION;
+  $errorMsg = "データベース接続に失敗しました。";
   $inquiries = [];
 }
 ?>

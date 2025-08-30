@@ -22,26 +22,37 @@ if (!isValidToken($_POST["token"] ?? null, $_SESSION["csrftoken"])) {
 //フォームからのPOSTデータを取得
 $postData = $_POST;
 
-//バリデーション関数を実行し、結果を取得
-$resultData = validatePostData($postData, $arrayAge);
+//バリデーション関数を実行し、エラー配列を受け取る
+$errors = validatePostData($postData, $arrayAge);
 
-//バリデーション結果をセッションに保存
-$_SESSION["errors"] = $resultData["errors"];
-$_SESSION["validatedData"] = $resultData["validatedData"];
+//エラーがあったかどうかで処理を分岐
+if (!empty($errors)) {
+  //エラーの場合
+  //エラーメッセージをセッションに保存
+  $_SESSION["errors"] = $errors;
 
-//バリデーション違反の場合お問い合わせフォームへリダイレクト
-if (!empty($_SESSION["errors"])) {
+  //お問い合わせフォームへリダイレクト
   header("Location: index.php#inquiry_form_link");
   exit;
-}
+} else {
+  //正常な場合
+  //古いセッションの情報が残っていればクリアする
+  unset($_SESSION["errors"]);
 
-//画面表示用変数
-$userName = $_SESSION["validatedData"]["name"] ?? "";
-$ageValue = getAgeValue($arrayAge,$_SESSION["validatedData"]["age"]);
-$genderValue = getGenderValue($_SESSION["validatedData"]["gender"]);
-$inquiryContent = $_SESSION["validatedData"]["content"] ?? "";
-$requestContent = $_SESSION["validatedData"]["request"] ?? "";
-$display_flg = $_SESSION["validatedData"]["display_flg"] ?? "";
+  //公開フラグの値が1以外の場合は0へ変換する
+  $postData["display_flg"] = ($postData["display_flg"] ?? "") === "1" ? "1" : "0";
+
+  //バリデーション済みのPOSTデータを完了画面で使うためにセッションに保存
+  $_SESSION["validatedData"] = $postData;
+
+  //画面表示用変数を用意
+  $userName = $postData["name"] ?? "";
+  $ageValue = getAgeValue($arrayAge, $postData["age"]);
+  $genderValue = getGenderValue($postData["gender"]);
+  $inquiryContent = $postData["content"] ?? "";
+  $requestContent = $postData["request"] ?? "";
+  $display_flg = $postData["display_flg"];
+}
 ?>
 
 
@@ -112,10 +123,10 @@ $display_flg = $_SESSION["validatedData"]["display_flg"] ?? "";
             </div>
           </div>
           <!-- 公開/非公開 -->
-          <?php if ($display_flg === "0") {
-            echo '<p class="display_confirmation_text display_private">' . DISPLAY_INQUIRY_CONTENT_PRIVATE . '</p>';
+          <?php if ($display_flg === "1") {
+            echo '<p class="display_confirmation_text display_public">問い合わせを公開する</p>';
           } else {
-            echo '<p class="display_confirmation_text display_public">' . DISPLAY_INQUIRY_CONTENT_PUBLIC . '</p>';
+            echo '<p class="display_confirmation_text display_private">問い合わせを公開しない</p>';
           }
           ?>
         </div>

@@ -13,7 +13,7 @@ unset($_SESSION["status"]);
 $_SESSION["csrftoken"] = bin2hex(random_bytes(32));
 
 //エラーメッセージ表示用
-$errMsgLabel = $_SESSION["errors"];
+$errMsgLabel = $_SESSION["errors"] ?? "";
 
 //セッションから破棄
 unset($_SESSION["errors"]);
@@ -240,7 +240,7 @@ unset($_SESSION["errors"]);
             </div>
             <div class="form_input_container">
               <select class="select_age" name="age" required>
-                <?= createAgeList($arrayAge); ?>
+                <?= generateAgeOptions($arrayAge); ?>
               </select>
               <?php if (!empty($errMsgLabel["age"])) {
                 echo '<p class="errorMsg">' . $errMsgLabel["age"] . '</p>';
@@ -292,7 +292,6 @@ unset($_SESSION["errors"]);
           </div>
           <!-- 公開/非公開 -->
           <div class="form_visibility_setting">
-            <input type="hidden" name="display_flg" value="0">
             <div class="form_display_flag">
               <input class="checkbox_public" type="checkbox" name="display_flg" value="1">
               <p class="display_confirmation_text">問い合わせ内容を公開する</p>

@@ -1,7 +1,7 @@
 <?php
 
 //年齢リスト生成関数
-function createAgeList($arrayAge)
+function generateAgeOptions($arrayAge)
 {
   $string = "";
   foreach ($arrayAge as $key => $value) {
@@ -14,96 +14,97 @@ function createAgeList($arrayAge)
 function validateName($name)
 {
   if (empty($name)) {
-    return [ERROR_REQUIRED_FIELD, null];
+    return ERROR_REQUIRED_FIELD;
   }
-  if (mb_strlen($name) > INPUT_MAX_LENGTH_30) {
-    return [ERROR_INPUT_MAX_LENGTH_30, null];
+  if (mb_strlen($name) > MAX_LENGTH_NAME) {
+    return sprintf(ERROR_MAX_LENGTH, MAX_LENGTH_NAME);
   }
-  return [null, $name];
+  return null;
 }
 
 //年齢チェック
 function validateAge($age, $arrayAge)
 {
   if (empty($age)) {
-    return [ERROR_REQUIRED_FIELD, null];
+    return ERROR_REQUIRED_FIELD;
   }
   //POST値が年齢リストのキーになければエラーを返す
   if (!array_key_exists($age, $arrayAge)) {
-    return [ERROR_INVALID_VALUE, null];
+    return ERROR_INVALID_VALUE;
   }
-  return [null, $age];
+  return null;
 }
 
 //性別チェック
 function validateGender($gender)
 {
   if (empty($gender)) {
-    return [ERROR_REQUIRED_FIELD, null];
+    return ERROR_REQUIRED_FIELD;
   }
   //男性：1、女性：2以外の値はエラーを返す
   if (($gender !== GENDER_CODE_MALE) && ($gender !== GENDER_CODE_FEMALE)) {
-    return [ERROR_INVALID_VALUE, null];
+    return ERROR_INVALID_VALUE;
   }
-  return [null, $gender];
+  return null;
 }
 
 //問い合わせ内容チェック
 function validateContent($content)
 {
   if (empty($content)) {
-    return [ERROR_REQUIRED_FIELD, null];
+    return ERROR_REQUIRED_FIELD;
   }
-  if (mb_strlen($content) > INPUT_MAX_LENGTH_1000) {
-    return [ERROR_INPUT_MAX_LENGTH_1000, null];
+  if (mb_strlen($content) > MAX_LENGTH_LONG_TEXT) {
+    return sprintf(ERROR_MAX_LENGTH, MAX_LENGTH_LONG_TEXT);
   }
-  return [null, $content];
+  return null;
 }
 
 //ご要望チェック
 function validateRequest($request)
 {
-  if (mb_strlen($request) > INPUT_MAX_LENGTH_1000) {
-    return [ERROR_INPUT_MAX_LENGTH_1000, null];
+  if (mb_strlen($request) > MAX_LENGTH_LONG_TEXT) {
+    return sprintf(ERROR_MAX_LENGTH, MAX_LENGTH_LONG_TEXT);
   }
-  return [null, $request];
-}
-
-//公開/非公開チェック
-function validateDisplayFlg($display_flg)
-{
-  if (!isset($display_flg)) {
-    return [ERROR_REQUIRED_FIELD, null];
-  }
-  if (($display_flg !== "0") && ($display_flg !== "1")) {
-    return [ERROR_INVALID_DISPLAY_FLG, null];
-  }
-  return [null, $display_flg];
-}
-
-//バリデーション結果をエラー配列または validatedData 配列に格納する
-function applyValidateResult(&$errors, &$validatedData, $key, $result)
-{
-  [$error, $value] = $result;
-  if ($error) {
-    $errors[$key] = $error;
-  } else {
-    $validatedData[$key] = $value;
-  }
+  return null;
 }
 
 //各バリデーション関数の実行
 function validatePostData($postData, $arrayAge)
 {
   $errors = [];
-  $validatedData = [];
-  applyValidateResult($errors, $validatedData, "name", validateName($postData["name"] ?? ""));
-  applyValidateResult($errors, $validatedData, "age", validateAge($postData["age"] ?? "", $arrayAge));
-  applyValidateResult($errors, $validatedData, "gender", validateGender($postData["gender"] ?? ""));
-  applyValidateResult($errors, $validatedData, "content", validateContent($postData["content"] ?? ""));
-  applyValidateResult($errors, $validatedData, "request", validateRequest($postData["request"] ?? ""));
-  applyValidateResult($errors, $validatedData, "display_flg", validateDisplayFlg($postData["display_flg"] ?? null));
-  return ["errors" => $errors, "validatedData" => $validatedData];
+
+  //名前
+  $error = validateName($postData["name"] ?? "");
+  if ($error) {
+    $errors["name"] = $error;
+  }
+
+  //年齢
+  $error = validateAge($postData["age"] ?? "", $arrayAge);
+  if ($error) {
+    $errors["age"] = $error;
+  }
+
+  //性別
+  $error = validateGender($postData["gender"] ?? "");
+  if ($error) {
+    $errors["gender"] = $error;
+  }
+
+  //問い合わせ内容
+  $error = validateContent($postData["content"] ?? "");
+  if ($error) {
+    $errors["content"] = $error;
+  }
+
+  //ご要望
+  $error = validateRequest($postData["request"] ?? "");
+  if ($error) {
+    $errors["request"] = $error;
+  }
+
+  return $errors;
 }
 
 //エスケープ関数
