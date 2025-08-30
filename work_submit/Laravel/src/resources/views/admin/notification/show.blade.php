@@ -14,7 +14,7 @@
             <label class="input_label" for="title">タイトル</label>
 
             <br>
-            <input class="text_input_w100" type="text" name="title" value="{{old('title', $notification->title)}}" value required maxlength="255">
+            <input class="text_input_w100" type="text" name="title" value="{{old('title', $notification->title)}}" required maxlength="255">
             @if ($errors->has('title'))
             <div class="error_msg">{{ $errors->first('title') }}</div>
             @endif
