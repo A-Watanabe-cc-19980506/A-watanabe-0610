@@ -19,7 +19,7 @@
     <div class="center-section"></div>
     <div class="end-section">
       <ul class="header_ul">
-        <li class="header_li"><a class="li_a" href="{{ route('notification.list') }}">お知らせ</a></li>
+        <li class="header_li"><a class="li_a" href="{{ route('notifications.index') }}">お知らせ</a></li>
 
         @guest
             <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
@@ -29,9 +29,9 @@
                 <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
             @endif
             <li class="header_li">
-                <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                <form class="style_header" action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="li_a" style="background:none;border:none;cursor:pointer;">ログアウト</button>
+                    <button type="submit" class="li_a_f">ログアウト</button>
                 </form>
             </li>
         @endguest
@@ -39,15 +39,30 @@
     </div>
   </div>
   @if (request()->routeIs('user.dashboard'))
-  <div class="products_tub_list">
-    <input id="list" type="radio" name="tab_item" checked>
-    <label class="tab_label" for="list">一覧</label>
-    <input id="favorite" type="radio" name="tab_item">
-    <label class="tab_label" for="favorite">お気に入り</label>
-    <input id="category" type="radio" name="tab_item">
-    <label class="tab_label" for="category">カテゴリ別</label>
+  <div class="products_tub_list" id="dashboard-tabs">
+    <input id="tab-list" type="radio" name="tab_item" checked>
+    <label class="tab_label"
+           for="tab-list"
+           data-target="#list_content"
+           data-url="{{ route('ajax.products') }}">
+      一覧
+    </label>
+    <input id="tab-fav" type="radio" name="tab_item">
+    <label class="tab_label"
+           for="tab-fav"
+           data-target="#favorite_content"
+           data-url="{{ route('ajax.favorites') }}">
+      お気に入り
+    </label>
+    <input id="tab-cat" type="radio" name="tab_item">
+    <label class="tab_label"
+           for="tab-cat"
+           data-target="#category_content"
+           data-url="{{ route('ajax.categories') }}">
+      カテゴリ別
+    </label>
   </div>
-  @endif
+@endif
 </header>
 
 @yield('content')

@@ -22,7 +22,7 @@
     @foreach ($products as $product)
     <tr>
       <td>{{ $product->id }}</td>
-      <td>{{ $product->name }}</td>
+      <td>{{ \Illuminate\Support\Str::limit($product->name, 30, '…') }}</td>
       <td>{{ $product->category->name ?? '不明' }}</td>
       <td>{{ $product->price }}円</td>
       <td>
