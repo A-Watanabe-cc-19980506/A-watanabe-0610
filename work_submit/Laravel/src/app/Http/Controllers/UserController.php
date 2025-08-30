@@ -38,7 +38,7 @@ class UserController extends Controller
     }
     public function productDetail (Request $request){
         //連想配列定義
-        $product_info = Product::where('id',$request -> input('id'))->first();
+        $product_info = Product::where('id',$request->input('id'))->first();
         $product_info['price'] = number_format($product_info['price']*1.1);
 
         //各ユーザーのお気に入り情報を取得
@@ -48,7 +48,7 @@ class UserController extends Controller
         }
         
         //お気に入りリストに今見ようとしてる商品があればハートを赤にする
-        if(in_array($request -> input('id'),$favorite)){
+        if(in_array($request->input('id'),$favorite)){
             $favorite['toggle'] = true;
         }else{
             $favorite['toggle'] = false;
@@ -63,13 +63,13 @@ class UserController extends Controller
         $start_day = Notification::whereDate('start_at', '<=', $today)->get();
         $end_day = Notification::whereDate('end_at', '>=', $today)->get();
 
-        $active_notification = $start_day -> intersect($end_day);
+        $active_notification = $start_day->intersect($end_day);
 
         $created_at = [];
 
         for($i = 0;$i < count($active_notification) ;$i++){
-            $created_at[] = $active_notification[$i]['created_at'] -> format('Y/m/d');
-            $active_notification[$i]['auth'] = $request -> input('auth');
+            $created_at[] = $active_notification[$i]['created_at']->format('Y/m/d');
+            $active_notification[$i]['auth'] = $request->input('auth');
         }
 
         $notification_info = $active_notification;
@@ -83,9 +83,9 @@ class UserController extends Controller
         $today = Carbon::today();
         $start_day = Notification::whereDate('start_at', '<=', $today)->get();
         $end_day = Notification::whereDate('end_at', '>=', $today)->get();
-        $active_notification = $start_day -> intersect($end_day);
+        $active_notification = $start_day->intersect($end_day);
 
-        $notification_info = $active_notification[$request -> input('id')];
+        $notification_info = $active_notification[$request->input('id')];
         
         return view('notification_info',['notification_info' => $notification_info]);
     }

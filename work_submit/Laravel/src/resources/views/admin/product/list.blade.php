@@ -14,31 +14,32 @@
         <th>詳細</th>
         <th>削除</th>
       </tr>
-      <?php for($i = 0; $i < count($product_info['id']); $i++): ?>
+      <?php for($i = 0; $i < count($productInfo); $i++): ?>
         <tr>
-          <td><?php echo $product_info['id'][$i]; ?></td>
+          <td><?php echo $productInfo[$i]['id']; ?></td>
           <td>
             <?php 
-              if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
-                $title = mb_substr($product_info['name'][$i],0,7);
+              if(mb_strlen($productInfo[$i]['name'],'UTF-8') > 7){
+                $title = mb_substr($productInfo[$i]['name'],0,7);
                 echo $title.'…' ;
               }else{
-                echo  $product_info['name'][$i];}
+                echo  $productInfo[$i]['name'];}
             ?>
           </td>
-          <td><?php echo $product_info['price'][$i]; ?></td>
-          <td><?php echo $product_info['category'][$i]['category']; ?></td>
-          <td><a href="{{ route('products.show',"id=$i")}}">詳細</a></td>
+          <td><?php echo $productInfo[$i]['category']; ?></td>
+          <td><?php echo $productInfo[$i]['price']; ?></td>
+          <td><a href="{{ route('admin.products.show', ['product' => $productInfo[$i]['id']]) }}">詳細</a></td>
           <td>
             <div class="blank"></div>
-            <form method="post" action="{{ route('products.delete',"id=$i")}}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('admin.products.destroy',['product' => $productInfo[$i]['id']]) }}" enctype="multipart/form-data">
               @csrf
+              @method('DELETE')
               <input class="delete" type="submit" value="削除" onclick="return confirm('削除しますか？')">
             </form>
           </td>
         </tr>
       <?php endfor;?>
     </table>
-    <a href="{{ route('index')}}">戻る</a>
+    <a href="{{ route('admin.index')}}">戻る</a>
   </body>
 </html>

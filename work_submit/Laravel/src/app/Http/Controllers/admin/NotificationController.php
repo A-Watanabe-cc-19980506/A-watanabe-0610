@@ -17,21 +17,21 @@ class NotificationController extends Controller
     public function index()
     {
         //連想配列定義
-        $id_data = Notification::all()->pluck('id')->toArray();
-        $title_data = Notification::all()->pluck('title')->toArray();
-        $text_data = Notification::all()->pluck('text')->toArray();
-        $start_list = Notification::all()->pluck('start_at')->toArray();
-        $end_list = Notification::all()->pluck('end_at')->toArray();
+        $id = Notification::all()->pluck('id')->toArray();
+        $title = Notification::all()->pluck('title')->toArray();
+        $text = Notification::all()->pluck('text')->toArray();
+        $start = Notification::all()->pluck('start_at')->toArray();
+        $end = Notification::all()->pluck('end_at')->toArray();
 
-        $Notification_info = [
-          'id_data' => $id_data,
-          'title_data' => $title_data, 
-          'text_data' => $text_data,
-          'start_list' => $start_list,
-          'end_list' => $end_list
+        $notificationInfo = [
+          'id' => $id,
+          'title' => $title, 
+          'text' => $text,
+          'start' => $start,
+          'end' => $end
         ];
 
-        return view('admin.notification.list',['Notification_info' => $Notification_info]);
+        return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 
     /**
@@ -41,7 +41,7 @@ class NotificationController extends Controller
      */
     public function create()
     {
-        return view('admin.notification.add');
+        return view('admin.notification.create');
     }
 
     /**
@@ -50,31 +50,31 @@ class NotificationController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(NotificationRequest $request)
     {
         Notification::create([
-            "title" =>  $request -> get('title'),
-            "text" => $request -> get('text'),
-            "start_at" => $request -> get('start_at'),
-            "end_at" => $request -> get('end_at')
+            "title" =>  $request->get('title'),
+            "text" => $request->get('text'),
+            "start_at" => $request->get('start_at'),
+            "end_at" => $request->get('end_at')
           ]);
    
         //連想配列定義
-        $id_data = Notification::all()->pluck('id')->toArray();
-        $title_data = Notification::all()->pluck('title')->toArray();
-        $text_data = Notification::all()->pluck('text')->toArray();
-        $start_list = Notification::all()->pluck('start_at')->toArray();
-        $end_list = Notification::all()->pluck('end_at')->toArray();
+        $id = Notification::all()->pluck('id')->toArray();
+        $title = Notification::all()->pluck('title')->toArray();
+        $text = Notification::all()->pluck('text')->toArray();
+        $start = Notification::all()->pluck('start_at')->toArray();
+        $end = Notification::all()->pluck('end_at')->toArray();
    
-        $Notification_info = [
-          'id_data' => $id_data,
-          'title_data' => $title_data, 
-          'text_data' => $text_data,
-          'start_list' => $start_list,
-          'end_list' => $end_list
+        $notificationInfo = [
+          'id' => $id,
+          'title' => $title, 
+          'text' => $text,
+          'start' => $start,
+          'end' => $end
         ];
    
-          return view('admin.notification.list',['Notification_info' => $Notification_info]);
+          return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 
     /**
@@ -83,14 +83,11 @@ class NotificationController extends Controller
      * @param  int  $request
      * @return \Illuminate\Http\Response
      */
-    public function show($request)
+    public function show(Request $request,$notification)
     {
-        $id = $request -> input('id');
-        $id_data = Notification::all()->pluck('id')->toArray();
-        $notification_id = $id_data[$id];
-        $record_info = Notification::where('id',$notification_id)->first();
+        $recordInfo = Notification::where('id',$notification)->first();
 
-        return view('admin.notification.detail',['record_info' => $record_info]);
+        return view('admin.notification.show',['recordInfo' => $recordInfo]);
     }
 
     /**
@@ -100,9 +97,9 @@ class NotificationController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(NotificationRequest $request, $notification)
     {
-        $notification = Notification::where('id',$request->id)->first();
+        $notification = Notification::where('id',$notification)->first();
         $notification->update([  
             "text" => $request->text,  
             "title" => $request->title,
@@ -111,21 +108,21 @@ class NotificationController extends Controller
         ]);
 
         //連想配列定義
-        $id_data = Notification::all()->pluck('id')->toArray();
-        $title_data = Notification::all()->pluck('title')->toArray();
-        $text_data = Notification::all()->pluck('text')->toArray();
-        $start_list = Notification::all()->pluck('start_at')->toArray();
-        $end_list = Notification::all()->pluck('end_at')->toArray();
-
-        $Notification_info = [
-            'id_data' => $id_data,
-            'title_data' => $title_data, 
-            'text_data' => $text_data,
-            'start_list' => $start_list,
-            'end_list' => $end_list
+        $id = Notification::all()->pluck('id')->toArray();
+        $title = Notification::all()->pluck('title')->toArray();
+        $text = Notification::all()->pluck('text')->toArray();
+        $start = Notification::all()->pluck('start_at')->toArray();
+        $end = Notification::all()->pluck('end_at')->toArray();
+   
+        $notificationInfo = [
+          'id' => $id,
+          'title' => $title, 
+          'text' => $text,
+          'start' => $start,
+          'end' => $end
         ];
 
-        return view('admin.notification.list',['Notification_info' => $Notification_info]);
+        return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 
     /**
@@ -134,29 +131,26 @@ class NotificationController extends Controller
      * @param  int  $request
      * @return \Illuminate\Http\Response
      */
-    public function destroy($request)
+    public function destroy(Request $request,$notification)
     {
-        $id = $request -> input('id');
-        $id_data = Notification::all()->pluck('id')->toArray();
-        $notification_id = $id_data["$id"];
-        $record_info = Notification::where('id',$notification_id)->first();
-        $record_info->forceDelete();
+        $recordInfo = Notification::where('id',$notification)->first();
+        $recordInfo->forceDelete();
 
         //連想配列定義
-        $id_data = Notification::all()->pluck('id')->toArray();
-        $title_data = Notification::all()->pluck('title')->toArray();
-        $text_data = Notification::all()->pluck('text')->toArray();
-        $start_list = Notification::all()->pluck('start_at')->toArray();
-        $end_list = Notification::all()->pluck('end_at')->toArray();
-
-        $Notification_info = [
-            'id_data' => $id_data,
-            'title_data' => $title_data, 
-            'text_data' => $text_data,
-            'start_list' => $start_list,
-            'end_list' => $end_list
+        $id = Notification::all()->pluck('id')->toArray();
+        $title = Notification::all()->pluck('title')->toArray();
+        $text = Notification::all()->pluck('text')->toArray();
+        $start = Notification::all()->pluck('start_at')->toArray();
+        $end = Notification::all()->pluck('end_at')->toArray();
+   
+        $notificationInfo = [
+          'id' => $id,
+          'title' => $title, 
+          'text' => $text,
+          'start' => $start,
+          'end' => $end
         ];
 
-        return view('admin.notification.list',['Notification_info' => $Notification_info]);
+        return view('admin.notification.list',['notificationInfo' => $notificationInfo]);
     }
 }

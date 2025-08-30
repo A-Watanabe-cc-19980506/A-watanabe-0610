@@ -32,7 +32,7 @@ class LoginAuthRequest extends FormRequest
     {
         return [
           'email.required' => 'メールアドレスは必須です。',
-          'password.required'  => 'パスワードは必須です。',
+          'password.required' => 'パスワードは必須です。',
         ];
     }
 }

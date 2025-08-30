@@ -27,11 +27,11 @@ use Illuminate\Support\Facades\Route;
   Route::post('/login', 'AuthController@auth')->name('login.auth');
   Route::post('/logout', 'AuthController@logout')->name('logout');
   
-  Route::group(['prefix' => 'admin', 'as' => 'admin.'],function () {
-    Route::get('/', 'admin\AdminController@index')->name('index')->middleware('auth','is_admin');
+  Route::group(['prefix' => 'admin', 'as' => 'admin.','middleware' => ['auth'],['is_admin']],function () {
+    Route::get('/', 'admin\AdminController@index')->name('index');
     Route::resources([
-      'products' => ProductController::class,
-      'notifications' => NotificationController::class,
+      'products' => admin\ProductController::class,
+      'notifications' => admin\NotificationController::class,
     ]);
   });
 

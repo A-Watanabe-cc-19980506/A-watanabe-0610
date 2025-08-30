@@ -1,0 +1,38 @@
+<html>
+  <head>
+    <title>商品詳細</title>
+    <link rel="stylesheet" href="{{ asset('/css/product_show.css') }}">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+  </head>
+  <body>
+    <div id="container">
+      <form method="post" action="{{route('admin.products.update',['product' => $recordInfo['id']])}}" enctype="multipart/form-data">
+      @csrf
+      @method('PUT')
+        <input type="hidden" name="id" id="id" value="<?php echo $recordInfo['id']; ?>">
+        <label class="input_label" for="name">商品名</label>
+        <input type="text" class="text_input_w100" name="name" id="name" value="<?php echo $recordInfo['name']; ?>" required maxlength="255">
+        <div style="color:red;">
+          <div class="error_msg"><?php echo $errors->first('name') ?></div>
+        </div>
+        <br>
+        <label class="input_label" for="price">値段</label>
+        <input type="number" class="text_input_w100" name="price" id="price" value="<?php echo $recordInfo['price']; ?>" required min="0" maxlength="9">
+        <div style="color:red;">
+          <div class="error_msg"><?php echo $errors->first('price') ?></div>
+        </div>
+        <br>
+        <p class="label">カテゴリ</p>
+        <span><?php echo $recordInfo['category_id']; ?></span>
+        <br>
+        <p class="label" style="margin-top:30px;">商品画像</p>
+        <img src="{{asset('storage/img/category/'.$recordInfo['image_path'])}}" alt="test" class="product_div">
+        <br>
+        <input class="submit_btn" type="submit" value="更新">
+      </form>
+      <div class="back_btn">
+        <a href="{{route('admin.products.index')}}">戻る</a>
+      </div>
+    </div>
+  </body>
+</html>

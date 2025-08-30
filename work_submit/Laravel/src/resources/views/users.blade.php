@@ -87,6 +87,10 @@
                 ?>
             </div>
             <!-- カテゴリ -->
+            <?php 
+            use App\Models\Category;
+            $category = Category::all()->toArray();
+            ?>
             <div id="category_content">
                 <div class="category">
                     <div class="category_child">
@@ -104,33 +108,33 @@
                         </a>
                     </div>
                     <div class="category_child">
-                    <a class="product_link" href="">
-                        <div class="product_upper">
-                            <div class="img_space"></div>
-                                <img src="{{asset('/img/category/toys.jpg')}}" class="product_img">
-                            <div class="img_space"></div>
-                        </div>
-                        <div class="product_bottom">
-                            <div class="img_space"></div>
-                                <span>ホビー</span>&nbsp;&nbsp;
-                            <div class="img_space"></div>
-                        </div>
-                    </a>
-                </div>
-                <div class="category_child">
-                    <a class="product_link" href="">
-                        <div class="product_upper">
-                            <div class="img_space"></div>
-                                <img src="{{asset('/img/category/books.jpg')}}" class="product_img">
-                            <div class="img_space"></div>
-                        </div>
-                        <div class="product_bottom">
-                            <div class="img_space"></div>
-                                <span>書籍</span>&nbsp;&nbsp;
-                            <div class="img_space"></div>
-                        </div>
-                    </a>
-                </div>
+                        <a class="product_link" href="">
+                            <div class="product_upper">
+                                <div class="img_space"></div>
+                                    <img src="{{asset('/img/category/toys.jpg')}}" class="product_img">
+                                <div class="img_space"></div>
+                            </div>
+                            <div class="product_bottom">
+                                <div class="img_space"></div>
+                                    <span>ホビー</span>&nbsp;&nbsp;
+                                <div class="img_space"></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="category_child">
+                        <a class="product_link" href="">
+                            <div class="product_upper">
+                                <div class="img_space"></div>
+                                    <img src="{{asset('/img/category/books.jpg')}}" class="product_img">
+                                <div class="img_space"></div>
+                            </div>
+                            <div class="product_bottom">
+                                <div class="img_space"></div>
+                                    <span>書籍</span>&nbsp;&nbsp;
+                                <div class="img_space"></div>
+                            </div>
+                        </a>
+                    </div>
             </div>
         <script src="{{ asset('/js/users.js') }}"></script>
     </body>

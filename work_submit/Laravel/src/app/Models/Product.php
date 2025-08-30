@@ -30,7 +30,7 @@ class Product extends Model
     }
 
     public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+        return Category::find($this->category_id)->category??'例外';
     }
 
     public function getTaxedPriceAttribute(){
