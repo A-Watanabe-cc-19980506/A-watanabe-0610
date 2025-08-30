@@ -22,22 +22,7 @@ class ProductController extends Controller
     private function getProducts()
     {
         //商品情報
-        $all = Product::all()->flatten();
-
-        $id = $all->pluck('id');
-        $name = $all->pluck('name');
-        $price = $all->pluck('price');
-        $image_path = $all->pluck('image_path');
-        $categoryId = Product::with('category:id,category')->get();
-        $category = $categoryId->pluck('category')->flatten()->toArray();
-
-        $productInfo = [
-            'id' => $id,
-            'name' => $name,
-            'price' => $price,
-            'category' => $category,
-            'image_path' => $image_path
-        ];
+        $productInfo = Product::with('category')->get();
 
         return $productInfo;
     }
