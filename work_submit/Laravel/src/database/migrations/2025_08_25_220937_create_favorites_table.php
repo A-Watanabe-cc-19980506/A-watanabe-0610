@@ -15,10 +15,15 @@ class CreateFavoritesTable extends Migration
     {
         Schema::create('favorites', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');      
-            $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->unsignedInteger('user_id');
+            $table->unsignedInteger('product_id');
             $table->timestamps();
+
             $table->unique(['user_id', 'product_id']);
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
+            
         });
     }
 
