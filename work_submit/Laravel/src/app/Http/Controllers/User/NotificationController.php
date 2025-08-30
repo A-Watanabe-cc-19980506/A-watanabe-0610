@@ -2,16 +2,18 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Models\Notification;class NotificationController extends Controller
+use App\Models\Notification;
+
+class NotificationController extends Controller
 {
     public function index()
     {
-        $now = now();
+        $today = now()->toDateString();
         $notifications = Notification::query()
-        ->where('start_at', '<=', $now)
-        ->where(function ($q) use ($now) {
-            $q->whereNull('end_at')
-            ->orWhere('end_at', '>=', $now);
+            ->whereDate('start_at', '<=', $today)
+            ->where(function ($q) use ($today) {
+                $q->whereNull('end_at')
+                  ->orWhereDate('end_at', '>=', $today);
             })
             ->orderByDesc('start_at')
             ->get();
@@ -20,7 +22,7 @@ use App\Models\Notification;class NotificationController extends Controller
 
     public function show($id)
     {
-    $notification = Notification::findOrFail($id);
-    return view('user.notification_detail', compact('notification'));
+        $notification = Notification::findOrFail($id);
+        return view('user.notification_detail', compact('notification'));
     }
 }
