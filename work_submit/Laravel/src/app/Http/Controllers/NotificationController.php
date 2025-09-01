@@ -10,9 +10,9 @@ class NotificationController extends Controller
 {
     public function notification()
     {
-        $today = Carbon::today();
-        $notifications = Notification::where('start_date', '<=',$today)
-        ->where('end_date', '>=', '$today')
+        $today = Carbon::today()-> toDateString();
+        $notifications = Notification::where('start_date', '<=', $today)
+        ->where('end_date', '>=', $today)
         ->orderBy('start_date', 'desc')
         ->get();
     return view('notification_list', compact('notifications'));

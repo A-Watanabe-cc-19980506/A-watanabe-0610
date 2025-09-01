@@ -9,7 +9,7 @@
             @foreach($notifications as $notification)
             <div class="notification_list">
                 <p class="start_date">{{$notification->start_date}}</p>
-                <a class="title" href="{{route('notification.detail', ['notification' => $notification->id])}}">{{$notification->title}}</a>
+                <a class="notification_title" href="{{route('notification.detail', ['notification' => $notification->id])}}">{{$notification->title}}</a>
             </div>
             @endforeach
         </div>

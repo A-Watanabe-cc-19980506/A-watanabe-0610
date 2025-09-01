@@ -204,7 +204,17 @@ input[name="tab_item"]{
 .notification_list{
     display: flex;
     align-items: center; 
-    gap: 2px; 
+    gap: 2px;
+    white-space: nowrap;    
+    overflow: hidden;        
+    text-overflow: ellipsis; 
+}
+
+.notification_title{
+    max-width: 200px;
+    white-space: nowrap;    
+    overflow: hidden;        
+    text-overflow: ellipsis; 
 }
 
 .detail_content{

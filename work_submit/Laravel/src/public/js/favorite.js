@@ -3,6 +3,9 @@ document.addEventListener("DOMContentLoaded", () =>{
 
     favBtns.forEach(btn =>{
         btn.addEventListener("click", async() =>{
+            if (btn.disabled) return;
+            
+            btn.disabled = true;
             const productId = btn.id;
             const isFavorite = btn.classList.contains("fav_on");
             const url = `/favorite/${productId}`;
@@ -25,6 +28,8 @@ document.addEventListener("DOMContentLoaded", () =>{
                 }
             }catch(error){
                 console.error("通信エラー:", error);
+            }finally {
+                btn.disabled = false;
             }
         });
     });

@@ -24,7 +24,7 @@
                 <span class="material-symbol-outlined favorite-btn {{ $isFavorite ? 'fav_on' : 'fav_off'}}" id="{{$product -> id}}">favorite</span>
                 @endauth
                 <p>
-                    <span class="price">¥ {{ number_format($product->price)}}</span> (税込)
+                    <span class="price">¥ {{ number_format(floor($product->price * 1.1))}}</span> (税込)
                 </p>
                 @endif
 
