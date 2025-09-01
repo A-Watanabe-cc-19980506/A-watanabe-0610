@@ -25,7 +25,7 @@
                             <div class="product_bottom">
                                 @if($product -> product_name)
                                 <span class="product_name">{{ $product->product_name}}</span>
-                                <span class="price">¥ {{ number_format(floor($product->price * 1.1))}}</span>
+                                <span class="price">¥ {{ number_format($product->price_with_tax )}}</span>
                                 @endif
                             </div>
                         </div>

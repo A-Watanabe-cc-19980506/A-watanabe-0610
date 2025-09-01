@@ -28,4 +28,9 @@ class Product extends Model
     {
         return $this->hasMany(Favorite::class);
     }
+
+    public function getPriceWithTaxAttribute()
+    {
+        return floor($this->price * 1.1);
+    }
 }
