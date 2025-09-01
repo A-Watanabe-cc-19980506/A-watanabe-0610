@@ -7,16 +7,12 @@ use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\User\ProductController as UserProductController;
+use App\Http\Controllers\User\FavoriteController;
+use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\User\NotificationController as UserNotificationController;
 
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. Now create something great!
-|
-*/
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], function () {
@@ -48,5 +44,13 @@ Route::post('/login', [LoginController::class, 'login'])->name('login.attempt');
 //ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('login.out');
 
-//  /home を「ユーザー用ホーム画面」に
+//ユーザー画面＿ホーム画面
 Route::get('/', [HomeController::class, 'index'])->name('user.home');
+// 商品
+Route::resource('products', UserProductController::class)->only(['index','show']);
+// お気に入り
+Route::resource('favorites', FavoriteController::class)->only(['index','store','destroy'])->middleware('auth');
+// カテゴリ
+Route::resource('categories', CategoryController::class)->only(['index','show']);
+// お知らせ
+Route::resource('notifications', UserNotificationController::class)->only(['index','show']);
