@@ -1,4 +1,4 @@
-version: '3'
+
 
 services:
   php_apache:
@@ -17,9 +17,9 @@ services:
       context: .
       dockerfile: ./db/Dockerfile
     ports:
-      - 3306:3306
+      - 3307:3306
     environment:
-      MYSQL_DATABASE: database
+      MYSQL_DATABASE: contact_db
       MYSQL_USER: user
       MYSQL_PASSWORD: password
       MYSQL_ROOT_PASSWORD: password

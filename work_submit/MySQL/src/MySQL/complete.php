@@ -15,7 +15,8 @@ if (!isset($_SESSION['form_data'])) {
 $data = $_SESSION['form_data'];
 $name = $data['name'];
 $age = $data['age'];
-$gender = $data['gender'];
+$age_label = $data['age_label'];
+$gender_label = $data['gender_label'];
 $content = $data['content'];
 $display_flg = $data['display_flg'] ?? 1;
 
@@ -27,8 +28,8 @@ try {
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         ':name' => $name,
-        ':age' => $age,
-        ':gender' => $gender,
+        ':age' => $age_label,
+        ':gender' => $gender_label,
         ':content' => $content,
         ':display_flg' => $display_flg
     ]);

@@ -27,8 +27,8 @@ $_SESSION['form_data'] = [
 </head>
 
 <body>
-   
- <nav id="global_nav">
+
+    <nav id="global_nav">
         <div class="logo">
             <p class="cname">株式会社LWF</p>
         </div>
@@ -37,7 +37,8 @@ $_SESSION['form_data'] = [
                 <li class="groballink"><a href="#kazitsu" class="grobalanchor">果物のある生活</a></li>
                 <li class="groballink"><a href="#shoukai" class="grobalanchor">果物紹介</a></li>
                 <li class="groballink"><a href="#link" class="grobalanchor">お問い合わせ</a></li>
-                <li class="groballink"><a href='http://localhost:8080/MySQL/inquiryList.php' class="grobalanchor">お問合せ一覧</a></li>
+                <li class="groballink"><a href='http://localhost:8080/MySQL/inquiryList.php'
+                        class="grobalanchor">お問合せ一覧</a></li>
             </ul>
         </div>
     </nav>
@@ -199,14 +200,14 @@ $_SESSION['form_data'] = [
                         </div>
                     </div>
                     <?php
-                    $ages = [
-                        "20歳未満",
-                        "20～29歳",
-                        "30～39歳",
-                        "40～49歳",
-                        "50～59歳",
-                        "60～69歳",
-                        "70歳以上",
+                    $age_labels = [
+                        '1' => "20歳未満",
+                        '2' => "20～29歳",
+                        '3' => "30～39歳",
+                        '4' => "40～49歳",
+                        '5' => "50～59歳",
+                        '6' => "60～69歳",
+                        '7' => "70歳以上"
                     ];
                     ?>
                     <div class="form_row">
@@ -215,9 +216,9 @@ $_SESSION['form_data'] = [
                         </div>
                         <div class="form_content">
                             <select class="form_select" name="age">
-                                <?php foreach ($ages as $age): ?>
-                                    <option value="<?= htmlspecialchars($age) ?>">
-                                        <?= htmlspecialchars($age) ?>
+                                <?php foreach ($age_labels as $key => $label): ?>
+                                   <option value="<?= htmlspecialchars($key) ?>" <?= isset($_POST['age']) && (string)$_POST['age'] === (string)$key ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($label) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -233,12 +234,12 @@ $_SESSION['form_data'] = [
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性"
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value='1'
                                     required><label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"><label
-                                    for="radio2" required>女性</label>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value='2'
+                                    required><label for="radio2">女性</label>
                             </div>
                             <?php if (!empty($errors['gender'])): ?>
                                 <p class="error"><?= htmlspecialchars($errors['gender']) ?></p>
@@ -270,11 +271,11 @@ $_SESSION['form_data'] = [
                         </div>
                     </div>
             </div>
-            <div style="width: 100%; height: 50px; text-align: center;">
+            <div class="publicInquiry">
                 <input type="hidden" name="display_flg" value="0">
-                <div style="width: 500px; margin: 20px auto;">
+                <div class="publicInquiry2">
                     <input style="transform:scale(1);" type="checkbox" name="display_flg" value="1">
-                    <p style="font-family: Serif; display:inline;">問い合わせ内容を公開する</p>
+                    <p class="publicInquiry_text">問い合わせ内容を公開する</p>
                 </div>
             </div>
 

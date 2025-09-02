@@ -3,15 +3,18 @@ session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
-    $valid_genders = ["男性", "女性"];
-    $ages = [
-        "20歳未満",
-        "20～29歳",
-        "30～39歳",
-        "40～49歳",
-        "50～59歳",
-        "60～69歳",
-        "70歳以上"
+    $valid_genders = [
+        '1' => "男性",
+        '2' => "女性"
+    ];
+    $age_labels = [
+        '1' => "20歳未満",
+        '2' => "20～29歳",
+        '3' => "30～39歳",
+        '4' => "40～49歳",
+        '5' => "50～59歳",
+        '6' => "60～69歳",
+        '7' => "70歳以上"
     ];
 
     $errors = [];
@@ -22,21 +25,24 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     } else {
         $name = htmlspecialchars($_POST["name"]);
     }
-
     if (!isset($_POST["age"]) || $_POST["age"] === "") {
         $errors["age"] = "この項目は必須です。";
-    } elseif (!in_array($_POST["age"], $ages, true)) {
-        $errors["age"] = "値が不正です。";
     } else {
-        $age = htmlspecialchars($_POST["age"], ENT_QUOTES);
+        $age = (string) $_POST["age"];
+        if (!array_key_exists($age, $age_labels)) {
+            $errors["age"] = "値が不正です。";
+        } else {
+            $age_label = $age_labels[$age];
+        }
     }
 
     if (!isset($_POST["gender"]) || $_POST["gender"] === "") {
         $errors["gender"] = "この項目は必須です。";
-    } elseif (!in_array($_POST["gender"], $valid_genders, true)) {
+    } elseif (!array_key_exists($_POST["gender"], $valid_genders)) {
         $errors["gender"] = "値が不正です。";
     } else {
-        $gender = htmlspecialchars($_POST["gender"], ENT_QUOTES);
+        $gender = $_POST["gender"];
+        $gender_label = htmlspecialchars($valid_genders[$gender], ENT_QUOTES);
     }
 
     if (empty($_POST["content"])) {
@@ -99,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                     <strong class="formtext">ご年齢</strong>
                 </div>
                 <div class="contentbox">
-                    <p> <?php echo $age; ?></p>
+                    <p> <?php echo htmlspecialchars($age_label, ENT_QUOTES); ?></p>
                 </div>
             </div>
 
@@ -108,7 +114,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                     <strong class="formtext">性別</strong>
                 </div>
                 <div class="contentbox">
-                    <p> <?php echo $gender; ?></p>
+                    <p> <?php echo htmlspecialchars($gender_label, ENT_QUOTES); ?>
+                    </p>
                 </div>
             </div>
             <div class="row">
@@ -130,9 +137,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         </div>
         <div>
             <?php if (isset($_POST['display_flg']) && $_POST['display_flg'] == '1'): ?>
-                <p style="font-family: Serif; text-align: center; color: red;">問い合わせを公開する</p>
+                <p class="openInquiry">問い合わせを公開する</p>
             <?php else: ?>
-                <p style="font-family: Serif; text-align: center; color: black;">問い合わせを公開しない</p>
+                <p class="notOpenInquiry">問い合わせを公開しない</p>
             <?php endif; ?>
             <input type="hidden" name="display_flg" value="<?= ($_POST['display_flg']) ?>">
         </div>
@@ -155,7 +162,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 <?php $_SESSION['form_data'] = [
     'name' => $name,
     'age' => $age,
+    'age_label' => $age_label,
     'gender' => $gender,
+    'gender_label' => $gender_label,
     'content' => $content,
     'request' => $request,
     'display_flg' => isset($_POST['display_flg']) && $_POST['display_flg'] === '1' ? 1 : 0

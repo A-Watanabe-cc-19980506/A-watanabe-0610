@@ -740,3 +740,31 @@ footer {
   display: flex;
   width: 100%;
 }
+
+.publicInquiry {
+  width: 100%; 
+  height: 50px; 
+  text-align: center;
+}
+
+.publicInquiry2 {
+  width: 500px; 
+  margin: 20px auto;
+}
+
+.publicInquiry_text {
+  font-family: Serif; 
+  display:inline;
+}
+
+.openInquiry{
+  font-family: Serif; 
+  text-align: center; 
+  color: red;
+}
+
+.notOpenInquiry{
+  font-family: Serif; 
+  text-align: center; 
+  color: black;
+}
