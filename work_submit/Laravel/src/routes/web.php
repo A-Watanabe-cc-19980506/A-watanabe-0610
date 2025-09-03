@@ -47,10 +47,13 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('login.out');
 //ユーザー画面＿ホーム画面
 Route::get('/', [HomeController::class, 'index'])->name('user.home');
 // 商品
-Route::resource('products', UserProductController::class)->only(['show']);
-// お気に入り
-Route::resource('favorites', FavoriteController::class)->only(['store','destroy'])->middleware('auth');
+Route::get('/products/{id}', [UserProductController::class, 'show'])->name('products.show');
+// お気に入り登録
+Route::post('/favorites/{product_id}', [FavoriteController::class, 'store'])->middleware('auth');
+// お気に入り解除
+Route::delete('/favorites/{product_id}', [FavoriteController::class, 'destroy'])->middleware('auth');
 // カテゴリ
-Route::resource('categories', CategoryController::class)->only(['show']);
+Route::get('/categories/{id}', [CategoryController::class, 'show'])->name('categories.show');
 // お知らせ
-Route::resource('notifications', UserNotificationController::class)->only(['index','show']);
+Route::get('/notifications', [UserNotificationController::class, 'index'])->name('notifications.index');
+Route::get('/notifications/{id}', [UserNotificationController::class, 'show'])->name('notifications.show');

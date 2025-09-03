@@ -5,6 +5,16 @@
     border-bottom: solid 1px lightgray;
 }
 
+/* header-height: タブなし */
+.header-height {
+    height: 3rem;
+}
+
+/* top-height: タブあり */
+.top-height {
+    height: 6rem;
+}
+
 .header-list {
     width: 100%;
     height: 50%;
@@ -12,6 +22,10 @@
     align-items: center;
     justify-content: flex-start;
 }
+.header-upper {
+    padding-top: 8px;
+}
+
 .start-section {
     display: inline-flex;
     height: 100%;
@@ -21,7 +35,7 @@
 
 .center-section {
     display: inline-flex;
-    height: 100%;    
+    height: 100%;
     width: 50%;
     align-items: center;
 }
@@ -63,8 +77,8 @@
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0; 
-    color: black; 
+    padding: 0;
+    color: black;
 }
 
 /*tab*/
@@ -74,83 +88,87 @@
 
 #favorite-content,
 #category-content {
-    display: none; 
+    display: none;
 }
 
-.products-tab-list{
+.products-tab-list {
     height: 50%;
     width: 35%;
     display: flex;
 }
 
-input[name="tab-item"]{
+input[name="tab-item"] {
     display: none;
 }
 
-.tab-label{
+.tab-label {
     color: gray;
     font-weight: bold;
     width: calc(100%/3);
     height: 100%;
     line-height: 300%;
     text-align: center;
-    display:block;
+    display: block;
 }
 
-.tab-label:hover{
+.tab-label:hover {
     background-color: lightgray;
 }
 
-.products-tab-list input:checked + .tab-label{
+.products-tab-list input:checked+.tab-label {
     background: linear-gradient(transparent 95%, red 95%);
 }
 
 /* index */
-#container{
+#container {
     padding-top: 50px;
 }
-.triple-div-parent{
+
+.triple-div-parent {
     width: 90%;
     display: flex;
     margin: auto;
     flex-wrap: wrap;
     justify-content: flex-start;
 }
-.triple-div-child{
+
+.triple-div-child {
     width: 30%;
     height: 300px;
     margin: 0 10px;
 }
-.product-link{
+
+.product-link {
     text-decoration: none;
     color: black;
 }
-.product-list-div{
+
+.product-list-div {
     width: 80%;
     margin: 0 auto;
 }
 
-.product-upper{
+.product-upper {
     height: 80%;
     width: 100%;
-    display:flex;
-    justify-content:center;
-    background-color:#f5f5f5;
+    display: flex;
+    justify-content: center;
+    background-color: #f5f5f5;
 }
 
-.product-img{
+.product-img {
     height: 100%;
     width: 100%;
     object-fit: contain;
 }
 
-.product-bottom{
+.product-bottom {
     width: 100%;
     height: 20%;
-    display:flex;
+    display: flex;
 }
 
 /*category*/
-.category-title{
+.category-title {
     text-align: center;
 }

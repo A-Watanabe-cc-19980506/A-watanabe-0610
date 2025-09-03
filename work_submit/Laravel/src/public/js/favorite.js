@@ -12,13 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         const isFav = favIcon.classList.contains('fav_on');
 
-        fetch(isFav ? `/favorites/${productId}` : '/favorites', {
+        // POSTもDELETEもURLにproductIdを含める
+        fetch(`/favorites/${productId}`, {
             method: isFav ? 'DELETE' : 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': token
-            },
-            body: isFav ? JSON.stringify({ product_id: productId }) : JSON.stringify({ product_id: productId })
+            }
         })
         .then(res => res.json())
         .then(data => {

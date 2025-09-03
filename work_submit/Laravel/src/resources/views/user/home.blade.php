@@ -1,4 +1,4 @@
-@extends('layouts.user')
+@extends('layouts.header', ['headerClass' => 'top-height', 'showTabs' => true])
 
 @section('title', 'NO NAME')
 
@@ -18,7 +18,7 @@
                         <img src="{{ asset('storage/' . $product->image_path) }}" class="product-img">
                     </div>
                     <div class="product-bottom">
-                        <span class="product-name">{{ $product->name }}</span>&nbsp;
+                        <span class="product-name">{{ \Illuminate\Support\Str::limit($product->name, 15) }}</span>&nbsp;
                         <span class="product-price">¥{{ number_format($product->taxed_price) }}</span>
                     </div>
             </a>
@@ -39,7 +39,7 @@
                     <img src="{{ asset('storage/' . $product->image_path) }}" class="product-img">
                 </div>
                 <div class="product-bottom">
-                    <span class="product-name">{{ $product->name }}</span>&nbsp;
+                    <span class="product-name">{{ \Illuminate\Support\Str::limit($product->name, 15) }}</span>&nbsp;
                     <span class="product-price">¥{{ number_format($product->taxed_price) }}</span>
                 </div>
             </a>

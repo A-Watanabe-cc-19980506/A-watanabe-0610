@@ -20,7 +20,7 @@
                 </div>
                 <div class="product-bottom">
                     <div class="img-space"></div>
-                    <span>{{ $product->name }}</span>&nbsp;
+                    <span>{{ \Illuminate\Support\Str::limit($product->name, 15) }}</span>&nbsp;
                     <span class="product-price">¥{{ number_format($product->taxed_price) }}</span>
                     <div class="img-space"></div>
                 </div>
