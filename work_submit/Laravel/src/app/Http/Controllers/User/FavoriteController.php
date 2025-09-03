@@ -7,19 +7,6 @@ use Illuminate\Http\Request;
 
 class FavoriteController extends Controller
 {
-    // お気に入り一覧
-    public function index()
-    {
-        $products = Product::all();
-
-        // ログインしてる場合はお気に入りも取得
-        $favorites = null;
-        if (auth()->check()) {
-            $favorites = auth()->user()->favorites()->get();
-        }
-        return view('user.home', compact('products', 'favorites'));
-    }
-
     // お気に入り登録
     public function store(Request $request)
     {
@@ -29,10 +16,14 @@ class FavoriteController extends Controller
     }
 
     // お気に入り削除
-    public function destroy(Request $request)
+    public function destroy(Request $request, $product_id)
     {
         $user = auth()->user();
-        $user->favorites()->detach($request->product_id);
-        return response()->json(['status' => 'removed']);
+
+        if ($product_id) {
+            $user->favorites()->detach($product_id);
+            return response()->json(['status' => 'removed']);
+        }
+        return response()->json(['status' => 'error', 'message' => 'product_id is missing'], 400);
     }
 }

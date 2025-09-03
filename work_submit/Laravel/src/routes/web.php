@@ -47,10 +47,10 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('login.out');
 //ユーザー画面＿ホーム画面
 Route::get('/', [HomeController::class, 'index'])->name('user.home');
 // 商品
-Route::resource('products', UserProductController::class)->only(['index','show']);
+Route::resource('products', UserProductController::class)->only(['show']);
 // お気に入り
-Route::resource('favorites', FavoriteController::class)->only(['index','store','destroy'])->middleware('auth');
+Route::resource('favorites', FavoriteController::class)->only(['store','destroy'])->middleware('auth');
 // カテゴリ
-Route::resource('categories', CategoryController::class)->only(['index','show']);
+Route::resource('categories', CategoryController::class)->only(['show']);
 // お知らせ
 Route::resource('notifications', UserNotificationController::class)->only(['index','show']);

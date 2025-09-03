@@ -15,8 +15,8 @@ class CreateFavoritesTable extends Migration
     {
         Schema::create('favorites', function (Blueprint $table) {
             $table->id(); // 主キー
-            $table->integer('user_id');   // ユーザーID
-            $table->integer('product_id'); // 商品ID
+            $table->unsignedInteger('user_id');   // ユーザーID
+            $table->unsignedBigInteger('product_id'); // 商品ID
             $table->timestamps();
 
             // 外部キー制約
