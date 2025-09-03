@@ -41,11 +41,19 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
+     * ユーザーのお気に入り商品リレーション
      */
-    /* protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];*/
+    public function favorites()
+    {
+        // favoritesテーブルとProductモデルを紐付け
+        return $this->belongsToMany(Product::class, 'favorites');
+    }
+    /**
+     * ユーザーがお気に入りにした商品
+     */
+    public function favoriteProducts()
+    {
+        return $this->belongsToMany(Product::class, 'favorites');
+    }
+
 }

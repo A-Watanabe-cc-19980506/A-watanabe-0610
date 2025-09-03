@@ -7,16 +7,12 @@ use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\User\ProductController as UserProductController;
+use App\Http\Controllers\User\FavoriteController;
+use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\User\NotificationController as UserNotificationController;
 
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. Now create something great!
-|
-*/
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], function () {
@@ -48,5 +44,16 @@ Route::post('/login', [LoginController::class, 'login'])->name('login.attempt');
 //ログアウト
 Route::post('/logout', [LoginController::class, 'logout'])->name('login.out');
 
-//  /home を「ユーザー用ホーム画面」に
+//ユーザー画面＿ホーム画面
 Route::get('/', [HomeController::class, 'index'])->name('user.home');
+// 商品
+Route::get('/products/{id}', [UserProductController::class, 'show'])->name('products.show');
+// お気に入り登録
+Route::post('/favorites/{product_id}', [FavoriteController::class, 'store'])->middleware('auth');
+// お気に入り解除
+Route::delete('/favorites/{product_id}', [FavoriteController::class, 'destroy'])->middleware('auth');
+// カテゴリ
+Route::get('/categories/{id}', [CategoryController::class, 'show'])->name('categories.show');
+// お知らせ
+Route::get('/notifications', [UserNotificationController::class, 'index'])->name('notifications.index');
+Route::get('/notifications/{id}', [UserNotificationController::class, 'show'])->name('notifications.show');
