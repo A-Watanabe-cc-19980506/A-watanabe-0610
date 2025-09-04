@@ -8,13 +8,13 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         '2' => "女性"
     ];
     $age_labels = [
-        '1' => "20歳未満",
-        '2' => "20～29歳",
-        '3' => "30～39歳",
-        '4' => "40～49歳",
-        '5' => "50～59歳",
-        '6' => "60～69歳",
-        '7' => "70歳以上"
+        '0' => "20歳未満",
+        '1' => "20～29歳",
+        '2' => "30～39歳",
+        '3' => "40～49歳",
+        '4' => "50～59歳",
+        '5' => "60～69歳",
+        '6' => "70歳以上"
     ];
 
     $errors = [];
@@ -76,6 +76,17 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     header("Location: work.php");
     exit;
 }
+?>
+<?php $_SESSION['form_data'] = [
+    'name' => $name,
+    'age' => $age,
+    'age_label' => $age_label,
+    'gender' => $gender,
+    'gender_label' => $gender_label,
+    'content' => $content,
+    'request' => $request,
+    'display_flg' => isset($_POST['display_flg']) && $_POST['display_flg'] === '1' ? 1 : 0
+];
 ?>
 
 <html>
@@ -159,14 +170,3 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 </body>
 
 </html>
-<?php $_SESSION['form_data'] = [
-    'name' => $name,
-    'age' => $age,
-    'age_label' => $age_label,
-    'gender' => $gender,
-    'gender_label' => $gender_label,
-    'content' => $content,
-    'request' => $request,
-    'display_flg' => isset($_POST['display_flg']) && $_POST['display_flg'] === '1' ? 1 : 0
-];
-?>

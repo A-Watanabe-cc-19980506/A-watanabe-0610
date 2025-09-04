@@ -7,7 +7,7 @@ unset($_SESSION["old"]);
 
 $_SESSION['form_data'] = [
     'name' => $_POST['name'],
-    'age' => $_POST['age'],
+    'age' => (int)$_POST['age'],
     'gender' => $_POST['gender'],
     'content' => $_POST['content'],
     'request' => $_POST['request'],
@@ -201,13 +201,13 @@ $_SESSION['form_data'] = [
                     </div>
                     <?php
                     $age_labels = [
-                        '1' => "20歳未満",
-                        '2' => "20～29歳",
-                        '3' => "30～39歳",
-                        '4' => "40～49歳",
-                        '5' => "50～59歳",
-                        '6' => "60～69歳",
-                        '7' => "70歳以上"
+                        '0' => "20歳未満",
+                        '1' => "20～29歳",
+                        '2' => "30～39歳",
+                        '3' => "40～49歳",
+                        '4' => "50～59歳",
+                        '5' => "60～69歳",
+                        '6' => "70歳以上"
                     ];
                     ?>
                     <div class="form_row">
@@ -217,7 +217,7 @@ $_SESSION['form_data'] = [
                         <div class="form_content">
                             <select class="form_select" name="age">
                                 <?php foreach ($age_labels as $key => $label): ?>
-                                   <option value="<?= htmlspecialchars($key) ?>" <?= isset($_POST['age']) && (string)$_POST['age'] === (string)$key ? 'selected' : '' ?>>
+                                    <option value="<?= htmlspecialchars($key) ?>" <?= isset($old['age']) && (string) $old['age'] === (string) $key ? 'selected' : '' ?>>
                                         <?= htmlspecialchars($label) ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -238,8 +238,8 @@ $_SESSION['form_data'] = [
                                     required><label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value='2'
-                                    required><label for="radio2">女性</label>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value='2'>
+                                <label for="radio2">女性</label>
                             </div>
                             <?php if (!empty($errors['gender'])): ?>
                                 <p class="error"><?= htmlspecialchars($errors['gender']) ?></p>
@@ -274,7 +274,7 @@ $_SESSION['form_data'] = [
             <div class="publicInquiry">
                 <input type="hidden" name="display_flg" value="0">
                 <div class="publicInquiry2">
-                    <input style="transform:scale(1);" type="checkbox" name="display_flg" value="1">
+                    <input type="checkbox" name="display_flg" value="1">
                     <p class="publicInquiry_text">問い合わせ内容を公開する</p>
                 </div>
             </div>

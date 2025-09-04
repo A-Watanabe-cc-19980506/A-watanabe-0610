@@ -1,8 +1,8 @@
 CREATE TABLE contact_info (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
-    age VARCHAR(20) NOT NULL,
-    gender VARCHAR(10) NOT NULL,
+    age_category TINYINT UNSIGNED NOT NULL COMMENT '年齢カテゴリ: 0=20歳未満, 1=20～29歳, 2=30～39歳,3=40～49歳,4=50～59歳,5=60～69歳,6=70歳以上',
+    gender TINYINT UNSIGNED NOT NULL COMMENT '性別: 1=男性, 2=女性',
     content TEXT NOT NULL,
     display_flg TINYINT(1) NOT NULL DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP

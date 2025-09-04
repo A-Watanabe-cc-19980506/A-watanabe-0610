@@ -23,11 +23,49 @@ try {
         $pdo = null;
     }
 }
+function genderLabel($value)
+{
+    if ($value === 1)
+        return '男性';
+    if ($value === 2)
+        return '女性';
+    return null;
+}
+
+function getAgeLabelKey($age)
+{
+    if ($age < 20)
+        return '0';
+    if ($age < 30)
+        return '1';
+    if ($age < 40)
+        return '2';
+    if ($age < 50)
+        return '3';
+    if ($age < 60)
+        return '4';
+    if ($age < 70)
+        return '5';
+    return '6';
+}
+$age_labels = [
+    '0' => "20歳未満",
+    '1' => "20～29歳",
+    '2' => "30～39歳",
+    '3' => "40～49歳",
+    '4' => "50～59歳",
+    '5' => "60～69歳",
+    '6' => "70歳以上"
+];
+
+
 ?>
+
 
 <html lang="ja">
 
-<head> <meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>お問い合わせ 一覧画面</title>
     <link rel="stylesheet" href="work.css">
@@ -44,13 +82,20 @@ try {
                 <div class="form_row form_style">
                     <div class="form_item2"><strong class="form_item_text">年齢</strong></div>
                     <div class="form_content">
-                        <p><?= htmlspecialchars($row["age"]) ?></p>
+                        <?php
+                        $age_key = getAgeLabelKey((int) $row["age"]);
+                        $age_text = $age_labels[$age_key];
+                        ?>
+                        <p><?= htmlspecialchars($age_text) ?></p>
+
+
                     </div>
                 </div>
                 <div class="form_row form_style">
                     <div class="form_item2"><strong class="form_item_text">性別</strong></div>
                     <div class="form_content small_form_content">
-                        <p><?= htmlspecialchars($row["gender"]) ?></p>
+                        <p><?= htmlspecialchars(genderLabel((int) $row["gender"])) ?>
+                        </p>
                     </div>
                 </div>
                 <div class="form_row form_style2">
