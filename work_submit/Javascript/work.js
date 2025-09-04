@@ -7,17 +7,17 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', explainAppear);
 
   const buttons = Array.from(document.getElementsByClassName('select_button'));
-  const slides  = Array.from(document.getElementsByClassName('slider_div'));
+  const slides = Array.from(document.getElementsByClassName('slider_div'));
 
   function showSlide(index) {
     slides.forEach((el, i) => {
       if (i === index) {
         el.classList.remove('slider_div_hide');
-    } else {
-      el.classList.add('slider_div_hide');
-    }
-  });
-}
+      } else {
+        el.classList.add('slider_div_hide');
+      }
+    });
+  }
 
   buttons.forEach((btn, i) => {
     if (!btn) return;
@@ -35,8 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (navInput && menuAnchors.length) {
     menuAnchors.forEach(a => {
-      a.addEventListener('click', () => { 
-        navInput.checked = false; 
+      a.addEventListener('click', () => {
+        navInput.checked = false;
       });
     });
   }
@@ -46,9 +46,9 @@ function textAppear() {
   const t = document.getElementsByClassName('top_text');
   if (!t[0]) return;
 
-    t[0].classList.remove('top_text_before');
-    t[0].classList.add('top_text_after');
-  }
+  t[0].classList.remove('top_text_before');
+  t[0].classList.add('top_text_after');
+}
 function circleAppear() {
   const bg = document.getElementsByClassName('title_bg');     // 3つ想定
   const ct = document.getElementsByClassName('circle_title'); // 3つ想定
@@ -68,7 +68,7 @@ function explainAppear() {
   if (!first) return;
 
   const top = first.getBoundingClientRect().top;
-  const h   = document.body.clientHeight || window.innerHeight;
+  const h = document.body.clientHeight || window.innerHeight;
 
   if (top > 0 && top < h) {
     const all = document.querySelectorAll('.content_text');
