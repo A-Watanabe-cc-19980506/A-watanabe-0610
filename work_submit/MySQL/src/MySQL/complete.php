@@ -20,7 +20,6 @@ $gender = (int)$data['gender'];
 $content = $data['content'];
 $display_flg = $data['display_flg'] ?? 1;
 
-
 try {
     $pdo = connect();
     $sql = "INSERT INTO contact_info (name, age, gender, content, display_flg) 
