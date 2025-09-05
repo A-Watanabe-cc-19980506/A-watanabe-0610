@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once('db_connect.php'); // DB接続ファイルを読み込む
+require_once('functions.php'); // h()関数を読み込む
 
 if (!isset($_SESSION['form_data'])) {
   header('Location: work.php'); // 入力ページに戻す

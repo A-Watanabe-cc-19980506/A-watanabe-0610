@@ -13,6 +13,8 @@ $name = $_SESSION['form_data']['name'];
 $age = $_SESSION['form_data']['age'];
 $gender = $_SESSION['form_data']['gender'];
 $content = $_SESSION['form_data']['content'];
+$request = $_POST['request'] ?? '';
+$display_flg = $_POST['display_flg'] ?? '0';
 
 function loadConfig($str)
 {
@@ -91,6 +93,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $age = $old_data['age'] ?? '';
     $gender = $old_data['gender'] ?? '';
     $content = $old_data['content'] ?? '';
+    $request = $old_data['request'] ?? ''; 
+    $display_flg = $old_data['display_flg'] ?? '0'; 
 }
 ?>
 
@@ -165,4 +169,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </form>
 </body>
+
 </html>

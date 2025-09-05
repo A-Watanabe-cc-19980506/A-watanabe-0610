@@ -1,10 +1,33 @@
 <?php
 session_start();
+
+function loadConfig($str)
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // POSTされた値をセッションに格納
   $_SESSION['form_data'] = $_POST;
   header('Location: submit.php'); // 確認ページに遷移
   exit;
+}
+// CSRFトークンの生成
+if (empty($_SESSION['csrf_token'])) {
+  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// セッションからエラーと旧値を取得
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['form_data'] ?? [];
+
+// 処理済みのセッション変数をクリア
+unset($_SESSION['errors'], $_SESSION['form_data']);
+
+// HTMLエスケープ関数
+function h($str)
+{
+  return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
 // セッションからエラーと旧値を取得
@@ -73,6 +96,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
   }
 
+  // フォームから送られたデータに display_flg を追加してセッションに保存
+  $_SESSION['form'] = $_POST;
+  $_SESSION['form']['display_flg'] = $_POST['display_flg'] ?? '0'; // チェックが入っていない場合は'0'を保存
+  header('Location: submit.php');
+  exit();
+
   $_SESSION['form'] = $_POST;
   header('Location: confirm.php');
   exit();
@@ -107,6 +136,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </li>
         <li class="grobal_link">
           <a href="#inquiry_link" class="grobal_anchor">お問い合わせ</a>
+        </li>
+        <li class="grobal_link">
+          <a href="list.php" class="grobal_anchor">お問い合わせ一覧</a>
         </li>
       </ul>
     </div>
@@ -319,7 +351,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                   7 => '70歳以上',
                 ];
                 foreach ($age as $value => $label) {
-                  $selected = (($old['age'] ?? '') === $label) ? 'selected' : '';
+                  $selected = (($old['age'] ?? '') == $label) ? 'selected' : '';
                   echo "<option value=\"{$label}\"{$selected}>{$label}</option>";
                 }
                 ?>
@@ -363,8 +395,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p class="error"><?= $errors['content'] ?></p>
               <?php endif; ?>
             </div>
-
           </div>
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">ご要望</strong>
+            </div>
+            <div class="form_content">
+              <textarea name="request" class="form_textarea"><?= loadConfig($request) ?></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="confirm_checkbox_div">
+          <label>
+            <input type="checkbox" name="display_flg" value="1" <?= ($display_flg === '1') ? 'checked' : '' ?>>
+            <span class="confirm_text">問い合わせ内容を公開する</span>
+          </label>
         </div>
         <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">
