@@ -1,0 +1,27 @@
+<?php
+function connect(){
+$host = 'db';          
+$dbname = 'contact_db';  
+$user = 'user';       
+$pass = 'password';    
+$charset = 'utf8mb4';
+
+$dsn = "mysql:host=$host;port=3306;dbname=$dbname;charset=$charset";
+
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, 
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       
+    PDO::ATTR_EMULATE_PREPARES   => false,                 
+];
+
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+    return $pdo;
+} catch (PDOException $e) {
+    exit("DB接続失敗: " . htmlspecialchars($e->getMessage()));
+}
+}
+
+
+
