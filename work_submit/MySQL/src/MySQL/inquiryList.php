@@ -83,7 +83,7 @@ $age_labels = [
                     <div class="form_item2"><strong class="form_item_text">年齢</strong></div>
                     <div class="form_content">
                         <?php
-                        $age_key = getAgeLabelKey((int) $row["age"]);
+                        $age_key = (string) $row["age"];
                         $age_text = $age_labels[$age_key];
                         ?>
                         <p><?= htmlspecialchars($age_text) ?></p>
