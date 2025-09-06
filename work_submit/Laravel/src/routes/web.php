@@ -2,13 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\FavoriteController;
 use App\Models\Product;
-use PHPUnit\Framework\Error\Notification;
+use App\Http\Controllers\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,6 +21,24 @@ use PHPUnit\Framework\Error\Notification;
 // ユーザーのトップ画面
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
+
+
+
+// カテゴリ別一覧
+Route::get('/product/category/{id}', [ProductController::class, 'category'])->name('product.category');
+
+Route::get('/notification/index', [NotificationController::class, 'index'])->name('notification.index');
+Route::get('/notification/{notification}', [NotificationController::class, 'show'])->name('notification.show');
+
+Route::middleware(['auth'])->group(function () {
+  // お気に入りに追加
+  Route::post('/favorites/{id}', [FavoriteController::class, 'store'])->name('favorites.store');
+
+  // お気に入りから削除
+  Route::delete('/favorites/{id}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+
+});
 
 // 管理画面グループ
 Route::prefix('admin')->as('admin.')->middleware('admin')->group(function () {
@@ -26,10 +46,10 @@ Route::prefix('admin')->as('admin.')->middleware('admin')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
     // 商品
-    Route::resource('product', ProductController::class);
+    Route::resource('product', AdminProductController::class);
 
     // お知らせ
-    Route::resource('notification', NotificationController::class);
+    Route::resource('notification', AdminNotificationController::class);
     
 });
 

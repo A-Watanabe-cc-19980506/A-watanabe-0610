@@ -105,6 +105,14 @@ input[name="tab_item"]{
   background: linear-gradient(transparent 95%, red 95%);
 }
 
+/* .product_name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 45%;
+    display: block;
+} */
+
 #list_content{
   display:block;
   width: 100%;
