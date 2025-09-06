@@ -88,53 +88,37 @@
             </div>
             <!-- カテゴリ -->
             <?php 
-            use App\Models\Category;
-            $category = Category::all()->toArray();
+                use App\Models\Category;
+                $category = Category::all()->toArray();
             ?>
             <div id="category_content">
-                <div class="category">
+                <?php for($i = 0; $i < count($category); $i++): ?>
                     <div class="category_child">
-                        <a class="product_link" href="">
+                        <a class="product_link" href=" {{route('category.products',['id' => $category[$i]['id']])}}">
                             <div class="product_upper">
                                 <div class="img_space"></div>
-                                    <img src="{{asset('/img/category/fashion.jpg')}}" class="product_img">
+                                    <img src="{{asset($category[$i]['category_img_path'])}}" class="product_img">
                                 <div class="img_space"></div>
                             </div>
                             <div class="product_bottom">
                                 <div class="img_space"></div>
-                                    <span>ファッション</span>&nbsp;&nbsp;
+                                    <span><?php echo $category[$i]['category'] ?></span>&nbsp;&nbsp;
                                 <div class="img_space"></div>
                             </div>
                         </a>
                     </div>
-                    <div class="category_child">
-                        <a class="product_link" href="">
-                            <div class="product_upper">
-                                <div class="img_space"></div>
-                                    <img src="{{asset('/img/category/toys.jpg')}}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_bottom">
-                                <div class="img_space"></div>
-                                    <span>ホビー</span>&nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="category_child">
-                        <a class="product_link" href="">
-                            <div class="product_upper">
-                                <div class="img_space"></div>
-                                    <img src="{{asset('/img/category/books.jpg')}}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_bottom">
-                                <div class="img_space"></div>
-                                    <span>書籍</span>&nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
+                <?php endfor;?>
+                <?php if(count($category)%3 == 0){
+                        }else{
+                            for($i = 0; $i < 3-count($category)%3; $i++): ?>
+                                <div class="triple_div_parent">
+                                    <div class="triple_div_child">
+                                    </div>
+                                </div>
+                        <?php  
+                            endfor;
+                        }
+                ?>
             </div>
         <script src="{{ asset('/js/users.js') }}"></script>
     </body>

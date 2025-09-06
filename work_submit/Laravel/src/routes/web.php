@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Route;
 
 //ユーザー画面
   Route::get('/', 'UserController@index')->name('index');
-  //ユーザートップから商品一覧へ
+  //ユーザートップから商品情報詳細へ
   Route::get('/products/{id}', 'UserController@productDetail')->name('products.show');
   //ユーザートップからお知らせ一覧画面へ
   Route::get('/notifications', 'UserController@notifications')->name('notifications.index');

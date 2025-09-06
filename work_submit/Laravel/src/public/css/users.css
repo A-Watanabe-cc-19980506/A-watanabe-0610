@@ -43,13 +43,6 @@
     width: 18%;
 }
 
-.end-section{
-    display: inline-flex;
-    height: 100%;
-    width: 35%;
-    align-items: center;
-}
-
 .header_ul{
     display: flex;
     height: 100%;

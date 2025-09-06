@@ -90,24 +90,11 @@ class UserController extends Controller
         return view('notification_info',['notification_info' => $notification_info]);
     }
 
-    public function productsByCategory (){
-        //商品情報
-        $id = Product::select('id')->where('category_id',1)->get();
-        $name = Product::select('name')->where('category_id',1)->get();
-        $price = Product::select('price')->where('category_id',1)->get();
-        //税金の計算
-        for( $i = 0 ;$i < count($id) ;$i++){
-            $price[$i] = round($price[$i]['price']*1.1);
-        }
-        $image = Product::select('image_path')->where('category_id',1)->get();
+    public function productsByCategory ($id){
 
-        $product_info = [
-            'id_data' => $id,
-            'name_data' => $name,
-            'price_data' => $price,
-            'image_data' => $image
-        ];
+        $categoryInfo = Product::where('category_id',"$id")->get();
+        //dd($categoryInfo);
 
-        return view('fashion',['product_info' => $product_info]);
+        return view('category',['categoryInfo' => $categoryInfo]);
     }
 }
