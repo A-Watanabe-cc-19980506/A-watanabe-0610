@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\admin;
+namespace App\Http\Controllers\Admin;
 use App\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
@@ -33,12 +33,12 @@ class ProductController extends Controller
             'category_id' => $request->category_id,
             'image_path' => '/storage/' . $path,
       ]);
-        // 登録後、商品一覧にリダイレクト
+        
         return redirect()->route('admin.product.index')->with('success', '商品を登録しました');
     }
     public function show(Product $product)
     {
-        return view('admin.product.show', compact('product'));
+        return view('admin.product.show'. compact('product'));
     }
     public function update(UpdateProductRequest $request)
     {
