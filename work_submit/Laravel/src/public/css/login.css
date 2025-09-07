@@ -1,0 +1,56 @@
+#container {
+  padding-top: 50px;
+  width: 50%;
+  max-width: 400px;
+  min-width: 300px;
+  margin: auto;
+  position: relative;
+}
+.title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+.text_input {
+  width: 100%;
+  border: solid 1px lightgray;
+  padding: 15px 10px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+.input_label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+  text-align: left;
+}
+.submit_btn {
+  margin-top: 30px;
+  width: 100%;
+  color: white;
+  background-color: red;
+  border: none;
+  padding: 15px 0;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.regist_link {
+  display: block;
+  text-align: right;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.error_msg {
+  color: red;
+  list-style: none;
+  font-size: 12px;
+  padding: 0;
+  margin-bottom: 15px;
+  text-align: left;
+}
+.field_error {
+  color: red;
+}
