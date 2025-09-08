@@ -34,8 +34,8 @@ a:hover {
   text-decoration: underline;
 }
 .field_error {
-  color: red;           /* 見本と同じ赤字 */
-  font-size: 1rem;      /* 入力文字と同じ大きさ */
-  margin: 4px 0 8px 0;  /* 上に少し余白、下も軽く */
-  display: block;       /* 常に段落扱い */
+  color: red;           
+  font-size: 1rem;      
+  margin: 4px 0 8px 0;  
+  display: block;       
 }

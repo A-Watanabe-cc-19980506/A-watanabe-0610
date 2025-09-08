@@ -12,7 +12,7 @@ return [
         'string' => ':attributeは:min文字以上で入力してください。',
     ],
     'regex' => ':attributeの形式が正しくありません。',
-
+    
     // :attribute の置き換え（日本語の項目名）
     'attributes' => [
         'last_name_kana'   => 'セイ',
