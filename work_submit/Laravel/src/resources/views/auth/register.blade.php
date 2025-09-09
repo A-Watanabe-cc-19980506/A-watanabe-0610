@@ -32,7 +32,7 @@
         </div>
         <div class="input_row">
           <div class="input_part">
-            <label class="input_label" for="last_name_kanji">姓（漢字）</label>
+            <label class="input_label" for="last_name_kanji">姓</label>
             <input class="text_input" type="text" id="last_name_kanji" name="last_name_kanji"
               value="{{ old('last_name_kanji') }}" required maxlength="30">
             @error('last_name_kanji')
@@ -40,7 +40,7 @@
             @enderror
           </div>
           <div class="input_part">
-            <label class="input_label" for="first_name_kanji">名（漢字）</label>
+            <label class="input_label" for="first_name_kanji">名</label>
             <input class="text_input" type="text" id="first_name_kanji" name="first_name_kanji"
               value="{{ old('first_name_kanji') }}" required maxlength="30">
             @error('first_name_kanji')

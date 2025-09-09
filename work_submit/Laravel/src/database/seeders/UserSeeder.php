@@ -8,37 +8,38 @@ use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-  /**
-   * Run the database seeds.
-   *
-   * @return void
-   */
-  public function run()
-  {
-    // 管理者ユーザーを作成
-    DB::table('users')->insert([
-      'last_name_kana' => 'カンリシャ',
-      'first_name_kana' => 'タロウ',
-      'last_name_kanji' => '管理者',
-      'first_name_kanji' => '太郎',
-      'email' => 'admin000@sample.com',
-      'password' => Hash::make('admin000'),
-      'role' => 1,
-      'created_at' => now(),
-      'updated_at' => now(),
-    ]);
+    public function run(): void
+    {
+        $now = now();
 
-    // 一般ユーザーを作成（テスト用）
-    DB::table('users')->insert([
-      'last_name_kana' => 'イッパン',
-      'first_name_kana' => 'ジロウ',
-      'last_name_kanji' => '一般',
-      'first_name_kanji' => '次郎',
-      'email' => 'user@sample.com',
-      'password' => Hash::make('password'),
-      'role' => 0,
-      'created_at' => now(),
-      'updated_at' => now(),
-    ]);
-  }
+        // 管理者
+        DB::table('users')->updateOrInsert(
+            ['email' => 'admin000@sample.com'],
+            [
+                'last_name_kana'   => 'カンリシャ',
+                'first_name_kana'  => 'タロウ',
+                'last_name_kanji'  => '管理者',
+                'first_name_kanji' => '太郎',
+                'password'         => Hash::make('admin000'),
+                'role'             => 1,
+                'updated_at'       => $now,
+                'created_at'       => $now,
+            ]
+        );
+
+        // 一般ユーザー（テスト用）
+        DB::table('users')->updateOrInsert(
+            ['email' => 'user@sample.com'],
+            [
+                'last_name_kana'   => 'イッパン',
+                'first_name_kana'  => 'ジロウ',
+                'last_name_kanji'  => '一般',
+                'first_name_kanji' => '次郎',
+                'password'         => Hash::make('password'),
+                'role'             => 0,
+                'updated_at'       => $now,
+                'created_at'       => $now,
+            ]
+        );
+    }
 }

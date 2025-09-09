@@ -32,12 +32,6 @@
       <input class="text_input_w100" value="{{ $validatedData['email'] }}" type="email" readonly>
       <form method="post" action="{{ route('register.create') }}">
         @csrf
-        <input type="hidden" name="last_name_kana" value="{{ $validatedData['last_name_kana'] }}">
-        <input type="hidden" name="first_name_kana" value="{{ $validatedData['first_name_kana'] }}">
-        <input type="hidden" name="last_name_kanji" value="{{ $validatedData['last_name_kanji'] }}">
-        <input type="hidden" name="first_name_kanji" value="{{ $validatedData['first_name_kanji'] }}">
-        <input type="hidden" name="email" value="{{ $validatedData['email'] }}">
-        <input type="hidden" name="password" value="{{ $validatedData['password'] }}">
         <input class="submit_btn" type="submit" value="登録">
       </form>
       <div class="back_btn">
