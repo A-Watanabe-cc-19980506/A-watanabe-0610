@@ -15,7 +15,7 @@
             <div class="end-section">
                 <ul class="header_ul">
                     @auth {{-- ユーザーがログインしている場合 --}}
-                        <li class="header_li"><a class="li_a" href="{{ route('home') }}">お知らせ</a></li>
+                        <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li>
                         @if(isset($is_admin) && $is_admin)
                             <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
                         @endif
@@ -26,7 +26,7 @@
                             </form>
                         </li>
                     @else {{-- ユーザーがログインしていない場合 --}}
-                        <li class="header_li"><a class="li_a" href="{{ route('home') }}">お知らせ</a></li> 
+                        <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li> 
                         <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
                         <li class="header_li"><a class="li_a" href="{{ route('register') }}">会員登録</a></li>
                     @endauth
@@ -49,7 +49,7 @@
                     <div class="product_bottom">
                       <div class="img_space"></div>
                         <span>{{ mb_strimwidth($product->name, 0, 12, "...") }}</span>&nbsp;&nbsp;
-                        <span class="product_price">&yen;{{ number_format($product->price) }}</span>
+                        <span class="product_price">&yen;{{ number_format(floor($product->price * 1.10)) }}</span>
                       <div class="img_space"></div>
                     </div>
                    </a>

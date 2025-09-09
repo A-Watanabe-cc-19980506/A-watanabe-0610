@@ -8,6 +8,6 @@
 <body>
     <h1>{{ $notification->title }}</h1>
     <p>{{ $notification->text }}</p>
-    <a href="{{ route('home') }}">トップへ戻る</a>
+    <a href="{{ route('notification.index') }}">お知らせ一覧へ戻る</a>
 </body>
 </html>

@@ -38,7 +38,7 @@ class ProductController extends Controller
     }
     public function show(Product $product)
     {
-        return view('admin.product.show'. compact('product'));
+        return view('admin.product.show', compact('product'));
     }
     public function update(UpdateProductRequest $request)
     {

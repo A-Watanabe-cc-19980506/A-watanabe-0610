@@ -18,7 +18,7 @@
                 <div class="end-section">
                     <ul class="header_ul">
                     @auth {{-- ユーザーがログインしている場合 --}}
-                        <li class="header_li"><a class="li_a" href="{{ route('home') }}">お知らせ</a></li>
+                        <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li>
                         @if(isset($is_admin) && $is_admin)
                             <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
                         @endif
@@ -29,7 +29,7 @@
                             </form>
                         </li>
                     @else {{-- ユーザーがログインしていない場合 --}}
-                        <li class="header_li"><a class="li_a" href="{{ route('home') }}">お知らせ</a></li> 
+                        <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li> 
                         <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
                         <li class="header_li"><a class="li_a" href="{{ route('register') }}">会員登録</a></li>
                     @endauth
@@ -52,7 +52,7 @@
                 <span class="material-symbols-outlined" id="fav_icon_{{ $product->id }}" 
                   data-product-id="{{ $product->id }}"data-favorited="{{ $isFavorited ? 'true' : 'false' }}">favorite</span>
               @endauth
-              <p><span class="price">&yen;{{ $product->price }}</span>(税込)</p>
+              <p><span class="price">&yen;{{ number_format(floor($product->price * 1.10)) }}</span>(税込)</p>
               <div class="note">
                 <p><strong>注意事項</strong></p>
                 <p>発送にはご注文から最長で1週間かかります。</p>
