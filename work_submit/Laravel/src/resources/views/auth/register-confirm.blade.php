@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html>
   <head>
     <title>登録情報確認</title>
@@ -10,33 +10,37 @@
       <p class="title">以下の内容で登録します。お間違いないですか？</p>
       <div class="input_row">
         <div class="input_part">
-          <label class="input_label" for="last_name_kana">セイ</label>
+          <label class="input_label">セイ</label>
           <input class="text_input" value="{{ $validatedData['last_name_kana'] }}" type="text" readonly>
         </div>
         <div class="input_part">
-          <label class="input_label" for="first_name_kana">メイ</label>
+          <label class="input_label">メイ</label>
           <input class="text_input" value="{{ $validatedData['first_name_kana'] }}" type="text" readonly>
         </div>
       </div>
       <div class="input_row">
         <div class="input_part">
-          <label class="input_label" for="last_name_kanji">姓</label>
+          <label class="input_label">姓</label>
           <input class="text_input" value="{{ $validatedData['last_name_kanji'] }}" type="text" readonly>
         </div>
         <div class="input_part">
-          <label class="input_label" for="first_name_kanji">名</label>
+          <label class="input_label">名</label>
           <input class="text_input" value="{{ $validatedData['first_name_kanji'] }}" type="text" readonly>
         </div>
       </div>
-      <label class="input_label" for="email">メールアドレス</label>
+
+      <label class="input_label">メールアドレス</label>
       <input class="text_input_w100" value="{{ $validatedData['email'] }}" type="email" readonly>
-      <form method="post" action="{{ route('register.create') }}">
+
+      <form method="post" action="{{ route('register.complete') }}" style="margin-top: 20px;">
         @csrf
         <input class="submit_btn" type="submit" value="登録">
       </form>
-      <div class="back_btn">
-        <a href="{{ route('register.show') }}">戻る</a>
-      </div>
+
+      <form method="post" action="{{ route('register.back') }}" style="margin-top: 10px;">
+        @csrf
+        <button type="submit" class="back_btn">戻る</button>
+      </form>
     </div>
   </body>
 </html>
