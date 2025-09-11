@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="ja">
     <head>
+        <meta chardet="utf-8">
         <title>HTMLを書いてみよう！</title>
     </head>
     <body>
@@ -49,7 +51,7 @@
             <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
             <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
             <form>
-                <label>お名前：</label>
+                <label for="name">お名前：</label>
                 <input type="text" placeholder="田中　太郎">
                 <br>
                 性別：
@@ -58,8 +60,8 @@
                 <label for="felmal">女性</label>
                 <input id="female" type="radio" name="gender">
                 <br>
-                <lavel >年齢：</lavel>
-                <select>
+                <label for="age">年齢：</label>
+                <select id="age">
                     <option>20歳未満</option>
                     <option>20~29歳</option>
                     <option>30~39歳</option>
@@ -68,7 +70,7 @@
                     <option>60歳以上</option>
                 </select>
                 <br>
-                <label>抱負：</label>
+                <label for="aspiration">抱負：</label>
                 <textarea id="aspiration"></textarea>
                 <br>
                 <input type="submit" value="送信">
@@ -79,4 +81,4 @@
         <a href="#top">トップへ戻る</a>
         <p>ほかに使ってみたいタグがあったらこの下に書いてみてください！</p>
     </body>
-</html>
+<html>
