@@ -401,7 +401,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               <strong class="form_item_text">ご要望</strong>
             </div>
             <div class="form_content">
-              <textarea name="request" class="form_textarea"><?= loadConfig($request) ?></textarea>
+              <textarea name="request" class="form_textarea" maxlength="1000"><?= loadConfig($request) ?></textarea>
             </div>
           </div>
         </div>

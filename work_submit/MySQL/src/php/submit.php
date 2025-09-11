@@ -52,6 +52,11 @@ if (empty($content)) {
     $errors['content'] = '1000文字以内にしてください。';
 }
 
+// ご要望
+if (mb_strlen($request) > 1000) {
+    $errors['request'] = '1000文字以内にしてください。';
+}
+
 // エラーがあればセッションに保存して入力ページに戻る
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
