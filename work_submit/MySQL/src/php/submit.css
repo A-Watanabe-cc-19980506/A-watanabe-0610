@@ -272,6 +272,108 @@ footer {
   text-decoration: none;
   font-weight: bold;
 }
+/* お問い合わせ一件ごとのコンテナ */
+.inquiry-container {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+}
+
+/* 項目名と内容を横並びにする */
+.inquiry-row {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+/* 項目名の部分 */
+.inquiry-item {
+    width: 150px; /* 幅を固定して揃える */
+    font-weight: bold;
+    color: #333;
+}
+
+/* 内容の部分 */
+.inquiry-content {
+    flex-grow: 1; /* 残りのスペースを埋める */
+}
+
+/* お問い合わせNo.のスタイル */
+.inquiry-no {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+/* 公開設定の文字色 */
+.green_text {
+    color: green;
+}
+.black_text {
+    color: black;
+}
+
+/* お問い合わせNo.のスタイル */
+.inquiry-no {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+/* 公開設定の文字色 */
+.green_text {
+    color: green;
+}
+.black_text {
+    color: black;
+}
+
+/* お問い合わせ一覧ページのスタイル */
+.inquiry-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.inquiry-table th,
+.inquiry-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    font-family: sans-serif;
+}
+
+.inquiry-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.inquiry-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.form_item{
+  padding: 10px;
+  width:30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+/* お問い合わせ確認画面の公開設定のスタイル */
+.red-text-center {
+    color: red; /* 文字色を赤に */
+    text-align: center; /* テキストを中央揃えに */
+    display: block; /* text-alignが効くようにブロック要素にする */
+}
+
+/* 既存のCSSコードの下に追加 */
+.public-text {
+    color: red;
+    text-align: center;
+}
 
 /* 400px以下の幅の場合に適応される */
 @media screen and (max-width: 400px) {
