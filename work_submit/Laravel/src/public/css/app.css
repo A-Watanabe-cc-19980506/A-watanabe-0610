@@ -1,0 +1,41 @@
+body {
+  font-family: sans-serif;
+  color: #333;
+  background-color: #fff;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+.input_label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+.text_input {
+  width: 100%;
+  border: solid 1px lightgray;
+  padding: 15px 10px;
+  font-size: 1rem;
+}
+.error_msg {
+  color: red;
+  list-style: none;
+  font-size: 12px;
+  padding: 0;
+  margin-bottom: 15px;
+}
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.field_error {
+  color: red;           
+  font-size: 1rem;      
+  margin: 4px 0 8px 0;  
+  display: block;       
+}

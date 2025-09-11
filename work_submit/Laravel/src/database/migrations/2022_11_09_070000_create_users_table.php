@@ -13,22 +13,22 @@ class CreateUsersTable extends Migration
      */
     public function up()
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('last_name_kana');
-            $table->string('first_name_kana');
-            $table->string('last_name_kanji');
-            $table->string('first_name_kanji');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->integer('role');
-            $table->rememberToken();
-            $table->timestamps();
-            $table->softDeletes();
-        });
+      Schema::create('users', function (Blueprint $table) {
+        $table->increments('id');
+        $table->string('last_name_kana');
+        $table->string('first_name_kana');
+        $table->string('last_name_kanji');
+        $table->string('first_name_kanji');
+        $table->string('email')->unique();
+        $table->timestamp('email_verified_at')->nullable();
+        $table->string('password');
+        //【修正】データ型をtinyIntegerにし、デフォルト値を追加
+        $table->tinyInteger('role')->default(0);
+        $table->rememberToken();
+        $table->timestamps();
+        $table->softDeletes();
+      });
     }
-
     /**
      * Reverse the migrations.
      *
