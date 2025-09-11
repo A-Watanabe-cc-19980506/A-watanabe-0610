@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['form_data'])) {
 $name = $_SESSION['form_data']['name'] ?? '';
 $age_str = $_SESSION['form_data']['age'] ?? ''; // 文字列として取得
 $gender = $_SESSION['form_data']['gender'] ?? '';
-$question = $_SESSION['form_data']['content'] ?? ''; // contentとquestionを正しくマッピング
+$question = $_SESSION['form_data']['content'] ?? ''; 
 $request = $_SESSION['form_data']['request'] ?? '';
 $display_flag = $_SESSION['form_data']['display_flg'] ?? '0';
 
@@ -34,7 +34,7 @@ try {
     $pdo->beginTransaction();
 
     // データベースにデータを挿入するSQL
-    $sql = "INSERT INTO contact_info (name, age, gender, question, request, display_flag) VALUES (?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO contact_info (name, age, gender, question, request, display_flg) VALUES (?, ?, ?, ?, ?, ?)";
     $stmt = $pdo->prepare($sql);
     
     // 値をバインド
