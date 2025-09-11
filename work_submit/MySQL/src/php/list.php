@@ -5,7 +5,7 @@ require_once('functions.php');
 
 try {
     // 公開設定が1のレコードをIDの降順で取得
-    $sql = "SELECT id, age, gender, question, request, display_flag FROM contact_info WHERE display_flag = 1 ORDER BY id DESC";
+    $sql = "SELECT id, age, gender, question, request, display_flg FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
     $stmt = $pdo->query($sql);
     $inquiries = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {

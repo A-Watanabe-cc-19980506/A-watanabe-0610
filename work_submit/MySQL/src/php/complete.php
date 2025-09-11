@@ -15,7 +15,7 @@ $age_str = $_SESSION['form_data']['age'] ?? ''; // 文字列として取得
 $gender = $_SESSION['form_data']['gender'] ?? '';
 $question = $_SESSION['form_data']['content'] ?? ''; 
 $request = $_SESSION['form_data']['request'] ?? '';
-$display_flag = $_SESSION['form_data']['display_flg'] ?? '0';
+$display_flg = $_SESSION['form_data']['display_flg'] ?? '0';
 
 // 年齢をデータベースに保存できる数値に変換
 $age_int = 0;
@@ -43,7 +43,7 @@ try {
     $stmt->bindValue(3, $gender, PDO::PARAM_INT); // genderは数値
     $stmt->bindValue(4, $question, PDO::PARAM_STR);
     $stmt->bindValue(5, $request, PDO::PARAM_STR);
-    $stmt->bindValue(6, $display_flag, PDO::PARAM_INT); // display_flagは数値
+    $stmt->bindValue(6, $display_flg, PDO::PARAM_INT); // display_flgは数値
 
     // SQLを実行
     $stmt->execute();
