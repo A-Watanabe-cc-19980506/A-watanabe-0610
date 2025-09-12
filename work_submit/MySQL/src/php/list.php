@@ -9,7 +9,7 @@ try {
     $stmt = $pdo->query($sql);
     $inquiries = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    echo 'エラー: ' . h($e->getMessage());
+    echo 'エラー: ' . escapeHtml($e->getMessage());
     exit;
 }
 
@@ -41,14 +41,14 @@ $gender_labels = [
 <body>
 
     <?php foreach ($inquiries as $inquiry): ?>
-        <p>No.<?= h($inquiry['id']) ?></p>
+        <p>No.<?= escapeHtml($inquiry['id']) ?></p>
         <div style="display: flex; width: 100%;">
             <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
                 <div class="form_item">
                     <strong class="form_item_text">年齢</strong>
                 </div>
                 <div class="form_content samll_form_content">
-                    <p><?= h($age_labels[$inquiry['age']]) ?></p>
+                    <p><?= escapeHtml($age_labels[$inquiry['age']]) ?></p>
                 </div>
             </div>
 
@@ -57,7 +57,7 @@ $gender_labels = [
                     <strong class="form_item_text">性別</strong>
                 </div>
                 <div class="form_content samll_form_content">
-                    <p><?= h($gender_labels[$inquiry['gender']] ?? '未回答') ?></p>
+                    <p><?= escapeHtml($gender_labels[$inquiry['gender']] ?? '未回答') ?></p>
                 </div>
             </div>
 
@@ -66,7 +66,7 @@ $gender_labels = [
                     <strong class="form_item_text">質問</strong>
                 </div>
                 <div class="form_content" style="width:100%;">
-                    <p class="long_text"><?= nl2br(h($inquiry['question'])) ?></p>
+                    <p class="long_text"><?= nl2br(escapeHtml($inquiry['question'])) ?></p>
                 </div>
             </div>
         </div>

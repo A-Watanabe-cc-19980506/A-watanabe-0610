@@ -472,6 +472,7 @@ html {
   width: 30%;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
+  border-bottom: 1px solid silver;
   background-color: #D5EAD8;
 }
 

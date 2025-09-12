@@ -92,7 +92,7 @@ require_once('functions.php');
                 <div class="errors">
                     <ul>
                         <?php foreach ($errors as $error): ?>
-                            <li><?= h($error) ?></li>
+                            <li><?= escapeHtml($error) ?></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
@@ -103,58 +103,54 @@ require_once('functions.php');
                     <strong class="form_item_text">お名前</strong>
                 </div>
                 <div class="form_content">
-                    <p class="long_text"><?= h($name) ?></p>
+                    <p class="long_text"><?= escapeHtml($name) ?></p>
                 </div>
             </div>
-            <input type="hidden" name="name" value="<?= h($name) ?>">
 
             <div class="form_row">
                 <div class="form_item">
                     <strong class="form_item_text">ご年齢</strong>
                 </div>
                 <div class="form_content">
-                    <p><?= h($age) ?></p>
+                    <p><?= escapeHtml($age) ?></p>
                 </div>
             </div>
-            <input type="hidden" name="age" value="<?= h($age) ?>">
 
             <div class="form_row">
                 <div class="form_item">
                     <strong class="form_item_text">性別</strong>
                 </div>
                 <div class="form_content">
-                    <p><?= h($gender_label) ?></p>
+                    <p><?= escapeHtml($gender_label) ?></p>
                 </div>
             </div>
-            <input type="hidden" name="gender" value="<?= h($gender) ?>">
 
             <div class="form_row">
                 <div class="form_item">
                     <strong class="form_item_text">お問い合わせ内容</strong>
                 </div>
                 <div class="form_content">
-                    <p class="long_text"><?= h($content) ?></p>
+                    <p class="long_text"><?= escapeHtml($content) ?></p>
                 </div>
             </div>
-            <input type="hidden" name="content" value="<?= h($content) ?>">
 
-            <div class="form_row">
+            <div class="form_row" style="border-bottom: 1px solid silver;">
                 <div class="form_item">
                     <strong class="form_item_text">ご要望</strong>
                 </div>
                 <div class="form_content">
-                    <p class="long_text"><?= h($request) ?></p>
+                    <p class="long_text"><?= escapeHtml($request) ?></p>
                 </div>
             </div>
             <div class=".red-text-center">
-                
                 <?php if ($display_flg == '1'): ?>
                     <p class="public-text">問い合わせを公開する</p>
                 <?php endif; ?>
+                <?php if ($display_flg === '0'): ?>
+                    <p class="public-text">お問い合わせを公開しない</p>
+                <?php endif; ?>
             </div>
         </div>
-        <input type="hidden" name="request" value="<?= h($request) ?>">
-        <input type="hidden" name="display_flg" value="<?= h($display_flg) ?>">
 
         <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">
