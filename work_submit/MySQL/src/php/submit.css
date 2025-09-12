@@ -1,0 +1,444 @@
+html {
+  scroll-padding-top: 72px;
+}
+
+/*グローバルナビ*/
+#global_nav {
+  position: fixed;
+  width: 100%;
+  height: 10%;
+  top: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: space-between;
+  background-color: aliceblue;
+}
+
+.logo_div {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.company_name {
+  font-size: 1.5vw;
+  font-weight: bold;
+  display: inline;
+  font-family: Serif;
+}
+
+.inner_grobal_nav {
+  margin: 10px 20px 0 0;
+}
+
+.link_collection {
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  padding: 0;
+}
+
+.grobal_link {
+  padding: 0 15px;
+}
+
+.grobal_anchor {
+  text-decoration: none;
+  color: black;
+  font-family: Serif;
+  font-size: 1.1vw;
+}
+
+/* お問い合わせ */
+
+.long_text {
+  word-break: break-all;
+}
+
+.sub_title {
+  height: 1px;
+  padding-top: -20px;
+  margin-top: 50px;
+  padding-bottom: 35px;
+  text-align: center;
+  font-family: Serif;
+}
+
+.sub_title2 {
+  display: block;
+  margin-top: 50px;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  font-weight: bold;
+  unicode-bidi: isolate;
+  height: 1px;
+  padding-top: 40px;
+
+  padding-bottom: 35px;
+  font-size: 1.5em;
+  text-align: center;
+  font-family: Serif;
+}
+
+.inquiry {
+  width: 100%;
+  margin: auto;
+}
+
+#main_form {
+  margin: auto;
+  width: 90%;
+}
+
+.form_row {
+  border-bottom: solid silver 1px !important;
+  display: flex;
+  min-height: 80px;
+  height: auto;
+}
+
+.list_row {
+  display: flex;
+  border-bottom: solid silver 1px; 
+  width: 10%;
+}
+
+.list_row_question {
+  display: flex;
+  border-bottom: solid silver 1px; 
+  width: 100%;
+}
+
+.list_div{
+  display: flex;
+  width: 100%;
+}
+
+.list_content {
+  padding: 10px;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  width: 100%;
+}
+
+.question_content {
+  flex-grow: 2; 
+}
+
+.form_item {
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.form_row:last-child {
+  border-bottom: 1px solid silver;
+}
+
+.form_item_text {
+  font-family: Serif;
+}
+
+
+.form_content {
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.form_input {
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+
+.form_select {
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+
+.form_text {
+  font-size: 8px;
+}
+
+.form_textarea {
+  width: 100%;
+  height: 80%;
+  resize: none;
+  border: solid 1px silver;
+}
+
+.form_button {
+  margin: auto;
+}
+
+.confirm_text {
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+}
+
+.button_div {
+  width: 50%;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.form_button {
+  border: solid 1px silver;
+}
+
+footer {
+  border-top: solid 1px silver;
+  height: 50px;
+}
+
+.footer_text {
+  font-family: Serif;
+  text-align: center;
+  line-height: 25px;
+}
+
+.to_complete {
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+  font-size: 25px;
+}
+
+.long_text {
+  word-break: break-all;
+}
+
+.error-message {
+  color: red;
+  margin: 0;
+}
+
+.error {
+  color: red;
+}
+
+/* チェックボックスとラベルのスタイル */
+.confirm_checkbox_div {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.confirm_checkbox_div label {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-family: 'Serif';
+  cursor: pointer;
+}
+
+/* 401~1024 */
+@media screen and (max-width: 1024px) {
+  .top_area {
+    background-size: 100%;
+  }
+
+  .content_1 {
+    display: block;
+  }
+
+  .content_child {
+    width: 100%;
+  }
+
+  .content_child:nth-child(2) {
+    margin-right: 0px;
+    margin-left: 0px;
+  }
+}
+
+/* お問い合わせ一覧ページのスタイル */
+.contact-form {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.inquiry-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.inquiry-table th,
+.inquiry-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+  font-family: sans-serif;
+}
+
+.inquiry-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.inquiry-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* お問い合わせ一件ごとのコンテナ */
+.inquiry-container {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: #f9f9f9;
+}
+
+/* 項目名と内容を横並びにする */
+.inquiry-row {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+/* 項目名の部分 */
+.inquiry-item {
+  width: 150px;
+  /* 幅を固定して揃える */
+  font-weight: bold;
+  color: #333;
+}
+
+/* 内容の部分 */
+.inquiry-content {
+  flex-grow: 1;
+  /* 残りのスペースを埋める */
+}
+
+/* お問い合わせNo.のスタイル */
+.inquiry-no {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+/* 公開設定の文字色 */
+.green_text {
+  color: green;
+}
+
+.black_text {
+  color: black;
+}
+
+/* お問い合わせNo.のスタイル */
+.inquiry-no {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+/* 公開設定の文字色 */
+.green_text {
+  color: green;
+}
+
+.black_text {
+  color: black;
+}
+
+/* お問い合わせ一覧ページのスタイル */
+.inquiry-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.inquiry-table th,
+.inquiry-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+  font-family: sans-serif;
+}
+
+.inquiry-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.inquiry-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.form_item {
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+
+/* 既存のCSSコードの下に追加 */
+.public-text-div {
+  display: flex;
+}
+
+.public-text {
+  color: red;
+}
+
+.black-public-text {
+  color: black;
+  display: flex;
+}
+
+
+/* 400px以下の幅の場合に適応される */
+@media screen and (max-width: 400px) {
+  #nav-drawer {
+    z-index: 10002;
+  }
+
+  .top_text {
+    font-size: 5.5vw;
+  }
+
+  #global_nav {
+    display: none;
+  }
+
+  .photo_div {
+    display: none;
+  }
+
+  .slider_content {
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .grobal_anchor {
+    font-size: 3vw;
+  }
+}
