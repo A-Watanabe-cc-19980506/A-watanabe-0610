@@ -42,30 +42,30 @@ $gender_labels = [
 
     <?php foreach ($inquiries as $inquiry): ?>
         <p>No.<?= escapeHtml($inquiry['id']) ?></p>
-        <div style="display: flex; width: 100%;">
-            <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
+        <div class="list_div">
+            <div class="list_row">
                 <div class="form_item">
                     <strong class="form_item_text">年齢</strong>
                 </div>
-                <div class="form_content samll_form_content">
+                <div class="form_content">
                     <p><?= escapeHtml($age_labels[$inquiry['age']]) ?></p>
                 </div>
             </div>
 
-            <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
+            <div class="list_row">
                 <div class="form_item">
                     <strong class="form_item_text">性別</strong>
                 </div>
-                <div class="form_content samll_form_content">
+                <div class="form_content">
                     <p><?= escapeHtml($gender_labels[$inquiry['gender']] ?? '未回答') ?></p>
                 </div>
             </div>
 
-            <div class="form_row" style="border-bottom: solid silver 1px; width: 80%;">
-                <div class="form_item" style="width:2.4%;">
+            <div class="list_row_question">
+                <div class="form_item">
                     <strong class="form_item_text">質問</strong>
                 </div>
-                <div class="form_content" style="width:100%;">
+                <div class="form_content question_content">
                     <p class="long_text"><?= nl2br(escapeHtml($inquiry['question'])) ?></p>
                 </div>
             </div>

@@ -94,10 +94,39 @@ html {
 }
 
 .form_row {
-  border-bottom: solid silver 1px !important;;
+  border-bottom: solid silver 1px !important;
   display: flex;
   min-height: 80px;
   height: auto;
+}
+
+.list_row {
+  display: flex;
+  border-bottom: solid silver 1px; 
+  width: 10%;
+}
+
+.list_row_question {
+  display: flex;
+  border-bottom: solid silver 1px; 
+  width: 100%;
+}
+
+.list_div{
+  display: flex;
+  width: 100%;
+}
+
+.list_content {
+  padding: 10px;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  width: 100%;
+}
+
+.question_content {
+  flex-grow: 2; 
 }
 
 .form_item {
@@ -115,6 +144,7 @@ html {
 .form_item_text {
   font-family: Serif;
 }
+
 
 .form_content {
   padding: 10px;
