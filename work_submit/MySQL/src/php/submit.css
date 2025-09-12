@@ -94,7 +94,7 @@ html {
 }
 
 .form_row {
-  border-bottom: solid silver 1px;
+  border-bottom: solid silver 1px !important;;
   display: flex;
   min-height: 80px;
   height: auto;
@@ -368,20 +368,19 @@ footer {
   background-color: #D5EAD8;
 }
 
-/* お問い合わせ確認画面の公開設定のスタイル */
-.red-text-center {
-  color: red;
-  /* 文字色を赤に */
-  text-align: center;
-  /* テキストを中央揃えに */
-  display: block;
-  /* text-alignが効くようにブロック要素にする */
-}
 
 /* 既存のCSSコードの下に追加 */
+.public-text-div {
+  display: flex;
+}
+
 .public-text {
   color: red;
-  text-align: center;
+}
+
+.black-public-text {
+  color: black;
+  display: flex;
 }
 
 

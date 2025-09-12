@@ -134,7 +134,7 @@ require_once('functions.php');
                 </div>
             </div>
 
-            <div class="form_row" style="border-bottom: 1px solid silver;">
+            <div class="form_row">
                 <div class="form_item">
                     <strong class="form_item_text">ご要望</strong>
                 </div>
@@ -142,21 +142,23 @@ require_once('functions.php');
                     <p class="long_text"><?= escapeHtml($request) ?></p>
                 </div>
             </div>
-            <div class=".red-text-center">
+
+            <div class="confirm_checkbox_div">
                 <?php if ($display_flg == '1'): ?>
                     <p class="public-text">問い合わせを公開する</p>
                 <?php endif; ?>
+            </div>
+            <div class="confirm_checkbox_div">
                 <?php if ($display_flg === '0'): ?>
-                    <p class="public-text">お問い合わせを公開しない</p>
+                    <p class="confirm_text">お問い合わせを公開しない</p>
                 <?php endif; ?>
             </div>
-        </div>
-
-        <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-        <div class="button_div">
-            <input class="form_button" type="submit" value="送信">
-            <input class="form_button" type="button" onclick="history.back()" value="戻る">
-        </div>
+            
+            <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+            <div class="button_div">
+                <input class="form_button" type="submit" value="送信">
+                <input class="form_button" type="button" onclick="history.back()" value="戻る">
+            </div>
     </form>
 </body>
 
