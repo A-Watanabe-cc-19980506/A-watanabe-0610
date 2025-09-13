@@ -9,33 +9,33 @@
         <div id="container">
             <!-- 一覧 -->
             <div id="list_content">
-                <?php for($i = 0; $i < count($product_info['id']); $i++): 
-                    $id = $product_info['id'][$i];?>
+                <?php for($i = 0; $i < count($productInfo['id']); $i++): 
+                    $id = $productInfo['id'][$i];?>
                     <div class="triple_div_parent">
                         <div class="triple_div_child">
-                            <a class="product_link" href="{{ route('products.show',"id=$id")}}">
+                            <a class="product_link" href="{{ route('products.show',['id' => $productInfo['id'][$i]])}}">
                                 <div class="product_list_div">
                                     <div class="product_upper">
-                                        <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">
+                                        <img src="{{asset('storage/img/category/'.$productInfo['image'][$i])}}" class="product_img">
                                     </div>
                                     <div class="product_bottom">
                                         <span class="product_name">
                                             <?php 
-                                                if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
-                                                    $title = mb_substr($product_info['name'][$i],0,7);
+                                                if(mb_strlen($productInfo['name'][$i],'UTF-8') > 7){
+                                                    $title = mb_substr($productInfo['name'][$i],0,7);
                                                     echo $title.'…' ;
                                                 }else{
-                                                    echo $product_info['name'][$i] ;}
+                                                    echo $productInfo['name'][$i];}
                                             ?>
                                         </span>
-                                        <span class="product_price">&yen;<?php echo number_format($product_info['price'][$i]) ?></span>
+                                        <span class="product_price">&yen;<?php echo number_format($productInfo['price'][$i]) ?></span>
                                     </div>
                                 </div>
                             </a>
                         </div>
                     </div>
                 <?php endfor;?>
-                <?php for($i = 0; $i < 3-count($product_info['id'])%3; $i++): ?>
+                <?php for($i = 0; $i < 3-count($productInfo['id'])%3; $i++): ?>
                     <div class="triple_div_parent">
                         <div class="triple_div_child">
                         </div>
@@ -49,22 +49,22 @@
                         for($i = 0; $i < count($favorite); $i++): {?>
                                 <div class="triple_div_parent">
                                     <div class="triple_div_child" style="">
-                                        <a class="product_link" href="{{ route('products.show',"id=$favorite[$i]")}}">
+                                        <a class="product_link" href="{{ route('products.show',['id' => $productInfo['id'][$i]])}}">
                                             <div class="product_list_div">
                                                 <div class="product_upper">
-                                                    <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">
+                                                    <img src="{{asset('storage/img/category/'.$productInfo['image'][$i])}}" class="product_img">
                                                 </div>
                                                 <div class="product_bottom">
                                                     <span class="product_name">
                                                     <?php 
-                                                        if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
-                                                            $title = mb_substr($product_info['name'][$i],0,7);
+                                                        if(mb_strlen($productInfo['name'][$i],'UTF-8') > 7){
+                                                            $title = mb_substr($productInfo['name'][$i],0,7);
                                                             echo $title.'…' ;
                                                         }else{
-                                                            echo  $product_info['name'][$i];}
+                                                            echo  $productInfo['name'][$i];}
                                                     ?>
                                                     </span>
-                                                    <span class="product_price">&yen;<?php echo number_format($product_info['price'][$i]) ?></span>
+                                                    <span class="product_price">&yen;<?php echo number_format($productInfo['price'][$i]) ?></span>
                                                 </div>
                                             </div>
                                         </a>
@@ -74,12 +74,17 @@
                             }
                         endfor;
                         ?>
-                        <?php for($i = 0; $i < 3-count($product_info['id'])%3; $i++): ?>
-                            <div class="triple_div_parent">
-                                <div class="triple_div_child">
+                        <?php if(count($favorite)%3 == 0){
+                        }else{
+                            for($i = 0; $i < 3-count($favorite)%3; $i++): ?>
+                                <div class="triple_div_parent">
+                                    <div class="triple_div_child">
+                                    </div>
                                 </div>
-                            </div>
-                        <?php endfor;?>
+                        <?php  
+                            endfor;
+                        }
+                ?>
                 <?php
                     }else{
                         echo 'お気に入り機能はログインするとご利用できます。';

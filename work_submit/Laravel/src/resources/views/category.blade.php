@@ -73,7 +73,7 @@
                                                 echo  $categoryInfo[$i]['name'];}
                                         ?>
                                     </span>&nbsp;&nbsp;
-                                    <span class="product_price">&yen;<?php echo $categoryInfo[$i]['price']; ?></span>
+                                    <span class="product_price">&yen;<?php echo number_format($categoryInfo[$i]['price']); ?></span>
                                 <div class="img_space"></div>
                             </div>
                         </a>

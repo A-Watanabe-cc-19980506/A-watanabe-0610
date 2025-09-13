@@ -45,3 +45,8 @@ use Illuminate\Support\Facades\Route;
   Route::get('/notifications/{id}', 'UserController@notificationDetail')->name('notifications.show');
   //カテゴリ別から各カテゴリ画面へ
   Route::get('/category/{id}', 'UserController@productsByCategory')->name('category.products');
+
+  //お気に入り登録
+  Route::post('/favorite/{product}', 'FavoriteController@store')->name('api.favorite.store ');
+  //お気に入り削除
+  Route::delete('/favorite/{product}', 'FavoriteController@destroy')->name('api.favorite.destroy');
