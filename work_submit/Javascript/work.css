@@ -148,12 +148,16 @@ body {
     position: relative;
 }
 
-.fruit_slide {
+#slide1 {
     display: flex;
 }
 
-.fruit_slide_hide {
-    display: none !important;
+#slide2.active, #slide3.active {
+    display: flex;
+}
+
+#slide2, #slide3 {
+    display: none;
 }
 
 .fruit_photo {
@@ -214,18 +218,6 @@ body {
 .fruit_text {
     font-size: 1.2vw;
     margin: 5px 0;
-}
-
-#slide1{
-    display: none;
-}
-
-#slide2{
-    display: flex;
-}
-
-#slide3{
-    display: none;
 }
 
 /* ドット切替 */

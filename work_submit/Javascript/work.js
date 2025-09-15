@@ -44,7 +44,7 @@ if (navInput && navClose) {
       navClose.style.opacity = "0";
       setTimeout(() => {
         navClose.style.display = "none";
-      }, 300); 
+      }, 300);
     }
   });
 
@@ -72,27 +72,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const dotStrawberry = document.getElementById("btn-strawberry");
 
   // スライド
-  dotOrange.addEventListener('click',function(){
+  dotOrange.addEventListener('click', function () {
     slide1.classList.add('active');
     slide2.classList.remove('active');
     slide3.classList.remove('active');
   });
 
-  dotGrape.addEventListener('click',function(){
+  dotGrape.addEventListener('click', function () {
     slide2.classList.add('active');
     slide1.classList.remove('active');
     slide3.classList.remove('active');
   });
-    
 
-  dotStrawberry.addEventListener('click',function(){
+
+  dotStrawberry.addEventListener('click', function () {
     slide3.classList.add('active');
     slide1.classList.remove('active');
     slide2.classList.remove('active');
   });
+})
 
-  showSlide(slide3);
-
-});
-
- 
