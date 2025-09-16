@@ -51,4 +51,14 @@ public function updateproduct($request, $product)
         return $this->price * 1.10;
     }
 
+    //お気に入り登録リレーション
+       public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
 }
