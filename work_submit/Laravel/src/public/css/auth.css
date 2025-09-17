@@ -1,0 +1,105 @@
+@charset "utf-8";
+
+#container{
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.input_label{
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.text_input{
+    width: 100%;
+    height: 34px;
+    border: solid 1px lightgray;
+}
+
+.button{
+    margin-top: 30px;
+    width: 100%;
+    color:white;
+    border:none;
+    height: 34px;
+    font-weight: bold;
+}
+
+.regist_link {
+    position: absolute;
+    bottom: -2rem;
+    right: 0px;
+}
+
+.input_row {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.column_item {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.input_part {
+    width: 47%;
+}
+
+.register_input {
+    width: 100%;
+    height: 26px;
+    border: solid 1px lightgray;
+}
+
+.error {
+    color: red;
+    list-style: none;
+    font-size: 12px;
+    margin: 0;
+}
+
+.input_row.has-error {
+    margin-bottom: 0;
+}
+
+.register_button,.back_button{
+    margin-top: 15px;
+    height: 28px;
+}
+
+.red,
+.top_button a{
+    background-color:red;
+}
+
+.blue,
+.login_button a{
+    background-color:blue;
+}
+
+
+.top_button a,
+.login_button a{
+    color: #fff;
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 30px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 30px;
+}
+
+
+
