@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
 
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -38,6 +39,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], f
   Route::resource('notifications', NotificationController::class)
     ->parameters(['notifications' => 'notification'])
     ->except(['show']);
+
 });
 
 // ユーザー画面

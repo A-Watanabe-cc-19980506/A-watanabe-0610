@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="ja">
+<html>
 
 <head>
     <title>管理画面トップ</title>
