@@ -8,32 +8,54 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-    use HasFactory;
-    use SoftDeletes;
+  use HasFactory, SoftDeletes;
 
-    protected $fillable = [
-        'name',
-        'price',
-        'image_path',
-        'category_id',
-        'description',
-    ];
+  /**
+   * 一括代入可能なカラム
+   */
+  protected $fillable = [
+    'category_id',
+    'name',
+    'price',
+    'description',
+    'image_path',
+  ];
 
-    protected $appends = [
-        'category',
-        'taxed_price'
-    ];
+  /**
+   * 追加アクセサ（JSON等で自動的に出す属性）
+   * ※ 'category' は衝突するため使わない
+   */
+  protected $appends = [
+    'category_name',
+    'taxed_price',
+  ];
 
-    public function category(){
-        return $this->belongsTo('App\Models\Category');
+  /**
+   * カテゴリとのリレーション
+   */
+  public function category()
+  {
+    return $this->belongsTo(Category::class, 'category_id');
+  }
+
+  /**
+   * カテゴリ名（安全な別名）を取得するアクセサ
+   * - リレーションが読み込まれていればそれを優先
+   * - 未ロード時は1回だけ遅延ロード
+   */
+  public function getCategoryNameAttribute()
+  {
+    if ($this->relationLoaded('category') && $this->category) {
+      return $this->category->category;
     }
+    return $this->category()->value('category');
+  }
 
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
-    }
-
-    public function getTaxedPriceAttribute(){
-        return $this->price * 1.10;
-    }
-    
+  /**
+   * 消費税込み価格を取得するアクセサ
+   */
+  public function getTaxedPriceAttribute()
+  {
+    return $this->price * 1.10;
+  }
 }
