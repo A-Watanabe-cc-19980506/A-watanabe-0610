@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="products_tub_list">
-                <input id="list" type="radio" name="tab_item" checked>
+                <input id="list" type="radio" name="tab_item">
                 <label class="tab_label" for="list">一覧</label>
                 <input id="favorite" type="radio" name="tab_item">
                 <label class="tab_label" for="favorite">お気に入り</label>
@@ -56,7 +56,7 @@
                                 </div>
                                 <div class="product_bottom">
                                     <span class="product_name">{{ mb_strimwidth($product->name, 0, 12, "...") }}</span>&nbsp;&nbsp;
-                                    <span class="product_price">&yen;{{ number_format($product->price) }}</span>
+                                    <span class="product_price">&yen;{{ number_format(floor($product->taxed_price)) }}</span>
                                 </div>
                             </div>
                         </a>
@@ -82,7 +82,7 @@
                                                 </div>
                                                 <div class="product_bottom">
                                                     <span class="product_name">{{ mb_strimwidth($product->name, 0, 12, "...") }}</span>&nbsp;&nbsp;
-                                                    <span class="product_price">&yen;{{ number_format($product->price) }}</span>
+                                                    <span class="product_price">&yen;{{ number_format(floor($product->taxed_price)) }}</span>
                                                 </div>
                                             </div>
                                         </a>

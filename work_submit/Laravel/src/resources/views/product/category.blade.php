@@ -49,7 +49,7 @@
                     <div class="product_bottom">
                       <div class="img_space"></div>
                         <span>{{ mb_strimwidth($product->name, 0, 12, "...") }}</span>&nbsp;&nbsp;
-                        <span class="product_price">&yen;{{ number_format(floor($product->price * 1.10)) }}</span>
+                        <span class="product_price">&yen;{{ number_format(floor($product->taxed_price)) }}</span>
                       <div class="img_space"></div>
                     </div>
                    </a>

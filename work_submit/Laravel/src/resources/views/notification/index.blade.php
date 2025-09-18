@@ -12,7 +12,7 @@
             @foreach($notifications as $notification)
                     <p>
                     <span class="notification-date">{{ $notification->created_at->format('Y/m/d') }}</span>
-                    <a href="{{ route('notification.show', $notification->id) }}">{{ $notification->title }}</a>
+                    <a href="{{ route('notification.show', $notification->id) }}">{{ mb_strimwidth($notification->title, 0, 100, "...") }}</a>
                     </p>
             @endforeach
         </ul>

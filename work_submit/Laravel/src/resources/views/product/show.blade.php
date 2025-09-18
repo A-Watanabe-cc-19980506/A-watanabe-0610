@@ -52,7 +52,7 @@
                 <span class="material-symbols-outlined" id="fav_icon_{{ $product->id }}" 
                   data-product-id="{{ $product->id }}"data-favorited="{{ $isFavorited ? 'true' : 'false' }}">favorite</span>
               @endauth
-              <p><span class="price">&yen;{{ number_format(floor($product->price * 1.10)) }}</span>(税込)</p>
+              <p><span class="price">&yen;{{ number_format(floor($product->taxed_price)) }}</span>(税込)</p>
               <div class="note">
                 <p><strong>注意事項</strong></p>
                 <p>発送にはご注文から最長で1週間かかります。</p>
