@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
-    <header class="top_area" style="height: 3rem;">
-      <div class="header_list" style="padding-top: 8px;">
+    <header class="top_area2">
+      <div class="header_list2">
             <div class="start-section">
                 <a href="{{ route('home') }}"><img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像" class="logo"></a>
             </div>
@@ -35,7 +35,7 @@
         </div>
     </header>
     <div id="container">
-        <h1 style="text-align:center;">{{ $category->category }}</h1>
+        <h1 class="category-heading" >{{ $category->category }}</h1>
         @foreach($chunkedProducts as $productGroup)
             <div class="triple_div_parent">
             @foreach($productGroup as $product)

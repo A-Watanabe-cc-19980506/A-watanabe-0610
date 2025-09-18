@@ -9,8 +9,8 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     </head>
     <body>
-        <header class="top_area" style="height: 3rem;">
-          <div class="header_list" style="padding-top: 8px;">
+        <header class="top_area2">
+          <div class="header_list2">
               <div class="start-section">
                     <a href="{{ route('home') }}"><img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像" class="logo"></a>
               </div>

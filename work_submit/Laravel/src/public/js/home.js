@@ -107,7 +107,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ product_id: productId })
                 })
                 .then(response => {
                     
