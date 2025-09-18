@@ -27,6 +27,7 @@ class Product extends Model
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
+        
     }
     public function category()
     {
