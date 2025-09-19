@@ -10,11 +10,13 @@ return new class extends Migration {
         if (!Schema::hasTable('products')) {
             Schema::create('products', function (Blueprint $table) {
                 $table->id();
-                $table->string('name', 100);
+                $table->unsignedBigInteger('category_id'); // 外部キー
+                $table->string('name', 255);              // 修正: 100 → 255
                 $table->unsignedInteger('price')->default(0);
                 $table->text('description')->nullable();
                 $table->string('image_path')->nullable();
                 $table->timestamps();
+                $table->softDeletes();                   // 論理削除
             });
         }
     }

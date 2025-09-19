@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <title>商品詳細</title>
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/admin_product.css?v=20250918') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin_product.css') }}">
   </head>
   <body>
     <div id="container">
@@ -23,7 +23,7 @@
         <span>{{ $product->category_name }}</span>
         <input type="hidden" name="id" value="{{ $product->id }}">
         <br>
-        <p class="label" style="margin-top:30px;">商品画像</p>
+        <p class="label mt-30">商品画像</p>
         @if($product->image_path)
         <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" class="product_div">
         @else
@@ -32,7 +32,7 @@
         <br>
         <input class="submit_btn" type="submit" value="更新">
       </form>
-      <div class="back_btn" style="margin-top:16px;">
+      <div class="back_btn mt-16">
         <a href="{{ route('admin.products.index') }}">戻る</a>
       </div>
     </div>

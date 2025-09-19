@@ -8,45 +8,53 @@ class NoticeController extends Controller
   public function index()
   {
     $notices = Notice::orderByDesc('start_at')->orderByDesc('id')->paginate(10);
-    return view('admin.notice.noticelist', compact('notices'));
+    return view('admin.notice.indexlist', compact('notices')); 
   }
+
   public function create()
   {
-    return view('admin.notice.notice');
+    return view('admin.notice.add');
   }
+
   public function store(NoticeRequest $request)
   {
     $v = $request->validated();
+    $body = $v['body'] ?? $v['text'] ?? null; 
     Notice::create([
       'title' => $v['title'],
-      'body' => $v['text'],
+      'body' => $body,
       'start_at' => $v['start_at'],
       'end_at' => $v['end_at'],
     ]);
     return redirect()->route('admin.notices.index')->with('success', 'お知らせを登録しました。');
   }
+
   public function show(Notice $notice)
   {
-    return view('admin.notice.noticedetail', compact('notice'));
+    return redirect()->route('admin.notices.edit', $notice);
   }
+
   public function edit(Notice $notice)
   {
-    return view('admin.notices.edit', compact('notice'));
+    return view('admin.notice.edit', compact('notice'));
   }
+
   public function update(NoticeRequest $request, Notice $notice)
   {
     $v = $request->validated();
+    $body = $v['body'] ?? $v['text'] ?? null;
     $notice->update([
       'title' => $v['title'],
-      'body' => $v['text'],
+      'body' => $body,
       'start_at' => $v['start_at'],
       'end_at' => $v['end_at'],
     ]);
     return redirect()->route('admin.notices.index')->with('success', 'お知らせを更新しました。');
   }
+
   public function destroy(Notice $notice)
   {
-    $notice->delete();
+    $notice->delete(); 
     return redirect()->route('admin.notices.index')->with('success', 'お知らせを削除しました。');
   }
 }

@@ -12,27 +12,34 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Ka
 }
 
 .input_label{
+  display:block;
   font-size:0.9rem;
   font-weight:bold;
+  margin:18px 0 6px;
 }
+
 .text_input_w100{
   width:100%;
   border:1px solid lightgray;
-  margin-bottom:30px;
+  margin-bottom:16px;
   height:5.6%;
   min-height:42px;
   padding:8px 10px;
   background:#fff;
+  font-size:1rem;
 }
+
 .text_input{
   width:100%;
   border:1px solid lightgray;
   height:80%;
 }
+
 textarea.text_input_w100{
   height:11.2%;
   min-height:120px;
   padding:8px 10px;
+  resize:vertical;
 }
 
 .submit_btn{
@@ -43,7 +50,12 @@ textarea.text_input_w100{
   height:5.6%;
   min-height:44px;
   font-weight:bold;
+  font-size:0.9rem;
+  cursor:pointer;
+  margin-top:12px;
+  text-decoration:underline;
 }
+
 .back_btn a{
   position:relative;
   display:flex;
@@ -56,7 +68,7 @@ textarea.text_input_w100{
   width:100%;
   font-weight:bold;
   font-size:0.85rem;
-  text-decoration:underline;
+  text-decoration:none;
   margin-top:16px;
 }
 
@@ -66,7 +78,14 @@ textarea.text_input_w100{
 .input_part_right{ width:50%; height:100%; display:flex; }
 .div_w_95{ width:95%; }
 .div_w_5{ width:5%; }
-.error_msg{ color:red; list-style:none; font-size:12px; }
+
+.error_msg{
+  color:red;
+  list-style:none;
+  font-size:12px;
+  margin:-6px 0 10px;
+}
+
 .top_btn a,
 .login_btn a{
   position:relative;
