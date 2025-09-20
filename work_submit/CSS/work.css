@@ -1,10 +1,13 @@
 .separate_section{
     width: 100%;
     background-color: lightgray;
+    margin-top: -10px;
+    margin-bottom: 50px;
 }
 
 #main_table{
     border-collapse: collapse;
+    margin-top: -25px;
 }
 
 .table_th{
@@ -39,12 +42,13 @@
 
 .main_img{
     border-radius: 10%;
-    margin: auto;
+    margin-bottom: 25px;
 }
 
 .language_ul{
     list-style: none;
     padding-left: 0;
+    margin-bottom: -30px;
 }
 
 .language_li:hover{
@@ -144,4 +148,8 @@
 .position_text{
     color: white;
     text-shadow: 2px 2px black;
+}
+
+.margin_top{
+    margin-top: 40px;
 }
