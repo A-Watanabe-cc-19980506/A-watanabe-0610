@@ -13,34 +13,34 @@
             @method('PUT')
             {{-- タイトル --}}
             <label class="input_label" for="title">タイトル</label>
-            <input type="text" class="text_input_w100" name="title" value="{{ $notification->title }}" required
-                maxlength="255">
+            <input type="text" class="text_input_w100" name="title" value="{{ old('title', $notification->title) }}"
+                required maxlength="255">
             @error('title')
-                <div class="error_msg black">{{ $message }}</div>
+                <div class="error_msg">{{ $message }}</div>
             @enderror
             <br>
             {{-- お知らせ内容 --}}
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea class="text_input_w100 notification_textarea edit_textarea" name="text" required maxlength="255">{{ $notification->text }}</textarea>
+            <textarea class="text_input_w100 notification_textarea edit_textarea" name="text" required maxlength="255">{{ old('text', $notification->text) }}</textarea>
             @error('text')
-                <div class="error_msg black">{{ $message }}</div>
+                <div class="error_msg">{{ $message }}</div>
             @enderror
             <br>
             {{-- 開始日 --}}
             <label class="input_label" for="start_date">開始日</label>
             <input type="date" class="text_input_w100" name="start_date"
-                value="{{ $notification->start_date->format('Y-m-d') }}">
+                value="{{ old('start_date', $notification->start_date->format('Y-m-d')) }}">
             @error('start_date')
-                <div class="error_msg black">{{ $message }}</div>
+                <div class="error_msg">{{ $message }}</div>
             @enderror
             <br>
             {{-- 終了日 --}}
             <label class="input_label" for="end_date">終了日</label>
             <input type="date" class="text_input_w100" name="end_date"
-                value="{{ $notification->end_date->format('Y-m-d') }}">
+                value="{{ old('end_date', $notification->end_date->format('Y-m-d')) }}">
             @error('end_date')
-                <div class="error_msg black">{{ $message }}</div>
+                <div class="error_msg">{{ $message }}</div>
             @enderror
             <br>
             <input class="submit_btn" type="submit" value="更新">
