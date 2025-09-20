@@ -13,13 +13,13 @@
             @method('PUT')
             {{-- 商品名 --}}
             <label class="input_label" for="name">商品名</label>
-            <input type="text" class="text_input_w100" name="name" id="name" value="{{ $product->name }}"
-                required maxlength="255">
+            <input type="text" class="text_input_w100" name="name" id="name"
+                value="{{ old('name', $product->name) }}" required maxlength="255">
             <br>
             {{-- 価格 --}}
             <label class="input_label" for="price">値段</label>
-            <input type="number" class="text_input_w100" name="price" id="price" value="{{ $product->price }}"
-                required min="0" max="999999999">
+            <input type="number" class="text_input_w100" name="price" id="price"
+                value="{{ old('price', $product->price) }}" required min="0" max="999999999">
             <br>
             {{-- カテゴリ --}}
             <p class="label">カテゴリ</p>
