@@ -6,6 +6,8 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -18,12 +20,26 @@ use App\Http\Controllers\Admin\ProductController;
 |
 */
 
+/*
+|--------------------------------------------------------------------------
+| 管理画面の機能
+|--------------------------------------------------------------------------
+*/
+
 // 管理画面
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'admin'], function () {
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
-  // 商品登録画面
-  Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+  // 商品登録
+  Route::resource('products', ProductController::class)
+    ->parameters(['products' => 'product'])
+    ->except(['show']);
+
+  // お知らせ
+  Route::resource('notifications', NotificationController::class)
+    ->parameters(['notifications' => 'notification'])
+    ->except(['show']);
+
 });
 
 // ユーザー画面
