@@ -8,7 +8,7 @@
   <div id="main">
     <p class="top_text">ユーザー登録が完了しました。</p>
     <div class="back_top_button">
-      <a href="{{ route('user.display') }}">トップへ戻る</a>
+      <a href="{{ url('/') }}">トップへ戻る</a>
     </div>
     <div class="login_button">
       <a href="{{ route('login') }}">ログイン</a>

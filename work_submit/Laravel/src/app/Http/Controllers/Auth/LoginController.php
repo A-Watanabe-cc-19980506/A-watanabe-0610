@@ -14,7 +14,6 @@ class LoginController extends Controller
         if (Auth::check()) {
             return view('auth.logout');
         }
-
         return view('auth.login');
     }
 

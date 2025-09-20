@@ -30,7 +30,7 @@ Route::get('/', [UserController::class, 'user'])->name('user.display');
 Route::get('/register', [RegisterController::class, 'register'])->name('register.display');
 
 // 「戻る」で登録画面へ
-Route::post('/register', [RegisterController::class, 'register'])->name('register.back');
+Route::post('/register', [RegisterController::class, 'register_back'])->name('register.back');
 
 // 確認画面
 Route::post('/register/confirm', [RegisterController::class, 'confirmation'])->name('register.confirmation');

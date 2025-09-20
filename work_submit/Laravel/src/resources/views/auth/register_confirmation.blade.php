@@ -28,7 +28,7 @@
             </div>
         </div>
 
-        <div class="input_row">
+        <div class="name_all">
             <div class="name_div">
                 <div class="div_w_95">
                     <label class="labels" for="last_name_kanji">姓</label>
@@ -52,7 +52,7 @@
         {{-- 登録ボタンフォーム --}}
         <form method="post" action="{{ route('register.completion') }}">
             @csrf
-            <button type="submit" class="submit_btn red_button">登録</button>
+            <button type="submit" class="submit_button red_button">登録</button>
         </form>
 
         {{-- 戻るボタンフォーム --}}

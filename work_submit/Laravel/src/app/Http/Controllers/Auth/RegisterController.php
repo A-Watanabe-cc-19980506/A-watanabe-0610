@@ -22,7 +22,7 @@ class RegisterController extends Controller
         return view('auth.register_confirmation',);
     }
 
-    public function back(Request $request)
+    public function register_back(Request $request)
     {
         $data = $request->except('password');
         $request->flash();
