@@ -1,5 +1,10 @@
 $('#fav_icon').on('click', function () {
   const $icon = $(this);
+  // すでに無効化されていたら何もしない
+  if ($icon.prop('disabled')) return;
+  // ボタンを無効化（連打防止）
+  $icon.prop('disabled', true);
+
   const method = $icon.hasClass('fav_on') ? 'DELETE' : 'POST';
   const url = method === 'POST'
     ? $icon.data('fav_url_post')
@@ -12,14 +17,18 @@ $('#fav_icon').on('click', function () {
       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
     },
     url: url,
-    method: 'POST', // Laravel expects POST for spoofed methods
+    method: 'POST',
     data: data,
   })
-    .done(function (data) {
+    .done(function () {
       console.log('お気に入り更新成功');
       $icon.toggleClass('fav_on');
     })
     .fail(function () {
-      alert('お気に入りの更新に失敗しました');
+      alert('お気に入り更新失敗');
+    })
+    .always(function () {
+      // 処理完了後にボタンを再度有効化
+      $icon.prop('disabled', false);
     });
 });
