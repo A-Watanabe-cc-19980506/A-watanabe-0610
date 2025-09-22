@@ -13,7 +13,7 @@ class TopController extends Controller
     public function index(Request $request)
     {
         $Products = Product::all();
-
+        $categories = Category::all();
         $favoriteProducts = collect(); // 初期化
 
         if (auth()->check()) {
@@ -27,6 +27,7 @@ class TopController extends Controller
         return view('user.index', [
             'products' => $Products,
             'favoriteProducts' => $favoriteProducts,
+            'categories' => $categories
         ]);
     }
 
