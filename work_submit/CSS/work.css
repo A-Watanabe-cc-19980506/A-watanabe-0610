@@ -61,6 +61,8 @@ h2{
     position: absolute;
     right: 0px;
     top: 0px;
+    display: flex;
+    flex-direction:column;
 }
 .div_left_bottom{
     position: absolute;
@@ -74,7 +76,7 @@ h2{
     right: 0px;
     bottom: 0px;
     display: flex;
-    flex-direction: row-reverse;
+    flex-direction:row-reverse;
 }
 .circle{
     width: 100px;
@@ -82,26 +84,14 @@ h2{
     border-radius: 50%;
     background-color: lightgray;
 }
-.diamond1{
+.diamond{
     width: 71.4px;
     height: 71.4px;
     overflow: hidden;
     background-color: lightgray;
-    transform:translate(15px,15px) rotate(45deg);
-}
-.diamond2{
-    width: 71.4px;
-    height: 71.4px;
-    overflow: hidden;
-    background-color: lightgray;
-    transform:translate(20%,-20%) rotate(45deg);
-}
-.diamond3{
-    width: 71.4px;
-    height: 71.4px;
-    overflow: hidden;
-    background-color: lightgray;
-    transform:translate(-20%,20%) rotate(45deg);
+    transform:rotate(45deg);
+    display: inline-block;
+    margin: 15px;
 }
 .position_text_div{
     position: absolute;
