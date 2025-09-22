@@ -32,7 +32,7 @@
                   <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
                 </div>
                 <div class="product_bottom">
-                  <span class="product_name">{{($product->name) }}</span>&nbsp;&nbsp;
+                  <span class="product_name">{{Str::limit($product->name,8,'...') }}</span>&nbsp;&nbsp;
                   <span class="product_price">¥{{ number_format($product->getTaxedPriceAttribute()) }}</span>
                 </div>
               </div>
