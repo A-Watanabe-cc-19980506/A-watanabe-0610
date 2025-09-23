@@ -7,9 +7,6 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
   public function up(): void
   {
-    // 既にあれば何もしない（既存DBを壊さない）
-    if (Schema::hasTable('notices')) return;
-
     Schema::create('notices', function (Blueprint $table) {
       $table->id();
       $table->string('title', 255);

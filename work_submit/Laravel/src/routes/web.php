@@ -32,9 +32,7 @@ Route::middleware('auth')->group(function () {
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
-  // 商品（詳細は編集に統合）
+  // 商品／お知らせ（どちらも「詳細は編集に統合」で show を除外）
   Route::resource('products', ProductController::class)->except(['show']);
-
-  // お知らせ（詳細は編集に統合：showはコントローラでeditへリダイレクト）
-  Route::resource('notices', NoticeController::class);
+  Route::resource('notices',  NoticeController::class)->except(['show']);
 });
