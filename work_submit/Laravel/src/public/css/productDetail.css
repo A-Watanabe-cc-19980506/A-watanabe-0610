@@ -21,6 +21,15 @@
     margin-top: 1rem;
 }
 
+.admin {
+    margin-top: 1.2rem;
+}
+
+.login,
+.regist {
+    margin-top: 1.3rem;
+}
+
 .start-section{
     display: inline-flex;
     height: 100%;

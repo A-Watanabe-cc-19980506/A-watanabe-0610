@@ -16,7 +16,9 @@
                         <input type="submit" id="logout" hidden>
                     </form>
                 <?}else{?>
-                    <a class="li_a" href="{{route('login')}}">ログイン</a>
+                    <div class="login">
+                        <a class="li_a" href="{{route('login')}}">ログイン</a>
+                    </div>
                 <?}?>
                 <li class="header_li">
                     <a class="li_a" href="{{route('register')}}">

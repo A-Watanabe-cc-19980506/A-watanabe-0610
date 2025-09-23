@@ -27,7 +27,9 @@
                             <input type="submit" id="logout" hidden>
                         </form>
                     <?}else{?>
-                        <a class="li_a" href="{{route('login')}}">ログイン</a>
+                        <div class="login">
+                            <a class="li_a" href="{{route('login')}}">ログイン</a>
+                        </div>
                     <?}?>
                     <li class="header_li">
                         <a class="li_a" href="{{route('register')}}">
@@ -41,7 +43,9 @@
                                 case User::ADMIN:?>
                                     <a class="li_a" href="{{route('admin.index')}}">管理画面</a>
                             <?  case User::GUEST:?>
+                                <div class="regist">
                                     <a class="li_a" href="{{route('register')}}">会員登録</a>
+                                </div>
                             <?}?>
                         </a>
                     </li>
@@ -50,8 +54,7 @@
         </div>
         </header>
     <body>
-        <h1 style="text-align:center;"><?php echo $categoryInfo[0]['category'];
-        //dd($categoryInfo);?></h1>
+        <h1 style="text-align:center;"><?php echo $categoryInfo[0]['category'];?></h1>
         <div id="container">
             <?php for($i = 0; $i < count($categoryInfo); $i++):?>
                 <div class="triple_div_parent">

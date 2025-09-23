@@ -44,6 +44,11 @@
             </div>
             <!-- お気に入り -->
             <div id="favorite_content">
+                <?php
+                    if(Auth::check() && count($favorite)==0){
+                        echo 'お気に入り登録されている商品はありません。';
+                    }
+                ?>
                 <?php 
                     if (Auth::check()) {
                         for($i = 0; $i < count($favorite); $i++): {?>

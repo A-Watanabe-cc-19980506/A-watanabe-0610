@@ -30,21 +30,29 @@
                             <input type="submit" id="logout" hidden>
                         </form>
                     <?}else{?>
+                      <div class="login">
                         <a class="li_a" href="{{route('login')}}">ログイン</a>
+                      </div>
                     <?}?>
                     <li class="header_li">
                         <a class="li_a" href="{{route('register')}}">
                             <?php
                             if (Auth::user() != NULL && Auth::user()->role == User::ADMIN) { ?>
-                                <a class="li_a" href="{{route('admin.index')}}">管理画面</a>
+                                <div class="admin">
+                                  <a class="li_a" href="{{route('admin.index')}}">管理画面</a>
+                                </div>
                             </form>
                             <?}?>
                             <?php
                             switch (Auth::user()) {
                                 case User::ADMIN:?>
+                                  <div class="admin">
                                     <a class="li_a" href="{{route('admin.index')}}">管理画面</a>
+                                  </div>
                             <?  case User::GUEST:?>
+                                  <div class="regist">
                                     <a class="li_a" href="{{route('register')}}">会員登録</a>
+                                  </div>
                             <?}?>
                         </a>
                     </li>
