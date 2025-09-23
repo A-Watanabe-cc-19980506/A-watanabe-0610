@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <title>ログイン</title>
-  <link rel="stylesheet" href="{{asset('/css/login.css')}}">
+  <link rel="stylesheet" href="{{asset('/css/login/login.css')}}">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
