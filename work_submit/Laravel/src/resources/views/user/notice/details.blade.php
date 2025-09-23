@@ -7,9 +7,7 @@
 
 <body>
     <h1 class="line">{{ $notifications->title }}</h1>
-    <div>
-        <p class="line">{{ $notifications->text }}</p>
-    </div>
+    <p class="line">{!! nl2br(e($notifications->text)) !!}</p>
     <a href="{{ route('list') }}">お知らせ一覧へ戻る</a>
 </body>
 
