@@ -27,7 +27,7 @@ $(document).ready(function() {
     $.ajax({
       url: request_url,
       type: requestType,
-      data: {"product_id":$product_id},
+      data: {},
       dataType: 'json',
       headers: {
           'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
