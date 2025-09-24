@@ -24,5 +24,4 @@
         <?php endfor;?>
         <a href="{{route('index')}}">トップへ戻る</a>
     </body>
-    <script src="{{ asset('/js/text_limit.js') }}"></script>
 </html>
