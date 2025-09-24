@@ -17,7 +17,7 @@ use App\Http\Controllers\User\UserController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], function(){
   // 管理画面トップ
   Route::get('/', 'admin\AdminController@index')->name('index');
   // 商品登録画面
