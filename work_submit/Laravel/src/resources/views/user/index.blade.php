@@ -22,20 +22,30 @@
                         <a class="li_a" href="">お知らせ</a>
                     </li>
                     @auth
+                        {{-- ログインしているユーザー向けのメニュー --}}
+                        @can('admin', $user)
+                            {{-- 管理ユーザーにのみ表示するメニュー --}}
+                            <li class="header_li">
+                                <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+                            </li>
+                        @endcan
                         <li class="header_li">
-                            {{-- ログインしているユーザーにのみ表示 --}}
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit">ログアウト</button>
                             </form>
                         </li>
-                    @else
-                        {{-- ログインしていないユーザーにのみ表示 --}}
-                        <a class="li_a" href="{{ route('login.form') }}">ログイン</a>
+                    @endauth
+
+                    @guest
+                        {{-- ログインしていないユーザー向けのメニュー --}}
+                        <li class="header_li">
+                            <a class="li_a" href="{{ route('login.form') }}">ログイン</a>
+                        </li>
                         <li class="header_li">
                             <a class="li_a" href="{{ route('register.form') }}">会員登録</a>
                         </li>
-                    @endauth
+                    @endguest
                 </ul>
             </div>
         </div>
