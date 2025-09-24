@@ -1,18 +1,15 @@
 <?php
-
 namespace App\Http\Middleware;
-
-use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
-
 class IsAdmin
 {
   public function handle(Request $request, Closure $next)
   {
-    if (!auth()->check() || auth()->user()->role !== User::ROLE_ADMIN) {
-      return redirect('/');
+    $user = $request->user();
+    if ($user && (defined('App\Models\User::ROLE_ADMIN') ? $user->role === \App\Models\User::ROLE_ADMIN : (int)$user->role === 1)) {
+      return $next($request);
     }
-    return $next($request);
+    return redirect()->route('dashboard')->with('error', '権限がありません。');
   }
 }

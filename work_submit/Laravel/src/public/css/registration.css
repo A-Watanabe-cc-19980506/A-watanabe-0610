@@ -1,0 +1,102 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,Arial,sans-serif;line-height:1.6}
+
+#container{
+  padding-top:50px;
+  width:50%;
+  margin:auto;
+  position:relative;
+  min-width:320px;
+  max-width:720px;
+}
+
+.input_label{
+  display:block;
+  font-size:0.9rem;
+  font-weight:bold;
+  margin:18px 0 6px;
+}
+
+.text_input_w100{
+  width:100%;
+  border:1px solid lightgray;
+  margin-bottom:16px;
+  height:5.6%;
+  min-height:42px;
+  padding:8px 10px;
+  background:#fff;
+  font-size:1rem;
+}
+
+.text_input{
+  width:100%;
+  border:1px solid lightgray;
+  height:80%;
+}
+
+textarea.text_input_w100{
+  height:11.2%;
+  min-height:120px;
+  padding:8px 10px;
+  resize:vertical;
+}
+
+.submit_btn{
+  width:100%;
+  color:#fff;
+  background:red;
+  border:none;
+  height:5.6%;
+  min-height:44px;
+  font-weight:bold;
+  font-size:0.9rem;
+  cursor:pointer;
+  margin-top:12px;
+  text-decoration:underline;
+}
+
+.back_btn a{
+  position:relative;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  color:#fff;
+  background:rgb(0,100,255);
+  height:5.6%;
+  min-height:44px;
+  width:100%;
+  font-weight:bold;
+  font-size:0.85rem;
+  text-decoration:none;
+  margin-top:16px;
+}
+
+.title{ text-align:center; font-size:1.5rem; font-weight:bold; }
+.input_row{ width:100%; display:flex; height:7%; margin-bottom:30px; }
+.input_part{ width:50%; height:100%; display:flex; }
+.input_part_right{ width:50%; height:100%; display:flex; }
+.div_w_95{ width:95%; }
+.div_w_5{ width:5%; }
+
+.error_msg{
+  color:red;
+  list-style:none;
+  font-size:12px;
+  margin:-6px 0 10px;
+}
+
+.top_btn a,
+.login_btn a{
+  position:relative;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  color:#fff;
+  height:5.6%;
+  width:100%;
+  font-weight:bold;
+  font-size:0.85rem;
+}
+.top_btn a{ background:red; margin-bottom:30px; }
+.login_btn a{ background:rgb(0,100,255); }
