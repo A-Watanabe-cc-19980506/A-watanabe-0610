@@ -30,7 +30,7 @@ public function destroy($productId)
                        ->where('product_id', $productId)
                        ->delete();
 
-    return response()->json(['success' => $deleted]);
+    return response()->json(['success' => false]);
 }
 }
 
