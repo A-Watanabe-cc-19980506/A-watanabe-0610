@@ -20,9 +20,8 @@ class CreateUsersTable extends Migration
             $table->string('last_name_kanji');
             $table->string('first_name_kanji');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->integer('role');
+            $table->integer('role'); 
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
