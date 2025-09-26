@@ -58,4 +58,9 @@ class Product extends Model
   {
     return $this->price * 1.10;
   }
+
+  public function favoredBy()
+{
+    return $this->belongsToMany(\App\Models\User::class, 'favorites')->withTimestamps();
+}
 }

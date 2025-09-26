@@ -33,4 +33,10 @@ class User extends Authenticatable
     'email_verified_at' => 'datetime',
     'role' => 'integer',
   ];
+
+  public function favorites()
+  {
+      return $this->belongsToMany(\App\Models\Product::class, 'favorites')->withTimestamps();
+  }
+  
 }
