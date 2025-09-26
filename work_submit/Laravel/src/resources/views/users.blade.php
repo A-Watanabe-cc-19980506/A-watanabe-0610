@@ -107,7 +107,7 @@
                         <a class="product_link" href=" {{route('category.products',['id' => $category[$i]['id']])}}">
                             <div class="product_upper">
                                 <div class="img_space"></div>
-                                    <img src="{{asset('storage/img/category/'.$category[$i]['category_img_path'])}}" class="product_img">
+                                    <img src="{{asset('/img/category/'.$category[$i]['category_img_path'])}}" class="product_img">
                                 <div class="img_space"></div>
                             </div>
                             <div class="product_bottom">
