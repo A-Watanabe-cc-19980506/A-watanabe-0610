@@ -1,7 +1,7 @@
 <html>
   <head>
     <title>管理画面トップ</title>
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
   </head>
   <body>
     <div id="container">
@@ -18,7 +18,7 @@
         <a class="btn_notification" href="{{ route('admin.notice.index') }}">お知らせ一覧</a>
       </div>  
       <div class="btns">
-        <a class="btn_user_index" href="{{ route('top') }}">ユーザー画面</a>
+        <a class="btn_user_index" href="{{ route('index') }}">ユーザー画面</a>
       </div>
     </div>
   </body>

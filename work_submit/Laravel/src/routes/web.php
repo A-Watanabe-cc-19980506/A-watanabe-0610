@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\UserProductController;
+use App\Http\Controllers\UserNotificationController;
 use App\Models\Notification;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TopController;
@@ -27,4 +31,17 @@ Route::get('/register', [UserController::class,'register'])->name('register');
 Route::post('/confirm', [UserController::class,'confirm'])->name('confirm');
 Route::post('/completed', [UserController::class,'completed'])->name('completed');
 
-Route::get('/', [TopController::class,'top'])->name('top');
+//トップ画面
+Route::get('/', [TopController::class,'index'])->name('index');
+//商品詳細画面
+Route::get('/product/details/{product_id}', [UserProductController::class,'details'])->name('details');
+//お気に入り登録
+Route::post('/favorite/{product_id}', [FavoriteController::class, 'store'])->name('favorite.store');
+//お気に入り削除
+Route::delete('/favorite/{product_id}', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
+//カテゴリ画面
+Route::get('/product/category/{category}',[CategoryController::class, 'category'])->name('category');
+//お知らせ一覧
+Route::get('/notice/list',[UserNotificationController::class,'list'])->name('list');
+//お知らせ詳細
+Route::get('/notice/details/{Notification_id}',[UserNotificationController::class,'details'])->name('Notification.details');

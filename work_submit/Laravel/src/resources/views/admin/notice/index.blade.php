@@ -2,7 +2,7 @@
 
 <head>
   <title>お知らせ一覧</title>
-  <link rel="stylesheet" href="{{ asset('css/notice_list.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/admin/notice_list.css') }}">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
@@ -19,7 +19,7 @@
     @foreach ($notifications as $notice)
       <tr>
         <td>{{ $notice->id }}</td>
-        <td>{{ $notice->title }}</td>
+        <td>{{ Str::limit($notice->title, 20, '...') }}</td>
         <td>{{ $notice->start_at }}</td>
         <td>{{ $notice->end_at }}</td>
         <td><a href="{{ Route('admin.notice.edit', $notice->id) }}">詳細</a></td>
