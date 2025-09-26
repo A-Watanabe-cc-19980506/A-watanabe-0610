@@ -1,0 +1,256 @@
+html {
+    scroll-padding-top: 72px;
+}
+
+
+#global_nav {
+    position: fixed;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: space-between;
+    background-color: aliceblue;
+
+}
+
+.logo_div {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.company_name {
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+    font-family: Serif;
+}
+
+.inner_global_nav {
+    margin: 10px 20px 0 0;
+}
+
+.link_collection {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.global_link {
+    padding: 0 15px;
+}
+
+.global_anchor {
+    text-decoration: none;
+    color: black;
+    font-family: Serif;
+    font-size: 1.1vw;
+}
+
+.top_area {
+    filter: opacity(80%);
+    width: 100%;
+    height: 38vw;
+    background-image: url('../img/main.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.text_box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.top_text {
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+    font-family: Serif;
+}
+
+.top_text_before {
+    opacity: 0;
+}
+
+.top_text_after {
+    opacity: 1;
+    transition: opacity 3s;
+}
+
+.sub_title {
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: Serif;
+}
+
+p {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
+
+@media screen and (max-width: 1024px) {
+    .top_area {
+        background-size: 100%;
+    }
+}
+
+.circle_title_after1 {
+    opacity: 1;
+    transition: opacity 1s;
+}
+
+.circle_title {
+    text-align: center;
+    font-family: Serif;
+    opacity: 0;
+}
+
+h2 {
+    display: block;
+    font-size: 1.5em;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+}
+
+.content_1 {
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+
+@media screen and (max-width: 1024px) {
+    .content_1 {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .content_child {
+        width: 100%;
+    }
+}
+
+.content_child {
+    width: 33%;
+    border-radius: 8%;
+    margin-top: 50px;
+    border: solid 3px silver;
+}
+
+.bg_color_1 {
+    background-color: #ff7f50;
+    transition: background-color 1s;
+}
+
+.title_bg {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    line-height: 100px;
+}
+
+.explain_area {
+    width: 85%;
+    margin: auto;
+}
+
+.content_h3 {
+    text-align: center;
+    font-family: Serif;
+}
+
+h3 {
+    display: block;
+    font-size: 1.17em;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+}
+
+.content_text_after {
+    opacity: 1;
+    transition: opacity 3s;
+}
+
+.content_text {
+    opacity: 0;
+
+}
+
+
+
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+
+@media screen and (max-width: 1024px) {
+    .content_child:nth-child(2) {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+}
+
+.content_child:nth-child(2) {
+    margin-right: 50px;
+    margin-left: 50px;
+}
+
+@media screen and (max-width: 1024px) {
+    .content_child {
+        width: 100%;
+    }
+}
+
+.content_child {
+    width: 33%;
+    border-radius: 8%;
+    margin-top: 50px;
+    border: solid 3px silver;
+}
+
+.bg_color_2 {
+    background-color: #e0c0c0;
+    transition: background-color 2s;
+}
+
+.circle_title_after2 {
+    opacity: 1;
+    transition: opacity 3s;
+}
+
+.bg_color_3 {
+    background-color: #D5EAD8;
+    transition: background-color 3s;
+}
+
+.circle_title_after3 {
+    opacity: 1;
+    transition: opacity 5s;
+}
