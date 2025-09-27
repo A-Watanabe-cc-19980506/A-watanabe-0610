@@ -43,13 +43,6 @@
     width: 18%;
 }
 
-.end-section{
-    display: inline-flex;
-    height: 100%;
-    width: 35%;
-    align-items: center;
-}
-
 .header_ul{
     display: flex;
     height: 100%;
@@ -183,4 +176,8 @@ input[name="tab_item"]{
 
 #container{
     padding-top: 50px;
+}
+
+.login {
+    margin-top: 0.15rem;
 }

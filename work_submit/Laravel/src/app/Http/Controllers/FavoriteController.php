@@ -15,17 +15,13 @@ class FavoriteController extends Controller {
         return view('favorite.index');
     }
 
-    public function toggle_favorite(Request $request): JsonResponse
+    public function store($product): JsonResponse
     {
-        if(Favorite::where('product_id', $request->product_id)->where('user_id', Auth::user()->id)->exists()){
-            Favorite::where('product_id', $request->product_id)->where('user_id', Auth::user()->id)->delete();
-            $this->sendResponse();
-            return response()->json(['result' => 'delete']);
-        }else{
+        if(!(Favorite::where('product_id',$product )->where('user_id', Auth::user()->id)->exists())){
             try {
                 Favorite::create([
                     'user_id' => Auth::user()->id,
-                    'product_id' => $request->product_id,
+                    'product_id' => $product,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]);
@@ -38,8 +34,16 @@ class FavoriteController extends Controller {
             }
         }
     }
-        
 
+    public function destroy($product): JsonResponse
+    {
+        if(Favorite::where('product_id', $product)->where('user_id', Auth::user()->id)->exists()){
+            Favorite::where('product_id', $product)->where('user_id', Auth::user()->id)->delete();
+            $this->sendResponse();
+            return response()->json(['result' => 'delete']);
+        }
+    }
+        
     private function sendResponse()
     {
         return response()->json([

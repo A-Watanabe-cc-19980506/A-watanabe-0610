@@ -1,6 +1,6 @@
 .top_area{
     width: 100%;
-    height: 6rem;
+    height: 3rem;
     max-height: 200px;
     border-bottom: solid 1px lightgray;
 }
@@ -13,11 +13,28 @@
     justify-content: flex-start;
 }
 
+.notification {
+    margin-top: 1.3rem;
+}
+
+.logout {
+    margin-top: 1rem;
+}
+
+.admin {
+    margin-top: 1.2rem;
+}
+
+.login,
+.regist {
+    margin-top: 1.3rem;
+}
+
 .start-section{
     display: inline-flex;
     height: 100%;
     width: 15%;
-    align-items: center;
+    margin-top: 1rem;
 }
 
 .center-section{

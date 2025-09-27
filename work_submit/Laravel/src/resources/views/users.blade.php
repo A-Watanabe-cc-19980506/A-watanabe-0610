@@ -9,33 +9,33 @@
         <div id="container">
             <!-- 一覧 -->
             <div id="list_content">
-                <?php for($i = 0; $i < count($product_info['id']); $i++): 
-                    $id = $product_info['id'][$i];?>
+                <?php for($i = 0; $i < count($productInfo['id']); $i++): 
+                    $id = $productInfo['id'][$i];?>
                     <div class="triple_div_parent">
                         <div class="triple_div_child">
-                            <a class="product_link" href="{{ route('products.show',"id=$id")}}">
+                            <a class="product_link" href="{{ route('products.show',['id' => $productInfo['id'][$i]])}}">
                                 <div class="product_list_div">
                                     <div class="product_upper">
-                                        <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">
+                                        <img src="{{asset('storage/img/category/'.$productInfo['image'][$i])}}" class="product_img">
                                     </div>
                                     <div class="product_bottom">
                                         <span class="product_name">
                                             <?php 
-                                                if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
-                                                    $title = mb_substr($product_info['name'][$i],0,7);
+                                                if(mb_strlen($productInfo['name'][$i],'UTF-8') > 7){
+                                                    $title = mb_substr($productInfo['name'][$i],0,7);
                                                     echo $title.'…' ;
                                                 }else{
-                                                    echo $product_info['name'][$i] ;}
+                                                    echo $productInfo['name'][$i];}
                                             ?>
                                         </span>
-                                        <span class="product_price">&yen;<?php echo number_format($product_info['price'][$i]) ?></span>
+                                        <span class="product_price">&yen;<?php echo number_format($productInfo['price'][$i]) ?></span>
                                     </div>
                                 </div>
                             </a>
                         </div>
                     </div>
                 <?php endfor;?>
-                <?php for($i = 0; $i < 3-count($product_info['id'])%3; $i++): ?>
+                <?php for($i = 0; $i < 3-count($productInfo['id'])%3; $i++): ?>
                     <div class="triple_div_parent">
                         <div class="triple_div_child">
                         </div>
@@ -44,27 +44,32 @@
             </div>
             <!-- お気に入り -->
             <div id="favorite_content">
+                <?php
+                    if(Auth::check() && count($favorite)==0){
+                        echo 'お気に入り登録されている商品はありません。';
+                    }
+                ?>
                 <?php 
                     if (Auth::check()) {
                         for($i = 0; $i < count($favorite); $i++): {?>
                                 <div class="triple_div_parent">
                                     <div class="triple_div_child" style="">
-                                        <a class="product_link" href="{{ route('products.show',"id=$favorite[$i]")}}">
+                                        <a class="product_link" href="{{ route('products.show',['id' => $productInfo['id'][$i]])}}">
                                             <div class="product_list_div">
                                                 <div class="product_upper">
-                                                    <img src="{{asset('storage/img/category/'.$product_info['image'][$i])}}" class="product_img">
+                                                    <img src="{{asset('storage/img/category/'.$productInfo['image'][$i])}}" class="product_img">
                                                 </div>
                                                 <div class="product_bottom">
                                                     <span class="product_name">
                                                     <?php 
-                                                        if(mb_strlen($product_info['name'][$i],'UTF-8') > 7){
-                                                            $title = mb_substr($product_info['name'][$i],0,7);
+                                                        if(mb_strlen($productInfo['name'][$i],'UTF-8') > 7){
+                                                            $title = mb_substr($productInfo['name'][$i],0,7);
                                                             echo $title.'…' ;
                                                         }else{
-                                                            echo  $product_info['name'][$i];}
+                                                            echo  $productInfo['name'][$i];}
                                                     ?>
                                                     </span>
-                                                    <span class="product_price">&yen;<?php echo number_format($product_info['price'][$i]) ?></span>
+                                                    <span class="product_price">&yen;<?php echo number_format($productInfo['price'][$i]) ?></span>
                                                 </div>
                                             </div>
                                         </a>
@@ -74,12 +79,17 @@
                             }
                         endfor;
                         ?>
-                        <?php for($i = 0; $i < 3-count($product_info['id'])%3; $i++): ?>
-                            <div class="triple_div_parent">
-                                <div class="triple_div_child">
+                        <?php if(count($favorite)%3 == 0){
+                        }else{
+                            for($i = 0; $i < 3-count($favorite)%3; $i++): ?>
+                                <div class="triple_div_parent">
+                                    <div class="triple_div_child">
+                                    </div>
                                 </div>
-                            </div>
-                        <?php endfor;?>
+                        <?php  
+                            endfor;
+                        }
+                ?>
                 <?php
                     }else{
                         echo 'お気に入り機能はログインするとご利用できます。';
@@ -88,53 +98,37 @@
             </div>
             <!-- カテゴリ -->
             <?php 
-            use App\Models\Category;
-            $category = Category::all()->toArray();
+                use App\Models\Category;
+                $category = Category::all()->toArray();
             ?>
             <div id="category_content">
-                <div class="category">
+                <?php for($i = 0; $i < count($category); $i++): ?>
                     <div class="category_child">
-                        <a class="product_link" href="">
+                        <a class="product_link" href=" {{route('category.products',['id' => $category[$i]['id']])}}">
                             <div class="product_upper">
                                 <div class="img_space"></div>
-                                    <img src="{{asset('/img/category/fashion.jpg')}}" class="product_img">
+                                    <img src="{{asset('/img/category/'.$category[$i]['category_img_path'])}}" class="product_img">
                                 <div class="img_space"></div>
                             </div>
                             <div class="product_bottom">
                                 <div class="img_space"></div>
-                                    <span>ファッション</span>&nbsp;&nbsp;
+                                    <span><?php echo $category[$i]['category'] ?></span>&nbsp;&nbsp;
                                 <div class="img_space"></div>
                             </div>
                         </a>
                     </div>
-                    <div class="category_child">
-                        <a class="product_link" href="">
-                            <div class="product_upper">
-                                <div class="img_space"></div>
-                                    <img src="{{asset('/img/category/toys.jpg')}}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_bottom">
-                                <div class="img_space"></div>
-                                    <span>ホビー</span>&nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="category_child">
-                        <a class="product_link" href="">
-                            <div class="product_upper">
-                                <div class="img_space"></div>
-                                    <img src="{{asset('/img/category/books.jpg')}}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_bottom">
-                                <div class="img_space"></div>
-                                    <span>書籍</span>&nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
+                <?php endfor;?>
+                <?php if(count($category)%3 == 0){
+                        }else{
+                            for($i = 0; $i < 3-count($category)%3; $i++): ?>
+                                <div class="triple_div_parent">
+                                    <div class="triple_div_child">
+                                    </div>
+                                </div>
+                        <?php  
+                            endfor;
+                        }
+                ?>
             </div>
         <script src="{{ asset('/js/users.js') }}"></script>
     </body>

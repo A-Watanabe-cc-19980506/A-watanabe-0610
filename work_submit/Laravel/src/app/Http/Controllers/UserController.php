@@ -15,15 +15,15 @@ class UserController extends Controller
     public function index(){
         //商品情報
         $products = Product::select('id', 'name', 'price', 'image_path')->get();
-        $product_info = [
+        $productInfo = [
             'id' => $products->pluck('id')->toArray(),
             'name' => $products->pluck('name')->toArray(), 
             'price' => $products->pluck('price')->toArray(),
             'image' => $products->pluck('image_path')->toArray()
         ];
         //税金の計算
-        for( $i = 0 ;$i < count($product_info['id']) ;$i++){
-            $product_info['price'][$i] = round($product_info['price'][$i]*1.1);
+        for( $i = 0 ;$i < count($productInfo['id']) ;$i++){
+            $productInfo['price'][$i] = round($productInfo['price'][$i]*1.1);
         }
 
         //各ユーザーのお気に入り情報を取得
@@ -34,12 +34,12 @@ class UserController extends Controller
         
         $auth_info = User::all();
 
-        return view('users',['product_info' => $product_info],['favorite' => $favorite],['auth_info' => $auth_info]);
+        return view('users',['productInfo' => $productInfo],['favorite' => $favorite],['auth_info' => $auth_info]);
     }
-    public function productDetail (Request $request){
+    public function productDetail (Request $request,$id){
         //連想配列定義
-        $product_info = Product::where('id',$request->input('id'))->first();
-        $product_info['price'] = number_format($product_info['price']*1.1);
+        $productInfo = Product::where('id',$id)->first();
+        $productInfo['price'] = number_format($productInfo['price']*1.1);
 
         //各ユーザーのお気に入り情報を取得
         $favorite = [];
@@ -54,60 +54,43 @@ class UserController extends Controller
             $favorite['toggle'] = false;
         }
 
-        return view('product_info',['product_info' => $product_info],['favorite' => $favorite]);
+        return view('productDetail',['productInfo' => $productInfo],['favorite' => $favorite]);
     }
 
     public function notifications (Request $request){
         //お知らせ一覧の情報を取得し、お知らせ一覧へ渡す
         $today = Carbon::today();
-        $start_day = Notification::whereDate('start_at', '<=', $today)->get();
-        $end_day = Notification::whereDate('end_at', '>=', $today)->get();
+        $startDay = Notification::whereDate('start_at', '<=', $today)->get();
+        $endDay = Notification::whereDate('end_at', '>=', $today)->get();
 
-        $active_notification = $start_day->intersect($end_day);
+        $activeNotification = $startDay->intersect($endDay);
 
-        $created_at = [];
+        $createdAt = [];
 
-        for($i = 0;$i < count($active_notification) ;$i++){
-            $created_at[] = $active_notification[$i]['created_at']->format('Y/m/d');
-            $active_notification[$i]['auth'] = $request->input('auth');
+        for($i = 0;$i < count($activeNotification) ;$i++){
+            $createdAt[] = $activeNotification[$i]['created_at']->format('Y/m/d');
+            $activeNotification[$i]['auth'] = $request->input('auth');
         }
 
-        $notification_info = $active_notification;
-        $notification_info['created_at'] = $created_at;
+        $notificationInfo = $activeNotification;
+        $notificationInfo['created_at'] = $createdAt;
 
-        return view('notification',['notification_info' => $notification_info]);
+        return view('notification',['notificationInfo' => $notificationInfo]);
     }
 
-    public function notificationDetail (Request $request){
-        //お知らせ一覧を取得
-        $today = Carbon::today();
-        $start_day = Notification::whereDate('start_at', '<=', $today)->get();
-        $end_day = Notification::whereDate('end_at', '>=', $today)->get();
-        $active_notification = $start_day->intersect($end_day);
-
-        $notification_info = $active_notification[$request->input('id')];
+    public function notificationDetail (Request $request,$id){
+        $notificationInfo = Notification::where('id',$id)->first();
         
-        return view('notification_info',['notification_info' => $notification_info]);
+        return view('notificationDetail',['notificationInfo' => $notificationInfo]);
     }
 
-    public function productsByCategory (){
-        //商品情報
-        $id = Product::select('id')->where('category_id',1)->get();
-        $name = Product::select('name')->where('category_id',1)->get();
-        $price = Product::select('price')->where('category_id',1)->get();
+    public function productsByCategory ($id){
+        $categoryInfo = Product::where('category_id',"$id")->get();
         //税金の計算
-        for( $i = 0 ;$i < count($id) ;$i++){
-            $price[$i] = round($price[$i]['price']*1.1);
+        for( $i = 0 ;$i < count($categoryInfo) ;$i++){
+            $categoryInfo[$i]['price'] = round($categoryInfo[$i]['price']*1.1);
         }
-        $image = Product::select('image_path')->where('category_id',1)->get();
 
-        $product_info = [
-            'id_data' => $id,
-            'name_data' => $name,
-            'price_data' => $price,
-            'image_data' => $image
-        ];
-
-        return view('fashion',['product_info' => $product_info]);
+        return view('category',['categoryInfo' => $categoryInfo]);
     }
 }

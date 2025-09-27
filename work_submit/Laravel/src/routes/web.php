@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Route;
 
 //ユーザー画面
   Route::get('/', 'UserController@index')->name('index');
-  //ユーザートップから商品一覧へ
+  //ユーザートップから商品情報詳細へ
   Route::get('/products/{id}', 'UserController@productDetail')->name('products.show');
   //ユーザートップからお知らせ一覧画面へ
   Route::get('/notifications', 'UserController@notifications')->name('notifications.index');
@@ -45,3 +45,8 @@ use Illuminate\Support\Facades\Route;
   Route::get('/notifications/{id}', 'UserController@notificationDetail')->name('notifications.show');
   //カテゴリ別から各カテゴリ画面へ
   Route::get('/category/{id}', 'UserController@productsByCategory')->name('category.products');
+
+  //お気に入り登録
+  Route::post('/favorite/{product}', 'FavoriteController@store')->name('api.favorite.store ');
+  //お気に入り削除
+  Route::delete('/favorite/{product}', 'FavoriteController@destroy')->name('api.favorite.destroy');
