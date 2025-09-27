@@ -34,10 +34,8 @@ Route::group(['as' => 'user.'], function () {
 */
 // 会員登録画面表示
 Route::get('/register', 'RegisterController@showRegister')->name('register.form');
-// 確認処理
-Route::post('/register', 'RegisterController@postConfirm')->name('register.confirm');
-// 確認画面表示
-Route::get('/register/confirm', 'RegisterController@showConfirm')->name('register.showConfirm');
+// 確認処理・確認画面表示
+Route::post('/register/comfirm', 'RegisterController@postConfirm')->name('register.confirm');
 // 会員登録処理・完了画面表示
 Route::post('/register/complete', 'RegisterController@register')->name('register.complete');
 

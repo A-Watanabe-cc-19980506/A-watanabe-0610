@@ -23,7 +23,7 @@
                     </li>
                     @auth
                         {{-- ログインしているユーザー向けのメニュー --}}
-                        @can('admin', $user)
+                        @can('admin')
                             {{-- 管理ユーザーにのみ表示するメニュー --}}
                             <li class="header_li">
                                 <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
