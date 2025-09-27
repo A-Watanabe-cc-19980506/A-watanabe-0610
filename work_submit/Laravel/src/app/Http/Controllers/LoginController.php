@@ -17,8 +17,14 @@ class LoginController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function showLogin() :View
+    public function showLogin(): View
     {
+        if (Auth::check()) {
+            // ログイン状態でログイン画面に遷移しようとした場合、ログアウト画面を表示させる
+            return view('auth.logout');
+        }
+
+        // 通常のログイン画面表示
         return view('auth.login');
     }
 
