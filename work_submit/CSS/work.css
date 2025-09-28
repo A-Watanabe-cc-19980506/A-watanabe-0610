@@ -1,104 +1,175 @@
-.div_circle{
-  position:abolute;
+.separate_section {
+  width: 100%;
+  background-color: lightgray;
+}
+
+body {
+  display: block;
+  margin: 1px;
+  padding: 1px;
+}
+
+#main_table {
+  border-collapse: collapse; 
+}
+th{
+  border-top:solid 1px gray;
+  border-left:solid 1px gray;
+  border-right:solid 1px gray;
+}
+
+.table,th,td{
+  border: 1px solid gray;
+  border-collapse:collapse;
+  text-align:center;
+}
+
+.justify_img {
+  margin: auto;
+  text-align: center;
+}
+
+.main_img {
+  border-radius: 10%;
+  margin: auto;
+}
+
+.separate_section {
+  width: 100%;
+  background-color: lightgray;
+}
+.language_ul {
+  list-style: none;
+  padding: 0px;
+}
+.kaigyou_surutameno_kuuhaku {
+  margin-bottom: 48px;
+}
+
+.top_div {
+  width: 1000px;
+  height: 500px;
+  background-color: gray;
+  margin: auto;
+  position: relative;
+}
+
+.div_circle_left_top {
+  position: absolute;
   width: 100px;
   height: 100px;
-  border-radius:50%;
-  background-color:lightgray;
-}
-.div_diamond{
-  position: absolute;
-  width: 70px;
-  height: 70px;
+  border-radius: 50%;
   background-color: lightgray;
+}
+
+.div_diamond_left_top {
+  position: absolute;
+  width: 71.4px;
+  height: 71.4px;
+  left: 114.3px;
+  top: 14.3px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+}
+
+.div_diamond_right_top {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: lightgray;
+  right: 0px;
+}
+
+.div_circle_right_top {
+  position: absolute;
+  width: 71.4px;
+  height: 71.4px;
+  right: 14.3px;
+  top: 114.3px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+}
+
+.div_diamond_left_bottom {
+  position: absolute;
+  width: 71.4px;
+  height: 71.4px;
+  background-color: lightgray;
+  bottom: 120px;
+  left: 14.3px;
   transform: rotate(45deg);
 }
-.div_circle_left_top{
-  top:0;
-  left:0;
-}
-.div_diamond_left_top{
-  top:15px;
-  left:115px;
-}
-.div_circle_right_top{
-  top: 0;
- right: 0;
-}
-.div_diamond_right_top{
-  top:115px;
-  right:15px;
-}
-.div_circle_bottom{
-  bottom:115px;
-  left:15px;
-}
-div_circle_bottom{
-  bottom:0;
-  left:0;
-}
-div_diamond_right_bottom{
-  bottom:15px;
-  right:115px;
-}
-.div_circle_right_bottom{
-  bottom:0;
-  right:0;
-}
-.separate_section{
-  width:100%;
+
+.div_circle_left_bottom {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  bottom: 0px;
   background-color: lightgray;
 }
-#main_table{
-  border-collapse:collapse;
+
+.div_diamond_right_bottom {
+  position: absolute;
+  width: 71.4px;
+  height: 71.4px;
+  background-color: lightgray;
+  bottom: 14.3px;
+  right: 114.3px;
+  transform: rotate(45deg);
 }
-.table_th{
-  border-top:1px solid gray;
-  border-radius:1px solid gray;
-  border-right:1px solid gray;
+
+.div_circle_right_bottom {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  bottom: 0px;
+  right: 0px;
+  background-color: lightgray;
 }
-table_td{
-  border-top:1px solid gray;
-  border-left:1px solid gray;
-  text-align:center;
-}
-table_td_bottom{
-  border-bottom:1px solid gray;
-}
-.table_td_right{
-  border-right:1px solid gray;
-}
-.text_decorate_red{
-  color:red;
+
+.text_decorate_red {
+  color: red;
   font-weight: bold;
 }
-.justify_img{
-  text-align:center;
+
+.justify_img {
+  text-align: center;
 }
-.main_img{
-  display:block;
-  margin:auto;
-  border-radius:10%;
+
+.language_li:hover {
+  color: red;
 }
-.language_ul{
-  list-style:none;
-  padding-left: 0;
-}
-.language_li:hover{
-  color:red;
-}
-.top_div{
-  width:1000px;
-  height:500px;
-  background-color:gray;
-  margin: auto;
-  position:relative;
-}
-.position_text_div{
+
+.div_circle_right_bottom {
   position: absolute;
-  top:200px;
-  left:350px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  bottom: 0px;
+  right: 0px;
+  background-color: lightgray;
 }
-.position_text{
-  color:white;
+
+.top_div {
+  width: 1000px;
+  height: 500px;
+  background-color: gray;
+  margin: auto;
+  position: relative;
+}
+
+.position_text_div {
+  position: absolute;
+  top: 200px;
+  left: 350px;
+  color: white;
+  text-shadow: 2px 2px black;
+}
+
+.position\text {
+  color: white;
   text-shadow: 2px 2px black;
 }
