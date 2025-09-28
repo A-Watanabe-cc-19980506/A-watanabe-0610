@@ -11,23 +11,7 @@
   </head>
   <body>
     <header class="top_area">
-      <div class="header_list">
-        <div class="start-section"><a href="{{ route('dashboard') }}" class="brand_name">No Name</a></div>
-        <div class="center-section"></div>
-        <div class="end-section">
-          <ul class="header_ul">
-            <li class="header_li"><a class="li_a" href="{{ route('front.notices.index') }}">お知らせ</a></li>
-            @guest
-              <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
-              <li class="header_li"><a class="li_a" href="{{ route('register.show') }}">会員登録</a></li>
-            @else
-              <li class="header_li">
-                <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="li_a">ログアウト</button></form>
-              </li>
-            @endguest
-          </ul>
-        </div>
-      </div>
+      @include('partials.header')
     </header>
     <div id="container">
       <div class="product_div">
@@ -42,7 +26,7 @@
             @php $isFav = isset($isFavorited) ? (bool)$isFavorited : false; @endphp
             <span class="material-symbols-outlined {{ $isFav ? 'fav_on' : '' }}" id="fav_icon" aria-pressed="{{ $isFav ? 'true' : 'false' }}">{{ $isFav ? 'favorite' : 'favorite_border' }}</span>
           @endauth
-          <p><span class="price">¥{{ number_format($product->price) }}</span>(税込)</p>
+          <p><span class="price">¥{{ number_format($product->taxed_price) }}</span>(税込)</p>
           <div class="note">
             <p><strong>注意事項</strong></p>
             <p>発送にはご注文から最長で1週間かかります。</p>
@@ -89,5 +73,6 @@
       })();
     </script>
     @endauth
+    <script src="{{ asset('js/product_show.js') }}" defer></script>
   </body>
 </html>

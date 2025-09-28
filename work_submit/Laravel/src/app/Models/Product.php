@@ -10,9 +10,9 @@ class Product extends Model
 {
   use HasFactory, SoftDeletes;
 
-  /**
-   * 一括代入可能なカラム
-   */
+  public const TAX_RATE = 1.10;
+
+  /** 一括代入可能なカラム */
   protected $fillable = [
     'category_id',
     'name',
@@ -21,28 +21,19 @@ class Product extends Model
     'image_path',
   ];
 
-  /**
-   * 追加アクセサ（JSON等で自動的に出す属性）
-   * ※ 'category' は衝突するため使わない
-   */
+  /** 追加アクセサ（JSON等で自動的に出す属性） */
   protected $appends = [
     'category_name',
     'taxed_price',
   ];
 
-  /**
-   * カテゴリとのリレーション
-   */
+  /** リレーション：カテゴリ */
   public function category()
   {
     return $this->belongsTo(Category::class, 'category_id');
   }
 
-  /**
-   * カテゴリ名（安全な別名）を取得するアクセサ
-   * - リレーションが読み込まれていればそれを優先
-   * - 未ロード時は1回だけ遅延ロード
-   */
+  /** カテゴリ名（安全な別名）アクセサ */
   public function getCategoryNameAttribute()
   {
     if ($this->relationLoaded('category') && $this->category) {
@@ -51,16 +42,15 @@ class Product extends Model
     return $this->category()->value('category');
   }
 
-  /**
-   * 消費税込み価格を取得するアクセサ
-   */
-  public function getTaxedPriceAttribute()
+  /** 税込価格アクセサ（四捨五入して整数円） */
+  public function getTaxedPriceAttribute(): int
   {
-    return $this->price * 1.10;
+    return (int) round($this->price * self::TAX_RATE, 0);
   }
 
+  /** リレーション：お気に入りしたユーザー */
   public function favoredBy()
-{
+  {
     return $this->belongsToMany(\App\Models\User::class, 'favorites')->withTimestamps();
-}
+  }
 }

@@ -134,10 +134,13 @@ input[name="tab_item"] {
   height:100%;
   width:100%;
 }
+/* ← ここを編集：height:20% → auto、整列＋隙間を追加 */
 .product_bottom {
   width:100%;
-  height:20%;
+  height:auto;
   display:flex;
+  align-items:center;
+  gap:8px;
 }
 .product_link {
   text-decoration:none;
@@ -318,24 +321,53 @@ button.li_a:active {
 
 #list_content .triple_div_parent,
 #favorite_content .triple_div_parent {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    width: 90%;
-    margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 90%;
+  margin: auto;
 }
 
 #list_content .triple_div_child,
 #favorite_content .triple_div_child {
-    width: auto;
-    margin: 0;
-    height: 300px;
+  width: 300px;
+  margin: 0;
+  height: 300px;
 }
 
 @media (max-width: 768px) {
-    #list_content .triple_div_parent,
-    #favorite_content .triple_div_parent {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
+  #list_content .triple_div_parent,
+  #favorite_content .triple_div_parent {
+      grid-template-columns: 1fr;
+      gap: 16px;
+  }
 }
+
+.product_name {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  margin-right:8px;
+}
+.product_price {
+  white-space:nowrap;
+}
+
+.news_line {
+  display:flex;
+  gap:8px;
+  align-items:center
+}
+.news_date {
+  white-space:nowrap;
+  color:#666
+}
+.news_title {
+  display:inline-block;
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap}

@@ -4,19 +4,25 @@ namespace App\Http\Controllers\Front;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\QueryException;
 
 class FavoriteController extends Controller
 {
+
     public function store(Product $product)
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
-        $user->favorites()->syncWithoutDetaching([$product->id]);
 
-        return response()->json([
-            'favorited'  => true,
-            'product_id' => $product->id,
-        ]);
+        try {
+            $user->favorites()->syncWithoutDetaching([$product->id]);
+        } catch (QueryException $e) {
+            if ($e->getCode() !== '23000') {
+                throw $e;
+            }
+        }
+
+        return response()->noContent(); // 204
     }
 
     public function destroy(Product $product)
@@ -24,10 +30,6 @@ class FavoriteController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $user->favorites()->detach($product->id);
-
-        return response()->json([
-            'favorited'  => false,
-            'product_id' => $product->id,
-        ]);
+        return response()->noContent(); // 204
     }
 }
