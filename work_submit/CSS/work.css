@@ -10,7 +10,7 @@ th{
   border-top:solid 1px gray;
   border-left:solid 1px gray;
   border-right:solid 1px gray;
-  white-space
+
 }
 
 .table,th,td{
@@ -28,7 +28,9 @@ th{
   border-radius: 10%;
   margin: auto;
 }
-
+.title{
+  padding-top: 30px;
+}
 .separate_section {
   width: 100%;
   background-color: lightgray;
