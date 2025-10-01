@@ -45,90 +45,48 @@ th{
 .kaigyou_surutameno_kuuhaku {
   margin-bottom: 48px;
 }
-
-.top_div {
+ .top_div {
   width: 1000px;
   height: 500px;
   background-color: gray;
   margin: auto;
+  position: relative; 
+}
+
+.shape {
+  background-color: lightgray;
+}
+.shape.circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+.shape.diamond {
+  width: 70px;
+  height: 70px;
+  transform: rotate(45deg);
+}
+
+.corner-group {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  align-items: center; 
+}
+.position_text{
   position: relative;
+  top: 200px;
+  left: 350px;;
 }
+.row { flex-direction: row; }
+.row-reverse { flex-direction: row-reverse; }
+.column { flex-direction: column; }
+.column-reverse { flex-direction: column-reverse; } 
 
-.div_circle_left_top {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background-color: lightgray;
-}
-
-.div_diamond_left_top {
-  position: absolute;
-  width: 71.4px;
-  height: 71.4px;
-  left: 114.3px;
-  top: 14.3px;
-  transform: rotate(45deg);
-  background-color: lightgray;
-}
-
-.div_diamond_right_top {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background-color: lightgray;
-  right: 0px;
-}
-
-.div_circle_right_top {
-  position: absolute;
-  width: 71.4px;
-  height: 71.4px;
-  right: 14.3px;
-  top: 114.3px;
-  transform: rotate(45deg);
-  background-color: lightgray;
-}
-
-.div_diamond_left_bottom {
-  position: absolute;
-  width: 71.4px;
-  height: 71.4px;
-  background-color: lightgray;
-  bottom: 120px;
-  left: 14.3px;
-  transform: rotate(45deg);
-}
-
-.div_circle_left_bottom {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  bottom: 0px;
-  background-color: lightgray;
-}
-
-.div_diamond_right_bottom {
-  position: absolute;
-  width: 71.4px;
-  height: 71.4px;
-  background-color: lightgray;
-  bottom: 14.3px;
-  right: 114.3px;
-  transform: rotate(45deg);
-}
-
-.div_circle_right_bottom {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  bottom: 0px;
-  right: 0px;
-  background-color: lightgray;
-}
+.left-top     { top: 0px; left: 0px; }
+.right-top    { top: 0px; right: 0px; }
+.left-bottom  { bottom: 0px; left: 0px; }
+.right-bottom { bottom: 0px; right: 0px; } 
 
 .text_decorate_red {
   color: red;
@@ -144,13 +102,15 @@ th{
 }
 
 .div_circle_right_bottom {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  bottom: 0px;
-  right: 0px;
+ position: absolute;
+  width: 71.4px;
+  height: 71.4px;
+  border-radius: 50%; */
+  bottom: 10px;
+  right: 10px;
+  transform-rotate(45edg)
   background-color: lightgray;
+  align-items:center;
 }
 
 .top_div {
@@ -158,18 +118,15 @@ th{
   height: 500px;
   background-color: gray;
   margin: auto;
-  position: relative;
 }
 
-.position_text_div {
+.position_text_div{
   position: absolute;
-  top: 200px;
-  left: 350px;
-  color: white;
-  text-shadow: 2px 2px black;
+  top:200px;
+  left:350px;
 }
-
-.position\text {
-  color: white;
+.position_text{
+  color:white;
   text-shadow: 2px 2px black;
+  position: relative;
 }
