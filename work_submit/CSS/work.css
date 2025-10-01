@@ -4,19 +4,22 @@
 }
 
 #main_table {
-  border-collapse: collapse; 
+  border-collapse: collapse;
 }
-th{
-  border-top:solid 1px gray;
-  border-left:solid 1px gray;
-  border-right:solid 1px gray;
+
+th {
+  border-top: solid 1px gray;
+  border-left: solid 1px gray;
+  border-right: solid 1px gray;
 
 }
 
-.table,th,td{
+.table,
+th,
+td {
   border: 1px solid gray;
-  border-collapse:collapse;
-  text-align:center;
+  border-collapse: collapse;
+  text-align: center;
 }
 
 .justify_img {
@@ -28,39 +31,45 @@ th{
   border-radius: 10%;
   margin: auto;
 }
-.title{
+
+.title {
   padding-top: 30px;
 }
+
 .separate_section {
   width: 100%;
   background-color: lightgray;
   padding-bottom: 30px;
-  
+
 }
 
 .language_ul {
   list-style: none;
   padding: 0px;
 }
+
 .kaigyou_surutameno_kuuhaku {
   margin-bottom: 48px;
 }
- .top_div {
+
+.top_div {
   width: 1000px;
   height: 500px;
   background-color: gray;
   margin: auto;
-  position: relative; 
+  position: relative;
 }
 
 .shape {
   background-color: lightgray;
 }
+
 .shape.circle {
   width: 100px;
   height: 100px;
   border-radius: 50%;
 }
+
 .shape.diamond {
   width: 70px;
   height: 70px;
@@ -71,18 +80,44 @@ th{
   position: absolute;
   display: flex;
   gap: 10px;
-  align-items: center; 
+  align-items: center;
 }
 
-.row { flex-direction: row; }
-.row-reverse { flex-direction: row-reverse; }
-.column { flex-direction: column; }
-.column-reverse { flex-direction: column-reverse; } 
+.row {
+  flex-direction: row;
+}
 
-.left-top     { top: 0px; left: 0px; }
-.right-top    { top: 0px; right: 0px; }
-.left-bottom  { bottom: 0px; left: 0px; }
-.right-bottom { bottom: 0px; right: 0px; } 
+.row-reverse {
+  flex-direction: row-reverse;
+}
+
+.column {
+  flex-direction: column;
+}
+
+.column-reverse {
+  flex-direction: column-reverse;
+}
+
+.left-top {
+  top: 0px;
+  left: 0px;
+}
+
+.right-top {
+  top: 0px;
+  right: 0px;
+}
+
+.left-bottom {
+  bottom: 0px;
+  left: 0px;
+}
+
+.right-bottom {
+  bottom: 0px;
+  right: 0px;
+}
 
 .text_decorate_red {
   color: red;
@@ -98,15 +133,15 @@ th{
 }
 
 .div_circle_right_bottom {
- position: absolute;
+  position: absolute;
   width: 71.4px;
   height: 71.4px;
-  border-radius: 50%; 
+  border-radius: 50%;
   bottom: 10px;
   right: 10px;
-  transform:rotate(45edg);
+  transform: rotate(45edg);
   background-color: lightgsray;
-  align-items:center;
+  align-items: center;
 }
 
 .top_div {
@@ -117,13 +152,14 @@ th{
   border: 100px;
 }
 
-.position_text{
+.position {
   position: absolute;
-  top:200px;
-  left:350px;
+  top: 200px;
+  left: 350px;
 }
-.position_text{
-  color:white;
+
+.position {
+  color: white;
   text-shadow: 2px 2px black;
   position: relative;
 }
