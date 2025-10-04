@@ -37,7 +37,10 @@
           <div class="div_w_95">           
             <label class="input_label" for="last_name_kanji">姓</label>
             <input class="text_input" type="text" value="{{ old('last_name_kanji', session('form_input.last_name_kanji', '')) }}" name="last_name_kanji" id="last_name_kanji" required maxlength="30">
-                      </div>
+            @error('last_name_kanji')
+          　<span class="error_msg">{{ $message }}</span>
+      　　　@enderror
+            </div>
             <div class="div_w_5">
             </div>
           </div>
@@ -47,12 +50,15 @@
             <div class="div_w_95">
               <label class="input_label" for="first_name_kanji">名</label>
               <input class="text_input" type="text" value="{{ old('first_name_kanji', session('form_input.first_name_kanji', '')) }}" name="first_name_kanji" id="first_name_kanji" required maxlength="30">
-                          </div>
+              @error('first_name_kanji')
+          　　<span class="error_msg">{{ $message }}</span>
+      　　　　@enderror
+            </div>
           </div>
         </div>
         <label class="input_label" for="email">メールアドレス</label>
         <div></div>
-        <input class="text_input_w100" id="email" type="email" value="{{ old('email', session('form_input.email', '')) }}" name="email" required>
+        <input class="text_input_w100" id="email" type="email" value="{{ old('email') }}" name="email" required>
         @error('email')
         <span class="error_msg">{{ $message }}</span>
       　@enderror
@@ -60,6 +66,9 @@
         <label class="input_label" for="password">パスワード</label>
         <div></div>
         <input class="text_input_w100" id="password" value="" type="password" name="password" required>
+        @error('password')
+        <div class="error_msg">{{ $message }}</div>
+        @enderror
         <div></div>
         <input class="submit_btn" type="submit">
       </form>

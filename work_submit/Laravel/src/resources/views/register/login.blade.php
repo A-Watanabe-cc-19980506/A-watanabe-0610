@@ -14,14 +14,14 @@
         @enderror
         <label class="input_label" for="email">メールアドレス</label>
         <br>
-        <input class="text_input" id="email" type="email" name="email" required>
+        <input class="text_input" id="email" type="email" name="email" value="{{ old('email') }}" required="">
                    <br>
         <label class="input_label" for="password">パスワード</label>
         <br>
         @error('password')
           <p class="error_msg">{{ $message }}</p>
         @enderror
-        <input class="text_input" id="password" type="password" name="password" required>
+        <input class="text_input" id="password" type="password" name="password" required="">
                    <br>    
         <input class="submit_btn" type="submit" value="ログイン">
 

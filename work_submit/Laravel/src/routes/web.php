@@ -17,8 +17,10 @@ Route::post('/No_Name/register/complete', [RegisterController::class, 'complete'
 
 Route::get('/No_Name/admin/login', [AdminLoginController::class, 'showLoginForm'])->name('admin.login');
 Route::post('/No_Name/admin/login', [AdminLoginController::class, 'login'])->name('admin.login.post');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-Route::prefix('No_Name/admin')->middleware(['auth', 'admin'])->group(function () {
+
+Route::prefix('No_Name/admin')->middleware(['admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.top');
 
     

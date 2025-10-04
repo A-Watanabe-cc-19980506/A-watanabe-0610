@@ -166,3 +166,23 @@ input[name="tab_item"]{
 #container{
     padding-top: 50px;
 }
+
+
+/* ログアウトボタンをリンク風に見せる */
+.logout_form {
+    display: inline; /* li 内で横並び */
+}
+
+.logout_button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;      /* リンクと同じフォントに */
+    color: inherit;     /* リンク色に */
+    text-decoration: none;
+    padding: 0;
+}
+.logout_button:hover {
+    text-decoration: underline; /* ホバー時の装飾 */
+}
+

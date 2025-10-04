@@ -15,8 +15,17 @@
         <div class="end-section">
           <ul class="header_ul">
             <li class="header_li"><a class="li_a" href="https://work.code-strategy.app/work/laravel/notification/list">お知らせ</a></li>
+             @if(Auth::check())
+            <li class="header_li">
+            <form method="POST" action="{{ route('logout') }}" class="logout_form">
+             @csrf
+                <button type="submit" class="li_a logout_button">ログアウト</button>
+            </form>
+            </li>
+             @else
             <li class="header_li"><a class="li_a" href="http://localhost:8081/No_Name/login">ログイン</a></li>
             <li class="header_li"><a class="li_a" href="http://localhost:8081/No_Name/register/new">会員登録</a></li>
+             @endif
           </ul>  
         </div>
       </div>
