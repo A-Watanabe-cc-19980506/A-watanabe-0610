@@ -26,21 +26,51 @@ body {
     height: 100%;
     background: black;
     opacity: 0;
-    transition: opacity 0.3s ease-in-out;
+    transition: .3s ease-in-out;
+    background: black;
 }
 
-.site_header {
+#nav-content {
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background: #fff;
+    transition: .3s ease-in-out;
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+}
+
+
+#site_header {
+    display: flex;
+    justify-content: space-between;
     position: fixed;
     width: 100%;
+    height: 10%;
     top: 0;
-    z-index: 1000;
+    z-index: 10000;
     background-color: aliceblue;
 }
 
-.nav_bar {
+.logo_box {
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+    padding: 10px 0;
+    margin: 15px
+}
+
+
+.nav_content {
     display: flex;
     justify-content: flex-end;
     padding: 10px 20px;
+    margin: 20px 0;
 }
 
 .nav_links {
@@ -54,6 +84,62 @@ body {
     color: black;
     font-size: 1.1vw;
 }
+
+/* ハンバーガーメニュー */
+.drawer_hidden {
+    display: none;
+}
+
+.drawer_open {
+    display: flex;
+    height: 60px;
+    width: 60px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.drawer_open span,
+.drawer_open span:before,
+.drawer_open span:after {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background: #333;
+    transition: 0.5s;
+    position: absolute;
+}
+
+.drawer_open span::before {
+    bottom: 8px;
+}
+
+.drawer_open span::after {
+    top: 8px;
+}
+
+.drawer_open:hover span {
+    background: rgba(225, 225, 225, 0);
+}
+
+#drawwer_input:checked~.drawer_open span::before {
+    background: rgba(225, 225, 225, 0)
+}
+
+#drawwer_input:checked~.drawer_open span::after {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+#drawwer_input:checked~.drawer_open span {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
 
 /* トップ画像 */
 .top_section {
@@ -69,7 +155,7 @@ body {
 .top_text_box {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 40%;
     transform: translate(-50%, -50%);
 }
 
@@ -77,12 +163,14 @@ body {
     color: white;
     font-size: 6vw;
     font-weight: bold;
-    opacity: 0;
-    transition: opacity 2s ease;
+    transform: translateY(30px);
+    transition: opacity 1s,
 }
+
 
 .fadein_onload {
     opacity: 1;
+    transition: opacity 3s;
 }
 
 /* 共通セクション */
@@ -121,25 +209,46 @@ body {
     line-height: 100px;
     color: black;
     font-weight: bold;
+    transform: scale(1.1);
+    transition: ease 0.4s opacity;
 }
+
+#circle_title.active {
+    opacity: 1;
+}
+
 
 .bg_orange {
     background-color: #ff7f50;
+    opacity: 1;
+    transition: opacity 1s;
 }
+
+
 
 .bg_pink {
     background-color: #e0c0c0;
+    opacity: 1;
+    transition: opacity 1s;
 }
+
+
 
 .bg_green {
     background-color: #d5ead8;
+    opacity: 1;
+    transition: opacity 1s;
 }
+
 
 .feature_text {
     margin: 16px 0;
+    transition: eaes 0.4s opastiy;
 }
 
-
+#feature_text.active {
+    opacity: 1;
+}
 
 /* 果物紹介 */
 .fruit_gallery {
@@ -148,15 +257,15 @@ body {
     position: relative;
 }
 
-#slide1 {
+#slide1.active,
+#slide2.active,
+#slide3.active {
     display: flex;
 }
 
-#slide2.active, #slide3.active {
-    display: flex;
-}
-
-#slide2, #slide3 {
+#slide1,
+#slide2,
+#slide3 {
     display: none;
 }
 
@@ -177,31 +286,32 @@ body {
     color: white;
 }
 
-#bg_orange {
+.bg_orange {
     background-color: orange;
 }
 
-#bg_orange.active{
+#bg_orange.active {
     background-color: orange;
-    opacity: 0;
+
 }
 
-#bg_purple {
+
+.bg_purple {
     background-color: #ba55d3;
 }
 
-#bg_purple.active{
+#bg_purple.active {
     background-color: #ba55d3;
-    opacity: 0;
+
 }
 
-#bg_red {
+.bg_red {
     background-color: #dc143c;
 }
 
-#bg_red.active{
+#bg_red.active {
     background-color: #dc143c;
-    opacity: 0;
+
 }
 
 .fruit_name {
@@ -216,8 +326,8 @@ body {
 }
 
 .fruit_text {
-    font-size: 1.2vw;
-    margin: 5px 0;
+    font-size: 1.3vw;
+    margin: 10px 0;
 }
 
 /* ドット切替 */
@@ -246,7 +356,7 @@ body {
     background: orange;
 }
 
-#dot_orange.active{
+#dot_orange.active {
     background: orange;
 }
 
@@ -254,7 +364,7 @@ body {
     background: #ba55d3;
 }
 
-#dot_purple.active{
+#dot_purple.active {
     background: #ba55d3;
 }
 
@@ -262,87 +372,216 @@ body {
     background: #dc143c;
 }
 
-#dot_red.active{
+#dot_red.active {
     background: #dc143c;
 }
 
 /* フォーム */
-#contact_form {
-    width: 90%;
+#main_form {
     margin: auto;
+    width: 90%;
+}
+
+.sub_title {
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: Serif;
+}
+
+h2 {
+    display: block;
+    font-size: 1.5em;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
 }
 
 .form_row {
     display: flex;
-    border: 1px solid silver;
-    border-bottom: none;
+    height: 80px;
 }
 
-.form_label {
+.form_item {
+    padding: 10px;
     width: 30%;
-    padding: 10px;
-    background: #d5ead8;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
 }
 
-.form_field {
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+
+.form_item_text {
+    font-family: Serif;
+}
+
+.form_content {
+    padding: 10px;
     width: 70%;
-    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
 }
 
-.form_input,
+.form_input {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.form_select {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+
+.form_text {
+    font-size: 8px;
+}
+
 .form_textarea {
     width: 100%;
-    border: 1px solid silver;
-}
-
-.form_textarea {
-    height: 100px;
+    height: 100%;
     resize: none;
+    border: solid 1px silver;
 }
 
-.form_submit {
+.form_button {
+    margin: auto;
+}
+
+.confirm_text {
+    margin-top: 50px;
     text-align: center;
-    margin: 20px;
+    font-family: Serif;
 }
 
-.form_submit button {
-    padding: 10px 20px;
-    border: 1px solid silver;
-    background: white;
-    cursor: pointer;
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button {
+    border: solid 1px silver;
+}
+
+footer {
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+.footer_text {
+    font-family: Serif;
+    text-align: center;
+    line-height: 25px;
 }
 
 /* フッター */
 footer {
     border-top: 1px solid silver;
-    padding: 10px;
+    padding: 30px auto;
     text-align: center;
 }
 
 /* レスポンシブ */
-@media screen and (max-width: 400px) {
-
-    .feature_cards{
-        display: block;
-        width: 100%;
+@media screen and (max-width: 1024px) {
+    .top_section {
+        background-size: 100%;
     }
 
-    .feature_card{
-        width:80%;
+    #life_section {
+        display: block;
+    }
+
+    .feature_cards {
+        width: 100%;
+        margin: 50px auto;
+        display: block;
+        justify-content: space-between;
+    }
+
+    .feature_card {
+        width: 80%;
         margin: auto;
         margin-bottom: 40px;
     }
 
-    .fruit_slide {
-        flex-direction: column;
+}
+
+
+@media screen and (max-width: 400px) {
+
+    #nav-close {
+        z-index: 10002;
     }
 
-    .fruit_photo {
+    .top_title {
+        font-size: 5.5vw;
+    }
+
+    #site_header {
         display: none;
     }
 
-    .fruit_detail {
+    .nav_content {
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0%;
+        right: 100%;
+        z-index: 99;
+        background: rgb(110, 110, 110);
+        transition: .5s;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    #drawer_input:checked~.nav_content {
+        right: 0%;
+    }
+
+    .fruit_detail .bg_orange,
+    .fruit_detail .bg_purple,
+    .fruit_detail .bg_red {
         width: 100%;
         background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    #slide1 {
+        background-image: url(../Javascript/img/banana.jpg);
+    }
+
+    #slide2 {
+        background-image: url(../Javascript/img/grape.jpg);
+    }
+
+    #slide3 {
+        background-image: url(../Javascript/img/apple.jpg);
+    }
+
+    .fruit_name {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .fruit_sub {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .fruit_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
     }
 }

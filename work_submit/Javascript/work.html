@@ -1,23 +1,39 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>株式会社LMF</title>
   <link rel="stylesheet" href="../Javascript/work.css">
 </head>
-<body>
 
+<body>
   <!-- ヘッダー -->
-  <header class="site_header">
-    <nav class="nav_bar">
-      <ul class="nav_links">
-        <li><a href="#life_section">果物のある生活</a></li>
-        <li><a href="#fruit_section">果物紹介</a></li>
-        <li><a href="#contact_section">お問い合わせ</a></li>
-      </ul>
-    </nav>
-  </header>
+
+  <nav id="nav_close">
+    <div class="nav">
+
+      <!-- ハンバーガーメニューの表示・非表示を切り替えるチェックボックス -->
+      <input id="drawer_input" class="drawer_hidden" type="checkbox">
+
+      <!-- ハンバーガーアイコン -->
+      <label for="drawer_input" class="drawer_open"><span></span></label>
+      <header id="site_header">
+        <div class="logo_box">
+          <p class="company_logo">株式会社LMF</p>
+        </div>
+        <div class="nav_content">
+
+          <ul class="nav_links">
+            <li><a href="#life_section">果物のある生活</a></li>
+            <li><a href="#fruit_section">果物紹介</a></li>
+            <li><a href="#inquiry_link">お問い合わせ</a></li>
+          </ul>
+
+        </div>
+      </header>
+  </nav>
 
   <!-- トップ画像＋タイトル -->
   <section class="top_section">
@@ -34,19 +50,20 @@
         <div class="circle_title bg_orange">健康</div>
         <h3 class="feature_subtitle">健康的な生活の助けに</h3>
         <p class="feature_text">いつの時代も、健康の悩みは尽きないものです。
-          <p class="feature_text">食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
-          <p class="feature_text">そんなあなたにおススメしたいのが、食事に果物を一品足す習慣です。</p>
-          <p class="feature_text">認知機能を向上させる<strong>プラム</strong>、がんを抑える<strong>柑橘類</strong>、胃腸の不快感を和らげる<strong>キウイ</strong>など挙げればきりがないほどです。</p>
+        <p class="feature_text">食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
+        <p class="feature_text">そんなあなたにおススメしたいのが、食事に果物を一品足す習慣です。</p>
+        <p class="feature_text">
+          認知機能を向上させる<strong>プラム</strong>、がんを抑える<strong>柑橘類</strong>、胃腸の不快感を和らげる<strong>キウイ</strong>など挙げればきりがないほどです。</p>
         </p>
       </div>
       <div class="feature_card">
         <div class="circle_title bg_pink">美容</div>
         <h3 class="feature_subtitle">内側からキレイに</h3>
         <p class="feature_text">果物には美容効果もあります。
-          <p class="feature_text">酸化はシミ・シワ・たるみの原因になりますが、<strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。</p>
-          <p class="feature_text">ビタミンCたっぷりの<strong>柿</strong>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
-          <p class="feature_text">知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。</p>
-          <p class="feature_text">色々な果物を調べてみるのも楽しめるかもしれません。</p>
+        <p class="feature_text">酸化はシミ・シワ・たるみの原因になりますが、<strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。</p>
+        <p class="feature_text">ビタミンCたっぷりの<strong>柿</strong>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
+        <p class="feature_text">知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。</p>
+        <p class="feature_text">色々な果物を調べてみるのも楽しめるかもしれません。</p>
         </p>
       </div>
       <div class="feature_card">
@@ -68,7 +85,7 @@
 
       <!-- オレンジ -->
       <div class="fruit_box">
-        <div  id="slide1">
+        <div id="slide1">
           <div class="fruit_photo"><img src="../Javascript/img/orange.jpg" alt="オレンジ"></div>
           <div class="fruit_detail bg_orange">
             <h3 class="fruit_name">オレンジ</h3>
@@ -79,7 +96,9 @@
               <p class="fruit_text">抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</p>
             </ul>
             <h4 class="fruit_sub">良いオレンジの選び方</h4>
-            <p class="fruit_text">皮の色が鮮やかでツヤのあるものを選びましょう。</p>
+            <p class="fruit_text">濃いオレンジ色でツヤがある</p>
+            <p class="fruit_text">持つと重量感がある</p>
+            <p class="fruit_text">皮が薄めでなめらか</p>
           </div>
         </div>
 
@@ -90,11 +109,15 @@
             <h3 class="fruit_name">グレープ</h3>
             <h4 class="fruit_sub">効能</h4>
             <ul>
-              <p class="fruit_text">ポリフェノールで抗酸化作用</p>
-              <p class="fruit_text">疲れを和らげる効果</p>
+              <p class="fruit_text">眼精疲労に効果があるアントシアンを多く含む</p>
+              <p class="fruit_text">赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
+              <p class="fruit_text">果実に多く含まれるブドウ糖には眼精疲労回復効果がある</p>
             </ul>
             <h4 class="fruit_sub">良い果物の選び方</h4>
-            <p class="fruit_text">粒が大きく皮にハリがあるものが新鮮です。</p>
+            <p class="fruit_text">軸がきれいな緑色を
+              している</p>
+            <p class="fruit_text">皮にブルーム（白い粉）がついている</p>
+            <p class="fruit_text">ハリがある</p>
           </div>
         </div>
 
@@ -105,54 +128,104 @@
             <h3 class="fruit_name">イチゴ</h3>
             <h4 class="fruit_sub">効能</h4>
             <ul>
-              <p class="fruit_text">美肌効果が高いビタミンCが豊富</p>
-              <p class="fruit_text">疲労回復に役立つ</p>
+              <p class="fruit_text">豊富なビタミンCには美容効果がある</p>
+              <p class="fruit_text">貧血予防になる葉酸を含む</p>
+              <p class="fruit_text">血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</p>
             </ul>
             <h4 class="fruit_sub">良い果物の選び方</h4>
-            <p class="fruit_text">ヘタが濃い緑で実が赤く艶のあるものが良品です。</p>
+            <p class="fruit_text">ヘタがピンとしている</p>
+            <p class="fruit_text">果実の先端まで赤い</p>
+            <p class="fruit_text">甘い香りがする</p>
           </div>
         </div>
       </div>
 
-    <!-- 切り替えドット -->
-    <div class="dot_controls">
-      <button id="btn-orange" class="dot dot_orange" data-target="1"></button>
-      <button id="btn-grape" class="dot dot_purple" data-target="2"></button>
-      <button id="btn-strawberry" class="dot dot_red" data-target="3"></button>
-    </div>
+      <!-- 切り替えドット -->
+      <div class="dot_controls">
+        <button id="btn-orange" class="dot dot_orange" data-target="1"></button>
+        <button id="btn-grape" class="dot dot_purple" data-target="2"></button>
+        <button id="btn-strawberry" class="dot dot_red" data-target="3"></button>
+      </div>
   </section>
 
   <!-- お問い合わせ -->
-  <section id="contact_section">
-    <h2 class="section_title">お問い合わせ</h2>
-    <form id="contact_form">
-      <div class="form_row">
-        <div class="form_label">お名前</div>
-        <div class="form_field"><input type="text" class="form_input"></div>
-      </div>
-      <div class="form_row">
-        <div class="form_label">ご年齢</div>
-        <div class="form_field"><input type="number" class="form_input"></div>
-      </div>
-      <div class="form_row">
-        <div class="form_label">性別</div>
-        <div class="form_field">
-          <label><input type="radio" name="gender" value="male"> 男性</label>
-          <label><input type="radio" name="gender" value="female"> 女性</label>
+  <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
+
+  <div class="inquiry">
+    <form id="main_form">
+      <div class="form_contents">
+
+        <!-- 名前 -->
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">お名前</strong>
+          </div>
+          <div class="form_content">
+            <input class="form_input" type="text" name="name">
+            <p class="form_text">例)山田 太郎</p>
+          </div>
+        </div>
+
+        <!-- 年齢 -->
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">ご年齢</strong>
+          </div>
+          <div class="form_content">
+            <select class="form_select" type="select" name="age">
+              <option value=1>20歳未満</option>
+              <option value=2>20~29歳</option>
+              <option value=3>30~39歳</option>
+              <option value=4>40~49歳</option>
+              <option value=5>50~59歳</option>
+              <option value=6>60~69歳</option>
+              <option value=7>70歳以上</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 性別 -->
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">性別</strong>
+          </div>
+          <div class="form_content">
+            <div>
+              <input class="form_radio" id="radio1" type="radio" name="gender" value="1"><label for="radio1">男性</label>
+              </radio>
+            </div>
+            <div>
+              <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label for="radio2">女性</label>
+              </radio>
+            </div>
+          </div>
+        </div>
+
+        <!-- 問い合わせ -->
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">お問い合わせ内容</strong>
+          </div>
+          <div class="form_content">
+            <textarea class="form_textarea" name="content"></textarea>
+          </div>
         </div>
       </div>
-      <div class="form_row">
-        <div class="form_label">お問い合わせ内容</div>
-        <div class="form_field"><textarea class="form_textarea"></textarea></div>
-      </div>
-      <div class="form_submit"><button type="submit">送信</button></div>
-    </form>
-  </section>
 
+      <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+
+      <div class="button_div">
+        <input class="form_button" type="button" value="送信">
+      </div>
+    </form>
+  </div>
+
+  <!-- フッター -->
   <footer>
     <p class="footer_text">2022 ©Carecon</p>
   </footer>
 
   <script src="../Javascript/work.js"></script>
 </body>
+
 </html>
