@@ -20,5 +20,5 @@ function sumFibonacci($n) {
 
 $n = 100;
 $total = sumFibonacci($n);
-echo "フィボナッチ数列の最初の" . $n . "項の合計は: " . $total . " です。\n"; // 出力例: 88
+echo $total;
 ?>
