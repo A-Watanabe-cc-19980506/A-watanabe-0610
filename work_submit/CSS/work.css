@@ -1,0 +1,130 @@
+.background{
+    background-color: rgb(205, 202, 202);
+}
+
+table,th,td {
+    border-collapse:collapse;
+    border:1px  solid;
+}
+
+td {
+    text-align: center;
+}
+
+.center{
+    text-align: center;
+}
+
+.red{
+    color:red;
+}
+
+.img{
+    border-radius: 10%;
+}
+
+.ul{
+    list-style: none;
+    padding: 0;
+}
+
+.li:hover{
+    color:red;
+}
+
+.maindiv{
+    width: 600px;
+    height: 300px;
+    background-color:grey;
+    margin: auto;
+    position: relative;
+}
+
+.text-place {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.p{
+    color: white;
+    text-shadow: 1px 1px black;
+}
+
+.左上円{
+     position: absolute;
+     border-radius: 50%;
+     background-color:lightgray;
+     width: 60px;
+     height: 60px;
+
+}
+
+.左下円{
+     position: absolute;
+     border-radius: 50%;
+     background-color: lightgray;
+     width: 60px;
+     height: 60px;
+     bottom: 0px;
+}
+
+.右上円{
+     position: absolute;
+     border-radius: 50%;
+     background-color: lightgray;
+     width: 60px;
+     height: 60px;
+     right: 0px;
+}
+
+.右下円{
+     position: absolute;
+     border-radius: 50%;
+     background-color:lightgrey;
+     width: 60px;
+     height: 60px;
+     right: 0px;
+     bottom: 0px;
+}
+
+.左上ひし形{
+     position: absolute;
+     transform: rotate(45deg);
+     background-color:lightgrey;
+     width: 42px;
+     height: 42px;
+     left: 69.5px;
+     top: 9.8px;
+}
+
+.左下ひし形{
+     position: absolute;
+     transform: rotate(45deg);
+     background-color:lightgrey;
+     width: 42px;
+     height: 42px;
+     left: 69.5px;
+     bottom: 9.8px;
+}
+
+.右下ひし形{
+     position: absolute;
+     transform: rotate(45deg);
+     background-color:lightgrey;
+     width: 42px;
+     height: 42px;
+     right: 69.5px;
+     bottom: 9.8px;
+}
+
+.右上ひし形{
+     position: absolute;
+     transform: rotate(45deg);
+     background-color:lightgrey;
+     width: 42px;
+     height: 42px;
+     right: 69.5px;
+     top: 9.8px;
+}
