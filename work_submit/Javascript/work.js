@@ -17,9 +17,9 @@ window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
 
 //画像きりかえ
-const btn = document.getElementsByClassName(".select_button");
+const btn = document.getElementsByClassName("select_button");
 
-const slider = document.getElementsByClassName(".slider_div");
+const slider = document.getElementsByClassName("slider_div");
 
 btn.addEventListener('click',() =>{
   if(slider.classList.contains(".slider_div_hide")){
@@ -33,14 +33,13 @@ btn.addEventListener('click',() =>{
 
 window.onload = function()
 {
-  const nav = document.getElementById('nav-wrapper');
-  const hamburger = document.getElementById('js-hamburger');
-  const blackBg = document.getElementById('js-black-bg');
+  const nav = document.getElementById('nav-open');
+  const hamburger = document.getElementById('nav-content');
 
   hamburger.addEventListener('click',function(){
-    nav.classList.toggle('open');
+    nav.classList.add('nav-input');
   });
-  blackBg.addEventListener('click',function(){
-    nav.classList.remove('open');
+  hamburger.addEventListener('click',function(){
+    nav.classList.remove('nav-close');
   });
 };
