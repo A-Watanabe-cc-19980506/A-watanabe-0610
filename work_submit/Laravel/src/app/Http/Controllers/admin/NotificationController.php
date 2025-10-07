@@ -16,11 +16,9 @@ class NotificationController extends Controller
     // 一覧表示
     public function index()
     {
-    $notifications = Notification::orderBy('start_date', 'desc')->get();
-    return view('admin.notifications.index', compact('notifications'));
+        $notifications = Notification::orderBy('start_date', 'desc')->get();
+        return view('admin.notifications.index', compact('notifications'));
     }
-
-
 
     /**
      * Show the form for creating a new resource.
