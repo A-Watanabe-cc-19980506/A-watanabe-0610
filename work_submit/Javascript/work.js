@@ -34,3 +34,10 @@ btn3.addEventListener('click', function () {
     img[2].classList.remove('slider_div_hide'); 
     setActiveButton(btn3);
 });
+
+function setActiveButton(activeButton) {
+    for (var i = 0; i < allButtons.length; i++) {
+        allButtons[i].classList.remove('show');
+    }
+    activeButton.classList.add('show');
+}
