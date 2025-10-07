@@ -1,0 +1,176 @@
+.table_border{
+  border-collapse: collapse;
+}
+.table_text{
+  border: 1px double black;
+  text-align: center;
+}
+.section{
+  background-color: lightgray;
+}
+/*余白*/
+.blank{
+  margin-top: 40px;
+}
+/*img装飾*/
+.img_text{
+  color: red;
+  font-weight: bold;
+}
+.img_center{
+  text-align: center;
+}
+.img{
+  border-radius: 10%;
+}
+/*ul装飾*/
+.red:hover{
+  color: red;
+}
+#style{
+  padding-bottom: 40px;
+  list-style: none;
+  padding-left: 0%  ;
+}
+/*要素配置*/
+.shapes{
+  width: 800px;
+  height: 500px;
+  background-color: gray;
+  margin: auto;
+  position: relative;
+}
+.circle_left_top{
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+.diamond_left_top{
+  position: absolute;
+  top: 12px;
+  left: 90px;
+  width: 56px;
+  height: 56px;
+  transform: rotate(45deg);
+  background-color: lightgrey;
+}
+.circle_right_top{
+  position: absolute;
+  top: 0%;
+  right: 0px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+.diamond_right_top{
+  position: absolute;
+  top: 90px;
+  right: 13px;
+  width: 56px;
+  height: 56px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+}
+.diamond_left_bottom{
+  position: absolute;
+  bottom: 90px;
+  left: 15px;
+  width: 56px;
+  height: 56px;
+  transform: rotate(45deg);
+  background-color: lightgray;
+}
+.circle_left_bottom{
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+.circle_right_bottom{
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: lightgray;
+}
+.diamond_right_bottom{
+  position: absolute;
+  bottom: 12px;
+  right: 90px;
+  width: 56px;
+  height: 56px;
+  transform: rotate(45deg);
+  background-color: lightgrey;
+}
+.text{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+.text_content{
+  color: white;
+  text-shadow: 2px 2px black;
+}
+/*自由欄　優先順位*/
+.order{
+  position: relative;
+  width: 500px;
+  height: 300px;
+  background-color: whitesmoke;
+}
+.one{
+  display: inline-block;
+  background-color: aqua;
+  font-size: 80px;
+  position: absolute;
+  top: 15px;
+  left: 0px;
+  z-index: 2;
+}
+.two{
+  display: inline-block;
+  background-color: lightcoral;
+  font-size: 100px;
+  position: absolute;
+  top: 0px;
+  left: 100px;
+  z-index: 3;
+}
+.three{
+  display: inline-block;
+  background-color: lightgreen;
+  font-size: 80px;
+  position: absolute;
+  top: 100px;
+  left: 250px;
+  z-index: 1;
+}
+/*アニメーション*/
+.animation{
+  animation: change 10s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+@keyframes change{
+  0%{
+    color: blueviolet;
+    font-size: 50px;
+  }
+  30%{
+    color: blue;
+  }
+  100%{
+    color: green;
+    font-size: 100px;
+  }
+}
