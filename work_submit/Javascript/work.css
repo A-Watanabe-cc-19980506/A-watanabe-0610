@@ -8,12 +8,12 @@ body {
 #global_nav{
   position: fixed;
   width: 100%;
-  height: 10%;
+  height: 72px;
   top: 0;
-  z-index: 10000;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
-  background-color: aliceblue;
+  background-color: #D5EAD8;
 }
 .logo_div{
   height: 100%;
@@ -48,7 +48,7 @@ body {
   filter: opacity(80%);
   width:100%;
   height:38vw;
-  background-image: url('main.jpg');
+  background-image: url('img/main.jpg');
   background-position: center;
   background-repeat : no-repeat;
   background-size: cover;
@@ -113,7 +113,7 @@ body {
 .circle_title_after2{ opacity: 1; transition: opacity 3s; }
 .circle_title_after3{ opacity: 1; transition: opacity 5s; }
 
-.explain_area{ width: 100%; }
+.explain_area{ width: 85%; }
 .content_h3{ text-align:center; font-family: Serif; }
 .content_text{
   opacity: 0;
