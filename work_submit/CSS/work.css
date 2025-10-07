@@ -8,6 +8,10 @@
 .section{
   background-color: lightgray;
 }
+/*余白*/
+.blank{
+  margin-top: 40px;
+}
 /*img装飾*/
 .img_text{
   color: red;
@@ -24,6 +28,7 @@
   color: red;
 }
 #style{
+  padding-bottom: 40px;
   list-style: none;
   padding-left: 0%  ;
 }
