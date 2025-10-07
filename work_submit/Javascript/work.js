@@ -1,5 +1,4 @@
 const fadeInElements = document.querySelectorAll(".content_text_after");
-console.log(fadeInElements);
 
 window.addEventListener("scroll", () => {
   fadeInElements.forEach(el => {
@@ -15,13 +14,10 @@ window.addEventListener("scroll", () => {
 
 
 const btn_1 = document.querySelector(".select_button.select_1");
-console.log(btn_1)
 
 const btn_2 = document.querySelector(".select_button.select_2");
-console.log(btn_2)
 
 const btn_3 = document.querySelector(".select_button.select_3");
-console.log(btn_3)
 
 const buttons = [btn_1, btn_2, btn_3];
 const sliders = document.querySelectorAll(".slider_div");
