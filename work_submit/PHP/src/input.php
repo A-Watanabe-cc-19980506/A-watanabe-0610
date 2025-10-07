@@ -131,6 +131,9 @@ unset($_SESSION['errors'], $_SESSION['old']);
               <li class="slider_text">濃いオレンジ色でツヤがある</li>
               <li class="slider_text">持つと重量感がある</li>
               <li class="slider_text">皮が薄めでなめらか</li>
+
+
+              
             </ul>
           </div>
         </div>

@@ -5,7 +5,6 @@ session_start();
     header('Location: input.php');
     exit;
 }
-
     if (!isset($_POST['_token'], $_SESSION['_token']) || $_POST['_token'] !== $_SESSION['_token']) {
         die('不正なアクセスです。');
     }

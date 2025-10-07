@@ -41,4 +41,10 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+public function isAdmin()
+{
+    return $this->role === 1; // または is_admin カラムを使う場合: return $this->is_admin;
+}
+
 }
