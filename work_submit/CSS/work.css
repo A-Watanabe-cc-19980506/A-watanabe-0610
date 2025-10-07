@@ -1,14 +1,15 @@
-table{
+.table_border{
   border-collapse: collapse;
 }
-th,td{
+.table_text{
   border: 1px double black;
+  text-align: center;
 }
 .section{
   background-color: lightgray;
 }
 /*img装飾*/
-span{
+.img_text{
   color: red;
   font-weight: bold;
 }
@@ -31,6 +32,7 @@ span{
   width: 800px;
   height: 500px;
   background-color: gray;
+  margin: auto;
   position: relative;
 }
 .circle_left_top{
@@ -44,8 +46,8 @@ span{
   position: absolute;
   top: 12px;
   left: 90px;
-  width: 45px;
-  height: 45px;
+  width: 56px;
+  height: 56px;
   transform: rotate(45deg);
   background-color: lightgrey;
 }
@@ -61,9 +63,9 @@ span{
 .diamond_right_top{
   position: absolute;
   top: 90px;
-  right: 15px;
-  width: 80px;
-  height: 80px;
+  right: 13px;
+  width: 56px;
+  height: 56px;
   transform: rotate(45deg);
   background-color: lightgray;
 }
@@ -71,8 +73,8 @@ span{
   position: absolute;
   bottom: 90px;
   left: 15px;
-  width: 80;
-  height: 80px;
+  width: 56px;
+  height: 56px;
   transform: rotate(45deg);
   background-color: lightgray;
 }
@@ -96,10 +98,10 @@ span{
 }
 .diamond_right_bottom{
   position: absolute;
-  bottom: 10px;
+  bottom: 12px;
   right: 90px;
-  width: 45px;
-  height: 45px;
+  width: 56px;
+  height: 56px;
   transform: rotate(45deg);
   background-color: lightgrey;
 }

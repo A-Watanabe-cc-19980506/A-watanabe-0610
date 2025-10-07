@@ -8,22 +8,22 @@
   <body>
     <section class="section">
       <h2>tableを装飾してみよう</h2>
-      <table>
+      <table class="table_border">
         <tbody>
           <tr>
-            <th>名前</th>
-            <th>年齢</th>
-            <th>出身</th>
+            <th class="table_text">名前</th>
+            <th class="table_text">年齢</th>
+            <th class="table_text">出身</th>
           </tr>
           <tr>
-            <td>田中</td>
-            <td>20</td>
-            <td>東京</td>
+            <td class="table_text">田中</td>
+            <td class="table_text">20</td>
+            <td class="table_text">東京</td>
           </tr>
           <tr>
-            <td>山田</td>
-            <td>30</td>
-            <td>大阪</td>
+            <td class="table_text">山田</td>
+            <td class="table_text">30</td>
+            <td class="table_text">大阪</td>
           </tr>
         </tbody>
       </table>
@@ -31,17 +31,17 @@
     <br>
     <h2>imgを装飾してみよう</h2>
     <div class="img_center">
-      <p>画像が表示されない場合の<span>alt</span>も設定してください。</p>
+      <p>画像が表示されない場合の<span class="img_text">alt</span>も設定してください。</p>
       <img class="img" src="img/code.jpg" alt="code">
     </div>
     <br>
-    <h2>ulを装飾してみよう</h2>
     <section class="section">
+    <h2>ulを装飾してみよう</h2>
       <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
       <ul id="style">
-        <li class="red">HTML</li>
-        <li class="red">CSS</li>
-        <li class="red">Javascript</li>
+        <li><span class="red">HTML</span></li>
+        <li><span class="red">CSS</span></li>
+        <li><span class="red">Javascript</span></li>
       </ul>
       <br>
     </section>
@@ -65,8 +65,8 @@
     <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
     <div class="order">
       <h3>優先順位変更</h3>
-      <p class="one">１番</p>
-      <p class="two">２番</p>
+      <p class="one">２番</p>
+      <p class="two">１番</p>
       <p class="three">３番</p>
     </div>
     <div class="animation">アニメーション</div>
