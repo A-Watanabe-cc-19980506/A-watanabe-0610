@@ -22,29 +22,15 @@ btn1.addEventListener('click', function () {
 });
 
 btn2.addEventListener('click', function () {
-    img[1].classList.remove('slider_div_hide');
     img[0].classList.add('slider_div_hide');
+    img[1].classList.remove('slider_div_hide');
     img[2].classList.add('slider_div_hide');
     setActiveButton(btn2);
 });
 
 btn3.addEventListener('click', function () {
-    img[1].classList.add('slider_div_hide');
     img[0].classList.add('slider_div_hide');
+    img[1].classList.add('slider_div_hide');
     img[2].classList.remove('slider_div_hide'); 
     setActiveButton(btn3);
 });
-
-function changeImage(path) {
-    img.src = path;
-}
-
-function setActiveButton(activeButton) {
-
-    for (var i = 0; i < allButtons.length; i++) {
-        allButtons[i].classList.remove('show');
-    }
-
-
-    activeButton.classList.add('show');
-}
