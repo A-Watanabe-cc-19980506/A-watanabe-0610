@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminLoginController extends Controller
 {
-  
     public function showLoginForm()
     {
         return view('admin.login'); 
@@ -23,13 +22,16 @@ class AdminLoginController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'ログイン情報が正しくありません。',
+            'email' => '入力された情報に誤りがあります。',
         ])->withInput($request->only('email'));
+
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->invalidate(); 
+        $request->session()->regenerateToken(); 
         return redirect()->route('admin.login');
     }
 }

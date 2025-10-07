@@ -8,7 +8,7 @@
     <header class="top_area">
       <div class="header_list">
         <div class="start-section">
-          <a href="http://localhost:8081/No_Name"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
+          <a href="http://localhost:8081"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
         </div>
         <div class="center-section">
         </div>
@@ -23,8 +23,8 @@
             </form>
             </li>
              @else
-            <li class="header_li"><a class="li_a" href="http://localhost:8081/No_Name/login">ログイン</a></li>
-            <li class="header_li"><a class="li_a" href="http://localhost:8081/No_Name/register/new">会員登録</a></li>
+            <li class="header_li"><a class="li_a" href="http://localhost:8081/login">ログイン</a></li>
+            <li class="header_li"><a class="li_a" href="http://localhost:8081/register/new">会員登録</a></li>
              @endif
           </ul>  
         </div>

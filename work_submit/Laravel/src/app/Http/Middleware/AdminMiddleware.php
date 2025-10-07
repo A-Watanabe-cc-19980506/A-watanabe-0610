@@ -16,7 +16,7 @@ class AdminMiddleware
     $user = Auth::user();
 
     if (!$user || $user->role != 1) {
-        return redirect('/No_Name'); 
+        return redirect('/'); 
     }
 
     return $next($request);
