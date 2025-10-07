@@ -1,3 +1,5 @@
+@charset "utf-8";
+
 #container{
     padding-top: 50px;
     width: 50%;
@@ -62,4 +64,8 @@ p{
 .product_table th{
     text-align: left;
     padding-right: 40px;
+}
+
+.error_msg {
+    color: red;
 }
