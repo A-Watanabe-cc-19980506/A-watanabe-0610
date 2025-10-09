@@ -16,7 +16,7 @@ class CategorySeeder extends Seeder
     {
         Category::updateOrCreate(
             ['category' => 'ファッション'],
-            ['category_img_path' => 'img/category/fashion.jpg']
+            ['category_img_path' => 'img/category/fashion.jpg']    
         );
 
         Category::updateOrCreate(
