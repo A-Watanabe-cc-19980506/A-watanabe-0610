@@ -76,10 +76,8 @@ html {
 #nav-open span:after {
   position: absolute;
   height: 3px;
-  width: 25px;
-  /*線の太さ*/
-  border-radius: 3px;
-  /*長さ*/
+  width: 25px;/*線の太さ*/
+  border-radius: 3px;/*長さ*/
   background: #555;
   display: block;
   content: '';
@@ -570,8 +568,6 @@ footer {
   text-align: center;
   line-height: 25px;
 }
-
-
 
 @media screen and (max-width: 1024px) {
 

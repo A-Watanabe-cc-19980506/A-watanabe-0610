@@ -7,11 +7,19 @@ $students = [
 ];
 
 // 評価基準
-function getGrade($score) {
-    if ($score >= 80) return "優";
-    if ($score >= 60) return "良";
-    if ($score >= 30) return "可";
-    return "不可";
+function getGrade($score)
+{
+    $eva = '';
+    if ($score >= 80) {
+        $eva = '優';
+    } else if ($score >= 60) {
+        $eva = '良';
+    } elseif ($score >= 30) {
+        return '可';
+    } else {
+        $eva = '不可';
+    }
+    return $eva;
 }
 
 // 生徒ごとに処理
@@ -25,7 +33,8 @@ foreach ($students as $name => $scores) {
         $grade = getGrade($score);
         echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
         $total += $score;
-        if ($grade === "不可") $failCount++;
+        if ($grade === "不可")
+            $failCount++;
     }
 
     // 落第判定
