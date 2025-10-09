@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    <h1>
+    <h1 class="notification_title">
         {{ $notification->title }}
     </h1>
 

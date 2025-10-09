@@ -16,10 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
         fetch(`/products/${productId}/favorite`, {
             method: isFav ? 'DELETE' : 'POST',
             headers: {
-                'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': token
-            },
-            body: JSON.stringify({ product_id: productId })
+            }
         })
         .then(res => {
             if (!res.ok) throw new Error('Network error');
