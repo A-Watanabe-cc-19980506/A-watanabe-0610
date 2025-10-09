@@ -571,21 +571,14 @@ footer {
   line-height: 25px;
 }
 
-.long_text {
-  word-break: break-all;
-}
-
-.error_msg {
-  margin: 0;
-  color: red;
-}
-
 .to_complete {
   margin-top: 50px;
   text-align: center;
   font-family: Serif;
   font-size: 25px;
 }
+
+
 
 @media screen and (max-width: 1024px) {
 
