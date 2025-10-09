@@ -40,7 +40,6 @@ if (isset($_POST['back']) && $_POST['back']) {
 </head>
 
 <body>
-    <script src="work.js"></script>
     <?php if ($mode == 'input') { ?>
         <!--入力画面-->
         <!-- グローバルナビ -->
@@ -237,18 +236,87 @@ if (isset($_POST['back']) && $_POST['back']) {
             </div>
             <!--お問い合わせハリボテ-->
             <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
-            <div class="inquiry"></div>
-            <form id="main_form" action="contactform.php" method="post">
-                <div class="form_contents">
+            <div class="inquiry">
+                <form id="main_form" action="contactform.php" method="post">
+                    <div class="form_contents">
+                        <!--名前-->
+                        <div class="form_row">
+                            <div class="form_item">
+                                <strong class="form_item_text">お名前</strong>
+                            </div>
+                            <div class="form_content">
+                                <input class="form_input" type="text" name="name" value="<?php echo $_SESSION['name'] ?>"
+                                    maxlength="30" required>
+                                <p class="form_text">例)山田 太郎</p>
+                            </div>
+                        </div>
+                        <!--年齢-->
+                        <div class="form_row">
+                            <div class="form_item">
+                                <strong class="form_item_text">ご年齢</strong>
+                            </div>
+                            <div class="form_content">
+                                <select class="form_select" type="select" name="age" required>
+                                    <?php foreach ($age as $i => $v) { ?>
+                                        <?php if ($_SESSION['age'] == $i) { ?>
+                                            <option value="<?php echo $i ?>" selected><?php echo $v ?></option>
+                                        <?php } else { ?>
+                                            <option value="<?php echo $i ?>"><?php echo $v ?></option>
+                                        <?php } ?>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                        </div>
+                        <!--性別-->
+                        <div class="form_row">
+                            <div class="form_item">
+                                <strong class="form_item_text">性別</strong>
+                            </div>
+                            <div class="form_content">
+                                <?php foreach ($gender as $i => $v) { ?>
+                                    <?php if ($_SESSION['$gender'] == $i) { ?>
+                                        <label><input type="radio" name="gender" value="<?php echo $i ?>"
+                                                required><?php echo $v ?></label><br>
+                                    <?php } else { ?>
+                                        <label><input type="radio" name="gender" value="<?php echo $i ?>"
+                                                required><?php echo $v ?></label><br>
+                                    <?php } ?>
+                                <?php } ?>
+                            </div>
+                        </div>
+                        <!--問い合わせ-->
+                        <div class="form_row">
+                            <div class="form_item">
+                                <strong class="form_item_text">お問い合わせ内容</strong>
+                            </div>
+                            <div class="form_content">
+                                <textarea class="form_textarea" maxlength="1000" name="content"
+                                    required><?php echo $_SESSION['content'] ?></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                    <div class="button_div">
+                        <input class="form_button" type="submit" name="confirm" value="送信">
+                    </div>
+                </form>
+                <footer>
+                    <p class="footer_text">2022 ©Carecon</p>
+                </footer>
+            </div>
+        </div>
+    <?php } else if ($mode == 'confirm') { ?>
+            <!--確認画面-->
+            <div class="inquiry">
+                <form id="main_form" action="contactform.php" method="post">
+                    <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
                     <!--名前-->
                     <div class="form_row">
                         <div class="form_item">
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" value="<?php echo $_SESSION['name'] ?>"
-                                maxlength="30" required>
-                            <p class="form_text">例)山田 太郎</p>
+                            <label class="long_text"><?php echo $_SESSION['name'] ?></label>
                         </div>
                     </div>
                     <!--年齢-->
@@ -257,15 +325,7 @@ if (isset($_POST['back']) && $_POST['back']) {
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                            <select class="form_select" type="select" name="age" required>
-                                <?php foreach ($age as $i => $v) { ?>
-                                    <?php if ($_SESSION['age'] == $i) { ?>
-                                        <option value="<?php echo $i ?>" selected><?php echo $v ?></option>
-                                    <?php } else { ?>
-                                        <option value="<?php echo $i ?>"><?php echo $v ?></option>
-                                    <?php } ?>
-                                <?php } ?>
-                            </select>
+                        <?php echo $age[$_SESSION['age']] ?>
                         </div>
                     </div>
                     <!--性別-->
@@ -274,88 +334,31 @@ if (isset($_POST['back']) && $_POST['back']) {
                             <strong class="form_item_text">性別</strong>
                         </div>
                         <div class="form_content">
-                            <?php foreach ($gender as $i => $v) { ?>
-                                <?php if ($_SESSION['$gender'] == $i) { ?>
-                                    <label><input type="radio" name="gender" value="<?php echo $i ?>"
-                                            required><?php echo $v ?></label><br>
-                                <?php } else { ?>
-                                    <label><input type="radio" name="gender" value="<?php echo $i ?>"
-                                            required><?php echo $v ?></label><br>
-                                <?php } ?>
-                            <?php } ?>
+                        <?php echo $gender[$_SESSION['gender']] ?>
                         </div>
                     </div>
-                    <!--問い合わせ-->
+                    <!--お問い合わせ-->
                     <div class="form_row">
                         <div class="form_item">
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" maxlength="1000" name="content"
-                                required><?php echo $_SESSION['content'] ?></textarea>
+                            <label class="long_text"><?php echo nl2br($_SESSION['content']) ?></label>
                         </div>
                     </div>
-                </div>
-                <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                <div class="button_div">
-                    <input class="form_button" type="submit" name="confirm" value="送信">
-                </div>
-            </form>
-            <footer>
-                <p class="footer_text">2022 ©Carecon</p>
-            </footer>
-        </div>
-    <?php } else if ($mode == 'confirm') { ?>
-            <!--確認画面-->
-            <form id="main_form" action="contactform.php" method="post">
-                <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
-                <!--名前-->
-                <div class="form_row">
-                    <div class="form_item">
-                        <strong class="form_item_text">お名前</strong>
+                    <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                    <div class="button_div">
+                        <input class="form_button" type="submit" name="send" value="送信">
+                        <input class="form_button" type="button" onclick="history.back()" value="戻る">
                     </div>
-                    <div class="form_content">
-                    <?php echo $_SESSION['name'] ?>
-                    </div>
-                </div>
-                <!--年齢-->
-                <div class="form_row">
-                    <div class="form_item">
-                        <strong class="form_item_text">ご年齢</strong>
-                    </div>
-                    <div class="form_content">
-                    <?php echo $age[$_SESSION['age']] ?>
-                    </div>
-                </div>
-                <!--性別-->
-                <div class="form_row">
-                    <div class="form_item">
-                        <strong class="form_item_text">性別</strong>
-                    </div>
-                    <div class="form_content">
-                    <?php echo $gender[$_SESSION['gender']] ?>
-                    </div>
-                </div>
-                <!--お問い合わせ-->
-                <div class="form_row">
-                    <div class="form_item">
-                        <strong class="form_item_text">お問い合わせ内容</strong>
-                    </div>
-                    <div class="form_content">
-                    <?php echo nl2br($_SESSION['content']) ?>
-                    </div>
-                </div>
-                <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                <div class="button_div">
-                    <input class="form_button" type="submit" name="send" value="送信">
-                    <input class="form_button" type="button" onclick="history.back()" value="戻る">
-                </div>
-            </form>
+                </form>
+            </div>
     <?php } else { ?>
             <!--完了画面-->
-            <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+            <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2><br>
             <a href="contactform.php">トップへ戻る</a>
     <?php } ?>
+    <script src="work.js"></script>
 </body>
 
 </html>

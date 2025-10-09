@@ -490,7 +490,8 @@ html {
 
 .form_row {
   display: flex;
-  height: 80px;
+  min-height: 80px;
+  height: auto;
 }
 
 .form_item {
@@ -509,8 +510,13 @@ html {
   font-family: Serif;
 }
 
+.long_text {
+  word-break: break-all;
+}
+
 .form_content {
   padding: 10px;
+  height: auto;
   width: 70%;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
@@ -632,15 +638,15 @@ footer {
   }
 
   .slider_content_1 {
-    background-image: url('img/orange.jpg');
+    background-image: url('../img/orange.jpg');
   }
 
   .slider_content_2 {
-    background-image: url('img/grape.jpg');
+    background-image: url('../img/grape.jpg');
   }
 
   .slider_content_3 {
-    background-image: url('img/strawberry.jpg');
+    background-image: url('../img/strawberry.jpg');
   }
 
   .content_title {
@@ -656,7 +662,6 @@ footer {
   .slider_text {
     font-size: 4vw;
     text-shadow: 1px 1px 2px black;
-    padding-bottom: 0px;
   }
 
   .content_ul {
