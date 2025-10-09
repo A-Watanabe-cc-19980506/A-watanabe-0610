@@ -167,7 +167,7 @@ a {
 }
   
   /*閉じるときのグレー*/
-  #nav-close {
+#nav-close {
     display: none;
     position: fixed;
     z-index: 99;
@@ -214,7 +214,8 @@ a {
     filter: opacity(80%);
     width: 100%;
     height: 38vw;
-    background-image: url(../Javascript/img/main.jpg);
+    background-image: url(img/main.jpg);
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
@@ -239,6 +240,11 @@ a {
     font-size: 6vw;
     font-weight: bold;
     font-family: Serif;
+}
+@media screen and (max-width: 400px) {
+    .top_text {
+        font-size: 5.5vw;
+    }
 }
 
 p {
@@ -282,6 +288,8 @@ h2 {
 
 @media screen and (max-width: 1025px) {
     .content_1 {
+        justify-content: center;
+        align-items: center;
         grid-template-columns: 1fr;
     }
 }
@@ -291,11 +299,7 @@ h2 {
     border-radius: 8%;
     padding: 20px;
 }
-@media screen and (max-width: 1025px) {
-    .content_child {
-        width: 100%;
-    }
-}
+
 
 .title_bg {
     height: 100px;
@@ -497,7 +501,7 @@ img {
 
 @media screen and (max-width: 400px) {
     .slider_content_1 {
-        background-image: url(../Javascript/img/orange.jpg);
+        background-image: url(img/orange.jpg);
     }
 }
 
@@ -506,7 +510,7 @@ img {
 }
 @media screen and (max-width: 400px) {
     .slider_content_2 {
-        background-image: url(../Javascript/img/grape.jpg);
+        background-image: url(img/grape.jpg);
     }
 }
 
@@ -516,7 +520,7 @@ img {
 
 @media screen and (max-width: 400px) {
     .slider_content_3 {
-        background-image: url(../Javascript/img/strawberry.jpg);
+        background-image: url(img/strawberry.jpg);
     }
 }
 

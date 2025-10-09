@@ -5,21 +5,14 @@ window.addEventListener("scroll", () => {
     const rect = el.getBoundingClientRect();
 
     if (rect.top < window.innerHeight & rect.bottom > 0) {
-    el.classList.add("show");
+      el.classList.add("show");
     }
   });
 });
 
 
 
-
-const btn_1 = document.querySelector(".select_button.select_1");
-
-const btn_2 = document.querySelector(".select_button.select_2");
-
-const btn_3 = document.querySelector(".select_button.select_3");
-
-const buttons = [btn_1, btn_2, btn_3];
+const buttons = document.querySelectorAll(".select_button");
 const sliders = document.querySelectorAll(".slider_div");
 
 buttons.forEach((btn, i) => {
@@ -34,4 +27,11 @@ buttons.forEach((btn, i) => {
   });
 });
 
+const navInput = document.getElementById('nav-input');
+const LinksColl = document.querySelectorAll('.link_collection a');
 
+LinksColl.forEach(link => {
+  link.addEventListener("click", () => {
+    navInput.checked = false;
+  });
+});
