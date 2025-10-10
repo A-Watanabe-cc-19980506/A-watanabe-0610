@@ -31,6 +31,6 @@ class Product extends Model
 
     public function getTaxedPriceAttribute()
     {
-        return $this->price * 1.10;
+        return floor($this->price * 1.1);
     }
 }

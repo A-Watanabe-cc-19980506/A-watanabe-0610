@@ -16,7 +16,7 @@ class NotificationController extends Controller
     // 一覧表示
     public function index()
     {
-        $notifications = Notification::all();
+        $notifications = Notification::orderBy('start_date', 'desc')->get();
         return view('admin.notifications.index', compact('notifications'));
     }
 

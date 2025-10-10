@@ -1,52 +1,76 @@
-<!DOCTYPE html>
-<html lang="ja">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>No Name</title>
-    <link rel="stylesheet" href="{{ asset('css/user.css') }}">
-</head>
+@extends('layouts.header', ['showTabs' => true])
 
-<body>
-    <header class="top_area">
-        <div class="header_list">
-            <div class="logo">
-                <a href="{{ route('user.top') }}">
-                    <img src="{{ asset('img/logo.png') }}" alt="ロゴ画像">
-                </a>
-            </div>
-            <div class="center-section"></div>
-            <div class="header_navi">
-                <ul class="header_ul">
-                    @guest
-                        <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
-                        <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
-                        <li class="header_li"><a class="li_a" href="{{ route('register.show') }}">会員登録</a></li>
-                    @else
-                        <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
-                        @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN)
-                            <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
-                        @endif
-                        <li class="header_li">
-                            <form action="{{ route('logout.exec') }}" method="POST">
-                                @csrf
-                                <button type="submit" class="li_a">ログアウト</button>
-                            </form>
-                        </li>
-                    @endguest
-                </ul>
-            </div>
+@section('title', 'NO NAME')
+
+@section('content')
+    <!-- 一覧 -->
+    <div id="list_content" class="tab_content">
+        <div class="triple_div_parent">
+            @foreach ($products as $product)
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('products.show', $product->id) }}">
+                        <div class="product_upper">
+                            <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
+                        </div>
+                        <div class="product_bottom">
+                            <span class="product_name">{{ Str::limit($product->name, 10) }}</span>&nbsp;
+                            <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
+                        </div>
+                    </a>
+                </div>
+            @endforeach
         </div>
-        <div class="tab_list">
-            <input type="radio" name="tab_item" id="list" checked>
-            <label for="list" class="tab_label">一覧</label>
-            <input type="radio" name="tab_item" id="favorite">
-            <label for="favorite" class="tab_label">お気に入り</label>
-            <input type="radio" name="tab_item" id="category">
-            <label for="category" class="tab_label">カテゴリ別</label>
-        </div>
-    </header>
-</body>
+    </div>
+    <!-- お気に入り -->
+    <div id="favorite_content" class="tab_content">
+        @if (auth()->check())
+            @if (count($favorites))
+                <div class="triple_div_parent">
+                    @foreach ($favorites as $product)
+                        <div class="triple_div_child">
+                            <a class="product_link" href="{{ route('products.show', $product->id) }}">
+                                <div class="product_upper">
+                                    <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img"
+                                        alt="{{ $product->name }}">
+                                </div>
+                                <div class="product_bottom">
+                                    <span class="product_name">{{ Str::limit($product->name, 10) }}</span>&nbsp;
+                                    <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
+                                </div>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        @else
+            <p>お気に入り機能はログインするとご利用できます。</p>
+        @endif
+    </div>
 
-</html>
+    <!-- カテゴリ -->
+    <div id="category_content" class="tab_content">
+        <div class="triple_div_parent">
+            @foreach ($categories as $category)
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('categories.show', $category->id) }}">
+                        <div class="product_upper">
+                            <div class="img_space"></div>
+                            <img src="{{ asset($category->category_img_path) }}" class="product_img">
+                            <div class="img_space"></div>
+                        </div>
+                        <div class="product_bottom">
+                            <div class="img_space"></div>
+                            <span>{{ $category->category }}</span>&nbsp;&nbsp;
+                            <div class="img_space"></div>
+                        </div>
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    </div>
+@endsection
+
+@section('js')
+    <script src="{{ asset('/js/top.js') }}"></script>
+@endsection
