@@ -12,25 +12,32 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
     exit('お問い合わせの送信に失敗しました');
 }
-unset($_SESSION['csrf_token']); 
+unset($_SESSION['csrf_token']);
 
+// 入力データをセッションから取得
+$form_data = $_SESSION['original'] ?? null;
+if (!$form_data) {
+    exit('入力データが見つかりません');
+}
 try {
     $sql = "INSERT INTO contact_info 
         (name, age, gender, question, request, display_flg) 
         VALUES (:name, :age, :gender, :question, :request, :display_flg)";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->bindValue(':name', $_POST['name'], PDO::PARAM_STR);
-    $stmt->bindValue(':age', $_POST['age'], PDO::PARAM_INT);
-    $stmt->bindValue(':gender', $_POST['gender'], PDO::PARAM_INT);
-    $stmt->bindValue(':question', $_POST['question'], PDO::PARAM_STR);
-    $stmt->bindValue(':request', $_POST['request'] ?? null, PDO::PARAM_STR);
-    $stmt->bindValue(':display_flg', $_POST['display_flg'] ?? 1, PDO::PARAM_INT);
+    $stmt->bindValue(':name', $form_data['name'], PDO::PARAM_STR);
+    $stmt->bindValue(':age', (int)$form_data['age'], PDO::PARAM_INT);
+    $stmt->bindValue(':gender', (int)$form_data['gender'], PDO::PARAM_INT);
+    $stmt->bindValue(':question', $form_data['question'], PDO::PARAM_STR);
+    $stmt->bindValue(':request', $form_data['request'] ?? null, PDO::PARAM_STR);
+    $stmt->bindValue(':display_flg', (int)($form_data['display_flg'] ?? 1), PDO::PARAM_INT);
 
     $stmt->execute();
 
     $pdo = null;
 
+// 登録後のデータを破棄
+unset($_SESSION['original']);
 } catch (PDOException $e) {
     exit('データベースエラー: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES));
 }

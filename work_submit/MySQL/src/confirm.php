@@ -35,19 +35,12 @@ if ($gender === '') {
   $_SESSION['flash']['gender'] = '値が不正です。';
 }
 
-//お問い合わのバリデーション
 // お問い合わせ内容のバリデーション
 $question = trim($_POST['question'] ?? '');
 if ($question === '') {
   $_SESSION['flash']['question'] = 'この項目は必須です。';
 } elseif (mb_strlen($question) > 1000) {
   $_SESSION['flash']['question'] = '1000文字以内で入力してください。';
-}
-
-// POST以外でのアクセスは入力画面にリダイレクト
-if ($_SERVER["REQUEST_METHOD"] != "POST") {
-  header('Location: form.php');
-  exit;
 }
 
 // CSRFトークンチェック
@@ -76,6 +69,16 @@ $csrf_token = bin2hex($toke_byte);
 
 // 完了画面のトークンをセッションに保存
 $_SESSION['csrf_token'] = $csrf_token;
+
+// フォーム入力値をセッションに保持
+$_SESSION['form_data'] = [
+  'name'        => $name,
+  'age'         => $age,
+  'gender'      => $gender,
+  'question'    => $question,
+  'request'     => $_POST['request'] ?? '',
+  'display_flg' => $_POST['display_flg'] ?? ''
+];
 ?>
 
 <!DOCTYPE html>
@@ -192,12 +195,6 @@ $_SESSION['csrf_token'] = $csrf_token;
 <div class="send_button_div">
   <form action="complete.php" method="POST">
     <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
-    <input type="hidden" name="name" value="<?php echo htmlspecialchars($_POST['name'], ENT_QUOTES); ?>">
-    <input type="hidden" name="age" value="<?php echo htmlspecialchars($_POST['age'], ENT_QUOTES); ?>">
-    <input type="hidden" name="gender" value="<?php echo htmlspecialchars($_POST['gender'], ENT_QUOTES); ?>">
-    <input type="hidden" name="question" value="<?php echo htmlspecialchars($_POST['question'], ENT_QUOTES); ?>">
-    <input type="hidden" name="request" value="<?php echo htmlspecialchars($_POST['request'], ENT_QUOTES); ?>">
-    <input type="hidden" name="display_flg" value="<?php echo htmlspecialchars($_POST['display_flg'], ENT_QUOTES); ?>">
     <input id="send_button" type="submit" value="送信">
   </form>
   <a href="form.php#inquiry_link">
