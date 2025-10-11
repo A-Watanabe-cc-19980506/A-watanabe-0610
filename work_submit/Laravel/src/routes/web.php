@@ -22,4 +22,11 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::prefix('/admin')->middleware(['admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.top');
+
+    Route::get('/product/add', [AdminController::class, 'addProduct'])->name('admin.product.add');
+    Route::get('/product/index', [AdminController::class, 'productIndex'])->name('admin.product.index');
+
+    Route::get('/notification/add', [AdminController::class, 'addNotification'])->name('admin.notification.add');
+    Route::get('/notification/index', [AdminController::class, 'notificationIndex'])->name('admin.notification.index');
+      
 });
