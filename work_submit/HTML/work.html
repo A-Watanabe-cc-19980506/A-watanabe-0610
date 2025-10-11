@@ -6,53 +6,76 @@
 <title>HTMLを書いてみよう !</title>
 <html lang="en">
 
-<style>
- .form-buttons {
-  display: flex;
-  flex-direction: column; /* 要素を縦並びに配置 */
-  align-items: flex-start; /* 左揃え */
-  gap: 10px; /* 要素間の隙間 */
-}
+  <style>
+    :root
+    view-transit
+    .form-buttons {
+      display: flex;
+      flex-direction: column; /* 要素を縦並びに配置 */
+      align-items: flex-start; /* 左揃え */
+      gap: 0px; /* 要素間の隙間 *
+      flex-direction: column; /* 要素を縦並びに配置 */
+      align-items: flex-start; /* 左揃え */
+      gap: 10px; /* 要素間の隙間 */
+    }
+    .back-to-top {
+      color:purple;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .underline-text {
+      text-decoration: underline; /* 下線を引く */
+    }
+    /* h1～h5の行間を統一 */
 
-.back-to-top {
-  color: purple;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.underline-text {
-  text-decoration: underline; /* 下線を引く */
-}
-
-/* h1～h5の行間を統一 */
-h1 {
-  font-size: 32px; /* フォントサイズ */
-  line-height: 48px !important; /* 行間を明確に指定 */
-  margin-top: 0;
-  margin-bottom: 10px; /* 単位を追加 */
-  padding: 0;
-}
-
-h2 {
-  line-height: 36px !important; /* 行間を明確に指定 */
-}
-
-h3 {
-  line-height: 28px !important; /* 行間を明確に指定 */
-}
-
-h4 {
-  line-height: 24px !important; /* 行間を明確に指定 */
-}
-
-h5 {
-  line-height: 20px !important; /* 行間を明確に指定 */
-}
-
-.thin {
-  font-weight: 300; /* 細字 */
-}
-
+    h1 {
+      font-size: 32px;   /* フォントサイズ */
+      line-height: 48px !important; /* 行間を明確に指定 */
+      margin-top: 0;
+      margin-bottom: 10;
+      padding: 0;
+    }
+    h2 {
+      line-height: 36px !important; /* 行間を明確に指定 */
+    }
+    h3 {
+      line-height: 28px !important; /* 行間を明確に指定 */
+    }
+    h4 {
+      line-height: 24px !important; /* 行間を明確に指定 */
+    }
+    h5 {
+      line-height: 20px !important; /* 行間を明確に指定 */
+    }
+    .thin {
+      font-weight: 300; /* 細字 */
+    }
+    
+    .text{
+      margin: 0px;
+      margin-left: 0px;
+      margin: 0px;
+     margin-top: 0px;
+     margin-right: 0px;
+     margin-bottom: 0px;
+    }
+    
+    .label{
+      margin-left: 0px;
+      margin-right: 0px;
+      margin: 0em;
+     margin-top: 0em;
+     margin-bottom: 0em;
+    }
+    
+    
+    .select_box{
+      margin-right: 0px;
+      margin: 0em;
+     margin-top: 0em;
+     margin-right: 2em;
+     margin-bottom: 0em;
+    }
     
   </style>
 </head>
@@ -147,6 +170,3 @@ h5 {
   <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
 </form>
 </html>
-
-
-
