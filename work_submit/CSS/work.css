@@ -8,7 +8,7 @@ table,th,td {
 }
 
 td {
-    text-align: center;
+     text-align: center;
 }
 
 .div-img{
@@ -33,7 +33,7 @@ td {
 .li:hover{
     color:red;
 }
-
+  
 .maindiv{
     width: 600px;
     height: 300px;
@@ -118,4 +118,8 @@ td {
      background-color:lightgrey;
      width: 42px;
      height: 42px;
+}
+
+.padding{
+    padding-bottom: 20px;
 }
