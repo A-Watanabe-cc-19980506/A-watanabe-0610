@@ -10,35 +10,41 @@
 
 <body>
   <!-- ヘッダー -->
-
   <nav id="nav_close">
     <div class="nav">
-
-      <!-- ハンバーガーメニューの表示・非表示を切り替えるチェックボックス -->
-      <input id="drawer_input" class="drawer_hidden" type="checkbox">
-
-      <!-- ハンバーガーアイコン -->
-      <label for="drawer_input" class="drawer_open"><span></span></label>
       <header id="site_header">
         <div class="logo_box">
           <p class="company_logo">株式会社LMF</p>
         </div>
         <div class="nav_content">
-
           <ul class="nav_links">
-            <li><a href="#life_section">果物のある生活</a></li>
-            <li><a href="#fruit_section">果物紹介</a></li>
-            <li><a href="#inquiry_link">お問い合わせ</a></li>
+            <li><a href="#life_section" class="globar_anchor">果物のある生活</a></li>
+            <li><a href="#fruit_section" class="globar_anchor">果物紹介</a></li>
+            <li><a href="#inquiry_link" class="globar_anchor">お問い合わせ</a></li>
           </ul>
-
         </div>
       </header>
+    </div>
   </nav>
+  <div class="nav_drawer" id="nav_drawer">
+    <input id="drawer_input" type="checkbox" class="drawer_hidden">
+    <label for="drawer_input" id="drawer_open">
+      <span></span>
+    </label>
+    <div for="drawer_input" id="drawer_close" class="drawer_hidden"></div>
+    <div id="nav_content">
+      <ul class="nav_links">
+        <li><a href="#life_section" class="globar_anchor globar_anchor1">果物のある生活</a></li>
+        <li><a href="#fruit_section" class="globar_anchor globar_anchor2">果物紹介</a></li>
+        <li><a href="#inquiry_link" class="globar_anchor globar_anchor3">お問い合わせ</a></li>
+      </ul>
+    </div>
+  </div>
 
   <!-- トップ画像＋タイトル -->
   <section class="top_section">
     <div class="top_text_box">
-      <h1 class="top_title fadein_onload">果物のある生活を</h1>
+      <h1 class="top_title top_title_before">果物のある生活を</h1>
     </div>
   </section>
 
@@ -49,31 +55,31 @@
       <div class="feature_card">
         <div class="circle_title bg_orange">健康</div>
         <h3 class="feature_subtitle">健康的な生活の助けに</h3>
-        <p class="feature_text">いつの時代も、健康の悩みは尽きないものです。
-        <p class="feature_text">食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
-        <p class="feature_text">そんなあなたにおススメしたいのが、食事に果物を一品足す習慣です。</p>
-        <p class="feature_text">
+        <p class="feature_text feature_text_before">いつの時代も、健康の悩みは尽きないものです。
+        <p class="feature_text feature_text_before">食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
+        <p class="feature_text feature_text_before">そんなあなたにおススメしたいのが、食事に果物を一品足す習慣です。</p>
+        <p class="feature_text feature_text_before">
           認知機能を向上させる<strong>プラム</strong>、がんを抑える<strong>柑橘類</strong>、胃腸の不快感を和らげる<strong>キウイ</strong>など挙げればきりがないほどです。</p>
         </p>
       </div>
       <div class="feature_card">
         <div class="circle_title bg_pink">美容</div>
         <h3 class="feature_subtitle">内側からキレイに</h3>
-        <p class="feature_text">果物には美容効果もあります。
-        <p class="feature_text">酸化はシミ・シワ・たるみの原因になりますが、<strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。</p>
-        <p class="feature_text">ビタミンCたっぷりの<strong>柿</strong>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
-        <p class="feature_text">知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。</p>
-        <p class="feature_text">色々な果物を調べてみるのも楽しめるかもしれません。</p>
+        <p class="feature_text feature_text_before">果物には美容効果もあります。
+        <p class="feature_text feature_text_before">酸化はシミ・シワ・たるみの原因になりますが、<strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。</p>
+        <p class="feature_text feature_text_before">ビタミンCたっぷりの<strong>柿</strong>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
+        <p class="feature_text feature_text_before">知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。</p>
+        <p class="feature_text feature_text_before">色々な果物を調べてみるのも楽しめるかもしれません。</p>
         </p>
       </div>
       <div class="feature_card">
         <div class="circle_title bg_green">贈品</div>
         <h3 class="feature_subtitle">友達から大切な人まで</h3>
-        <p class="feature_text">最近果物を食べましたか？</p>
-        <p class="feature_text">お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。</p>
-        <p class="feature_text">日常的に買う人でない限り、果物には少し特別感があるでしょう。</p>
-        <p class="feature_text">そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。</p>
-        <p class="feature_text">何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。</p>
+        <p class="feature_text feature_text_before">最近果物を食べましたか？</p>
+        <p class="feature_text feature_text_before">お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。</p>
+        <p class="feature_text feature_text_before">日常的に買う人でない限り、果物には少し特別感があるでしょう。</p>
+        <p class="feature_text feature_text_before">そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。</p>
+        <p class="feature_text feature_text_before">何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。</p>
       </div>
     </div>
   </section>
@@ -87,7 +93,7 @@
       <div class="fruit_box">
         <div id="slide1">
           <div class="fruit_photo"><img src="../Javascript/img/orange.jpg" alt="オレンジ"></div>
-          <div class="fruit_detail bg_orange">
+          <div class="fruit_detail dg_orange">
             <h3 class="fruit_name">オレンジ</h3>
             <h4 class="fruit_sub">効能</h4>
             <ul>
