@@ -8,6 +8,10 @@
 </head>
 
 <body>
+    @php
+        $notificationTitleLimit = 20; // お知らせタイトルの最大表示文字数
+    @endphp
+
     <table class="notification_table">
         <thead>
             <tr>

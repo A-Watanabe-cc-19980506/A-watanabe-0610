@@ -8,6 +8,10 @@
 </head>
 
 <body>
+    @php
+        $nameLimit = 38; // 商品名の最大表示文字数
+    @endphp
+
     <table class="product_table">
         <thead>
             <tr>

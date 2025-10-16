@@ -3,23 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\RegistProductRequest;
 use App\Models\Category;
 use App\Models\Product;
-use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    // 商品名の省略文字数
-    const NAME_LIMIT = 38;
-
     // 商品一覧画面表示
     public function index()
     {
         $products = Product::with('category')->get();
-        return view('admin.product.index', [
-            'products' => $products,
-            'nameLimit' => self::NAME_LIMIT,
-        ]);
+        return view('admin.product.index',compact('products'));
     }
 
     // 商品登録画面表示
@@ -30,29 +24,12 @@ class ProductController extends Controller
     }
 
     // 登録処理
-    public function store(Request $request)
+    public function store(RegistProductRequest $request)
     {
-        // バリデーション
-        $validated = $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'name'        => 'required|string|max:255',
-            'price'       => 'required|digits_between:1,9',
-            'image_path'  => 'required|image',
-        ], [
-            'category_id.required'  => 'カテゴリIDは必ず入力してください。',
-            'category_id.exists'  => '存在しないカテゴリです。',
+        // バリデーション済みのデータを取得
+        $validated = $request->validated();
 
-            'name.required'  => '商品名は必ず入力してください。',
-            'name.max'       => '商品名は255文字以内で入力してください。',
-
-            'price.required' => '価格は必ず入力してください。',
-            'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
-
-            'image_path.required' => '商品画像は必ず入力してください。',
-            'image_path.image'    => '商品画像は画像ファイルを選択してください。',
-        ]);
-
-        // ファイル保存
+        // 画像ファイル保存
         $path = $request->file('image_path')->store('public/products');
         $validated['image_path'] = $path;
 
@@ -63,31 +40,20 @@ class ProductController extends Controller
     }
 
     // 商品詳細画面表示
-    public function show($id)
+    public function show(Product $product)
     {
-        $product = Product::findOrFail($id);
         return view('admin.product.show', compact('product'));
     }
 
     // 更新処理
-    public function update(Request $request, Product $product)
+    public function update(RegistProductRequest $request, Product $product)
     {
-        // バリデーション
-        $validated = $request->validate([
-            'name'  => 'required|string|max:255',
-            'price' => 'required|digits_between:1,9',
-        ], [
-            'name.required'  => '商品名は必ず入力してください。',
-            'name.max'       => '商品名は255文字以内で入力してください。',
-
-            'price.required' => '値段は必ず入力してください。',
-            'price.digits_between' => '値段は1桁から9桁の間で指定してください。',
-        ]);
+        // バリデーション済みのデータを取得
+        $validated = $request->validated();
 
         // 更新処理
         $product->update($validated);
 
-        // リダイレクト
         return redirect()->route('admin.products.index');
     }
 
