@@ -1,0 +1,53 @@
+#main{
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.login{
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logout{
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.labels{
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.error_massages{
+    color: red;
+    margin-top:4px;
+}
+
+.text{
+    width: 99%;
+    border: solid 1px lightgray;
+    height: 41px;
+}
+.email_text{
+    margin-bottom: 20px;
+}
+
+.submit_button{
+    margin-top:30px;
+    width: 100%;
+    color: white;
+    background-color: red;
+    border: none;
+    height: 47px;
+    font-weight: bold;
+}
+
+.register_link{
+    position: absolute;
+    bottom: -2rem;
+    right: 0px;
+}
