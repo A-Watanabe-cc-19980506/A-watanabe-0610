@@ -32,10 +32,6 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], 
   // お知らせ
   Route::resource('notifications', NotificationController::class);
 });
-<<<<<<< HEAD
-
-=======
->>>>>>> cbdd241cdd2ec6d45e6916978292d9c780da8162
 // ユーザー画面
 Route::get('/', [UserController::class, 'user'])->name('user.display');
 
