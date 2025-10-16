@@ -1,0 +1,96 @@
+/*お問い合わせフォーム*/
+.inquiry_all{
+  width: 90%;
+  margin: auto;
+}
+
+.introduce{
+  display: flex;
+}
+
+.labels_div{
+  background-color: #d4eed9;
+  padding: 10px;
+  width: 28%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+}
+
+.request_labels_div{
+  background-color: #d4eed9;  
+  padding: 10px;
+  width: 28%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-bottom: 1px solid silver;
+}
+
+.lebels{
+  font-weight: bold;
+  font-family: serif;
+  margin: 0 10px 40px 0;
+}
+
+.answers_text_div{
+  width: 72%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.request_text_div{
+  width: 72%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver; 
+  border-bottom: 1px solid silver;
+}
+
+.answers_text{
+  padding: 10px;
+  word-break: break-all;
+}
+
+
+/*チェックボックス*/
+.public{
+  margin: auto;
+  text-align: center;
+}
+
+.check_on{
+  font-family: serif;
+  color: red;
+}
+
+.check_off{
+  font-family: serif;
+  color: black;
+}
+
+/*送信前の確認*/
+.Confirmation{
+  font-family: serif;
+  text-align: center;
+  margin: 50px 20px 30px;
+  font-size: 25px;
+}
+
+
+/*送信ボタン*/
+.send_button_div{
+  height: 21.5px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 31px;
+  align-items: center;
+}
+
+#send_button{
+  margin-left: 3px;
+  border-radius: 0%;
+  border-top: solid 1px rgb(197, 183, 183);
+  border-right: solid 1px rgb(197, 183, 183);
+  border-bottom: solid 1px rgb(197, 183, 183);
+  border-left: solid 1px rgb(197, 183, 183);
+}
