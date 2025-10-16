@@ -8,7 +8,6 @@ use App\Models\Notification;
 
 class NotificationController extends Controller
 {
-        return [
     // お知らせ一覧画面表示
     public function index()
     {
