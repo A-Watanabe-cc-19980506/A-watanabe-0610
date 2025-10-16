@@ -209,12 +209,9 @@
     font-weight: bolder;
 }
 
-:root {
+.sun {
   display: flex;
   justify-content: center; 
-}
-
-.sun {
   background-color: yellow;
   border-radius: 60%; 
   height: 50vh; 
