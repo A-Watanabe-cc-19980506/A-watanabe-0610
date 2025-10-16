@@ -547,6 +547,10 @@ footer {
         font-size: 5.5vw;
     }
 
+    .section_title {
+        font-size: 1.5em;
+    }
+
     #site_header {
         display: none;
     }
@@ -579,24 +583,27 @@ footer {
         cursor: pointer;
     }
 
-    .fruit_detail .bg_orange,
-    .fruit_detail .bg_purple,
-    .fruit_detail .bg_red {
+    .fruit_detail{
         width: 100%;
         background-size: cover;
         background-repeat: no-repeat;
     }
 
-    #slide1 {
-        background-image: url(../Javascript/img/banana.jpg);
+    .fruit_photo{
+        display: none;
     }
 
-    #slide2 {
+
+    .dg_orange {
+        background-image: url(../Javascript/img/orange.jpg);
+    }
+
+    .bg_purple {
         background-image: url(../Javascript/img/grape.jpg);
     }
 
-    #slide3 {
-        background-image: url(../Javascript/img/apple.jpg);
+    .bg_red {
+        background-image: url(../Javascript/img/strawberry.jpg);
     }
 
     .fruit_name {
