@@ -29,6 +29,24 @@ html {
     font-family: Serif;
 }
 
+.p {
+    animation-name: textanime;
+    animation-duration: 2s;
+    animation-timing-function: ease;
+}
+
+@keyframes textanime {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+
 .inner_global_nav {
     margin: 10px 20px 0 0;
 }
@@ -73,51 +91,13 @@ html {
     font-size: 6vw;
     font-weight: bold;
     font-family: Serif;
+    animation-name: textanime;
+    animation-duration: 2s;
+    animation-timing-function: ease;
 }
 
 .top_text_before {
     opacity: 0;
-}
-
-.top_text_after {
-    opacity: 1;
-    transition: opacity 3s;
-}
-
-.sub_title {
-    height: 1px;
-    padding-top: 40px;
-    margin-top: -20px;
-    padding-bottom: 35px;
-    text-align: center;
-    font-family: Serif;
-}
-
-p {
-    display: block;
-    margin-block-start: 1em;
-    margin-block-end: 1em;
-    margin-inline-start: 0px;
-    margin-inline-end: 0px;
-    unicode-bidi: isolate;
-}
-
-
-p {
-    animation-name: textanime;
-    animation-duration: 2s;
-    animation-timing-function: ease;
-
-}
-
-@keyframes textanime {
-    0% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
 }
 
 @media screen and (max-width: 1024px) {
@@ -133,11 +113,6 @@ p {
     }
 }
 
-
-
-
-
-
 .circle_title_after1 {
     opacity: 1;
     transition: opacity 1s;
@@ -149,7 +124,6 @@ p {
     opacity: 1;
 }
 
-
 h2 {
     display: block;
     font-size: 1.5em;
@@ -159,6 +133,8 @@ h2 {
     margin-inline-end: 0px;
     font-weight: bold;
     unicode-bidi: isolate;
+    text-align: center;
+    font-family: Serif;
 }
 
 .content_1 {
@@ -167,11 +143,6 @@ h2 {
     display: flex;
     justify-content: space-between;
 }
-
-
-
-
-
 
 @media screen and (max-width: 600px) {
     .content_1 {
@@ -198,7 +169,6 @@ h2 {
     animation-name: textanime;
     animation-duration: 1s;
     animation-timing-function: ease;
-    animation-delay: 0s;
 }
 
 .circle_title_after1 {
@@ -206,42 +176,37 @@ h2 {
     animation-name: textanime;
     animation-duration: 1s;
     animation-timing-function: ease;
-    animation-delay: 0s;
 }
 
 
 .bg_color_2 {
     background-color: #e0c0c0;
-    transition: background-color 2s;
+    transition: background-color 1s;
     animation-name: textanime;
     animation-duration: 1s;
     animation-timing-function: ease;
-    animation-delay: 0.3s;
 }
 
 .circle_title_after2 {
-    transition: opacity 3s;
+    transition: opacity 2s;
     animation-name: textanime;
-    animation-duration: 1s;
+    animation-duration: 2s;
     animation-timing-function: ease;
-    animation-delay: 0.3;
 }
 
 .bg_color_3 {
     background-color: #D5EAD8;
     transition: background-color 3s;
     animation-name: textanime;
-    animation-duration: 1s;
+    animation-duration: 3s;
     animation-timing-function: ease;
-    animation-delay: 0.6s;
 }
 
 .circle_title_after3 {
-    transition: opacity 5s;
+    transition: opacity 3s;
     animation-name: textanime;
-    animation-duration: 1s;
+    animation-duration: 3s;
     animation-timing-function: ease;
-    animation-delay: 0.6s;
 }
 
 .title_bg {
@@ -278,7 +243,6 @@ h3 {
     opacity: 1;
     transition: opacity 3s;
 }
-
 
 .content_text {
     opacity: 1;
@@ -357,16 +321,12 @@ img {
     box-sizing: border-box;
 }
 
-
 .content_subtitle {
     color: white;
     font-family: Serif;
     font-size: 1.6vw;
     margin: 0;
 }
-
-
-
 
 h4 {
     display: block;
@@ -455,9 +415,6 @@ li {
     justify-content: center;
 }
 
-
-
-
 .select_1 {
     background-color: orange;
 }
@@ -475,11 +432,6 @@ li {
 .select_button:hover {
     transform: scale(2);
 }
-
-
-
-
-
 
 .select_2 {
     background-color: #ba55d3;
@@ -714,9 +666,6 @@ textarea {
     margin: 30px auto;
     text-align: center;
 }
-
-
-
 
 .footer_text {
     font-family: Serif;
