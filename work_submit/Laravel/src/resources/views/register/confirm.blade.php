@@ -49,10 +49,17 @@
       <input class="text_input_w100" value="{{ $data['email'] ?? '' }}" id="email" type="email" name="email" readonly="">
       <form method="post" action="{{ route('register.complete') }} ">
          @csrf
-      <input class="submit_btn" type="submit" value="登録">
+      <input type="hidden" name="email" value="{{ $data['email'] }}">
+      <input class="submit_btn a" type="submit" value="登録">
       </form>
       <div class="back_btn">
-        <a href="{{ route('register.new') }}">戻る</a>
+    <form method="post" action="{{ route('register.back') }}">
+        @csrf
+        @foreach ($data as $key => $value)
+            <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+        @endforeach
+       <button type="submit" class="back_btn">戻る</button>
+  　</form>
       </div>  
     </div> 
 </body>

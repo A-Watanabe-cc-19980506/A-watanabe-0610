@@ -8,13 +8,13 @@
         <div id="container">
       <p class="title">会員登録</p>
      <form method="post" action="{{ route('register.confirm') }}">
-         @csrf
+        @csrf
         <div class="input_row">
           <div class="input_part">
             <div class="div_w_95">           
               <label class="input_label" for="last_name_kana">セイ</label>
               <input class="text_input" type="text" value="{{ old('last_name_kana', session('form_input.last_name_kana', '')) }}" name="last_name_kana" id="last_name_kana" required maxlength="30">
-          @error('last_name_kana')
+        @error('last_name_kana')
           <span class="error_msg">{{ $message }}</span>
       　　@enderror
                 </div>

@@ -7,24 +7,28 @@
   <body>
     <div id="container">
       <p class="title">ログイン</p>
-      <form method="post" action="{{ route('admin.login.post') }}">
-        @csrf
-        @error('email')
+         @csrf
+         @error('email_false')
           <p class="error_msg">{{ $message }}</p>
-        @enderror
+         @enderror
+      <form method="post" action="{{ route('login') }}">
+        
         <label class="input_label" for="email">メールアドレス</label>
         <br>
-        <input class="text_input" id="email" type="email" name="email" value="{{ old('email') }}" required="">
-                   <br>
+        <input class="text_input" id="email" type="email" name="email" value="{{ old('email') }}" required>
+        @csrf
+         @error('email')
+          <p class="error_msg">{{ $message }}</p>
+        @enderror
         <label class="input_label" for="password">パスワード</label>
         <br>
+        <input class="text_input" id="password" type="password" name="password" required>
         @error('password')
           <p class="error_msg">{{ $message }}</p>
         @enderror
-        <input class="text_input" id="password" type="password" name="password" required="">
-                   <br>    
-        <input class="submit_btn" type="submit" value="ログイン">
+        <br>    
 
+        <input class="submit_btn" type="submit" value="ログイン">
       </form>
 
       <a class="regist_link" href="{{ route('register.new') }}">

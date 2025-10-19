@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -15,7 +16,9 @@ class UserSeeder extends Seeder
    */
   public function run()
   {
-    DB::table('users')->insert([
+    User::updateOrCreate(
+    ['email' => 'admin000@sample.com'], 
+    [
       'last_name_kana' => 'カンリシャ',
       'first_name_kana' => 'タロウ',
       'last_name_kanji' => '管理者',

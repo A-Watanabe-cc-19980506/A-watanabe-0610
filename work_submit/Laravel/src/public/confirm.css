@@ -62,9 +62,8 @@
     font-weight: bold;
 }
 
-.back_btn a {
+.back_btn {
     position: relative;
-    display: flex;
     justify-content: space-around;
     align-items: center;
     color: #FFF;
@@ -73,9 +72,10 @@
     width: 100%;
     font-weight: bold;
     font-size: 0.85rem;
+     text-decoration: underline;
 }
 
-.top_btn a {
+.submit_btn a {
     position: relative;
     display: flex;
     justify-content: space-around;

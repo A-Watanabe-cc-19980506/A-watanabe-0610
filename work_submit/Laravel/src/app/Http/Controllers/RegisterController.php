@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class RegisterController extends Controller
 {
-
     public function showRegistrationForm()
     {
         return view('register.form'); 
@@ -46,5 +45,12 @@ class RegisterController extends Controller
         $request->session()->forget('form_input');
 
         return view('register.complete');
+    }
+
+    public function back(Request $request)
+    {
+        return redirect()
+            ->route('register.new')
+            ->withInput($request->all());
     }
 }

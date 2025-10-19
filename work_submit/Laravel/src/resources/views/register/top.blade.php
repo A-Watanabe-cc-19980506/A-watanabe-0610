@@ -16,17 +16,23 @@
           <ul class="header_ul">
             <li class="header_li"><a class="li_a" href="https://work.code-strategy.app/work/laravel/notification/list">お知らせ</a></li>
              @if(Auth::check())
+        @if(Auth::user()->isAdmin())
             <li class="header_li">
+                <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+            </li>
+        @endif
+
+        <li class="header_li">
             <form method="POST" action="{{ route('logout') }}" class="logout_form">
-             @csrf
+                @csrf
                 <button type="submit" class="li_a logout_button">ログアウト</button>
             </form>
-            </li>
-             @else
-            <li class="header_li"><a class="li_a" href="http://localhost:8081/login">ログイン</a></li>
-            <li class="header_li"><a class="li_a" href="http://localhost:8081/register/new">会員登録</a></li>
-             @endif
-          </ul>  
+        </li>
+        @else
+        <li class="header_li"><a class="li_a" href="http://localhost:8081/login">ログイン</a></li>
+        <li class="header_li"><a class="li_a" href="http://localhost:8081/register/new">会員登録</a></li>
+        @endif
+         </ul>
         </div>
       </div>
       <div class="products_tub_list">

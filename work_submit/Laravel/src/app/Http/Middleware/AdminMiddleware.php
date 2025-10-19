@@ -15,10 +15,9 @@ class AdminMiddleware
 {
     $user = Auth::user();
 
-    if (!$user || $user->role != 1) {
+    if (!$user ||!$user->isAdmin()) {
         return redirect('/'); 
     }
-
     return $next($request);
 }
 }
