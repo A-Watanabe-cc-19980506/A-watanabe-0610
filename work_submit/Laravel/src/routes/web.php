@@ -27,7 +27,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'isAdmin'],
 });
 
 // ログイン処理（★修正①：ルート名を login.post → login に変更）
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 
 // ログイン画面
 Route::get('/login', [AuthController::class, 'show'])->name('login.show');

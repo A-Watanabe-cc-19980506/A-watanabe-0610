@@ -13,7 +13,7 @@
                 <p class="error">{{ $message }}</p>
             @enderror
 
-            <form method="post" action="{{ route('login.post') }}">
+            <form method="post" action="{{ route('login.show') }}">
                 @csrf
 
                 <!-- メールアドレス -->
