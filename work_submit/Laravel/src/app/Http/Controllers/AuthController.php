@@ -7,11 +7,10 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // ログイン各画面表示
-    public function showLogin() 
+    // ログイン画面表示
+    public function show()
     {
         if (Auth::check()) {
-
             // ログイン済みならログアウト画面を表示
             return view('user.logout');
 

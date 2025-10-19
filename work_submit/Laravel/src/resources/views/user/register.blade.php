@@ -107,6 +107,16 @@
                 <!-- 送信ボタン -->
                 <input class="submit_btn" type="submit" value="送信">
             </form>
+            <script>
+                // 戻ってきた時にパスワードをクリア
+                window.addEventListener('pageshow', function() {
+                    if (sessionStorage.getItem('clearPassword') === '1') {
+                        const passwordInput = document.getElementById('password');
+                        if (passwordInput) passwordInput.value = '';
+                        sessionStorage.removeItem('clearPassword');
+                    }
+                });
+            </script>
         </div>
     </body>
 </html>

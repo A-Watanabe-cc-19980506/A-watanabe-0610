@@ -9,12 +9,11 @@ use Illuminate\Support\Facades\Hash; // パスワードハッシュ用
 class RegisterController extends Controller
 {
     // 会員登録入力画面
-    public function showForm()
+    public function show()
     {
         return view('user.register'); 
     }
 
-    // 確認画面（バリデーション含む）
     public function confirm(Request $request)
     {
         $validated = $request->validate([
@@ -49,24 +48,36 @@ class RegisterController extends Controller
             'password.max'              => 'パスワードは7~50文字で入力してください。',
         ]);
 
-        // バリデーションOKなら確認画面へ
-        return view('user.confirm', [
-            'request' => (object)$validated
-        ]);
+        // バリデーションOKならセッションに保存
+        $request->session()->put('register_data', $validated);
+
+        // 確認画面へ（hiddenフォームじゃなく、画面表示だけ）
+        return view('user.confirm', ['data' => $validated]);
     }
 
     public function complete(Request $request)
     {
-        // Userテーブルに保存（roleは一般ユーザーに設定）
+        // セッションから登録データを取得
+        $data = $request->session()->get('register_data');
+
+        // データがない場合（直接アクセスされた場合）は入力画面へ戻す
+        if (!$data) {
+            return redirect()->route('register.show');
+        }
+
+        // Userテーブルに保存
         User::create([
-            'last_name_kana'   => $request->last_name_kana,
-            'first_name_kana'  => $request->first_name_kana,
-            'last_name_kanji'  => $request->last_name_kanji,
-            'first_name_kanji' => $request->first_name_kanji,
-            'email'            => $request->email,
-            'password'         => Hash::make($request->password),
-            'role'             => User::ROLE_USER, // 定数を使用
+            'last_name_kana'   => $data['last_name_kana'],
+            'first_name_kana'  => $data['first_name_kana'],
+            'last_name_kanji'  => $data['last_name_kanji'],
+            'first_name_kanji' => $data['first_name_kanji'],
+            'email'            => $data['email'],
+            'password'         => Hash::make($data['password']),
+            'role'             => User::ROLE_USER,
         ]);
+
+        // セッションのデータを削除して再送防止
+        $request->session()->forget('register_data');
 
         // 完了画面を表示
         return view('user.complete');
@@ -75,8 +86,21 @@ class RegisterController extends Controller
     // 戻るボタン押下時、入力値保持の状態で入力画面に戻る
     public function back(Request $request)
     {
-        return redirect()
-            ->route('register.show')
-            ->withInput(); // ← old() に値を渡す
+        // 確認画面でバリデーション済みの値をセッションから取得
+        $data = $request->session()->get('register_data');
+
+        // セッションにデータがある場合のみ
+        if ($data) {
+            // パスワードは残さない
+            unset($data['password']);
+
+            // old() として入力画面に値を渡す
+            return redirect()
+                ->route('register.show')
+                ->withInput($data);
+        }
+
+        // セッションが空なら単純に入力画面に戻る
+        return redirect()->route('register.show');
     }
 }
