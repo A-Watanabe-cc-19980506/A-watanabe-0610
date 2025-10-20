@@ -50,6 +50,64 @@
         </div>
     </header>
 
+    <div id="list_div_all">
+        <!-- 一覧 -->
+        <div id="contents_list">
+            <div class="contents_div_parent">
+                @foreach ([1,2,3] as $id)
+                <div class="cotents_div_child">
+                    <a class="product_link" href="{{ url('product/detail/'.$id) }}">
+                        <div class="product_div">
+                            <div class="product">
+                                <img src="https://work.code-strategy.app/img/laravel_shopping/clothing/suit.jpg" class="product_img">
+                            </div>
+                            <div class="product_bottom">
+                                <span class="product_name">商品{{ $id }}</span>
+                                <span class="product_price">¥{{ number_format(1000 * $id) }}</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- お気に入り -->
+        <div id="favorite">
+            お気に入り機能はログインするとご利用できます。
+        </div>
+
+        <!-- カテゴリ -->
+        <div id="category">
+            <div class="contents_div_parent">
+                <div class="cotents_div_child">
+                    <a class="product_link" href="{{ url('product/category/1') }}">
+                        <div class="product">
+                            <img src="https://work.code-strategy.app/img/laravel_shopping/category/fashion.jpg" class="product_img">
+                        </div>
+                        <div class="product_bottom"><span>ファッション</span></div>
+                    </a>
+                </div>
+                <div class="cotents_div_child">
+                    <a class="product_link" href="{{ url('product/category/2') }}">
+                        <div class="product-upper">
+                            <img src="https://work.code-strategy.app/img/laravel_shopping/category/toys.jpg" class="product_img">
+                        </div>
+                        <div class="product_bottom"><span>ホビー</span></div>
+                    </a>
+                </div>
+                <div class="cotents_div_child">
+                    <a class="product_link" href="{{ url('product/category/3') }}">
+                        <div class="product">
+                            <img src="https://work.code-strategy.app/img/laravel_shopping/category/books.jpg" class="product_img">
+                        </div>
+                        <div class="product_bottom"><span>書籍</span></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src=""></script>
 </body>
 
