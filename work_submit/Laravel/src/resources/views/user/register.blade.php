@@ -10,8 +10,6 @@
 
             <form method="POST" action="{{ route('register.confirm') }}">
                 @csrf
-
-                <!-- セイ・メイ -->
                 <div class="input_row">
                     <div class="input_part">
                         <div class="div_w_95">
@@ -45,7 +43,6 @@
                     </div>
                 </div>
 
-                <!-- 姓・名 -->
                 <div class="input_row">
                     <div class="input_part">
                         <div class="div_w_95">
@@ -79,7 +76,6 @@
                     </div>
                 </div>
 
-                <!-- メールアドレス -->
                 <label class="input_label" for="email">メールアドレス</label>
                 <input class="text_input_w100" 
                        id="email" 
@@ -91,7 +87,6 @@
                     <li class="error_msg">{{ $message }}</li>
                 @enderror
 
-                <!-- パスワード -->
                 <label class="input_label" for="password">パスワード</label>
                 <input class="text_input_w100" 
                        id="password" 
@@ -104,11 +99,9 @@
                     <li class="error_msg">{{ $message }}</li>
                 @enderror
                 
-                <!-- 送信ボタン -->
                 <input class="submit_btn" type="submit" value="送信">
             </form>
             <script>
-                // 戻ってきた時にパスワードをクリア
                 window.addEventListener('pageshow', function() {
                     if (sessionStorage.getItem('clearPassword') === '1') {
                         const passwordInput = document.getElementById('password');

@@ -1,4 +1,3 @@
-<!-- confirm.blade.php -->
 <html>
   <head>
     <title>登録情報確認</title>
@@ -9,7 +8,6 @@
     <div id="container">
         <p class="title">以下の内容で登録します。お間違いないですか？</p>
 
-        <!-- カナ -->
         <div class="input_row">
             <div class="input_part">
                 <div class="div_w_95">
@@ -27,7 +25,6 @@
             </div>
         </div>
 
-        <!-- 漢字 -->
         <div class="input_row">
             <div class="input_part">
                 <div class="div_w_95">
@@ -45,17 +42,12 @@
             </div>
         </div>
 
-        <!-- メールアドレス -->
         <label class="input_label">メールアドレス</label>
         <input class="text_input_w100" type="text" value="{{ $data['email'] }}" readonly>
-
-        <!-- 登録ボタン -->
         <form method="POST" action="{{ route('register.complete') }}">
             @csrf
             <input class="submit_btn" type="submit" value="登録">
         </form>
-
-        <!-- 戻るボタン -->
         <form method="POST" action="{{ route('register.back') }}" class="back_btn">
             @csrf
             <button type="submit">戻る</button>

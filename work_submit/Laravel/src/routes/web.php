@@ -26,26 +26,18 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'isAdmin'],
     Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
 });
 
-// ログイン処理（★修正①：ルート名を login.post → login に変更）
 Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 
-// ログイン画面
 Route::get('/login', [AuthController::class, 'show'])->name('login.show');
 
-// 会員登録入力画面
 Route::get('/register', [RegisterController::class, 'show'])->name('register.show');
 
-// 会員登録確認画面（POSTで受け取る）
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
 
-// 入力画面へ戻る（POST）
 Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
 
-// 会員登録完了画面（POSTで受け取る）
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
 
-// 一般ユーザーのトップ画面
 Route::get('/', [UserController::class, 'index'])->name('top');
 
-// ログアウト処理
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

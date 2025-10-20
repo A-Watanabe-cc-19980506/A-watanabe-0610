@@ -7,16 +7,12 @@
     <body>
         <div id="container">
             <p class="title">ログイン</p>
-            
-            <!-- 認証エラー -->
             @error('login')
                 <p class="error">{{ $message }}</p>
             @enderror
-
             <form method="post" action="{{ route('login.show') }}">
                 @csrf
 
-                <!-- メールアドレス -->
                 <label class="input_label" for="email">メールアドレス</label><br>
                 <input 
                     class="text_input login_mb" 
@@ -31,7 +27,6 @@
                 @enderror
                 <br>
 
-                <!-- パスワード -->
                 <label class="input_label" for="password">パスワード</label><br>
                 <input 
                     class="text_input" 
@@ -47,7 +42,6 @@
 
                 <input class="submit_btn" type="submit" value="ログイン">
             </form>
-
             <a href="{{ route('register.show') }}">会員登録がまだの方はコチラ</a>
         </div>
     </body>

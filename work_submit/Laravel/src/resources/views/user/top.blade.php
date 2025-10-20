@@ -1,4 +1,3 @@
-<!-- resources/views/user/top.blade.php -->
 <html>
     <head>
         <title>No Name</title>
@@ -21,7 +20,6 @@
                             <a class="li_a" href=" ">お知らせ</a>
                         </li>
                         @if (Auth::check())
-                            {{-- ログインしているとき --}}
                             <li class="header_li">
                                 <form method="POST" action="{{ route('logout') }}" id="logout-form">
                                     @csrf
@@ -32,14 +30,12 @@
                                 </form>
                             </li>
                         @else
-                            {{-- ログインしていないとき --}}
                             <li class="header_li"><a class="li_a" href="{{ route('login.show') }}">ログイン</a></li>
                             <li class="header_li"><a class="li_a" href="{{ route('register.show') }}">会員登録</a></li>
                         @endif
                     </ul>  
                 </div>
             </div>
-    <!-- ここから下、実装１では見本をもとにレイアウト作成 -->
 
             <div class="products_tub_list">
                 <input id="list" type="radio" name="tab_item" checked>
@@ -52,7 +48,6 @@
         </header>
 
         <div id="container">
-            <!-- 一覧 -->
             <div id="list_content">
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
@@ -71,12 +66,10 @@
                 </div>
             </div>
 
-            <!-- お気に入り -->
             <div id="favorite_content">
                 お気に入り機能はログインするとご利用できます。
             </div>
 
-            <!-- カテゴリ -->
             <div id="category_content">
                 <div class="triple_div_parent">
                     <div class="triple_div_child">
@@ -96,6 +89,5 @@
                 </div>
             </div>
         </div>
-        <script type="text/javascript" src=" "></script>
     </body>
 </html>
