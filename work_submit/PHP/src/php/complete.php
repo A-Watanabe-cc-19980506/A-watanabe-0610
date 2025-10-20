@@ -10,20 +10,23 @@ if($_SERVER["REQUEST_METHOD"] != "POST"){
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>お問い合わせ完了</title>
+    <title>お問い合わせ-完了</title>
     <style type="text/css">
         body {
             font-family: Serif;
-            font-size; 16px;
-            margin-top: 50px;
+            font-size: 16px;
+            margin-top: 100px;
         }
-        h3 {
+        h2 {
             text-align: center;
+        }
+        a {
+            font-family: "ゴシック";
         }
     </style>
 </head>
 <body>
-    <h3>お問い合わせいただき、誠にありがとうございました。</h3>
-    <a href="work.php#inquiry_link">トップへ戻る</a>
+    <h2>お問い合わせいただき、誠にありがとうございました。</h2>
+    <a href="work.php">トップへ戻る</a>
 </body>
 </html>

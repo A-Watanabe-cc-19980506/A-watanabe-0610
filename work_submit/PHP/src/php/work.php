@@ -206,7 +206,7 @@
                                 echo '<option value="20歳未満">20歳未満</option>';
                                 for ($i = 20; $i <= 60; $i += 10) {
                                     $next = $i +9;
-                                    echo "<option value='{$i}歳~{$next}歳'>{$i}歳~{$next}歳</option>";
+                                    echo "<option value='{$i}~{$next}歳'>{$i}~{$next}歳</option>";
                                 }
                                 echo '<option value="70歳以上">70歳以上</option>';
                                 ?>

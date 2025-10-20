@@ -14,15 +14,16 @@ $content = $_POST["content"];
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>お問い合わせ内容確認</title>
+    <title>お問い合わせ-確認</title>
     <style type="text/css">
         body {
-            font-family: Serif;
             font-weight: normal;
             font-size: 16px;
         }
         p {
+            font-family: Serif;
             text-align: center;
+            font-size: 25px;
             margin-top: 50px;
         }
         table {
@@ -30,25 +31,26 @@ $content = $_POST["content"];
             width: 90%; 
             margin: 0 auto;
         }
-        .th , td {
+        th , td {
             border: 1px solid silver; 
             padding: 8px 12px; 
             text-align: left; 
         }
-        .th {
+        th {
+            font-family: Serif;
             background-color: #D5EAD8;
             width: 30%;
-            height: 80px;
+            height: 65px;
             vertical-align: top;
         }
         .button_area {
             text-align: center;
-            margin-top: 30px;
+            margin-top: 35px;
         }
         .form_button {
             display: inline-block;
-            padding: 5px 20px;
-            margin: 0 5px;
+            padding: 0 5px;
+            margin: 0 1px;
             text-align: center;
             border: solid 1px silver;
         }
@@ -57,23 +59,23 @@ $content = $_POST["content"];
 <body>
     <table>
         <tr>
-            <td class="th">お名前</td>
+            <th>お名前</th>
             <td><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></td>
         </tr>
         <tr>
-            <td class="th">年齢</td>
+            <th>ご年齢</th>
             <td><?php echo $age; ?></td>
         </tr>
         <tr>
-            <td class=th>性別</td> 
+            <th>性別</th> 
             <td><?php echo $gender; ?></td>
         </tr>
         <tr>
-            <td class="th">お問い合わせ内容</td>
+            <th>お問い合わせ内容</th>
             <td><?php echo nl2br(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')); ?></td>
         </tr>
     </table>
-    <p>上記の内容でお間違いなければ、送信ボタンを押してください。</P>
+    <p>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
     <div class="input_area">
             <input type="hidden" name="name" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
             <input type="hidden" name="age" value="<?php echo htmlspecialchars($age, ENT_QUOTES, 'UTF-8'); ?>">
