@@ -212,8 +212,8 @@
                                     "60~60歳",
                                     "70歳以上"
                                 ];
-                                foreach( $ages as $age){
-                                    echo "<option value='{$age}'>{$age}</option>";
+                                foreach( $ages as $key => $age){
+                                    echo "<option>{$age}</option>";
                                 }
                                 ?>
                             </select>
