@@ -203,12 +203,18 @@
                         <div class="form_content">
                             <select class="form_select" type="select" name="age" required>
                                 <?php
-                                echo '<option value="20歳未満">20歳未満</option>';
-                                for ($i = 20; $i <= 60; $i += 10) {
-                                    $next = $i +9;
-                                    echo "<option value='{$i}~{$next}歳'>{$i}~{$next}歳</option>";
+                                $ages = [
+                                    "20歳未満",
+                                    "20~29歳",
+                                    "30~39歳",
+                                    "40~49歳",
+                                    "50~59歳",
+                                    "60~60歳",
+                                    "70歳以上"
+                                ];
+                                foreach( $ages as $age){
+                                    echo "<option value='{$age}'>{$age}</option>";
                                 }
-                                echo '<option value="70歳以上">70歳以上</option>';
                                 ?>
                             </select>
                         </div>

@@ -111,7 +111,7 @@ $info = [
 ];
 
 foreach($info as ['name' => $name, 'point' => $points]){
-  echo "{$name}産の試験結果は以下になります。";
+  echo "{$name}さんの試験結果は以下になります。";
   echo "<br>";
   $total = 0;
   $count = 0;

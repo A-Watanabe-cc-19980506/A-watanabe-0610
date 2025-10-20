@@ -15,46 +15,7 @@ $content = $_POST["content"];
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>お問い合わせ-確認</title>
-    <style type="text/css">
-        body {
-            font-weight: normal;
-            font-size: 16px;
-        }
-        p {
-            font-family: Serif;
-            text-align: center;
-            font-size: 25px;
-            margin-top: 50px;
-        }
-        table {
-            border-collapse: collapse; 
-            width: 90%; 
-            margin: 0 auto;
-        }
-        th , td {
-            border: 1px solid silver; 
-            padding: 8px 12px; 
-            text-align: left; 
-        }
-        th {
-            font-family: Serif;
-            background-color: #D5EAD8;
-            width: 30%;
-            height: 65px;
-            vertical-align: top;
-        }
-        .button_area {
-            text-align: center;
-            margin-top: 35px;
-        }
-        .form_button {
-            display: inline-block;
-            padding: 0 5px;
-            margin: 0 1px;
-            text-align: center;
-            border: solid 1px silver;
-        }
-    </style>
+    <link rel="stylesheet" href="confirm.css">
 </head>
 <body>
     <table>
