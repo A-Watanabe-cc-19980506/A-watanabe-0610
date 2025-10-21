@@ -1,3 +1,13 @@
+<?php
+session_start();
+
+if (isset($_SESSION['errors'])) {
+    foreach ($_SESSION['errors'] as $errors) {
+        echo "<p>{$errors}</p>";
+    };
+};
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -192,7 +202,7 @@
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" required>
+                            <input class="form_input" type="text" name="name" required maxlenght="30">
                             <p class="form_text">例)山田 太郎</p>
                         </div>
                     </div>
@@ -204,16 +214,16 @@
                             <select class="form_select" type="select" name="age" required>
                                 <?php
                                 $ages = [
-                                    "20歳未満",
-                                    "20~29歳",
-                                    "30~39歳",
-                                    "40~49歳",
-                                    "50~59歳",
-                                    "60~60歳",
-                                    "70歳以上"
+                                    1 => "20歳未満",
+                                    2 => "20~29歳",
+                                    3 => "30~39歳",
+                                    4 => "40~49歳",
+                                    5 => "50~59歳",
+                                    6 => "60~60歳",
+                                    7 => "70歳以上"
                                 ];
-                                foreach( $ages as $key => $age){
-                                    echo "<option>{$age}</option>";
+                                foreach( $ages as $key => $value){
+                                    echo "<option value='{$value}'>{$value}</option>";
                                 }
                                 ?>
                             </select>
@@ -221,7 +231,7 @@
                     </div>
                     <div class="form_row">
                         <div class="form_item">
-                            <strong class="form_item_text" required>性別</strong>
+                            <strong class="form_item_text">性別</strong>
                         </div>
                         <div class="form_content" required>
                             <div>
@@ -239,7 +249,7 @@
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" required></textarea>
+                            <textarea class="form_textarea" name="content" required maxlenght="1000"></textarea>
                         </div>
                     </div>
                 </div>
@@ -255,5 +265,4 @@
     </div>
     <script src="work.js"></script>
 </body>
-
 </html>

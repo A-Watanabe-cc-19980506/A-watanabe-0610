@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 if($_SERVER["REQUEST_METHOD"] != "POST"){
     header("Location: work.php");
     exit();
@@ -8,7 +10,27 @@ $name = $_POST["name"];
 $age = $_POST["age"];
 $gender = $_POST["gender"];
 $content = $_POST["content"];
+
+$rules = [
+    'name' => "名前を入力してください。",
+    'age' => "年齢を選択してください。",
+    'gender' => "性別を選択してください。",
+    'content' => "お問い合わせ内容を入力してください。"
+];
+$errors = [];
+
+foreach ($rules as $key => $message) {
+    if(empty($key)){
+        $errors[] = $message;
+    }
+}
+if(!empty($error)) {
+    $_SESSION['errors'] = $errors;
+    header("Location: work.php");
+    exit();
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
