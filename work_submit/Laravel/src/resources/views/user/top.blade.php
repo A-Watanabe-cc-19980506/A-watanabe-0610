@@ -20,14 +20,15 @@
                             <a class="li_a" href=" ">お知らせ</a>
                         </li>
                         @if (Auth::check())
+                            <form method="POST" action="{{ route('logout') }}" id="logout-form" style="display:none;">
+                                @csrf
+                            </form>
+
                             <li class="header_li">
-                                <form method="POST" action="{{ route('logout') }}" id="logout-form">
-                                    @csrf
-                                    <a class="li_a" href="#" 
-                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                        ログアウト
-                                    </a>
-                                </form>
+                                <a class="li_a" href="#"
+                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                ログアウト
+                                </a>
                             </li>
                         @else
                             <li class="header_li"><a class="li_a" href="{{ route('login.show') }}">ログイン</a></li>
@@ -46,48 +47,5 @@
                 <label class="tab_label" for="category">カテゴリ別</label>
             </div>
         </header>
-
-        <div id="container">
-            <div id="list_content">
-                <div class="triple_div_parent">
-                    <div class="triple_div_child">
-                        <a class="product_link" href=" ">
-                            <div class="product_list_div">
-                                <div class="product_upper">
-                                    <img src=" " class="product_img">
-                                </div>
-                                <div class="product_bottom">
-                                    <span class="product_name">あ</span>&nbsp;&nbsp;
-                                    <span class="product_price">&yen;2,916</span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div id="favorite_content">
-                お気に入り機能はログインするとご利用できます。
-            </div>
-
-            <div id="category_content">
-                <div class="triple_div_parent">
-                    <div class="triple_div_child">
-                        <a class="product_link" href=" ">
-                            <div class="product_upper">
-                                <div class="img_space"></div>
-                                <img src=" " class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_bottom">
-                                <div class="img_space"></div>
-                                <span>ファッション</span>&nbsp;&nbsp;
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
     </body>
 </html>
