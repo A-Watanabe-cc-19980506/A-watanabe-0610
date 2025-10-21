@@ -1,6 +1,7 @@
 .separate_section {
   width: 100%;
   background-color: lightgray;
+  margin-bottom: 40px;
 }
 
 #main_table {
@@ -35,6 +36,7 @@
 .justify_img {
   margin: auto;
   text-align: center;
+  margin-bottom: 40px;
 }
 
 .main_img {
@@ -57,19 +59,20 @@
   background-color: gray;
   margin: auto;
   position: relative;
+  margin-bottom: 40px;
 }
 
 .div_circle_left_top {
   position: absolute;
-  width: 10px;
-  height: 190px;
-  border-radius: 500%;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
   background-color: lightgray;
 }
 
 .div_diamond_left_top {
   position: absolute;
-  width: 550px;
+  width: 50px;
   height: 100px;
   left: 20px;
   top: 60px;
@@ -81,19 +84,8 @@
   position: absolute;
   width: 50px;
   height: 40px;
-  border-radius: 50%;
   background-color: lightgray;
   right: 0px;
-}
-
-.div_circle_right_top {
-  position: absolute;
-  width: 71px;
-  height: 71px;
-  right: 14px;
-  top: 11px;
-  transform: rotate(45deg);
-  background-color: lightgray;
 }
 
 .div_diamond_left_bottom {
@@ -106,14 +98,6 @@
   transform: rotate(45deg);
 }
 
-.div_circle_left_bottom {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  bottom: 0px;
-  background-color: lightgray;
-}
 
 .div_diamond_right_bottom {
   position: absolute;
@@ -127,8 +111,8 @@
 
 .div_circle_right_bottom {
   position: absolute;
-  width: 500px;
-  height: 500px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   bottom: 0px;
   right: 0px;
@@ -144,4 +128,43 @@
 .position_text {
   color: white;
   text-shadow: 2px 2px black;
+}
+
+.foo {
+  display: inline-block;
+  animation: move 2s infinite alternate ease-in-out;
+  font-size: 100px;
+}
+
+@keyframes move {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100px);
+  }
+}
+
+.div_circle_right_top {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  right: 20px;
+  top: 0px;
+  background-color: lightgray;
+}
+
+.div_circle_left_bottom {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  bottom: 0px;
+  right: 100px;
+  background-color: lightgray;
+}
+
+.section_bottom {
+  padding-bottom: 25px;
 }
