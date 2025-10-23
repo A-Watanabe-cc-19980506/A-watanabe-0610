@@ -222,7 +222,7 @@ $errors = $_SESSION['errors'];
                                     7 => "70歳以上"
                                 ];
                                 foreach( $ages as $key => $value){
-                                    echo "<option value='{$value}'>{$value}</option>";
+                                    echo "<option value='{$key}'>{$value}</option>";
                                 }
                                 ?>
                                 <?php
@@ -239,11 +239,11 @@ $errors = $_SESSION['errors'];
                         </div>
                         <div class="form_content" required>
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性">
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1">
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性">
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
                                 <label for="radio2">女性</label>
                                 <?php
                             if(!empty($errors['gender'])){

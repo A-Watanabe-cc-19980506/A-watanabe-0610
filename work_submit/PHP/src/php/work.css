@@ -484,7 +484,7 @@ ul {
 
 .form_textarea {
     width: 100%;
-    line-height: 30px;
+    height: 40px;
     resize: none;
     border: solid 1px silver;
 }

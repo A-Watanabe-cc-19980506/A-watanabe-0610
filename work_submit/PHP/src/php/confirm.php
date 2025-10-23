@@ -62,11 +62,33 @@ if(!empty($errors)) {
         </tr>
         <tr>
             <th>ご年齢</th>
-            <td><?php echo $age; ?></td>
+            <td><?php
+            $ages = [
+                1 => "20歳未満",
+                2 => "20~29歳",
+                3 => "30~39歳",
+                4 => "40~49歳",
+                5 => "50~59歳",
+                6 => "60~60歳",
+                7 => "70歳以上"
+            ];
+            $age_value = $_POST['age'];
+            $age_label = $ages[$age_value];
+            echo "$age_label";
+             ?></td>
         </tr>
         <tr>
             <th>性別</th> 
-            <td><?php echo $gender; ?></td>
+            <td><?php 
+            $gender_value = $_POST['gender'];
+            
+            if ($gender_value === "1") {
+                $gender_label = "男性";
+            }elseif ($gender_value === "2") {
+                $gender_label = "女性";
+            }
+            echo "$gender_label";
+            ?></td>
         </tr>
         <tr>
             <th>お問い合わせ内容</th>
