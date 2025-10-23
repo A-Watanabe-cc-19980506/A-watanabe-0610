@@ -26,21 +26,21 @@ document.addEventListener("DOMContentLoaded",() =>{
 const buttons = document.querySelectorAll(".select_button");
 const sliders = document.querySelectorAll(".slider_div")
 
-Array.from(buttons).forEach((button,index) => {
+buttons.forEach((button,index) => {
     button.addEventListener("click",() =>{
-        Array.from(sliders).forEach((slider,i) =>{
+        sliders.forEach((slider,i) =>{
             slider.classList.toggle("slider_hidden", i !== index) ;
         });
     });
 });
 
 // ハンバーガー 閉じる
-document.addEventListener("DOMContentLoaded",function() {
+document.addEventListener("DOMContentLoaded", () => {
     const drawerLinks = document.querySelectorAll("#nav-content a");
     const hamIn = document.getElementById("nav-input");
 
     drawerLinks.forEach(link => {
-        link.addEventListener("click", function () {
+        link.addEventListener("click", () => {
             hamIn.checked = false; // メニューを閉じる
         });
     });
