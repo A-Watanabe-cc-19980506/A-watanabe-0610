@@ -1,11 +1,6 @@
 <?php
 session_start();
-
-if (isset($_SESSION['errors'])) {
-    foreach ($_SESSION['errors'] as $errors) {
-        echo "<p>{$errors}</p>";
-    };
-};
+$errors = $_SESSION['errors'];
 ?>
 
 <!DOCTYPE html>
@@ -203,15 +198,19 @@ if (isset($_SESSION['errors'])) {
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" required maxlenght="30">
-                            <p class="form_text">例)山田 太郎</p>
+                            <?php
+                            if(!empty($errors['name'])){
+                               echo "<p class='error'>{$errors['name']}</p>";
+                            };
+                            ?>
                         </div>
                     </div>
                     <div class="form_row">
                         <div class="form_item">
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
-                        <div class="form_content">
-                            <select class="form_select" type="select" name="age" required>
+                        <div class="form_content" required>
+                            <select class="form_select" type="select" name="age">
                                 <?php
                                 $ages = [
                                     1 => "20歳未満",
@@ -224,6 +223,11 @@ if (isset($_SESSION['errors'])) {
                                 ];
                                 foreach( $ages as $key => $value){
                                     echo "<option value='{$value}'>{$value}</option>";
+                                }
+                                ?>
+                                <?php
+                                if(!empty($errors['age'])){
+                                echo "<p class='error'>{$errors['age']}</p>";
                                 }
                                 ?>
                             </select>
@@ -241,6 +245,11 @@ if (isset($_SESSION['errors'])) {
                             <div>
                                 <input class="form_radio" id="radio2" type="radio" name="gender" value="女性">
                                 <label for="radio2">女性</label>
+                                <?php
+                            if(!empty($errors['gender'])){
+                               echo "<p class='error'>{$errors['gender']}</p>";
+                            }
+                            ?>
                             </div>
                         </div>
                     </div>
@@ -250,6 +259,11 @@ if (isset($_SESSION['errors'])) {
                         </div>
                         <div class="form_content">
                             <textarea class="form_textarea" name="content" required maxlenght="1000"></textarea>
+                            <?php
+                            if(!empty($errors['content'])){
+                               echo "<p class='error'>{$errors['content']}</p>";
+                            }
+                            ?>
                         </div>
                     </div>
                 </div>
@@ -266,3 +280,6 @@ if (isset($_SESSION['errors'])) {
     <script src="work.js"></script>
 </body>
 </html>
+<?php
+session_destroy();
+?>

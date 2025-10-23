@@ -2,7 +2,7 @@
 session_start();
 
 if($_SERVER["REQUEST_METHOD"] != "POST"){
-    header("Location: work.php");
+   header("Location: work.php");
     exit();
 }
 
@@ -12,23 +12,38 @@ $gender = $_POST["gender"];
 $content = $_POST["content"];
 
 $rules = [
-    'name' => "名前を入力してください。",
-    'age' => "年齢を選択してください。",
+    'name' => "この項目は必須です。",
+    'name_lenght' => "30文字以内で入力してください。",
+    'age' => "この項目は必須です。",
     'gender' => "性別を選択してください。",
-    'content' => "お問い合わせ内容を入力してください。"
+    'content' => "この項目は必須です。",
+    'content_lenght' => "1000文字以内で入力してください。"
 ];
-$errors = [];
+$maxLenght= 30;
+$maxLenghtContent = 1000;
 
-foreach ($rules as $key => $message) {
-    if(empty($key)){
-        $errors[] = $message;
-    }
-}
-if(!empty($error)) {
+if(empty($name)){
+    $errors['name'] = $rules['name'];
+}elseif(strlen($name) > $maxLenght){
+    $errors['name'] = $rules['name_lenght'];
+};
+if(empty($age)){
+    $errors['age'] = $rules['age'];
+};
+if(empty($gender)){
+    $errors['gender'] = $rules['gender'];
+};
+if(empty($content)){
+    $errors['content'] = $rules['content'];
+}elseif(strlen($content) > $maxLenghtContent){
+    $errors['content'] = $rules['content_lenght'];
+};
+
+if(!empty($errors)) {
     $_SESSION['errors'] = $errors;
-    header("Location: work.php");
+    header("Location: work.php#inquiry_link");
     exit();
-}
+};
 ?>
 
 <!DOCTYPE html>
