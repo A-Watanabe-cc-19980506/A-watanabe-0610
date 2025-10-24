@@ -13,11 +13,11 @@ $content = $_POST["content"];
 
 $rules = [
     'name' => "この項目は必須です。",
-    'name_lenght' => "30文字以内で入力してください。",
+    'nameLenght' => "30文字以内で入力してください。",
     'age' => "この項目は必須です。",
     'gender' => "性別を選択してください。",
     'content' => "この項目は必須です。",
-    'content_lenght' => "1000文字以内で入力してください。"
+    'contentLenght' => "1000文字以内で入力してください。"
 ];
 $maxLenght= 30;
 $maxLenghtContent = 1000;
@@ -25,7 +25,7 @@ $maxLenghtContent = 1000;
 if(empty($name)){
     $errors['name'] = $rules['name'];
 }elseif(strlen($name) > $maxLenght){
-    $errors['name'] = $rules['name_lenght'];
+    $errors['name'] = $rules['nameLenght'];
 };
 if(empty($age)){
     $errors['age'] = $rules['age'];
@@ -36,7 +36,7 @@ if(empty($gender)){
 if(empty($content)){
     $errors['content'] = $rules['content'];
 }elseif(strlen($content) > $maxLenghtContent){
-    $errors['content'] = $rules['content_lenght'];
+    $errors['content'] = $rules['contentLenght'];
 };
 
 if(!empty($errors)) {
@@ -72,22 +72,22 @@ if(!empty($errors)) {
                 6 => "60~60歳",
                 7 => "70歳以上"
             ];
-            $age_value = $_POST['age'];
-            $age_label = $ages[$age_value];
-            echo "$age_label";
+            $ageValue = $_POST['age'];
+            $ageLabel = $ages[$ageValue];
+            echo "$ageLabel";
              ?></td>
         </tr>
         <tr>
             <th>性別</th> 
             <td><?php 
-            $gender_value = $_POST['gender'];
+            $genderValue = $_POST['gender'];
             
-            if ($gender_value === "1") {
-                $gender_label = "男性";
-            }elseif ($gender_value === "2") {
-                $gender_label = "女性";
+            if ($genderValue === "1") {
+                $genderLabel = "男性";
+            }elseif ($genderValue === "2") {
+                $genderLabel = "女性";
             }
-            echo "$gender_label";
+            echo "$genderLabel";
             ?></td>
         </tr>
         <tr>

@@ -118,7 +118,7 @@ $errors = $_SESSION['errors'];
         <div class="gallery">
             <div class="slider_div">
                 <div class="photo_div">
-                    <img class="photo" src="img\orange.jpg">
+                    <img class="photo" src="php/img/orange.jpg">
                 </div>
                 <div class="slider_content slider_content_1">
                     <h3 class="content_title">オレンジ</h3>
@@ -138,7 +138,7 @@ $errors = $_SESSION['errors'];
             </div>
             <div class="slider_div slider_div_hide">
                 <div class="photo_div">
-                    <img class="photo" src="img\grape.jpg">
+                    <img class="photo" src="php/img/grape.jpg">
                 </div>
                 <div class="slider_content slider_content_2">
                     <h3 class="content_title">ブドウ</h3>
@@ -158,7 +158,7 @@ $errors = $_SESSION['errors'];
             </div>
             <div class="slider_div slider_div_hide">
                 <div class="photo_div">
-                    <img class="photo" src="img\strawberry.jpg">
+                    <img class="photo" src="php/img/strawberry.jpg">
                 </div>
                 <div class="slider_content slider_content_3">
                     <h3 class="content_title">イチゴ</h3>
