@@ -31,7 +31,7 @@
         <input class="submit_btn" type="submit" value="ログイン">
       </form>
 
-      <a class="regist_link" href="{{ route('register.new') }}">
+      <a class="regist_link" href="{{ route('register') }}">
         会員登録がまだの方はコチラ
       </a>
     </div>

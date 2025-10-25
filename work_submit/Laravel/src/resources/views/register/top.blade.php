@@ -30,7 +30,7 @@
         </li>
         @else
         <li class="header_li"><a class="li_a" href="http://localhost:8081/login">ログイン</a></li>
-        <li class="header_li"><a class="li_a" href="http://localhost:8081/register/new">会員登録</a></li>
+        <li class="header_li"><a class="li_a" href="{{ route('register') }}">会員登録</a></li>
         @endif
          </ul>
         </div>

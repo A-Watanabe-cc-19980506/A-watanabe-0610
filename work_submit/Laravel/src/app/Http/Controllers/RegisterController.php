@@ -29,7 +29,7 @@ class RegisterController extends Controller
     {
         $data = $request->session()->get('form_input');
         if (!$data) {
-            return redirect()->route('register.new')->with('error', '入力データがありません。再度登録してください。');
+            return redirect()->route('register')->with('error', '入力データがありません。再度登録してください。');
         }
 
         $user = new User();
@@ -39,7 +39,7 @@ class RegisterController extends Controller
         $user->first_name_kanji = $data['first_name_kanji'];
         $user->email            = $data['email'];
         $user->password         = Hash::make($data['password']); 
-        $user->role             = 0; 
+        $user->role             = User::ROLE_USER;
         $user->save();
 
         $request->session()->forget('form_input');
@@ -50,7 +50,7 @@ class RegisterController extends Controller
     public function back(Request $request)
     {
         return redirect()
-            ->route('register.new')
+            ->route('register')
             ->withInput($request->all());
     }
 }

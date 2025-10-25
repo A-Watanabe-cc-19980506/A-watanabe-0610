@@ -11,7 +11,7 @@ use App\Http\Controllers\Admin\AdminController;
 Route::get('/', [TopController::class, 'index'])->name('top');
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
-Route::get('/register/new', [RegisterController::class, 'showRegistrationForm'])->name('register.new');
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
 Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
