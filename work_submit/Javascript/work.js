@@ -40,9 +40,3 @@ btn_2[2].addEventListener('click', () => {
   img[0].classList.add('slider_div_hide');
   img[1].classList.add('slider_div_hide');
 });
-
-
-
-
-
-
