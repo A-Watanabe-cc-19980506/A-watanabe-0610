@@ -27,7 +27,7 @@ html {
     font-family: Serif;
 }
 
-.inner_grobal_nav {
+.inner_global_nav {
     margin: 10px 20px 0 0;
 }
 
@@ -38,11 +38,11 @@ html {
     padding: 0;
 }
 
-.grobal_link {
+.global_link {
     padding: 0 15px;
 }
 
-.grobal_anchor {
+.global_anchor {
     text-decoration: none;
     color: black;
     font-family: serif;
@@ -523,7 +523,7 @@ footer {
 }
 
 @media screen and (max-width: 400px) {
-   .grobal_anchor {
+   .global_anchor {
     font-size: 3vw;
    } 
 }

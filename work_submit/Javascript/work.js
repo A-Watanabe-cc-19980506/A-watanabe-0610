@@ -1,16 +1,10 @@
-const hmb = document.getElementsByClassName('grobal_anchor');
 const el = document.getElementById('nav-input');
 
-hmb[3].addEventListener('click', () => {
+const hmbs = document.querySelectorAll('.global_anchor');
+hmbs.forEach(function(hmb) {
+  hmb.addEventListener('click', () => {
     el.checked = false;
-});
-    
-hmb[4].addEventListener('click', () => {
-    el.checked = false;
-});
-
-hmb[5].addEventListener('click', () => {
-    el.checked = false;
+  })
 });
 
 window.addEventListener('load', function() {
