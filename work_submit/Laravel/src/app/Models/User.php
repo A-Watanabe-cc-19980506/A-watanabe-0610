@@ -40,13 +40,17 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be cast.
      *
-     * @var array<string, string>
      */
-    /* protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];*/
+    public function favorites()
+    {
+        return $this->belongsToMany(Product::class, 'favorites');
+    }
+    /**
+     *お気に入り商品
+     */
+    public function favoriteProducts()
+    {
+        return $this->belongsToMany(Product::class, 'favorites');
+    }
 }
-
-?>
