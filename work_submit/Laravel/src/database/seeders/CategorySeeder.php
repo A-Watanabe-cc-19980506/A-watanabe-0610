@@ -17,19 +17,19 @@ class CategorySeeder extends Seeder
         DB::table('categories')->insert([
             [
                 'category' => 'ファッション',
-                'category_img_path' => 'public\img\category\fashion.jpg',
+                'category_img_path' => 'img/category/fashion.jpg',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'category' => 'ホビー',
-                'category_img_path' => 'public\img\category\toys.jpg',
+                'category_img_path' => 'img/category/toys.jpg',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'category' => '書籍',
-                'category_img_path' => 'public\img\category\books.jpg',
+                'category_img_path' => 'img/category/books.jpg',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]

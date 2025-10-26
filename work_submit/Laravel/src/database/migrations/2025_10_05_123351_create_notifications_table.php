@@ -14,7 +14,7 @@ class CreateNotificationsTable extends Migration
     public function up()
     {
         Schema::create('notifications', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->string('title', 255)->comment('お知らせタイトル');
             $table->string('text', 255)->comment('お知らせ本文');
             $table->date('start_at')->comment('掲載開始日');

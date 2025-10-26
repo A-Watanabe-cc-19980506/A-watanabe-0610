@@ -14,7 +14,7 @@ class CreateProductsTable extends Migration
     public function up()
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->string('name', 255)->comment('商品名');
             $table->integer('price')->comment('商品価格');
             $table->string('image_path', 255)->comment('商品画像パス');

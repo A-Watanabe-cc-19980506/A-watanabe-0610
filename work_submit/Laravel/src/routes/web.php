@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\admin\AdminController;
-use App\Http\Controllers\admin\ProductController;
-use App\Http\Controllers\admin\NotificationController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\admin\ProductController as AdminProductController;
+use App\Http\Controllers\admin\NotificationController as AdminNotificationController;
+use App\Http\Controllers\user\UserController;
+use App\Http\Controllers\user\ProductController as UserProductController;
+use App\Http\Controllers\user\NotificationController as UserNotificationController;
+use App\Http\Controllers\user\CategoryController;
+use App\Http\Controllers\user\FavoriteController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
 
@@ -25,15 +29,37 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'a
     // 管理画面トップ
     Route::get('/', [AdminController::class, 'index'])->name('index');
     // 商品リソースコントローラー
-    Route::resource('products', ProductController::class);
+    Route::resource('products', AdminProductController::class);
     // お知らせリソースコントローラー
-    Route::resource('notifications', NotificationController::class);
+    Route::resource('notifications', AdminNotificationController::class);
 });
 
 // 一般ユーザー画面
 Route::group(['as' => 'user.'], function () {
     // 一般ユーザー画面トップ
     Route::get('/', [UserController::class, 'index'])->name('index');
+
+    // 商品詳細画面
+    Route::get('/products/{product}', [UserProductController::class, 'show'])->name('products.show');
+
+    // お気に入り登録 (認証必要)
+    Route::post('/products/{product}/favorite', [FavoriteController::class, 'store'])
+        ->middleware('auth')
+        ->name('favorites.store');
+
+    // お気に入り解除 (認証必要)
+    Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy'])
+        ->middleware('auth')
+        ->name('favorites.destroy');
+
+    // カテゴリ画面表示
+    Route::get('/products/category/{category}', [CategoryController::class, 'show'])->name('categories.show');
+
+    // お知らせ一覧画面画面
+    Route::get('/notifications', [UserNotificationController::class, 'index'])->name('notifications.index');
+
+    // お知らせ詳細画面
+    Route::get('/notifications/{notification}', [UserNotificationController::class, 'show'])->name('notifications.show');
 });
 
 /*

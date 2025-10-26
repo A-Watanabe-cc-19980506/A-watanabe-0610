@@ -14,7 +14,7 @@ class CreateCategoriesTable extends Migration
     public function up()
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->string('category', 255)->comment('カテゴリ名');
             $table->string('category_img_path', 255)->comment('カテゴリ画像パス');;
             $table->timestamps();
