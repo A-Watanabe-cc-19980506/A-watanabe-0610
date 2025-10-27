@@ -13,6 +13,9 @@ class Product extends Model
     use HasFactory;
     use SoftDeletes;
 
+    // 消費税率
+    const TAX_RATE = 1.10;
+
     protected $fillable = [
         'name',
         'price',
@@ -31,8 +34,12 @@ class Product extends Model
             ->withTimestamps();
     }
 
+    //
+
+
+    // 税込価格の計算
     public function getTaxedPriceAttribute()
     {
-        return $this->price * 1.10;
+        return $this->price * self::TAX_RATE;
     }
 }
