@@ -34,9 +34,6 @@ class Product extends Model
             ->withTimestamps();
     }
 
-    //
-
-
     // 税込価格の計算
     public function getTaxedPriceAttribute()
     {

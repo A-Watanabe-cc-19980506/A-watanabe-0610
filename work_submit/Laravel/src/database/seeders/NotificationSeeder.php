@@ -32,6 +32,14 @@ class NotificationSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
+                'title' => '改行を含むお知らせ内容',
+                'text' => "以下の日程でシステムメンテナンスを実施します。\nご不便をおかけしますが、ご協力をお願いいたします。\n\n【日時】\n2025年10月29日 02:00〜04:00",
+                'start_at' => '2025-10-05',
+                'end_at' => '2025-10-31',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
                 'title' => '過去日のお知らせ',
                 'text' => '過去日のお知らせです。',
                 'start_at' => '2025-10-12',

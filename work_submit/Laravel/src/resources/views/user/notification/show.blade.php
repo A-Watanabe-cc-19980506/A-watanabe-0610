@@ -9,7 +9,7 @@
 <body>
     <h1>{{ $notification->title }}</h1>
     <div>
-        <p>{{ $notification->text }}</p>
+        <p>{!!  nl2br(e($notification->text)) !!}</p>
     </div>
     <a href="{{ route('user.notifications.index') }}">お知らせ一覧へ戻る</a>
 </body>
