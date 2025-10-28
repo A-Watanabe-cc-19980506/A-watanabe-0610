@@ -6,12 +6,18 @@
 </head>
 
 <body>
+    @php
+        $notificationTitleLimit = 40; // お知らせタイトルの最大表示文字数
+    @endphp
+    
     <h1>お知らせ一覧</h1>
     <div>
         @foreach ($notifications as $notification)
             <div>
                 <p>{{ $notification->start_at->format('Y/m/d') }}&nbsp;&nbsp;
-                    <a href="{{ route('user.notifications.show', $notification->id) }}">{{ $notification->title }}</a>
+                    <a href="{{ route('user.notifications.show', $notification->id) }}">
+                        {{ \Illuminate\Support\Str::limit($notification->title, $notificationTitleLimit, '...') }}
+                    </a>
                 </p>
             </div>
         @endforeach
