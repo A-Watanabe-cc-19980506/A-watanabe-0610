@@ -3,17 +3,23 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// 商品詳細画面 お気に入りアイコンの初期設定
+// 商品詳細画面 お気に入りボタンの初期設定
 function initializeFavIcon() {
-    // お気に入りアイコンを取得
+    // お気に入りボタンを取得
     const favBtn = document.querySelector('#fav_icon');
 
-    // favBtnがnullなら未ログイン状態であるため、処理終了
+    // お気に入りボタンがnullなら未ログイン状態であるため、処理終了
     if (!favBtn) {
         return;
     }
 
     favBtn.addEventListener('click', async () => {
+
+        // 連打防止チェック disabledがtrueなら処理中であるため中断させる
+        if (favBtn.dataset.disabled === 'true') {
+            return;
+        }
+
         // クリック時の要素取得
         const hiddenProduct = document.querySelector('#hidden_product_id');
         const productId = hiddenProduct.dataset.productId;
@@ -22,6 +28,9 @@ function initializeFavIcon() {
         const method = isFavorited ? 'DELETE' : 'POST';
         const url = `/products/${productId}/favorite`;
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        // 処理中はお気に入りボタンを非活性化する
+        favBtn.dataset.disabled = true;
 
         try {
             const response = await fetch(
@@ -37,16 +46,22 @@ function initializeFavIcon() {
 
             // レスポンスの処理
             if (response.ok) {
-                // お気に入りアイコンのクラスの有無を切り替え
+                // お気に入りボタンのクラスの有無を切り替え
                 favBtn.classList.toggle("fav_on");
             } else {
                 // 404エラーや500エラー等
-                showMessage(`エラーが発生しました。(Code: ${response.status}, ${response.statusText})`);
+                alert(`エラーが発生しました。(Code: ${response.status}, ${response.statusText})`);
             }
 
         } catch (e) {
             // ネットワークエラー
-            showMessage('通信エラーが発生しました。');
+            console.error('Favorite Fetch Error:', e);
+            alert('通信エラーが発生しました。');
+
+        } finally {
+
+            // 処理が成功しても失敗しても、お気に入りボタンの非活性化を解除する
+            favBtn.dataset.disabled = false;
         }
     });
 }
