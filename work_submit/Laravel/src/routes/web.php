@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\User\FavoriteController;
 use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\User\ProductController as UserProductController;
+use App\Http\Controllers\User\NotificationController as UserNotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -67,7 +69,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/', [UserController::class, 'home'])->name('home');
 
 //商品詳細
-Route::get('/products/{id}', [ProductController::class, 'productDetail'])->name('product.detail');
+Route::get('/products/{id}', [UserProductController::class, 'productDetail'])->name('product.detail');
 
 //お気に入り登録、削除
 Route::middleware('auth')->group(function(){
@@ -79,7 +81,7 @@ Route::middleware('auth')->group(function(){
 Route::get('/categories/{id}', [CategoryController::class, 'category'])->name('category');
 
 //お知らせ一覧
-Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications');
+Route::get('/notifications', [UserNotificationController::class, 'index'])->name('notifications');
 
 //お知らせ詳細
-Route::get('/notifications/{id}', [NotificationController::class, 'show'])->name('notification.detail');
+Route::get('/notifications/{id}', [UserNotificationController::class, 'show'])->name('notification.detail');

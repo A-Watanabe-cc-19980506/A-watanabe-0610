@@ -20,6 +20,6 @@
         @endforeach
     </div>
 
-    <a href="{{ route('user.home') }}">トップへ戻る</a>
+    <a href="{{ route('home') }}">トップへ戻る</a>
 </body>
 </html>
