@@ -9,7 +9,7 @@ use App\Models\Product;
 class ProductController extends Controller
 {
 
-    public function show($id)
+    public function productDetail($id)
     {
         $product = Product::find($id);
         return view('user.products.show', compact('product'));

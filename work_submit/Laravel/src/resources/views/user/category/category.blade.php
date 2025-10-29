@@ -10,7 +10,7 @@
 <div class="triple-div-parent">
     @foreach ($products as $product)
         <div class="triple-div-child">
-            <a class="product-link" href="{{ route('products.show', $product->id) }}">
+            <a class="product-link" href="{{ route('product.detail', $product->id) }}">
                 <div class="product-upper">
                     <div class="img-space"></div>
                     <img src="{{ asset('storage/' . $product->image_path) }}" class="product-img">
