@@ -75,3 +75,79 @@ $info = [
 
 
 -->
+
+<?php
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+
+function grade($score){
+  if ($score >= 80){
+    return "優";
+  }elseif ($score>=60){
+    return "良";
+  }elseif($score>=30){
+    return "可";
+  }else ($score<30){
+    return "不可";
+  }
+}
+
+foreach ($info as $student){
+  $name=$student ['name'];
+  $points=$student['point'];
+
+  echo "{$name}さんの以下になります。<br>";
+
+  $sum = 0;
+  $fail= 0;
+
+foreach ($points as $subject => $score){
+  $grade = getGrade($score);
+  echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
+
+  if ($grade === '不可'){
+    $fail++;
+  }
+  $sum += $score;
+  }
+
+  if ($fail >= 2){
+    echo "不可が[$fail]つあるので、落第です。<br>";
+    elseif ($sum < 200){
+    }echo "合計点数が($sum)点なので、落第です。<br>";
+      else {
+        echo "合格です!<br>"
+      }
+  }
+}
+?>
