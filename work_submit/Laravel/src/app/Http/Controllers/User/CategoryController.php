@@ -7,7 +7,7 @@ use App\Models\Category;
 
 class CategoryController extends Controller
 {
-    public function show($id)
+    public function category($id)
     {
         $category = Category::findOrFail($id);
         $products = $category->product;
