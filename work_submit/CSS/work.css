@@ -5,109 +5,109 @@
 .my-box{
     width: 100%;
     background-color: lightgray;
-  }
+}
   
-  #my-table{
+#my-table{
     border-collapse: collapse;
     border-spacing: 0;
-  }
+}
   
-  .table_th{
+.table_th{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     border-right: solid 1px gray;  
-  }
+}
   
-  .table_td{
+.table_td{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     text-align: center;
-  }
+}
   
-  .table_td_bottom{
+.table_td_bottom{
     border-bottom: solid 1px gray;  
-  }
+}
   
-  .table_td_right{
+.table_td_right{
     border-right: solid 1px gray;  
-  }
+}
 
-  .brank1{
+.brank1{
     padding: 17.5px;
-  }
+}
   
-  .text_alt{
+.text_alt{
     color: red;
     font-weight: bold;
-  }
+}
   
-  .img_img{
+.img_img{
     margin: auto;
     text-align: center;
     padding-bottom: 10px;
-  }
+}
   
-  .main_img{
+.main_img{
     border-radius: 10%;
     margin: auto;  
-  }
+}
   
-  .container{
+.container{
     font-size: 16px;
     display: flex;
     flex-direction: column;
     padding-top: 4px;
     line-height: 120%;
-  }
+}
 
-  .brank2{
+.brank2{
     padding: 1.2px;
-  }
+}
 
-  .brank3{
+.brank3{
     margin: -2.0px;
-  }
+}
 
-  .language_ul{
+.language_ul{
     list-style: none;  
     padding-left: 0;
-  }
+}
   
-  .language_li:hover{
+.language_li:hover{
     color: red;  
-  }
+}
 
-  .brank4{
+.brank4{
     padding: 10.5px;
-  }
+}
 
-  .brank5{
+.brank5{
     padding: 6px;
-  }
+}
   
-  .brank6{
+.brank6{
     margin:  -1px;
-  }
+}
 
-  .base_div{
+.base_div{
     width: 1000px;
     height: 500px;
     background-color: gray;
     margin: auto;
     position: relative;
     padding: 0;
-  }
+}
   
-  .div_circle_left_top{
+.div_circle_left_top{
     position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50%;
     background-color: lightgray;
     margin-top: 0.1px;
-  }
+}
   
-  .div_square_left_top{
+.div_square_left_top{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -116,9 +116,9 @@
     transform: rotate(45deg);
     background-color: lightgray;
     margin-top: 0;
-  }
+}
   
-  .div_circle_right_top{
+.div_circle_right_top{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -126,9 +126,9 @@
     background-color: lightgray;
     right: 0px;
     margin-top: 0;
-  }
+}
   
-  .div_square_right_top{
+.div_square_right_top{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -137,9 +137,9 @@
     transform: rotate(45deg);
     background-color: lightgray;
     margin-top: 0;
-  }
+}
   
-  .div_square_left_bottom{
+.div_square_left_bottom{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -147,18 +147,18 @@
     bottom: 114.2px;
     left: 14.3px;
     transform: rotate(45deg);
-  }
+}
     
-  .div_circle_left_bottom{
+.div_circle_left_bottom{
     position: absolute;
     width: 100px;
     height: 100px;
     border-radius: 50%;
     bottom: 0px;
     background-color: lightgray;
-  }
+}
   
-  .div_square_right_bottom{
+.div_square_right_bottom{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
@@ -166,9 +166,9 @@
     bottom: 14.2px;
     right: 114.3px;
     transform: rotate(45deg);    
-  }
+}
   
-  .div_circle_right_bottom{
+.div_circle_right_bottom{
     position: absolute;
     width: 100px;
     height: 100px;
@@ -176,23 +176,23 @@
     bottom: 0px;
     right: 0px;
     background-color: lightgray;    
-  }
+}
   
-  .position_text_div{
+.position_text_div{
     position: absolute;
     top: 208px;
     left: 350px;
-  }
+}
   
-  .position_text{
+.position_text{
     color: white;
     text-shadow: 2px 2px black;
-  }
+}
 
-  .brank7{
+.brank7{
     padding: 15.9px;
-  }
+}
 
-  .brank8{
+.brank8{
     padding: 10.2px;
-  }
+}
