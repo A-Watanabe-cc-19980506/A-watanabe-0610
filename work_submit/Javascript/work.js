@@ -30,11 +30,22 @@ const slider_div = document.getElementsByClassName('slider_div')[1];
 select_2.addEventListener('click', () => {
     // 要素の表示状態を切り替える
     if (slider_div.style.display === 'none' || slider_div.style.display === '') {
-        slider_div.style.display = 'block';
-    } else {
-        slider_div.style.display = 'none';
+        slider_div.style.display = 'flex';
     }
 });
+
+
+const select_1 = document.getElementsByClassName('select_1')[0];
+const slider_div = document.getElementsByClassName('slider_div')[0];
+
+
+select_1.addEventListener('click', () => {
+    if (slider_div.style.display === 'none' || slider_div.style.display === '') {
+        slider_div.style.display = 'flex';
+    }
+});
+
+
 
 
 
