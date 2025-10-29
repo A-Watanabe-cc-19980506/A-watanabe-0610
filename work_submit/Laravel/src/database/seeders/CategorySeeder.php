@@ -14,10 +14,19 @@ class CategorySeeder extends Seeder
      */
     public function run()
     {
-      DB::table('categories')->insert([
-            ['name' => 'ファッション',     'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'ホビー',     'created_at' => now(), 'updated_at' => now()],
-            ['name' => '書籍',     'created_at' => now(), 'updated_at' => now()],
-        ]);
+        DB::table('categories')->updateOrInsert(
+            ['name' => 'ファッション'],
+            ['category_img_path' => 'img/category/fashion.jpg']
+        );
+
+        DB::table('categories')->updateOrInsert(
+            ['name' => 'ホビー'],
+            ['category_img_path' => 'img/category/toys.jpg']
+        );
+
+        DB::table('categories')->updateOrInsert(
+            ['name' => '書籍'],
+            ['category_img_path' => 'img/category/books.jpg']
+        );
     }
 }
