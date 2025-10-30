@@ -62,7 +62,7 @@
                 </div>
                 <div class="product-bottom">
                     <div class="img-space"></div>
-                    <span>{{ $category->category }}</span>&nbsp;&nbsp;
+                    <span>{{ $category->name }}</span>&nbsp;&nbsp;
                     <div class="img-space"></div>
                 </div>
             </a>
