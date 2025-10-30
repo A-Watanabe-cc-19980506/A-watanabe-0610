@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         const isFav = favIcon.classList.contains('fav_on');
 
-        fetch(`/favorites/${productId}`, {
+        fetch(`/products/favorites/${productId}`, {
             method: isFav ? 'DELETE' : 'POST',
             headers: {
                 'Content-Type': 'application/json',
