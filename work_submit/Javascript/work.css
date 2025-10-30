@@ -171,8 +171,13 @@ html{
     background-image: url('img/main.jpg');
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 100%;
     position: relative;
+}
+
+@media(max-width:1024px) {
+    .top-area{
+        background-size: 100%;
+}
 }
 
 .text-box{
@@ -211,6 +216,7 @@ html{
     width: 90%;
     box-sizing:border-box ;
     margin: auto;
+    margin-top :50px;
     justify-items: stretch;
     align-items: stretch;
     border-top: 20px;
