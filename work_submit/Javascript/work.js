@@ -1,3 +1,15 @@
+document.addEventListener( 'DOMContentLoaded',function(){
+    const navInput = document.getElementById('nav-input');
+    const menuLinks = document.querySelectorAll('#nav-content .global-anchor');
+
+    menuLinks.forEach(function(link){
+        link.addEventListener('click',function(){
+            navInput.checked = false;
+        })
+    })
+})
+
+
 window.addEventListener('scroll',function(){
     const scroll = window.scrollY;
     const windowHeight = window.innerHeight;

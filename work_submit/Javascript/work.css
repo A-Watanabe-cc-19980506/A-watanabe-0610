@@ -11,7 +11,7 @@ html{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color:antiquewhite;
+    background-color:aliceblue;
 }
 
 .logo-div{
@@ -137,7 +137,7 @@ html{
 
 #nav-input:checked ~ #nav-content {
     transform:translateX(0%);
-    -webkit-transform: translateX(0%);
+   -webkit-transform : translateX(0%);
 }
 
 @media (max-width: 400px) {
@@ -168,7 +168,7 @@ html{
     filter: opacity(80%);
     width: 100%;
     height: 35vw;
-    background-image: url('../img/main.jpg');
+    background-image: url('img/main.jpg');
     background-position: center;
     background-repeat: no-repeat;
     background-size: 100%;
@@ -257,17 +257,17 @@ html{
 }
 
 .bg-color1{
-    background-color: rgb(196, 46, 46);
+    background-color: #ff7f50;
     transition: background-color 1s;
 }
 
 .bg-color2{
-    background-color: bisque;
+    background-color:#e0c0c0;
     transition: background-color 2s;
 }
 
 .bg-color3{
-    background-color: aquamarine;
+    background-color:#D5EAD8;
     transition: background-color 3s;
 }
 
@@ -387,6 +387,8 @@ span{
     font-size: 1.5vw;
     font-family: serif;
     font-weight: bold;
+    padding: 0;
+    margin: 0;
 }
 
 .content-ul{
@@ -400,7 +402,7 @@ span{
     font-family: serif;
     overflow-wrap: break-word;
     white-space: normal;
-    
+
     padding-bottom: 10px;
     
 }
@@ -532,7 +534,7 @@ span{
 .form-item{
     padding: 10px;
     width: 30%;
-    background-color: aquamarine;
+    background-color: #D5EAD8;
 }
 
 .form-item-text{
