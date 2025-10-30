@@ -39,16 +39,11 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    /**
-     *
-     */
     public function favorites()
     {
         return $this->belongsToMany(Product::class, 'favorites');
     }
-    /**
-     *お気に入り商品
-     */
+
     public function favoriteProducts()
     {
         return $this->belongsToMany(Product::class, 'favorites');
