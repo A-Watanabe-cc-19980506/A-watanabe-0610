@@ -1,85 +1,268 @@
 <!DOCTYPE html>
 <html lang="ja">
-<html>
-  <head>
+
+<head>
     <meta charset="utf-8">
-    <title>HTMLを書いてみよう！</title>
-  </head>
-    <body>
-      <h1>よく使うタグをいくつか使ってみましょう</h1>
-      <p>はじめはtableタグ</p>
-      <p>次にimgタグ</p>
-      <p>その次にulタグ</p>
-      <p>最後にformタグを使いましょう</p>
-      <br>
-       <ol>
-        <li>tableタグ</li>
-        <p>CSSを使えばtableの枠線をつけることができます。</p>
-        <table>
-          <tbody>
-           <tr>
-            <th>名前</th>
-            <th>年齢</th>
-            <th>出身</th>
-           </tr>
-           <tr>
-            <td>田中</td>
-            <td>20</td>
-            <td>東京</td>
-           </tr>
-           <tr>
-            <td>山田</td>
-            <td>30</td>
-            <td>大阪</td>
-           </tr>
-          </tbody>
-        </table>
-          <br>
-          <li>imgタグ</li>
-          <p>画像が表示されない場合のaltも設定してください。</p>
-           <img src="code.jpg" alt="text">
-            <div>
-             <br>
-             <li>ulタグ</li>
-             <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
-              <ul>
-               <li>HTML</li>  
-               <li>CSS</li>  
-               <li>Javascript</li>  
-              </ul>
+    <title>株式会社LWF</title>
+    <link rel="stylesheet" href="work.css">
+</head>
+
+<body>
+    <!-- グローバルナビ -->
+    <nav id="global_nav">
+        <div class="logo_div">
+            <p class="company_name">株式会社LWF</p>
+        </div>
+        <div class="inner_grobal_nav">
+            <ul class="link_collection">
+                <li class="grobal_link"><a href="#lwf_link" class="grobal_anchor">果物のある生活</a></li>
+                <li class="grobal_link"><a href="#introduction_link" class="grobal_anchor">果物紹介</a></li>
+                <li class="grobal_link"><a href="#inquiry_link" class="grobal_anchor">お問い合わせ</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- ナビバー -->
+    <div id="nav-drawer">
+        <input id="nav-input" type="checkbox" class="nav-unshown">
+        <label id="nav-open" for="nav-input"><span></span></label>
+        <label class="nav-unshown" id="nav-close" for="nav-input"></label>
+        <div id="nav-content">
+            <ul class="link_collection">
+                <li class="grobal_link"><a href="#lwf_link" class="grobal_anchor">果物のある生活</a></li>
+                <li class="grobal_link"><a href="#introduction_link" class="grobal_anchor">果物紹介</a></li>
+                <li class="grobal_link"><a href="#inquiry_link" class="grobal_anchor">お問い合わせ</a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- メイン -->
+    <div id="main">
+    
+        <div class="top_area">
+            <div class="text_box">
+                <p class="top_text top_text_after">果物のある生活を</p>
             </div>
-            <br>
-          <li>formタグ</li>
-          <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
-          <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
-           <fomm method="get" action="#">
-            <label for="name">お名前 : </label>
-            <input type="text" id="name" placeholder="田中 太郎"> 
-            <br>
-            <label for="gender">性別   : </label>
-            <label for="male">男性 <input id="male" type="radio" name="gender" value= "男性"></label>
-            <label for="female">女性 <input id="female" type="radio" name="gender" value="女性"></label>
-            <br>
-            <label for="age">年齢 : </label> 
-            <select name="age">
-             <option>20歳未満</option>
-             <option>20〜29歳</option>
-             <option>30〜39歳</option>
-             <option>40〜49歳</option>
-             <option>50〜59歳</option>
-             <option>60歳以上</option>
-            </select> 
-            <br>
-            <label for="aspirations">抱負 : </label> 
-            <textarea id="aspiration"></textarea>
-	          <br>
-            <input type="submit" value="送信">
-            <br>
-            <br>
-       </ol>
-        <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
-        <a href="#top">トップへ戻る</a>
-        <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
-        <p><abbr title="World Wide Web">WWW</abbr></p>
-    </body>
+        </div>
+
+        <h2 id="lwf_link" class="sub_title">果物のある生活</h2>
+
+        <div class="content_1">
+            <!-- 健康 -->
+            <div class="content_child">
+                <div class="title_bg bg_color_1">
+                    <h2 class="circle_title circle_title_after">健康</h2>
+                </div>
+                <div>
+                    <div class="explain_area">
+                        <h3 class="content_h3">健康的な生活の助けに</h3>
+                        <p class="content_text content_text_after1">いつの時代も、健康の悩みは尽きないものです。</p>
+                        <p class="content_text content_text_after1">
+                            食事、運動、睡眠などに気を遣っても、日々の生活に追われてなかなかリズムを守れないという方も多いのではないでしょうか。</p>
+                        <p class="content_text content_text_after1">そんなあなたにおススメしたいのが、食事に果物を一品足す習慣です。</p>
+                        <p class="content_text content_text_after1">
+                            認知機能を向上させる<strong>プラム</strong>、がんを抑える<strong>柑橘類</strong>、胃腸の不快感を和らげる<strong>キウイ</strong>など挙げればきりがないほどです。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- 美容 -->
+            <div class="content_child">
+                <div class="title_bg bg_color_2">
+                    <h2 class="circle_title circle_title_after">美容</h2>
+                </div>
+                <div>
+                    <div class="explain_area"> 
+                        <h3 class="content_h3">内側からキレイに</h3>
+                        <p class="content_text content_text_after2">果物には美容効果もあります。</p>
+                        <p class="content_text content_text_after2">
+                            酸化はシミ・シワ・たるみの原因になりますが、<strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。</p>
+                        <p class="content_text content_text_after2">ビタミンCたっぷりの<strong>柿</strong>は、肌ツヤをよくするコラーゲンを作りやすくします。
+                        </p>
+                        <p class="content_text content_text_after2">知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。
+                        </p>
+                        <p class="content_text content_text_after2">色々な果物を調べてみるのも楽しめるかもしれません。</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 贈品 -->
+            <div class="content_child">
+                <div class="title_bg bg_color_3">
+                    <h2 class="circle_title circle_title_after">贈品</h2>
+                </div>
+                <div>
+                    <div class="explain_area">
+                        <h3 class="content_h3">友達から大切な人まで</h3>
+                        <p class="content_text content_text_after3">最近果物を食べましたか？</p>
+                        <p class="content_text content_text_after3">お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。</p>
+                        <p class="content_text content_text_after3">日常的に買う人でない限り、果物には少し特別感があるでしょう。</p>
+                        <p class="content_text content_text_after3">そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。</p>
+                        <p class="content_text content_text_after3">何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="introduction_link" class="sub_title">果物紹介</h2>
+
+        <div class="gallery">
+
+            <!-- オレンジ -->
+            <div class="slider_div active">
+                <div class="photo_div">
+                    <img class="photo" src="img/orange.jpg">
+                </div>
+                <div class="slider_content slider_content_1">
+                    <h3 class="content_title">オレンジ</h3>
+                    <h4 class="content_subtitle">効能</h4>
+                    <ul class="content_ul">
+                        <li class="slider_text">豊富なビタミンCには美容効果がある</li>
+                        <li class="slider_text">ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</li>
+                        <li class="slider_text">抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</li>
+                    </ul>
+                    <h4 class="content_subtitle">良いオレンジの選び方</h4>
+                    <ul class="content_ul">
+                        <li class="slider_text">濃いオレンジ色でツヤがある</li>
+                        <li class="slider_text">持つと重量感がある</li>
+                        <li class="slider_text">皮が薄めでなめらか</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ブドウ -->
+            <div class="slider_div slider_div_hide">
+                <div class="photo_div">
+                    <img class="photo" src="img/grape.jpg">
+                </div>
+                <div class="slider_content slider_content_2">
+                    <h3 class="content_title">ブドウ</h3>
+                    <h4 class="content_subtitle">効能</h4>
+                    <ul class="content_ul">
+                        <li class="slider_text">眼精疲労に効果があるアントシアンを多く含む</li>
+                        <li class="slider_text">赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</li>
+                        <li class="slider_text">果実に多く含まれるブドウ糖には疲労回復効果がある</li>
+                    </ul>
+                    <h4 class="content_subtitle">良いブドウの選び方</h4>
+                    <ul class="content_ul">
+                        <li class="slider_text">軸がきれいな緑色をしている</li>
+                        <li class="slider_text">皮にブルーム(白い粉)がついている</li>
+                        <li class="slider_text">ハリがある</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- いちご -->
+            <div class="slider_div slider_div_hide">
+                <div class="photo_div">
+                    <img class="photo" src="img/strawberry.jpg">
+                </div>
+                <div class="slider_content slider_content_3">
+                    <h3 class="content_title">イチゴ</h3>
+                    <h4 class="content_subtitle">効能</h4>
+                    <ul class="content_ul">
+                        <li class="slider_text">豊富なビタミンCには美容効果がある</li>
+                        <li class="slider_text">貧血予防になる葉酸を含む</li>
+                        <li class="slider_text">血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</li>
+                    </ul>
+                    <h4 class="content_subtitle">良いイチゴの選び方</h4>
+                    <ul class="content_ul">
+                        <li class="slider_text">ヘタがピンとしている</li>
+                        <li class="slider_text">果実の先端まで赤い</li>
+                        <li class="slider_text">甘い香りがする</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!--ボタン-->
+        <div class="select_area">
+            <div class="button_cover">
+                <div class="select_button select_1"></div>
+            </div>
+            <div class="button_cover">
+                <div class="select_button select_2"></div>
+            </div>
+            <div class="button_cover">
+                <div class="select_button select_3"></div>
+            </div>
+        </div>
+
+        <!-- 問い合わせ -->
+        <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
+
+        <div class="inquiry">
+            <form id="main_form">
+                <div class="form_contents">
+
+                    <!-- 名前 -->
+                    <div class="form_row">
+                        <div class="form_item">
+                            <strong class="form_item_text">お名前</strong>
+                        </div>
+                        <div class="form_content">
+                            <input class="form_input" type="text" name="name">
+                            <p class="form_text">例)山田 太郎</p>
+                        </div>
+                    </div>
+
+                    <!-- 年齢 -->
+                    <div class="form_row">
+                        <div class="form_item">
+                            <strong class="form_item_text">ご年齢</strong>
+                        </div>
+                        <div class="form_content">
+                            <select class="form_select" type="select" name="age">
+                                <option value="1">20歳未満</option>
+                                <option value="2">20~29歳</option>
+                                <option value="3">30~39歳</option>
+                                <option value="4">40~49歳</option>
+                                <option value="5">50~59歳</option>
+                                <option value="6">60~69歳</option>
+                                <option value="7">70歳以上</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 性別 -->
+                    <div class="form_row">
+                        <div class="form_item">
+                            <strong class="form_item_text">性別</strong>
+                        </div>
+                        <div class="form_content">
+                            <div>
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1"><label
+                                    for="radio1">男性</label>
+                            </div>
+                            <div>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label
+                                    for="radio2">女性</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 問い合わせ -->
+                    <div class="form_row">
+                        <div class="form_item">
+                            <strong class="form_item_text">お問い合わせ内容</strong>
+                        </div>
+                        <div class="form_content">
+                            <textarea class="form_textarea" name="content"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+
+                <div class="button_div">
+                    <input class="form_button" type="button" value="送信">
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <p class="footer_text">2022 ©Carecon</p>
+        </footer>
+    </div>
+    <script src="work.js"></script>
+</body>
+
 </html>
