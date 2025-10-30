@@ -27,27 +27,21 @@ buttons.forEach((btn) => {
 });
 })();
 
-// フェードイン
+// フェードイン(スクロール時)
 document.addEventListener("DOMContentLoaded", () => {
-  // フェードインさせたい要素を選択
   const fadeTargets = document.querySelectorAll(
-    ".top_text_after, .content_text_after, .circle_title_after1, .circle_title_after2, .circle_title_after3, .bg_color_1, .bg_color_2, .bg_color_3"
+    ".top_text_after, .content_text_after, .circle_title_after1, .circle_title_after2, .circle_title_after"
   );
 
-  // 初期状態：透明に設定
-  fadeTargets.forEach(el => {
-    el.style.opacity = "0";
-    el.style.transition = "opacity 2.5s ease"; // フェードイン時間を設定
-  });
+  // クラス追加
+  fadeTargets.forEach(el => el.classList.add("fade-target"));
 
   // IntersectionObserverで監視
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         // 表示されたらフェードイン
-        requestAnimationFrame(() => {
-          entry.target.style.opacity = "1";
-        });
+        entry.target.classList.add("fade-in");
         observer.unobserve(entry.target);
       }
     });
@@ -56,29 +50,66 @@ document.addEventListener("DOMContentLoaded", () => {
   fadeTargets.forEach(target => observer.observe(target));
 });
 
+//フェードイン(画面読み込み時)
+document.addEventListener("DOMContentLoaded", () => {
+  const bgColors = [
+    document.querySelector(".bg_color_1"),
+    document.querySelector(".bg_color_2"),
+    document.querySelector(".bg_color_3")
+  ];
+
+  bgColors.forEach((el, i) => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 2s ease";
+    setTimeout(() => {
+      el.style.opacity = "1";
+    }, i * 200); // 0.2秒ずつ遅らせる
+  });
+});
+
+
 // ハンバーガーメニュー
 document.addEventListener("DOMContentLoaded", () => {
   const navInput = document.getElementById("nav-input");
   const navLinks = document.querySelectorAll("#nav-content a");
 
-  // チェック状態が変わったときに反応
+  // クラス追加
+  navLinks.forEach(el => el.classList.add("nav-link"));
+
+  // 切り替え
   navInput.addEventListener("change", () => {
     if (navInput.checked) {
-      // 開いたとき：文字を大きく
-      navLinks.forEach(link => {
-        link.style.transition = "font-size 0.3s ease";
-        link.style.fontSize = "11.5px";
-      });
+      navLinks.forEach(el => el.classList.add("opened"));
+    } else {
+      navLinks.forEach(el => el.classList.remove("opened"));
     }
+  });
+
+  // 自動で閉じる   
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      navInput.checked = false;
+    });
   });
 });
 
-// 拡大時項目非表示
-window.addEventListener("resize", () => {
-  const innerNav = document.querySelector(".inner_nav");
-  if (window.innerWidth <= 400) {
-    innerNav.style.display = "none";
-  } else {
-    innerNav.style.display = "block";
-  }
+//ヘッダー表示or非表示
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.getElementById("nav_nav");
+
+  // 状態を切り替える関数
+  const updateHeaderDisplay = () => {
+    if (window.innerWidth <= 400) {
+      header.style.display = "none";   // スマホ → 非表示
+    } else {
+      header.style.display = "flex";   // PC・タブレット → 表示
+    }
+  };
+
+  // ページ読み込み時に対応
+  updateHeaderDisplay();
+
+  // 画面幅変化時にも対応
+  window.addEventListener("resize", updateHeaderDisplay);
 });
+
