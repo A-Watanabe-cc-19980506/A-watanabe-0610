@@ -492,7 +492,7 @@ html {
     }
   }
 
-  @media screen and(max-width: 400px){
+  @media screen and (max-width: 400px){
     #nav-drawer{
       z-index: 10002;
     }

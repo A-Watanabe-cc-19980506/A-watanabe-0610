@@ -12,34 +12,28 @@ const Fadelnelements = () => {
   });
 };
 
-
 window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
 
 //画像きりかえ
-const btn = document.getElementsByClassName("select_button");
+const btn = document.getElementsByClassName('select_button');
 
-const slider = document.getElementsByClassName("slider_div");
-
-btn.addEventListener('click',() =>{
-  if(slider.classList.contains(".slider_div_hide")){
-    slider.classList.remove(".slider_div_hide");
-  }
-    else
-  {
-    slider.classList.add(".slider_div_hide");
-  }
+btn.addEventListener('click', function(){
+  for(var i = 0;i < btn.length; i++){
+  btn.classList.toggle('select_button')};
 });
+
+
 
 window.onload = function()
 {
   const nav = document.getElementById('nav-open');
   const hamburger = document.getElementById('nav-content');
 
-  hamburger.addEventListener('click',function(){
-    nav.classList.add('nav-input');
+  nav.addEventListener('click',function(){
+    nav.classList.add('nav-open');
   });
-  hamburger.addEventListener('click',function(){
-    nav.classList.remove('nav-close');
+  nav.addEventListener('click',function(){
+    nav.classList.remove('nav-open');
   });
 };
