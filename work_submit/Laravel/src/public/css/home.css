@@ -1,44 +1,56 @@
-.header{
+.top-area{
     width: 100%;
     height: 6rem;
     max-height: 200px;
     border-bottom: solid 1px lightgray;
 }
 
-.header_list{
+.header-height{
+    height: 3rem;
+}
+
+.top-height{
+    height: 6rem;
+}
+
+.header-list{
     width: 100%;
     height: 50%;
     display: flex;
     align-items: center;
     justify-content: flex-start;
 }
+.header-upper{
+    padding-top: 8px;
+}
 
-.logo{
+.start-section{
     display: inline-flex;
     height: 100%;
     width: 15%;
     align-items: center;
 }
 
-.center_space{
+.center-section{
     display: inline-flex;
-    height: 100%;    
+    height: 100%;
     width: 50%;
     align-items: center;
 }
 
-.center_space form{
+.center-section form{
     margin-bottom: 0px;
 }
 
-.announce{
+
+.end-section{
     display: inline-flex;
     height: 100%;
     width: 35%;
     align-items: center;
 }
 
-.header_ul{
+.header-ul{
     display: flex;
     height: 100%;
     width: 100%;
@@ -47,21 +59,114 @@
     justify-content: space-evenly;
 }
 
-.header_li_a{
+.li-a{
     text-decoration: none;
     color: black;
     font-size: 0.8rem;
 }
 
 
-.logo_image{
+.logo{
     width: 70%;
 }
 
-.logout_button{
+/*ログアウトボタン*/
+.logout-button{
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0; 
-    color: black; 
+    padding: 0;
+    color: black;
+}
+
+/*tab*/
+#list-content{
+    display: block;
+}
+
+#favorite-content,
+#category-content{
+    display: none;
+}
+
+.products-tab-list{
+    height: 50%;
+    width: 35%;
+    display: flex;
+}
+
+input[name="tab-item"]{
+    display: none;
+}
+
+.tab-label{
+    color: gray;
+    font-weight: bold;
+    width: calc(100%/3);
+    height: 100%;
+    line-height: 300%;
+    text-align: center;
+    display: block;
+}
+
+.tab-label:hover{
+    background-color: lightgray;
+}
+
+.products-tab-list input:checked+.tab-label{
+    background: linear-gradient(transparent 95%, red 95%);
+}
+
+/* index */
+#container{
+    padding-top: 50px;
+}
+
+.triple-div-parent{
+    width: 90%;
+    display: flex;
+    margin: auto;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.triple-div-child{
+    width: 30%;
+    height: 300px;
+    margin: 0 10px;
+}
+
+.product-link{
+    text-decoration: none;
+    color: black;
+}
+
+.product-list-div{
+    width: 80%;
+    margin: 0 auto;
+}
+
+.product-upper{
+    height: 80%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #f5f5f5;
+}
+
+.product-img{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+.product-bottom{
+    width: 100%;
+    height: 20%;
+    display: flex;
+}
+
+/*カテゴリ*/
+.category-title{
+    text-align: center;
 }
