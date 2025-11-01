@@ -1,3 +1,4 @@
+//画面内進入で表示
 const onceObserver = new IntersectionObserver(
     (entries, observer) => {
         entries.forEach((entry) => {
@@ -20,35 +21,33 @@ Array.from(content_text).forEach((el) =>
 
 
 
-
+//画面切り替え グレープ
 
 // ボタンと非表示にする要素を取得
 const select_2 = document.getElementsByClassName('select_2')[0];
-const slider_div = document.getElementsByClassName('slider_div')[1];
-
+const slider_div = document.getElementsByClassName('slider_div');
 // ボタンクリック時のイベントリスナーを設定
-select_2.addEventListener('click', () => {
-    // 要素の表示状態を切り替える
-    if (slider_div.style.display === 'none' || slider_div.style.display === '') {
-        slider_div.style.display = 'flex';
-    }
+select_2.addEventListener('click', function () {
+    slider_div[0].classList.add("slider_div_hide");
+    slider_div[1].classList.remove("slider_div_hide");
+    slider_div[2].classList.add("slider_div_hide");
 });
 
 
 const select_1 = document.getElementsByClassName('select_1')[0];
-const slider_div = document.getElementsByClassName('slider_div')[0];
-
-
+// ボタンクリック時のイベントリスナーを設定
 select_1.addEventListener('click', () => {
-    if (slider_div.style.display === 'none' || slider_div.style.display === '') {
-        slider_div.style.display = 'flex';
-    }
+    slider_div[0].classList.remove("slider_div_hide");
+    slider_div[1].classList.add("slider_div_hide");
+    slider_div[2].classList.add("slider_div_hide");
 });
 
 
-
-
-
-
-
+const select_3 = document.getElementsByClassName('select_3')[0];
+// ボタンクリック時のイベントリスナーを設定
+select_3.addEventListener('click', () => {
+    slider_div[0].classList.add("slider_div_hide");
+    slider_div[1].classList.add("slider_div_hide");
+    slider_div[2].classList.remove("slider_div_hide");
+});
 
