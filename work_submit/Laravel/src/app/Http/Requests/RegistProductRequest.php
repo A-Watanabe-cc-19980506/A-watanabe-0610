@@ -31,4 +31,4 @@ class RegistProductRequest extends FormRequest
             'image_path' => 'required',
         ];
     }
-   
+}
