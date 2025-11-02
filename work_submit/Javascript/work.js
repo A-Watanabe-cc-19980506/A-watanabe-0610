@@ -17,10 +17,12 @@ window.addEventListener("scroll",Fadelnelements);
 
 //画像きりかえ
 const btn = document.getElementsByClassName('select_button');
+const hide = document.getElementsByClassName('slider_div')
 
 btn.addEventListener('click', function(){
   for(var i = 0;i < btn.length; i++){
-  btn.classList.toggle('select_button')};
+  btn.classList.toggle('select_button')
+  hide.classList.add('slider_div')};
 });
 
 
