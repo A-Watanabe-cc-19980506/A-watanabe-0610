@@ -1,15 +1,13 @@
 <?php
-if (isset($_POST['send']) && $_POST['send']) {
-    $mode = 'send';
-    $_SESSION = array();
-} else {
-    $_SESSION = array();
-}
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    $_SESSION = array();
+session_start();
+if (!isset($_SESSION['form'])) {
     header("Location: index.php");
     exit;
 }
+
+// ここでメール送信処理やDB保存可能
+$form = $_SESSION['form'];
+session_destroy();
 ?>
 <!DOCTYPE html>
 <html lang="ja">

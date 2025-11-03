@@ -1,30 +1,63 @@
 <?php
-$age = array();
-$age[1] = '20歳未満';
-$age[2] = '20~29歳';
-$age[3] = '30~39歳';
-$age[4] = '40~49歳';
-$age[5] = '50~59歳';
-$age[6] = '60~69歳';
-$age[7] = '70歳以上';
-$gender = array();
-$gender[1] = '男性';
-$gender[2] = '女性';
 session_start();
-if (isset($_POST['confirm']) && $_POST['confirm']) {
-    $_SESSION['name'] = htmlspecialchars($_POST['name'], ENT_QUOTES);
-    $_SESSION['age'] = htmlspecialchars($_POST['age'], ENT_QUOTES);
-    $_SESSION['gender'] = htmlspecialchars($_POST['gender'], ENT_QUOTES);
-    $_SESSION['content'] = htmlspecialchars($_POST['content'], ENT_QUOTES);
-    $mode = 'confirm';
-} else {
-    $_SESSION = array();
-}
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    $_SESSION = array();
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    // セッション削除して初期化
+    unset($_SESSION['form']);
+    unset($_SESSION['errors']);
+    unset($_SESSION['old']);
+
     header("Location: index.php");
     exit;
 }
+// POST受信
+$name = trim($_POST['name'] ?? '');
+$age = $_POST['age'] ?? '';
+$gender = $_POST['gender'] ?? '';
+$content = trim($_POST['content'] ?? '');
+
+// 年齢配列
+$ageList = [
+    "under20" => "20歳未満",
+    "20-29" => "20〜29歳",
+    "30-39" => "30〜39歳",
+    "40-49" => "40〜49歳",
+    "50-59" => "50〜59歳",
+    "60-69" => "60〜69歳",
+    "70-79" => "70〜79歳",
+    "80over" => "80歳以上",
+];
+
+// バリデーション
+$errors = [];
+if ($name === "")
+    $errors['name'] = "<p class='error_msg'>この項目は必須です。</p>";
+elseif (mb_strlen($name) > 30)
+    $errors['name'] = "<p class='error_msg'>30文字以内で入力してください。</p>";
+
+if ($age === "")
+    $errors['age'] = "<p class='error_msg'>この項目は必須です。</p>";
+elseif (!array_key_exists($age, $ageList))
+    $errors['age'] = "<p class='error_msg'>この項目に不正な入力です。</p>";
+
+if ($gender === "")
+    $errors['gender'] = "<p class='error_msg'>この項目は必須です。</p>";
+
+if ($content === "")
+    $errors['content'] = "<p class='error_msg'>この項目は必須です。</p>";
+elseif (mb_strlen($content) > 1000)
+    $errors['content'] = "<p class='error_msg'>1000文字以内で入力してください。</p>";
+
+// エラー時
+if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = ['name' => $name, 'age' => $age, 'gender' => $gender, 'content' => $content];
+    header("Location: index.php");
+    exit;
+}
+
+// 正常 → 入力データをセッションに保存
+$_SESSION['form'] = ['name' => $name, 'age' => $age, 'gender' => $gender, 'content' => $content];
 
 ?>
 
@@ -41,49 +74,54 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 <body>
     <!--確認画面-->
     <div class="inquiry">
-        <form id="main_form" action="complete.php" method="post">
-            <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
-            <!--名前-->
-            <div class="form_row">
-                <div class="form_item">
-                    <strong class="form_item_text">お名前</strong>
+        <form action="complete.php" method="POST">
+            <div class="form_contents">
+                <!--名前-->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">お名前</strong>
+                    </div>
+                    <div class="form_content">
+                        <p class="long_text"><?php echo htmlspecialchars($name); ?></p>
+                    </div>
                 </div>
-                <div class="form_content">
-                    <label class="long_text"><?php echo $_SESSION['name'] ?></label>
+                <!--年齢-->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">ご年齢</strong>
+                    </div>
+                    <div class="form_content">
+                        <?php echo $ageList[$age]; ?>
+                    </div>
                 </div>
-            </div>
-            <!--年齢-->
-            <div class="form_row">
-                <div class="form_item">
-                    <strong class="form_item_text">ご年齢</strong>
+                <!--性別-->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">性別</strong>
+                    </div>
+                    <div class="form_content">
+                        <?php echo ($gender === "male") ? "男性" : "女性"; ?>
+                    </div>
                 </div>
-                <div class="form_content">
-                    <?php echo $age[$_SESSION['age']] ?>
-                </div>
-            </div>
-            <!--性別-->
-            <div class="form_row">
-                <div class="form_item">
-                    <strong class="form_item_text">性別</strong>
-                </div>
-                <div class="form_content">
-                    <?php echo $gender[$_SESSION['gender']] ?>
-                </div>
-            </div>
-            <!--お問い合わせ-->
-            <div class="form_row">
-                <div class="form_item">
-                    <strong class="form_item_text">お問い合わせ内容</strong>
-                </div>
-                <div class="form_content">
-                    <label class="long_text"><?php echo nl2br($_SESSION['content']) ?></label>
+                <!--お問い合わせ-->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">お問い合わせ内容</strong>
+                    </div>
+                    <div class="form_content">
+                        <p class="long_text"><?php echo nl2br(htmlspecialchars($content)); ?></p>
+                    </div>
                 </div>
             </div>
             <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
-                <input class="form_button" type="submit" name="send" value="送信">
-                <input class="form_button" type="button" onclick="history.back()" value="戻る">
+                <input class="form_button" type="submit" value="送信">
+                <input class="form_button" type="button" value="戻る" onclick="history.back()">
             </div>
+            <input type="hidden" name="name" value="<?php echo htmlspecialchars($name); ?>">
+            <input type="hidden" name="age" value="<?php echo htmlspecialchars($age); ?>">
+            <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender); ?>">
+            <input type="hidden" name="content" value="<?php echo htmlspecialchars($content); ?>">
         </form>
     </div>
 </body>
