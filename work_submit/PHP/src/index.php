@@ -1,6 +1,7 @@
 <?php
 session_start();
-
+$token = bin2hex(random_bytes(32));
+$_SESSION['token'] = $token;
 // セッションからエラーと入力値を取得
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
@@ -63,6 +64,7 @@ $content = old('content', $old);
     <div class="inquiry">
         <!--入力画面-->
         <form id="main_form" action="confirm.php" method="POST">
+            <input type="hidden" name="token" value="<?php echo $_SESSION["token"]; ?>">
             <div class="form_contents">
                 <!--名前-->
                 <div class="form_row">

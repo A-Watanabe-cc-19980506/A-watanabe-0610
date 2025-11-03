@@ -15,7 +15,12 @@ $name = trim($_POST['name'] ?? '');
 $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
 $content = trim($_POST['content'] ?? '');
-
+if ($_SESSION['token'] !== $_POST['token']) {
+    unset($_SESSION['form']);
+    unset($_SESSION['errors']);
+    unset($_SESSION['old']);
+    exit;
+}
 // 年齢配列
 $ageList = [
     "under20" => "20歳未満",
@@ -75,6 +80,7 @@ $_SESSION['form'] = ['name' => $name, 'age' => $age, 'gender' => $gender, 'conte
     <!--確認画面-->
     <div class="inquiry">
         <form action="complete.php" method="POST">
+            <input type="hidden" name="token" value="<?php echo $_SESSION["token"]; ?>">
             <div class="form_contents">
                 <!--名前-->
                 <div class="form_row">

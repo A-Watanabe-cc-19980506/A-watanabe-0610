@@ -4,6 +4,12 @@ if (!isset($_SESSION['form'])) {
     header("Location: index.php");
     exit;
 }
+if ($_SESSION['token'] !== $_POST['token']) {
+    unset($_SESSION['form']);
+    unset($_SESSION['errors']);
+    unset($_SESSION['old']);
+    exit;
+}
 
 // ここでメール送信処理やDB保存可能
 $form = $_SESSION['form'];
