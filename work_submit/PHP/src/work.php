@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 $ages = [
   1 => "20歳未満",
@@ -15,7 +16,6 @@ $genders = [
   2 => "女性"
 ];
 
-session_start();
 $old = $_SESSION['old'] ?? [];
 $errors = $_SESSION['errors'] ?? [];
 unset($_SESSION['old'], $_SESSION['errors']);
@@ -227,7 +227,7 @@ function error($key) {
         </div>  
       </div>
 
-      <!--お問い合わせ-->
+<!--お問い合わせ-->
 <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
 <div class="inquiry">
   <form id="main_form" action="confirm.php" method="post">
@@ -243,7 +243,6 @@ function error($key) {
         <?php if (!empty($errors['name'])): ?>
       <p class="error"><?= htmlspecialchars($errors['name'], ENT_QUOTES) ?></p>
     <?php endif; ?>
-    <p class="form_text">例）山田 太郎</p>
   </div>
 </div>
 
@@ -253,12 +252,15 @@ function error($key) {
     <strong class="form_item_text">ご年齢</strong>
   </div>
   <div class="form_content">
-    <select class="form_select" name="age">
+    <select class="form_select" name="age" required>
       <?php foreach ($ages as $key => $label): ?>
         <option value="<?= $key ?>" <?= (!empty($old['age']) && $old['age'] == $key) ? 'selected' : '' ?>>
           <?= htmlspecialchars($label, ENT_QUOTES) ?>
         </option>
       <?php endforeach; ?>
+       <?php if (!empty($errors['age'])): ?>
+      <p class="error"><?= htmlspecialchars($errors['age'], ENT_QUOTES) ?></p>
+    <?php endif; ?>
     </select>
   </div>
 </div>
@@ -291,9 +293,7 @@ function error($key) {
     <strong class="form_item_text">お問い合わせ内容</strong>
   </div>
   <div class="form_content">
-    <textarea class="form_textarea" name="message" maxlength="1000" required>
-      <?= htmlspecialchars($old['message'] ?? '', ENT_QUOTES) ?>
-    </textarea>
+    <textarea class="form_textarea" name="message" maxlength="1000" required><?= htmlspecialchars($old['message'] ?? '', ENT_QUOTES) ?></textarea>
     <?php if (!empty($errors['message'])): ?>
       <p class="error"><?= htmlspecialchars($errors['message'], ENT_QUOTES) ?></p>
     <?php endif; ?>

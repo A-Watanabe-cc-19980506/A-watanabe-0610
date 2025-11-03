@@ -36,6 +36,6 @@ function SumForeach ($list){
     return $sum;
 }
 
-echo "SumFor". SumFor($list). <br>;
-echo "SumWhile". SumWhile($list). <br>;
-echo "SumForeach". SumForeach($list). <br>;
+echo SumFor($list1). "<br>";
+echo SumWhile($list2). "<br>";
+echo SumForeach($list3). "<br>";

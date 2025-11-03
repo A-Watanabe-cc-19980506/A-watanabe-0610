@@ -76,6 +76,7 @@ form {
 .confirm_text {
   margin: 0;
   white-space: pre-wrap;
+  word-break: break-all;
 }
 
 .confirm_notice {

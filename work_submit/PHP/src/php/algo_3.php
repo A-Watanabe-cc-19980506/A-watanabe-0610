@@ -117,7 +117,7 @@ function grade($score){
     return "良";
   }elseif($score>=30){
     return "可";
-  }else ($score<30){
+  }else {
     return "不可";
   }
 }
@@ -132,7 +132,7 @@ foreach ($info as $student){
   $fail= 0;
 
 foreach ($points as $subject => $score){
-  $grade = getGrade($score);
+  $grade = grade($score);
   echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
 
   if ($grade === '不可'){
@@ -140,14 +140,13 @@ foreach ($points as $subject => $score){
   }
   $sum += $score;
   }
-
-  if ($fail >= 2){
+  
+  if ($fail >= 2) {
     echo "不可が[$fail]つあるので、落第です。<br>";
-    elseif ($sum < 200){
-    }echo "合計点数が($sum)点なので、落第です。<br>";
-      else {
-        echo "合格です!<br>"
-      }
+  } elseif ($sum < 200) {
+    echo "合計点数が($sum)点なので、落第です。<br>";
+  } else {
+    echo "合格です!<br>";
   }
 }
 ?>

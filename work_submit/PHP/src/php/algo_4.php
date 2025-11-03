@@ -5,24 +5,23 @@
 例えばはじめの10個は0,1,1,2,3,5,8,13,21,34です。
 */
 
-function FiboSumBc ($n){
-    if ($n<= 0) return '0';
-    $a = '0';
-    $b= '1';
-    $sum = '0';
+function fibonacci_sum($n) {
+  $a = 0;
+  $b = 1; 
+  $sum = 0;
 
-    for ($i = 1; $i <= $n; $i++){
-        $sum = bcadd($sum, $a);
-        $next= bcadd($a, $b);
+  for ($i = 1; $i <= $n; $i++) {
+    $sum += $a;
+    $next = $a + $b; 
+    $a = $b;
+    $b = $next;
+  }
 
-        $a = $b;
-        $b = $next;
-    }
-    return $sum;
+  return $sum;
 }
 
 $n = 100;
-$result= FiboSumBc ($n);
+$result = fibonacci_sum($n);
 
-echo "最初の{$n}個のフィボナッチ数列の合計は：{$result}\n";
+echo "フィボナッチ数列の最初の{$n}個の合計は：{$result}\n";
 ?>

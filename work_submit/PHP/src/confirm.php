@@ -34,15 +34,19 @@ $errors = [];
 
 // --- バリデーション ---
 if ($name === '') {
-  $errors['name'] = 'この項目は必須です';
+  $errors['name'] = 'この項目は必須です。';
+}
+
+if ($age === '') {
+  $errors['age'] = 'この項目は必須です。';
 }
 
 if ($gender === '') {
-  $errors['gender'] = 'この項目は必須です';
+  $errors['gender'] = 'この項目は必須です。';
 }
 
 if ($message === '') {
-  $errors['message'] = 'この項目は必須です';
+  $errors['message'] = 'この項目は必須です。';
 }
 
 if (!empty($errors)) {
@@ -73,7 +77,6 @@ if (!empty($errors)) {
   </div>
   <div class="form_content">
     <p class="confirm_text"><?= htmlspecialchars($name, ENT_QUOTES) ?></p>
-    <input type="hidden" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES) ?>">
   </div>
 </div>
 
@@ -84,7 +87,6 @@ if (!empty($errors)) {
   </div>
   <div class="form_content">
     <p class="confirm_text"><?= htmlspecialchars($age_label ?? '', ENT_QUOTES) ?></p>
-    <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES) ?>">
   </div>
 </div>
 
@@ -95,7 +97,6 @@ if (!empty($errors)) {
   </div>
   <div class="form_content">
     <p class="confirm_text"><?= htmlspecialchars($gender_label ?? '', ENT_QUOTES) ?></p>
-    <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES) ?>">
   </div>
 </div>
 
@@ -106,7 +107,6 @@ if (!empty($errors)) {
   </div>
   <div class="form_content last_row">
     <p class="confirm_text"><?= nl2br(htmlspecialchars($message, ENT_QUOTES)) ?></p>
-    <input type="hidden" name="message" value="<?= htmlspecialchars($message, ENT_QUOTES) ?>">
   </div>
 </div>
 

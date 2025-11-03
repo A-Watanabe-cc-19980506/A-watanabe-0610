@@ -635,7 +635,7 @@ img {
 /* 記入欄*/
 .form_textarea {
     width: 100%;
-    height: 100%;
+    height: 80%;
     resize: none;
     border: solid 1px silver;
 }
@@ -648,13 +648,13 @@ img {
     margin-top: 50px;
     text-align: center;
     font-family: Serif;
-  }
+}
   
 .button_div{
     width: 50%;
     margin: 30px auto;
     text-align: center;
-  }
+}
 
 .error{
     color: red;
