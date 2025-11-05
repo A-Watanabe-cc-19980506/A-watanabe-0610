@@ -35,6 +35,8 @@ $errors = [];
 // --- バリデーション ---
 if ($name === '') {
   $errors['name'] = 'この項目は必須です。';
+  } elseif (mb_strlen($name) > 30) {
+  $errors['name'] = '30文字以内で入力してください。';
 }
 
 if ($age === '') {
@@ -47,6 +49,8 @@ if ($gender === '') {
 
 if ($message === '') {
   $errors['message'] = 'この項目は必須です。';
+  } elseif (mb_strlen($message) > 1000) {
+  $errors['message'] = '1000文字以内で入力してください。';
 }
 
 if (!empty($errors)) {
