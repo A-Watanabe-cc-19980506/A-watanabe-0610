@@ -5,7 +5,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$data = $_SESSION['old'] ?? [];
 unset($_SESSION['old']); 
 
 ?>
@@ -17,7 +16,7 @@ unset($_SESSION['old']);
   <title>送信完了</title>
 </head>
 <body>
-  <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+  <h2 class="sub_title">お問い合わせいただき、誠にありがとうございました。</h2>
   <a href="work.php">トップへ戻る</a>
 </body>
 </html>
