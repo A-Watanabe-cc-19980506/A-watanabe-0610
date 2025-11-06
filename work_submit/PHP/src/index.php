@@ -13,10 +13,15 @@ if (isset($_GET['back'])) {
     }
     $errors = []; // 戻るボタンではエラー表示しない
 }
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // セッション削除して初期化
+    unset($_SESSION['form']);
+    unset($_SESSION['errors']);
+    unset($_SESSION['old']);
 
-// セッションから old と errors を取得
-$old = $_SESSION['old'] ?? ['name' => '', 'age' => '', 'gender' => '', 'content' => ''];
-$errors = $_SESSION['errors'] ?? [];
+    header("Location: index.php");
+    exit;
+}
 
 // 値取得関数
 function old($key, $old)
@@ -32,14 +37,14 @@ function error($key, $errors)
 
 // 年齢リスト
 $ageList = [
-    "under20" => "20歳未満",
-    "20-29" => "20〜29歳",
-    "30-39" => "30〜39歳",
-    "40-49" => "40〜49歳",
-    "50-59" => "50〜59歳",
-    "60-69" => "60〜69歳",
-    "70-79" => "70〜79歳",
-    "80over" => "80歳以上",
+    "1" => "20歳未満",
+    "2" => "20〜29歳",
+    "3" => "30〜39歳",
+    "4" => "40〜49歳",
+    "5" => "50〜59歳",
+    "6" => "60〜69歳",
+    "7" => "70〜79歳",
+    "8" => "80歳以上",
 ];
 
 // フォーム値
@@ -47,6 +52,8 @@ $name = old('name', $old);
 $age = old('age', $old);
 $gender = old('gender', $old);
 $content = old('content', $old);
+unset($_SESSION['errors']);
+unset($_SESSION['old']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -265,9 +272,10 @@ $content = old('content', $old);
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name"
-                                value="<?php echo htmlspecialchars($old['name']); ?>" maxlength="30">
+                                value="<?php echo htmlspecialchars($old['name']); ?>" maxlength="30" required>
+                            <p class="erorrs_msg"></p>
                             <?php if (isset($errors['name']))
-                                echo $errors['name']; ?>
+                                echo "<p class='error_msg'>" . $errors['name'] . '</p>'; ?>
                         </div>
                     </div>
                     <!--年齢-->
@@ -276,7 +284,7 @@ $content = old('content', $old);
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                            <select class="form_select" type="select" name="age">
+                            <select class="form_select" type="select" name="age" required>
                                 <?php foreach ($ageList as $key => $label): ?>
                                     <option value="<?php echo $key; ?>" <?php if ($old['age'] === $key)
                                            echo 'selected'; ?>>
@@ -285,7 +293,7 @@ $content = old('content', $old);
                                 <?php endforeach; ?>
                             </select>
                             <?php if (isset($errors['age']))
-                                echo $errors['age']; ?>
+                                echo "<p class='error_msg'>" . $errors['age'] . '</p>'; ?>
                         </div>
                     </div>
                     <!--性別-->
@@ -296,14 +304,14 @@ $content = old('content', $old);
                         <div class="form_content">
                             <div>
                                 <label><input type="radio" name="gender" value="male" <?php if ($old['gender'] === 'male')
-                                    echo 'checked'; ?>>男性</label>
+                                    echo 'checked'; ?> required>男性</label>
                             </div>
                             <div>
                                 <label><input type="radio" name="gender" value="female" <?php if ($old['gender'] === 'female')
                                     echo 'checked'; ?>>女性</label>
                             </div>
                             <?php if (isset($errors['gender']))
-                                echo $errors['gender']; ?>
+                                echo "<p class='error_msg'>" . $errors['gender'] . '</p>'; ?>
                         </div>
                     </div>
                     <!--問い合わせ-->
@@ -312,10 +320,10 @@ $content = old('content', $old);
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" maxlength="1000"
-                                name="content"><?php echo htmlspecialchars($old['content']); ?></textarea>
+                            <textarea class="form_textarea" maxlength="1000" name="content"
+                                required><?php echo htmlspecialchars($old['content']); ?></textarea>
                             <?php if (isset($errors['content']))
-                                echo $errors['content']; ?>
+                                echo "<p class='error_msg'>" . $errors['content'] . '</p>'; ?>
                         </div>
                     </div>
                 </div>

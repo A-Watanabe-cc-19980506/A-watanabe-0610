@@ -23,35 +23,35 @@ if ($_SESSION['token'] !== $_POST['token']) {
 }
 // 年齢配列
 $ageList = [
-    "under20" => "20歳未満",
-    "20-29" => "20〜29歳",
-    "30-39" => "30〜39歳",
-    "40-49" => "40〜49歳",
-    "50-59" => "50〜59歳",
-    "60-69" => "60〜69歳",
-    "70-79" => "70〜79歳",
-    "80over" => "80歳以上",
+    "1" => "20歳未満",
+    "2" => "20〜29歳",
+    "3" => "30〜39歳",
+    "4" => "40〜49歳",
+    "5" => "50〜59歳",
+    "6" => "60〜69歳",
+    "7" => "70〜79歳",
+    "8" => "80歳以上",
 ];
 
 // バリデーション
 $errors = [];
 if ($name === "")
-    $errors['name'] = "<p class='error_msg'>この項目は必須です。</p>";
+    $errors['name'] = "この項目は必須です。";
 elseif (mb_strlen($name) > 30)
-    $errors['name'] = "<p class='error_msg'>30文字以内で入力してください。</p>";
+    $errors['name'] = "30文字以内で入力してください。";
 
 if ($age === "")
-    $errors['age'] = "<p class='error_msg'>この項目は必須です。</p>";
+    $errors['age'] = "この項目は必須です。";
 elseif (!array_key_exists($age, $ageList))
-    $errors['age'] = "<p class='error_msg'>この項目に不正な入力です。</p>";
+    $errors['age'] = "この項目に不正な入力です。";
 
 if ($gender === "")
-    $errors['gender'] = "<p class='error_msg'>この項目は必須です。</p>";
+    $errors['gender'] = "この項目は必須です。";
 
 if ($content === "")
-    $errors['content'] = "<p class='error_msg'>この項目は必須です。</p>";
+    $errors['content'] = "この項目は必須です。";
 elseif (mb_strlen($content) > 1000)
-    $errors['content'] = "<p class='error_msg'>1000文字以内で入力してください。</p>";
+    $errors['content'] = "1000文字以内で入力してください。";
 
 // エラー時
 if (!empty($errors)) {
@@ -124,10 +124,6 @@ $_SESSION['form'] = ['name' => $name, 'age' => $age, 'gender' => $gender, 'conte
                 <input class="form_button" type="submit" value="送信">
                 <input class="form_button" type="button" value="戻る" onclick="history.back()">
             </div>
-            <input type="hidden" name="name" value="<?php echo htmlspecialchars($name); ?>">
-            <input type="hidden" name="age" value="<?php echo htmlspecialchars($age); ?>">
-            <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender); ?>">
-            <input type="hidden" name="content" value="<?php echo htmlspecialchars($content); ?>">
         </form>
     </div>
 </body>
