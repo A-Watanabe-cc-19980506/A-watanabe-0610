@@ -27,7 +27,7 @@ session_destroy();
 
 <body>
     <!--完了画面-->
-    <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2><br>
+    <h2 class="sub_title to_complete">お問い合わせいただき、誠にありがとうございました。</h2><br>
     <a href="index.php">トップへ戻る</a>
     <script src="work.js"></script>
 </body>
