@@ -265,7 +265,7 @@ $content = old('content', $old);
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name"
-                                value="<?php echo htmlspecialchars($old['name']); ?>" maxlength="30" autofocus>
+                                value="<?php echo htmlspecialchars($old['name']); ?>" maxlength="30">
                             <?php if (isset($errors['name']))
                                 echo $errors['name']; ?>
                         </div>
