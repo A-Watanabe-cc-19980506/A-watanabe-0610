@@ -163,7 +163,6 @@ a:-webkit-any-link {
     text-decoration: none;
 }
 
-
 .logo_div {
     height: 100%;
     display: flex;
@@ -193,8 +192,6 @@ a:-webkit-any-link {
         opacity: 1;
     }
 }
-
-
 
 .inner_global_nav {
     margin: 10px 20px 0 0;
@@ -247,7 +244,6 @@ a:-webkit-any-link {
         background-size: 100%;
     }
 }
-
 
 @media screen and (width> 1024px) {
     #nav-drawer {
@@ -319,7 +315,6 @@ h2 {
     animation-duration: 1s;
     animation-timing-function: ease;
 }
-
 
 .bg_color_2 {
     background-color: #e0c0c0;
@@ -417,14 +412,12 @@ div {
     }
 }
 
-
 .gallery {
     width: 90%;
     height: 75vh;
     margin: auto;
     position: relative;
 }
-
 
 .slider_div {
     width: 100%;
@@ -442,24 +435,20 @@ div {
     width: 50%;
 }
 
-
 .photo {
     width: 100%;
     height: 75Vh;
     object-fit: cover;
 }
 
-
 img {
     overflow-clip-margin: content-box;
     overflow: clip;
 }
 
-
 .slider_content_1 {
     background-color: orange;
 }
-
 
 .slider_content {
     width: 50%;
@@ -498,7 +487,6 @@ h4 {
         background-image: url(img/orange.jpg);
     }
 }
-
 
 @media screen and (max-width: 400px) {
     .slider_content_2 {
@@ -540,11 +528,9 @@ h4 {
     padding-bottom: 10px;
 }
 
-
 :is(dir, menu, ol, ul) li {
     list-style-position: unset;
 }
-
 
 li {
     display: list-item;
@@ -584,21 +570,17 @@ li {
     margin: 20px 0 0 0;
 }
 
-
 .slider_content_2 {
     background-color: #ba55d3;
 }
-
 
 .slider_div_hide {
     display: none;
 }
 
-
 .slider_content_3 {
     background-color: #dc143c;
 }
-
 
 .button_cover {
     width: 90px;
@@ -636,7 +618,6 @@ li {
     }
 }
 
-
 .select_button {
     width: 20px;
     height: 20px;
@@ -665,28 +646,23 @@ li {
     height: 40px;
 }
 
-
 .select_2 {
     background-color: #ba55d3;
 }
 
-
 .select_3 {
     background-color: #dc143c;
 }
-
 
 .inquiry {
     width: 100%;
     margin: auto;
 }
 
-
 #main_form {
     margin: auto;
     width: 90%;
 }
-
 
 form {
     display: block;
@@ -695,12 +671,10 @@ form {
     margin-block-end: 1em;
 }
 
-
 .form_row {
     display: flex;
     height: 80px;
 }
-
 
 .form_item {
     padding: 10px;
@@ -710,16 +684,13 @@ form {
     background-color: #D5EAD8;
 }
 
-
 .form_item_text {
     font-family: Serif;
 }
 
-
 strong {
     font-weight: bolder;
 }
-
 
 .form_content {
     padding: 10px;
@@ -729,25 +700,21 @@ strong {
     border-right: 1px solid silver;
 }
 
-
 .form_input {
     width: 100%;
     height: 50%;
     border: solid 1px silver;
 }
 
-
 input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
     overflow-clip-margin: 0px !important;
     overflow: clip !important;
 }
 
-
 input[type="text" i] {
     padding-block: 1px;
     padding-inline: 2px;
 }
-
 
 input:not([type="file" i], [type="image" i], [type="checkbox" i], [type="radio" i]) {}
 
@@ -793,12 +760,9 @@ input {
     padding-inline: 2px;
 }
 
-
-
 .form_text {
     font-size: 8px;
 }
-
 
 .form_select {
     width: 100%;
@@ -806,18 +770,13 @@ input {
     border: solid 1px silver;
 }
 
-
-
-
 label {
     cursor: default;
 }
 
-
 .form_row:last-child {
     border-bottom: 1px solid silver;
 }
-
 
 .form_textarea {
     width: 100%;
@@ -825,7 +784,6 @@ label {
     resize: none;
     border: solid 1px silver;
 }
-
 
 textarea {
     font-style: normal;
@@ -872,23 +830,19 @@ textarea {
     white-space: pre-wrap;
 }
 
-
 .confirm_text {
     margin-top: 50px;
     text-align: center;
     font-family: Serif;
 }
 
-
 .form_button {
     border: solid 1px silver;
 }
 
-
 .form_button {
     margin: auto;
 }
-
 
 .button_div {
     width: 50%;
@@ -904,24 +858,20 @@ textarea {
     unicode-bidi: isolate;
 }
 
-
 footer {
     display: block;
     unicode-bidi: isolate;
     border-top: 3px
 }
 
-
 footer {
     border-top: solid 1px silver;
     height: 50px;
 }
 
-
 input:not([type="image" i]) {
     box-sizing: border-box;
 }
-
 
 input[type="radio" i] {
     background-color: initial;
