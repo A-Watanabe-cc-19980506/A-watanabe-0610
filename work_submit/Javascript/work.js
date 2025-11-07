@@ -24,3 +24,11 @@ btns.forEach((btn, index) => {
         sliders[index].classList.remove('slider_div_hide');
     });
 });
+
+//ハンバーガーのメニューが閉じる動作
+const toggle = document.getElementById('.nav-close');
+
+toggle.addEventListener('click', () =>{
+    menu.classList.remove('is-open');
+});
+
