@@ -517,6 +517,17 @@ li {
     list-style-position: inside;
 }
 
+.content_title {
+    font-size: 8vw;
+    text-shadow: 1px 1px 2px black;
+}
+
+@media screen and (max-width: 400px) {
+    .content_title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+}
 
 .content_title {
     color: white;
@@ -547,6 +558,15 @@ li {
     width: 90px;
 }
 
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button {
+    border: solid 1px silver;
+}
 
 .select_area {
     width: 50%;
@@ -569,10 +589,21 @@ li {
     border: none;
 }
 
+.button_cover {
+    width: 90px;
+}
 
 .select_button:hover {
     transform: scale(2);
 }
+
+.select_button:hover {
+    position: relative;
+    top: -10px;
+    width: 40px;
+    height: 40px;
+}
+
 
 .select_2 {
     background-color: #ba55d3;
@@ -857,4 +888,17 @@ input[type="button" i] {
     border-style: normal;
     border-color: normal;
     border-image: initial;
+}
+
+
+
+.content_subtitle {
+    font-size: 4.9vw;
+    text-shadow: 1px 1px 2px black;
+}
+
+.slider_text {
+    font-size: 4vw;
+    text-shadow: 1px 1px 2px black;
+    padding-bottom: 0px;
 }

@@ -35,7 +35,6 @@ select_2.addEventListener('click', function () {
 
 
 const select_1 = document.getElementsByClassName('select_1')[0];
-// ボタンクリック時のイベントリスナーを設定
 select_1.addEventListener('click', () => {
     slider_div[0].classList.remove("slider_div_hide");
     slider_div[1].classList.add("slider_div_hide");
@@ -44,10 +43,33 @@ select_1.addEventListener('click', () => {
 
 
 const select_3 = document.getElementsByClassName('select_3')[0];
-// ボタンクリック時のイベントリスナーを設定
 select_3.addEventListener('click', () => {
     slider_div[0].classList.add("slider_div_hide");
     slider_div[1].classList.add("slider_div_hide");
     slider_div[2].classList.remove("slider_div_hide");
 });
+
+
+
+// メニュー要素をすべて取得
+const globalAnchors = document.querySelectorAll(".global_anchor");
+// チェックボックスの要素を取得
+const checkbox = document.getElementById('nav-input');
+// メニュー要素を1つずつ処理
+globalAnchors.forEach((globalAnchor) => {
+    // メニュー要素がクリックされたら
+    globalAnchor.addEventListener('click', () => {
+        // チェックボックスのチェックを外す
+        checkbox.checked = false;
+    });
+});
+
+
+
+
+
+
+
+
+
 
