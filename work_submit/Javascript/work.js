@@ -63,13 +63,3 @@ globalAnchors.forEach((globalAnchor) => {
         checkbox.checked = false;
     });
 });
-
-
-
-
-
-
-
-
-
-
