@@ -26,9 +26,11 @@ btns.forEach((btn, index) => {
 });
 
 //ハンバーガーのメニューが閉じる動作
-const toggle = document.getElementById('.nav-close');
+const menus = document.querySelectorAll('.grobal_anchor');//メニュー要素
+const input = document.getElementById('nav-input');//チェックボックス要素
 
-toggle.addEventListener('click', () =>{
-    menu.classList.remove('is-open');
+menus.forEach((menu,index) =>{
+    menu.addEventListener('click', function(){
+        input.checked = false;
+    });
 });
-
