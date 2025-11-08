@@ -1,0 +1,55 @@
+#title{
+    color: orange;
+    font-family: "Times";
+}
+.green{
+    font: size 12px;
+    text-align: center;
+    color: brown;
+}
+.yellow{
+    font: size 12px;
+    text-align: center;
+    color: brown;
+}
+.link{
+    pointer-events: none;
+}
+.colorbox{
+    background-color: green;
+}
+@media screen and (min-width: 600px) {
+    .colorbox {
+        background-color: yellow;
+    }
+}
+@media screen and (min-width: 1024px) {
+    .colorbox {
+        background-color: orange;
+    }
+}
+.google{
+    background-color: blanchedalmond;
+    display: block;
+}
+@media screen and (max-width:767px) {
+    .google {
+        display: none;
+    }
+}
+@keyframes fadeOut {
+    0% {
+        background: red;
+        opacity: 1;
+    }
+    50% {
+        background: blue;
+    }
+    100% {
+        background-color: green;
+        opacity: 0;
+    }
+}
+.fadeout{
+    animation: fadeOut 10s forwards;
+}
