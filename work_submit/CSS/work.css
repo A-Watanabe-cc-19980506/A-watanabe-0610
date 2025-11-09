@@ -65,28 +65,36 @@
   gap: 15px;
 }
 
-.left.top{ 
-  top: 0;
+.left{ 
   left: 0;
+}
+
+.right{
+  right: 0;
+}
+
+.top{
+  top: 0;
+}
+
+.bottom{
+  bottom: 0;
+}
+
+.flex-row{
   flex-direction: row;
 }
 
-.right.top{
-  top: 0;
-  right: 0;
-  flex-direction: column; 
+.flex_column{
+  flex-direction: column;
 }
 
-.left.bottom{
-  bottom: 0;
-  left: 0;
+.flex_row_reverse{
+  flex-direction: row-reverse;
+}
+
+.flex_column_reverse{
   flex-direction: column-reverse;
-}
-
-.right.bottom{
-  bottom: 0;
-  right: 0;
-  flex-direction: row-reverse; 
 }
 
 .circle{
