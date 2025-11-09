@@ -24,15 +24,7 @@ function old($key)
 {
   global $old;
   return htmlspecialchars($old[$key] ?? '', ENT_QUOTES);
-}
-function error($key)
-{
-  global $errors;
-  if (!empty($errors[$key])) {
-    return '<div class="error">' . htmlspecialchars($errors[$key], ENT_QUOTES) . '</div>';
-  }
-  return '';
-}
+};
 ?>
 
 <html>
