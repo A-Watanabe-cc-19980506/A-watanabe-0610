@@ -20,6 +20,7 @@ $ages = [
     6 => "60〜69歳",
     7 => "70歳以上"
 ];
+
 $genders = [
     1 => "男性",
     2 => "女性"
@@ -34,97 +35,97 @@ $errors = [];
 
 // --- バリデーション ---
 if ($name === '') {
-  $errors['name'] = 'この項目は必須です。';
-  } elseif (mb_strlen($name) > 30) {
-  $errors['name'] = '30文字以内で入力してください。';
+    $errors['name'] = 'この項目は必須です。';
+} elseif (mb_strlen($name) > 30) {
+    $errors['name'] = '30文字以内で入力してください。';
 }
 
 if ($age === '') {
-  $errors['age'] = 'この項目は必須です。';
+    $errors['age'] = 'この項目は必須です。';
 }
 
 if ($gender === '') {
-  $errors['gender'] = 'この項目は必須です。';
+    $errors['gender'] = 'この項目は必須です。';
 }
 
 if ($message === '') {
-  $errors['message'] = 'この項目は必須です。';
-  } elseif (mb_strlen($message) > 1000) {
-  $errors['message'] = '1000文字以内で入力してください。';
+    $errors['message'] = 'この項目は必須です。';
+} elseif (mb_strlen($message) > 1000) {
+    $errors['message'] = '1000文字以内で入力してください。';
 }
 
 if (!empty($errors)) {
-  $_SESSION['errors'] = $errors;
-  $_SESSION['old'] = $_POST; 
-  header('Location: work.php#inquiry_link'); 
-  exit;
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = $_POST;
+    header('Location: work.php#inquiry_link');
+    exit;
 }
-
 ?>
 
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<link rel="stylesheet" href="confirm.css">
-<title>確認画面</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="confirm.css">
+    <title>確認画面</title>
 </head>
+
 <body>
+    <form action="complete.php" method="post">
+        <!-- お名前 -->
+        <div class="form_row">
+            <div class="form_item">
+                <strong class="form_item_text">お名前</strong>
+            </div>
+            <div class="form_content">
+                <p class="confirm_text"><?= htmlspecialchars($name, ENT_QUOTES) ?></p>
+            </div>
+        </div>
 
+        <!-- ご年齢 -->
+        <div class="form_row">
+            <div class="form_item">
+                <strong class="form_item_text">ご年齢</strong>
+            </div>
+            <div class="form_content">
+                <p class="confirm_text"><?= htmlspecialchars($age_label ?? '', ENT_QUOTES) ?></p>
+            </div>
+        </div>
 
-<form action="complete.php" method="post">
+        <!-- 性別 -->
+        <div class="form_row">
+            <div class="form_item">
+                <strong class="form_item_text">性別</strong>
+            </div>
+            <div class="form_content">
+                <p class="confirm_text"><?= htmlspecialchars($gender_label ?? '', ENT_QUOTES) ?></p>
+            </div>
+        </div>
 
-<!-- お名前 -->
-<div class="form_row">
-  <div class="form_item">
-    <strong class="form_item_text">お名前</strong>
-  </div>
-  <div class="form_content">
-    <p class="confirm_text"><?= htmlspecialchars($name, ENT_QUOTES) ?></p>
-  </div>
-</div>
+        <!-- お問い合わせ内容 -->
+        <div class="form_row">
+            <div class="form_item last_row">
+                <strong class="form_item_text">お問い合わせ内容</strong>
+            </div>
+            <div class="form_content last_row">
+                <p class="confirm_text"><?= nl2br(htmlspecialchars($message, ENT_QUOTES)) ?></p>
+            </div>
+        </div>
 
-<!-- ご年齢 -->
-<div class="form_row">
-  <div class="form_item">
-    <strong class="form_item_text">ご年齢</strong>
-  </div>
-  <div class="form_content">
-    <p class="confirm_text"><?= htmlspecialchars($age_label ?? '', ENT_QUOTES) ?></p>
-  </div>
-</div>
+        <p class="confirm_notice">
+            上記の内容でお間違いなければ、送信ボタンを押してください。
+        </p>
 
-<!-- 性別 -->
-<div class="form_row">
-  <div class="form_item">
-    <strong class="form_item_text">性別</strong>
-  </div>
-  <div class="form_content">
-    <p class="confirm_text"><?= htmlspecialchars($gender_label ?? '', ENT_QUOTES) ?></p>
-  </div>
-</div>
+        <div class="button_div">
+            <input class="form_button" type="submit" value="送信">
+            <input class="form_button" type="button" onclick="history.back()" value="戻る">
+        </div>
+    </form>
 
-<!-- お問い合わせ内容 -->
-<div class="form_row">
-  <div class="form_item last_row">
-    <strong class="form_item_text">お問い合わせ内容</strong>
-  </div>
-  <div class="form_content last_row">
-    <p class="confirm_text"><?= nl2br(htmlspecialchars($message, ENT_QUOTES)) ?></p>
-  </div>
-</div>
-
-  <p class="confirm_notice">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-
-  <div class="button_div">
-    <input class="form_button" type="submit" value="送信">
-    <input class="form_button" type="button" onclick="history.back()" value="戻る">
-  </div>
-</form>
-
-<?php
-
-unset($_SESSION['old'], $_SESSION['errors']);
-?>
+    <?php
+    unset($_SESSION['old'], $_SESSION['errors']);
+    ?>
 </body>
+
 </html>
