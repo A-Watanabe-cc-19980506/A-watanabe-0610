@@ -19,10 +19,7 @@ Array.from(content_text).forEach((el) =>
     onceObserver.observe(el)
 );
 
-
-
 //画面切り替え グレープ
-
 // ボタンと非表示にする要素を取得
 const select_2 = document.getElementsByClassName('select_2')[0];
 const slider_div = document.getElementsByClassName('slider_div');
@@ -33,7 +30,6 @@ select_2.addEventListener('click', function () {
     slider_div[2].classList.add("slider_div_hide");
 });
 
-
 const select_1 = document.getElementsByClassName('select_1')[0];
 select_1.addEventListener('click', () => {
     slider_div[0].classList.remove("slider_div_hide");
@@ -41,15 +37,12 @@ select_1.addEventListener('click', () => {
     slider_div[2].classList.add("slider_div_hide");
 });
 
-
 const select_3 = document.getElementsByClassName('select_3')[0];
 select_3.addEventListener('click', () => {
     slider_div[0].classList.add("slider_div_hide");
     slider_div[1].classList.add("slider_div_hide");
     slider_div[2].classList.remove("slider_div_hide");
 });
-
-
 
 // メニュー要素をすべて取得
 const globalAnchors = document.querySelectorAll(".global_anchor");
