@@ -40,8 +40,12 @@ if ($name === '') {
     $errors['name'] = '30文字以内で入力してください。';
 }
 
+$valid_ages = ['1', '2', '3', '4', '5', '6', '7'];
+
 if ($age === '') {
     $errors['age'] = 'この項目は必須です。';
+} elseif (!in_array($age, $valid_ages, true)) {
+    $errors['age'] = '値が不正です。';
 }
 
 if ($gender === '') {
