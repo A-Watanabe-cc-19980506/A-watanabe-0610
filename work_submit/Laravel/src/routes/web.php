@@ -22,8 +22,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'isAdmin'],
     // 管理画面トップ
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
-    // 商品登録画面
-    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+    Route::resource('products', ProductController::class);
+
 });
 
 Route::post('/login', [AuthController::class, 'login'])->name('login.store');

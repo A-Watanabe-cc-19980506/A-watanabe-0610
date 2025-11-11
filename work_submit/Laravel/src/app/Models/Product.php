@@ -15,8 +15,8 @@ class Product extends Model
     protected $fillable = [
         'name',
         'price',
-        'image_path',
         'category_id',
+        'image_path',
         'description',
     ];
 
@@ -25,16 +25,23 @@ class Product extends Model
         'taxed_price'
     ];
 
-    public function category(){
-        return $this->belongsTo('App\Models\Category');
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
 
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+    public function getCategoryAttribute()
+    {
+        return $this->category()->first()?->category ?? '';
     }
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
-    
+    // Product.php
+    public function getCategoryNameAttribute()
+    {
+        return Category::find($this->category_id)?->category ?? '不明';
+    }
+
 }
