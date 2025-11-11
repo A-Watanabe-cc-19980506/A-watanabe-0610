@@ -48,8 +48,12 @@ if ($age === '') {
     $errors['age'] = '値が不正です。';
 }
 
+$valid_gender = ['1', '2'];
+
 if ($gender === '') {
     $errors['gender'] = 'この項目は必須です。';
+} elseif (!in_array($gender, $valid_gender, true)) {
+    $errors['gender'] = '値が不正です。';
 }
 
 if ($message === '') {
