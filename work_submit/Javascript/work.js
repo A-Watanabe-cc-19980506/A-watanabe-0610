@@ -52,20 +52,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 //フェードイン(画面読み込み時)
 document.addEventListener("DOMContentLoaded", () => {
-  const bgColors = [
-    document.querySelector(".bg_color_1"),
-    document.querySelector(".bg_color_2"),
-    document.querySelector(".bg_color_3")
-  ];
+  const bgColors = document.querySelectorAll(".bg_color_1, .bg_color_2, .bg_color_3"); 
 
+  //クラス追加
   bgColors.forEach((el, i) => {
-    el.style.opacity = "0";
-    el.style.transition = "opacity 2s ease";
+    el.classList.add("bg-fade-target");
     setTimeout(() => {
-      el.style.opacity = "1";
-    }, i * 200); // 0.2秒ずつ遅らせる
+      el.classList.add("bg-fade-in"); 
+    }, i * 200);
   });
 });
+
 
 
 // ハンバーガーメニュー
@@ -112,4 +109,3 @@ document.addEventListener("DOMContentLoaded", () => {
   // 画面幅変化時にも対応
   window.addEventListener("resize", updateHeaderDisplay);
 });
-
