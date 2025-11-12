@@ -564,7 +564,7 @@ strong{
 
 .form_textarea {
   width: 100%;
-  height: 100%;
+  height: 70%;
   resize: none;
   border: 1px solid silver;
 }
@@ -587,6 +587,16 @@ strong{
   text-align: center;
 }
 
+/* エラー文字 */
+.error{
+  color: red;
+  margin: 0;
+}
+
+.error-message {
+  margin-top: -5px;
+}
+
 /* フッター */
 footer{
   border-top: 1px solid silver;
@@ -597,4 +607,3 @@ footer{
   text-align: center;
   line-height: 25px;
 }
-

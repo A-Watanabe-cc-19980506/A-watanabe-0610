@@ -3,6 +3,9 @@ session_start();
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 
+// 各変数に入れた後にSESSIONクリア
+unset($_SESSION['errors'], $_SESSION['old']);
+
 function old(array $old, string $key): string {
   return htmlspecialchars($old[$key] ?? '', ENT_QUOTES);
 }
@@ -283,7 +286,9 @@ function error(array $errors, string $key): string {
               </div>
               <div class="form_content">
                 <textarea class="form_textarea" name="message" maxlength="1000" required><?= old($old, "message") ?></textarea>
-                <p class = "error"><?php echo htmlspecialchars($errors["message"] ?? "");?></p>
+                <?php if (!empty($errors['message'])): ?>
+                  <p class = "error error-message"><?php echo htmlspecialchars($errors["message"] ?? "");?></p>
+                <?php endif; ?>
               </div>
             </div>
           </div>
