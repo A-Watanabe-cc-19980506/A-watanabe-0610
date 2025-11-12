@@ -11,11 +11,6 @@ $ages = [
   7 => "70歳以上"
 ];
 
-$genders = [
-  1 => "男性",
-  2 => "女性"
-];
-
 $old = $_SESSION['old'] ?? [];
 $errors = $_SESSION['errors'] ?? [];
 unset($_SESSION['old'], $_SESSION['errors']);
@@ -24,7 +19,7 @@ function old($key)
 {
   global $old;
   return htmlspecialchars($old[$key] ?? '', ENT_QUOTES);
-};
+}
 ?>
 
 <html>
