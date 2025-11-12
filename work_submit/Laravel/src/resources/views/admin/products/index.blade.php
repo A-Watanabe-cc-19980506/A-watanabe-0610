@@ -21,7 +21,7 @@
           <td>{{ $product->name }}</td>
           <td>{{ $product->category_name }}</td>
           <td>{{ $product->price }}</td>
-          <td><a href="{{ route('admin.products.show', $product->id) }}">詳細</a></td>
+          <td><a href="{{ route('admin.products.edit', $product->id) }}">詳細</a></td>
           <td>
             <form class="inline-form" action="{{ route('admin.products.destroy', $product->id) }}" method="POST" onsubmit="return confirm('削除しますか？')">
               @csrf

@@ -27,7 +27,6 @@ class ProductController extends Controller
     {
         $validated = $request->validated();
 
-        // 画像アップロード処理
         if ($request->hasFile('image_path')) {
             $path = $request->file('image_path')->store('images', 'public');
             $validated['image_path'] = $path;
@@ -39,14 +38,6 @@ class ProductController extends Controller
                         ->with('success', '商品を登録しました。');
     }
 
-    public function show($id)
-    {
-        $product = Product::findOrFail($id);
-        $categories = Category::all();
-
-        return view('admin.products.show', compact('product', 'categories'));
-    }
-
     public function edit($id)
     {
         $product = Product::findOrFail($id);
@@ -55,35 +46,35 @@ class ProductController extends Controller
         return view('admin.products.edit', compact('product', 'categories'));
     }
 
-
     public function update(Request $request, $id)
     {
-        // バリデーション
+
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|max:255',
+            'price' => 'required|integer|digits_between:1,9',
             'category_id' => 'required|exists:categories,id',
-            'price' => 'required|numeric|min:0',
+        ], [
+            'name.required' => '商品名は必ず入力してください。',
+            'name.max' => '商品名は255文字以内で入力してください。',
+            'price.required' => '価格は必ず入力してください。',
+            'price.integer' => '価格は数値で入力してください。',
+            'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
+            'category_id.required' => 'カテゴリは必ず入力してください。',
+            'category_id.exists' => '存在しないカテゴリです。',
         ]);
 
-        // 商品を取得
         $product = Product::findOrFail($id);
-
-        // 値を更新
-        $product->name = $request->name;
-        $product->category_id = $request->category_id;
-        $product->price = $request->price;
-
+        $product->name = $request->input('name');
+        $product->price = $request->input('price');
         $product->save();
 
-        return redirect()->route('admin.products.index')
-                        ->with('success', '商品情報を更新しました。');
-
+        return redirect()->route('admin.products.index');
     }
 
     public function destroy($id)
     {
         $product = Product::findOrFail($id);
-        $product->delete(); // ソフトデリート
+        $product->delete(); 
 
         return redirect()->route('admin.products.index')
                         ->with('success', '商品を削除しました。');

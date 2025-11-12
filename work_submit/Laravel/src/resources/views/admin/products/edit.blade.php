@@ -1,49 +1,49 @@
 <html>
   <head>
-    <meta charset="utf-8">
-    <title>商品編集</title>
+    <title>商品詳細</title>
     <link rel="stylesheet" href="{{ asset('css/admin_product.css') }}">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div id="container">
-      <h2>商品編集</h2>
-
-      <form method="POST" action="{{ route('admin.products.update', $product->id) }}">
+      <form method="POST" action="{{ route('admin.products.update', ['product' => $product->id]) }}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
-        <div class="product_div">
-          <label class="input_label">商品名</label>
-          <input type="text" name="name" value="{{ old('name', $product->name) }}" class="text_input_w100">
-          @error('name')
-            <p class="error_message">{{ $message }}</p>
-          @enderror
-        </div>
+        <input type="hidden" name="id" value="{{ $product->id }}">
 
-        <div class="product_div">
-          <label class="input_label">カテゴリ</label>
-          <select name="category_id" class="text_input_w100">
-            @foreach ($categories as $category)
-              <option value="{{ $category->id }}"
-                {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
-                {{ $category->name }}
-              </option>
-            @endforeach
-          </select>
-          @error('category_id')
-            <p class="error_message">{{ $message }}</p>
-          @enderror
-        </div>
+        <label class="input_label" for="name">商品名</label>
+        <input type="text" class="text_input_w100" name="name" id="name"
+               value="{{ old('name', $product->name) }}" required maxlength="255">
+        @error('name')
+          <p class="error">{{ $message }}</p>
+        @enderror
+        <br>
 
-        <div class="product_div">
-          <label class="input_label">価格</label>
-          <input type="number" name="price" value="{{ old('price', $product->price) }}" class="text_input_w100">
-          @error('price')
-            <p class="error_message">{{ $message }}</p>
-          @enderror
-        </div>
+        <label class="input_label" for="price">値段</label>
+        <input type="number" class="text_input_w100" name="price" id="price"
+               value="{{ old('price', $product->price) }}" required min="0" max="999999999">
+        @error('price')
+          <p class="error">{{ $message }}</p>
+        @enderror
+        <br>
 
-        <button type="submit" class="submit_btn">更新</button>
+        <p class="label">カテゴリ</p>
+        <span>{{ $product->category_name }}</span>
+        <input type="hidden" name="category_id" value="{{ $product->category_id }}">
+        @error('category_id')
+          <p class="error">{{ $message }}</p>
+        @enderror
+        <br>
+
+        @if ($product->image_path)
+          <p class="label mt30">商品画像</p>
+          <img src="{{ asset('storage/' . $product->image_path) }}" 
+               alt="{{ $product->name }}" class="product_div">
+        @endif
+
+        <br>
+        <input class="submit_btn" type="submit" value="更新">
       </form>
 
       <div class="back_btn">

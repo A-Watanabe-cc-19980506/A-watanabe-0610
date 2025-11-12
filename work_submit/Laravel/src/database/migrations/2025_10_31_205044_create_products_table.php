@@ -9,15 +9,14 @@ class CreateProductsTable extends Migration
     public function up()
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id(); // id (PK)
-            $table->string('name', 255); // 商品名
-            $table->integer('price'); // 商品価格
-            $table->string('image_path', 255); // 商品画像パス
-            $table->unsignedBigInteger('category_id'); // カテゴリID（FK）
+            $table->id();
+            $table->string('name', 255);
+            $table->integer('price');
+            $table->string('image_path', 255);
+            $table->unsignedBigInteger('category_id');
             $table->timestamps();
-            $table->softDeletes(); // deleted_at
+            $table->softDeletes();
 
-            // 外部キー制約
             $table->foreign('category_id')
                 ->references('id')
                 ->on('categories')

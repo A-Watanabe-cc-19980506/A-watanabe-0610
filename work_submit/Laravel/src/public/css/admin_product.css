@@ -70,8 +70,8 @@ p{
   color: blue;
   text-decoration: underline;
   cursor: pointer;
-  font-size: inherit; /* ← これで文字サイズを調整 */
-  font-family: inherit; /* ← 全体と同じフォントに統一 */
+  font-size: inherit;
+  font-family: inherit;
   padding: 0;
 }
 

@@ -38,7 +38,7 @@ class Product extends Model
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
     }
-    // Product.php
+    
     public function getCategoryNameAttribute()
     {
         return Category::find($this->category_id)?->category ?? '不明';
