@@ -90,25 +90,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-
-// ヘッダー表示or非表示
-document.addEventListener("DOMContentLoaded", () => {
-  const header = document.getElementById("nav_nav");
-
-  // 状態を切り替える（クラス追加）
-  const updateHeaderDisplay = () => {
-    if (window.innerWidth <= 400) {
-      header.classList.add("hidee");
-      header.classList.remove("app");
-    } else {
-      header.classList.add("app");
-      header.classList.remove("hidee");
-    }
-  };
-
-  // 画面読み込み時に対応
-  updateHeaderDisplay();
-
-  // 画面幅変化時にも対応
-  window.addEventListener("resize", updateHeaderDisplay);
-});

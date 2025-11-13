@@ -516,6 +516,10 @@ footer{
 }
 
 @media screen and (max-width: 400px) {
+    
+#nav_nav{
+    display: none;
+}
 
 #nav-drawer{
     z-index: 10002;
@@ -607,14 +611,4 @@ footer{
 
 .bg-fade-in {
   opacity: 1;
-}
-
-/* 【追加】クラスが付与されると表示 */
-.app {
-  display: flex !important;
-}
-
-/* 【追加】クラスが付与されると非表示 */
-.hidee {
-  display: none !important;
 }
