@@ -30,7 +30,7 @@ buttons.forEach((btn) => {
 // フェードイン(スクロール時)
 document.addEventListener("DOMContentLoaded", () => {
   const fadeTargets = document.querySelectorAll(
-    ".top_text_after, .content_text_after, .circle_title_after1, .circle_title_after2, .circle_title_after"
+    ".top_text_after, .content_text_after"
   );
 
   // クラス追加
@@ -52,7 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 //フェードイン(画面読み込み時)
 document.addEventListener("DOMContentLoaded", () => {
-  const bgColors = document.querySelectorAll(".bg_color_1, .bg_color_2, .bg_color_3"); 
+  const bgColors = document.querySelectorAll(".bg_color_1, .bg_color_2, .bg_color_3"
+  ); 
 
   //クラス追加
   bgColors.forEach((el, i) => {
@@ -90,20 +91,22 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-//ヘッダー表示or非表示
+// ヘッダー表示or非表示
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.getElementById("nav_nav");
 
-  // 状態を切り替える関数
+  // 状態を切り替える（クラス追加）
   const updateHeaderDisplay = () => {
     if (window.innerWidth <= 400) {
-      header.style.display = "none";   // スマホ → 非表示
+      header.classList.add("hidee");
+      header.classList.remove("app");
     } else {
-      header.style.display = "flex";   // PC・タブレット → 表示
+      header.classList.add("app");
+      header.classList.remove("hidee");
     }
   };
 
-  // ページ読み込み時に対応
+  // 画面読み込み時に対応
   updateHeaderDisplay();
 
   // 画面幅変化時にも対応

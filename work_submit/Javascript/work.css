@@ -608,3 +608,13 @@ footer{
 .bg-fade-in {
   opacity: 1;
 }
+
+/* 【追加】クラスが付与されると表示 */
+.app {
+  display: flex !important;
+}
+
+/* 【追加】クラスが付与されると非表示 */
+.hidee {
+  display: none !important;
+}
