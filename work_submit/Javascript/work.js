@@ -19,14 +19,12 @@ function textAppear() {
 function circleAppear() {
     const bgCircles = document.querySelectorAll('.subheading');
     const titles = document.querySelectorAll('.animation');
-    if (bgCircles.length >= 3 && titles.length >= 3) {
-        ['bg_color_1', 'bg_color_2', 'bg_color_3'].forEach((cls, i) => {
-            bgCircles[i].classList.add(cls);
-        });
-        ['animation_health', 'animation_beauty', 'animation_gift'].forEach((cls, i) => {
-            titles[i].classList.add(cls);
-        });
-    }
+    ['bg_color_1', 'bg_color_2', 'bg_color_3'].forEach((cls, i) => {
+        bgCircles[i].classList.add(cls);
+    });
+    ['animation_health', 'animation_beauty', 'animation_gift'].forEach((cls, i) => {
+        titles[i].classList.add(cls);
+    });
 }
 
 // スクロールイベントでテキストを表示
