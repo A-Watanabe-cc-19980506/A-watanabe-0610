@@ -1,0 +1,89 @@
+.separate_section{
+    background-color: lightgray;
+}
+table, th, td {
+    border: 1px solid gray;
+    border-collapse: collapse;
+    text-align: center;
+}
+.justify_img{
+    text-align: center;
+}
+.text_decorate_red
+{
+    color: red;
+    font-weight: bold;
+}
+.main_img{
+    border-radius: 10%
+}
+ul{
+  padding-left:0;
+}
+
+li{
+  list-style:none;
+}
+/* 色を変える */
+li .language_li:hover{
+    color: red;
+}
+
+.top_div{
+    z-index: 1;
+    position: relative;
+    height: 500px;
+    width: 1000px;
+    background-color: gray;
+    margin: auto;
+}
+.position_text_div{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+    color: white;
+    text-shadow: 2px 2px 0px black;
+}
+/*丸と四角*/
+.left_top{
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction:row;
+}
+.div_circle{
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 50%;
+}
+.div_diamond{
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    transform: rotateZ(45deg);
+    scale: 0.71;
+}
+.right_top{
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+}
+.left_bottom{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column-reverse;
+}
+.right_bottom{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row-reverse;
+}
