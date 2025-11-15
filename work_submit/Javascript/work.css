@@ -221,16 +221,12 @@ html {
 
 .content_text {
     overflow-wrap: normal;
-    text-align: center;
     font-family: serif;
     opacity: 0;
-    /* transform: translateY(30px);
-    transition: opacity 1.5s ease-out, transform 1.5s ease-out; */
 }
 
 .content_text_after {
     opacity: 1;
-    /* transform: translateY(0); */
     transition: opacity 3s;
 }
 
