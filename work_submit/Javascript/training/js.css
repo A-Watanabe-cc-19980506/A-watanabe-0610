@@ -1,0 +1,9 @@
+.red_text{
+    color: red;
+}
+
+#target_div{
+    background-color: red;
+    cursor: pointer;
+}
+
