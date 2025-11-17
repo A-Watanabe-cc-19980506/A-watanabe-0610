@@ -1,22 +1,41 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ProductController;
+
+// 管理画面
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', 'can:isAdmin']], function () {
+// 管理画面トップ（ダッシュボード）　
+Route::get('/', [AdminController::class, 'index'])->name('index');
+Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+}); 
+
+// ログイン
+Route::get('/login', [LoginController::class, 'login'])->name('login.form');
+// ログイン処理
+Route::post('/login', [LoginController::class, 'authenticate'])->name('login.authenticate');
+// ログアウト処理
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// 会員登録関連
+Route::get('/register', [RegisterController::class, 'register'])->name('register');
+Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('register.confirm');
+Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
+Route::post('/register/back', [RegisterController::class, 'back'])->name('register.back');
+
+// ユーザー画面トップ（ダッシュボード）
+Route::get('/', [UserController::class, 'user'])->name('top');
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
+| ここではWebルートを登録します。
+| これらのルートは RouteServiceProvider によって読み込まれます。
 |
 */
-
-// 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
-});
