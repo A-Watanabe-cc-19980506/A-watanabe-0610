@@ -15,14 +15,16 @@ const Fadelnelements = () => {
 window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
 
-//画像きりかえ
-const btn = document.getElementsByClassName('select_button');
-const hide = document.getElementsByClassName('slider_div')
-
-btn.addEventListener('click', function(){
-  for(var i = 0;i < btn.length; i++){
-  btn.classList.toggle('select_button')
-  hide.classList.add('slider_div')};
+//画像切り替え
+const btns = document.querySelectorAll('.select_button');
+const sliders = document.querySelectorAll('.slider_div');
+btns.forEach((btn, index) => {
+  btn.addEventListener('click', function(){
+    sliders.forEach((slider) => {
+      slider.classList.add('slider_div_hide');
+    });
+    sliders[index].classList.remove('slider_div_hide');
+  });
 });
 
 
