@@ -57,8 +57,6 @@ html {
     display: none;
 }
 
-@media  screen and (max-width: 400px) {    
-}
 #nanav-open {
     display: inline-block;
     position: relative;
@@ -104,8 +102,7 @@ html {
     transition: .3s ease-in-out;
 }
 
-
-#nav-content {
+    #nav-content {
     overflow: auto;
     position: fixed;
     top: 0;
@@ -131,8 +128,6 @@ html {
     transform: translateX(0%);
     box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
 }
-
-
 
 .top_area {
     filter: opacity(80%);
@@ -195,29 +190,32 @@ html {
 }
 
 .bg_color_1 {
+    animation: fadeIn 1s ease forwards;
     background-color: #ff7f50;
 }
 
 .bg_color_2 {
+    animation: fadeIn 2s ease forwards;
     background-color: #e0c0c0;
 }
 
 .bg_color_3 {
+    animation: fadeIn 3s ease forwards;
     background-color: #D5EAD8;
 }
 
 .content_child {
-     animation: fadeIn 3s ease forwards;
-     font-family: Serif;
+    font-family: Serif;
 }
 
-@keyframes fadeIn{
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 .explain_area {
@@ -237,12 +235,15 @@ html {
 }
 
 .explain_area {
-    opacity: 0;                    /* 透明 */
-    transition: opacity 3s, ease;  /* フェード時間と動き */
+    opacity: 0;
+    /* 透明 */
+    transition: opacity 3s, ease;
+    /* フェード時間と動き */
 }
 
 .explain_area.show {
-    opacity: 1;                    /* 不透明 */
+    opacity: 1;
+    /* 不透明 */
 }
 
 .side_box {
@@ -278,8 +279,8 @@ html {
     display: none;
 }
 
-.active{
-     display: flex;
+.active {
+    display: flex;
 }
 
 .photo_div {
@@ -469,7 +470,7 @@ html {
     border: solid 1px silver;
 }
 
-footer {
+.footer {
     border-top: solid 1px silver;
     height: 50px;
 }
@@ -501,7 +502,9 @@ footer {
 
 }
 
+
 @media screen and (max-width: 400px) {
+
     #nav-drawer {
         z-index: 10002;
     }
@@ -510,22 +513,27 @@ footer {
         font-size: 5.5vw;
     }
 
-    #global_nav {
-        display: none;
+    #global_nav{
+      display: none;
     }
 
-    .photo_div {
-        display: none;
-    }
-
-    .slider_content {
-        width: 100%;
-        background-repeat: no-repeat;
-        background-size: cover;
+    .photo_div{
+      display: none;
     }
 
     .grobal_anchor {
         font-size: 3vw;
+    }
+
+    .content_subtitle {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .slider_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
     }
 
     .slider_content_1 {
@@ -540,25 +548,27 @@ footer {
         background-image: url('img/strawberry.jpg');
     }
 
+    .slider_content {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
     .content_title {
         font-size: 8vw;
         text-shadow: 1px 1px 2px black;
     }
 
-    .content_subtitle {
-        font-size: 4.9vw;
-        text-shadow: 1px 1px 2px black;
+    .container {
+        width: 100%;
+        /* 幅を画面幅に合わせる */
+        padding: 0 10px;
+        /* 横幅を画面に合わせる代わりに、左右に余白を追加する */
     }
 
-    .slider_text {
-        font-size: 4vw;
-        text-shadow: 1px 1px 2px black;
-        padding-bottom: 0px;
-    }
-
-    .content_ul {
-        list-style: none;
-        padding: 0;
+    .content_ul{
+      list-style: none;
+      padding: 0;
     }
 
 }
