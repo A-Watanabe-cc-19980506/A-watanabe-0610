@@ -28,8 +28,7 @@ class ProductController extends Controller
         $validated = $request->validated();
 
         if ($request->hasFile('image_path')) {
-            $path = $request->file('image_path')->store('images', 'public');
-            $validated['image_path'] = $path;
+            $validated['image_path'] = $request->file('image_path')->store('images', 'public');
         }
 
         Product::create($validated);
@@ -46,29 +45,19 @@ class ProductController extends Controller
         return view('admin.products.edit', compact('product', 'categories'));
     }
 
-    public function update(Request $request, $id)
+    public function update(ProductRequest $request, $id)
     {
-
-        $request->validate([
-            'name' => 'required|max:255',
-            'price' => 'required|integer|digits_between:1,9',
-            'category_id' => 'required|exists:categories,id',
-        ], [
-            'name.required' => '商品名は必ず入力してください。',
-            'name.max' => '商品名は255文字以内で入力してください。',
-            'price.required' => '価格は必ず入力してください。',
-            'price.integer' => '価格は数値で入力してください。',
-            'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
-            'category_id.required' => 'カテゴリは必ず入力してください。',
-            'category_id.exists' => '存在しないカテゴリです。',
-        ]);
-
+        $validated = $request->validated();
         $product = Product::findOrFail($id);
-        $product->name = $request->input('name');
-        $product->price = $request->input('price');
-        $product->save();
 
-        return redirect()->route('admin.products.index');
+        if ($request->hasFile('image_path')) {
+            $validated['image_path'] = $request->file('image_path')->store('images', 'public');
+        }
+
+        $product->update($validated);
+
+        return redirect()->route('admin.products.index')
+                        ->with('success', '商品を更新しました。');
     }
 
     public function destroy($id)

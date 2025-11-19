@@ -18,7 +18,7 @@
       @foreach ($notifications as $notification)
       <tr>
         <td>{{ $notification->id }}</td>
-        <td>{{ $notification->title }}</td>
+        <td>{{ \Illuminate\Support\Str::limit($notification->title, 20, '...') }}</td>
         <td>{{ \Carbon\Carbon::parse($notification->start_at)->format('Y/m/d') }}</td>
         <td>{{ \Carbon\Carbon::parse($notification->end_at)->format('Y/m/d') }}</td>
         <td><a href="{{ route('admin.notifications.edit', $notification->id) }}">詳細</a></td>
