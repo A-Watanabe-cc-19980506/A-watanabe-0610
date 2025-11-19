@@ -13,8 +13,6 @@ class ProductRequest extends FormRequest
 
     public function rules(): array
     {
-        // 新規登録（POST）は画像必須
-        // 更新（PUT/PATCH）は画像任意
         $imageRule = $this->isMethod('post')
             ? 'required|image|max:2048'
             : 'nullable|image|max:2048';

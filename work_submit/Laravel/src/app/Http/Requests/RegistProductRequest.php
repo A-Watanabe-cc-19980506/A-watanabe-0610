@@ -17,12 +17,8 @@ class RegistProductRequest extends FormRequest
         return true;
     }
 
-    /**
-     * バリデーションルール
-     */
     public function rules()
     {
-        // 新規登録（POST）の時だけ image_path を必須にする
         $imageRule = $this->isMethod('post') ? 'required' : 'nullable';
 
         return [
@@ -33,9 +29,6 @@ class RegistProductRequest extends FormRequest
         ];
     }
 
-    /**
-     * バリデーションメッセージ
-     */
     public function messages()
     {
         return [
