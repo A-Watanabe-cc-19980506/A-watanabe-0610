@@ -540,15 +540,15 @@ html {
     }
   
     .slider_content_1{
-      background-image: url('../img/orange.jpg');
+      background-image: url('img/orange.jpg');
     }
   
     .slider_content_2{
-      background-image: url('../img/grape.jpg');
+      background-image: url('img/grape.jpg');
     }
   
     .slider_content_3{
-      background-image: url('../img/strawberry.jpg');
+      background-image: url('img/strawberry.jpg');
     }
   
     .content_title{
