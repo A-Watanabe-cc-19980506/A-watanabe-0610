@@ -11,7 +11,7 @@
         <p class="title">ログイン</p>
 
         @if ($errors->has('login_error'))
-        <div class="error" style="color:red; margin-bottom: 15px;">
+        <div class="error">
             {{ $errors->first('login_error') }}
         </div>
         @endif
@@ -21,17 +21,17 @@
 
             <label class="input_label" for="email">メールアドレス</label>
             <br>
-            <input class="text_input" style="margin-bottom: 20px;" id="email" type="email" name="email" value="{{ old('email') }}" required>
+            <input class="text_input" id="email" type="email" name="email" value="{{ old('email') }}" required>
             @error('email')
-            <div class="error" style="color:red; margin-bottom: 10px;">{{ $message }}</div>
+            <div class="error">{{ $message }}</div>
             @enderror
             <br>
 
             <label class="input_label" for="password">パスワード</label>
             <br>
-            <input class="text_input" style="margin-bottom: 20px;" id="password" type="password" name="password" required>
+            <input class="text_input" id="password" type="password" name="password" required>
             @error('password')
-            <div class="error" style="color:red; margin-bottom: 10px;">{{ $message }}</div>
+            <div class="error">{{ $message }}</div>
             @enderror
             <br>
 
