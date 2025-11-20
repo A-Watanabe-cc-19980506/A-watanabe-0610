@@ -13,7 +13,7 @@ for($i=0; $i<count($list1); $i++){
 $sum += $list1[$i];
 }
 echo $sum;
-?>
+?><br>
 
 <?php
 $list2 = array(1,100,101,301);
@@ -23,7 +23,7 @@ $i = 0;
 while($i<count($list2))
 {$sum += $list2[$i];$i++;}
 echo $sum;
-?>
+?><br>
 
 <?php
 $list3 = array(2000,2010,2030,2040);
@@ -33,4 +33,4 @@ foreach ($list3 as $array) {
     $sum += $array;
 }
 echo $sum;
-?>
+?><br>
