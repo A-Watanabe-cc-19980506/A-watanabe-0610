@@ -26,10 +26,31 @@ window.addEventListener("load", () => {
   });
 });
 
+
+
+
 const contentTexts = document.querySelectorAll(".content_text");
 
-window.addEventListener("scroll", () => {
-  contentTexts.forEach((contentText, index) => {
-    contentText.classList.add("content_text_after");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("content_text_after");
+      observer.unobserve(entry.target); // 一回だけでOK
+    }
+  });
+});
+
+contentTexts.forEach(el => observer.observe(el));
+
+
+
+
+
+const navInput = document.getElementById("nav-input");
+const navLinks = document.querySelectorAll("#nav-content .global_anchor");
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    navInput.checked = false; // チェック外す
   });
 });
