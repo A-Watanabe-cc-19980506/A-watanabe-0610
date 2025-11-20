@@ -1,9 +1,11 @@
 <?php
 session_start();
+// POST以外でアクセスされたらwork.phpに戻す
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: work.php');
     exit();
 }
+// CSRFトークンが送られていない・不一致ならエラー表示
 if (
     empty($_POST['csrf_token']) ||
     empty($_SESSION['csrf_token']) ||

@@ -23,10 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // トークンがないか違うときは処理を止める
         die('不正なアクセスです');
     }
-    $old = $_POST; 
+    $old = $_POST; // 入力値を保持
     if (empty($_POST["name"])) {
         $error['name'] = "この項目は必須です。";
-    } elseif (mb_strlen($_POST["name"]) > 30) {
+    } 
+    elseif (mb_strlen($_POST["name"]) > 30) {
         $error['name'] = "30文字以内で入力してください。";
     }
     if (empty($_POST["age"])) {
@@ -37,7 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (empty($_POST["content"])) {
         $error['content'] = "この項目は必須です。";
-    } elseif (mb_strlen($_POST["content"]) > 1000) {
+    } 
+    elseif (mb_strlen($_POST["content"]) > 1000) {
         $error['content'] = "1000文字以内で入力してください。";
     }
     if (empty($error)) {
@@ -268,9 +270,9 @@ function h($str)
                         <div class="form-row">
                             <div class="form-item"><strong>お名前</strong></div>
                             <div class="edit-box">
-                                <input class="form-input" type="text" name="name" maxlength="30" value="<?= h($old['name'] ?? '') ?>" required>
-                                <?php if (!empty($error['name'])): ?>
-                                    <p class="form-text" style="color:red;"><?= $error['name'] ?></p>
+                                <input class="form-input" type="text" name="name" value="<?php echo h($form_data['name'] ?? ''); ?>">
+                                <?php if (isset($errors['name'])): ?>
+                                    <p class="error-message"><?php echo h($errors['name']); ?></p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -302,7 +304,6 @@ function h($str)
                                 <?php endif; ?>
                             </div>
                         </div>
-
                         <!--性別-->
                         <div class="form-row">
                             <div class="form-item"><strong>性別</strong></div>
@@ -324,16 +325,15 @@ function h($str)
                         <div class="form-row">
                             <div class="form-item"><strong>お問い合わせ内容</strong></div>
                             <div class="edit-box">
-                                <textarea class="form-textarea" name="content" maxlength="1000" required><?= h($old['content'] ?? '') ?></textarea>
+                               <textarea class="form-textarea" name="content" maxlength="1000" required><?= h($old['content'] ?? '') ?></textarea>
                                 <?php if (!empty($error['content'])): ?>
                                     <p class="form-text" style="color:red;"><?= $error['content'] ?></p>
                                 <?php endif; ?>
-                            </div>
                         </div>
                     </div>
                     <p class="confirm-text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                     <div class="button-div">
-                        <input class="form-button" type="submit" value="送信">
+                        <input class="form-button" type="submit" onclick="location.href=confirm.php" value="送信">
                     </div>
                 </form>
             </div>
