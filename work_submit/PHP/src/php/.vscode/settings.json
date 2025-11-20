@@ -1,5 +1,0 @@
-{
-  "files.watcherExclude": {
-    "**/DumpStack.log.tmp": true
-  }
-}

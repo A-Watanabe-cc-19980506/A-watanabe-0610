@@ -1,11 +1,43 @@
 <?php
 session_start();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: index.php');
+    exit;
+}
 
-$username = $_SESSION['username'] ?? '';
-$age = $_SESSION['age'] ?? '';
-$gender = $_SESSION['gender'] ?? '';
-$content = $_SESSION['content'] ?? '';
+    $username = trim($_POST['username'] ?? '');
+    $age      = trim($_POST['age'] ?? '');
+    $gender   = trim($_POST['gender'] ?? '');
+    $content  = trim($_POST['content'] ?? '');
+
+    $_SESSION['username'] = $username;
+    $_SESSION['age']      = $age;
+    $_SESSION['gender']   = $gender;
+    $_SESSION['content']  = $content;
+
+$errors = [];
+
+ if (empty($username)) {
+        $errors['username'] = 'この項目は必須です。';
+    } 
+    if (empty($age)) {
+    $errors['age'] = 'この項目は必須です。';
+    }
+
+    if (empty($gender)) {
+        $errors['gender'] = 'この項目は必須です。';
+    }
+
+    if(empty($content)) {
+        $errors['content'] = 'この項目は必須です。';
+    }
+
+    if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    header('Location: index.php#inquiry-title');
+    exit;
+}
 
 
 $ages = [
@@ -17,12 +49,6 @@ $ages = [
     6 => '60～69歳',
     7 => '70～79歳',
 ];
-
-
-if ($username === '' || $age === '' || $gender === '' || $content === '') {
-    header('Location: index.php#inquiry-title');
-    exit;
-}
 ?>
 
 <!DOCTYPE html>
@@ -53,7 +79,8 @@ if ($username === '' || $age === '' || $gender === '' || $content === '') {
                         <strong class="form-item-text">ご年齢</strong>
                     </div>
                     <div class="confirm-php-content">
-                        <p class="to-text"><?php echo htmlspecialchars($ages[$age], ENT_QUOTES, 'UTF-8'); ?></p>
+                        <p class="to-text"><?php echo htmlspecialchars($ages[$age], ENT_QUOTES, 'UTF-8');?></p>
+                        
                         <input type="hidden" name="age" value="<?php echo htmlspecialchars($age, ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
                 </div>
@@ -63,7 +90,7 @@ if ($username === '' || $age === '' || $gender === '' || $content === '') {
                         <strong class="form-item-text">性別</strong>
                     </div>
                     <div class="confirm-php-content">
-                        <p class="to-text"><?php echo $gender == 1 ? '男性' : '女性'; ?></p>
+                        <p class="to-text"><?php if ($gender == '1') echo '男性'; elseif ($gender == '2') echo '女性'; ?></p>
                         <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender, ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
                 </div>
@@ -83,13 +110,8 @@ if ($username === '' || $age === '' || $gender === '' || $content === '') {
             <p class="confirm-text">上記の内容でお間違いなければ、「送信」ボタンを押してください。</p>
 
             <div class="button-div">   
-                <form action="complete.php" method="post" style="display:inline-block; margin-right:10px;">
-                   <input class="form-button" type="submit" value="送信">
-                </form>
-
-                <form action="index.php#inquiry-title" method="get" style="display:inline-block;">
-                   <input class="form-button" type="submit" value="戻る">
-                </form>
+                <input class="form-button" type="submit" value="送信">
+                <input class="form-button" type="button" onclick="history.back()" value="戻る">
             </div>
 
         </form>

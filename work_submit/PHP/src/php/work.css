@@ -632,6 +632,19 @@ span{
     margin:40px;
 }
 
+.to-text{
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.complete-sub-title{
+    text-align: center;
+    font-size: 25px;
+    font-family: serif;
+    font-weight: bold;
+    padding-top: 100px;
+}
+
 footer{
     display: flex;
     align-items: center;

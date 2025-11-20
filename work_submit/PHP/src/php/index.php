@@ -1,69 +1,14 @@
 <?php
-
-$from_confirm = isset($_SERVER['HTTP_REFERER']) && strpos($_SERVER['HTTP_REFERER'], 'confirm.php') !== false;
-
-$is_refresh = isset($_SERVER['HTTP_CACHE_CONTROL']) && $_SERVER['HTTP_CACHE_CONTROL'] === 'max-age=0';
 session_start();
 
-if (!$from_confirm || $is_refresh) {
-    unset($_SESSION['username'], $_SESSION['age'], $_SESSION['gender'], $_SESSION['content']);
-}
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
 
 $username = $_SESSION['username'] ?? '';
-$age = $_SESSION['age'] ?? '';
-$gender = $_SESSION['gender'] ?? '';
-$content = $_SESSION['content'] ?? '';
-
-$errors = [];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $username = $_POST['username'] ?? '';
-    $age = $_POST['age'] ?? '';
-    $gender = $_POST['gender'] ?? '';
-    $content = $_POST['content'] ?? '';
-
-
-    if (empty($username)) {
-        $errors['username'] = 'このフィールドに入力してください。';
-    } elseif (mb_strlen($username) > 30) {
-        $errors['username'] = 'お名前は30文字以内で入力してください';
-    }
-
-    if (empty($age)) {
-    $errors['age'] = '年齢を選択してください。';
-    }
-
-    if (empty($gender)) {
-        $errors['gender'] = 'これらのオプションから選んでください';
-    }
-
-    if(empty($content)) {
-        $errors['content'] = 'このフィールドに入力してください。';
-    } elseif (mb_strlen($content) > 1000) {
-        $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください';
-    }
-
-    if (empty($errors)) {
-        $_SESSION['username'] = $username;
-        $_SESSION['age'] = $age;
-        $_SESSION['gender'] = $gender;
-        $_SESSION['content'] = $content;
-
-        header('Location: confirm.php');
-        exit;
-    }
-}
+$age      = $_SESSION['age'] ?? '';
+$gender   = $_SESSION['gender'] ?? '';
+$content  = $_SESSION['content'] ?? '';
 ?>
-
-<?php if (!empty($errors)): ?>
-<script>
-    window.addEventListener('DOMContentLoaded', () => {
-        location.hash = "#inquiry-title";
-    });
-</script>
-
-<?php endif; ?>
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -156,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p class="content-text content-text-after">果物には美容効果もあります。</p>
                     <p class="content-text content-text-after">酸化はシミ・シワ・たるみの原因になりますが、<span>ぶどう</span>に含まれるアントシアンは体の酸化を防ぎます。</p>
                     <p class="content-text content-text-after">ビタミンCたっぷりの<span>柿</span>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
-                    <p class="content-text content-text-after">知る人ぞ知る<span>カムカム</span>には、美白効果があるエラグ酸が含まれています。></p>
+                    <p class="content-text content-text-after">知る人ぞ知る<span>カムカム</span>には、美白効果があるエラグ酸が含まれています。</p>
                     <p class="content-text content-text-after">色々な果物を調べてみるのも楽しめるかもしれません。</p>
                 </div>
             </div>
@@ -258,7 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     <h2 id="inquiry-title" class="sub-title">お問い合わせ</h2>
     <div class="inquiry">
-        <form class="main-form" action="" method="post">
+        <form class="main-form" action="confirm.php" method="post">
             <div class="form-contents">
                 <div class="form-row">
                     <div class="form-item">

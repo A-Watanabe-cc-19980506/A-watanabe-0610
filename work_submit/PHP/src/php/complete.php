@@ -17,9 +17,10 @@ session_destroy();
     <meta charset="UTF-8">
     <title>送信完了</title>
     <link rel="stylesheet" href="work.css">
+
 </head>
 <body>
-    <h2 class=sub-title style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+    <h2 class="complete-sub-title">お問い合わせいただき、誠にありがとうございました。</h2>
     <a href="index.php">トップへ戻る</a>
 </body>
 </html>
