@@ -63,3 +63,26 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.delete-btn {
+  border: none;
+  background: none;
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  padding: 0;
+}
+
+.label.mt30 {
+    margin-top: 30px;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 4px;
+}
+
+.inline-form { display: inline; }

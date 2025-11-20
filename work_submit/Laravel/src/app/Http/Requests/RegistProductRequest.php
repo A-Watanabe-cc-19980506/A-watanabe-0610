@@ -17,18 +17,27 @@ class RegistProductRequest extends FormRequest
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
     public function rules()
     {
+        $imageRule = $this->isMethod('post') ? 'required' : 'nullable';
+
         return [
             'category_id' => ['required', new CheckCategoryIdRule()],
-            'name' => 'required|max:255',
-            'price' => 'required|digits_between:1,9',
-            'image_path' => 'required',
+            'name'        => 'required|max:255',
+            'price'       => 'required|digits_between:1,9',
+            'image_path'  => $imageRule,
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'category_id.required' => 'カテゴリは必ず入力してください。',
+            'name.required'        => '商品名は必ず入力してください。',
+            'name.max'             => '商品名は255文字以内で入力してください。',
+            'price.required'       => '価格は必ず入力してください。',
+            'price.digits_between' => '価格は1〜9桁の数値で入力してください。',
+            'image_path.required'  => '商品画像は必ず選択してください。（新規登録時）',
         ];
     }
 }

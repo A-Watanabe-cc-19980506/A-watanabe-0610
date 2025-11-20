@@ -14,27 +14,44 @@
                 </div>
                 <div class="center-section">
                 </div>
+
                 <div class="end-section">
                     <ul class="header_ul">
+                        {{-- 共通：お知らせ --}}
                         <li class="header_li">
-                            <a class="li_a" href=" ">お知らせ</a>
+                            <a class="li_a" href="#">お知らせ</a>
                         </li>
+
                         @if (Auth::check())
-                            <form method="POST" action="{{ route('logout') }}" id="logout-form" style="display:none;">
+                            {{-- ▼ 管理者だけ管理画面を表示 --}}
+                            @if (Auth::user()->role == 1)
+                                <li class="header_li">
+                                    <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+                                </li>
+                            @endif
+
+                            {{-- ▼ ログアウト --}}
+                            <form method="POST" action="{{ route('logout') }}" id="logout-form" style="display: none;">
                                 @csrf
                             </form>
 
                             <li class="header_li">
                                 <a class="li_a" href="#"
-                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                ログアウト
+                                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    ログアウト
                                 </a>
                             </li>
+
                         @else
-                            <li class="header_li"><a class="li_a" href="{{ route('login.show') }}">ログイン</a></li>
-                            <li class="header_li"><a class="li_a" href="{{ route('register.show') }}">会員登録</a></li>
+                            {{-- ▼ 未ログイン時 --}}
+                            <li class="header_li">
+                                <a class="li_a" href="{{ route('login.show') }}">ログイン</a>
+                            </li>
+                            <li class="header_li">
+                                <a class="li_a" href="{{ route('register.show') }}">会員登録</a>
+                            </li>
                         @endif
-                    </ul>  
+                    </ul>
                 </div>
             </div>
 
