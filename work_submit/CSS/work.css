@@ -1,10 +1,9 @@
 .backgray{
     background-color: lightgray;
 }
-.list{
-    border-collapse: collapse;
+.list{border-collapse: collapse;
 }
-.表{
+.table-th{
     border-top: solid 1px gray;
     border-left: solid 1px gray;
     border-right: solid 1px gray;  
