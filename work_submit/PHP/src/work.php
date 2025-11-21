@@ -54,7 +54,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 }
-// サニタイズ関数
 function h($str)
 {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
@@ -270,9 +269,9 @@ function h($str)
                         <div class="form-row">
                             <div class="form-item"><strong>お名前</strong></div>
                             <div class="edit-box">
-                                <input class="form-input" type="text" name="name" value="<?php echo h($form_data['name'] ?? ''); ?>">
-                                <?php if (isset($errors['name'])): ?>
-                                    <p class="error-message"><?php echo h($errors['name']); ?></p>
+                                <input class="form-input" type="text" name="name" maxlength=30 required <?php echo h($form_data['name'] ?? ''); ?>>
+                                <?php if (!empty($error['name'])): ?>
+                                    <p class="error-message"><?= h($error['name']) ?></p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -313,7 +312,7 @@ function h($str)
                                     <label for="male">男性</label>
                                 </div>
                                 <div>
-                                    <input type="radio" id="female" name="gender" value="2" <?= (isset($old['gender']) && $old['gender'] === '2') ? 'checked' : '' ?>>
+                                    <input type="radio" id="female" name="gender" value="2" required <?= (isset($old['gender']) && $old['gender'] === '2') ? 'checked' : '' ?>>
                                     <label for="female">女性</label>
                                 </div>
                                 <?php if (!empty($error['gender'])): ?>
@@ -325,7 +324,7 @@ function h($str)
                         <div class="form-row">
                             <div class="form-item"><strong>お問い合わせ内容</strong></div>
                             <div class="edit-box">
-                               <textarea class="form-textarea" name="content" maxlength="1000" required><?= h($old['content'] ?? '') ?></textarea>
+                               <textarea class="form-textarea" name="content" maxlength="1000" required <?= h($old['content'] ?? '') ?>></textarea>
                                 <?php if (!empty($error['content'])): ?>
                                     <p class="form-text" style="color:red;"><?= $error['content'] ?></p>
                                 <?php endif; ?>

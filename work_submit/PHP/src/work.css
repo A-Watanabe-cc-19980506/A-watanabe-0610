@@ -315,6 +315,12 @@ body {
 
 .form-row {
     display: flex;
+    height: 80px;
+}
+
+.form-row-2 {
+    display: flex;
+    text-align: left;
 }
 
 .form-row:last-child {
@@ -342,8 +348,6 @@ body {
 }
 
 .edit-box p {
-    white-space: pre-wrap;
-    word-break: break-all;
     overflow-wrap: break-word;
 }
 
@@ -495,6 +499,10 @@ footer {
     box-shadow: 6px 0 25px rgba(0,0,0,.15);
 }
 
+.error-message{
+    margin: 0;
+    color: red;
+}
 /*サイズ*/
 
 @media screen and (max-width: 400px) {
