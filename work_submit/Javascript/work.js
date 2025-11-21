@@ -1,3 +1,23 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('#nav-open');
+  const drawer = document.querySelector('.nav-drawer');
+  const links = document.querySelectorAll('.global_link');
+  
+  // 開閉切り替え
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    drawer.classList.toggle("active");
+  });
+  
+  // リンククリックで閉じる
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      drawer.classList.remove('active');
+    });
+  });
+});
+
 // フェード
 const fade = document.querySelector('.text_box');
 
