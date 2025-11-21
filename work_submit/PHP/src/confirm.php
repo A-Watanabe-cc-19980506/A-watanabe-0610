@@ -1,6 +1,6 @@
 <?php
 session_start();
-function enter($str) {
+function convertHtml($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 // POST以外のアクセスなら戻す
@@ -58,14 +58,14 @@ $form_data = $_POST;
     <body>
         <div class="inquiry">
             <form id="main-form" action="thanks.php" method="POST">
-                <input type="hidden" name="csrf_token" value="<?= enter($_SESSION['csrf_token']); ?>">
+                <input type="hidden" name="csrf_token" value="<?= convertHtml($_SESSION['csrf_token']); ?>">
                 <div class="form-contents">
                     <div class="form-row-2">
                         <div class="form-item">
                             <strong class="form-item-text">お名前</strong>
                         </div>
                         <div class="edit-box">
-                            <p><?= enter($form_data['name']) ?></p>
+                            <p><?= convertHtml($form_data['name']) ?></p>
                         </div>
                     </div>
                     <div class="form-row-2">
@@ -84,7 +84,7 @@ $form_data = $_POST;
                                     "6" => "60〜69歳",
                                     "7" => "70歳以上",
                                 ];
-                                echo enter($ages[$form_data['age']] ?? '');
+                                echo convertHtml($ages[$form_data['age']] ?? '');
                                 ?>
                             </p>
                             </div>
@@ -100,7 +100,7 @@ $form_data = $_POST;
                                     "1" => "男性",
                                     "2" => "女性"
                                 ];
-                                echo enter($genders[$form_data['gender']] ?? '');
+                                echo convertHtml($genders[$form_data['gender']] ?? '');
                                 ?>
                             </p>
                             </div>
@@ -110,7 +110,7 @@ $form_data = $_POST;
                             <strong class="form-item-text">お問い合わせ内容</strong>
                         </div>
                         <div class="edit-box">
-                            <p><?= nl2br(enter($form_data['content'])) ?></p>
+                            <p><?= nl2br(convertHtml($form_data['content'])) ?></p>
                             </div>
                     </div>
                 </div>
