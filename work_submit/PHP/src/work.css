@@ -315,7 +315,6 @@ body {
 
 .form-row {
     display: flex;
-    height: 80px;
 }
 
 .form-row:last-child {
@@ -339,6 +338,13 @@ body {
     border-right: 1px solid silver;
     border-bottom: 1px solid silver;
     font-family: serif;
+    text-align: left;
+}
+
+.edit-box p {
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-wrap: break-word;
 }
 
 .form-input {

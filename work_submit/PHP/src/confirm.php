@@ -18,7 +18,7 @@ if (empty($_POST["name"])) {
     $error['name'] = "この項目は必須です。";
 }
 elseif (mb_strlen($_POST["name"]) > 30) {
-        $error['name'] = "30文字以内で入力してください。";
+    $error['name'] = "30文字以内で入力してください。";
 }
 if (empty($_POST["age"])) {
     $error['age'] = "この項目は必須です。";
@@ -30,7 +30,7 @@ if (empty($_POST["content"])) {
     $error['content'] = "この項目は必須です。";
 }
 elseif (mb_strlen($_POST["content"]) > 1000) {
-        $error['content'] = "1000文字以内で入力してください。";
+    $error['content'] = "1000文字以内で入力してください。";
 }
 // エラーがあれば入力画面に戻す
 if (!empty($error)) {
@@ -39,6 +39,14 @@ if (!empty($error)) {
     header('Location: work.php#inquiry-link');
     exit();
 }
+$_SESSION['validated_form'] = [
+    'name'    => $_POST['name'],
+    'age'     => $_POST['age'],
+    'gender'  => $_POST['gender'],
+    'content' => $_POST['content'],
+];
+$form_data = $_POST; 
+
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -52,17 +60,14 @@ if (!empty($error)) {
             <form id="main-form" action="thanks.php" method="POST">
                 <input type="hidden" name="csrf_token" value="<?= enter($_SESSION['csrf_token']); ?>">
                 <div class="form-contents">
-                    <!--名前-->
                     <div class="form-row">
                         <div class="form-item">
                             <strong class="form-item-text">お名前</strong>
                         </div>
                         <div class="edit-box">
-                            <p><?= enter($_POST['name']) ?></p>
-                            <input type="hidden" name="name" value="<?= enter($_POST['name']) ?>">
-                        </div>
+                            <p><?= enter($form_data['name']) ?></p>
+                            </div>
                     </div>
-                    <!--年齢-->
                     <div class="form-row">
                         <div class="form-item">
                             <strong class="form-item-text">ご年齢</strong>
@@ -79,13 +84,11 @@ if (!empty($error)) {
                                     "6" => "60〜69歳",
                                     "7" => "70歳以上",
                                 ];
-                                echo enter($ages[$_POST['age']] ?? '');
+                                echo enter($ages[$form_data['age']] ?? '');
                                 ?>
                             </p>
-                            <input type="hidden" name="age" value="<?= enter($_POST['age']) ?>">
-                        </div>
+                            </div>
                     </div>
-                    <!--性別-->
                     <div class="form-row">
                         <div class="form-item">
                             <strong class="form-item-text">性別</strong>
@@ -97,26 +100,23 @@ if (!empty($error)) {
                                     "1" => "男性",
                                     "2" => "女性"
                                 ];
-                                echo enter($genders[$_POST['gender']] ?? '');
+                                echo enter($genders[$form_data['gender']] ?? '');
                                 ?>
                             </p>
-                            <input type="hidden" name="gender" value="<?= enter($_POST['gender']) ?>">
-                        </div>
+                            </div>
                     </div>
-                    <!--お問い合わせ内容-->
                     <div class="form-row">
                         <div class="form-item">
                             <strong class="form-item-text">お問い合わせ内容</strong>
                         </div>
                         <div class="edit-box">
-                            <p><?= nl2br(enter($_POST['content'])) ?></p>
-                            <input type="hidden" name="content" value="<?= enter($_POST['content']) ?>">
-                        </div>
+                            <p><?= nl2br(enter($form_data['content'])) ?></p>
+                            </div>
                     </div>
                 </div>
                 <p class="confirm-message">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button-div">
-                    <input class="form-button" type="submit"  onclick="location.href=thanks.php" value="送信">
+                    <input class="form-button" type="submit" value="送信">
                     <button class="form-button" type="button" onclick="history.back();">戻る</button>
                 </div>
             </form>
