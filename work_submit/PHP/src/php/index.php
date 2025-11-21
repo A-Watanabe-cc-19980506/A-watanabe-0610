@@ -210,7 +210,7 @@ $content  = $_SESSION['content'] ?? '';
                         <strong class="form-item-text">お名前</strong>
                     </div>
                     <div class="form-content">
-                        <input class="form-input" type="text" name="username"required maxlength="30" 
+                        <input class="form-input" type="text" name="username" required maxlength="30" 
                         value="<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>">
 
                         <?php if (isset($errors['username'])): ?>
@@ -259,11 +259,11 @@ $content  = $_SESSION['content'] ?? '';
                     </div>
                     <div class="form-content">
                         <label for="radio1" class="radio-label">
-                            <input class="form-radio" id="radio1" type="radio" name="gender" value="1"required data-tip="これらのオプションから選んでください" <?php if ($gender == 1) echo 'checked';?>>男性
+                            <input class="form-radio" id="radio1" type="radio" name="gender" value="1" required data-tip="これらのオプションから選んでください" <?php if ($gender == 1) echo 'checked';?>>男性
                         </label>
 
                         <label for="radio2" class="radio-label">
-                            <input class="form-radio" id="radio2" type="radio" name="gender" value="2"required data-tip="これらのオプションから選んでください" <?php if ($gender == 2) echo 'checked';?>>女性
+                            <input class="form-radio" id="radio2" type="radio" name="gender" value="2" required data-tip="これらのオプションから選んでください" <?php if ($gender == 2) echo 'checked';?>>女性
                         </label>
                         <?php if (isset($errors['gender'])): ?>
                           <p class="error-text"><?php echo $errors['gender']; ?></p>
@@ -284,7 +284,6 @@ $content  = $_SESSION['content'] ?? '';
                 </div>
 
             </div>
-
             <p class="confirm-text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>   
 
             <div class="button-div">

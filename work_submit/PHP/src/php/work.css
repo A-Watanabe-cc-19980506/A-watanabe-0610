@@ -528,7 +528,7 @@ span{
 
 .form-row{
    display: flex;
-   height: 80px;
+   min-height: 80px;
 }
 
 .form-item{
@@ -547,12 +547,15 @@ span{
     border-top: 1px solid silver;
     border-left: 1px solid  silver;
     border-right: 1px solid  silver;
+    display:flex;
+    flex-direction: column;
 }
 
 .form-input{
     width:100%;
     height: 50%;
     border: 1px solid silver;
+    flex-shrink: 0;
 }
 
 .radio-label{
@@ -572,8 +575,9 @@ span{
 
 .form-textarea{
     width: 100%;
-    height: 70%;
+    height: 65%;
     border: 1px solid silver;
+    flex-shrink: 0;
 }
 
 .form-row:last-child{

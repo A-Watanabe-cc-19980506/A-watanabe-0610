@@ -18,9 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $errors = [];
 
- if (empty($username)) {
+    if (empty($username)) {
         $errors['username'] = 'この項目は必須です。';
-    } 
+    } elseif (mb_strlen($username) > 30) {
+    $errors['username'] = 'お名前は30文字以内で入力してください。';
+    }
+
     if (empty($age)) {
     $errors['age'] = 'この項目は必須です。';
     }
@@ -31,6 +34,8 @@ $errors = [];
 
     if(empty($content)) {
         $errors['content'] = 'この項目は必須です。';
+    }elseif (mb_strlen($content) > 1000) {
+    $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
     }
 
     if (!empty($errors)) {
@@ -70,7 +75,6 @@ $ages = [
                     </div>
                     <div class="confirm-php-content">
                         <p class="to-text"><?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?></p>
-                        <input type="hidden" name="username" value="<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
                 </div>
 
@@ -80,8 +84,6 @@ $ages = [
                     </div>
                     <div class="confirm-php-content">
                         <p class="to-text"><?php echo htmlspecialchars($ages[$age], ENT_QUOTES, 'UTF-8');?></p>
-                        
-                        <input type="hidden" name="age" value="<?php echo htmlspecialchars($age, ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
                 </div>
 
@@ -91,7 +93,6 @@ $ages = [
                     </div>
                     <div class="confirm-php-content">
                         <p class="to-text"><?php if ($gender == '1') echo '男性'; elseif ($gender == '2') echo '女性'; ?></p>
-                        <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender, ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
                 </div>
 
@@ -101,7 +102,6 @@ $ages = [
                     </div>
                     <div class="confirm-php-content">
                         <p class="to-text"><?php echo nl2br(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')); ?></p>
-                        <input type="hidden" name="content" value="<?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
                 </div>
 
