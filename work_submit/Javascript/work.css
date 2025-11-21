@@ -237,7 +237,7 @@ html {
 .explain_area {
     opacity: 0;
     /* 透明 */
-    transition: opacity 3s, ease;
+    transition: opacity 3s ease;
     /* フェード時間と動き */
 }
 
