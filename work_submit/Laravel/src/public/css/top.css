@@ -94,3 +94,7 @@ input[name="tab_item"] {
     display: none;
     width: 100%;
 }
+
+#logout-form {
+    display: none;
+}
