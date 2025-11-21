@@ -60,15 +60,15 @@ $form_data = $_POST;
             <form id="main-form" action="thanks.php" method="POST">
                 <input type="hidden" name="csrf_token" value="<?= enter($_SESSION['csrf_token']); ?>">
                 <div class="form-contents">
-                    <div class="form-row">
+                    <div class="form-row-2">
                         <div class="form-item">
                             <strong class="form-item-text">お名前</strong>
                         </div>
                         <div class="edit-box">
                             <p><?= enter($form_data['name']) ?></p>
-                            </div>
+                        </div>
                     </div>
-                    <div class="form-row">
+                    <div class="form-row-2">
                         <div class="form-item">
                             <strong class="form-item-text">ご年齢</strong>
                         </div>
@@ -89,7 +89,7 @@ $form_data = $_POST;
                             </p>
                             </div>
                     </div>
-                    <div class="form-row">
+                    <div class="form-row-2">
                         <div class="form-item">
                             <strong class="form-item-text">性別</strong>
                         </div>
@@ -105,7 +105,7 @@ $form_data = $_POST;
                             </p>
                             </div>
                     </div>
-                    <div class="form-row">
+                    <div class="form-row-2">
                         <div class="form-item">
                             <strong class="form-item-text">お問い合わせ内容</strong>
                         </div>
