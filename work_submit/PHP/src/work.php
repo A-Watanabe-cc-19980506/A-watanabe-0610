@@ -332,7 +332,7 @@ function h($str)
                     </div>
                     <p class="confirm-text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                     <div class="button-div">
-                        <input class="form-button" type="submit" onclick="location.href=confirm.php" value="送信">
+                        <input class="form-button" type="submit" value="送信">
                     </div>
                 </form>
             </div>

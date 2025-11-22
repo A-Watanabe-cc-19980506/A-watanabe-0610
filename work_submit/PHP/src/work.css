@@ -349,6 +349,7 @@ body {
 
 .edit-box p {
     overflow-wrap: break-word;
+    word-break: break-all;
 }
 
 .form-input {
