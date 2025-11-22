@@ -25,10 +25,22 @@ class RegistProductRequest extends FormRequest
     public function rules()
     {
         return [
-            'category_id' => ['required', new CheckCategoryIdRule()],
-            'name' => 'required|max:255',
-            'price' => 'required|digits_between:1,9',
-            'image_path' => 'required',
+      'category_id' => 'required|exists:categories,id',
+            'name'  => 'required|max:255',
+            'price' => 'required|integer|digits_between:1,9',
+            'image' => 'nullable|image',
+
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'name.required' => '•　商品名は必ず入力してください。',
+            'price.required' => '•　価格は必ず入力してください。',
+            'image.required' => '•　商品画像は必ず入力してください。',
+            'category_id.exists'   => '•　存在しないカテゴリです。', 
+            'price.digits_between'   => '•　価格は1桁から9桁の間で指定してください。',
         ];
     }
 }

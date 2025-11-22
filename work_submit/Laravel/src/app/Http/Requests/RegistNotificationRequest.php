@@ -21,10 +21,23 @@ class RegistNotificationRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
-            'text' => 'required|string',
+            'text'  => 'required|string|max:255',
             'start_at' => 'required|date',
             'end_at' => 'required|date|after_or_equal:start_at',
-            'is_active' => 'sometimes|boolean',
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'title.required' => 'タイトルは必ず入力してください。',
+            'title.max'      => 'タイトルは255文字以内で入力してください。', 
+            'text.required' => 'お知らせ内容は必ず入力してください。',
+            'text.max'      => 'お知らせ内容は255文字以内で入力してください。',
+            'start_at.required' => 'お知らせ開始日は必ず入力してください。',
+            'end_at.required' => 'お知らせ終了日は必ず入力してください。',
+            'end_at.after_or_equal' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。', 
+        ];
+    }
+
 }

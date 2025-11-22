@@ -59,6 +59,11 @@ p{
     font-size: 0.85rem;
 }
 
+.delete-link {
+    color: blue;          
+    text-decoration: underline; 
+}
+
 .product_table th{
     text-align: left;
     padding-right: 40px;

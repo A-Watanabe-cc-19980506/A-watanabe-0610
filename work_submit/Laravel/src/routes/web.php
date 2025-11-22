@@ -18,8 +18,8 @@ Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-Route::prefix('admin')->middleware(['admin'])->group(function () {
-    Route::get('/', [AdminController::class, 'index'])->name('admin.index');
+Route::prefix('admin')->middleware(['admin'])->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::resource('products', ProductController::class)->except(['show']);
     Route::resource('notifications', NotificationController::class)->except(['show']);
 });
