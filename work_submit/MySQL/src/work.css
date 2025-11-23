@@ -609,6 +609,8 @@ footer {
 }
 
 /*追記*/
+
+/*お問い合わせ一覧適用*/
 .list {
   display: flex;
   flex-direction: row;
@@ -631,6 +633,11 @@ footer {
 
 .list_content_content {
   width: 100%;
+}
+
+.list_buck {
+  width: 150px;
+  margin: 50px auto;
 }
 
 @media screen and (max-width: 1024px) {
