@@ -78,7 +78,7 @@ $genderMap = [
             </div>
         </div>
     <?php endforeach; ?>
-    <div list_buck>
+    <div class="list_buck">
         <a href="index.php">メインページに戻る</a>
     </div>
 

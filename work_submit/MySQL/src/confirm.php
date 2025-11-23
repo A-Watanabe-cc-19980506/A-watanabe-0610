@@ -137,9 +137,9 @@ $_SESSION['form'] = ['name' => $name, 'age' => $age, 'gender' => $gender, 'conte
             <input type="hidden" name="display_flg" value="<?php echo $display_flg; ?>">
             <?php
             if ($display_flg == 1) {
-                echo '<span class="display_flg_red">問い合わせを公開する</span>';
+                echo '<span><p class="display_flg_red">問い合わせを公開する</p></span>';
             } else {
-                echo '<span class="display_flg_black">問い合わせを公開しない</span>';
+                echo '<span><p class="display_flg_black">問い合わせを公開しない</p></span>';
             }
             ?>
             <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>

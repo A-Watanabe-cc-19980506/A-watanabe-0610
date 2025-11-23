@@ -596,6 +596,24 @@ footer {
   font-size: 25px;
 }
 
+/*追記*/
+/*入力画面*/
+.form_checkbox {
+  width: 500px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.display_flg {
+  transform: scale(1);
+}
+
+.display_flg_text {
+  font-family: Serif;
+  display: inline;
+}
+
+/*確認画面*/
 .display_flg_red {
   color: red;
   font-family: serif;
@@ -607,8 +625,6 @@ footer {
   font-family: serif;
   text-align: center;
 }
-
-/*追記*/
 
 /*お問い合わせ一覧適用*/
 .list {

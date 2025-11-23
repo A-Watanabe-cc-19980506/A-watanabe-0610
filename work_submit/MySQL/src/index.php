@@ -345,9 +345,9 @@ unset($_SESSION['old']);
                     </div>
                 </div>
                 <!--公開・非公開のチェックボックス-->
-                <div>
-                    <input type="checkbox" name='display_flg' value="1">
-                    <p>問い合わせ内容を公開する</p>
+                <div class="form_checkbox">
+                    <input class="display_flg" type="checkbox" name='display_flg' value="1">
+                    <p class="display_flg_text">問い合わせ内容を公開する</p>
                 </div>
                 <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button_div">
