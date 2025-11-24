@@ -11,4 +11,5 @@ CREATE TABLE contact_info(
     request TEXT NULL COMMENT '要望'
 ) COMMENT = 'お問い合わせ情報' ;
 
+-- Dockerコンテナ内でMySQLコマンドを実行、ローカルのSQLファイルの読み込ませコマンド
 -- docker exec -i db mysql -u user -p database < form_table.sql
