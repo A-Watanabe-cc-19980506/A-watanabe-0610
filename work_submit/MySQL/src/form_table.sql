@@ -1,7 +1,6 @@
 -- データベース使用
 USE database;
 
---
 CREATE TABLE contact_info(
     id INT AUTO_INCREMENT PRIMARY KEY COMMENT 'ユーザーID',
     name VARCHAR(30) NOT NULL COMMENT '名前',
@@ -12,4 +11,4 @@ CREATE TABLE contact_info(
     request TEXT NULL COMMENT '要望'
 ) COMMENT = 'お問い合わせ情報' ;
 
-docker exec -i db mysql -u user -p database < form_table.sql
+-- docker exec -i db mysql -u user -p database < form_table.sql
