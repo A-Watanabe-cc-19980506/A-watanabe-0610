@@ -1,4 +1,4 @@
-document.addEventListener( 'DOMContentLoaded',function(){
+document.addEventListener('DOMContentLoaded',function(){
     const navInput = document.getElementById('nav-input');
     const menuLinks = document.querySelectorAll('#nav-content .global-anchor');
 
@@ -50,3 +50,4 @@ document.addEventListener("DOMContentLoaded",function(){
         });
     });
 });
+

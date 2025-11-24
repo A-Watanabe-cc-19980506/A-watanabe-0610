@@ -168,7 +168,7 @@ html{
     filter: opacity(80%);
     width: 100%;
     height: 35vw;
-    background-image: url('img/main.jpg');
+    background-image: url('main.jpg');
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
@@ -264,17 +264,14 @@ html{
 
 .bg-color1{
     background-color: #ff7f50;
-    transition: background-color 1s;
 }
 
 .bg-color2{
     background-color:#e0c0c0;
-    transition: background-color 2s;
 }
 
 .bg-color3{
     background-color:#D5EAD8;
-    transition: background-color 3s;
 }
 
 .circle-title{
@@ -297,7 +294,6 @@ html{
         width: 90%;
         margin-bottom: 30px;
     }
-
 }
 
 .explain-area{
@@ -475,18 +471,16 @@ span{
         padding: 20px;
     }
 
-
-
     .slider-div1{
-        background-image: url(img/orange.jpg);
+        background-image: url('orange.jpg');
     }
 
     .slider-div2{
-        background-image: url(img/grape.jpg);
+        background-image: url('grape.jpg');
     }
 
     .slider-div3{
-        background-image: url(img/strawberry.jpg);
+        background-image: url('strawberry.jpg');
     }
 
     .fruit-name{
@@ -534,7 +528,7 @@ span{
 
 .form-row{
    display: flex;
-   height: 80px;
+   min-height: 80px;
 }
 
 .form-item{
@@ -553,12 +547,15 @@ span{
     border-top: 1px solid silver;
     border-left: 1px solid  silver;
     border-right: 1px solid  silver;
+    display:flex;
+    flex-direction: column;
 }
 
 .form-input{
     width:100%;
     height: 50%;
     border: 1px solid silver;
+    flex-shrink: 0;
 }
 
 .radio-label{
@@ -578,8 +575,9 @@ span{
 
 .form-textarea{
     width: 100%;
-    height: 100%;
+    height: 65%;
     border: 1px solid silver;
+    flex-shrink: 0;
 }
 
 .form-row:last-child{
@@ -603,10 +601,52 @@ span{
     border: 1px solid silver;
 }
 
-.confirm-text{
+.error-text{
+    color: red;
+  font-size: 15px; 
+  margin-top: 4px;   
+}
+
+.confirm-text {
+    text-align: center;
+    font-family: serif;
+    margin: 40px;
+}
+
+.confirm-php-content {
+    width: 70%;                   
+    padding: 10px;               
+    border-top: 1px solid silver ;
+    border-left: 1px solid silver ;
+    border-right: 1px solid silver ;
+}
+
+.confirm.php-text{
+    display: flex;
+    align-items: center;   
+    justify-content: flex-start; 
+    padding-left: 1em; 
+    margin:0;
+    font-family: serif;
+}
+
+.complete-text{
     text-align: center;
     font-family: serif;
     margin:40px;
+}
+
+.to-text{
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.complete-sub-title{
+    text-align: center;
+    font-size: 25px;
+    font-family: serif;
+    font-weight: bold;
+    padding-top: 100px;
 }
 
 footer{
