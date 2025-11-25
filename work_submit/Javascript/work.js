@@ -30,13 +30,11 @@ btns.forEach((btn, index) => {
 
 window.onload = function()
 {
-  const nav = document.getElementById('nav-open');
+  const nav = document.getElementById('nav-content');
   const  navclo = document.getElementById('nav-close');
 
-  nav.addEventListener('click',function(){
-    nav.classList.remove('nav-open');
+  nav.addEventListener('click',() =>{
+    navclo.click();
   });
-  nav.addEventListener('click',function(){
-    nav.classList.add('nav-close');
-  });
+  
 };
