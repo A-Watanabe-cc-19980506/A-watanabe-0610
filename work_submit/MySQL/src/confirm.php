@@ -134,7 +134,6 @@ $_SESSION['form'] = ['name' => $name, 'age' => $age, 'gender' => $gender, 'conte
                 </div>
             </div>
             <!--公開・非公開チェックボックス-->
-            <input type="hidden" name="display_flg" value="<?php echo $display_flg; ?>">
             <?php
             if ($display_flg == 1) {
                 echo '<span><p class="display_flg_red">問い合わせを公開する</p></span>';
