@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <link rel="stylesheet" href="work.css">
     <title>株式会社LWF</title>
 </head>
@@ -11,22 +11,44 @@
         <p class="company_name">株式会社LWF</p>
         <ul class="link_collection">
             <li class="global_link">
-                <a class="global_anchor">果物のある生活</a>
+                <a href="#lwf_link" class="global_anchor">果物のある生活</a>
             </li>
             <li class="global_link">
-                <a class="global_anchor">果物紹介</a>
+                <a href="#introduction_link" class="global_anchor">果物紹介</a>
             </li>
             <li class="global_link">
-                <a class="global_anchor">お問い合わせ</a>
+                <a href="#inquiry_link" class="global_anchor">お問い合わせ</a>
             </li>
         </ul>
     </nav>
+    <!-- ここからハンバーガー -->
+    <div id="nav-drawer">
+        <input id="nav-input" type="checkbox">
+        <label id="nav-open" for="nav-input">
+            <span></span>
+        </label>
+        <label id="nav-close" for="nav-input"></label>
+        <div id="nav-content">
+            <ul class="link_collection">
+                <li class="global_link">
+                    <a href="#lwf_link" class="global_anchor">果物のある生活</a>
+                </li>
+                <li class="global_link">
+                    <a href="#introduction_link" class="global_anchor">果物紹介</a>
+                </li>
+                <li class="global_link">
+                    <a href="#inquiry_link" class="global_anchor">お問い合わせ</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- メインコンテンツ -->
     <div class="top_area">
         <div class="text_box">
             <p class="top_text">果物のある生活を</p>
         </div>
     </div>
-    <h2 class="sub_title">果物のある生活</h2>
+    <h2 id="lwf_link" class="sub_title">果物のある生活</h2>
     <div class="content_1">
         <div class="content_child">
             <div class="title_bg bg_color_1 title_opacity_1">
@@ -73,7 +95,7 @@
             </div>
         </div>
     </div>
-    <h2 class="sub_title">果物紹介</h2>
+    <h2 id="introduction_link" class="sub_title">果物紹介</h2>
     <div class="gallery">
         <!--ここからオレンジ-->
         <div class="slider_div orange">
@@ -140,7 +162,7 @@
         </div>
     </div>
     <!--ここからボタンつくる-->
-    <dic class="select_area">
+    <div class="select_area">
         <div class="button_cover">
             <div class="select_button orange select_1" onclick="switchFruit('orange')"></div>
         </div>
@@ -150,9 +172,9 @@
          <div class="button_cover">
             <div class="select_button strawberry select_3" onclick="switchFruit('strawberry')"></div>
         </div>
-    </dic>
+    </div>
     <!--ここからお問い合わせ-->
-    <h2 class="sub_title">お問い合わせ</h2>
+    <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
     <div class="inquiry">
         <form id="main_form">
             <div class="form_contents">

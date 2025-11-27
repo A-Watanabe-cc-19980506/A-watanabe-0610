@@ -1,4 +1,18 @@
-//スクロールで要素が表示された時の処理を定義
+// ハンバーガーメニューのメニューをクリックで閉じるやつ
+// まずは要素の取得
+const menuLinks = document.querySelectorAll('#nav-content a.global_anchor');
+const navInput = document.getElementById('nav-input');
+
+// 各リンクにクリックしたらメニューを閉じる動作をつける
+menuLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    navInput.checked =false;
+  });
+});
+
+
+// 果物のある生活
+// スクロールで要素が表示された時の処理を定義
 function showElements(entries, observer) {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -17,11 +31,13 @@ opacityItems.forEach(el => {
   observer.observe(el);
 });
 
+
+//果物紹介
 // クリックしたら果物紹介が切り替わるやつ
 function switchFruit(fruitName) {
 
 // 要素を取得する
-  const allContentDivs = document.querySelectorAll('.slider_div');
+const allContentDivs = document.querySelectorAll('.slider_div');
 
 // 全部非表示にする
 allContentDivs.forEach(content => {
