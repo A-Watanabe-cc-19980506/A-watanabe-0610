@@ -112,35 +112,35 @@ $info = [
 ];
 
 foreach ($info as $student) {
-    echo $student['name']."さんの試験結果は以下になります。<br>";
+  echo $student['name']."さんの試験結果は以下になります。<br>";
 
-    $total_score=0;//合計点数リセット
-    $fuka_count=0;//不可カウントリセット（問題文）
+  $total_score=0;//合計点数リセット
+  $fuka_count=0;//不可カウントリセット（問題文）
      
-    foreach ($student['point'] as $subject => $score) {
-    $total_score += $score;
+foreach ($student['point'] as $subject => $score) {
+  $total_score += $score;
 
-    $grade = '';
-    if ($score >= 80 ) {
-      $grade = '優';
-    } elseif ($score >= 60) {
-      $grade = '良';
-    } elseif ($score >= 30) {
-      $grade = '可';
-    } else { 
-      $grade = '不可';
-      $fuka_count++;
-    }
+  $grade = '';
+  if ($score >= 80 ) {
+    $grade = '優';
+  } elseif ($score >= 60) {
+    $grade = '良';
+  } elseif ($score >= 30) {
+    $grade = '可';
+  } else { 
+    $grade = '不可';
+    $fuka_count++;
+  }
 
-    echo $subject."は".$score."点で、成績は".$grade."です。<br>";
-    }
+  echo $subject."は".$score."点で、成績は".$grade."です。<br>";
+  }
 
-    if ($fuka_count >= 2) {
-      echo "不可が".$fuka_count."つあるので、落第です。<br>";
-    }
-    elseif ($total_score <200) {
-      echo "合計点数が".$total_score."点なので、落第です。<br>";
-    }
+  if ($fuka_count >= 2) {
+    echo "不可が".$fuka_count."つあるので、落第です。<br>";
+  }
+  elseif ($total_score <200) {
+    echo "合計点数が".$total_score."点なので、落第です。<br>";
+  }
   echo "<br>";
 }
 ?>

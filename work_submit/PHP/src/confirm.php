@@ -118,7 +118,7 @@
         </div>
         <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">
-          <input class="form_button" type="submit" name="bth_confirm" value="送信">
+          <input class="form_button" type="submit" value="送信">
           <input class="form_button" type="button" onclick="history.back()" value="戻る">
         </div>
       </form>

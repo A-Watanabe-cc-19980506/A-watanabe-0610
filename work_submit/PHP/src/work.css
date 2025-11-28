@@ -457,6 +457,7 @@ html{
 }
 .form_row_last{
     display: flex;
+    
     height: 110px;
     border-bottom: 1px solid silver;
 }
