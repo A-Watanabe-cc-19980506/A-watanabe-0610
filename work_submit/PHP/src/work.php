@@ -206,7 +206,7 @@ $kind[7] = '70歳以上';
                     </strong>
                   </div>
                   <div class="form_content">
-                    <input class="namebox" type="text" name="name" value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>" maxlength="30" required>
+                    <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>" required maxlength="30">
                     <?php if (isset($errors['name'])): ?>
                       <p class="error">
                         <?= $errors['name'] ?>
@@ -262,21 +262,18 @@ $kind[7] = '70歳以上';
                     <?php endif; ?>
                   </div>
                 </div>
-                <div class="form_row_last">
+                <div class="form_row_last form_row_last2">
                   <div class="form_item">
                     <strong class="form_item_text">
                         お問い合わせ内容                  
                     </strong>
                   </div>
                   <div class="form_content">
-                    <textarea name="contact_body" class="form_textarea" required maxlength="1000">
-                      <?= htmlspecialchars($old['contact_body'] ?? '', ENT_QUOTES) ?>
-                    </textarea>
-
+                    <textarea name="contact_body" class="form_textarea" required maxlength="1000"><?= htmlspecialchars($old['contact_body'] ?? '', ENT_QUOTES) ?></textarea>
                     <?php if (isset($errors['contact_body'])): ?>
-                      <p class="error">
-                        <?= $errors['contact_body']; ?>
-                      </p>
+                    <p class="error">
+                      <?= $errors['contact_body']; ?>
+                    </p>
                     <?php endif; ?>  
                   </div>
                 </div>

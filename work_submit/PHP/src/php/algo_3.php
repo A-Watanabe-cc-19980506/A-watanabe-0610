@@ -77,7 +77,8 @@ $info = [
 -->
 
 <?php
-  $info = [
+  
+$info = [
   [
     'name' => '米田',
     'point' => [

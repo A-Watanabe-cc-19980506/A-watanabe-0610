@@ -1,3 +1,6 @@
+html{
+    scroll-padding-top: 72px;
+}
 /*ナビ全体*/
 #nav_top{
     background-color: aliceblue;
@@ -5,7 +8,7 @@
     top: 0;
     width: 100%;
     height: 10%;
-    z-index: 1000;
+    z-index: 10000;
    display: flex;
    justify-content: space-between;
 }
@@ -19,6 +22,8 @@
 .company_name{
     font-family: serif;
     font-size: 1.5vw;
+    display: inline;
+    font-weight: bold;
 }
 /*ナビ部分余白*/
 .inner_nav{
@@ -131,9 +136,10 @@
     background-image: url(img/main.jpg);
     background-position: center;
     background-repeat: no-repeat;
-    background-size: cover;
+    /*background-size: cover;*/
     width: 100%;
     height: 38vw;
+    margin: 40px auto;
     position: relative;
 }
 .img_box{
@@ -151,9 +157,11 @@
 }
 .sub_title{
     height: 1px;
-    display: block;
-    padding-top: 120px;
-    margin-top: -105px;
+    /*display: block;
+    /*padding-top: 120px;
+    margin-top: -105px;*/
+    padding-top: 40px;
+    margin-top: -20px;
     padding-bottom: 35px;
     font-family: serif;
     text-align: center;
@@ -255,9 +263,11 @@
 }
 #refer_title{/*果物紹介*/
     height: 1px;
-    display: block;
+    /*display: block;
     padding-top: 120px;
-    margin-top: -105px;
+    margin-top: -105px;*/
+    padding-top: 40px;
+    margin-top: -20px;
     padding-bottom: 35px;
     text-align: center;
     font-family: serif;
@@ -292,13 +302,14 @@
     height: 75vh;
     padding: 0 20px;
     box-sizing: border-box;
-    outline: none;
+    /*outline: none;*/
 }
 .fruits_title{
     font-family: serif;
     text-align: center;
     color: white;
     font-size: 2.6vw;
+    margin: 20px 0 0 0;
 }
 .fruits_mintitle{
     font-family: serif;
@@ -332,7 +343,8 @@
     color: white;
     font-size: 1.3vw;
     padding-bottom: 10px;
-    text-align: left;
+    /*text-align: left;*/
+    overflow-wrap: normal;
 }
 .button_box{
     width: 50%;
@@ -351,7 +363,7 @@
     border-radius: 50%;
     margin: auto;
     background-color: orange;
-    transform-origin: center;
+    /*transform-origin: center;*/
     border: none;
 }
 .orenge_button:hover{
@@ -363,7 +375,7 @@
     border-radius: 50%;
     margin: auto;
     background-color: #ba55d3;
-    transform-origin: center;
+    /*transform-origin: center;*/
     border: none;
 }
 .grapes_button:hover{
@@ -375,7 +387,7 @@
     border-radius: 50%;
     margin: auto;
     background-color: #dc143c;
-    transform-origin: center;
+    /*transform-origin: center;*/
     border: none;
 }
 .strawberry_button:hover{
@@ -383,9 +395,11 @@
 }
 #inquiry_link{
     height: 1px;
-    display: block;
+    /*display: block;
     padding-top: 60px;
-    margin-top: -45px;
+    margin-top: -45px;*/
+    padding-top: 40px;
+    margin-top: -20px;
     padding-bottom: 35px;
     text-align: center;
     font-family: serif;
@@ -422,11 +436,10 @@
     border-right: 1px solid silver;
     
 }
-.namebox{
+.form_input{
     width: 100%;
     height: 50%;
     border: solid 1px silver;
-
 }
 .name_1{
     font-size: 8px;
@@ -438,13 +451,16 @@
 }
 .form_textarea{
     width: 100%;
-    height: 80%;
+    height: 70%;
     resize: none;
     border: 1px solid silver;
 }
 .form_row_last{
     display: flex;
-    height: 80px;
+    height: 110px;
+    border-bottom: 1px solid silver;
+}
+.form_row_last2{
     border-bottom: 1px solid silver;
 }
 .confirm_text{

@@ -25,6 +25,8 @@
 
   if($name === ''){
     $errors['name'] = 'この項目は必須です。';
+  } elseif (mb_strlen($name) > 30) {
+      $errors['name'] = '名前は30文字以内で入力してください。';
   }
 
   if($age === ''){
@@ -39,6 +41,8 @@
 
   if($contact_body === ''){
     $errors['contact_body'] = 'この項目は必須です。';
+  } elseif (mb_strlen($contact_body) > 1000) {
+      $errors['contact_body'] = '1000文字以内で入力してください。';
   }
 
   if(!empty($errors)){
@@ -99,7 +103,7 @@
               </div>
             </div>
           </div>
-          <div class="form_row_last">
+          <div class="form_row form_row_last2">
             <div class="form_item">
               <strong class="form_item_text">
                 お問い合わせ内容                  
@@ -114,13 +118,8 @@
         </div>
         <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">
-          <input type="hidden" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES) ?>">
-          <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES) ?>">
-          <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES) ?>">
-          <input type="hidden" name="contact_body" value="<?= htmlspecialchars($contact_body, ENT_QUOTES) ?>">
           <input class="form_button" type="submit" name="bth_confirm" value="送信">
           <input class="form_button" type="button" onclick="history.back()" value="戻る">
-
         </div>
       </form>
     </div>

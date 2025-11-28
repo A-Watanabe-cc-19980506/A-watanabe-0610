@@ -3,12 +3,6 @@
       header('Location: work.php');
       exit;
   }
-
- $name = $_POST['name'] ?? '';
- $age = $_POST['age'] ?? '';
- $gender = $_POST['gender'] ?? '';
- $contact_body = $_POST['contact_body'] ?? '';
-
 ?>
 
 <!DOCTYPE html>
