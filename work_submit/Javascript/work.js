@@ -6,7 +6,7 @@ const navInput = document.getElementById('nav-input');
 // 各リンクにクリックしたらメニューを閉じる動作をつける
 menuLinks.forEach(link => {
   link.addEventListener('click', () => {
-    navInput.checked =false;
+    navInput.checked = false;
   });
 });
 
