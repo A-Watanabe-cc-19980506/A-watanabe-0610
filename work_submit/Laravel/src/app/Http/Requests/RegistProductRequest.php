@@ -31,4 +31,18 @@ class RegistProductRequest extends FormRequest
             'image_path' => 'required',
         ];
     }
+
+            public function messages(): array
+    {
+        return [
+            'category_id.required' => '・カテゴリーは必ず入力してください。',
+            'category_id.exists' => '・存在しないカテゴリです。',
+            'product_name.required' => '・商品名は必ず入力してください。',
+            'product_name.max'=>'・商品名は255文字以内で入力してください',
+            'price.required' => '・価格は必ず入力してください。',
+            'price.digits_between' => '・価格は1桁以上9桁以下で入力してください。',
+            'image_path.required' => '・商品画像は必ず入力してください。',
+            
+        ];
+    }
 }
