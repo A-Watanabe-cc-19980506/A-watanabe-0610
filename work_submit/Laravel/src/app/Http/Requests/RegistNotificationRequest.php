@@ -36,8 +36,7 @@ class RegistNotificationRequest extends FormRequest
             'text.max'      => 'お知らせ内容は255文字以内で入力してください。',
             'start_at.required' => 'お知らせ開始日は必ず入力してください。',
             'end_at.required' => 'お知らせ終了日は必ず入力してください。',
-            'end_at.after_or_equal' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。', 
+            'end_at.after_or_equal' => '・　お知らせ終了日はお知らせ開始日以降の日付を指定してください。', 
         ];
     }
-
 }

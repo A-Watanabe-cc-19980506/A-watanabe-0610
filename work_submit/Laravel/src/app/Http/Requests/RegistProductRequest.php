@@ -24,13 +24,19 @@ class RegistProductRequest extends FormRequest
      */
     public function rules()
     {
-        return [
+        $rules = [
       'category_id' => 'required|exists:categories,id',
             'name'  => 'required|max:255',
             'price' => 'required|integer|digits_between:1,9',
-            'image' => 'nullable|image',
-
         ];
+
+    if ($this->isMethod('post')) {
+        $rules['image'] = 'required|image';
+    } else { 
+        $rules['image'] = 'nullable|image';
+    }
+
+    return $rules;
     }
 
     public function messages()
