@@ -437,7 +437,7 @@ html {
   background-color: #d5ead8;
 }
 
-.form_row:last-child {
+.border {
   border-bottom: 1px solid silver;
 }
 
@@ -451,6 +451,7 @@ html {
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   border-right: 1px solid silver;
+  
   padding-bottom: 19px;
 }
 

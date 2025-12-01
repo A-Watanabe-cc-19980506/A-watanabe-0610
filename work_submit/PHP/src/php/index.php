@@ -289,8 +289,6 @@ unset($_SESSION["errors"], $_SESSION["old"]);
             <div class="form_content">
               <input class="form_input" type="text" name="name" required maxlength="30" />
 
-
-
               <?php if (!empty($errors['name'])): ?>
                 <p class="error"><?= $errors['name'] ?></p>
               <?php endif; ?>
@@ -304,15 +302,14 @@ unset($_SESSION["errors"], $_SESSION["old"]);
               <strong class="form_item_text">ご年齢</strong>
             </div>
             <div class="form_content">
-              <select class="form_select" type="select" name="age" required>
-                <option value="1">20歳未満</option>
-                <option value="2">20~29歳</option>
-                <option value="3">30~39歳</option>
-                <option value="4">40~49歳</option>
-                <option value="5">50~59歳</option>
-                <option value="6">60~69歳</option>
-                <option value="7">70歳以上</option>
+              <select class="form_select" name="age" required>
+                <?php foreach ($ages as $number => $label): ?>
+                  <option value="<?= $number ?>">
+                    <?php echo htmlspecialchars($label, ENT_QUOTES) ?>
+                  </option>
+                <?php endforeach; ?>
               </select>
+
               <?php if (!empty($errors['age'])): ?>
                 <p class="error"><?= $errors['age'] ?></p>
               <?php endif; ?>
@@ -350,7 +347,7 @@ unset($_SESSION["errors"], $_SESSION["old"]);
           </div>
 
           <!-- お問い合わせ内容 -->
-          <div class="form_row">
+          <div class="form_row border">
             <div class="form_item">
               <strong class="form_item_text">お問い合わせ内容</strong>
             </div>
@@ -360,18 +357,17 @@ unset($_SESSION["errors"], $_SESSION["old"]);
               <?php if (!empty($errors['content'])): ?>
                 <p class="error"><?= $errors['content'] ?></p>
               <?php endif; ?>
+
             </div>
-
           </div>
-        </div>
 
-        <p class="confirm_text">
-          上記の内容でお間違いなければ、送信ボタンを押してください。
-        </p>
+          <p class="confirm_text">
+            上記の内容でお間違いなければ、送信ボタンを押してください。
+          </p>
 
-        <div class="button_div">
-          <input class="form_button" type="submit" value="送信" />
-        </div>
+          <div class="button_div">
+            <input class="form_button" type="submit" value="送信" />
+          </div>
       </form>
     </div>
 

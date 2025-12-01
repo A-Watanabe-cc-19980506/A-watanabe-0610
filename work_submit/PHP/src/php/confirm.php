@@ -32,12 +32,32 @@ if (empty($_POST["content"])) {
   $errors["content"] = "この項目は必須です。";
 }
 
+$nameLength = $_POST["name"];
+if (mb_strlen($nameLength) > 30) {
+  $errors["name"] = "30文字以内で入力してください。";
+}
+
+$contentLength = $_POST["content"];
+if (mb_strlen($contentLength) > 1000) {
+  $errors["content"] = "1000文字以内で入力してください。";
+}
+
+if (!isset($_POST['gender']) || !in_array($_POST['gender'], ['1','2'], true)) {
+    $errors["gender"] = "値が不正です。";
+}
+
+if (!array_key_exists($age, $ages)) {
+    $errors['age'] = "値が不正です。";
+}
+
 if (!empty($errors)) {
   session_start();
   $_SESSION["errors"] = $errors;
   header("Location: index.php#inquiry_link");
   exit;
 }
+
+
 
 ?>
 
