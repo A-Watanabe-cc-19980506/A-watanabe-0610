@@ -22,7 +22,7 @@
             @foreach($products as $product)
             <tr>
                 <td>{{ $product->id }}</td>
-                <td class="product_name">{{ $product->product_name }}</td>
+                <td class="product_title">{{ $product->product_name }}</td>
                 <td>{{ $product->category?->name ?? '未設定' }}</td>
                 <td>{{ number_format($product->price) }}円</td>
                 <td>

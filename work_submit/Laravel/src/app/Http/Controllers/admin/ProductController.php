@@ -26,13 +26,6 @@ class ProductController extends Controller
     // 商品登録処理
     public function store(Request $request)
     {
-        $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'product_name' => 'required|string|max:255',
-            'price' => 'required|integer|min:0',
-            'image_path' => 'nullable|image|max:2048',
-        ]);
-
         $product = new Product();
         $product->category_id = $request->category_id;
         $product->product_name = $request->product_name;
@@ -52,24 +45,9 @@ class ProductController extends Controller
             ->with('success', '商品を登録しました。');
     }
 
-    // 商品編集フォーム
-    public function edit($id)
-    {
-        $product = Product::findOrFail($id);
-        $categories = Category::all();
-        return view('admin.products.edit', compact('product', 'categories'));
-    }
-
     // 商品更新処理
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'product_name' => 'required|string|max:255',
-            'price' => 'required|integer|min:0',
-            'image_path' => 'nullable|image|max:2048',
-        ]);
-
         $product = Product::findOrFail($id);
         $product->category_id = $request->category_id;
         $product->product_name = $request->product_name;

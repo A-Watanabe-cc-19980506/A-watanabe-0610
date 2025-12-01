@@ -39,13 +39,6 @@ class NotificationController extends Controller
          return view('admin.notifications.show', compact('notification'));
     }
 
-    // 編集フォーム
-    public function edit($id)
-    {
-        $notification = Notification::findOrFail($id);
-        return view('admin.notifications.edit', compact('notification'));
-    }
-
     // 更新処理
     public function update(UpdateNotificationRequest $request, $id)
     {

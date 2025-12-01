@@ -59,6 +59,19 @@ p {
     font-size: 0.85rem;
 }
 
+.error_msg {
+    color: rgb(255, 0, 0);
+    list-style: none;
+    font-size: 12px;
+}
+
+.product_title {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .product_table th {
     text-align: left;
     padding-right: 40px;
