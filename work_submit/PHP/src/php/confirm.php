@@ -52,12 +52,12 @@ if (mb_strlen($contentLength) > 1000) {
   $errors["content"] = "1000文字以内で入力してください。";
 }
 
-if (!isset($_POST['gender']) || !in_array($_POST['gender'], ['1','2'], true)) {
-    $errors["gender"] = "値が不正です。";
+if (!isset($_POST['gender']) || !in_array($_POST['gender'], ['1', '2'], true)) {
+  $errors["gender"] = "値が不正です。";
 }
 
 if (!array_key_exists($age, $ages)) {
-    $errors['age'] = "値が不正です。";
+  $errors['age'] = "値が不正です。";
 }
 
 if (!empty($errors)) {
@@ -108,19 +108,12 @@ if (!empty($errors)) {
           </div>
           <div class="form_content">
             <p>
-              <?php
-              $age_list = [
-                1 => "20歳未満",
-                2 => "20〜29歳",
-                3 => "30〜39歳",
-                4 => "40〜49歳",
-                5 => "50〜59歳",
-                6 => "60〜69歳",
-                7 => "70歳以上",
-              ];
-
-              echo isset($_POST["age"]) ? $age_list[$_POST["age"]] : "未選択";
+            <p>
+              <?php 
+              echo isset($_POST["age"]) ? htmlspecialchars($ages[$_POST["age"]], ENT_QUOTES) : "未選択" 
               ?>
+            </p>
+
             </p>
           </div>
         </div>
