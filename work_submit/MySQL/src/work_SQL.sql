@@ -4,7 +4,7 @@ FROM
     students;
 
 SELECT
-    COUNT(DISTINCT NAME) AS name_list
+    COUNT(DISTINCT name) AS name_list
 FROM
     students;
 
@@ -17,6 +17,17 @@ GROUP BY
     grade
 ORDER BY
     grade;
+
+SELECT
+    CASE gender
+        WHEN 0 THEN '男'
+        WHEN 1 THEN '女'
+    END AS gend,
+    COUNT(*) AS amount
+FROM
+    students
+GROUP BY
+    gender;
 
 SELECT
     CONCAT (
