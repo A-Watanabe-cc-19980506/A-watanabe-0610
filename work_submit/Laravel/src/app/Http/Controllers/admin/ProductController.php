@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Category;
-use Illuminate\Http\Request;
+use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\UpdateProductRequest;
 
 class ProductController extends Controller
 {
@@ -23,13 +24,15 @@ class ProductController extends Controller
         return view('admin.products.create', compact('categories'));
     }
 
-    // 商品登録処理
-    public function store(Request $request)
+    // 商品登録処理　　　
+    public function store(RegistProductRequest $request)
     {
+        $validated = $request->validated();
+
         $product = new Product();
-        $product->category_id = $request->category_id;
-        $product->product_name = $request->product_name;
-        $product->price = $request->price;
+        $product->category_id = $validated['category_id'];
+        $product->product_name = $validated['product_name'];
+        $product->price = $validated['price'];
 
         // 画像保存
         if ($request->hasFile('image_path')) {
@@ -46,12 +49,15 @@ class ProductController extends Controller
     }
 
     // 商品更新処理
-    public function update(Request $request, $id)
+    public function update(UpdateProductRequest $request, $id)
     {
         $product = Product::findOrFail($id);
-        $product->category_id = $request->category_id;
-        $product->product_name = $request->product_name;
-        $product->price = $request->price;
+
+        $validated = $request->validated();
+
+        $product->category_id = $validated['category_id'];
+        $product->product_name = $validated['product_name'];
+        $product->price = $validated['price'];
 
         // 画像更新
         if ($request->hasFile('image_path')) {
