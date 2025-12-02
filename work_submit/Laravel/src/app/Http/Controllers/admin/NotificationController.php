@@ -12,12 +12,12 @@ class NotificationController extends Controller
     public function index()
     {
         $notifications = Notification::orderBy('start_at', 'asc')->get();
-        return view('admin.notifications.notification', compact('notifications'));
+        return view('admin.notifications.index', compact('notifications'));
     }
 
     public function create()
     {
-        return view('admin.notifications.registration'); 
+        return view('admin.notifications.create'); 
     }
 
     public function store(RegistNotificationRequest $request)

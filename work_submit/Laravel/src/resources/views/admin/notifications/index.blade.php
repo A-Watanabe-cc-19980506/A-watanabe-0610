@@ -17,7 +17,9 @@
       @foreach ($notifications as $notification)
       <tr>
         <td>{{ $notification->id }}</td>
-        <td>{{ $notification->title }}</td>
+        <td title="{{ $notification->title }}">
+        {{ \Illuminate\Support\Str::limit($notification->title, 30, '...') }}
+        </td>
         <td>{{ $notification->start_at ? $notification->start_at->format('Y/m/d') : '-' }}</td>
         <td>{{ $notification->end_at ? $notification->end_at->format('Y/m/d') : '-' }}</td>
         <td><a href="{{ route('admin.notifications.edit', $notification->id) }}">詳細</a></td>
