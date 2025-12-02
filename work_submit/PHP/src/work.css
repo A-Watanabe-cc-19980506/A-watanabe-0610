@@ -1,0 +1,575 @@
+html{
+    scroll-padding-top: 72px;
+}
+/*ナビ全体*/
+#nav_top{
+    background-color: aliceblue;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 10%;
+    z-index: 10000;
+   display: flex;
+   justify-content: space-between;
+}
+.company_box{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ /*会社名*/
+.company_name{
+    font-family: serif;
+    font-size: 1.5vw;
+    display: inline;
+    font-weight: bold;
+}
+/*ナビ部分余白*/
+.inner_nav{
+    margin: 10px 20px 0 0;
+    width: 15px 7.94px 0 0;
+}
+ /*横並び*/
+#menu_list{
+    display: flex;
+    list-style-type: none;
+    padding: 0 ;
+    align-items: center;
+}
+/*ナビ*/
+.link_box{
+    font-family: serif;
+    font-size: 1.1vw;
+    text-decoration: none;
+    color: black;
+}
+.menu_link{
+    padding: 0 15px;
+}
+/*ハンバーガー*/
+#nav_open{
+    position: fixed;
+}
+.nav_unshown{
+    display: none;
+}
+#label_box{
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    vertical-align: middle;
+}
+#label_box span,
+#label_box span:before,
+#label_box span:after {
+    position: absolute;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background: #555;
+    display: block;
+    content: '';
+    cursor: pointer;
+}
+#label_box span:before {
+    bottom: -8px;
+}
+#label_box span:after {
+    bottom: -16px;
+}
+#nav_close{
+    display: none;
+    position: fixed;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    transition: .3s ease-in-out;
+}
+#nav_minbox{
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background: #fff;
+    transition: .3s ease-in-out;
+    -webkit-transform: translateX(-105%);
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+}
+.link_collection{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+.li_navbox{
+    padding: 0 15px;
+}
+.li_navminbox{
+    text-decoration: none;
+    font-family: serif;
+    font-size: 3vw;
+    color: black;
+}
+#nav-input:checked ~ 
+#nav_close {
+    display: block;
+    opacity: .5;
+}
+#nav-input:checked ~ 
+#nav_minbox {
+    -webkit-transform: translateX(0%);
+    transform: translateX(0%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, 15);
+}
+.title_box{
+    filter: opacity(80%);
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    /*background-size: cover;*/
+    width: 100%;
+    height: 38vw;
+    margin: 40px auto;
+    position: relative;
+}
+.img_box{
+    position: absolute;
+    transform: translate(-50%,-50%);
+    top: 50%;
+    left: 50%;
+}
+.top_title{
+    color: white;
+    font-family: serif;
+    font-size: 6vw;
+    font-weight: bold;
+    opacity: 0;
+}
+.sub_title{
+    height: 1px;
+    /*display: block;
+    /*padding-top: 120px;
+    margin-top: -105px;*/
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    font-family: serif;
+    text-align: center;
+}
+#life_main{
+    width: 85%;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+.life_top{
+    width: 33%;
+    border-radius: 8%;
+    border: solid 3px silver;
+    margin-top: 50px;
+}
+.life_top_center{
+    width: 33%;
+    border-radius: 8%;
+    border: solid 3px silver;
+    margin-top: 50px;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+.health_box{
+    width: 100px;
+    height: 100px;
+    background: #ff7f50;
+    border-radius: 50%;
+    margin: auto;
+}
+.health_text{/*健康*/
+    text-align: center;
+    font-family: serif;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+.health_sub_title{
+    font-family: serif;
+    text-align: center;
+}
+.life_memobox{
+    width: 85%;
+    margin: auto;
+    font-family: serif;
+}
+.beauty_box{
+    width: 100px;
+    height: 100px;
+    background: #e0c0c0;
+    border-radius: 50%;
+    margin: auto;
+}
+.beauty_text{/*美容*/
+    font-family: serif;
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+.beauty_sub_title{
+    font-family: serif;
+    text-align: center;
+}
+.gift_box{
+    width: 100px;
+    height: 100px;
+    background: #D5EAD8;
+    border-radius: 50%;
+    margin: auto;
+}
+.gift_text{/*贈品*/
+    font-family: serif;
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+}
+.gift_sub_title{
+    font-family: serif;
+    text-align: center;
+}
+.scroll-trigger{
+    opacity: 0;
+    animation: fade-in 1s ease-in-out forwards;
+    animation-play-state: paused;
+}
+.fade-in-active{
+    animation-play-state: running;
+}
+@keyframes fade-in {
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+#refer_title{/*果物紹介*/
+    height: 1px;
+    /*display: block;
+    padding-top: 120px;
+    margin-top: -105px;*/
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+}
+#fruits_box{/*フルーツ全体*/
+    width: 90%;
+    height: 75vh;
+    margin: auto;
+    position: relative;
+}
+.content {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    visibility: hidden;
+}
+.content.active {
+    visibility: visible;
+}
+.fruits_imgbox{
+    width: 50%;
+    
+}
+.fruits_img{
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;   
+}
+.orenge_text{
+    background-color: orange;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+    /*outline: none;*/
+}
+.fruits_title{
+    font-family: serif;
+    text-align: center;
+    color: white;
+    font-size: 2.6vw;
+    margin: 20px 0 0 0;
+}
+.fruits_mintitle{
+    font-family: serif;
+    color: white;
+    font-size: 1.6vw;
+    margin: 0;
+}
+.grapes_text{
+    background-color: #ba55d3;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+    outline: none;
+}
+.strawberry_text{
+    background-color: #dc143c;
+    width: 50%;
+    height: 75vh;
+    padding: 0 20px;
+    box-sizing: border-box;
+    outline: none;
+}
+.ul_box{
+    list-style: none;
+    padding: 0;
+    flex-direction: column;
+}
+.text_box{
+    font-family: serif;
+    color: white;
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+    /*text-align: left;*/
+    overflow-wrap: normal;
+}
+.button_box{
+    width: 50%;
+    height: 50px;
+    display: flex;
+    margin: 50px auto;
+    justify-content: center;
+}
+.box_button{
+    width: 90px;
+    text-align: center;
+}
+.orenge_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    background-color: orange;
+    /*transform-origin: center;*/
+    border: none;
+}
+.orenge_button:hover{
+    transform: scale(2.0);
+}
+.grapes_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    background-color: #ba55d3;
+    /*transform-origin: center;*/
+    border: none;
+}
+.grapes_button:hover{
+    transform: scale(2.0);
+}
+.strawberry_button{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: auto;
+    background-color: #dc143c;
+    /*transform-origin: center;*/
+    border: none;
+}
+.strawberry_button:hover{
+    transform: scale(2.0);
+}
+#inquiry_link{
+    height: 1px;
+    /*display: block;
+    padding-top: 60px;
+    margin-top: -45px;*/
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+}
+.inquiry{
+    width: 100%;
+    margin: auto;
+}
+.main_form{
+    width: 90%;
+    margin: auto;
+}
+.form_row{
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+.form_item{
+    width: 30%;
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+.form_item_text{
+    font-family: serif;
+    text-align: center;
+}
+.form_content{
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    
+}
+.form_input{
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+}
+.name_1{
+    font-size: 8px;
+}
+.select_age{
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+.form_textarea{
+    width: 100%;
+    height: 70%;
+    resize: none;
+    border: 1px solid silver;
+}
+.form_row_last{
+    display: flex;
+    
+    height: 110px;
+    border-bottom: 1px solid silver;
+}
+.form_row_last2{
+    border-bottom: 1px solid silver;
+}
+.confirm_text{
+    text-align: center;
+    font-family: serif;
+    margin-top: 50px;
+}
+.button_div{
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.form_button{
+    border: 1px solid silver;
+}
+.footer_box{
+    border-top: 1px solid silver;
+    height: 50px;
+}
+.footer_text{
+    text-align: center;
+    font-family: serif;
+    line-height: 25px;
+}
+.long_text{
+    word-break: break-all;
+}
+.to_complete{
+    margin-top: 50px;
+    text-align: center;
+    font-family: serif;
+    font-size: 25px;
+}
+/*完了画面*/
+.sss{
+    height: 1px;
+    padding-top: 40px;
+    margin-top: 50px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: serif;
+}
+.error{
+    margin: 0;
+    color: red;
+}
+@media screen and (max-width: 1024px){
+    .title_box{
+        background-size: 100%;
+    }
+    #life_main{
+        display: block;
+    }
+    .life_top_center{
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+    }
+    .life_top{
+        width: 100%;
+    }
+}
+@media screen and (max-width: 400px){
+    #nav_top{
+        display: none;
+    }
+    #nav_open{
+        z-index: 10002;
+    }
+    .top_title{
+        font-size: 5.5vw;
+    }
+    .fruits_imgbox{
+        display: none;
+    }
+    .orenge_text{
+        background-image: url(img/orange.jpg);
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .fruits_title{
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .fruits_mintitle{
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .ul_box{
+        list-style: none;
+        padding: 0;
+    }
+    .text_box{
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+    .grapes_text{
+        background-image: url(img/grape.jpg);
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .strawberry_text{
+        background-image: url(img/strawberry.jpg);
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+}
