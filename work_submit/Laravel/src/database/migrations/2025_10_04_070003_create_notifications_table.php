@@ -14,14 +14,13 @@ class CreateNotificationsTable extends Migration
     public function up()
     {
         Schema::create('notifications', function (Blueprint $table) {
-            $table->bigIncrements('id'); 
-            $table->string('title', 255);       
-            $table->text('text');              
-            $table->date('start_at');         
-            $table->date('end_at');             
-            $table->boolean('is_active')->default(true); 
-            $table->timestamps(); 
-            $table->softDeletes(); 
+          $table->bigIncrements('id')->notNullable();        
+          $table->string('title', 255)->notNullable();      
+          $table->string('text', 255)->notNullable();       
+          $table->date('start_at')->notNullable();
+          $table->date('end_at')->notNullable();        
+          $table->timestamps();                             
+          $table->softDeletes();          
         });
     }
 

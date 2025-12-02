@@ -21,6 +21,11 @@
     width: 50%;
 }
 
+.hidden-form {
+    display: none;
+}
+
+
 .label{
     font-size: 0.9rem;
     font-weight:bold;

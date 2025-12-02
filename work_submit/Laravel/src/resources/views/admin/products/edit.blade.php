@@ -19,7 +19,7 @@
          <span>{{ $product->category->name ?? '-' }}</span>
          <input type="hidden" name="category_id" value="{{ $product->category_id }}">
 
-        <p class="label" style="margin-top:30px;">商品画像</p>
+        <p class="label">商品画像</p>
          @if($product->image_path)
         <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="product_div">
         @endif

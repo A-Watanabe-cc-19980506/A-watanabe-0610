@@ -23,7 +23,7 @@
             <td>{{$product->price}}</td>
             <td><a href="{{ route('admin.products.edit', $product->id) }}">詳細</a></td>
             <td>
-                <form id="delete-form-{{ $product->id }}"action="{{ route('admin.products.destroy', $product->id) }}" method="POST" style="display:none;">
+                <form id="delete-form-{{ $product->id }}"action="{{ route('admin.products.destroy', $product->id) }}" method="POST" class="hidden-form">
                     @csrf
                     @method('DELETE')
                 </form>    
