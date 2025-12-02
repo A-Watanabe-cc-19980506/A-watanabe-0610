@@ -6,13 +6,21 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
 
-// 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth', 'can:isAdmin']], function () {
-// 管理画面トップ（ダッシュボード）　
-Route::get('/', [AdminController::class, 'index'])->name('index');
-Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
-}); 
+//管理画面
+Route::prefix('admin')
+     ->name('admin.')
+     ->middleware(['auth', 'can:isAdmin'])
+     ->group(function () {
+
+    // 管理画面トップ
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    // 商品管理
+    Route::resource('products', ProductController::class);
+    // お知らせ管理
+   Route::resource('notifications', NotificationController::class);
+});
 
 // ログイン
 Route::get('/login', [LoginController::class, 'login'])->name('login.form');
