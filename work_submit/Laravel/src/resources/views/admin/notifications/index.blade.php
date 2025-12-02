@@ -24,7 +24,7 @@
         <td>{{ $notification->end_at ? $notification->end_at->format('Y/m/d') : '-' }}</td>
         <td><a href="{{ route('admin.notifications.edit', $notification->id) }}">詳細</a></td>
         <td>
-          <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notifications.destroy', $notification->id) }}" method="POST" style="display:none;">
+          <form id="delete-form-{{ $notification->id }}" action="{{ route('admin.notifications.destroy', $notification->id) }}" method="POST" class="hidden-form">
             @csrf
             @method('DELETE')
           </form>
