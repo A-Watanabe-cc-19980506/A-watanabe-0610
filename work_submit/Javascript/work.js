@@ -25,16 +25,13 @@ btns.forEach((btn, index) => {
     sliders[index].classList.remove('slider_div_hide');
   });
 });
-
-
-
 window.onload = function()
 {
-  const nav = document.getElementById('nav-content');
-  const  navclo = document.getElementById('nav-close');
-
-  nav.addEventListener('click',() =>{
-    navclo.click();
+  const navclo = document.getElementById('nav-close');
+  const gas = document.querySelectorAll('.grobal_anchor');
+  gas.forEach((ga) => {
+    ga.addEventListener('click',() =>{
+      navclo.click();
+    });
   });
-  
 };
