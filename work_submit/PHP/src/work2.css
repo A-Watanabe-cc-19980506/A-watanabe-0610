@@ -1,0 +1,162 @@
+head {
+    display: none;
+}
+
+title {
+    display: none;
+}
+
+link {
+    display: none;
+}
+
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+
+.inquiry {
+    width: 100%;
+    margin: auto;
+}
+
+#main_form {
+    margin: auto;
+    width: 90%;
+}
+
+form {
+    display: block;
+    margin-top: 0em;
+    unicode-bidi: isolate;
+    margin-block-end: 1em;
+}
+
+input:not([type="image" i]) {
+    box-sizing: border-box;
+}
+
+input[type="hidden" i] {
+    display: none !important;
+}
+
+input:not([type="image" i], [type="range" i], [type="checkbox" i], [type="radio" i]) {
+    overflow-clip-margin: 0px !important;
+    overflow: clip !important;
+}
+
+input[type="hidden" i] {
+    appearance: none;
+    background-color: initial;
+    cursor: default;
+    padding: initial;
+    border: initial;
+}
+
+input:not([type="file" i], [type="image" i], [type="checkbox" i], [type="radio" i]) {}
+
+input {
+    font-style: normal;
+    font-variant-ligatures: normal;
+    font-variant-caps: normal;
+    font-variant-numeric: normal;
+    font-variant-east-asian: normal;
+    font-variant-alternates: normal;
+    font-variant-position: normal;
+    font-variant-emoji: normal;
+    font-weight: normal;
+    font-stretch: normal;
+    font-size: normal;
+    font-family: normal;
+    font-optical-sizing: normal;
+    font-size-adjust: normal;
+    font-kerning: normal;
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    text-rendering: auto;
+    color: fieldtext;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: normal;
+    text-transform: none;
+    text-indent: 0px;
+    text-shadow: none;
+    display: inline-block;
+    text-align: start;
+    appearance: auto;
+    -webkit-rtl-ordering: logical;
+    cursor: text;
+    background-color: field;
+    margin: 0em 0em 0em 0em;
+    padding: 1px 0px;
+    border-width: 2px;
+    border-style: inset;
+    border-color: light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
+    border-image: initial;
+    padding-block: 1px;
+    padding-inline: 2px;
+}
+
+.form_row {
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.form_item_text {
+    font-family: Serif;
+    text-align: center;
+}
+
+.form_content {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.confirm_text {
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+}
+
+.to_complete {
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
+}
+
+p {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
+
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button {
+    margin: auto;
+    border: solid 1px silver;
+}
