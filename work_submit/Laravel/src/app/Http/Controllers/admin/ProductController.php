@@ -13,44 +13,40 @@ class ProductController extends Controller
 {
     /**
      * 
-     * 
      */
     public function index()
     {
-        $products = Product::with('category')->orderBy('id', 'desc')->get();
+        $products = Product::with('category')->orderBy('id', 'asc')->get();
         return view('admin.products.index', compact('products'));
     }
 
     /**
      * 
-     * 
      */
     public function create()
     {
         $categories = Category::all();
-        return view('admin.products.create', compact('categories'));
+        $products = Product::with('category')->get();
+        return view('admin.products.create', compact('categories', 'products'));
     }
 
     /**
-     * 
      * 
      */
     public function store(RegistProductRequest $request)
     {
         $data = $request->validated();
 
-        // 
-        if ($request->hasFile('image_path')) {
-            $data['image_path'] = $request->file('image_path')->store('products', 'public');
+        if ($request->hasFile('image')) {
+            $data['image_path'] = $request->file('image')->store('products', 'public');
         }
 
         Product::create($data);
 
-        return redirect()->route('products.index')->with('success', '商品を登録しました。');
+        return redirect()->route('admin.products.index')->with('success', '商品を登録しました。');
     }
 
     /**
-     * 
      * 
      */
     public function edit(Product $product)
@@ -61,39 +57,38 @@ class ProductController extends Controller
 
     /**
      * 
-     * 
      */
     public function update(RegistProductRequest $request, Product $product)
     {
-        $data = $request->validated();
+        $data = $request->only(['name', 'price','category_id']);
 
         
-        if ($request->hasFile('image_path')) {
-            
+        if ($request->hasFile('image')) {
+
+          
             if ($product->image_path) {
                 Storage::disk('public')->delete($product->image_path);
             }
-            $data['image_path'] = $request->file('image_path')->store('products', 'public');
+
+            $data['image_path'] = $request->file('image')->store('products', 'public');
         }
 
         $product->update($data);
 
-        return redirect()->route('products.index')->with('success', '商品を更新しました。');
+        return redirect()->route('admin.products.index') ->with('success', '商品を更新しました。');
     }
 
     /**
      * 
-     * 
      */
     public function destroy(Product $product)
     {
-       
         if ($product->image_path) {
             Storage::disk('public')->delete($product->image_path);
         }
 
         $product->delete();
 
-        return redirect()->route('products.index')->with('success', '商品を削除しました。');
+        return redirect()->route('admin.products.index')->with('success', '商品を削除しました。');
     }
 }

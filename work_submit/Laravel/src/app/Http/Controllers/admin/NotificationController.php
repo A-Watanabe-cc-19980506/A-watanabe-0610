@@ -11,13 +11,13 @@ class NotificationController extends Controller
     
     public function index()
     {
-        $notifications = Notification::orderBy('start_at', 'desc')->get();
-        return view('admin.notifications.index', compact('notifications'));
+        $notifications = Notification::orderBy('start_at', 'asc')->get();
+        return view('admin.notifications.notification', compact('notifications'));
     }
 
     public function create()
     {
-        return view('admin.notifications.create'); 
+        return view('admin.notifications.registration'); 
     }
 
     public function store(RegistNotificationRequest $request)
@@ -25,7 +25,7 @@ class NotificationController extends Controller
         $data = $request->validated(); 
         Notification::create($data);
 
-        return redirect()->route('admin.index')->with('success', 'お知らせを登録しました。');
+        return redirect()->route('admin.notifications.index')->with('success', 'お知らせを登録しました。');
     }
 
     public function edit(Notification $notification)
@@ -38,12 +38,12 @@ class NotificationController extends Controller
         $data = $request->validated();
         $notification->update($data);
 
-        return redirect()->route('admin.index')->with('success', 'お知らせを更新しました。');
+        return redirect()->route('admin.notifications.index')->with('success', 'お知らせを更新しました。');
     }
 
     public function destroy(Notification $notification)
     {
         $notification->delete();
-        return redirect()->route('admin.index')->with('success', 'お知らせを削除しました。');
+        return redirect()->route('admin.notifications.index')->with('success', 'お知らせを削除しました。');
     }
 }
