@@ -1,0 +1,59 @@
+/* 全体 */
+.list_all{
+  display: flex;
+  width: 100%;
+}
+
+/* コンテンツごと */
+.contact_data{
+  display: flex;
+  min-height: 80px;
+  width: 10px;
+  height: auto;
+  border-bottom: solid silver 1px;
+}
+
+
+/* 各項目_div */
+.age_list{
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.gender_list{
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.question_list{
+  padding: 10px;
+  border-top: 1px solid silver;
+  background-color: #D5EAD8;
+  width: 2.5%;
+}
+
+/* 項目テキスト */
+.form_item_text{
+  font-family: serif;
+  text-align: center;
+}
+
+/* 内容 */
+.list_text{
+  margin: auto;
+}
+
+.question_text{
+  word-break: break-all;
+}
+
+/* メインに戻る */
+.return_link{
+  width: 150px;
+  margin: 50px auto;
+}
