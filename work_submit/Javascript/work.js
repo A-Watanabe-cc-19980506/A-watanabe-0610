@@ -11,7 +11,6 @@ const Fadelnelements = () => {
       }
   });
 };
-window.addEventListener("load",Fadelnelements);
 window.addEventListener("scroll",Fadelnelements);
 
 //画像切り替え
@@ -25,13 +24,14 @@ btns.forEach((btn, index) => {
     sliders[index].classList.remove('slider_div_hide');
   });
 });
+
 window.onload = function()
 {
-  const navclo = document.getElementById('nav-close');
+  const navclo = document.getElementById('nav-input');
   const gas = document.querySelectorAll('.grobal_anchor');
   gas.forEach((ga) => {
     ga.addEventListener('click',() =>{
-      navclo.click();
+      navclo.checked = false;
     });
   });
 };
