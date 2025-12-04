@@ -257,24 +257,19 @@ unset($_SESSION['original']);
                         <?php endif; ?>
                     </div>
                 </div>
-
-              <!-- 性別 -->
+                
+ <!-- 性別 -->
 <div class="form_row">
-    <div class="form_item">
-        <strong class="form_item_text">性別</strong>
+  <div class="form_item">
+    <strong class="form_item_text">性別</strong>
+  </div>
+  <div class="form_content">
+    <div>
+      <input class="form_radio" id="radio1" type="radio" name="gender" value="1" if echo>>
+      <label for="radio1">男性</label>
     </div>
-    <div class="form_content">
-        <div>
-            <input
-                class="form_radio"
-                id="radio1"
-                type="radio"
-                name="gender"
-                value="1"
-                <?php if (isset($original['gender']) && $original['gender'] == '1') echo 'checked'; ?>
-            >
-            <label for="radio1">男性</label>
-        </div>
+  </div>
+</div>
         <div>
             <input
                 class="form_radio"
@@ -305,7 +300,7 @@ unset($_SESSION['original']);
                         <textarea
                             class="form_textarea"
                             name="contact"
-                            maxlength="1000"
+                            maxleng="1000"
                         ><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
 
                         <?php if (isset($flash['contact'])): ?>
