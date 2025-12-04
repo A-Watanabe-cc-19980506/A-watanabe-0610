@@ -257,38 +257,43 @@ unset($_SESSION['original']);
                         <?php endif; ?>
                     </div>
                 </div>
-                
- <!-- 性別 -->
-<div class="form_row">
-  <div class="form_item">
-    <strong class="form_item_text">性別</strong>
-  </div>
-  <div class="form_content">
-    <div>
-      <input class="form_radio" id="radio1" type="radio" name="gender" value="1" if echo>>
-      <label for="radio1">男性</label>
-    </div>
-  </div>
-</div>
-        <div>
-            <input
-                class="form_radio"
-                id="radio2"
-                type="radio"
-                name="gender"
-                value="2"
-                <?php if (isset($original['gender']) && $original['gender'] == '2') echo 'checked'; ?>
-            >
-            <label for="radio2">女性</label>
-        </div>
+                <!-- 性別 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">性別</strong>
+                    </div>
+                    <div class="form_content">
+                        <div>
+                            <input
+                                class="form_radio"
+                                id="radio1"
+                                type="radio"
+                                name="gender"
+                                value="1"
+                                <?php if (isset($original['gender']) && $original['gender'] == '1') echo 'checked'; ?>
+                            >
+                            <label for="radio1">男性</label>
+                        </div>
 
-        <?php if (isset($flash['gender'])): ?>
-            <p class="error_gender">
-                <?php echo htmlspecialchars($flash['gender'], ENT_QUOTES, 'UTF-8'); ?>
-            </p>
-        <?php endif; ?>
-    </div>
-</div>
+                        <div>
+                            <input
+                                class="form_radio"
+                                id="radio2"
+                                type="radio"
+                                name="gender"
+                                value="2"
+                                <?php if (isset($original['gender']) && $original['gender'] == '2') echo 'checked'; ?>
+                            >
+                            <label for="radio2">女性</label>
+                        </div>
+
+                        <?php if (isset($flash['gender'])): ?>
+                            <p class="error_gender">
+                                <?php echo htmlspecialchars($flash['gender'], ENT_QUOTES, 'UTF-8'); ?>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </div>
 
 
                 <!-- お問い合わせ内容 -->
