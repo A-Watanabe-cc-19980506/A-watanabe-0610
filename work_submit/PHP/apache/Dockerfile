@@ -1,5 +1,5 @@
 # image
-FROM php:7.4.8-apache
+FROM php:8.2.29-apache
 
 RUN apt-get update && apt-get install -y \
     libonig-dev \
