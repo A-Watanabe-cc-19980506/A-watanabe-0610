@@ -209,7 +209,7 @@ unset($_SESSION['original']);
                             type="text"
                             name="name"
                             value="<?php echo isset($original['name']) ? htmlspecialchars($original['name'], ENT_QUOTES, 'UTF-8') : ''; ?>"
-                            
+                            maxlength="30"
                         >
                         <p class="form_text">例)山田 太郎</p>
 
@@ -305,6 +305,7 @@ unset($_SESSION['original']);
                         <textarea
                             class="form_textarea"
                             name="contact"
+                            maxlength="1000"
                         ><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
 
                         <?php if (isset($flash['contact'])): ?>
