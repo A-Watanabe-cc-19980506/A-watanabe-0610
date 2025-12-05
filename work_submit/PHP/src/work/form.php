@@ -305,7 +305,7 @@ unset($_SESSION['original']);
                         <textarea
                             class="form_textarea"
                             name="contact"
-                            maxleng="1000"
+                            maxlength="1000"
                         ><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
 
                         <?php if (isset($flash['contact'])): ?>
