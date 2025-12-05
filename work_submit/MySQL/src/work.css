@@ -623,3 +623,11 @@ footer{
 .public_sentence{
   display:inline;
 }
+
+/* 公開・非公開 */
+.public_center {
+  width: 100%;
+  display: flex !important;
+  justify-content: center !important;
+}
+

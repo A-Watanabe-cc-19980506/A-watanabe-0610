@@ -95,3 +95,10 @@ strong{
 .display_flg_black{
   color: black;
 }
+
+.public_center {
+  width: 100%;
+  display: block;
+  text-align: center;   
+}
+

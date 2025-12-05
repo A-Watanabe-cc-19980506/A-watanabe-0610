@@ -45,7 +45,7 @@ students.name AS name,
 SUM(scores.score) AS sum_all
 -- ２つのテーブルを結合
 FROM students JOIN scores
-ON students.id = scores.id
+ON students.id = scores.student_id
 -- students idを基準にグループ
 GROUP BY students.id;
 

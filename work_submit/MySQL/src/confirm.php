@@ -68,6 +68,8 @@ $gender_label = $genders[intval($gender)] ?? '';
 
 unset($_SESSION['errors']);
 
+$_SESSION['form'] = $_POST;
+
 ?>
 
 <!DOCTYPE html>
@@ -122,14 +124,16 @@ unset($_SESSION['errors']);
       </div> 
 
       <!-- 公開・非公開 -->
-      <input type="hidden" name="display_flg" value="<?php echo $display_flg;?>">
-      <?php
-      if($display_flg == 1){
-        echo '<p class="display_flg_red">問い合わせを公開する</p>';
-      }else{
-        echo '<p class="display_flg_black">問い合わせを公開しない</p>';
-      }
-      ?>
+      <div class="public_center">
+        <input type="hidden" value="<?php echo $display_flg;?>">
+        <?php
+        if($display_flg == 1){
+          echo '<p class="display_flg_red">問い合わせを公開する</p>';
+        }else{
+          echo '<p class="display_flg_black">問い合わせを公開しない</p>';
+        }
+        ?>
+      </div>
 
       <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
