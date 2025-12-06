@@ -26,7 +26,7 @@ try{
   $stmt->bindValue(':display_flg', isset($form['display_flg']) && $form['display_flg'] === '1' ? 1 : 0, PDO::PARAM_BOOL);
   $stmt->execute();
 } catch (PDOException $e) {
-  echo "失敗しました: " . $e->getMessage();
+  echo "レコード登録に失敗: " . $e->getMessage();
   exit;
 }
 
@@ -38,7 +38,7 @@ unset($_SESSION['form']);
 <html lang="ja">
   <head>
     <meta charset="utf-8">
-     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     <link rel="stylesheet" href="complete.css">
     <title>送信完了</title>
   </head>

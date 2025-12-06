@@ -8,7 +8,15 @@
 .contact_data{
   display: flex;
   min-height: 80px;
-  width: 10px;
+  width: 20%;
+  height: auto;
+  border-bottom: solid silver 1px;
+}
+
+.question_data{
+  display: flex;
+  min-height: 80px;
+  width: 60%;
   height: auto;
   border-bottom: solid silver 1px;
 }
@@ -56,4 +64,27 @@
 .return_link{
   width: 150px;
   margin: 50px auto;
+}
+
+/* 年齢・性別の右側 */
+.list_contact_text,
+.list_gender_contact {
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  display: flex;
+  align-items: center;
+}
+
+/* 質問の右側 */
+.list_question_contact {
+  padding: 10px;
+  width: 97.5%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  display: flex;
+  align-items: center;
 }

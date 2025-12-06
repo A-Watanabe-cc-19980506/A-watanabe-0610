@@ -37,7 +37,7 @@ $genders = [
     <meta charset="utf-8">
     <title>お問い合わせ確認画面</title>
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-    <link rel="stylesheet" href="confirm.css">
+    <link rel="stylesheet" href="list.css">
   </head>
   <body>
     <!-- データが空 -->
@@ -51,6 +51,8 @@ $genders = [
 
     <?php foreach ($contacts as $contact):?>
       <p>No.<?= $number ?></p>
+      <!-- ループの中で$numberを1つ減らす -->
+      <?php $number--; ?>
       
       <div class="list_all">
         <!-- 年齢 -->
