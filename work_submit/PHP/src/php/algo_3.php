@@ -77,8 +77,8 @@ $info = [
 -->
 
 <?php
-$info = [
-  [
+ $info = [
+   [
     'name' => '米田',
     'point' => [
       '国語' => 40,
@@ -87,9 +87,9 @@ $info = [
       '理科' => 20,
       '社会' => 30,
     ]
-    ],
+   ],
 
- [
+   [
     'name' => '麦田',
     'point' => [
       '国語' => 40,
@@ -98,9 +98,9 @@ $info = [
       '理科' => 100,
       '社会' => 70,
     ]
-    ],
+   ],
 
- [
+   [
     'name' => '肉倉',
     'point' => [
       '国語' => 80,
@@ -109,25 +109,25 @@ $info = [
       '理科' => 100,
       '社会' => 70,
     ]
-    ],
-  ];
+   ],
+ ];
 
-foreach($info as $student) {
-  $name = $student['name'];
-  $points = $student['point'];
-  $total = 0;
-  $count =0;
+ foreach($info as $student) {
+   $name = $student['name'];
+   $points = $student['point'];
+   $total = 0;
+   $count = 0;
 
-  echo "{$name}さんの試験結果は以下になります。";
-  echo "<br>";
+    echo "{$name}さんの試験結果は以下になります。";
+    echo "<br>";
 
-  foreach ($points as $subject => $score) {
+   foreach ($points as $subject => $score) {
     if ($score >= 80) {
-      $grade ='優';
+      $grade = '優';
     } elseif ($score >= 60) {
       $grade = '良';
     } elseif ($score >= 30) {
-      $grade ='可';
+      $grade = '可';
     } else {
       $grade = '不可';
       $count++;
@@ -136,13 +136,13 @@ foreach($info as $student) {
     echo "{$subject}は{$score}点で、成績は{$grade}です。";
     echo "<br>";
     $total += $score;
-  }
+   }
 
-  if ($count >= 2) {
+   if ($count >= 2) {
     echo "不可が{$count}つあるので、落第です。<br>";
-  } elseif ($count <= 1 && $total < 200) {
+   } elseif ($total < 200) {
     echo "合計点数が{$total}点なので、落第です。<br>";
+   }
+    echo "<br>";
   }
-  echo "<br>";
-}
 ?>

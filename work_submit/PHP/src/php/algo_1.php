@@ -27,7 +27,7 @@ echo $sum2;
 echo '<br>';
 
 $list3 = array(2000,2010,2030,2040);
-$sum3 =0;
+$sum3 = 0;
 
 foreach($list3 as $number) {
     $sum3 += $number;
