@@ -20,12 +20,12 @@ table, th, td {
 ul{
   padding-left:0;
 }
-
+/*リストの点削除*/
 li{
   list-style:none;
 }
-/* 色を変える */
-li .language_li:hover{
+/* カーソル合わせた時に色を変える */
+.language_li:hover{
     color: red;
 }
 
@@ -65,7 +65,7 @@ li .language_li:hover{
     background-color: lightgray;
     transform: rotateZ(45deg);
     scale: 0.71;
-}
+}  
 .right_top{
     position: absolute;
     top: 0;
