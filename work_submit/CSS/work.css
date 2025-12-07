@@ -20,12 +20,12 @@ table, th, td {
 ul{
   padding-left:0;
 }
-/*リストの点削除*/
+
 li{
   list-style:none;
 }
-/* カーソル合わせた時に色を変える */
-.language_li:hover{
+/* 色を変える */
+li .language_li:hover{
     color: red;
 }
 
