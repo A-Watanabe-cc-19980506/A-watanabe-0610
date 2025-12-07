@@ -1,14 +1,12 @@
 //top
 const maintext = document.getElementsByClassName('top_text')[0];
-maintext.classList.add('top_text_after');
-console.log(maintext); //top_text_afterを追加
+maintext.classList.add('top_text_after'); //top_text_afterを追加
 
 //JS③円のアニメーション
 const round = document.getElementsByClassName('title_bg');
 round[0].classList.add('bg_color_1')
 round[1].classList.add('bg_color_2')
-round[2].classList.add('bg_color_3')
-console.log(round); //丸の背景を追加
+round[2].classList.add('bg_color_3') //丸の背景を追加
 
 //JS③文字フェードイン
 
