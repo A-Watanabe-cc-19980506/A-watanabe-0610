@@ -65,7 +65,7 @@ li .language_li:hover{
     background-color: lightgray;
     transform: rotateZ(45deg);
     scale: 0.71;
-}  
+}
 .right_top{
     position: absolute;
     top: 0;
