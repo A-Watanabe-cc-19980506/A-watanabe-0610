@@ -54,7 +54,6 @@ buttons.forEach((button,i)=>{
 
  //ハンバーガーのメニューを取得
 const menu_lists = document.getElementsByClassName('global_link');
-console.log (menu_lists) //345番が対象
 
 // チェックボックス
 const navInput = document.getElementById('nav-input');
