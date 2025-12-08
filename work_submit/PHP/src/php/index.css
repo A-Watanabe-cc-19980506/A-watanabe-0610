@@ -167,7 +167,7 @@ body {
     filter: opacity(80%);
     width: 100%;
     height: 38vw;
-    background-image: url('../work_submit/Javascript/img/main.jpg');
+    background-image: url('img/main.jpg');
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
@@ -426,6 +426,12 @@ h2 {
     unicode-bidi: isolate;
 }
 
+.inquiry {
+    width: 100%;
+    margin: auto;
+}
+
+
 .form_row {
     display: flex;
     height: 80px;
@@ -447,12 +453,23 @@ h2 {
     font-family: Serif;
 }
 
+.long_text {
+    word-break: break-all;
+}
+
 .form_content {
     padding: 10px;
     width: 70%;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
+}
+
+.samll_form_content {
+    border-right: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .form_input {
@@ -480,6 +497,11 @@ h2 {
 
 .form_button {
     margin: auto;
+}
+
+.error_msg {
+    margin: 0;
+    color: red;
 }
 
 .confirm_text {
@@ -516,6 +538,13 @@ footer {
     text-align: center;
 }
 
+.to_complete {
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
+}
+
 /* レスポンシブ */
 @media screen and (max-width: 1024px) {
     .top_section {
@@ -541,84 +570,84 @@ footer {
 
 }
 
-@media screen and (max-width: 400px) {
+    @media screen and (max-width: 400px) {
 
-    .top_title {
-        font-size: 5.5vw;
+        .top_title {
+            font-size: 5.5vw;
+        }
+
+        .section_title {
+            font-size: 1.5em;
+        }
+
+        #site_header {
+            display: none;
+        }
+
+        #nav_drawer {
+            z-index: 10000;
+        }
+
+        .nav_links {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .nav_links a {
+            font-size: 3vw;
+            text-indent: 20px;
+            margin: 10px 0;
+        }
+
+        #drawer_close {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            background-color: #555;
+            opacity: 0.5;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+
+        .fruit_detail {
+            width: 100%;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .fruit_photo {
+            display: none;
+        }
+
+
+        .dg_orange {
+            background-image: url(img/orange.jpg);
+        }
+
+        .bg_purple {
+            background-image: url(img/grape.jpg);
+        }
+
+        .bg_red {
+            background-image: url(img/strawberry.jpg);
+        }
+
+        .fruit_name {
+            font-size: 8vw;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .fruit_sub {
+            font-size: 4.9vw;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .fruit_text {
+            font-size: 4vw;
+            text-shadow: 1px 1px 2px black;
+            padding-bottom: 0px;
+        }
     }
-
-    .section_title {
-        font-size: 1.5em;
-    }
-
-    #site_header {
-        display: none;
-    }
-
-    #nav_drawer {
-        z-index: 10000;
-    }
-
-    .nav_links {
-        text-align: center;
-        margin: 30px 0;
-    }
-
-    .nav_links a {
-        font-size: 3vw;
-        text-indent: 20px;
-        margin: 10px 0;
-    }
-
-    #drawer_close {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        z-index: 9999;
-        background-color: #555;
-        opacity: 0.5;
-        transition: all 0.5s;
-        cursor: pointer;
-    }
-
-    .fruit_detail{
-        width: 100%;
-        background-size: cover;
-        background-repeat: no-repeat;
-    }
-
-    .fruit_photo{
-        display: none;
-    }
-
-
-    .dg_orange {
-        background-image: url(../work_submit/Javascript/img/orange.jpg);
-    }
-
-    .bg_purple {
-        background-image: url(../work_submit/Javascript/img/grape.jpg);
-    }
-
-    .bg_red {
-        background-image: url(../work_submit/Javascript/img/strawberry.jpg);
-    }
-
-    .fruit_name {
-        font-size: 8vw;
-        text-shadow: 1px 1px 2px black;
-    }
-
-    .fruit_sub {
-        font-size: 4.9vw;
-        text-shadow: 1px 1px 2px black;
-    }
-
-    .fruit_text {
-        font-size: 4vw;
-        text-shadow: 1px 1px 2px black;
-        padding-bottom: 0px;
-    }
-}

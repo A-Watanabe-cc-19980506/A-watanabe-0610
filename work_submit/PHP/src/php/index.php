@@ -1,11 +1,23 @@
+<?php
+session_start();
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+unset($_SESSION['errors']);
+//var_dump($errors);
+
+$name_error = isset($errors['name']) ? htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8') : '';
+$age_error = isset($errors['age']) ? htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8') : '';
+$gender_error = isset($errors['gender']) ? htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8') : '';
+$content_error = isset($errors['content']) ? htmlspecialchars($errors['content'], ENT_QUOTES, 'UTF-8') : '';
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>株式会社LMF</title>
-  <link rel="stylesheet" href="../work_submit/work.css">
+  <title>株式会社💩</title>
+  <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
@@ -92,7 +104,7 @@
       <!-- オレンジ -->
       <div class="fruit_box">
         <div id="slide1">
-          <div class="fruit_photo"><img src="../work_submit/Javascript/img/orange.jpg" alt="オレンジ"></div>
+          <div class="fruit_photo"><img src="img/orange.jpg" alt="オレンジ"></div>
           <div class="fruit_detail dg_orange">
             <h3 class="fruit_name">オレンジ</h3>
             <h4 class="fruit_sub">効能</h4>
@@ -110,7 +122,7 @@
 
         <!-- グレープ -->
         <div id="slide2">
-          <div class="fruit_photo"><img src="../work_submit/Javascript/img/grape.jpg" alt="グレープ"></div>
+          <div class="fruit_photo"><img src="img/grape.jpg" alt="グレープ"></div>
           <div class="fruit_detail bg_purple">
             <h3 class="fruit_name">グレープ</h3>
             <h4 class="fruit_sub">効能</h4>
@@ -129,7 +141,7 @@
 
         <!-- イチゴ -->
         <div id="slide3">
-          <div class="fruit_photo"><img src="../work_submit/Javascript/img/strawberry.jpg" alt="イチゴ"></div>
+          <div class="fruit_photo"><img src="img/strawberry.jpg" alt="イチゴ"></div>
           <div class="fruit_detail bg_red">
             <h3 class="fruit_name">イチゴ</h3>
             <h4 class="fruit_sub">効能</h4>
@@ -155,17 +167,13 @@
   </section>
 
   <!-- お問い合わせ -->
-   
-  <?php
-  if($_server['request_method'] === 'post'){
-    $text = $_post['message'];
-  }
-  ?>
+  
+ 
 
   <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
 
   <div class="inquiry">
-    <form id="main_form" method="post" action="https://work.code-strategy.app/work/php/confirm">
+    <form id="main_form" method="post" action="confirm.php">
       <input type="hidden" name="_token" value="lNzr1uO0YzJT5zRjoqcwWE7hHpRs07tSsdVadGZc">
       <div class="form_contents">
 
@@ -175,7 +183,8 @@
             <strong class="form_item_text">お名前</strong>
           </div>
           <div class="form_content">
-            <input class="form_input" type="text" name="name" requiredmaxlength="30">            
+            <input class="form_input" type="text" name="name" required maxlength="30">   
+            <div class="error_msg"><?php echo $name_error; ?></div>      
           </div>
         </div>
         <!-- 年齢 -->
@@ -185,14 +194,15 @@
           </div>
           <div class="form_content">
             <select class="form_select" type="select" name="age" required>
-              <option value=1>20歳未満</option>
-              <option value=2>20~29歳</option>
-              <option value=3>30~39歳</option>
-              <option value=4>40~49歳</option>
-              <option value=5>50~59歳</option>
-              <option value=6>60~69歳</option>
-              <option value=7>70歳以上</option>
+              <option value="1">20歳未満</option>
+              <option value="2">20~29歳</option>
+              <option value="3">30~39歳</option>
+              <option value="4">40~49歳</option>
+              <option value="5">50~59歳</option>
+              <option value="6">60~69歳</option>
+              <option value="7">70歳以上</option>
             </select>
+            <div class="error_msg"><?php echo $age_error; ?></div>
           </div>
         </div>
 
@@ -207,9 +217,10 @@
               </radio>
             </div>
             <div>
-              <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label for="radio2">女性</label>
+              <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required><label for="radio2">女性</label>
               </radio>
             </div>
+            <div class="error_msg"><?php echo $gender_error; ?></div>
           </div>
         </div>
 
@@ -221,13 +232,14 @@
           <div class="form_content">
             <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
           </div>
+          <div class="error_msg"><?php echo $content_error; ?></div>
         </div>
       </div>
 
       <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
       <div class="button_div">
-        <input class="form_button" type="button" value="送信">
+        <input class="form_button" type="submit" value="送信">
       </div>
     </form>
   </div>
@@ -237,7 +249,7 @@
     <p class="footer_text">2022 ©Carecon</p>
   </footer>
 
-  <script src="../work_submit/work.js"></script>
+  <script src="work.js"></script>
 </body>
 
 </html>

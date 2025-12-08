@@ -516,6 +516,13 @@ footer {
     text-align: center;
 }
 
+.to_complete{
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+  font-size: 25px;    
+}
+
 /* レスポンシブ */
 @media screen and (max-width: 1024px) {
     .top_section {
