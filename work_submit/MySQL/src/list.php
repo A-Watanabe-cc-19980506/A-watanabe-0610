@@ -46,6 +46,8 @@ $genders = [
     <?php endif; ?>
 
     <!-- データあり -->
+    <!-- カウント -->
+    <?php $number = count($contacts);?>
 
     <?php foreach ($contacts as $contact):?>
       <p>No.<?= $number ?></p>
