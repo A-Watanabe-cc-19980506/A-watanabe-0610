@@ -1,0 +1,70 @@
+<html>
+
+<head>
+    <title>お問い合わせ-確認</title>
+    <link rel="stylesheet" href="https://work.code-strategy.app/CSS/work_php.css">
+</head>
+
+<body>
+    <div class="inquiry">
+        <form id="main_form" method="post" action="https://work.code-strategy.app/work/php/complete">
+            <input type="hidden" name="_token" value="lNzr1uO0YzJT5zRjoqcwWE7hHpRs07tSsdVadGZc">
+            <div class="form_contents">
+
+                <!-- 名前 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">お名前</strong>
+                    </div>
+                    <div class="form_content">
+                        <input type="hidden" name="name" value="ni">
+                        <p class="long_text"></p>
+                    </div>
+                </div>
+
+                <!-- 年齢 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">ご年齢</strong>
+                    </div>
+                    <div class="form_content">
+                        <input type="hidden" name="age" value="1">
+                        <p class="">20歳未満</p>
+                    </div>
+                </div>
+
+                <!-- 性別 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">性別</strong>
+                    </div>
+                    <div class="form_content">
+                        <input type="hidden" name="gender" value="1">
+                        <p class="">男性</p>
+                    </div>
+                </div>
+
+                <!-- 問い合わせ -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">お問い合わせ内容</strong>
+                    </div>
+                    <div class="form_content">
+                        <input type="hidden" name="content" value="ni">
+                        <p class="long_text">ni</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+
+            <div class="button_div">
+                <input class="form_button" type="submit" value="送信">
+                <input class="form_button" type="button" onclick="history.back()" value="戻る">
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>
