@@ -1,0 +1,104 @@
+html{
+  scroll-padding-top: 72px;
+  display: block;
+}
+
+body{
+  display: block;
+  margin: 8px;
+}
+
+form{
+  display: block;
+  unicode-bidi: isolate;
+  margin-block-end: 1em;
+}
+
+div{
+  display: block;
+  unicode-bidi: isolate;
+}
+
+#main_form{
+  margin: auto;
+  width: 90%;
+}
+
+.form_row{
+  display: flex;
+  min-height: 80px;
+  height: auto;
+}
+
+/* 左 */
+.form_item{
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.form_item_text{
+  font-family: serif;
+  text-align: center;
+}
+
+strong{
+  font-weight: bolder;
+}
+
+.form_content{
+  padding: 10px;
+  width: 70%;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+/* 一番下に下線 */
+.form_last .form_item,
+.form_last .form_content {
+  border-bottom: 1px solid silver !important;
+}
+
+
+.form_text{
+  word-break: break-all;
+}
+
+.to_complete{
+  margin-top: 50px;
+  text-align: center;
+  font-family: serif;
+  font-size: 25px;
+}
+
+.button_div{
+  width: 50%;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.form_button{
+  margin: auto;
+  border-radius: solid 1px silver;
+}
+
+/* 公開・非公開 */
+.display_flg_red{
+  color: red;
+}
+
+.display_flg_black{
+  color: black;
+}
+
+.public_center {
+  width: 100%;
+  display: block;
+  text-align: center;   
+}
+
