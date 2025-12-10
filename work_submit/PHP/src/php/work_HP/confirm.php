@@ -13,6 +13,25 @@ $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
 $content = $_POST['content'] ?? '';
 
+// 年齢・性別の正しい値・表示用
+$ages = [
+    '1' => '20歳未満',
+    '2' => '20〜29歳',
+    '3' => '30〜39歳',
+    '4' => '40〜49歳',
+    '5' => '50〜59歳',
+    '6' => '60〜69歳',
+    '7' => '70歳以上',
+];
+
+$genders = [
+    '1' => '男性',
+    '2' => '女性',
+];
+
+$age_label = $ages[$age]; 
+$gender_label = $genders[$gender];
+
 // エラー配列
 $errors = [];
 
@@ -27,14 +46,14 @@ if ($name === '') {
 //年齢
 if ($age === '') {
     $errors['age'] = 'この項目は必須です。';
-} elseif (!in_array($age, ['1', '2', '3', '4', '5', '6', '7'], true)) {
+} elseif (!array_key_exists($age, $ages)) {
     $errors['age'] = '年齢の値が不正です。';
 }
 
 //性別
 if ($gender === '') {
     $errors['gender'] = 'この項目は必須です。';
-} elseif (!in_array($gender, ['1', '2'], true)) {
+} elseif (!array_key_exists($gender, $genders)) {
     $errors['gender'] = '性別の値が不正です。';
 }
 
@@ -52,27 +71,6 @@ if (!empty($errors)) {
     header('Location: HPwork.php#inquiry_link');
     exit;
 }
-
-// 年齢表示用
-$age_labels = [
-    '1' => '20歳未満',
-    '2' => '20〜29歳',
-    '3' => '30〜39歳',
-    '4' => '40〜49歳',
-    '5' => '50〜59歳',
-    '6' => '60〜69歳',
-    '7' => '70歳以上',
-];
-
-$age_label = $age_labels[$age] ?? '';
-
-// 性別表示用
-$gender_labels = [
-    '1' => '男性',
-    '2' => '女性',
-];
-
-$gender_label = $gender_labels[$gender] ?? '';
 ?>
 
 <!-- ここからがっつり -->
