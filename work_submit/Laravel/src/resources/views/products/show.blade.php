@@ -20,7 +20,7 @@
             </div>
 
             <div class="right_div">
-                <p class="product_name">{{ $product->product_name }}</p>
+                <p class="product_name product_name_detai">{{ $product->product_name }}</p>
 
                 @auth
                 <span class="material-symbol-outlined favorite-btn {{ $isFavorite ? 'fav_on' : 'fav_off' }}" id="{{ $product->id }}">

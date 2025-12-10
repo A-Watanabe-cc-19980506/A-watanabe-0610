@@ -25,7 +25,7 @@
                 @endif
                 <li class="header_li">
                     <a class="li_a" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST">
                         @csrf
                     </form>
                 </li>

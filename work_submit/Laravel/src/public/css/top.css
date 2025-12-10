@@ -21,6 +21,10 @@
     justify-content: flex-start;
 }
 
+#logout-form {
+    display: none;
+}
+
 .logo {
     width: 70%;
 }
@@ -219,4 +223,10 @@ input[name="tab_item"] {
 
 .detail_content {
     white-space: pre-wrap;
+}
+
+.notification_detail {
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }

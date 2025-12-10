@@ -46,13 +46,9 @@ Route::get('/products', [ProductController::class, 'index'])->name('products.ind
 // 商品詳細
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
 
-// カテゴリ一覧
-Route::get('/categories', [CategoryController::class, 'index'])->name('category.list');
-// カテゴリーの商品一覧
+// カテゴリー商品一覧
 Route::get('/categories/{categoryId}/products', [CategoryController::class, 'category'])->name('categories.products');
 
-// お気に入り一覧
-Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
 // お気に入り登録/解除
 Route::middleware('auth')->group(function () {
    Route::post('/products/{product}/favorite', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
