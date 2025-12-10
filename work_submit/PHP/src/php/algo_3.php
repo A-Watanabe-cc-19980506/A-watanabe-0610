@@ -75,81 +75,76 @@ $info = [
 
 
 -->
-<?php
-$info = [
-  [
-    'name' => '米田',
-    'point' => [
-      '国語' => 40,
-      '数学' => 30,
-      '英語' => 30,
-      '理科' => 20,
-      '社会' => 30,
+ <?php
+  $info = [
+    [
+      'name' => '米田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 30,
+        '英語' => 30,
+        '理科' => 20,
+        '社会' => 30,
+      ]
+    ],
+    [
+      'name' => '麦田',
+      'point' => [
+        '国語' => 40,
+        '数学' => 20,
+        '英語' => 10,
+        '理科' => 100,
+        '社会' => 70,
+      ]
+    ],
+    [
+      'name' => '肉倉',
+      'point' => [
+        '国語' => 80,
+        '数学' => 90,
+        '英語' => 70,
+        '理科' => 100,
+        '社会' => 70,
+      ]
     ]
-  ],
-  [
-    'name' => '麦田',
-    'point' => [
-      '国語' => 40,
-      '数学' => 20,
-      '英語' => 10,
-      '理科' => 100,
-      '社会' => 70,
-    ]
-  ],
-  [
-    'name' => '肉倉',
-    'point' => [
-      '国語' => 80,
-      '数学' => 90,
-      '英語' => 70,
-      '理科' => 100,
-      '社会' => 70,
-    ]
-  ]
-];
+  ];
 
-foreach ($info as $student){
-  $name = $student["name"];
-  $point = $student["point"];
+  foreach ($info as $student) {
+    $name = $student["name"];
+    $point = $student["point"];
 
 
-echo "{$name}さんの試験結果は以下になります。<br>";
+    echo "{$name}さんの試験結果は以下になります。<br>";
 
-//合計点と不可の数
-$total = 0;
-$failCount = 0;
+    //合計点と不可の数
+    $total = 0;
+    $failCount = 0;
 
-foreach ($point as $subject => $score){
-  if ($score >= 80){
-    $grade = "優";
+    foreach ($point as $subject => $score) {
+      if ($score >= 80) {
+        $grade = "優";
+      } elseif ($score >= 60) {
+        $grade = "良";
+      } elseif ($score >= 30) {
+        $grade = "可";
+      } else {
+        $grade = "不可";
+      }
+
+      echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
+
+      $total += $score;
+      if ($grade === "不可") {
+        $failCount++;
+      }
+    }
+
+    //落第かどうか
+    if ($failCount >= 2) {
+      echo "不可が{$failCount}つあるので、落第です。<br>";
+    } elseif ($total < 200) {
+      echo "合計点数が{$total}点なので、落第です。<br>";
+    }
+    echo "<br>";
   }
-  elseif ($score >= 60){
-    $grade = "良";
-  }
-  elseif ($score >= 30){
-    $grade = "可";
-  }
-  else {
-    $grade = "不可";
-  }
-
-  echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
-
-  $total += $score;
-  if ($grade === "不可"){
-    $failCount++;
-  }
-}
-
-//落第かどうか
-if ($failCount >= 2){
-  echo "不可が{$failCount}つあるので、落第です。<br>";
-}
-elseif ($failCount <= 1 && $total < 200){
-  echo "合計点数が{$total}点なので、落第です。<br>";
-}
-echo "<br>";
-}
-
-?>
+  ?>

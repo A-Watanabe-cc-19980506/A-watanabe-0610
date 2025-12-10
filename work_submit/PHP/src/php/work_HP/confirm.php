@@ -16,18 +16,33 @@ $content = $_POST['content'] ?? '';
 // エラー配列
 $errors = [];
 
-// バリデーション
+// ここからバリデーション設定
+//名前
 if ($name === '') {
     $errors['name'] = 'この項目は必須です。';
+} elseif (mb_strlen($name) > 30) {
+    $errors['name'] = 'お名前は30文字以内で入力してください。';
 }
+
+//年齢
 if ($age === '') {
     $errors['age'] = 'この項目は必須です。';
+} elseif (!in_array($age, ['1', '2', '3', '4', '5', '6', '7'], true)) {
+    $errors['age'] = '年齢の値が不正です。';
 }
+
+//性別
 if ($gender === '') {
     $errors['gender'] = 'この項目は必須です。';
+} elseif (!in_array($gender, ['1', '2'], true)) {
+    $errors['gender'] = '性別の値が不正です。';
 }
+
+//お問い合わせ内容
 if ($content === '') {
     $errors['content'] = 'この項目は必須です。';
+} elseif (mb_strlen($content) > 1000) {
+    $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
 }
 
 // エラーがあれば入力画面に戻す
@@ -80,7 +95,6 @@ $gender_label = $gender_labels[$gender] ?? '';
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="name" value="<?php echo $name; ?>">
                         <p class="long_text"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></p>
                     </div>
                 </div>
@@ -90,7 +104,6 @@ $gender_label = $gender_labels[$gender] ?? '';
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="age" value="<?php echo $age; ?>">
                         <p><?php echo htmlspecialchars($age_label, ENT_QUOTES, 'UTF-8'); ?></p>
                     </div>
                 </div>
@@ -100,7 +113,6 @@ $gender_label = $gender_labels[$gender] ?? '';
                         <strong class="form_item_text">性別</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="gender" value="<?php echo $gender; ?>">
                         <p><?php echo htmlspecialchars($gender_label, ENT_QUOTES, 'UTF-8'); ?></p>
                     </div>
                 </div>
@@ -110,7 +122,6 @@ $gender_label = $gender_labels[$gender] ?? '';
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="content" value="<?php echo $content; ?>">
                         <p class="long_text"><?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?></p>
                     </div>
                 </div>

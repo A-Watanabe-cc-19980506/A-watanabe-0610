@@ -16,7 +16,7 @@ function sumByFor($list){
     $length = count($list);
 
     for ($i = 0; $i < $length; $i++) {
-    $sum += $list[$i];
+        $sum += $list[$i];
     }
     return $sum;
 }
