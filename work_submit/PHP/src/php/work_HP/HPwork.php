@@ -7,6 +7,7 @@ $old = $_SESSION['old'] ?? [];
 $errors = $_SESSION['errors'] ?? [];
 // 一度表示したエラーは消す
 unset($_SESSION['errors']);
+unset($_SESSION['old']);
 
 $ages = [
     '1' => '20歳未満',
