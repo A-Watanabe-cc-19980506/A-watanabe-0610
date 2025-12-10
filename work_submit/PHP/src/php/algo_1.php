@@ -4,3 +4,47 @@ for文、while文、foreach文を使用して、リスト内の数字の合計�
 $list1 = array(1,91,111,201);
 $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); -->
+
+<?php
+$list1 = array(1,91,111,201);
+$list2 = array(1,100,101,301);
+$list3 = array(2000,2010,2030,2040);
+
+// for文バージョン
+function sumByFor($list){
+    $sum = 0;
+    $length = count($list);
+
+    for ($i = 0; $i < $length; $i++) {
+        $sum += $list[$i];
+    }
+    return $sum;
+}
+
+// while文バージョン
+function sumByWhile($list){
+    $sum = 0;
+    $i = 0;
+    $length = count($list);
+
+    while ($i < $length){
+        $sum += $list[$i];
+        $i++;
+    }
+    return $sum;
+}
+
+// foreach文バージョン
+function sumByForeach($list){
+    $sum = 0;
+    foreach ($list as $num){
+        $sum += $num;
+    }
+    return $sum;
+}
+
+// 召喚
+echo sumByFor($list1) . "<br>";
+echo sumByWhile($list2) . "<br>";
+echo sumByForeach($list3);
+?>
