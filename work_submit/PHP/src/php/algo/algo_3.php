@@ -75,3 +75,82 @@ $info = [
 
 
 -->
+
+<?php
+  $info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+
+ function evaluation($score) {
+  if($score >= 80) {
+    return  '優';
+  } elseif($score >= 60) {
+    return '良';
+  } elseif($score >= 30) {
+    return '可';
+  } else {
+    return '不可';
+  }
+}
+
+
+foreach($info as $student){
+ echo "{$student['name']}さんの試験結果は以下になります。<br>";
+
+  $total_score = 0;
+  $rakudai = false;
+
+  foreach ($student['point'] as $subject => $score) {
+    $result = evaluation($score);
+    echo "{$subject}は{$score}点で、成績は{$result}です。<br>";
+
+    if ($result === "不可"){
+      $rakudai++;
+    }
+    $total += $score;
+}
+
+    if ($rakudai >= 2){
+      echo "不可が{$rakudai}つあるので、落第です。<br>";
+    } elseif ($rakudai <= 1 && $total < 200){
+      echo "合計点数が{$total}点なので、落第です。<br>";
+    }
+}
+?>
+
+
+
+
+
+
+
+
