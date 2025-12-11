@@ -5,19 +5,15 @@
 -- HeidiSQL バージョン:               12.1.0.6537
 -- --------------------------------------------------------
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET NAMES utf8 */;
-/*!50503 SET NAMES utf8mb4 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+SET NAMES utf8mb4;
 
 
 -- database のデータベース構造をダンプしています
-CREATE DATABASE IF NOT EXISTS `database` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+CREATE DATABASE IF NOT EXISTS `database`
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
 USE `database`;
+
 
 --  テーブル database.scores の構造をダンプしています
 CREATE TABLE IF NOT EXISTS `scores` (
@@ -33,6 +29,8 @@ CREATE TABLE IF NOT EXISTS `scores` (
   CONSTRAINT `scores_student_id_foreign` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`),
   CONSTRAINT `scores_subject_id_foreign` FOREIGN KEY (`subject_id`) REFERENCES `subjects` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=166 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+TRUNCATE TABLE `scores`;
 
 -- テーブル database.scores: ~165 rows (約) のデータをダンプしています
 INSERT INTO `scores` (`id`, `student_id`, `subject_id`, `score`, `created_at`, `updated_at`) VALUES
@@ -213,6 +211,8 @@ CREATE TABLE IF NOT EXISTS `students` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+TRUNCATE TABLE `students`;
+
 -- テーブル database.students: ~33 rows (約) のデータをダンプしています
 INSERT INTO `students` (`id`, `grade`, `name`, `gender`, `created_at`, `updated_at`) VALUES
 	(1, 1, '田中', 0, NULL, NULL),
@@ -259,6 +259,8 @@ CREATE TABLE IF NOT EXISTS `subjects` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+TRUNCATE TABLE `subjects`;
+
 -- テーブル database.subjects: ~5 rows (約) のデータをダンプしています
 INSERT INTO `subjects` (`id`, `title`, `category`, `created_at`, `updated_at`) VALUES
 	(1, '国語', 1, NULL, NULL),
@@ -266,6 +268,9 @@ INSERT INTO `subjects` (`id`, `title`, `category`, `created_at`, `updated_at`) V
 	(3, '数学', 2, NULL, NULL),
 	(4, '理科', 2, NULL, NULL),
 	(5, '社会', 1, NULL, NULL);
+
+SELECT COUNT(*) AS amount FROM students;
+
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
