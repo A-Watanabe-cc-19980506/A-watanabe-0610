@@ -182,7 +182,8 @@ input[name="tab_item"] {
     opacity: 80%;
 }
 
-.product_name {
+#list_content .product_name,
+#favorite_content .product_name {
     max-width: 200px;
     white-space: nowrap;
     overflow: hidden;
