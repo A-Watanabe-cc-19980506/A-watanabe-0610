@@ -1,0 +1,156 @@
+.separate_section1 {
+    background-color: lightgray;
+    width: 100%;
+    margin-bottom: 44px;
+}
+
+#main-table {
+    border-collapse: collapse;
+}
+
+.table_th {
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;
+}
+
+.table_td {
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    text-align: center;
+}
+
+.table_td_bottom {
+    border-bottom: solid 1px gray;
+}
+
+.table_td_right {
+    border-right: solid 1px gray;
+}
+
+.text_decorate_red {
+    color: red;
+    font-weight: bold;
+}
+
+.justify_img {
+    text-align: center;
+    margin: auto;
+}
+
+.main_img {
+    border-radius: 10%;
+    margin: auto;
+}
+
+.separate_section2 {
+    background-color: lightgray;
+    width: 100%;
+    margin-top: 45px;
+    padding-bottom: 25px;
+}
+
+.language_ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.language_li:hover {
+    color: red;
+}
+
+.top_div {
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+    margin-bottom: 40.5px;
+}
+
+.div_circle_left_top {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+
+.div_diamond_left_top {
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 114.3px;
+    top: 14.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.div_circle_right_top {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    right: 0px;
+}
+
+.div_diamond_right_top {
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 14.3px;
+    top: 114.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.div_diamond_left_bottom {
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    left: 14.3px;
+    bottom: 114.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.div_circle_left_bottom {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    bottom: 0px;
+    background-color: lightgray;
+}
+
+.div_diamond_right_bottom {
+    position: absolute;
+    width: 71.4px;
+    height: 71.4px;
+    right: 114.3px;
+    bottom: 14.3px;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+
+.div_circle_right_bottom {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: lightgray;
+    right: 0px;
+    bottom: 0px;
+}
+
+.position_text_div {
+    position: absolute;
+    top: 200px;
+    left: 350px;
+}
+
+.position_text {
+    color: white;
+    text-shadow: 2px 2px black;
+}
