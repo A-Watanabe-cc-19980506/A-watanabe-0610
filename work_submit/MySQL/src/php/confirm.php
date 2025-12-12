@@ -121,7 +121,7 @@ if (!empty($errors)) {
             <strong class="form_item_text">お名前</strong>
           </div>
           <div class="form_content">
-            <p>
+            <p class="long_text">
               <?= htmlspecialchars($_POST["name"], ENT_QUOTES) ?>
             </p>
           </div>
@@ -134,7 +134,7 @@ if (!empty($errors)) {
           </div>
           <div class="form_content">
 
-            <p>
+            <p class="long_text">
               <?php
               echo isset($_POST["age"]) ? htmlspecialchars($ages[$_POST["age"]], ENT_QUOTES) : "未選択"
               ?>
@@ -150,7 +150,7 @@ if (!empty($errors)) {
             <strong class="form_item_text">性別</strong>
           </div>
           <div class="form_content">
-            <p>
+            <p class="long_text">
               <?php
               $gender_list = [
                 1 => "男性",
@@ -168,7 +168,7 @@ if (!empty($errors)) {
             <strong class="form_item_text">お問い合わせ内容</strong>
           </div>
           <div class="form_content">
-            <p>
+            <p class="long_text">
               <?= nl2br(htmlspecialchars($_POST["content"], ENT_QUOTES)) ?>
             </p>
           </div>
@@ -179,7 +179,7 @@ if (!empty($errors)) {
             <strong class="form_item_text">ご要望</strong>
           </div>
           <div class="form_content">
-            <p>
+            <p class="long_text">
               <?= nl2br(htmlspecialchars($_POST["request"], ENT_QUOTES)) ?>
             </p>
           </div>

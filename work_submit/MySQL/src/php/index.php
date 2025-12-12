@@ -34,7 +34,7 @@ unset($_SESSION["errors"], $_SESSION["old"]);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>再設計再設計再設計再設計再設計</title>
+  <title>株式会社LWF</title>
   <link rel="stylesheet" href="work.css" />
 </head>
 
@@ -57,7 +57,7 @@ unset($_SESSION["errors"], $_SESSION["old"]);
           <a href="#inquiry_link" class="global_anchor">お問い合わせ</a>
         </li>
         <li class="global_link">
-          <a href="./list.php" class="global_anchor">お問合せ一覧</a>
+          <a href="./list.php" class="global_anchor">お問い合わせ一覧</a>
         </li>
       </ul>
     </div>
@@ -81,7 +81,7 @@ unset($_SESSION["errors"], $_SESSION["old"]);
           <a href="#inquiry_link" class="global_anchor">お問い合わせ</a>
         </li>
         <li class="global_link">
-          <a href="" class="global_anchor">お問合せ一覧</a>
+          <a href="" class="global_anchor">お問い合わせ一覧</a>
         </li>
       </ul>
     </div>

@@ -274,14 +274,3 @@ INSERT INTO `subjects` (`id`, `title`, `category`, `created_at`, `updated_at`) V
 /*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
 
 
-CREATE TABLE IF NOT EXISTS `contact_info` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `your_name` varchar(255) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `age` int NOT NULL,
-  `gender` int NOT NULL,
-  `message` text NOT NULL,
-  `display_flg` tinyint(1) DEFAULT 1,
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

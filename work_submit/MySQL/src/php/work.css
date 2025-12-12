@@ -424,9 +424,10 @@ html {
   width: 90%;
 }
 
-.form_row {
+.form_row{
   display: flex;
-  height: 80px;
+  min-height: 80px;
+  height: auto;
 }
 
 .form_item {
@@ -451,8 +452,16 @@ html {
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   border-right: 1px solid silver;
-  
-  padding-bottom: 19px;
+}
+
+.long_text{
+  word-break: break-all;
+}
+
+
+.form_content p {
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .form_input {
@@ -476,6 +485,9 @@ html {
   height: 70%;
   resize: none;
   border: solid 1px silver;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .form_button {
