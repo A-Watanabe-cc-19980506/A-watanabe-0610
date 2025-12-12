@@ -11,4 +11,9 @@ class Notification extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = ['title', 'text', 'start_at', 'end_at'];
+
+    protected $casts = [
+        'start_at' => 'datetime',
+        'end_at' => 'datetime',
+    ];
 }

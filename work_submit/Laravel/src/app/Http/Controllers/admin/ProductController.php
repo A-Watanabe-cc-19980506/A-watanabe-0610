@@ -68,4 +68,14 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')
                         ->with('success', '商品を削除しました。');
     }
+
+    public function show(Product $product)
+    {
+        $user = Auth::user();
+
+        return view('products.show', [
+            'product' => $product,
+            'user' => $user,
+        ]);
+    }
 }

@@ -7,6 +7,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\admin\NotificationController;
+use App\Http\Controllers\User\FavoriteController;
+use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\User\NotificationController as UserNotificationController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -24,7 +28,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'isAdmin'],
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
     Route::resource('products', ProductController::class);
-
     Route::resource('notifications', NotificationController::class);
 });
 
@@ -38,4 +41,26 @@ Route::post('/register/complete', [RegisterController::class, 'complete'])->name
 
 Route::get('/', [UserController::class, 'index'])->name('top');
 
+Route::get('/products/{product}', [\App\Http\Controllers\User\ProductController::class, 'show'])
+    ->name('products.show');
+
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/api/favorites', [FavoriteController::class, 'apiIndex'])
+        ->name('favorites.api');
+
+    Route::post('/products/{product}/favorite', [FavoriteController::class, 'toggle'])
+        ->name('favorites.toggle');
+});
+
+Route::prefix('categories')->name('categories.')->group(function () {
+    Route::get('/', [CategoryController::class, 'index'])->name('index');
+    Route::get('/{category}', [CategoryController::class, 'show'])->name('show');
+});
+
+Route::prefix('notifications')->name('notifications.')->group(function () {
+    Route::get('/', [UserNotificationController::class, 'index'])->name('index'); 
+    Route::get('/{notification}', [UserNotificationController::class, 'show'])->name('show'); 
+});
