@@ -11,7 +11,7 @@ class Product extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'name',
+        'product_name',
         'price',
         'image_path',
         'category_id',
@@ -20,17 +20,18 @@ class Product extends Model
 
     protected $appends = ['taxed_price'];
 
-    public function category(){
+    public function category()
+    {
         return $this->belongsTo(Category::class);
     }
 
-    public function getTaxedPriceAttribute(){
-        return $this->price * 1.10;
+    public function getTaxedPriceAttribute()
+    {
+        return $this->price ? $this->price * 1.10 : 0;
     }
 
-    public function getCategoryNameAttribute(){
+    public function getCategoryNameAttribute()
+    {
         return $this->category ? $this->category->name : null;
     }
-    
 }
-

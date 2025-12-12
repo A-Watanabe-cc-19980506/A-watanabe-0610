@@ -1,63 +1,124 @@
-<!DOCTYPE html>
 <html>
 
 <head>
     <title>No Name</title>
-    <link rel="stylesheet" href="{{ asset('css/top.css') }}">
+    <link rel="stylesheet" href="{{asset('css/top.css')}}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 </head>
 
 <body>
-    <header class="top_area">
-        <div class="header_list">
-            <div class="start-section">
-                <a href="{{ route('top') }}">
-                    <img src="{{ asset('img/logo.png') }}" alt="ロゴ画像" class="logo">
-                </a>
-            </div>
-            <div class="center-section"></div>
-            <div class="end-section">
-                <ul class="header_ul">
-                    @auth
-                    <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
-                    @if(Auth::user()->isAdmin())
-                    <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理画面</a></li>
-                    @endif
-                    <li class="header_li">
-                        <a class="li_a" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST">
-                            @csrf
-                        </form>
-                    </li>
-                    @else
-                    <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
-                    <li class="header_li"><a class="li_a" href="{{ route('login.form') }}">ログイン</a></li>
-                    <li class="header_li"><a class="li_a" href="{{ route('register') }}">会員登録</a></li>
-                    @endauth
-                </ul>
-            </div>
-        </div>
-
-        <div class="products_tab_list">
-            <input id="tab_list" type="radio" name="tab_item" checked>
-            <label class="tab_label" for="tab_list">一覧</label>
-
-            <input id="tab_favorite" type="radio" name="tab_item">
-            <label class="tab_label" for="tab_favorite">お気に入り</label>
-
-            <input id="tab_category" type="radio" name="tab_item">
-            <label class="tab_label" for="tab_category">カテゴリ別</label>
-        </div>
-    </header>
+    @include('components.header')
 
     <div id="container">
         <!-- 一覧 -->
         <div id="list_content">
             <div class="triple_div_parent">
-                <div class="triple_div_child"></div>
+                @foreach($products as $product)
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('products.show', $product) }}">
+                        <div class="product_list_div">
+                            <div class="product_upper">
+                                @if($product->image_path)
+                                <img src="{{asset('storage/' . $product->image_path) }}" class="product_img">
+                                @endif
+                            </div>
+                            <div class="product_bottom">
+                                @if($product->product_name)
+                                <span class="product_name">{{ $product->product_name}}</span>
+                                <span class="price">¥ {{ number_format($product->taxed_price) }}</span>
+                                @endif
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- お気に入り -->
+        <div id="favorite_content">
+            @auth
+            <div class="triple_div_parent">
+                @forelse($favoriteProducts as $product)
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('products.show', $product) }}">
+                        <div class="product_list_div">
+                            <div class="product_upper">
+                                @if($product->image_path)
+                                <img src="{{asset('storage/' . $product->image_path) }}" class="product_img">
+                                @endif
+                            </div>
+                            <div class="product_bottom">
+                                @if($product->product_name)
+                                <span class="product_name">{{ $product->product_name}}</span>
+                                <span class="price">¥ {{ number_format($product->taxed_price) }}</span>
+                                @endif
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                @empty
+                <p>お気に入り登録されている商品はありません。</p>
+                @endforelse
+            </div>
+            @else
+            <p class="favorite-message">お気に入り機能はログインするとご利用できます。</p>
+            @endauth
+        </div>
+
+        <!-- カテゴリ -->
+        <div id="category_content">
+            <div class="triple_div_parent">
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('categories.products', 1) }}">
+                        <div class="product_upper">
+                            <div class="image_space"></div>
+                            <img src="{{asset('img/category/fashion.jpg')}}" class="product_img">
+                            <div class="image_space"></div>
+                        </div>
+                        <div class="product_bottom">
+                            <div class="image_space"></div>
+                            <span>ファッション</span>
+                            <div class="image_space"></div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('categories.products', 2) }}">
+                        <div class="product_upper">
+                            <div class="image_space"></div>
+                            <img src="{{asset('img/category/toys.jpg')}}" class="product_img">
+                            <div class="image_space"></div>
+                        </div>
+                        <div class="product_bottom">
+                            <div class="image_space"></div>
+                            <span>ホビー</span>
+                            <div class="image_space"></div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('categories.products', 3) }}">
+                        <div class="product_upper">
+                            <div class="image_space"></div>
+                            <img src="{{asset('img/category/books.jpg')}}" class="product_img">
+                            <div class="image_space"></div>
+                        </div>
+                        <div class="product_bottom">
+                            <div class="image_space"></div>
+                            <span>書籍</span>
+                            <div class="image_space"></div>
+                        </div>
+                    </a>
+                </div>
+
             </div>
         </div>
     </div>
+
+    <script src="{{ asset('js/top.js') }}"></script>
 </body>
 
 </html>
