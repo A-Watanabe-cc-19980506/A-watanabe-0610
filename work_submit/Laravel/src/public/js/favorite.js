@@ -1,8 +1,13 @@
 $(function () {
-    $(document).on('click', '.fav_icon', function () {
-        const productId = $(this).data('product-id');
-        const csrf = $('meta[name="csrf-token"]').attr('content');
+    $(document).on('click', '.fav_icon', function (e) {
+        e.preventDefault(); 
         const icon = $(this);
+
+        if (icon.data('loading')) return;
+        icon.data('loading', true);
+
+        const productId = icon.data('product-id');
+        const csrf = $('meta[name="csrf-token"]').attr('content');
 
         $.ajax({
             url: `/products/${productId}/favorite`,
@@ -19,6 +24,9 @@ $(function () {
             },
             error: function () {
                 alert('お気に入り処理に失敗しました');
+            },
+            complete: function () {
+                icon.data('loading', false);
             }
         });
     });

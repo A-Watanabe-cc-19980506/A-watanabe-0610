@@ -7,7 +7,7 @@
     <body>
         <h1 class="notification-title">{{ $notification->title }}</h1>
         <div>
-            <p>{{ $notification->text }}</p>
+            <p class="pre-line">{{ $notification->text }}</p>
         </div>
         <a href="{{ route('notifications.index') }}">お知らせ一覧へ戻る</a>
     </body>

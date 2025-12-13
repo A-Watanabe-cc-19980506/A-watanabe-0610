@@ -189,3 +189,6 @@ input[name="tab_item"]{
     display: none;
 }
 
+.pre-line {
+    white-space: pre-line;
+}

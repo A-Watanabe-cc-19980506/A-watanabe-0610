@@ -35,7 +35,7 @@ async function loadFavorites() {
     const favorites = await res.json();
 
     if (favorites.length === 0) {
-        favoriteContent.innerHTML = "<p>お気に入りはありません。</p>";
+        favoriteContent.innerHTML = "<p>お気に入り登録されている商品はありません。</p>";
         return;
     }
 

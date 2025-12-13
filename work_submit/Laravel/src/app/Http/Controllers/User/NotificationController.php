@@ -11,7 +11,7 @@ class NotificationController extends Controller
 {
     public function index()
     {
-        $now = Carbon::now('Asia/Tokyo');
+        $now = Carbon::now('Asia/Tokyo')->toDateString();
 
         $notifications = Notification::where('start_at', '<=', $now)
             ->where('end_at', '>=', $now)
