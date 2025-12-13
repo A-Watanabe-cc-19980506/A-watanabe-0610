@@ -1,0 +1,42 @@
+body {
+    font-family: sans-serif;
+    text-align: center;
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+}
+
+.message {
+    font-size: 24px;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.button-container {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-top {
+    background-color: red; 
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-login {
+    background-color: blue; 
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: bold;
+}
