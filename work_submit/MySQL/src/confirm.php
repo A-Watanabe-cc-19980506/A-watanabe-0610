@@ -30,7 +30,7 @@ $errors = [];
     }
 
     if (empty($age)) {
-    $errors['age'] = 'この項目は必須です。';
+        $errors['age'] = 'この項目は必須です。';
     }
 
     if (empty($gender)) {
@@ -40,7 +40,7 @@ $errors = [];
     if(empty($content)) {
         $errors['content'] = 'この項目は必須です。';
     }elseif (mb_strlen($content) > 1000) {
-    $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
+        $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
     }
 
     if(!empty($request) && mb_strlen($request)>1000){
@@ -48,23 +48,21 @@ $errors = [];
     }
 
     if (!empty($errors)) {
-    $_SESSION['errors'] = $errors;
+        $_SESSION['errors'] = $errors;
+
     header('Location: index.php#inquiry-title');
     exit;
-
-
-}
-
-
-$ages = [
-    1 => '20歳未満',
-    2 => '20～29歳',
-    3 => '30～39歳',
-    4 => '40～49歳',
-    5 => '50～59歳',
-    6 => '60～69歳',
-    7 => '70～79歳',
-];
+    }
+    
+    $ages = [
+        1 => '20歳未満',
+        2 => '20～29歳',
+        3 => '30～39歳',
+        4 => '40～49歳',
+        5 => '50～59歳',
+        6 => '60～69歳',
+        7 => '70～79歳',
+    ];
 ?>
 
 <!DOCTYPE html>

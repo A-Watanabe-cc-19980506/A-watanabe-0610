@@ -659,8 +659,15 @@ span{
     padding: 10px;
     box-sizing: border-box;
     min-width: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
+.long-text{
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap:break-word;
+}
 
 .form-button{
     border: 1px solid silver;
@@ -714,7 +721,8 @@ span{
 
 .to-text{
     white-space: pre-wrap;
-    word-wrap: break-word;
+    overflow-wrap:break-word;
+    word-break: break-word;
 }
 
 .complete-sub-title{
