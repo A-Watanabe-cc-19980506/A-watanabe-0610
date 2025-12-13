@@ -22,8 +22,8 @@ Route::post('/register/back', [RegisterController::class, 'back'])->name('regist
 Route::get('/user', [UserController::class, 'index'])->name('user.dashboard');
 Route::get('/user/index', [UserController::class, 'index'])->name('user.index');
 
-Route::get('/admin', [AdminController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.dashboard');
-Route::get('/admin/index', [AdminController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.index');
+Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+Route::get('/admin/index', [AdminController::class, 'index'])->name('admin.index');
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/product', [ProductController::class, 'adminIndex'])->name('admin.product.index');

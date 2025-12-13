@@ -12,11 +12,25 @@
         <form method="POST" action="{{ route('login') }}">
             @csrf
 
-            <label for="email">メールアドレス</label>
-            <input type="email" id="email" name="email" required>
+            <div class="field">
+                @error('auth')
+                    <span class="error">{{ $message }}</span>
+                @enderror
 
-            <label for="password">パスワード</label>
-            <input type="password" id="password" name="password" required>
+                <label for="email">メールアドレス</label>
+                <input type="email" id="email" name="email" value="{{ old('email') }}">
+                @error('email')
+                    <span class="error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="field">
+                <label for="password">パスワード</label>
+                <input type="password" id="password" name="password">
+                @error('password')
+                    <span class="error">{{ $message }}</span>
+                @enderror
+            </div>
 
             <button type="submit" class="login-btn">ログイン</button>
         </form>
@@ -27,3 +41,4 @@
     </div>
 </body>
 </html>
+

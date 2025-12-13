@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+
     public function showLoginForm()
     {
         return view('auth.login');
@@ -14,6 +15,11 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
@@ -24,10 +30,10 @@ class AuthController extends Controller
             }
             return redirect()->route('user.dashboard');
         }
-
         return back()->withErrors([
-            'email' => 'ログイン情報が正しくありません。',
-        ]);
+            'auth' => 'ログイン情報が正しくありません。',
+        ])->withInput();
+
     }
 
     public function logout(Request $request)
@@ -36,7 +42,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('user.dashboard'); // ログアウト後もダッシュボードへ
+        return redirect()->route('user.dashboard');
     }
 
     public function showRegisterForm()
