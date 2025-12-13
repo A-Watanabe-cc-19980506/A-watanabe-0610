@@ -19,11 +19,10 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            if (Auth::user()->role === 1) {
+            if (Auth::user()->isAdmin()) {
                 return redirect()->route('admin.dashboard');
-            } else {
-                return redirect()->route('user.dashboard');
             }
+            return redirect()->route('user.dashboard');
         }
 
         return back()->withErrors([
