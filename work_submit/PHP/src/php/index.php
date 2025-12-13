@@ -22,7 +22,7 @@ $content_error = $errors['content'] ?? '';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>株式会社LMF</title>
+  <title>株式会社LWF</title>
   <link rel="stylesheet" href="index.css">
 </head>
 

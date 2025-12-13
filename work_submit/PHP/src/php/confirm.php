@@ -54,7 +54,7 @@ if ($content === "") {
     $errors['content'] = "お問い合わせ内容は1000文字以内で入力してください。";
 }
 
-// 🔴 エラーがある場合
+// エラーがある場合
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
 
