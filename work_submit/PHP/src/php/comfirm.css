@@ -516,11 +516,11 @@ footer {
     text-align: center;
 }
 
-.to_complete{
-  margin-top: 50px;
-  text-align: center;
-  font-family: Serif;
-  font-size: 25px;    
+.to_complete {
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
 }
 
 /* レスポンシブ */
@@ -590,13 +590,13 @@ footer {
         cursor: pointer;
     }
 
-    .fruit_detail{
+    .fruit_detail {
         width: 100%;
         background-size: cover;
         background-repeat: no-repeat;
     }
 
-    .fruit_photo{
+    .fruit_photo {
         display: none;
     }
 

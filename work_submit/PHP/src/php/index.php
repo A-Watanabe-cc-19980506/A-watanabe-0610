@@ -1,14 +1,20 @@
 <?php
 session_start();
-$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
-unset($_SESSION['errors']);
-//var_dump($errors);
 
-$name_error = isset($errors['name']) ? htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8') : '';
-$age_error = isset($errors['age']) ? htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8') : '';
-$gender_error = isset($errors['gender']) ? htmlspecialchars($errors['gender'], ENT_QUOTES, 'UTF-8') : '';
-$content_error = isset($errors['content']) ? htmlspecialchars($errors['content'], ENT_QUOTES, 'UTF-8') : '';
+// session から取得
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+
+// 表示後に削除
+unset($_SESSION['errors'], $_SESSION['old']);
+
+// エラーメッセージ
+$name_error = $errors['name'] ?? '';
+$age_error = $errors['age'] ?? '';
+$gender_error = $errors['gender'] ?? '';
+$content_error = $errors['content'] ?? '';
 ?>
+
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -16,7 +22,7 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>株式会社💩</title>
+  <title>株式会社LMF</title>
   <link rel="stylesheet" href="index.css">
 </head>
 
@@ -26,7 +32,7 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
     <div class="nav">
       <header id="site_header">
         <div class="logo_box">
-          <p class="company_logo">株式会社LMF</p>
+          <p class="company_logo">株式会社LWF</p>
         </div>
         <div class="nav_content">
           <ul class="nav_links">
@@ -167,11 +173,7 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
   </section>
 
   <!-- お問い合わせ -->
-  
- 
-
   <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
-
   <div class="inquiry">
     <form id="main_form" method="post" action="confirm.php">
       <input type="hidden" name="_token" value="lNzr1uO0YzJT5zRjoqcwWE7hHpRs07tSsdVadGZc">
@@ -183,8 +185,9 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
             <strong class="form_item_text">お名前</strong>
           </div>
           <div class="form_content">
-            <input class="form_input" type="text" name="name" required maxlength="30">   
-            <div class="error_msg"><?php echo $name_error; ?></div>      
+            <input class="form_input" type="text" name="name"
+              value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required maxlength="30">
+            <div class="error_msg"><?php echo $name_error; ?></div>
           </div>
         </div>
         <!-- 年齢 -->
@@ -194,13 +197,22 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
           </div>
           <div class="form_content">
             <select class="form_select" type="select" name="age" required>
-              <option value="1">20歳未満</option>
-              <option value="2">20~29歳</option>
-              <option value="3">30~39歳</option>
-              <option value="4">40~49歳</option>
-              <option value="5">50~59歳</option>
-              <option value="6">60~69歳</option>
-              <option value="7">70歳以上</option>
+              <?php
+              $age_list = [
+                '1' => '20歳未満',
+                '2' => '20~29歳',
+                '3' => '30~39歳',
+                '4' => '40~49歳',
+                '5' => '50~59歳',
+                '6' => '60~69歳',
+                '7' => '70歳以上'
+              ];
+              foreach ($age_list as $key => $label):
+                ?>
+                <option value="<?= $key ?>" <?= (($old['age'] ?? '') === $key) ? 'selected' : '' ?>>
+                  <?= $label ?>
+                </option>
+              <?php endforeach; ?>
             </select>
             <div class="error_msg"><?php echo $age_error; ?></div>
           </div>
@@ -213,11 +225,13 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
           </div>
           <div class="form_content">
             <div>
-              <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required><label for="radio1">男性</label>
+              <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required><label for="radio1"
+                <?= (($old['gender'] ?? '') === '1') ? 'checked' : '' ?>>男性</label>
               </radio>
             </div>
             <div>
-              <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required><label for="radio2">女性</label>
+              <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required><label for="radio2"
+                <?= (($old['gender'] ?? '') === '2') ? 'checked' : '' ?>>女性</label>
               </radio>
             </div>
             <div class="error_msg"><?php echo $gender_error; ?></div>
@@ -230,9 +244,10 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
             <strong class="form_item_text">お問い合わせ内容</strong>
           </div>
           <div class="form_content">
-            <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+            <textarea class="form_textarea" name="content" required
+              maxlength="1000"><?= htmlspecialchars($old['content'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+            <p class="error_msg"><?php echo $content_error; ?></p>
           </div>
-          <div class="error_msg"><?php echo $content_error; ?></div>
         </div>
       </div>
 
@@ -248,7 +263,6 @@ $content_error = isset($errors['content']) ? htmlspecialchars($errors['content']
   <footer>
     <p class="footer_text">2022 ©Carecon</p>
   </footer>
-
   <script src="work.js"></script>
 </body>
 

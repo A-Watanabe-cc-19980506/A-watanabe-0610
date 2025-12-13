@@ -162,6 +162,15 @@ body {
     transform: rotate(-45deg);
 }
 
+p {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
+
 /* トップ画像 */
 .top_section {
     filter: opacity(80%);
@@ -400,12 +409,6 @@ body {
     background: #dc143c;
 }
 
-/* フォーム */
-#main_form {
-    margin: auto;
-    width: 90%;
-}
-
 .sub_title {
     height: 1px;
     padding-top: 40px;
@@ -426,6 +429,12 @@ h2 {
     unicode-bidi: isolate;
 }
 
+/* フォーム */
+#main_form {
+    margin: auto;
+    width: 90%;
+}
+
 .inquiry {
     width: 100%;
     margin: auto;
@@ -434,7 +443,8 @@ h2 {
 
 .form_row {
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    height: auto;
 }
 
 .form_item {
@@ -463,6 +473,8 @@ h2 {
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
+    display: flex;
+    flex-direction: column;
 }
 
 .samll_form_content {
@@ -490,17 +502,18 @@ h2 {
 
 .form_textarea {
     width: 100%;
-    height: 100%;
+    min-height: 80px;
     resize: none;
     border: solid 1px silver;
 }
 
 .form_button {
     margin: auto;
+    border: solid 1px silver;
 }
 
 .error_msg {
-    margin: 0;
+    margin-top: 4px;
     color: red;
 }
 
@@ -516,26 +529,17 @@ h2 {
     text-align: center;
 }
 
-.form_button {
-    border: solid 1px silver;
-}
-
+/* フッター */
 footer {
-    border-top: solid 1px silver;
-    height: 50px;
+    border-top: 1px solid silver;
+    padding: 30px auto;
+    text-align: center;
 }
 
 .footer_text {
     font-family: Serif;
     text-align: center;
     line-height: 25px;
-}
-
-/* フッター */
-footer {
-    border-top: 1px solid silver;
-    padding: 30px auto;
-    text-align: center;
 }
 
 .to_complete {
@@ -570,84 +574,84 @@ footer {
 
 }
 
-    @media screen and (max-width: 400px) {
+@media screen and (max-width: 400px) {
 
-        .top_title {
-            font-size: 5.5vw;
-        }
-
-        .section_title {
-            font-size: 1.5em;
-        }
-
-        #site_header {
-            display: none;
-        }
-
-        #nav_drawer {
-            z-index: 10000;
-        }
-
-        .nav_links {
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .nav_links a {
-            font-size: 3vw;
-            text-indent: 20px;
-            margin: 10px 0;
-        }
-
-        #drawer_close {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 9999;
-            background-color: #555;
-            opacity: 0.5;
-            transition: all 0.5s;
-            cursor: pointer;
-        }
-
-        .fruit_detail {
-            width: 100%;
-            background-size: cover;
-            background-repeat: no-repeat;
-        }
-
-        .fruit_photo {
-            display: none;
-        }
-
-
-        .dg_orange {
-            background-image: url(img/orange.jpg);
-        }
-
-        .bg_purple {
-            background-image: url(img/grape.jpg);
-        }
-
-        .bg_red {
-            background-image: url(img/strawberry.jpg);
-        }
-
-        .fruit_name {
-            font-size: 8vw;
-            text-shadow: 1px 1px 2px black;
-        }
-
-        .fruit_sub {
-            font-size: 4.9vw;
-            text-shadow: 1px 1px 2px black;
-        }
-
-        .fruit_text {
-            font-size: 4vw;
-            text-shadow: 1px 1px 2px black;
-            padding-bottom: 0px;
-        }
+    .top_title {
+        font-size: 5.5vw;
     }
+
+    .section_title {
+        font-size: 1.5em;
+    }
+
+    #site_header {
+        display: none;
+    }
+
+    #nav_drawer {
+        z-index: 10000;
+    }
+
+    .nav_links {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .nav_links a {
+        font-size: 3vw;
+        text-indent: 20px;
+        margin: 10px 0;
+    }
+
+    #drawer_close {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        background-color: #555;
+        opacity: 0.5;
+        transition: all 0.5s;
+        cursor: pointer;
+    }
+
+    .fruit_detail {
+        width: 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .fruit_photo {
+        display: none;
+    }
+
+
+    .dg_orange {
+        background-image: url(img/orange.jpg);
+    }
+
+    .bg_purple {
+        background-image: url(img/grape.jpg);
+    }
+
+    .bg_red {
+        background-image: url(img/strawberry.jpg);
+    }
+
+    .fruit_name {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .fruit_sub {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .fruit_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+}
