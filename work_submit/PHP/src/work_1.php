@@ -214,31 +214,23 @@
                         </div>
                         <div class="form_content">
                              <?php 
-                                $options = array('20歳未満', '20~29歳', '30~39歳', '40~49歳', '50~59歳', '60~69歳', '70歳以上');
-                                $count = count($options);
-
-                                $selected_value = '20歳未満';
-                                ?>
+                                $options = array(
+                                    "1" => "20歳未満",
+                                    "2" => "20~29歳",
+                                    "3" => "30~39歳",
+                                    "4" => "40~49歳",
+                                    "5" => "50~59歳",
+                                    "6" => "60~69歳",
+                                    "7" => "70歳以上"
+                                );
+                             ?>
                                 <select class="form_select" type="select" name="age" required>
-                                    <?php 
-                                    foreach($options as $value):
+                                  <?php 
+                                    foreach($options as $key => $value) {
+                                      echo "<option value=$key>$value</option>";
+                                    }
                                     ?>
-                                    <option value = "<?php echo htmlspecialchars($value); ?>"
-                                    <?php echo ($value === $selected_value) ? 'selected' : ''; ?>
-                                    >
-                                    <?php echo htmlspecialchars($value); ?>
-                                    </option>
-                                    <?php endforeach; ?>
                                 </select>
-                            <!-- <select class="form_select" type="select" name="age" required>
-                                <option value="1">20歳未満</option>
-                                <option value="2">20~29歳</option>
-                                <option value="3">30~39歳</option>
-                                <option value="4">40~49歳</option>
-                                <option value="5">50~59歳</option>
-                                <option value="6">60~69歳</option>
-                                <option value="7">70歳以上</option>
-                            </select> -->
                         </div>
                     </div>
                     <div class="form_row">
@@ -251,7 +243,7 @@
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
                                 <label for="radio2">女性</label>
                             </div>
                         </div>
@@ -267,7 +259,7 @@
                 </div>
                 <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button_div">
-                    <input class="form_button" type="button" value="送信">
+                    <input class="form_button" type="submit" value="送信">
                 </div>
             </form>
         </div>
