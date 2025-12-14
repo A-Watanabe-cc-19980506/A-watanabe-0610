@@ -69,7 +69,34 @@
 
     {{-- お気に入りタブ --}}
     <div id="favorite_content">
-        お気に入り機能はログインするとご利用できます。
+        @auth
+        @if($favorites->isEmpty())
+        <p>お気に入り登録されている商品はありません。</p>
+        @else
+            <div class="triple_div_parent">
+                @foreach($favorites as $favorite)
+                @php $product = $favorite->product; @endphp
+                    <div class="triple_div_child">
+                        <div class="product_list_div">
+                            <div class="product_upper" style="position: relative;">
+                                <a class="product_link" href="{{ route('product.detail', $product->id) }}">
+                                    <img src="{{ asset('img/categories/' . $product->category->category_img_path) }}" class="product_img">
+                                </a>
+                                {{-- 赤い空ハート --}}
+                                <span class="fav_icon material-symbols-outlined fav_on" data-product-id="{{ $product->id }}">favorite_border</span>
+                            </div>
+                            <div class="product_bottom">
+                                <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                                <span class="product_price">¥{{ number_format($product->price) }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    @else
+        <p>お気に入り機能はログインするとご利用できます。</p>
+    @endauth
     </div>
 
     {{-- カテゴリ別タブ --}}
@@ -80,12 +107,12 @@
                     <a class="product_link" href="{{ route('product.category', $category->id) }}">
                         <div class="product_upper">
                             <div class="img_space"></div>
-                            <img src="{{ asset('img/category/' . $category->image) }}" class="product_img">
+                            <img src="{{ asset('img/categories/' . $category->category_img_path) }}" alt="{{ $category->category }}">
                             <div class="img_space"></div>
                         </div>
                         <div class="product_bottom">
                             <div class="img_space"></div>
-                            <span>{{ $category->name }}</span>&nbsp;&nbsp;
+                            <span>{{ $category->category }}</span>&nbsp;&nbsp;
                             <div class="img_space"></div>
                         </div>
                     </a>
@@ -93,7 +120,6 @@
             @endforeach
         </div>
     </div>
-
 </div>
 
 <script type="text/javascript" src="{{ asset('top.js') }}"></script>

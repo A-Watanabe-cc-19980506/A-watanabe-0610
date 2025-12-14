@@ -1,0 +1,22 @@
+
+.notice_title {
+    font-size: 30px;
+    font-weight: bold;
+     margin-top: 0;
+}
+
+.notice_item {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.notice_link {
+    color: #6a0dad; 
+    text-decoration: underline;
+}
+
+.back_link {
+    color: #6a0dad;
+    text-decoration: underline;
+    font-size: 15px;
+}
