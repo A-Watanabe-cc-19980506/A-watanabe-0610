@@ -6,6 +6,6 @@ CREATE TABLE contact_info (
   gender INT NOT NULL,
   question TEXT NOT NULL,
   display_flg TINYINT(1) NOT NULL,
-  request TEXT NOT NULL,
+  request TEXT  NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

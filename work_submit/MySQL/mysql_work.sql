@@ -7,6 +7,14 @@
 
 SET NAMES utf8mb4;
 
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 -- database のデータベース構造をダンプしています
 CREATE DATABASE IF NOT EXISTS `database`
@@ -268,8 +276,6 @@ INSERT INTO `subjects` (`id`, `title`, `category`, `created_at`, `updated_at`) V
 	(3, '数学', 2, NULL, NULL),
 	(4, '理科', 2, NULL, NULL),
 	(5, '社会', 1, NULL, NULL);
-
-SELECT COUNT(*) AS amount FROM students;
 
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
