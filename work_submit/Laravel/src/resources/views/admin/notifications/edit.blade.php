@@ -25,19 +25,20 @@
         <br>
 
         <label class="input_label" for="start_at">お知らせ開始日</label>
-        <input class="text_input_w100" type="date" name="start_at" value="{{ old('start_at', $notification->start_at) }}" required>
+        <input class="text_input_w100" type="date" name="start_at"
+              value="{{ old('start_at', \Carbon\Carbon::parse($notification->start_at)->format('Y-m-d')) }}" required>
         @error('start_at')
           <p class="error_message">{{ $message }}</p>
         @enderror
         <br>
 
         <label class="input_label" for="end_at">お知らせ終了日</label>
-        <input class="text_input_w100" type="date" name="end_at" value="{{ old('end_at', $notification->end_at) }}" required>
+        <input class="text_input_w100" type="date" name="end_at"
+              value="{{ old('end_at', \Carbon\Carbon::parse($notification->end_at)->format('Y-m-d')) }}" required>
         @error('end_at')
           <p class="error_message">{{ $message }}</p>
         @enderror
         <br>
-
         <input class="submit_btn" type="submit" value="更新">
       </form>
 

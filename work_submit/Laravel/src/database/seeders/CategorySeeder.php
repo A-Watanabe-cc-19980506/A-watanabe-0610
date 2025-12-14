@@ -10,9 +10,24 @@ class CategorySeeder extends Seeder
     public function run()
     {
         Category::insert([
-            ['category' => 'ファッション', 'created_at' => now(), 'updated_at' => now()],
-            ['category' => 'ホビー', 'created_at' => now(), 'updated_at' => now()],
-            ['category' => '書籍', 'created_at' => now(), 'updated_at' => now()],
+            [
+                'category' => 'ファッション',
+                'category_img_path' => 'fashion.jpg',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'category' => 'ホビー',
+                'category_img_path' => 'toys.jpg',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'category' => '書籍',
+                'category_img_path' => 'books.jpg',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }

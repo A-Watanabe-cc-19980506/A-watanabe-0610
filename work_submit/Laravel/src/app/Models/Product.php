@@ -43,5 +43,9 @@ class Product extends Model
     {
         return Category::find($this->category_id)?->category ?? '不明';
     }
-
+    
+    public function favoritedBy()
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
 }
