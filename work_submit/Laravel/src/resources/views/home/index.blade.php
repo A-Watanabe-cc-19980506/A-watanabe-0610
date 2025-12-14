@@ -9,33 +9,49 @@
 <header class="top_area">
     <div class="header_list">
 
-
-        <div class="center-section">
+        {{--ロゴ--}}
+        <div class="start-section">
+            <a href="{{ route('home.index') }}">
+                <img src="" alt="ロゴ画像" class="logo">
+            </a>
         </div>
 
+        <div class="center-section"></div>
+
+        {{--右--}}
         <div class="end-section">
             <ul class="header_ul">
                 <li class="header_li">
-                    <a class="li_a" href="">お知らせ</a>
+                    <a class="li_a" href=">お知らせ</a>
                 </li>
-
-                @if (Auth::check())
-                    <li class="header_li">
-                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                @auth
+                    <li class= "header_li">
+                        <form action="{{ route('logout') }}" method="POST">
                             @csrf
-                            <input type="submit" class="li_a" value="ログアウト">
+                            <button type="submit" class="li_a">ログアウト</button>
                         </form>
                     </li>
                 @else
-                <li class="header_li">
-                    <a class="li_a" href="{{ route('login') }}">ログイン</a>
-                </li>
-                <li class="header_li">
-                    <a class="li_a" href="{{ route('register.index') }}">会員登録</a>
-                </li>
-                @endif
+                    <li class="header_li">
+                        <a class="li_a" href="{{ route('login') }}">ログイン</a>
+                    </li>
+                    <li class="header_li">
+                        <a class="li_a" href="{{ route('register.index') }}">会員登録</a>
+                    </li>
+                @endauth
             </ul>
         </div>
+    </div>
+
+    <div class="products_tub_list">
+        <input id="list" type="radio" name="tab_item" checked>
+        <label class="tab_label" for="list">一覧</label>
+
+        <input id="favorite" type="radio" name="tab_item">
+        <label class="tab_label" for="favorite">お気に入り</label>
+
+        <input id="category" type="radio" name="tab_item">
+        <label class="tab_label" for="category">カテゴリ別</label>
     </div>
 </header>
 </body>
