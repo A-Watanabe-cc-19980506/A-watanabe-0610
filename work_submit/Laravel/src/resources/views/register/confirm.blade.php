@@ -15,7 +15,7 @@
                 <div class="input_part">
                     <div class="div_w_95">
                         <label class="input_label">セイ</label>
-                        <input class="text_input" name="last_name_kana" type="text" value="{{ $displayData['last_name_kana'] }}" readonly>
+                        <div class="confirm_text">{{ $displayData['last_name_kana'] }}</div>
                     </div>
                     <div class="div_w_5"></div>
                 </div>
@@ -24,7 +24,7 @@
                     <div class="div_w_5"></div>
                     <div class="div_w_95">
                         <label class="input_label">メイ</label>
-                        <input class="text_input" name="first_name_kana" type="text" value="{{ $displayData['first_name_kana'] }}" readonly>
+                        <div class="confirm_text">{{ $displayData['first_name_kana'] }}</div>
                     </div>
                 </div>
             </div>
@@ -32,7 +32,7 @@
                 <div class="input_part">
                     <div class="div_w_95">
                         <label class="input_label">姓</label>
-                        <input class="text_input" name="last_name_kanji" type="text" value="{{ $displayData['last_name_kanji'] }}" readonly>
+                        <div class="confirm_text">{{ $displayData['last_name_kanji'] }}</div>
                     </div>
                     <div class="div_w_5"></div>
                 </div>
@@ -41,24 +41,17 @@
                     <div class="div_w_5"></div>
                     <div class="div_w_95">
                         <label class="input_label">名</label>
-                        <input class="text_input" name="first_name_kanji" type="text" value="{{ $displayData['first_name_kanji'] }}" readonly>
+                        <div class="confirm_text">{{ $displayData['first_name_kanji'] }}</div>
                     </div>
                 </div>
             </div>
             <label class="input_label">メールアドレス</label>
-            <input class="text_input_w100" type="email" value="{{ $displayData['email'] }}" readonly>
-
-            @foreach ($displayData as $key => $value)
-                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-            @endforeach
+            <div class="confirm_text_last">{{ $displayData['email'] }}</div>
 
             <input class="submit_btn" type="submit" value="登録する">
         </form>
 
         <form action="{{ route('register.index') }}" method="GET">
-            @foreach ($displayData as $key => $value)
-                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-            @endforeach
             <input class="back_btn" type="submit" value="戻る">
         </form>
 
