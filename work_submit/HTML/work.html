@@ -1,4 +1,5 @@
-<html>
+<!DOCTYPE html>
+<html lang="ja" style>
     <head>
         <title>HTMLを書いてみよう！</title>
         <meta charset="utf-8">
@@ -7,6 +8,7 @@
     <body id="top">
         <h1>よく使うタグをいくつか使ってみましょう</h1>
         <p>はじめはtableタグ</p>
+        <p>次にimgタグ</p>
         <p>その次にulタグ</p>
         <p>最後にformタグを使いましょう</p>
         <br>
@@ -49,7 +51,7 @@
             <li>formタグ
                 <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
                 <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
-                <form action="submit" method="post">
+                <form action="#" method="post">
                     <label for="name">お名前：</label>
                     <input type="text" id="name" placeholder="田中 太郎">
                     <br>
@@ -69,8 +71,8 @@
                         <option>60歳以上</option>
                     </select>
                     <br>
-                    <label for="houfu">抱負：</label>
-                    <textarea id="houfu"></textarea>
+                    <label for="aspiration">抱負：</label>
+                    <textarea id="aspiration"></textarea>
                     <br>
                     <input type="submit" value="送信">
                 </form>
