@@ -20,7 +20,7 @@
         <div class="mail">
             <div class="input_part">
                 <label class="input_label">メールアドレス</label>
-                <input Class="text_input" type="email" name="email" required>
+                <input Class="text_input" type="email" name="email" value="{{ old('email') }}" required>
             </div>
             @error('email')
             <div class="error_msg">{{ $message }}</div>
