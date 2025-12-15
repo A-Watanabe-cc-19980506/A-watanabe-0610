@@ -785,90 +785,112 @@ footer {
     color: #333;
 }
 
-/* ===== お問い合わせ一覧（理想画像レイアウト） ===== */
-
 .list_contents {
     width: 100%;
 }
 
-/* 1問い合わせ = 1行（3カラム） */
+/* 1行 */
 .list_row {
     display: flex;
+    width: 100%;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
-    width: 100%;
     min-height: 80px;
-    height: auto;
-    width: 30%;
 }
 
-/* 各カラム（年齢／性別／質問） */
+/* 年齢 / 性別 / 質問 のブロック */
 .list_pair {
     display: flex;
-    border-right: 1px solid silver;
     box-sizing: border-box;
+    border-right: 1px solid silver;
+}
+
+.list_pair:nth-child(1),
+.list_pair:nth-child(2) {
+    width: 10%;
+}
+
+.list_pair:nth-child(3) {
+    width: 80%;
 }
 
 .list_pair:last-child {
     border-right: none;
 }
 
-/* 左：項目名 */
+/* ラベル共通 */
 .list_item {
-    width: 10%;
     padding: 12px;
     background-color: #D5EAD8;
     font-family: Serif;
-    display: flex;
+    font-weight: bold;
     justify-content: center;
+    align-items: center;
     box-sizing: border-box;
+
 }
 
-/* 右：内容 */
+.list_item {
+    white-space: nowrap;
+}
+
+
+/* 質問ラベルだけ縦書き */
+.question_label {
+    /* width: 2.4%; */
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    text-align: center;
+}
+
+/* 中身 */
 .list_content {
-    width: 85%;
+    width: 100%;
     padding: 10px;
     box-sizing: border-box;
     word-break: break-all;
+    display: flex;
+    align-items: center;
+    /* 縦だけ中央 */
+    justify-content: flex-start;
+    /* 横は左寄せ */
+    text-align: left;
 }
 
-/* 下の区切り線 */
+/* 区切り線 */
 .list_hr {
     border: none;
     border-bottom: 1px solid silver;
     margin: 0 0 30px;
 }
 
-.list_item {
-    flex: 0 0 20%;
-}
-
-/* 最終微調整（見本寄せ） */
-.list_row {
-    width: 100%;
-}
-
-.list_item {
-    min-width: 60px;
-    white-space: nowrap;
-    font-weight: bold;
-}
-
 @media screen and (max-width: 600px) {
+
     .list_row {
         flex-direction: column;
     }
 
     .list_pair {
         width: 100%;
+        flex-direction: row;
         border-right: none;
         border-bottom: 1px solid silver;
     }
 
-    .list_item,
+    /* ラベルは横書きに戻す */
+    .list_item {
+        width: 30%;
+        writing-mode: horizontal-tb;
+    }
+
+    /* 質問ラベルも縦書きを解除 */
+    .question_label {
+        writing-mode: horizontal-tb;
+        width: 30%;
+    }
+
     .list_content {
-        width: 100%;
-        justify-content: flex-start;
+        width: 70%;
     }
 }
