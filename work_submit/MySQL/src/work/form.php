@@ -214,6 +214,7 @@ unset($_SESSION['original']);
                             name="name"
                             value="<?php echo isset($original['name']) ? htmlspecialchars($original['name'], ENT_QUOTES, 'UTF-8') : ''; ?>"
                             maxlength="30"
+                            required
                         >
                         <p class="form_text">例)山田 太郎</p>
 
