@@ -13,8 +13,8 @@ $name_error = $errors['name'] ?? '';
 $age_error = $errors['age'] ?? '';
 $gender_error = $errors['gender'] ?? '';
 $content_error = $errors['content'] ?? '';
-?>
 
+?>
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -185,7 +185,7 @@ $content_error = $errors['content'] ?? '';
             <strong class="form_item_text">お名前</strong>
           </div>
           <div class="form_content">
-            <input class="form_input" type="text" name="name"
+            <input class="form_input" type="text" name="name" required maxlength="30"
               value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required maxlength="30">
             <div class="error_msg"><?php echo $name_error; ?></div>
           </div>

@@ -15,7 +15,8 @@ $data = [
   ['name' => '鈴木', 'age' => 31]
 ];
 
- --><?php
+ -->
+ <?php
 $data = [
   ['name' => '中村', 'age' => 27],
   ['name' => '田中', 'age' => 25],
@@ -25,6 +26,6 @@ $data = [
 ];
 
 foreach ($data as $person) {
-    echo "名前は{$person['name']}です。年齢は{$person['age']}歳です。\n";
+    echo "<br>名前は{$person['name']}です。年齢は{$person['age']}歳です。\n</br>";
 }
 ?>

@@ -22,6 +22,11 @@ $age_list = [
     '6' => '60~69歳',
     '7' => '70歳以上',
 ];
+function h($str)
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
 
 // エラー配列初期化
 $errors = [];
@@ -49,7 +54,7 @@ if ($gender === "") {
 
 // 内容
 if ($content === "") {
-    $errors['content'] = "このフィールドに入力してください。";
+    $errors['content'] = "この項目は必須です。";
 } elseif (mb_strlen($content) > 1000) {
     $errors['content'] = "お問い合わせ内容は1000文字以内で入力してください。";
 }
@@ -89,53 +94,50 @@ if (!empty($errors)) {
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="name" value="<?php echo $name; ?>">
-                        <p class="long_text"></p>
-                        <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>
+                        <input type="hidden" name="name" value="<?= h($name) ?>">
+                        <p class="long_text">
+                            <?= h($name) ?>
+                        </p>
                     </div>
                 </div>
-
-
                 <!-- 年齢 -->
                 <div class="form_row">
                     <div class="form_item">
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="age" value="<?php echo $age; ?>">
-                        <p class=""></p>
-                        <?php echo $age_list[$_POST['age']]; ?>
+                        <input type="hidden" name="age" value="<?= h($age) ?>">
+                        <p class="long_text">
+                            <?= h($age_list[$age] ?? '') ?>
+                        </p>
                     </div>
                 </div>
-
                 <!-- 性別 -->
                 <div class="form_row">
                     <div class="form_item">
                         <strong class="form_item_text">性別</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="gender" value="<?php echo $_POST['gender']; ?>">
-                        <p class=""></p>
-                        <?php echo $gender_list[$_POST['gender']]; ?>
+                        <input type="hidden" name="gender" value="<?= h($gender) ?>">
+                        <p class="long_text">
+                            <?= h($gender_list[$gender] ?? '') ?>
+                        </p>
                     </div>
                 </div>
-
                 <!-- 問い合わせ -->
                 <div class="form_row">
                     <div class="form_item">
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="content" value="<?php echo $content
-                        ; ?>">
-                        <p class="long_text"></p>
-                        <?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?>
+                        <input type="hidden" name="content" value="<?= h($content) ?>">
+                        <p class="long_text">
+                            <?= nl2br(h($content)) ?>
+                        </p>
                     </div>
                 </div>
             </div>
-
             <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-
             <div class="button_div">
                 <input class="form_button" type="submit" value="送信">
                 <input class="form_button" type="button" onclick="history.back()" value="戻る">

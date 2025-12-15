@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -74,7 +74,8 @@ $info = [
 「合計点数がZZ点なので、落第です。」
 
 
---><?php
+-->
+<?php
 $info = [
   [
     'name' => '米田',
@@ -109,38 +110,38 @@ $info = [
 ];
 
 foreach ($info as $student) {
-    $name = $student['name'];
-    $points = $student['point'];
+  $name = $student['name'];
+  $points = $student['point'];
 
-    echo "{$name}さんの試験結果は以下になります。\n";
+  echo "{$name}さんの試験結果は以下になります。\n";
 
-    $sum = 0;
-    $failCount = 0;
+  $sum = 0;
+  $failCount = 0;
 
-    foreach ($points as $subject => $score) {
-        // 成績判定
-        if ($score >= 80) {
-            $grade = "優";
-        } elseif ($score >= 60) {
-            $grade = "良";
-        } elseif ($score >= 30) {
-            $grade = "可";
-        } else {
-            $grade = "不可";
-            $failCount++;
-        }
-
-        $sum += $score;
-        echo "{$subject}は{$score}点で、成績は{$grade}です。\n";
-    }
-
-    // 落第判定
-    if ($failCount >= 2) {
-        echo "不可が{$failCount}つあるので、落第です。\n\n";
-    } elseif ($failCount <= 1 && $sum < 200) {
-        echo "合計点数が{$sum}点なので、落第です。\n\n";
+  foreach ($points as $subject => $score) {
+    // 成績判定
+    if ($score >= 80) {
+      $grade = "優";
+    } elseif ($score >= 60) {
+      $grade = "良";
+    } elseif ($score >= 30) {
+      $grade = "可";
     } else {
-        echo "\n";
+      $grade = "不可";
+      $failCount++;
     }
+
+    $sum += $score;
+    echo "<br>{$subject}は{$score}点で、成績は{$grade}です。\n</br>";
+  }
+
+  // 落第判定
+  if ($failCount >= 2) {
+    echo "不可が{$failCount}つあるので、落第です。\n\n";
+  } elseif ($sum < 200) {
+    echo "合計点数が{$sum}点なので、落第です。\n\n";
+  } else {
+    echo "\n";
+  }
 }
 ?>

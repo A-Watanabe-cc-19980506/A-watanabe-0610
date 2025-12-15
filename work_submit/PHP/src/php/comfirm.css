@@ -1,12 +1,5 @@
 /* work.css */
 
-/* リセット */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 html {
     scroll-padding-top: 72px;
 }
@@ -428,7 +421,8 @@ h2 {
 
 .form_row {
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    align-items: stretch;
 }
 
 .form_item {
@@ -450,6 +444,9 @@ h2 {
 .form_content {
     padding: 10px;
     width: 70%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    min-width: 0;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
@@ -482,10 +479,17 @@ h2 {
     margin: auto;
 }
 
-.confirm_text {
-    margin-top: 50px;
-    text-align: center;
-    font-family: Serif;
+.form_content {
+    box-sizing: border-box;
+}
+
+.long_text {
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.form_content p {
+    margin: 0;   
 }
 
 .button_div {
@@ -498,6 +502,13 @@ h2 {
     border: solid 1px silver;
 }
 
+/* フッター */
+footer {
+    border-top: 1px solid silver;
+    padding: 30px auto;
+    text-align: center;
+}
+
 footer {
     border-top: solid 1px silver;
     height: 50px;
@@ -507,13 +518,6 @@ footer {
     font-family: Serif;
     text-align: center;
     line-height: 25px;
-}
-
-/* フッター */
-footer {
-    border-top: 1px solid silver;
-    padding: 30px auto;
-    text-align: center;
 }
 
 .to_complete {
