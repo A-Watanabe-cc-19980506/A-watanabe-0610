@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'ab.php';
+require_once 'db.php';
 
 $pdo = getPdo();
 
@@ -29,74 +29,78 @@ $age_list = [
     "7" => "70歳以上",
 ];
 
-function h($s) {
+function h($s)
+{
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
 ?>
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
 <body>
 
-<div class="inquiry">
-    <div class="list_contents">
+    <div class="inquiry">
+        <div class="list_contents">
 
-        <?php if (empty($rows)): ?>
-            <p>現在、公開中のお問い合わせはありません。</p>
+            <?php if (empty($rows)): ?>
+                <p>現在、公開中のお問い合わせはありません。</p>
 
-        <?php else: ?>
+            <?php else: ?>
 
-            <?php $no = count($rows); ?>
+                <?php $no = count($rows); ?>
 
-            <?php foreach ($rows as $row): ?>
+                <?php foreach ($rows as $row): ?>
 
-                <p class="list_no">No.<?= h($no) ?></p>
+                    <p class="list_no">No.<?= h($no) ?></p>
 
-                <div class="list_row">
+                    <div class="list_row">
 
-                    <div class="list_pair">
-                        <div class="list_item">年齢</div>
-                        <div class="list_content">
-                            <?= h($age_list[$row['age']] ?? '') ?>
+                        <div class="list_pair">
+                            <div class="list_item">年齢</div>
+                            <div class="list_content">
+                                <?= h($age_list[$row['age']] ?? '') ?>
+                            </div>
                         </div>
+
+                        <div class="list_pair">
+                            <div class="list_item">性別</div>
+                            <div class="list_content">
+                                <?= ($row['gender'] === '1') ? '男性' : '女性' ?>
+                            </div>
+                        </div>
+
+                        <div class="list_pair">
+                            <div class="list_item question_label">質問</div>
+                            <div class="list_content">
+                                <?= nl2br(h($row['contact'])) ?>
+                            </div>
+                        </div>
+
                     </div>
 
-                    <div class="list_pair">
-                        <div class="list_item">性別</div>
-                        <div class="list_content">
-                            <?= ($row['gender'] === '1') ? '男性' : '女性' ?>
-                        </div>
-                    </div>
+                    <hr class="list_hr">
 
-                    <div class="list_pair">
-                        <div class="list_item question_label">質問</div>
-                        <div class="list_content">
-                            <?= nl2br(h($row['contact'])) ?>
-                        </div>
-                    </div>
+                    <?php $no--; ?>
 
-                </div>
+                <?php endforeach; ?>
 
-                <hr class="list_hr">
+            <?php endif; ?>
 
-                <?php $no--; ?>
-
-            <?php endforeach; ?>
-
-        <?php endif; ?>
-
+        </div>
     </div>
-</div>
 
-<div class="to_top">
-   <div style="width: 150px;margin: 50px auto;">  
-    <a href="form.php">メインページに戻る</a>
+    <div class="to_top">
+        <div style="width: 150px;margin: 50px auto;">
+            <a href="form.php">メインページに戻る</a>
+        </div>
     </div>
-</div>
 
 </body>
+
 </html>
