@@ -73,7 +73,7 @@ function h($s) {
                     </div>
 
                     <div class="list_pair">
-                        <div class="list_item">質問</div>
+                        <div class="list_item question_label">質問</div>
                         <div class="list_content">
                             <?= nl2br(h($row['contact'])) ?>
                         </div>

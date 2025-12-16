@@ -232,10 +232,9 @@ unset($_SESSION['original']);
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <select class="form_select" name="age">
+                        <select class="form_select" name="age" required>
                             <option value="">選択してください</option>
                             <?php
-                            // confirm.php と同じリスト
                             $age_list = [
                                 '1' => '20歳未満',
                                 '2' => '20~29歳',
@@ -275,6 +274,7 @@ unset($_SESSION['original']);
                                 type="radio"
                                 name="gender"
                                 value="1"
+                                required
                                 <?php if (isset($original['gender']) && $original['gender'] == '1') echo 'checked'; ?>
                             >
                             <label for="radio1">男性</label>
@@ -309,6 +309,7 @@ unset($_SESSION['original']);
             class="form_textarea"
             name="contact"
             maxlength="1000"
+            required
         ><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
 
         <?php if (isset($flash['contact'])): ?>
