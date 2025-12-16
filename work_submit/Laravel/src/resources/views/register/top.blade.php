@@ -74,24 +74,25 @@
         <p>お気に入り登録されている商品はありません。</p>
         @else
             <div class="triple_div_parent">
-                @foreach($favorites as $favorite)
-                @php $product = $favorite->product; @endphp
-                    <div class="triple_div_child">
-                        <div class="product_list_div">
-                            <div class="product_upper" style="position: relative;">
-                                <a class="product_link" href="{{ route('product.detail', $product->id) }}">
-                                    <img src="{{ asset('img/categories/' . $product->category->category_img_path) }}" class="product_img">
-                                </a>
-                                {{-- 赤い空ハート --}}
-                                <span class="fav_icon material-symbols-outlined fav_on" data-product-id="{{ $product->id }}">favorite_border</span>
-                            </div>
-                            <div class="product_bottom">
-                                <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
-                                <span class="product_price">¥{{ number_format($product->price) }}</span>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
+        @foreach($favorites as $favorite)
+        @php $product = $favorite->product; @endphp
+        @if($product)
+         <div class="triple_div_child">
+            <div class="product_list_div">
+                <div class="product_upper" style="position: relative;">
+                    <a class="product_link" href="{{ route('product.detail', $product->id) }}">
+                        <img src="{{ asset('img/categories/' . $product->category->category_img_path) }}" class="product_img">
+                    </a>
+                    <span class="fav_icon fav_on" data-product-id="{{ $product->id }}"></span>
+                </div>
+                <div class="product_bottom">
+                    <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                    <span class="product_price">¥{{ number_format($product->price) }}</span>
+                </div>
+            </div>
+         </div>
+        @endif
+        @endforeach
             </div>
         @endif
     @else

@@ -9,8 +9,19 @@ class CategorySeeder extends Seeder
 {
     public function run()
     {
-       Category::find(1)->update(['category' => 'ファッション']);
-       Category::find(2)->update(['category' => 'ホビー']);
-       Category::find(3)->update(['category' => '書籍']);
+      Category::updateOrCreate(
+            ['id' => 1],
+            ['category' => 'ファッション']
+        );
+
+        Category::updateOrCreate(
+            ['id' => 2],
+            ['category' => 'ホビー']
+        );
+
+        Category::updateOrCreate(
+            ['id' => 3],
+            ['category' => '書籍']
+        );
     }
 }

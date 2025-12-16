@@ -53,8 +53,7 @@
                 <p class="product_name">{{ $product->name }}</p>
             @auth
             <div id="hidden_user_id" data-user-id="{{ Auth::id() }}"></div>
-            <span class="fav_icon material-symbols-outlined" data-product-id="{{ $product->id }}">
-              favorite_border
+            <span class="fav_icon {{ $isFavorite ? 'fav_on' : '' }}" data-product-id="{{ $product->id }}">
             </span>
             @endauth
                 <p><span class="price">&yen;{{ number_format($product->price) }}</span>(税込)</p>

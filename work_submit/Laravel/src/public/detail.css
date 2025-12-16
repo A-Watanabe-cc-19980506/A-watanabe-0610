@@ -61,18 +61,6 @@ body{
     font-weight: bold;
 }
 
-.fav_icon {
-    text-align: left;
-}
-
-.material-symbols-outlined admin_fav {
-  font-variation-settings:
-  'FILL' 0,
-  'wght' 400,
-  'GRAD' 0,
-  'opsz' 48
-}
-
 .top_area{
     height: 3rem
 }
@@ -111,22 +99,25 @@ body{
     'opsz' 48
 }
 
-/* 初期：黒の空ハート */
 .fav_icon {
-  color: black;
-  font-variation-settings:
+    text-align: left;
+    font-family: 'Material Symbols Outlined';
+    cursor: pointer;
+    font-size: 0 !important;
+    color: transparent;  
+}
+
+.fav_icon::before {
+  content: 'favorite_border';
+    font-size: 28px;
+    color: black;        
+    font-variation-settings:
     'FILL' 0,
     'wght' 400,
     'GRAD' 0,
     'opsz' 48;
 }
 
-/* お気に入り時：赤の塗りつぶし */
-.fav_icon.fav_on {
+.fav_icon.fav_on::before {
   color: red;
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 48;
 }

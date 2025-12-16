@@ -7,11 +7,19 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-
     public function detail($id)
     {
         $product = Product::with('category')->findOrFail($id);
 
-        return view('products.detail', compact('product'));
+        $isFavorite = false;
+
+        if (auth()->check()) {
+            $isFavorite = auth()->user()
+                ->favorites()
+                ->where('product_id', $product->id)
+                ->exists();
+        }
+
+        return view('products.detail', compact('product', 'isFavorite'));
     }
 }
