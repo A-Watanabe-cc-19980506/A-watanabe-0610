@@ -27,7 +27,7 @@ $data = [
   ];
 
   foreach ($data as $parson) {
-    echo "名前は{$parson['name']}です。年齢は{$parspn['age']}歳です。<br>";
+    echo "名前は{$parson['name']}です。年齢は{$parson['age']}歳です。<br>";
 
   }
   ?>

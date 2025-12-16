@@ -140,11 +140,10 @@ foreach($info as $student){
 }
 
     if ($rakudai >= 2){
-      echo "不可が{$rakudai}つあるので、落第です。<br>";
-    } elseif ($rakudai <= 1 && $total < 200){
-      echo "合計点数が{$total}点なので、落第です。<br>";
-    }
-}
+      echo "不可が{$rakudai}つあるので、落第です。<br><br>";
+    } elseif ($rakudai <= 1 && $total_score < 200){
+      echo "合計点数が{$total}点なので、落第です。<br><br>";
+    }}
 ?>
 
 

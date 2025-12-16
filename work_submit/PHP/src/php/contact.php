@@ -4,9 +4,16 @@ session_start();
 $errors = [];
 $old = $_POST;
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: php_work.php');
+    exit;
+}
+
 // 未入力
 if (empty($_POST['name'])) {
     $errors['name'] = 'この項目は必須です。';
+} elseif (mb_strlen($_POST['name']) > 30) {
+    $errors['name'] = '30文字以内で入力してください。';
 }
 
 if (empty($_POST['age'])) {
@@ -19,6 +26,8 @@ if (empty($_POST['gender'])) {
 
 if (empty($_POST['content'])) {
     $errors['content'] = 'この項目は必須です。';
+} elseif (mb_strlen($_POST['content']) > 1000){
+    $errors['content'] = '1000文字以内で入力してください。';
 }
 
 // エラーがあれば元のフォームへ戻す
@@ -49,7 +58,7 @@ $content = $_POST["content"];
                     <div class="form_item">
                         <strong class="form_item_text">お名前</strong>
                     </div>
-                    <div class="form_content">
+                    <div class="form_content long_text">
                         <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>
                     </div>
                 </div>
@@ -96,7 +105,7 @@ $content = $_POST["content"];
                         <div class="form_item">
                             <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
-                    <div class="form_content">
+                    <div class="form_content long_text">
                             <?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?>
                     </div>
                 </div>

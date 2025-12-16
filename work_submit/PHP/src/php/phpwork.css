@@ -360,8 +360,7 @@ html {
 
 .form_row {
   display: flex;
-  flex-direction: 80%;
-  min-height: 80px;
+  width: 100%;
   height: auto;
 }
 
@@ -371,6 +370,7 @@ html {
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   background-color: #D5EAD8;
+  box-sizing: border-box;
 }
 
 .form_row:last-child {
@@ -386,12 +386,25 @@ html {
   word-break: break-all;
 }
 
+.form_contents{
+  width: 100%;
+}
+
 .form_content {
   padding: 10px;
   width: 70%;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   border-right: 1px solid silver;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+
+}
+
+.form_item,
+.form_content{
+  box-sizing: border-box;
 }
 
 .form_input {
@@ -415,6 +428,8 @@ html {
   height: 80%;
   resize: none;
   border: solid 1px silver;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .confirm_text {
