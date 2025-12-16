@@ -1,36 +1,33 @@
 <?php
+///必須項目の入力チェック
+if(empty($_POST['name'])) {
+  $_SESSION['name'] = 'この項目は必須項目です';
+}
+///入力があった場合、一旦セッションに保存
+$_SESSION['name'] = $_POST['name'];
 
-$errors = [];
+$_SESSION['age'] = $_POST['age'];
+if(empty($_POST['age'])) {
+  $_SESSION['age'] = 'この項目は必須項目です';
+}
+$_SESSION['age'] = $_POST['age'];
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (empty($_POST['name'])) {
-    } else {
-        $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
-    }
-} 
+if(empty($_POST['gender'])) {
+  $_SESSION['gender'] = 'この項目は必須項目です';
+}  
+$_SESSION['gender'] = $_POST['gender'];
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (empty($_POST['age'])) {
-    } else {
-        $age = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
-    }
-} 
+if(empty($_POST['content'])) {
+  $_SESSION['content'] = 'この項目は必須項目です';
+}
+$_SESSION['content'] = $_POST['content'];
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (empty($_POST['gender'])) {
-    } else {
-        $gender = htmlspecialchars($_POST['gender'], ENT_QUOTES, 'UTF-8');
-    }
-} 
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (empty($_POST['inquiry'])) {
-    } else {
-        $inquiry = htmlspecialchars($_POST['inquiry'], ENT_QUOTES, 'UTF-8');
-    }
-} 
+/// 項目に入力されていなければ入力画面に戻す
+if(empty($_POST['name']) || empty($_POST['age']) || empty($_POST['gender']) || empty($_POST['content'])) {
+  header('Location: ./work.php');
+  exit();
+}
 ?>
-
 <html>
 
 <head>
@@ -40,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </meta>
 </head>
-
+    
 <body>
 <div class="inquiry">
         <form id="main_form" method="post" action="complete.php">
@@ -50,7 +47,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <strong class="form_item_text">お名前</strong>
                 </div>
                 <div class="form_content">
-                    <?php echo h($_POST['name']); ?>
+                    <?php 
+                    echo h($_POST['name']); 
+                    ?>
                     <input type="hidden" name="name" value="<?php echo h($_POST['name']); ?>">
                 </div>
             </div>
@@ -70,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         7 => '70歳以上'
                     ];
                     $age_value = isset($_POST['age']) ? (int)$_POST['age'] : 0;
-                    echo isset($age_options[$age_value]) ? h($age_options[$age_value]) : '不明';
+                    echo isset($age_options[$age_value]) ? h($age_options[$age_value]):'';
                     ?>
                     <input type="hidden" name="age" value="<?php echo h($age_value); ?>">
                 </div>
@@ -86,7 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         2 => '女性'
                     ];
                     $gender_value = isset($_POST['gender']) ? (int)$_POST['gender'] : 0;
-                    echo isset($gender_options[$gender_value]) ? h($gender_options[$gender_value]) : '不明';
+                    echo isset($gender_options[$gender_value]) ? h($gender_options[$gender_value]):'';
                     ?>
                     <input type="hidden" name="gender" value="<?php echo h($gender_value); ?>">
                 </div>                                          
@@ -96,9 +95,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <strong class="form_item_text">お問い合わせ内容</strong>
                 </div>
                 <div class="form_content">
-                     <?php $inquiry_value = isset($_POST['inquiry']) ? (int)$_POST['inquiry'] : 0;
-                     echo isset($inquiry_options[$inquiry_value]); ?>
-                   <input type="hidden" name="inquiry" value="<?php echo h($_POST['inquiry']); ?>">
+                      <?php 
+                    echo h($_POST['content']); 
+                    ?>
+                    <input type="hidden" name="content" value="<?php echo h($_POST['content']); ?>">
                 </div>
             </div>       
             </div>

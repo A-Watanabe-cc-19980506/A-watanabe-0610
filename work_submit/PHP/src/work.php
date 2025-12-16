@@ -187,7 +187,8 @@
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input class="form_input" type="text" name="name" required maxlength="30">
+                        <input class="form_input" type="text" name="name" required maxlength="30" value="<?php echo isset($original['name']) ? htmlspecialchars($original['name'], ENT_QUOTES, 'UTF-8') : ''; ?>">
+                          <?php echo isset($flash['name']) ? $flash['name'] : ''; ?>
                         <p class="form_text">例)山田 太郎</p>
                     </div>
                 </div>
