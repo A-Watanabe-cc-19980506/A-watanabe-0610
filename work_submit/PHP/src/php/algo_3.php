@@ -132,7 +132,7 @@ foreach ($info as $student) {
     }
 
     $sum += $score;
-    echo "<br>{$subject}は{$score}点で、成績は{$grade}です。\n</br>";
+    echo "{$subject}は{$score}点で、成績は{$grade}です。\n<br>";
   }
 
   // 落第判定

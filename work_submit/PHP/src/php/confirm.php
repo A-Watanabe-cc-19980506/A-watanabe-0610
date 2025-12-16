@@ -33,30 +33,30 @@ $errors = [];
 
 // 名前
 if ($name === "") {
-    $errors['name'] = "お名前は必須項目です。";
+    $errors['name'] = "この項目は必須です。";
 } elseif (mb_strlen($name) > 30) {
-    $errors['name'] = "お名前は30文字以内で入力してください。";
+    $errors['name'] = "30文字以内で入力してください。";
 }
 
 // 年齢
 if ($age === "") {
-    $errors['age'] = "ご年齢は必須項目です。";
+    $errors['age'] = "この項目は項目です。";
 } elseif (!array_key_exists($age, $age_list)) {
-    $errors['age'] = "無効な年齢が選択されました。";
+    $errors['age'] = "値が不正です。";
 }
 
 // 性別
 if ($gender === "") {
-    $errors['gender'] = "性別を選択してください。";
+    $errors['gender'] = "この項目は必須です。";
 } elseif (!array_key_exists($gender, $gender_list)) {
-    $errors['gender'] = "不正な値です。";
+    $errors['gender'] = "値が不正です。";
 }
 
 // 内容
 if ($content === "") {
     $errors['content'] = "この項目は必須です。";
 } elseif (mb_strlen($content) > 1000) {
-    $errors['content'] = "お問い合わせ内容は1000文字以内で入力してください。";
+    $errors['content'] = "1000文字以内で入力してください。";
 }
 
 // エラーがある場合
@@ -94,7 +94,7 @@ if (!empty($errors)) {
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="name" value="<?= h($name) ?>">
+                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
                         <p class="long_text">
                             <?= h($name) ?>
                         </p>
@@ -106,7 +106,7 @@ if (!empty($errors)) {
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="age" value="<?= h($age) ?>">
+                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
                         <p class="long_text">
                             <?= h($age_list[$age] ?? '') ?>
                         </p>
@@ -118,7 +118,7 @@ if (!empty($errors)) {
                         <strong class="form_item_text">性別</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="gender" value="<?= h($gender) ?>">
+                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
                         <p class="long_text">
                             <?= h($gender_list[$gender] ?? '') ?>
                         </p>
@@ -130,7 +130,7 @@ if (!empty($errors)) {
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <input type="hidden" name="content" value="<?= h($content) ?>">
+                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
                         <p class="long_text">
                             <?= nl2br(h($content)) ?>
                         </p>
