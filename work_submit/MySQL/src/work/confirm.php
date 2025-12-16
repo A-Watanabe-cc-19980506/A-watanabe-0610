@@ -16,6 +16,7 @@ if (
     header('Location: form.php#inquiry_link');
     exit;
 }
+$_SESSION['from_confirm'] = true;
 
 // POSTデータの取得
 $name        = trim($_POST['name'] ?? '');
@@ -95,6 +96,7 @@ function h($str)
 ?>
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="utf-8">
     <title>お問い合わせ内容の確認</title>
@@ -103,76 +105,81 @@ function h($str)
 </head>
 
 <body>
-<div id="main">
-    <div class="inquiry">
-        <div id="main_form" class="form_contents">
+    <div id="main">
+        <div class="inquiry">
+            <div id="main_form" class="form_contents">
 
-            <div class="form_row">
-                <div class="form_item"><strong>お名前</strong></div>
-                <div class="form_content"><p><?= h($name) ?></p></div>
-            </div>
-
-            <div class="form_row">
-                <div class="form_item"><strong>ご年齢</strong></div>
-                <div class="form_content"><p><?= h($age_list[$age]) ?></p></div>
-            </div>
-
-            <div class="form_row">
-                <div class="form_item"><strong>性別</strong></div>
-                <div class="form_content">
-                    <p><?= ($gender === '1') ? '男性' : '女性' ?></p>
+                <div class="form_row">
+                    <div class="form_item"><strong>お名前</strong></div>
+                    <div class="form_content">
+                        <p><?= h($name) ?></p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="form_row">
-                <div class="form_item"><strong>お問い合わせ内容</strong></div>
-                <div class="form_content">
-                    <p><?= nl2br(h($contact)) ?></p>
+                <div class="form_row">
+                    <div class="form_item"><strong>ご年齢</strong></div>
+                    <div class="form_content">
+                        <p><?= h($age_list[$age]) ?></p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="form_row">
-                <div class="form_item"><strong>ご要望</strong></div>
-                <div class="form_content">
-                    <p>
-                        <?php if ($request === ''): ?>
-                            （未入力）
-                        <?php else: ?>
-                            <?= nl2br(h($request)) ?>
-                        <?php endif; ?>
+                <div class="form_row">
+                    <div class="form_item"><strong>性別</strong></div>
+                    <div class="form_content">
+                        <p><?= ($gender === '1') ? '男性' : '女性' ?></p>
+                    </div>
+                </div>
+
+                <div class="form_row">
+                    <div class="form_item"><strong>お問い合わせ内容</strong></div>
+                    <div class="form_content">
+                        <p><?= nl2br(h($contact)) ?></p>
+                    </div>
+                </div>
+
+                <div class="form_row">
+                    <div class="form_item"><strong>ご要望</strong></div>
+                    <div class="form_content">
+                        <p>
+                            <?php if ($request === ''): ?>
+                                （未入力）
+                            <?php else: ?>
+                                <?= nl2br(h($request)) ?>
+                            <?php endif; ?>
+                        </p>
+                    </div>
+                </div>
+
+                <?php if ($display_flg === '1'): ?>
+                    <p class="display_confirm red">
+                        問い合わせを公開する
                     </p>
+                <?php else: ?>
+                    <p class="display_confirm">
+                        問い合わせを公開しない
+                    </p>
+                <?php endif; ?>
+
+                <p class="to_complete">
+                    上記の内容でお間違いなければ、送信ボタンを押してください。
+                </p>
+
+                <div class="button_div">
+                    <form action="complete.php" method="POST" style="display:inline;">
+                        <input type="hidden" name="csrf_token" value="<?= h($_SESSION['csrf_token']) ?>">
+                        <input type="submit" value="送信">
+                    </form>
+
+                    <form action="form.php#inquiry_link" method="POST" style="display:inline;">
+                        <input type="submit" value="戻る">
+                    </form>
                 </div>
+
             </div>
-
-            <?php if ($display_flg === '1'): ?>
-                <p class="display_confirm red">
-                    問い合わせを公開する
-                </p>
-            <?php else: ?>
-                <p class="display_confirm">
-                    問い合わせを公開しない
-                </p>
-            <?php endif; ?>
-
-            <p class="to_complete">
-                上記の内容でお間違いなければ、送信ボタンを押してください。
-            </p>
-
-            <div class="button_div">
-<form action="complete.php" method="POST" style="display:inline;">
-    <input type="hidden" name="csrf_token" value="<?= h($_SESSION['csrf_token']) ?>">
-    <input type="submit" value="送信">
-</form>
-
-                <form action="form.php#inquiry_link" method="POST" style="display:inline;">
-                    <input type="submit" value="戻る">
-                </form>
-            </div>
-
         </div>
     </div>
-</div>
 
-<script src="work.js"></script>
+    <script src="work.js"></script>
 </body>
+
 </html>

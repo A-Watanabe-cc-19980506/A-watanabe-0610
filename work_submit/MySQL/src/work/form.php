@@ -18,12 +18,14 @@ $original = $_SESSION['original'] ?? [];
 unset($_SESSION['original']);
 ?>
 <html>
+
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
     <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
+
 <body>
     <nav id="global_nav">
         <div class="logo_div">
@@ -40,9 +42,9 @@ unset($_SESSION['original']);
                 <li class="grobal_link">
                     <a href="#inquiry_link" class="grobal_anchor">お問い合わせ</a>
                 </li>
-                  <li class="grobal_link">
-                <a href="inquiry_list.php" class="grobal_anchor">お問い合わせ一覧</a>
-                  </li>
+                <li class="grobal_link">
+                    <a href="inquiry_list.php" class="grobal_anchor">お問い合わせ一覧</a>
+                </li>
             </ul>
         </div>
     </nav>
@@ -195,7 +197,7 @@ unset($_SESSION['original']);
             <div class="select_button select_3"></div>
         </div>
     </div>
-      <!-- お問い合わせ -->
+    <!-- お問い合わせ -->
     <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
 
     <div class="inquiry">
@@ -214,8 +216,7 @@ unset($_SESSION['original']);
                             name="name"
                             value="<?php echo isset($original['name']) ? htmlspecialchars($original['name'], ENT_QUOTES, 'UTF-8') : ''; ?>"
                             maxlength="30"
-                            required
-                        >
+                            required>
                         <p class="form_text">例)山田 太郎</p>
 
                         <?php if (isset($flash['name'])): ?>
@@ -248,8 +249,8 @@ unset($_SESSION['original']);
                             foreach ($age_list as $key => $value) {
                                 $selected = (isset($original['age']) && $original['age'] == $key) ? 'selected' : '';
                                 echo '<option value="' . htmlspecialchars($key, ENT_QUOTES, "UTF-8") . '" ' . $selected . '>'
-                                        . htmlspecialchars($value, ENT_QUOTES, "UTF-8") .
-                                     '</option>';
+                                    . htmlspecialchars($value, ENT_QUOTES, "UTF-8") .
+                                    '</option>';
                             }
                             ?>
                         </select>
@@ -275,8 +276,7 @@ unset($_SESSION['original']);
                                 name="gender"
                                 value="1"
                                 required
-                                <?php if (isset($original['gender']) && $original['gender'] == '1') echo 'checked'; ?>
-                            >
+                                <?php if (isset($original['gender']) && $original['gender'] == '1') echo 'checked'; ?>>
                             <label for="radio1">男性</label>
                         </div>
 
@@ -287,8 +287,7 @@ unset($_SESSION['original']);
                                 type="radio"
                                 name="gender"
                                 value="2"
-                                <?php if (isset($original['gender']) && $original['gender'] == '2') echo 'checked'; ?>
-                            >
+                                <?php if (isset($original['gender']) && $original['gender'] == '2') echo 'checked'; ?>>
                             <label for="radio2">女性</label>
                         </div>
 
@@ -299,71 +298,68 @@ unset($_SESSION['original']);
                         <?php endif; ?>
                     </div>
                 </div>
-<!-- お問い合わせ内容 -->
-<div class="form_row">
-    <div class="form_item">
-        <strong class="form_item_text">お問い合わせ内容</strong>
-    </div>
-    <div class="form_content">
-        <textarea
-            class="form_textarea"
-            name="contact"
-            maxlength="1000"
-            required
-        ><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                <!-- お問い合わせ内容 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">お問い合わせ内容</strong>
+                    </div>
+                    <div class="form_content">
+                        <textarea
+                            class="form_textarea"
+                            name="contact"
+                            maxlength="1000"
+                            required><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
 
-        <?php if (isset($flash['contact'])): ?>
-            <p class="error_contact">
-                <?php echo htmlspecialchars($flash['contact'], ENT_QUOTES, 'UTF-8'); ?>
-            </p>
-        <?php endif; ?>
-    </div>
-</div>
+                        <?php if (isset($flash['contact'])): ?>
+                            <p class="error_contact">
+                                <?php echo htmlspecialchars($flash['contact'], ENT_QUOTES, 'UTF-8'); ?>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </div>
 
-<!-- ご要望（任意） -->
-<div class="form_row" style="border-bottom: 1px solid silver;">
-    <div class="form_item">
-        <strong class="form_item_text">ご要望</strong>
-    </div>
+                <!-- ご要望（任意） -->
+                <div class="form_row" style="border-bottom: 1px solid silver;">
+                    <div class="form_item">
+                        <strong class="form_item_text">ご要望</strong>
+                    </div>
 
-    <div class="form_content">
-        <textarea
-            class="form_textarea"
-            name="request"
-            maxlength="1000"
-        ><?php echo isset($original['request']) ? htmlspecialchars($original['request'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                    <div class="form_content">
+                        <textarea
+                            class="form_textarea"
+                            name="request"
+                            maxlength="1000"><?php echo isset($original['request']) ? htmlspecialchars($original['request'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
 
-        <?php if (isset($flash['request'])): ?>
-            <p class="error_request">
-                <?php echo htmlspecialchars($flash['request'], ENT_QUOTES, 'UTF-8'); ?>
-            </p>
-        <?php endif; ?>
-    </div>
-</div>
+                        <?php if (isset($flash['request'])): ?>
+                            <p class="error_request">
+                                <?php echo htmlspecialchars($flash['request'], ENT_QUOTES, 'UTF-8'); ?>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </div>
 
-<!-- 公開 / 非公開 -->
-<div style="width: 100%; height: 50px; text-align: center;">
-    <!-- チェックなしのとき用 -->
-    <input type="hidden" name="display_flg" value="0">
+                <!-- 公開 / 非公開 -->
+                <div style="width: 100%; height: 50px; text-align: center;">
+                    <!-- チェックなしのとき用 -->
+                    <input type="hidden" name="display_flg" value="0">
 
-    <div style="width: 500px; margin: 20px auto;">
-        <label class="display_label">
-            <input
-                type="checkbox"
-                name="display_flg"
-                value="1"
-                <?php if (!empty($original['display_flg'])) echo 'checked'; ?>
-            >
-            <span class="display_text">問い合わせ内容を公開する</span>
-        </label>
+                    <div style="width: 500px; margin: 20px auto;">
+                        <label class="display_label">
+                            <input
+                                type="checkbox"
+                                name="display_flg"
+                                value="1"
+                                <?php if (!empty($original['display_flg'])) echo 'checked'; ?>>
+                            <span class="display_text">問い合わせ内容を公開する</span>
+                        </label>
 
-        <?php if (isset($flash['display_flg'])): ?>
-            <p class="error_display_flg">
-                <?php echo htmlspecialchars($flash['display_flg'], ENT_QUOTES, 'UTF-8'); ?>
-            </p>
-        <?php endif; ?>
-    </div>
-</div>
+                        <?php if (isset($flash['display_flg'])): ?>
+                            <p class="error_display_flg">
+                                <?php echo htmlspecialchars($flash['display_flg'], ENT_QUOTES, 'UTF-8'); ?>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </div>
 
 
 
@@ -383,10 +379,9 @@ unset($_SESSION['original']);
     </div>
 
     <footer>
-        <p class="footer_text">2022 ©Carecon</p>                                                                                                                                                                                                            
+        <p class="footer_text">2022 ©Carecon</p>
     </footer>
     <script src="work.js"></script>
 </body>
-</html> 
 
-
+</html>
