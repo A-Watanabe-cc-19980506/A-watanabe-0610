@@ -1,0 +1,14 @@
+CREATE TABLE `contact_info` (
+	`id` INT NOT NULL AUTO_INCREMENT,
+	`name` CHAR(30) NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`age` INT NOT NULL,
+	`gender` INT NOT NULL,
+	`question` TEXT NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`display_flg` TINYINT(1) NOT NULL DEFAULT '0',
+	`request` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf8mb4_0900_ai_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=30
+;
