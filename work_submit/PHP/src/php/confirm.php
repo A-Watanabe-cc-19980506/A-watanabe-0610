@@ -79,7 +79,7 @@ if (!empty($errors)) {
 
 <head>
     <title>お問い合わせ-確認</title>
-    <link rel="stylesheet" href="comfirm.css">
+    <link rel="stylesheet" href="confirm.css">
 </head>
 
 <body>
