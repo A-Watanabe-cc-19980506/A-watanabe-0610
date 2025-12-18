@@ -95,9 +95,9 @@ if (!empty($errors)) {
                     </div>
                     <div class="form_content">
                         <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
-                        <p class="long_text">
+                        <div class="long_text">
                             <?= h($name) ?>
-                        </p>
+                        </div>
                     </div>
                 </div>
                 <!-- 年齢 -->
