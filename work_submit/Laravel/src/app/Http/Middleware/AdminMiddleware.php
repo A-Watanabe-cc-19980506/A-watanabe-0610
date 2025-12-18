@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class AdminMiddleware
 {
@@ -15,7 +16,7 @@ class AdminMiddleware
         }
 
         //ホームへ
-        if (Auth::user()->role !== 1) {
+        if (Auth::user()->role !== User::ROLE_ADMIN) {
             return redirect()->route('home.index');
         }
 

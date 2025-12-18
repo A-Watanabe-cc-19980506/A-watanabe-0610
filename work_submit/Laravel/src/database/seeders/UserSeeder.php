@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
       'first_name_kanji' => '太郎',
       'email' => 'admin000@sample.com',
       'password' => Hash::make('admin000'),
-      'role' => 1,
+      'role' => ROLE_ADMIN,
     ]);
 
     DB::table('users')->insert([
@@ -32,7 +32,7 @@ class UserSeeder extends Seeder
       'first_name_kanji' => '優汰',
       'email'            => 'kawashimayuta@icloud.com',
       'password'         => Hash::make('Yutakawashima'),
-      'role'             => 0,
+      'role'             => ROLE_USER,
     ]);
   }
 }
