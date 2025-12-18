@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <title>ユーザートップ</title>
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <meta name="viewport">
 </head>
 <body>
@@ -12,7 +12,7 @@
         {{--ロゴ--}}
         <div class="start-section">
             <a href="{{ route('home.index') }}">
-                <img src="" alt="ロゴ画像" class="logo">
+                <img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像" class="logo">
             </a>
         </div>
 
@@ -22,13 +22,13 @@
         <div class="end-section">
             <ul class="header_ul">
                 <li class="header_li">
-                    <a class="li_a" href=">お知らせ</a>
+                    <a class="li_a" href="#">お知らせ</a>
                 </li>
                 @auth
                     <li class= "header_li">
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
-                            <button type="submit" class="li_a">ログアウト</button>
+                            <button type="submit" class="li_a" id="logout_btn">ログアウト</button>
                         </form>
                     </li>
                 @else
