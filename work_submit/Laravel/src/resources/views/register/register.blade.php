@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="{{ asset('register.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/register.css') }}">
   <title>会員登録</title>
 </head>
 

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="{{ asset('complete.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/complete.css') }}">
     <title>完了</title>
 </head>
 <body>

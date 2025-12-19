@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="{{ asset('confirm.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <title>確認</title>
 </head>
 <body>
