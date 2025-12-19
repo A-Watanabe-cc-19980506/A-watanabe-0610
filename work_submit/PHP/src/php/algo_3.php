@@ -1,4 +1,4 @@
- <!-- 
+<!-- 
  配列infoを使って、以下の表示を実現してください。
  
 $info = [
@@ -75,3 +75,68 @@ $info = [
 
 
 -->
+<?php
+$students = [
+    '米田' => [
+        '国語' => 40,
+        '数学' => 30,
+        '英語' => 30,
+        '理科' => 20,
+        '社会' => 30,
+    ],
+    '麦田' => [
+        '国語' => 40,
+        '数学' => 20,
+        '英語' => 10,
+        '理科' => 100,
+        '社会' => 70,
+    ],
+    '肉倉' => [
+        '国語' => 80,
+        '数学' => 90,
+        '英語' => 70,
+        '理科' => 100,
+        '社会' => 70,
+    ],
+];
+
+// 成績判定用関数
+function judge($score) {
+    if ($score >= 80) {
+        return '優';
+    } elseif ($score >= 60) {
+        return '良';
+    } elseif ($score >= 30) {
+        return '可';
+    } else {
+        return '不可';
+    }
+}
+
+foreach ($students as $name => $subjects) {
+    echo "{$name}さんの試験結果は以下になります。<br>";
+
+    $total = 0;
+    $failCount = 0;
+
+    foreach ($subjects as $subject => $score) {
+        $grade = judge($score);
+        $total += $score;
+
+        if ($grade === '不可') {
+            $failCount++;
+        }
+
+        echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
+    }
+
+    // 落第判定
+    if ($failCount >= 2) {
+        echo "不可が{$failCount}つあるので、落第です。<br>";
+    } elseif ($total < 200) {
+        echo "合計点数が{$total}点なので、落第です。<br>";
+    }
+
+    echo "<br>";
+}
+?>
