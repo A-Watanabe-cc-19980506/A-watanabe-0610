@@ -42,6 +42,7 @@ body{
 .long_text {
     margin: auto 0 auto auto;
     padding: 0;
+    word-break: break-all;
 } 
 
 .button_div {
