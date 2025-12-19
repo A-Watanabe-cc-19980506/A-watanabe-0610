@@ -23,6 +23,7 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
+           
             $request->session()->regenerate();
 
             if (Auth::user()->isAdmin()) {
@@ -33,7 +34,6 @@ class AuthController extends Controller
         return back()->withErrors([
             'auth' => 'ログイン情報が正しくありません。',
         ])->withInput();
-
     }
 
     public function logout(Request $request)
