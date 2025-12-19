@@ -360,7 +360,7 @@ html {
 
 .form_row {
   display: flex;
-  width: 100%;
+  min-height: 80px;
   height: auto;
 }
 
@@ -402,10 +402,6 @@ html {
 
 }
 
-.form_item,
-.form_content{
-  box-sizing: border-box;
-}
 
 .form_input {
   width: 100%;

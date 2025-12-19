@@ -122,28 +122,27 @@ $info = [
   }
 }
 
-
 foreach($info as $student){
- echo "{$student['name']}さんの試験結果は以下になります。<br>";
+  echo "{$student['name']}さんの試験結果は以下になります。<br>";
 
-  $total_score = 0;
-  $rakudai = false;
+$total_score = 0;
+$rakudai = 0;
 
-  foreach ($student['point'] as $subject => $score) {
-    $result = evaluation($score);
-    echo "{$subject}は{$score}点で、成績は{$result}です。<br>";
+foreach ($student['point'] as $subject => $score) {
+  $result = evaluation($score);
+  echo "{$subject}は{$score}点で、成績は{$result}です。<br>";
 
-    if ($result === "不可"){
-      $rakudai++;
-    }
-    $total += $score;
+  if ($result === "不可"){
+    $rakudai++;
+  }
+  $total_score += $score;
 }
 
-    if ($rakudai >= 2){
-      echo "不可が{$rakudai}つあるので、落第です。<br><br>";
-    } elseif ($rakudai <= 1 && $total_score < 200){
-      echo "合計点数が{$total}点なので、落第です。<br><br>";
-    }}
+if ($rakudai >= 2){
+    echo "不可が{$rakudai}つあるので、落第です。<br><br>";
+} elseif ($rakudai <= 1 && $total_score < 200){
+    echo "合計点数が{$total_score}点なので、落第です。<br><br>";
+}}
 ?>
 
 
