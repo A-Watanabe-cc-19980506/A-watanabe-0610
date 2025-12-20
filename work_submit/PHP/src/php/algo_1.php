@@ -5,15 +5,15 @@ $list1 = array(1,91,111,201);
 $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); -->
 <?php
-  $list1 = array(1,91,111,201);
-  $sum = 0;
+$list1 = array(1,91,111,201);
+$sum = 0;
 
 for($i = 0; $i < count($list1); $i++) {
   $sum += $list1[$i];
 }
-  echo $sum;
+echo $sum;
 
-  echo '<br>';
+echo '<br>';
 
 $list2 = array(1,100,101,301);
 $sum2 = 0;
@@ -23,9 +23,9 @@ while($i < count($list2)) {
   $sum2 += $list2[$i];
   $i++;
 }
-  echo $sum2;
+echo $sum2;
 
-  echo '<br>';
+echo '<br>';
 
 $list3 = array(2000,2010,2030,2040);
 $sum3 = 0;
@@ -33,7 +33,7 @@ $sum3 = 0;
 foreach($list3 as $number) {
   $sum3 += $number;
 }
-  echo $sum3;
+echo $sum3;
 ?>
 
 

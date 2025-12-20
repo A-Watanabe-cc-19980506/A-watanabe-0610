@@ -12,5 +12,5 @@ function fibonacci($n) {
   }
   return $num_list[$n - 1];
 }
-  echo fibonacci(101);
+echo fibonacci(101);
 ?>
