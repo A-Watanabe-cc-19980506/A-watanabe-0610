@@ -19,7 +19,7 @@ $content = $_POST['content'] ?? '';
       <link rel="stylesheet" href="phpwork.css">
   </head>
   <body>
-    <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+    <h2 class="sub_title to_complete">お問い合わせいただき、誠にありがとうございました。</h2>
     <p><a href="php_work.php#main_form">トップへ戻る</a></p>
   </body>
 </html>
