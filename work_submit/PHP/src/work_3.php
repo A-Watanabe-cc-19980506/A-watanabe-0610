@@ -3,7 +3,7 @@ session_start();
 
 if($_SERVER['REQUEST_METHOD'] !== 'POST') {
   $redirect_url = 'work_1.php';
-  header('Location: $redirect_url');
+  header("Location: $redirect_url");
   exit;
 }
 

@@ -1,8 +1,7 @@
 <?php
 session_start();
 
-$errors = $_SESSION['errors'] ?? []; 
-$before = $_SESSION['before'] ?? []; 
+$errors = $_SESSION['errors'] ?? [];  
 unset($_SESSION['errors']);
 unset($_SESSION['before']);
 
@@ -225,7 +224,7 @@ unset($_SESSION['before']);
                         </div>
                         <div class="form_content">
                             <?php 
-                                $options = array(
+                                $ages = array(
                                     "1" => "20歳未満",
                                     "2" => "20~29歳",
                                     "3" => "30~39歳",
@@ -237,14 +236,14 @@ unset($_SESSION['before']);
                             ?>
                             <select class="form_select" type="select" name="age" required value="<?php echo htmlspecialchars($before['age'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                               <?php 
-                                foreach($options as $key => $value) {
+                                foreach($ages as $key => $value) {
                                   echo "<option value=$key>$value</option>";
                                 }
                               ?>
-                                <?php if (isset($errors['age'])): ?>
-                                  <div class="word_error"><?php echo $errors['age']; ?></div>
-                                <?php endif; ?>
                             </select>
+                            <?php if (isset($errors['age'])): ?>
+                                  <div class="word_error"><?php echo $errors['age']; ?></div>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div class="form_row">
@@ -258,11 +257,11 @@ unset($_SESSION['before']);
                             </div>
                             <div>
                                 <input class="form_radio" id="radio2" type="radio" name="gender" value="2" value="<?php echo htmlspecialchars($before['gender'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-                                <label for="radio2">女性</label>
-                                <?php if (isset($errors['gender'])): ?>
-                                  <div class="word_error"><?php echo $errors['gender']; ?></div>
-                                <?php endif; ?>
+                                <label for="radio2">女性</label> 
                             </div>
+                            <?php if (isset($errors['gender'])): ?>
+                                  <div class="word_error"><?php echo $errors['gender']; ?></div>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div class="form_row">
