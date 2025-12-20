@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\admin\NotificationController;
 
 
 
@@ -46,19 +47,7 @@ Route::middleware('admin')
     Route::get('/', [AdminController::class, 'index'])
       ->name('index');
 
-    //商品登録
-    Route::get('/product/add', [ProductController::class, 'add'])
-      ->name('product.add');
-
-    Route::get('/product/index', [ProductController::class, 'index'])
-      ->name('product.index');
-
-    Route::get('/notification/add', [NotificationController::class, 'add'])
-      ->name('notification.add');
-
-    //お知らせ一覧画面
-    Route::get('/notification/index', [NotificationController::class, 'index'])
-      ->name('notification.index');
+    
   });
 
 //一般ユーザー画面
