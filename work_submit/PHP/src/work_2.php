@@ -1,100 +1,47 @@
 <?php
- session_start();
+session_start();
 
- $errors = [];
- $before = $_POST;
-
- if($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    $redirect_url = 'work_1.php';
-
-    header('Location: $redirect_url');
-    exit;
- }
-
- $name = '';
-
- if($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-
-    if(empty($name)) {
-        $errors['name_required'] = '入力必須です。';
-    } else {
-        $name_length = mb_strlen($name);
-
-        if($name_length > 30) {
-            $errors['name_max_length'] = '30文字以内です';
-        }
-    }
- }
-
-//  if(empty($_POST['name'])) {
-//     $errors['name_required'] = '入力必須です。';
-//  }
-
-//  else if(mb_strlen($_POST['name']) > 30) {
-//     $errors['name_max_counts'] = '30文字以内です。';
-//  }
-$age = '';
-
-if($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $age = $_POST['age'] ?? '';
-
-    if(empty($age)) {
-        $errors['age_required'] = '入力必須です。';
-    }
+if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  $redirect_url = 'work_1.php';
+  header('Location: $redirect_url');
+  exit;
 }
 
-//  if(empty($_POST['age'])) {
-//     $errors['age_required'] = '入力必須です。';
-//  }
-$gender = '';
 
-if($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $gender = $_POST['gender'] ?? '';
+$name = $_POST['name']; 
+$age = $_POST['age'];
+$gender = $_POST['gender'];
+$content = $_POST['content'];
 
-    if(empty($gender)) {
-        $errors['gender_required'] = '入力必須です。';
-    }
+$errors = [];
+$before = $_POST;
+
+if($name === '' || is_null($name)) {
+    $errors['name'] = 'この項目は必須です。';
+} elseif (mb_strlen($name) > 30) {
+    $errors['name'] = '30文字以内で入力してください。';
 }
 
-//  if(empty($_POST['gender'])) {
-//     $errors['gender_required'] = '入力必須です。';
-//  }
-$content = '';
-
-if($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $content = trim($_POST['content'] ?? '');
-
-    if(empty($content)) {
-        $errors['content_required'] = '入力必須です。';
-    } else {
-        $content_length = mb_strlen($content);
-
-        if($content_length > 1000) {
-            $errors['content_max_length'] = '1000文字以内です';
-        }
-    }
+if($age === '' || is_null($age)) {
+    $errors['age'] = 'この項目は必須です。';
 }
 
-//  if(empty($_POST['content'])) {
-//     $errors['content_required'] = '入力必須です';
-//  }
+if($gender === '' || is_null($gender)) {
+    $errors['gender'] = 'この項目は必須です。';
+}
 
-//  else if(mb_strlen($_POST['content']) > 1000) {
-//     $errors['content_max_counts'] = '1000文字以内です。';
-//  }
-
- if(!empty($errors)) {
+if($content === '' || is_null($content)) {
+    $errors['content'] = 'この項目は必須です。';
+} elseif (mb_strlen($content) > 30) {
+    $errors['content'] = '1000文字以内で入力してください。';
+}
+ 
+if(!empty($errors)) {
     $_SESSION['errors'] = $errors;
     $_SESSION['before'] = $before;
     header('Location: work_1.php#main_form');
     exit;
  }
-
-    $name =$_POST["name"];
-    $age = $_POST["age"];
-    $gender = $_POST["gender"];
-    $content = $_POST["content"];
 ?>
 
 <html>

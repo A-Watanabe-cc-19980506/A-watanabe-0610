@@ -1,10 +1,19 @@
+<?php
+session_start();
+
+$errors = $_SESSION['errors'] ?? []; 
+$before = $_SESSION['before'] ?? []; 
+unset($_SESSION['errors']);
+unset($_SESSION['before']);
+
+?>
 <!DOCTYPE html>
 <html lang="ja">
 
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
-    <link rel="stylesheet" href="./work.css">
+    <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
@@ -204,8 +213,10 @@
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" required maxlength="30">
-                            <p class="form_text">例）山田　太郎</p>
+                            <input class="form_input" type="text" name="name" required maxlength="30" value="<?php echo htmlspecialchars($before['name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php if (isset($errors['name'])): ?>
+                              <div class="word_error"><?php echo $errors['name']; ?></div>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div class="form_row">
@@ -213,7 +224,7 @@
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                             <?php 
+                            <?php 
                                 $options = array(
                                     "1" => "20歳未満",
                                     "2" => "20~29歳",
@@ -223,14 +234,17 @@
                                     "6" => "60~69歳",
                                     "7" => "70歳以上"
                                 );
-                             ?>
-                                <select class="form_select" type="select" name="age" required>
-                                  <?php 
-                                    foreach($options as $key => $value) {
-                                      echo "<option value=$key>$value</option>";
-                                    }
-                                    ?>
-                                </select>
+                            ?>
+                            <select class="form_select" type="select" name="age" required value="<?php echo htmlspecialchars($before['age'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                              <?php 
+                                foreach($options as $key => $value) {
+                                  echo "<option value=$key>$value</option>";
+                                }
+                              ?>
+                                <?php if (isset($errors['age'])): ?>
+                                  <div class="word_error"><?php echo $errors['age']; ?></div>
+                                <?php endif; ?>
+                            </select>
                         </div>
                     </div>
                     <div class="form_row">
@@ -239,12 +253,15 @@
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required value="<?php echo htmlspecialchars($before['gender'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" value="<?php echo htmlspecialchars($before['gender'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                 <label for="radio2">女性</label>
+                                <?php if (isset($errors['gender'])): ?>
+                                  <div class="word_error"><?php echo $errors['gender']; ?></div>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
@@ -253,7 +270,10 @@
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+                            <textarea class="form_textarea" name="content" required maxlength="1000" value="<?php echo htmlspecialchars($before['content'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></textarea>
+                            <?php if (isset($errors['content'])): ?>
+                              <p class="word_error"><?php echo $errors['content']; ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
