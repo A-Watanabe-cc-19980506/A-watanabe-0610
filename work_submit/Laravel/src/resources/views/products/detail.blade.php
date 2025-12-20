@@ -28,7 +28,7 @@
                 <span class="fav_icon {{ $isFavorite ? 'fav_on' : '' }}" data-product-id="{{ $product->id }}"></span>
             @endauth
             </div>
-            <span class="tax_price">{{ number_format($product->price_incl_tax) }}</span>(税込)
+            <span class="tax_price">¥{{ number_format($product->price_incl_tax) }}</span>(税込)
             <div class="note">
                 <p><strong>注意事項</strong></p>
                 <br>

@@ -27,7 +27,7 @@
                             <div class="img_space"></div>
                             <span>{{ $product->name }}</span>&nbsp;&nbsp;
                             <span class="product_price">
-                              <span class="tax_price">{{ number_format($product->price_incl_tax) }}</span>
+                              <span class="tax_price">¥{{ number_format($product->price_incl_tax) }}</span>
                             </span>
                             <div class="img_space"></div>
                         </div>
