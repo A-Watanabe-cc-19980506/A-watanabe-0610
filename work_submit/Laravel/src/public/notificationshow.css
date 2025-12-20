@@ -8,11 +8,19 @@
 .notice_item {
     font-size: 14px;
     margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .notice_link {
     color: #6a0dad; 
     text-decoration: underline;
+    flex: 1;                
+    min-width: 0;           
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .back_link {
