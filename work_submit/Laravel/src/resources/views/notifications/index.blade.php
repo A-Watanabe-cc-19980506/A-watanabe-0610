@@ -14,7 +14,7 @@
             {{ $notification->start_at->format('Y/m/d') }}
             &nbsp;
             {{-- メンテナンスのお知らせタイトル --}}
-            <a href="{{ route('notifications.detail', $notification->id) }}" class="notice_link"> {{ $notification->title }}</a>
+            <a href="{{ route('notifications.detail', $notification->id) }}" class="notice_link"> {{\Illuminate\Support\Str::limit( $notification->title, 20) }}</a>
         </p>
     @empty
         <p>お知らせはありません。</p>

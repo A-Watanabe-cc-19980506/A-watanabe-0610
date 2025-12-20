@@ -70,8 +70,7 @@
 }
 
 .products_tub_list{
-    height: 50%;
-    width: 35%;
+    width: 30%;
     display: flex;
 }
 
@@ -182,4 +181,12 @@ input[name="tab_item"]{
 }
 .logout_button:hover {
     text-decoration: underline; 
+}
+
+.product_name {
+    display: inline-block;   
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

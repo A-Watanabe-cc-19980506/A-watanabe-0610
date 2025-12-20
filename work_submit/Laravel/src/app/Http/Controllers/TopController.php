@@ -26,7 +26,7 @@ class TopController extends Controller
                 ->get();
         }
 
-        return view('register.top', [
+        return view('top', [
             'products'   => $products,
             'categories' => $categories,
             'favorites'  => $favorites,

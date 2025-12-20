@@ -22,7 +22,7 @@ class Product extends Model
 
     protected $appends = [
         'category_name',
-        'taxed_price'
+        'price_incl_tax',
     ];
 
     public function category(){
@@ -38,8 +38,8 @@ class Product extends Model
         return $this->category ? $this->category->category : null;
     }
 
-    public function getTaxedPriceAttribute(){
-        return floor($this->price * 1.10);
+    public function getPriceInclTaxAttribute(){
+      return floor($this->price * 1.1);
     }
 
     public function isFavoritedBy($user)

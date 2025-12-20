@@ -5,13 +5,18 @@ $(function () {
     const csrfToken = $('meta[name="csrf-token"]').attr('content');
 
     if (favIcon.length && userId) {
+
         favIcon.on('click', function () {
-            const icon = $(this); 
+            const icon = $(this);
+
+            if (icon.data('sending')) return;
+
             const isFav = icon.hasClass('fav_on');
             const productId = icon.data('product-id');
 
-            icon.toggleClass('fav_on');
+            icon.data('sending', true);
 
+            icon.toggleClass('fav_on');
             icon[0].offsetHeight; 
 
             $.ajax({
@@ -20,16 +25,18 @@ $(function () {
                 url: '/products/favorites/' + productId,
                 dataType: 'json',
             })
-            .done(function (res) {   
-                const nowFav = !isFav;
-                if (nowFav) icon.addClass('fav_on');
+            .done(function (res) {
+                icon.data('sending', false);
+                
+                if (!isFav) icon.addClass('fav_on');
                 else icon.removeClass('fav_on');
             })
             .fail(function (err) {
                 console.error('お気に入り更新失敗:', err);
+                icon.data('sending', false);
                 if (isFav) icon.addClass('fav_on');
                 else icon.removeClass('fav_on');
             });
         });
     }
-}); 
+});

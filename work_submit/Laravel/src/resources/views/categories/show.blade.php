@@ -7,43 +7,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 <body>
-
-<header class="top_area" style="height: 3rem;">
-    <div class="header_list" style="padding-top: 8px;">
-        <div class="start-section">
-          <a href="{{ url('/') }}"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png"alt="ロゴ画像" class="logo"></a>
-        </div>
-        <div class="center-section"></div>
-        <div class="end-section">
-            <ul class="header_ul">
-               　   <li class="header_li">
-                      <a class="li_a" href="{{ route('notifications.list') }}">お知らせ</a>
-                    </li>
-                　@guest
-                    <li class="header_li">
-                      <a class="li_a" href="{{ route('login') }}">ログイン</a>
-                    </li>
-                    <li class="header_li">
-                      <a class="li_a" href="{{ route('register') }}">会員登録</a>
-                    </li>
-                　@else
-                     @if(Auth::user()->isAdmin()) 
-                    <li class="header_li">
-                    　<a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                    </li>
-                　@endif
-                    <li class="header_li">
-                    　<form action="{{ route('logout') }}" method="POST" style="display:inline;">
-                　@csrf
-                    <button type="submit" class="li_a" style="background:none;border:none;padding:0;">ログアウト</button>
-                    　</form>
-            　　　   </li>
-                　@endguest
-            </ul>
-        </div>
-    </div>
-</header>
-
+@include('layouts.header')
 <div id="container">
     <h1 style="text-align:center;">{{ $category->category }}</h1>
 
@@ -56,14 +20,14 @@
                     <a class="product_link" href="{{ route('product.detail', $product->id) }}">
                         <div class="product_upper">
                             <div class="img_space"></div>
-                             <img src="{{ asset('img/categories/' . $category->category_img_path) }}"class="product_img" alt="{{$category->category }}">
+                             <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
                             <div class="img_space"></div>
                         </div>
                         <div class="product_bottom">
                             <div class="img_space"></div>
                             <span>{{ $product->name }}</span>&nbsp;&nbsp;
                             <span class="product_price">
-                               <span class="price">&yen;{{ number_format($product->price) }}</span>
+                              <span class="tax_price">{{ number_format($product->price_incl_tax) }}</span>
                             </span>
                             <div class="img_space"></div>
                         </div>
