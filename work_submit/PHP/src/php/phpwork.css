@@ -333,6 +333,21 @@ html {
 }
 
 /*work６のお問い合わせ*/
+.to_complete {
+  margin-top: 50px;
+  text-align: center;
+  font-family: serif;
+  font-size: 25px;
+}
+
+.sub_title.end_text {
+  margin-top: 50px;
+}
+
+.error {
+    color: red;
+    margin-top: 0;
+}
 
 .sub_title {
   height: 1px;
@@ -444,6 +459,8 @@ html {
   margin: auto;
   border: solid 1px silver;
 }
+
+
 
 /*ここまで6*/
 /*7は下の*/
@@ -616,16 +633,4 @@ footer {
     list-style: none;
     padding: 0;
   }
-}
-
-.to_complete{
-  margin-top: 50px;
-  text-align: center;
-  font-family: Serif;
-  font-size: 25px;    
-}
-
-.error {
-    color: red;
-    margin-top: 0;
 }
