@@ -12,15 +12,21 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    const ROLE_ADMIN = 1;
+    const ROLE_USER  = 0;
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'last_name_kana',
+        'first_name_kana',
+        'last_name_kanji',
+        'first_name_kanji',
         'email',
         'password',
+        'role',
     ];
 
     /**
