@@ -17,7 +17,7 @@ services:
       context: .
       dockerfile: ./db/Dockerfile
     ports:
-      - 3306:3306
+      - 3307:3306
     environment:
       MYSQL_DATABASE: database
       MYSQL_USER: user
@@ -29,3 +29,4 @@ services:
       
 volumes:
   mysql-volume:
+  
