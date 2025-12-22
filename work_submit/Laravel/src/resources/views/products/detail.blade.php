@@ -20,7 +20,7 @@
           <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
         </div>
         <div class="right_div">
-            <p class="product_name">{{ $product->name }}</p>
+            <span class="product_name">{{ Str::limit($product->name, 15) }}</span>
             
             <div class="fav_price_container">
             @auth

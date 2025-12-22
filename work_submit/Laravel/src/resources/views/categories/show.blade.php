@@ -19,13 +19,11 @@
                 <div class="triple_div_child">
                     <a class="product_link" href="{{ route('product.detail', $product->id) }}">
                         <div class="product_upper">
-                            <div class="img_space"></div>
                              <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
-                            <div class="img_space"></div>
                         </div>
                         <div class="product_bottom">
                             <div class="img_space"></div>
-                            <span>{{ $product->name }}</span>&nbsp;&nbsp;
+                            <span class="product_name">{{ Str::limit($product->name, 15) }}</span>&nbsp;&nbsp;
                             <span class="product_price">
                               <span class="tax_price">¥{{ number_format($product->price_incl_tax) }}</span>
                             </span>

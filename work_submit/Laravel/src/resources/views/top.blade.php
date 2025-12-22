@@ -18,7 +18,7 @@
                                 <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
                             </div>
                             <div class="product_bottom">
-                                <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                                <span class="product_name">{{ Str::limit($product->name, 15) }}</span>&nbsp;&nbsp;
                                 <span class="tax_price">¥{{ number_format($product->price_incl_tax) }}</span>
                             </div>
                         </div>
@@ -47,7 +47,7 @@
                     <span class="fav_icon fav_on" data-product-id="{{ $product->id }}"></span>
                 </div>
                 <div class="product_bottom">
-                    <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                    <span class="product_name">{{ Str::limit($product->name, 15) }}</span>&nbsp;&nbsp;
                     <span class="tax_price">
                     ¥<span class="price_number">{{ number_format($product->price_incl_tax) }}</span>
                     <span class="tax_text"></span>

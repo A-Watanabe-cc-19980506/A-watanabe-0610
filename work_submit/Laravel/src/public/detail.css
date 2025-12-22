@@ -68,17 +68,15 @@ body{
 }
 
 .product_name{
+    display: inline-block;
+    max-width: 100%;
     font-size: 1.5rem;
     font-weight: bold;
-    overflow-wrap: anywhere;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
-.product_name {
-    display: flex;
-    align-items: center; 
-    font-size: 24px;
-    font-weight: bold;
-}
 
 .top_area{
     height: 3rem
