@@ -65,10 +65,10 @@ $genders = [
                 </div>
 
                 <div class="form_row list_solid2">
-                    <div class="form_item" style="width:2.4%;">
+                    <div class="form_item list_question_label">
                         <strong class="form_item_text">質問</strong>
                     </div>
-                    <div class="form_content" style="width:100%;">
+                    <div class="form_content list_question_body">
                         <p class="long_text">
                             <?php echo htmlspecialchars($row['question']); ?>
                         </p>
@@ -80,10 +80,10 @@ $genders = [
         $no--;
     endforeach;
     ?>
-
-</body>
-<div class="list_end_space">
+    <div class="list_end_space">
         <a href="HP_sql_work.php">メインページに戻る</a>
     </div>
+
+</body>
 
 </html>
