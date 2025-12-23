@@ -19,16 +19,6 @@
 CREATE DATABASE IF NOT EXISTS `database` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `database`;
 
-CREATE TABLE contact_info (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name CHAR(30) NOT NULL,
-  age INT NOT NULL,
-  gender INT NOT NULL,
-  question TEXT NOT NULL,
-  display_flg TINYINT(1) NOT NULL,
-  request TEXT
-);
-
 --  テーブル database.scores の構造をダンプしています
 CREATE TABLE IF NOT EXISTS `scores` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
