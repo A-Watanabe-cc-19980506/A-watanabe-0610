@@ -24,7 +24,7 @@ $display_flg = $_SESSION['form']['display_flg'];
 
 //INSERT文
 $sql = "
-INSERT INTO inquiries
+INSERT INTO contact_info
 (name, age, gender, question, display_flg, request)
 VALUES
 (:name, :age, :gender, :question, :display_flg, :request)

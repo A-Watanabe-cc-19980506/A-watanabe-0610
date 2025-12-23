@@ -3,7 +3,7 @@ require_once '../db.php';
 
 $sql = "
 SELECT *
-FROM inquiries
+FROM contact_info
 WHERE display_flg = 1
 ORDER BY id DESC
 ";
