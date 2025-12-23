@@ -9,10 +9,19 @@ class CategorySeeder extends Seeder
 {
     public function run()
     {
-        Category::insert([
-            ['id' => 1, 'name' => 'ファッション'],
-            ['id' => 2, 'name' => 'ホビー'],
-            ['id' => 3, 'name' => '書籍'],
-        ]);
+      Category::updateOrCreate(
+            ['id' => 1],
+            ['category' => 'ファッション','category_img_path' => 'fashion.jpg',]
+        );
+
+        Category::updateOrCreate(
+            ['id' => 2],
+            ['category' => 'ホビー','category_img_path' => 'toys.jpg',]
+        );
+
+        Category::updateOrCreate(
+            ['id' => 3],
+            ['category' => '書籍','category_img_path' => 'books.jpg',]
+        );
     }
 }

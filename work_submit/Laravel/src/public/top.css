@@ -70,8 +70,7 @@
 }
 
 .products_tub_list{
-    height: 50%;
-    width: 35%;
+    width: 30%;
     display: flex;
 }
 
@@ -118,15 +117,16 @@ input[name="tab_item"]{
 
 .triple_div_parent{
     width: 90%;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px; 
     margin: auto;
-    justify-content: flex-start;
 }
 
 .triple_div_child{
-    width: 30%;
+    width: 100%;
     height: 300px;
-    margin: 0 10px;
+    margin: 0;
 }
 
 .product_upper{
@@ -144,9 +144,10 @@ input[name="tab_item"]{
 
 .product_img{
     height: 100%;
-    width: 100%;
+    width: 100%; 
     object-fit: contain;
 }
+
 
 .product_bottom{
     width: 100%;
@@ -182,4 +183,13 @@ input[name="tab_item"]{
 }
 .logout_button:hover {
     text-decoration: underline; 
+}
+
+.product_name {
+    display: inline-block;   
+    flex: 1;            
+    min-width: 0;     
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

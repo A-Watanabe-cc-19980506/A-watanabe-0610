@@ -1,0 +1,141 @@
+body{
+    margin:0px;
+}
+
+#container{
+    padding-top: 0px !important;
+    width: 90%;
+    margin: auto;
+    height: 100vh - 3rem;
+}
+
+.product_div{
+    display:flex;
+    width: 100%;
+    height: 100%;
+}
+
+.left_div{
+    width: 50%;
+    position: relative;
+    background-color: #f5f5f5;
+}
+
+.right_div{
+    width: 50%;
+    padding: 10px;
+    min-width: 0;
+}
+
+.detail_image{
+    position: absolute;
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    top:50%;
+    transform: translateY(-50%);
+}
+
+.fav_price_container {
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start; 
+    margin-top: 0.5rem;    
+}
+
+.tax_price {
+    color: red !important;
+    display: inline-flex;
+    align-items: baseline;
+}
+
+.tax_price .price_number {
+    color: red !important;
+    font-size: 1.5rem;
+}
+
+.tax_price .tax_text {
+    color: black !important;
+    font-size: 1rem;
+}
+
+
+.note{
+    margin-top: 50px;
+}
+
+.fav_on{
+    color: red;
+}
+
+.product_name{
+   display: block;
+    max-width: 100%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+
+.top_area{
+    height: 3rem
+}
+
+.header_list{
+    display:flex;
+    padding-top: 8px
+}
+
+.buy_btn {
+    margin-top: 50px; 
+    display: flex;    
+    text-decoration: underline; 
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;        
+    padding: 10px 30px;
+    width: 600px;
+    color: #FFF;
+    font-weight: 600;
+    background: rgb(255,0,0);
+    transition: 0.3s ease-in-out;
+    border: none;         
+    cursor: pointer;       
+}
+
+.buy_btn:hover {
+     background: rgb(155,0,0);
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 48
+}
+
+.fav_icon {
+    text-align: left;
+    font-family: 'Material Symbols Outlined';
+    cursor: pointer;
+    font-size: 0 !important;
+    color: transparent;  
+}
+
+.fav_icon::before {
+  content: 'favorite_border';
+    font-size: 28px;
+    color: black;        
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 48;
+}
+
+.fav_icon.fav_on::before {
+  color: red;
+}

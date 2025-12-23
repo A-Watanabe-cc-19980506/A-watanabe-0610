@@ -19,7 +19,7 @@
         <tr>
             <td>{{ $product->id }}</td>
             <td>{{ Str::limit($product->name, 20, '...') }}</td>
-            <td>{{ $product->category->name ?? '-' }}</td>
+            <td>{{ $product->category->category ?? '-' }}</td>
             <td>{{$product->price}}</td>
             <td><a href="{{ route('admin.products.edit', $product->id) }}">詳細</a></td>
             <td>

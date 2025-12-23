@@ -14,11 +14,11 @@
         <select class="text_input_w100" name="category_id" required>
     @foreach ($categories as $category)
         <option value="{{ $category->id }}"
-            {{ old('category_id', $category->id == 1 ? 1 : null) == $category->id ? 'selected' : '' }}>
-            {{ $category->name }}
+            {{ old('category_id', 1) == $category->id ? 'selected' : '' }}>
+            {{ $category->category }}
         </option>
     @endforeach
-         </select>
+        </select>
          @if ($errors->has('category_id'))
     <div class="error_msg">{{ $errors->first('category_id') }}</div>
          @endif
