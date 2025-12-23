@@ -13,6 +13,9 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
+    const ROLE_USER = 0;
+    const ROLE_ADMIN = 1;
+
     protected $fillable = [
         'last_name_kana',
         'first_name_kana',
@@ -32,14 +35,17 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
     public function isAdmin(): bool
     {
         return $this->role === 1;
     }
+
     public function favorites()
     {
         return $this->hasMany(Favorite::class);
     }
+
     public function favoriteProducts()
     {
         return $this->belongsToMany(Product::class, 'favorites');
