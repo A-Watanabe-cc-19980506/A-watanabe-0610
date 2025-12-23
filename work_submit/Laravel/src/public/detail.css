@@ -24,6 +24,7 @@ body{
 .right_div{
     width: 50%;
     padding: 10px;
+    min-width: 0;
 }
 
 .detail_image{
@@ -68,7 +69,7 @@ body{
 }
 
 .product_name{
-    display: inline-block;
+   display: block;
     max-width: 100%;
     font-size: 1.5rem;
     font-weight: bold;

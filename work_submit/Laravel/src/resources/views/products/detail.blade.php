@@ -20,8 +20,7 @@
           <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
         </div>
         <div class="right_div">
-            <span class="product_name">{{ Str::limit($product->name, 15) }}</span>
-            
+            <div class="product_name">{{ $product->name }}</div>
             <div class="fav_price_container">
             @auth
                 <div id="hidden_user_id" data-user-id="{{ Auth::id() }}"></div>
@@ -32,9 +31,6 @@
             <div class="note">
                 <p><strong>注意事項</strong></p>
                 <br>
-                @if($product->note)
-                    <p>{{ $product->note }}</p>
-                @endif
                 <p>発送にはご注文から最長で1週間かかります。</p>
                 <br>
                 <p>お住いの地域によっては、発送からご到着まで最長3日間かかります。</p>
