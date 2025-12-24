@@ -1,18 +1,24 @@
 <?php
 session_start();
 
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: index.php");
     exit;
 }
 
-$name        = $_POST['name']    ?? '';
-$age         = $_POST['age']     ?? '';
-$gender      = $_POST['gender']  ?? '';
-$content     = $_POST['content'] ?? '';
-$request     = $_POST['request'] ?? '';
-$display_flg = $_POST['display_flg'] ?? 0;
+$data = $_SESSION['contact'] ?? null;
+if (!$data) {
+    header('Location: index.php');
+    exit;
+}
+
+$name        = $data['name'];
+$age         = (int)$data['age'];
+$gender      = (int)$data['gender'];
+$content     = $data['question'];
+$request     = $data['request'];
+$display_flg = (int)$data['display_flg'];
+
 
 
 $age = (int)$age;

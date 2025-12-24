@@ -1,9 +1,6 @@
 <?php
 session_start();
 
-// なぜかこれを消すと動作しない
-$display_flg = $_POST['display_flg'] ?? 0;
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   header("Location: index.php");
   exit;
@@ -19,65 +16,66 @@ $ages = [
   7 => "70歳以上",
 ];
 
-$gender = [
+$gender_list = [
   1 => "男性",
   2 => "女性",
 ];
 
-$name = $_POST["name"] ?? "";
-$age = $_POST["age"] ?? "";
-$gender = $_POST["gender"] ?? "";
-$content = $_POST["content"] ?? "";
-$request = $_POST["request"] ?? "";
+
+$name        = $_POST['name'] ?? '';
+$age         = $_POST['age'] ?? '';
+$gender      = $_POST['gender'] ?? '';
+$content     = $_POST['content'] ?? '';
+$request     = $_POST['request'] ?? '';
+$display_flg = $_POST['display_flg'] ?? 0;
 
 $errors = [];
 
-
-if (empty($_POST["name"])) {
-  $errors["name"] = "この項目は必須です。";
+if ($name === '') {
+  $errors['name'] = 'この項目は必須です。';
+} elseif (mb_strlen($name) > 30) {
+  $errors['name'] = '30文字以内で入力してください。';
 }
 
-if (empty($_POST["age"])) {
-  $errors["age"] = "この項目は必須です。";
+if ($age === '') {
+  $errors['age'] = 'この項目は必須です。';
+} elseif (!array_key_exists($age, $ages)) {
+  $errors['age'] = '値が不正です。';
 }
 
-if (empty($_POST["gender"])) {
-  $errors["gender"] = "この項目は必須です。";
-}
-
-if (empty($_POST["content"])) {
-  $errors["content"] = "この項目は必須です。";
-}
-
-$nameLength = $_POST["name"];
-if (mb_strlen($nameLength) > 30) {
-  $errors["name"] = "30文字以内で入力してください。";
-}
-
-$contentLength = $_POST["content"];
-if (mb_strlen($contentLength) > 1000) {
-  $errors["content"] = "1000文字以内で入力してください。";
-}
-
-$requestLength = $_POST["request"];
-if (mb_strlen($requestLength) > 1000) {
-  $errors["request"] = "1000文字以内で入力してください。";
+if ($gender === '') {
+  $errors['gender'] = 'この項目は必須です。';
+} elseif (!array_key_exists($gender, $gender_list)) {
+  $errors['gender'] = '値が不正です。';
 }
 
 
-if (!isset($_POST['gender']) || !in_array($_POST['gender'], ['1', '2'], true)) {
-  $errors["gender"] = "値が不正です。";
+if ($content === '') {
+  $errors['content'] = 'この項目は必須です。';
+} elseif (mb_strlen($content) > 1000) {
+  $errors['content'] = '1000文字以内で入力してください。';
 }
 
-if (!array_key_exists($age, $ages)) {
-  $errors['age'] = "値が不正です。";
+if (mb_strlen($request) > 1000) {
+  $errors['request'] = '1000文字以内で入力してください。';
 }
 
 if (!empty($errors)) {
-  $_SESSION["errors"] = $errors;
-  header("Location: index.php#inquiry_link");
+  $_SESSION['errors'] = $errors;
+  header('Location: index.php#inquiry_link');
   exit;
 }
+
+$_SESSION['contact'] = [
+  'name' => $name,
+  'age' => $age,
+  'gender' => $gender,
+  'question' => $content,
+  'request' => $request,
+  'display_flg' => $display_flg,
+];
+
+
 
 // 入力内容をセッションに入れる
 
@@ -102,13 +100,7 @@ if (!empty($errors)) {
   <div class="inquiry">
     <form id="main_form" method="post" action="complete.php">
 
-      <input type="hidden" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES) ?>">
-      <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES) ?>">
-      <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES) ?>">
-      <input type="hidden" name="content" value="<?= htmlspecialchars($content, ENT_QUOTES) ?>">
-      <input type="hidden" name="request" value="<?= htmlspecialchars($request, ENT_QUOTES) ?>">
-      <input type="hidden" name="display_flg" value="<?= htmlspecialchars($display_flg, ENT_QUOTES) ?>">
-
+   
 
       
 
@@ -122,7 +114,7 @@ if (!empty($errors)) {
           </div>
           <div class="form_content">
             <p class="long_text">
-              <?= htmlspecialchars($_POST["name"], ENT_QUOTES) ?>
+              <?= htmlspecialchars($name, ENT_QUOTES) ?>
             </p>
           </div>
         </div>
@@ -136,7 +128,7 @@ if (!empty($errors)) {
 
             <p class="long_text">
               <?php
-              echo isset($_POST["age"]) ? htmlspecialchars($ages[$_POST["age"]], ENT_QUOTES) : "未選択"
+              echo htmlspecialchars($ages[$age], ENT_QUOTES);
               ?>
             </p>
 
@@ -152,11 +144,7 @@ if (!empty($errors)) {
           <div class="form_content">
             <p class="long_text">
               <?php
-              $gender_list = [
-                1 => "男性",
-                2 => "女性",
-              ];
-              echo isset($_POST["gender"]) ? $gender_list[$_POST["gender"]] : "未選択";
+              echo htmlspecialchars($gender_list[$gender], ENT_QUOTES);
               ?>
             </p>
           </div>
@@ -169,7 +157,7 @@ if (!empty($errors)) {
           </div>
           <div class="form_content">
             <p class="long_text">
-              <?= nl2br(htmlspecialchars($_POST["content"], ENT_QUOTES)) ?>
+              <?= nl2br(htmlspecialchars($content, ENT_QUOTES)) ?>
             </p>
           </div>
         </div>
@@ -180,7 +168,7 @@ if (!empty($errors)) {
           </div>
           <div class="form_content">
             <p class="long_text">
-              <?= nl2br(htmlspecialchars($_POST["request"], ENT_QUOTES)) ?>
+              <?= nl2br(htmlspecialchars($request, ENT_QUOTES)) ?>
             </p>
           </div>
         </div>
