@@ -12,18 +12,14 @@ function textAnime() {
 }
 
 // 円アニメーション
-function circleAnime() {
-    const circles = document.getElementsByClassName('title_bg');
-    const titles = document.getElementsByClassName('circle_title');
-
-    circles[0].classList.add('bg_color_1');
-    circles[1].classList.add('bg_color_2');
-    circles[2].classList.add('bg_color_3');
-
-    titles[0].classList.add('circle_title_after1');
-    titles[1].classList.add('circle_title_after2');
-    titles[2].classList.add('circle_title_after3');
-}
+const circles = document.querySelectorAll('.title_bg');
+const titles = document.querySelectorAll('.circle_title');
+circles.forEach((circle, index) => {
+    circle.classList.add('bg_color_' + (index + 1));
+});
+titles.forEach((title, index) => {
+    title.classList.add('circle_title_after' + (index + 1));
+});
 
 // スクロール時処理設定　//
 window.addEventListener('scroll', () => {
