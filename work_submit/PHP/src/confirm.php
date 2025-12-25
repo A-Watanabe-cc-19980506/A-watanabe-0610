@@ -1,10 +1,24 @@
 <?php
 session_start();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: work.php');
+    exit;
+}
+
+$_SESSION['form'] = [
+    'name'    => $name,
+    'age'     => $age,
+    'gender'  => $gender,
+    'content' => $content,
+];
+
 $name    = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
 $age     = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
 $gender  = htmlspecialchars($_POST['gender'], ENT_QUOTES, 'UTF-8');
 $content = htmlspecialchars($_POST['content'], ENT_QUOTES, 'UTF-8');
+
+$errors = [];
 
 $ageList = [
     1 => "20歳未満",
@@ -23,9 +37,12 @@ $genderList = [
 
 $errors = [];
 
-if (empty($_POST['name'])) {
+$name = trim($_POST['name']);
+
+if ($name === '' || mb_strlen($name, 'UTF-8') > 30) {
     $errors['name'] = 'この項目は必須です。';
 }
+
 
 if (empty($_POST["gender"])) {
     $errors["gender"] = "この項目は必須です。";
@@ -36,11 +53,12 @@ if (empty($_POST["content"])) {
 }
 
 
-if (!empty($errors)) {
-    $_SESSION['errors'] = $errors;
-    header("Location: work.php#inquiry_link");
-    exit;
+$content = trim($_POST['content']);
+
+if ($content === '' || mb_strlen($content, 'UTF-8') > 1000) {
+    $errors['content'] = 'この項目は必須です。';
 }
+
 
 
 ?>
@@ -59,7 +77,6 @@ if (!empty($errors)) {
         <div class="form_row">
           <div class="form_item"><strong class="form_item_text">お名前</strong></div>
           <div class="form_content">
-            <input type="hidden" name="name" value="<?= $name ?>">
             <p class="long_text"><?= $name ?></p>
           </div>
         </div>
@@ -68,7 +85,6 @@ if (!empty($errors)) {
         <div class="form_row">
           <div class="form_item"><strong class="form_item_text">ご年齢</strong></div>
           <div class="form_content">
-            <input type="hidden" name="age" value="<?= $age ?>">
             <p><?= $ageList[$age] ?></p>
           </div>
         </div>
@@ -77,7 +93,6 @@ if (!empty($errors)) {
         <div class="form_row">
           <div class="form_item"><strong class="form_item_text">性別</strong></div>
           <div class="form_content">
-            <input type="hidden" name="gender" value="<?= $gender ?>">
             <p><?= $genderList[$gender] ?></p>
           </div>
         </div>
@@ -86,7 +101,6 @@ if (!empty($errors)) {
         <div class="form_row last">
           <div class="form_item"><strong class="form_item_text">お問い合わせ内容</strong></div>
           <div class="form_content">
-            <input type="hidden" name="content" value="<?= $content ?>">
             <p class="long_text"><?= nl2br($content) ?></p>
           </div>
         </div>
