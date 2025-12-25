@@ -7,15 +7,13 @@
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
-
 <body>
     <div id="container">
         <p class="title">以下の内容で登録します。お間違いないですか？</p>
-
         <div class="input_row">
             <div class="input_part">
                 <div class="div_w_95">
-                    <label class="input_label">セイ</label>
+                    <label class="input_label" for="last_name_kana">セイ</label>
                     <input class="text_input" value="{{ $data['last_name_kana'] }}" type="text" readonly>
                 </div>
                 <div class="div_w_5"></div>
@@ -23,16 +21,15 @@
             <div class="input_part">
                 <div class="div_w_5"></div>
                 <div class="div_w_95">
-                    <label class="input_label">メイ</label>
+                    <label class="input_label" for="first_name_kana">メイ</label>
                     <input class="text_input" value="{{ $data['first_name_kana'] }}" type="text" readonly>
                 </div>
             </div>
         </div>
-
         <div class="input_row">
             <div class="input_part">
                 <div class="div_w_95">
-                    <label class="input_label">姓</label>
+                    <label class="input_label" for="last_name">姓</label>
                     <input class="text_input" value="{{ $data['last_name'] }}" type="text" readonly>
                 </div>
                 <div class="div_w_5"></div>
@@ -40,7 +37,7 @@
             <div class="input_part">
                 <div class="div_w_5"></div>
                 <div class="div_w_95">
-                    <label class="input_label">名</label>
+                    <label class="input_label" for="first_name">名</label>
                     <input class="text_input" value="{{ $data['first_name'] }}" type="text" readonly>
                 </div>
             </div>
@@ -48,19 +45,15 @@
         <div class="input_row">
             <div class="mail_input_part">
                 <div class="div_w_100">
-                    <label class="input_label">メールアドレス</label>
-                    <input class="text_input email_input" value="{{ $data['email'] }}" type="email" readonly>
+                    <label class="input_label" for="email">メールアドレス</label>
+                    <input class="text_input email_input" value="{{ $data['email'] }}" type="email" name="email" id="email" readonly>
                 </div>
             </div>
         </div>
-
-
-
         <form method="POST" action="{{ route('register.complete') }}">
             @csrf
             <input class="submit_btn" type="submit" value="登録">
         </form>
-
         <div class="back_btn">
             <a class="back_btn_text" href="{{ route('register') }}">戻る</a>
         </div>
