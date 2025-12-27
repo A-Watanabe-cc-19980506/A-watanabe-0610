@@ -9,12 +9,17 @@ use Illuminate\Support\Facades\Hash;
 
 class RegisterController extends Controller
 {
+    public function showRegisterForm()
+    {
+        $data = session('register_data', []);
+        session()->forget('register_data');
+        return view('auth.register', compact('data'));
+    }
+
     public function confirm(RegistUserRequest $request)
     {
         $validated = $request->validated();
-
         session(['register_data' => $validated]);
-
         return view('auth.register_confirm', ['data' => $validated]);
     }
 
@@ -41,10 +46,9 @@ class RegisterController extends Controller
         return view('auth.register_complete');
     }
 
-    public function back(Request $request)
+    public function back()
     {
-        return redirect()
-            ->route('register')
-            ->withInput();
+        $data = session('register_data', []);
+        return redirect()->route('register')->withInput($data);
     }
 }

@@ -34,7 +34,8 @@
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
-    height: 50%;
+    height: 100%;
+    align-items: center;
 }
 
 .input_row {
