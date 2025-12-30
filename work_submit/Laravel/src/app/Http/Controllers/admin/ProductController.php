@@ -40,7 +40,7 @@ class ProductController extends Controller
             'price.required' => '価格は必ず入力してください。',
             'price.min' => '価格は1桁から9桁の間で指定してください。',
             'price.max' => '価格は1桁から9桁の間で指定してください。',
-            'image_path' =>'商品画像は必ず入力してください。'
+            'image_path.required' =>'商品画像は必ず入力してください。'
             ]
         );
 
