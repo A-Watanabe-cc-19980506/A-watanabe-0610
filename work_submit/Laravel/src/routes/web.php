@@ -25,32 +25,25 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
-/*追記*/
 //トップページの表示
 Route::get('/', action: 'UserController@index')->name('user.index');
-
 //ログインページ表示
 Route::get('/login', action: 'LoginController@index')->name('login');
 //送信機能
 Route::post('/login', 'LoginController@login')
   ->name('post.login');
-
 //ユーザー
 Route::get('/', 'UserController@index')
   ->name('user.index');
-
 // 会員登録入力画面
 Route::get('/registration/index', action: 'RegistrationController@create')
   ->name('registration.index');
-
 // 登録情報確認画面
 Route::post('/registration/confirm', 'RegistrationController@show')
   ->name('registration.confirm');
-
 // 登録完了画面
 Route::post('/registration/completed', 'RegistrationController@store')
   ->name('registration.completed');
-
 //ログアウト処理
 Route::post('/logout', 'LoginController@logout')
   ->name('logout');
