@@ -12,14 +12,18 @@ function textAnime() {
 }
 
 // 円アニメーション
-const circles = document.querySelectorAll('.title_bg');
-const titles = document.querySelectorAll('.circle_title');
-circles.forEach((circle, index) => {
-    circle.classList.add('bg_color_' + (index + 1));
-});
-titles.forEach((title, index) => {
-    title.classList.add('circle_title_after' + (index + 1));
-});
+function circleAnime() {
+    const circles = document.querySelectorAll('.title_bg');
+    const titles = document.querySelectorAll('.circle_title');
+
+    circles.forEach((circle, index) => {
+        circle.classList.add('bg_color_' + (index + 1));
+    });
+
+    titles.forEach((title, index) => {
+        title.classList.add('circle_title_after' + (index + 1));
+    });
+}
 
 // スクロール時処理設定　//
 window.addEventListener('scroll', () => {
@@ -45,47 +49,34 @@ function explainAnime() {
 }
 
 // ハンバーガーメニュー
-function circleAnime() {
-    const circles = document.querySelectorAll('.title_bg');
-    const titles = document.querySelectorAll('.circle_title');
+const navInput = document.getElementById('#nav-input');
+const grovalLinks = document.querySelectorAll('#nav-content .grobal_link');
 
-    circles.forEach((circle, index) => {
-        circle.classList.add('bg_color_' + (index + 1));
+grovalLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navInput.checked = false;
     });
-
-    titles.forEach((title, index) => {
-        title.classList.add('circle_title_after' + (index + 1));
-    });
-}
+});
 
 // ギャラリーボタン
-const buttons = document.getElementsByClassName('select_button');
-const galleryList = document.getElementsByClassName('slider_div');
-
-const button1 = buttons[0];
-const button2 = buttons[1];
-const button3 = buttons[2];
-
-button1.addEventListener('click', () => {
-    if (galleryList[0].classList.contains('slider_div_hide')) {
-        galleryList[0].classList.toggle('slider_div_hide');
-        galleryList[1].classList.add('slider_div_hide');
-        galleryList[2].classList.add('slider_div_hide');
-    }
+window.addEventListener('DOMContentLoaded', () => {
+    galleryButtons();
 });
 
-button2.addEventListener('click', () => {
-    if (galleryList[1].classList.contains('slider_div_hide')) {
-        galleryList[1].classList.toggle('slider_div_hide');
-        galleryList[0].classList.add('slider_div_hide');
-        galleryList[2].classList.add('slider_div_hide');
-    }
-});
+function galleryButtons() {
+    const buttons = document.querySelectorAll('.select_button');
+    const sliderDiv = document.querySelectorAll('.slider_div');
 
-button3.addEventListener('click', () => {
-    if (galleryList[2].classList.contains('slider_div_hide')) {
-        galleryList[2].classList.toggle('slider_div_hide');
-        galleryList[0].classList.add('slider_div_hide');
-        galleryList[1].classList.add('slider_div_hide');
-    }
-});
+    buttons.forEach((button,index) => {
+        button.addEventListener('click', () => {
+            sliderDiv.forEach((slider, i) => {
+                if (i === index) {
+                    slider.classList.remove('slider_div_hide');
+                } 
+                else {
+                    slider.classList.add('slider_div_hide');
+                }
+            });        
+        });
+    });
+}
