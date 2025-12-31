@@ -49,10 +49,10 @@ function explainAnime() {
 }
 
 // ハンバーガーメニュー
-const navInput = document.getElementById('#nav-input');
-const grovalLinks = document.querySelectorAll('#nav-content .grobal_link');
+const navInput = document.getElementById('nav-input');
+const grobalLinks = document.querySelectorAll('#nav-content .grobal_link');
 
-grovalLinks.forEach(link => {
+grobalLinks.forEach(link => {
     link.addEventListener('click', () => {
         navInput.checked = false;
     });
