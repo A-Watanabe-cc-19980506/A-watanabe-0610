@@ -45,14 +45,18 @@ function explainAnime() {
 }
 
 // ハンバーガーメニュー
-const navInput = document.getElementById('nav-input');
-const grovalLinks = document.querySelectorAll('#nav-content .grobal_link');
+function circleAnime() {
+    const circles = document.querySelectorAll('.title_bg');
+    const titles = document.querySelectorAll('.circle_title');
 
-grovalLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navInput.checked = false;
+    circles.forEach((circle, index) => {
+        circle.classList.add('bg_color_' + (index + 1));
     });
-});
+
+    titles.forEach((title, index) => {
+        title.classList.add('circle_title_after' + (index + 1));
+    });
+}
 
 // ギャラリーボタン
 const buttons = document.getElementsByClassName('select_button');
