@@ -1,0 +1,51 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.text_input {
+    width: 100%;
+    height: 40px;
+    border: solid 1px lightgray;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+.submit_btn {
+    width: 100%;
+    height: 40px;
+    color: white;
+    background-color: red;
+    border: none;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+.regist_link {
+    position: absolute;
+    right: 0;
+    bottom: -2rem;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+.regist_link{
+    display: block;
+    text-align: right;
+}

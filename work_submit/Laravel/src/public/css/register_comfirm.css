@@ -1,0 +1,76 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.input_row {
+    width: 100%;
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.input_part {
+    width: 50%;
+    display: flex;
+}
+
+.div_w_95 {
+    width: 95%;
+}
+
+.div_w_5 {
+    width: 5%;
+}
+
+.text_input {
+    width: 100%;
+    height: 25px;
+    border: solid 1px lightgray;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.text_input_w100 {
+    width: 100%;
+    height: 30px;
+    border: solid 1px lightgray;
+    background-color: white;
+    box-sizing: border-box;
+    margin-bottom: 30px;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.submit_btn {
+    width: 100%;
+    height: 30px;
+    color: white;
+    background-color: red;
+    border: none;
+    font-weight: bold;
+}
+
+.back_btn a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgb(0, 100, 255);
+    color: #fff;
+    height: 30px;
+    width: 100%;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 20px;
+}
