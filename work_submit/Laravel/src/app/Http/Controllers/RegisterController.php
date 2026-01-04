@@ -40,7 +40,7 @@ class RegisterController extends Controller
             'first_name_kanji' => $validated['first_name_kanji'],
             'email'            => $validated['email'],
             'password'         => bcrypt($validated['password']),
-            'role'             => 0, // 一般ユーザー
+            'role'             => User::ROLE_USER, // 一般ユーザー
         ]);
 
         return view('user.register_complete');

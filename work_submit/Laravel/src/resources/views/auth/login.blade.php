@@ -2,7 +2,7 @@
 <html lang="ja">
     <head>
         <title>ログイン</title>
-        <link rel="stylesheet" href="{{ asset('css/register.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/login.css') }}">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
@@ -16,14 +16,14 @@
             <form method="post" action="{{ route('login') }}">
                 @csrf
                 
-                <label class="input_label" for="email">メールアドレス</label><br>
-                <input class="text_input" id="email" type="email" name="email" value="{{ old('email') }}" required><br>
+                <label class="input_label" for="email">メールアドレス</label>
+                <input class="text_input" id="email" type="email" name="email" value="{{ old('email') }}" required>
                 @error('email')
                     <p style="color:red;">{{ $message }}</p>
                 @enderror
 
-                <label class="input_label" for="password">パスワード</label><br>
-                <input class="text_input" id="password" type="password" name="password" required><br>
+                <label class="input_label" for="password">パスワード</label>
+                <input class="text_input" id="password" type="password" name="password" required>
                 @error('password')
                     <p style="color:red;">{{ $message }}</p>
                 @enderror
