@@ -1,0 +1,61 @@
+body {
+    display: block;
+    margin: 8px;
+}
+
+.contact-item {
+    display: flex;
+    width: 100%;
+}
+
+p{
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    unicode-bidi: isolate;
+}
+
+.container{
+    border: 1px solid silver;
+    display: flex; 
+    width: 100%;
+}
+
+.form_row {
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+
+.form_item {
+    font-family: Serif;
+    padding: 10px;
+    background-color: #D5EAD8;
+    white-space: nowrap;
+    border-right: 1px solid silver;
+}
+
+.form_content {
+    width: 100px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border-right: 1px solid silver;
+}
+
+.form_message {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.long_text {
+    width: 100%;
+}
+
+.back-button{
+    width: 150px;
+    margin: 50px auto;
+}
