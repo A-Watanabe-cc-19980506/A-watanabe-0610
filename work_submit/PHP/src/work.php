@@ -1,3 +1,15 @@
+<?php
+
+session_start();
+///別のファイルでのエラーメッセージを取得
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];//errorsに格納している
+$old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : [];
+var_dump($errors);
+///セッションクリア
+unset($_SESSION['errors']);
+unset($_SESSION['old_input']);      
+?>
+
 <html>
 
 <head>
@@ -178,7 +190,7 @@
     </div>
     <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
     <div class="inquiry">
-          <form action="confirm.php" method="post">
+        <form action="confirm.php" method="post">
         <form id="main_form">
             <div class="form_contents">
                 <!-- 名前 -->
@@ -188,7 +200,11 @@
                     </div>
                     <div class="form_content">
                         <input class="form_input" type="text" name="name" required maxlength="30">
-                        <p class="form_text">例)山田 太郎</p>
+                        <!-- エラーメッセージが格納されている場合表示 -->
+                        <?php if (!empty($errors)):?>
+                        <!-- お名前のエラーメッセージを表示 -->
+                        <div class="error"><?= $errors['name']?></div>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <!-- 年齢 -->
@@ -197,7 +213,7 @@
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <select class="form_select" type="select" name="age">
+                        <select class="form_select" type="select" name="age" required>
                             <option value=1>20歳未満</option>
                             <option value=2>20~29歳</option>
                             <option value=3>30~39歳</option>
@@ -206,6 +222,9 @@
                             <option value=6>60~69歳</option>
                             <option value=7>70歳以上</option>
                         </select>
+                        <?php if (!empty($errors)):?>
+                        <div class="error"><?= $errors['age']?></div>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <!-- 性別 -->
@@ -215,13 +234,16 @@
                     </div>
                     <div class="form_content">
                         <div>
-                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1"><label
-                                for="radio1">男性</label>
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>
+                            <label for="radio1">男性</label>
                         </div>
                         <div>
                             <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label
                                 for="radio2">女性</label>
-                        </div>
+                        </div>              
+                        <?php if (!empty($errors)):?>
+                        <div class="error"><?= $errors['gender']?></div>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <!-- 問い合わせ -->
@@ -230,8 +252,10 @@
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <textarea class="form_textarea" name="content" required maxlength="1000">
-                        </textarea>
+                        <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+                        <?php if (!empty($errors)):?>
+                        <div class="error"><?= $errors['content']?></div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
