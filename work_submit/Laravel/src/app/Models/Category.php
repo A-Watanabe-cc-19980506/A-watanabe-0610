@@ -10,7 +10,10 @@ class Category extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['category'];
+    protected $fillable = [
+        'category',
+        'category_img_path',
+    ];
 
     public function products()
     {

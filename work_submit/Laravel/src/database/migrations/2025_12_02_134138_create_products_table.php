@@ -14,11 +14,14 @@ class CreateProductsTable extends Migration
     public function up()
     {
     Schema::create('products', function (Blueprint $table) {
+    
         $table->id();
         $table->string('name', 255);
         $table->integer('price');
         $table->string('image_path');
-        $table->foreignId('category_id')->constrained()->onDelete('cascade');
+        $table->foreignId('category_id')
+              ->constrained()
+              ->onDelete('cascade');
         $table->timestamps();
         $table->softDeletes();
     });

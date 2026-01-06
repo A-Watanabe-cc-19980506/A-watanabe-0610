@@ -14,11 +14,11 @@ class CreateCategoriesTable extends Migration
     public function up()
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id(); // id INT PRIMARY KEY
-            $table->string('category', 255); // カテゴリ名
-            $table->string('category_img_path', 255); // 画像パス
+            $table->id(); 
+            $table->string('category', 255);
+            $table->string('category_img_path')->nullable();
             $table->timestamps();
-            $table->softDeletes(); // deleted_at
+            $table->softDeletes(); 
         });
     }
     public function down()
