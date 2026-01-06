@@ -20,3 +20,31 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+// 会員登録画面
+// ここにあるRegisterControllerを使います
+use App\Http\Controllers\Auth\RegisterController;
+// GET で register に来たら、RegisterController の showRegistrationForm() を動かす
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
+    ->name('register.form');
+
+Route::post('/register/confirm', [RegisterController::class, 'confirm'])
+    ->name('register.confirm');
+// POST で register にきたら、RegisterController の register()　を動かす
+Route::post('/register', [RegisterController::class, 'register'])
+    ->name('register');
+
+
+
+
+// ログイン画面
+use App\Http\Controllers\Auth\LoginController;
+
+// ログインボタンのために->name('login')を書く　urlを書かなくてもログインの処理ができる
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// 戻るボタン用ルート
+Route::post('/register/back', [RegisterController::class, 'back'])
+    ->name('register.back');
