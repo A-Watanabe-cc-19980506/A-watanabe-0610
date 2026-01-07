@@ -3,7 +3,7 @@
 session_start();
 ///別のファイルでのエラーメッセージを取得
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];//errorsに格納している
-$old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : [];
+$old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : []; //old_inputに
 ///セッションクリア
 unset($_SESSION['errors']);
 unset($_SESSION['old_input']);      
@@ -215,13 +215,13 @@ unset($_SESSION['old_input']);
                     </div>
                     <div class="form_content">
                         <select class="form_select" type="select" name="age" required>
-                            <option value="1" <?php if($age == "1") echo 'selected'; ?>>20歳未満</option>
-                            <option value="2" <?php if($age == "2") echo 'selected'; ?>>20~29歳</option>
-                            <option value="3" <?php if($age == "3") echo 'selected'; ?>>30~39歳</option>
-                            <option value="4" <?php if($age == "4") echo 'selected'; ?>>40~49歳</option>
-                            <option value="5" <?php if($age == "5") echo 'selected'; ?>>50~59歳</option>
-                            <option value="6" <?php if($age == "6") echo 'selected'; ?>>60~69歳</option>
-                            <option value="7" <?php if($age == "7") echo 'selected'; ?>>70歳以上</option>
+                            <option value="1" <?php ($old_input['age'] ?? '') === "1" ? 'selected' : '' ?>>20歳未満</option>
+                            <option value="2" <?php ($old_input['age'] ?? '') === "2" ? 'selected' : '' ?>>20~29歳</option>
+                            <option value="3" <?php ($old_input['age'] ?? '') === "3" ? 'selected' : '' ?>>30~39歳</option>
+                            <option value="4" <?php ($old_input['age'] ?? '') === "4" ? 'selected' : '' ?>>40~49歳</option>
+                            <option value="5" <?php ($old_input['age'] ?? '') === "5" ? 'selected' : '' ?>>50~59歳</option>
+                            <option value="6" <?php ($old_input['age'] ?? '') === "6" ? 'selected' : '' ?>>60~69歳</option>
+                            <option value="7" <?php ($old_input['age'] ?? '') === "7" ? 'selected' : '' ?>>70歳以上</option>
                         </select>
                         <?php if (!empty($errors['age'])):?>
                         <div class="error"><?= $errors['age']?></div>
@@ -235,11 +235,11 @@ unset($_SESSION['old_input']);
                     </div>
                     <div class="form_content">
                         <div>
-                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?php if($gender == '1') echo 'checked'; ?>>
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?php if(!empty($old_input['gender']) && $old_input['gender'] === '1'){echo 'checked'; } ?>>
                             <label for="radio1">男性</label>
                         </div>
                         <div>
-                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php if($gender == '2') echo 'checked'; ?>>
+                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php if(!empty($old_input['gender']) && $old_input['gender'] === '2'){echo 'checked'; }?>>
                             <label for="radio2">女性</label>    
                         </div>              
                         <?php if (!empty($errors)):?>
