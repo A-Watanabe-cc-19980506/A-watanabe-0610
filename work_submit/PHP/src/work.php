@@ -4,11 +4,12 @@ session_start();
 ///別のファイルでのエラーメッセージを取得
 $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];//errorsに格納している
 $old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : [];
-var_dump($errors);
 ///セッションクリア
 unset($_SESSION['errors']);
 unset($_SESSION['old_input']);      
 ?>
+
+<!-- 入力値を保持し表示・valueに入力　 -->
 
 <html>
 
@@ -199,7 +200,7 @@ unset($_SESSION['old_input']);
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input class="form_input" type="text" name="name" required maxlength="30">
+                        <input class="form_input" type="text" name="name" required maxlength="30" value="<?php echo htmlspecialchars($old_input['name'] ?? ''); ?>">
                         <!-- エラーメッセージが格納されている場合表示 -->
                         <?php if (!empty($errors)):?>
                         <!-- お名前のエラーメッセージを表示 -->
@@ -214,15 +215,15 @@ unset($_SESSION['old_input']);
                     </div>
                     <div class="form_content">
                         <select class="form_select" type="select" name="age" required>
-                            <option value=1>20歳未満</option>
-                            <option value=2>20~29歳</option>
-                            <option value=3>30~39歳</option>
-                            <option value=4>40~49歳</option>
-                            <option value=5>50~59歳</option>
-                            <option value=6>60~69歳</option>
-                            <option value=7>70歳以上</option>
+                            <option value="1" <?php if($age == "1") echo 'selected'; ?>>20歳未満</option>
+                            <option value="2" <?php if($age == "2") echo 'selected'; ?>>20~29歳</option>
+                            <option value="3" <?php if($age == "3") echo 'selected'; ?>>30~39歳</option>
+                            <option value="4" <?php if($age == "4") echo 'selected'; ?>>40~49歳</option>
+                            <option value="5" <?php if($age == "5") echo 'selected'; ?>>50~59歳</option>
+                            <option value="6" <?php if($age == "6") echo 'selected'; ?>>60~69歳</option>
+                            <option value="7" <?php if($age == "7") echo 'selected'; ?>>70歳以上</option>
                         </select>
-                        <?php if (!empty($errors)):?>
+                        <?php if (!empty($errors['age'])):?>
                         <div class="error"><?= $errors['age']?></div>
                         <?php endif; ?>
                     </div>
@@ -234,12 +235,12 @@ unset($_SESSION['old_input']);
                     </div>
                     <div class="form_content">
                         <div>
-                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required>
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?php if($gender == '1') echo 'checked'; ?>>
                             <label for="radio1">男性</label>
                         </div>
                         <div>
-                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2"><label
-                                for="radio2">女性</label>
+                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php if($gender == '2') echo 'checked'; ?>>
+                            <label for="radio2">女性</label>    
                         </div>              
                         <?php if (!empty($errors)):?>
                         <div class="error"><?= $errors['gender']?></div>
@@ -252,7 +253,7 @@ unset($_SESSION['old_input']);
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+                        <textarea class="form_textarea" name="content" required maxlength="1000" value="<?php echo htmlspecialchars($old_input['content'] ?? ''); ?>"></textarea>
                         <?php if (!empty($errors)):?>
                         <div class="error"><?= $errors['content']?></div>
                         <?php endif; ?>

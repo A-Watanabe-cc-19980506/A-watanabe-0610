@@ -5,7 +5,6 @@ session_start();
 ///入力があった場合、一旦セッションに保存
 $_SESSION['name'] = $_POST['name'] ?? '';
 
-$age_options = ['20歳未満','20~29歳','30~39歳','40~49歳','50~59歳','60~69歳','70歳以上'];
 $_SESSION['age'] = $_POST['age'] ?? '';
 
 $_SESSION['gender'] = $_POST['gender'] ?? '';///空だったら値が入らない
@@ -14,17 +13,12 @@ $_SESSION['content'] = $_POST['content'] ?? '';
 
 $errors = [];
 // 必須項目の確認
-// var_dump("test1");
 if(empty($_POST['name'])) {
 $errors['name'] = 'この項目は必須です。';
 }
 
 if(empty($_POST['age'])) {
 $errors['age'] = 'この項目は必須です。';
-}
-//選択肢に含まれるか確認
-elseif (!in_array($age, $age_options)){
-$errors['age'] = 'この項目は必須です。';   
 }
 
 if(empty($_POST['gender'])) {
@@ -76,13 +70,13 @@ exit();
                 <div class="form_content">
                     <?php
                     $age_options = [
-                        1 => '20歳未満',
-                        2 => '20~29歳',
-                        3 => '30~39歳',
-                        4 => '40~49歳',
-                        5 => '50~59歳',
-                        6 => '60~69歳',
-                        7 => '70歳以上'
+                        "1" => '20歳未満',
+                        "2" => '20~29歳',
+                        "3" => '30~39歳',
+                        "4" => '40~49歳',
+                        "5" => '50~59歳',
+                        "6" => '60~69歳',
+                        "7" => '70歳以上'
                     ];
                     $age_value = isset($_POST['age']) ? (int)$_POST['age'] : 0;
                     echo isset($age_options[$age_value]) ? h($age_options[$age_value]):'';?>
