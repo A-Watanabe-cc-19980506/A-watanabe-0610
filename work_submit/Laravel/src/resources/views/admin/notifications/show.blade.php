@@ -27,8 +27,7 @@
         {{-- 内容 --}}
         <label class="input_label">お知らせ内容</label>
 
-        <textarea class="text_input_notification" name="text" required
-        maxlength="255">{{ old('text', $notification->text) }}</textarea>
+        <textarea class="text_input_notification" name="text" required maxlength="255">{{ trim(old('text', $notification->text)) }}</textarea>
 
         @error('text')
             <div class="error_msg">{{ $message }}</div>

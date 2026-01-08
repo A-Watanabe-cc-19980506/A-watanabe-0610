@@ -22,10 +22,7 @@
 
     <label class="input_label" for="text">お知らせ内容</label>
     <br>
-    <textarea class="text_input_w100_context" 
-       name="text" required maxlength="255">
-       {{ old('text') }}
-    </textarea>
+    <textarea class="text_input_w100_context" name="text" required maxlength="255">{{ trim(old('text')) }}</textarea>
 
     @error('text')
         <div class="error">{{ $message }}</div>
