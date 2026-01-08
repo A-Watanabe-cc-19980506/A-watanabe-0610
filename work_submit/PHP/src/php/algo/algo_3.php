@@ -75,3 +75,67 @@ $info = [
 
 
 -->
+
+<?php
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+
+foreach ($info as $person) {
+  echo nl2br($person['name'] . "さんの試験結果は以下になります。" . PHP_EOL);
+  $total = 0;
+  $fail_count = 0;
+  foreach ($person['point'] as $subject => $score) {
+    $total += $score;
+    if ($score >= 80) {
+      $grade = '優';
+    } elseif ($score >= 60) {
+      $grade = '良';
+    } elseif ($score >= 30) {
+      $grade = '可';
+    } else {
+      $grade = '不可';
+      $fail_count++;
+    }
+    echo nl2br($subject . "は" . $score . "点で、成績は" . $grade . "です。" . PHP_EOL);
+  }
+
+  //落第判定
+  if ($fail_count >= 2) {
+    echo nl2br("不可が" . $fail_count . "つあるので、落第です。" . PHP_EOL);
+  } elseif ($total < 200) {
+    echo nl2br("合計点数が" . $total . "点なので、落第です。" . PHP_EOL);
+  }
+  echo nl2br(PHP_EOL);
+
+}
+?>
