@@ -38,7 +38,7 @@
         </form>
 
         <div class="back_btn">
-            <a href="{{ route('admin.products.index') }}">戻る</a>
+            <a href="{{ route('admin.dashboard') }}">戻る</a>
         </div>  
     </div>
 </body>
