@@ -1,13 +1,17 @@
 <?php
 session_start();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Location: ../phpwork/php_work.php');
+  exit;
+}
 
 /* 年齢の選択肢　*/
 $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', '60〜69歳', '70歳以上'];
 
 /* 入力値取得 */
-$name    = $_POST['name']    ?? '';
-$age     = $_POST['age']     ?? '';
-$gender  = $_POST['gender']  ?? '';
+$name    = $_POST['name'] ?? '';
+$age     = $_POST['age'] ?? '';
+$gender  = $_POST['gender'] ?? '';
 $content = $_POST['content'] ?? '';
 
 /* エラー */
@@ -19,7 +23,7 @@ $errors = [];
 if ($name === '') {
   $errors['name'] = 'お名前は必須です。';
 } elseif (mb_strlen($name) > 30) {
-  $errors['name'] = 'お名前は30文字以内で入力してください。';
+  $errors['name'] = '30文字以内で入力してください。';
 }
 
 /* 年齢 */
@@ -29,14 +33,12 @@ if ($age === '' || !in_array($age, $ages, true)) {
 
 /* 性別 */
 if ($gender === '') {
-  $errors['gender'] = '性別は必須です。';
+  $errors['gender'] = 'この項目は必須です。';
 }
 
 /* お問い合わせ内容 */
 if ($content === '') {
-  $errors['content'] = 'お問い合わせ内容は必須です。';
-} elseif (mb_strlen($content) > 1000) {
-  $errors['content'] = 'お問い合わせ内容は1000文字以内で入力してください。';
+  $errors['content'] = 'この項目は必須です。';
 }
 
 /* エラーがあったら入力画面へ戻す */
@@ -48,7 +50,7 @@ if (!empty($errors)) {
     'gender'  => $gender,
     'content' => $content,
   ];
-  header('Location: php_work.php#inquiry');
+  header('Location: php_work.php#inquiry_link');
   exit;
 }
 ?>
@@ -61,12 +63,9 @@ if (!empty($errors)) {
   <link rel="stylesheet" href="../phpwork/php_work.css">
 </head>
 <body>
-
-<div class="inquiry">
-<form id="main_form" action="complete.php" method="post">
-
-  <div class="form_contents">
-
+  <div class="inquiry">
+    <form id="main_form" action="complete.php" method="post">
+    <div class="form_contents">
     <!-- 名前 -->
     <div class="form_row">
       <div class="form_item">
@@ -121,9 +120,7 @@ if (!empty($errors)) {
 
   </div>
 
-  <p class="confirm_text">
-    上記の内容でお間違いなければ、送信ボタンを押してください。
-  </p>
+  <p class="check_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
   <div class="button_div">
     <input class="form_button" type="submit" value="送信">

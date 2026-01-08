@@ -43,9 +43,7 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
         </ul>
       </div>  
     </nav>
-
     <!-- ハンバーガー -->
-      
     <div id="nav-drawer">
       <input id="nav-input" type="checkbox" class="nav-unshown">
       <label id="nav-open" for="nav-input"><span></span></label>
@@ -58,7 +56,6 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
         </ul>
       </div>
     </div>
-
     <!-- メインコンテンツ -->
     <div id="main"> 
       <div class="top_area">
@@ -66,11 +63,8 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
           <p class="top_text top_text_before">果物のある生活を</p>
         </div>
       </div>
-
       <!-- 健康・美容・贈品のセクション -->
-
-      <h2 id="lwf_link" class="sub_title">果物のある生活</h3>
-
+      <h2 id="lwf_link" class="sub_title">果物のある生活</h2>
       <div class="content_1">
         <!-- 健康 -->
         <div class="content_child">
@@ -120,15 +114,12 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
           </div>
         </div>
       </div> 
-
-      <h2 id="introduction_link" class="sub_title">果物紹介</h3>
-
+      <h2 id="introduction_link" class="sub_title">果物紹介</h2>
       <div class="gallery">
-
         <!-- オレンジ -->
         <div class="slider_div">
           <div class="photo_div">
-            <img class="photo" src="../../../img/orange.jpg">
+            <img class="photo" src="../img/orange.jpg">
           </div>
           <div class="slider_content slider_content_1">
             <h3 class="content_title">オレンジ</h3>
@@ -146,11 +137,10 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
             </ul>
           </div>
         </div>
-
         <!-- ブドウ -->
         <div class="slider_div slider_div_hide">
           <div class="photo_div">
-            <img class="photo" src="../../../img/grape.jpg">
+            <img class="photo" src="../img/grape.jpg">
           </div>
           <div class="slider_content slider_content_2">
             <h3 class="content_title">ブドウ</h3>
@@ -168,11 +158,10 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
             </ul>
           </div>
         </div>
-
         <!-- いちご -->
         <div class="slider_div slider_div_hide">
           <div class="photo_div">
-            <img class="photo" src="../../../img/strawberry.jpg">
+            <img class="photo" src="../img/strawberry.jpg">
           </div>
           <div class="slider_content slider_content_3">
             <h3 class="content_title">イチゴ</h3>
@@ -190,10 +179,8 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
             </ul>
           </div>
         </div>
-
       </div>
       <!-- ギャラリーここまで -->
-
       <!-- ギャラリー選択エリア -->
       <div class="select_area">
         <div class="button_cover">
@@ -206,14 +193,11 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
           <div class="select_button select_3"></div>
         </div>  
       </div>
-
       <!-- お問い合わせハリボテ -->
-
       <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
       <div class="inquiry">
         <form id="main_form" action="confirm.php" method="post" >
           <div class="form_contents">
-
             <!-- 名前 -->
             <div class="form_row">
               <div class="form_item">
@@ -229,11 +213,10 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
                 maxlength="30"
                 >
                 <?php if (!empty($errors['name'])): ?>
-                  <p class="error"><?= $errors['name'] ?></p>
+                  <p class="error" style="color: red"><?= $errors['name'] ?></p>
                   <?php endif; ?>
               </div>
             </div>
-  
             <!-- 年齢 -->
             <div class="form_row">
               <div class="form_item">
@@ -241,7 +224,6 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
               </div>
               <div class="form_content">
                 <select class="form_select" type="select" name="age" required>
-                  <option value =""></option>
                   <?php foreach ($ages as $a): ?>
                     <option value="<?= $a ?>" <?= $age === $a ? 'selected' : '' ?>>
                       <?= $a ?>
@@ -249,12 +231,11 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
                     <?php endforeach; ?>
                   </select>
                   <?php if (!empty($errors['age'])): ?>
-                    <p class="error"><?= $errors['age'] ?></p>
+                    <p class="error" style="color: red"><?= $errors['age'] ?></p>
                     <?php endif; ?>
                   </select>  
                 </div>
               </div>
-  
             <!-- 性別 -->
             <div class="form_row">
               <div class="form_item">
@@ -284,12 +265,11 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
                   >
                   <label for="radio2">女性</label>
                    <?php if (!empty($errors['gender'])): ?>
-                    <p class="error"><?= $errors['gender'] ?></p>
+                    <p class="error" style="color: red"><?= $errors['gender'] ?></p>
                     <?php endif; ?>
                   </div>
                 </div>
               </div>
-  
             <!-- 問い合わせ -->
             <div class="form_row">
               <div class="form_item">
@@ -297,30 +277,25 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
               </div>
               <div class="form_content">
                 <textarea class="form_textarea" name="content"
-                required
+                required 
                 maxlength="1000"
                 ><?= htmlspecialchars($content, ENT_QUOTES, 'UTF-8') ?></textarea>
                 <?php if (!empty($errors['content'])): ?>
-                  <p class="error"><?= $errors['content'] ?></p>
-                  <?php endif; ?>
+                  <p class="error" style="color: red"><?= $errors['content'] ?></p>
+                  <?php endif;?>
                 </div>
               </div>
-            </div>
-
-          <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-
-          <div class="button_div">
-            <button class="form_button" type="submit">送信</button>
-          </div>
+              <div>
+                <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                <div class="button_div">
+                  <button class="form_button" type="submit">送信</button>
+                </div>
         </form>
-
       </div>
-
       <footer>
         <p class="footer_text">2022 ©Carecon</p>
       </footer>
     </div>
-
-    <script src="../../../../Javascript/work.js"></script>
+    <script src="php.js"></script>
   </body>
 </html>
