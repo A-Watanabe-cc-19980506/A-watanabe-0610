@@ -1,0 +1,114 @@
+.inquiry{
+  width: 100%;
+  margin: auto;
+}
+
+#main_form{
+  margin: auto;
+  width: 90%;
+}
+
+.form_row{
+  display: flex;
+  min-height: 80px;
+  height: auto;
+}
+
+.form_item{
+  padding: 10px;
+  width:30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.form_row.last{
+    border-bottom: 1px solid silver;
+}
+
+.form_item_text{
+  font-family: Serif;
+  text-align: center;
+}
+
+.long_text{
+  word-break: break-all;
+}
+
+.form_content{
+  padding: 10px;
+  width:70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+}
+
+.samll_form_content{
+  border-right: none;
+  display:flex;
+  align-items: center;
+  justify-content:center;
+}
+
+.form_input{
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+
+.form_select{
+  width: 100%;
+  height: 50%;
+  border: solid 1px silver;
+}
+
+.form_text{
+  font-size: 8px;
+}
+
+.form_textarea{
+  width: 100%;
+  height: 80%;
+  resize: none;
+  border: solid 1px silver;
+}
+
+.form_button{
+  margin: auto;
+  border: solid 1px silver;
+}
+
+.error_msg {
+  margin: 0;
+  color: red;
+}
+
+.confirm_text{
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+}
+
+.button_div{
+  width: 50%;
+  margin: 30px auto;
+  text-align: center;
+}
+
+footer{
+  border-top: solid 1px silver;
+  height: 50px;
+}
+
+.footer_text{
+  font-family: Serif;
+  text-align:center;
+  line-height: 25px;
+}
+
+.to_complete{
+  margin-top: 50px;
+  text-align: center;
+  font-family: Serif;
+  font-size: 25px;    
+}
