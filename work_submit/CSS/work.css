@@ -153,6 +153,7 @@ img {
     padding-left: 0;
 }
 
+
 ul {
     display: block;
     margin-block-start: 1em;
@@ -173,6 +174,10 @@ ul {
 li {
     display: list-item;
     unicode-bidi: isolate;
+}
+
+.language_li:hover {
+    color: red;
 }
 
 .top_div {
