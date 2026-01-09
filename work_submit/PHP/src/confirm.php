@@ -45,7 +45,7 @@ if ($name === '' || mb_strlen($name, 'UTF-8') > 30) {
 
 
 if (empty($_POST['gender'])) {
-    $errors["gender"] = "この項目は必須です。";
+    $errors['gender'] = 'この項目は必須です。';
 }
 
 
