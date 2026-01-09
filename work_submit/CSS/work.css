@@ -1,3 +1,5 @@
+element.style {}
+
 :root {
     view-transition-name: root;
 }
@@ -9,6 +11,22 @@ html {
 body {
     display: block;
     margin: 8px;
+}
+
+head {
+    display: none;
+}
+
+meta {
+    display: none;
+}
+
+title {
+    display: none;
+}
+
+link {
+    display: none;
 }
 
 .separate_section {
@@ -53,8 +71,36 @@ table {
     font-variant: normal;
 }
 
-.table_td_bottom {
-    border-bottom: solid 1px gray;
+tbody {
+    display: table-row-group;
+    vertical-align: middle;
+    unicode-bidi: isolate;
+    border-color: inherit;
+}
+
+tr {
+    display: table-row;
+    vertical-align: inherit;
+    unicode-bidi: isolate;
+    border-color: inherit;
+}
+
+.table_th {
+    border-top: solid 1px gray;
+    border-left: solid 1px gray;
+    border-right: solid 1px gray;
+}
+
+th {
+    display: table-cell;
+    vertical-align: inherit;
+    font-weight: bold;
+    text-align: -internal-center;
+    unicode-bidi: isolate;
+}
+
+.table_td_right {
+    border-right: solid 1px gray;
 }
 
 .table_td {
@@ -63,7 +109,11 @@ table {
     text-align: center;
 }
 
-th {
+.table_td_bottom {
+    border-bottom: solid 1px gray;
+}
+
+td {
     display: table-cell;
     vertical-align: inherit;
     unicode-bidi: isolate;
@@ -103,8 +153,26 @@ img {
     padding-left: 0;
 }
 
-li {
+ul {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+    unicode-bidi: isolate;
+}
+
+.separate_section {
+    width: 100%;
+    background-color: lightgray;
+}
+
+:is(dir, menu, ol, ul) li {
     list-style-position: unset;
+}
+
+li {
+    display: list-item;
+    unicode-bidi: isolate;
 }
 
 .top_div {
@@ -131,7 +199,7 @@ div {
 .div_diamond_left_top {
     position: absolute;
     width: 71.4px;
-    height: 71.4;
+    height: 71.4px;
     left: 114.3px;
     top: 14.3px;
     transform: rotate(45deg);
