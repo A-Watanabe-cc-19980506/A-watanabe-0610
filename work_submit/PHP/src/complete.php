@@ -5,10 +5,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$name    = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
-$age     = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
-$gender  = htmlspecialchars($_POST['gender'], ENT_QUOTES, 'UTF-8');
-$content = htmlspecialchars($_POST['content'], ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="ja">

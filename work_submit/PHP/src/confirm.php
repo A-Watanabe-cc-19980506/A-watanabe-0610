@@ -6,17 +6,17 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$name    = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
+$age     = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
+$gender  = htmlspecialchars($_POST['gender'], ENT_QUOTES, 'UTF-8');
+$content = htmlspecialchars($_POST['content'], ENT_QUOTES, 'UTF-8');
+
 $_SESSION['form'] = [
     'name'    => $name,
     'age'     => $age,
     'gender'  => $gender,
     'content' => $content,
 ];
-
-$name    = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
-$age     = htmlspecialchars($_POST['age'], ENT_QUOTES, 'UTF-8');
-$gender  = htmlspecialchars($_POST['gender'], ENT_QUOTES, 'UTF-8');
-$content = htmlspecialchars($_POST['content'], ENT_QUOTES, 'UTF-8');
 
 $errors = [];
 
@@ -48,18 +48,18 @@ if (empty($_POST["gender"])) {
     $errors["gender"] = "この項目は必須です。";
 }
 
-if (empty($_POST["content"])) {
-    $errors["content"] = "この項目は必須です。";
-}
 
-
-$content = trim($_POST['content']);
-
-if ($content === '' || mb_strlen($content, 'UTF-8') > 1000) {
+if (empty(trim($_POST['content']))) {
     $errors['content'] = 'この項目は必須です。';
+} elseif (mb_strlen($_POST['content'], 'UTF-8') > 1000) {
+    $errors['content'] = '1000文字以内で入力してください。';
 }
 
-
+if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    header('Location: work.php#inquiry_link');
+    exit;
+}
 
 ?>
 <html>

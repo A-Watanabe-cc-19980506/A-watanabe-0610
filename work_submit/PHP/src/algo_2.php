@@ -35,7 +35,7 @@ $data = [
 <body>
 
 <?php foreach ($data as $person): ?>
-  <br>名前は<?= $person['name'] ?>です。年齢は<?= $person['age'] ?>歳です。</br>
+ 名前は<?= $person['name'] ?>です。年齢は<?= $person['age'] ?>歳です。<br>
 <?php endforeach; ?>
 
 </body>

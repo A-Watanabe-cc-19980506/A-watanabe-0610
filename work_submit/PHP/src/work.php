@@ -269,9 +269,9 @@ unset($_SESSION['errors']);
               <div class="form_content">
                 <textarea class="form_textarea" name="content" required="" maxlength="1000"></textarea>
                 <p class="error_msg">この項目は必須です。</p>
-                <?php if (!empty($errors['content'])): ?>
-                 <input type="hidden" class="error-flag">
-                <?php endif; ?>
+                 <?php if (!empty($errors['content'])): ?>
+                 <input type="hidden" class="error-flag" data-target="content">
+                 <?php endif; ?>
               </div>
             </div>
           </div>
