@@ -54,8 +54,7 @@ class ProductController extends Controller
         ]);
 
         return redirect()
-            ->route('admin.products.index')
-            ->with('success', '商品を登録しました');
+            ->route('admin.products.index');
     }
 
     // 商品削除
@@ -64,8 +63,7 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect()
-            ->route('admin.products.index')
-            ->with('success', '商品を削除しました');
+            ->route('admin.products.index');
     }
 
     public function show(Product $product)
@@ -95,7 +93,6 @@ public function update(Request $request, Product $product)
     ]);
 
     return redirect()
-        ->route('admin.products.index')
-        ->with('success', '商品を更新しました');
+        ->route('admin.products.index');
 }}
 

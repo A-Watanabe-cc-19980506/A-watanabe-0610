@@ -18,8 +18,8 @@
         <input class="text_input_w100" type="text" name="name"
         value="{{ old('name', $product->name) }}" required maxlength="255">
 
-        {{-- 価格 --}}
-        <label class="input_label">価格</label>
+        {{-- 値段 --}}
+        <label class="input_label">値段</label>
         <input class="text_input_w100" type="number" name="price"
         value="{{ old('price', $product->price) }}" required min='0' max="999999999">
 

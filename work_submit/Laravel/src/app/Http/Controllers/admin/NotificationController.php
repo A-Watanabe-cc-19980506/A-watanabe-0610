@@ -54,8 +54,7 @@ class NotificationController extends Controller
     ]);
 
     return redirect()
-        ->route('admin.notifications.index')
-        ->with('success', 'お知らせを登録しました');
+        ->route('admin.notifications.index');
 }
 
     //お知らせ削除
@@ -64,8 +63,7 @@ class NotificationController extends Controller
         $notification->delete();
 
         return redirect()
-            ->route('admin.notifications.index')
-            ->with('success', 'お知らせを削除しました');
+            ->route('admin.notifications.index');
     }
 
     public function show(Notification $notification)
@@ -105,8 +103,7 @@ class NotificationController extends Controller
     ]);
 
     return redirect()
-    ->route('admin.notifications.index')
-    ->with('success', 'お知らせを更新しました');
+    ->route('admin.notifications.index');
     }
 }
 
