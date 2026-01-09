@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 // 今この人、ログインしてる？」を管理してる係　形で覚えればおｋ
 use Illuminate\Support\Facades\Auth;
 
+use App\Http\Requests\LoginRequest;
+
 class LoginController extends Controller
 {
     // ログイン画面
@@ -16,7 +18,7 @@ class LoginController extends Controller
     }
 
     // ログイン処理 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
         // フォームから来た中で、email, passwordだけ抜き出してる
         $credentials = $request->only('email', 'password');
@@ -29,11 +31,22 @@ class LoginController extends Controller
                 return redirect('/admin');
             }
             // 管理者じゃなかったら普通のトップページへ
-            return redirect('/');
+            return redirect()->route('top');
         }
-        // そもそもログイン失敗してたら元の画面に戻してエラーメッセージ出す
         return back()->withErrors([
-            'email' => 'ログインに失敗しました',
+        'email' => 'メールアドレスかパスワードが違います。',
         ]);
+    
     }
+
+// ログアウト処理のやつ
+public function logout(Request $request)
+{
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken(); 
+
+    return redirect()->route('top'); // ログイン画面へ
+}
+
 }

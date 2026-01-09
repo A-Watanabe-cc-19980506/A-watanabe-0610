@@ -38,11 +38,13 @@ class RegisterController extends Controller
             'email' => $request->email,
             // Hash::make()  暗号化して保存
             'password' => Hash::make($request->password),
-            'role' => 1,
+            'role' => 0,
+
         ]);
         // 完了終わったらログイン画面に移動
         // 完了画面を表示
-        return view('auth.complete');
+        return redirect()->route('register.complete');
+
     }
 
 

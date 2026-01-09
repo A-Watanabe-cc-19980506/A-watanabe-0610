@@ -14,12 +14,15 @@ use Illuminate\Support\Facades\Route;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
+Route::group([
+  'prefix' => '/admin',
+  'as' => 'admin.',
+  'middleware' => 'auth',
+], function(){
   Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
 
 // 会員登録画面
 // ここにあるRegisterControllerを使います
@@ -33,6 +36,12 @@ Route::post('/register/confirm', [RegisterController::class, 'confirm'])
 // POST で register にきたら、RegisterController の register()　を動かす
 Route::post('/register', [RegisterController::class, 'register'])
     ->name('register');
+
+// 登録完了画面
+Route::get('/register/complete', function () {
+    return view('auth.complete');
+})->name('register.complete');
+
 
 
 
@@ -48,3 +57,9 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // 戻るボタン用ルート
 Route::post('/register/back', [RegisterController::class, 'back'])
     ->name('register.back');
+
+Route::get('/top', function () {
+    return view('top.top');
+})->name('top');
+
+

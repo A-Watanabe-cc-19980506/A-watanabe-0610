@@ -118,9 +118,10 @@
             <div></div>
             <label class="input_label" for="password">パスワード</label>
             <div>
+                
                 <div class="error_msg">
 
-                </div>
+            </div>
 
                 <input class="text_input_w100" id="password" type="password" name="password" required>
                 <div></div>
