@@ -15,10 +15,10 @@ $sum = array_sum($fib);
 
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <?= $sum ?>
-</body>
+  <head>
+    <meta charset="UTF-8">
+  </head>
+  <body>
+    <?= $sum ?>
+  </body>
 </html>

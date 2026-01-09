@@ -33,12 +33,13 @@ foreach ($list3 as $num) {
 
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
- <?= $sum1 ?><br>
- <?= $sum2 ?><br>
- <?= $sum3 ?><br>
-</body>
+  <head>
+    <meta charset="UTF-8">
+  </head>
+
+  <body>
+    <?= $sum1 ?><br>
+    <?= $sum2 ?><br>
+    <?= $sum3 ?><br>
+  </body>
 </html>

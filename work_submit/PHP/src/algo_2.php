@@ -29,14 +29,14 @@ $data = [
 
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8">
+  </head>
+  <body>
 
-<?php foreach ($data as $person): ?>
- 名前は<?= $person['name'] ?>です。年齢は<?= $person['age'] ?>歳です。<br>
-<?php endforeach; ?>
+    <?php foreach ($data as $person): ?>
+    名前は<?= $person['name'] ?>です。年齢は<?= $person['age'] ?>歳です。<br>
+    <?php endforeach; ?>
 
-</body>
+  </body>
 </html>
