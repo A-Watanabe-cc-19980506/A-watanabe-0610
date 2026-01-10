@@ -25,6 +25,8 @@
                     <a class="li_a" href="#">お知らせ</a>
                 </li>
                 @auth
+                    <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+
                     <li class= "header_li">
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf

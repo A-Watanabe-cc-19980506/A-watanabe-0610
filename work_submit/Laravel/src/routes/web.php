@@ -1,13 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\admin\AdminController;
-use App\Http\Controllers\admin\ProductController;
-use App\Http\Controllers\admin\NotificationController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
 
 
 
@@ -37,18 +36,25 @@ Route::post('/logout', [AuthController::class, 'logout'])
   ->name('logout');
 
 
-//管理画面
+// 管理画面
 Route::middleware('admin')
-  ->prefix('admin')
-  ->name('admin.')
-  ->group(function () {
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-    //管理トップ
-    Route::get('/', [AdminController::class, 'index'])
-      ->name('index');
+        // 管理トップ
+        Route::get('/', [AdminController::class, 'index'])
+            ->name('index');
 
-    
-  });
+        // 商品管理
+        Route::resource('products', ProductController::class)
+            ->only(['index', 'create', 'store', 'show','update','destroy']);
 
-//一般ユーザー画面
-Route::get('/', [HomeController::class, 'index'])->name('home.index');
+        // お知らせ管理
+        Route::resource('notifications', NotificationController::class)
+            ->only(['index', 'create', 'store', 'show', 'update', 'destroy']);
+    });
+
+// 一般ユーザー画面
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home.index');
