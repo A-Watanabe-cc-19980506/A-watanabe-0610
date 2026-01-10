@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\NotificationStoreRequest;
+use App\Http\Requests\NotificationUpdateRequest;
 use App\Models\Notification;
 
 class NotificationController extends Controller
@@ -19,14 +20,9 @@ class NotificationController extends Controller
         return view('admin.notifications.create');
     }
 
-    public function store(Request $request)
+    public function store(NotificationStoreRequest $request)
     {
-        $validated = $request->validate([
-            'title'    => 'required|string|max:255',
-            'text'     => 'required|string|max:255',
-            'start_at' => 'required|date',
-            'end_at'   => 'required|date|after_or_equal:start_at',
-        ]);
+        $validated = $request->validated();
 
         Notification::create($validated);
 
@@ -37,14 +33,10 @@ class NotificationController extends Controller
     {
         return view('admin.notifications.show', compact('notification'));
     }
-    public function update(Request $request, Notification $notification)
+
+    public function update(NotificationUpdateRequest $request, Notification $notification)
     {
-        $validated = $request->validate([
-            'title'    => 'required|string|max:255',
-            'text'     => 'required|string|max:255',
-            'start_at' => 'required|date',
-            'end_at'   => 'required|date|after_or_equal:start_at',
-        ]);
+        $validated = $request->validated();
 
         $notification->update($validated);
 
@@ -57,4 +49,3 @@ class NotificationController extends Controller
         return redirect()->route('admin.notifications.index');
     }
 }
-

@@ -64,6 +64,13 @@ p{
     padding-right: 60px;
 }
 
+.notification_table td:nth-child(2) {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .notification_textarea{
     width: 100%;
     border: solid 1px lightgray;
@@ -100,4 +107,7 @@ p{
 }
 .buttun_space {
  padding-bottom: 30px;
+}
+.error_msg{
+    color:red;
 }
