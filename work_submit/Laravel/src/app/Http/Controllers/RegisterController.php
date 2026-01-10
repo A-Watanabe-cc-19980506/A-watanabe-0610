@@ -33,12 +33,16 @@ class RegisterController extends Controller
                 // カタカナ
                 'last_name_kana.required'  => 'セイは必須です',
                 'last_name_kana.regex'     => 'セイは全角カタカナで入力してください',
+                'last_name_kana.max'      => 'セイは30文字以内で入力してください',
                 'first_name_kana.required' => 'メイは必須です',
                 'first_name_kana.regex'    => 'メイは全角カタカナで入力してください',
+                'first_name_kana.max'      => 'メイは30文字以内で入力してください',
 
                 // 漢字
                 'last_name_kanji.required'  => '姓は必須です',
+                'last_name_kanji.max'      => '姓は30文字以内で入力してください',
                 'first_name_kanji.required' => '名は必須です',
+                'first_name_kanji.max'      => '名は30文字以内で入力してください',
 
                 // メール
                 'email.required' => 'メールアドレスは必須です',

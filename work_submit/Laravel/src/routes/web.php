@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\admin\AdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,7 +26,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
 });
 
 
-// ログイン練習用
+// ログイン・ログアウト用
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout']);
@@ -50,3 +51,7 @@ Route::post('/register/complete', [RegisterController::class, 'showComplete']);
 
 // トップページ
 Route::get('/', [UserController::class, 'index'])->name('user.index');
+
+// 
+Route::get('/admin', [AdminController::class, 'index'])
+  ->middleware('admin');

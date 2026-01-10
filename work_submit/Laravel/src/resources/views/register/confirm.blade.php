@@ -49,6 +49,7 @@
             @csrf
             <input class="submit_btn" type="submit" value="登録">
         </form>
+        <br>
         <div class="back_btn">
             <a href="/register">戻る</a>
         </div>

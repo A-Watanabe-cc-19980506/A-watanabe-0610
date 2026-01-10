@@ -66,7 +66,7 @@
             <br>
             <label class="input_label" for="password">パスワード</label>
             <br>
-            <input class="text_input_w100" id="password" type="password" name="password" required>
+            <input class="text_input_w100" id="password" type="password" name="password" required minlength="7" maxlength="50">
             @error('password')
             <p class="error_msg">{{ $message }}</p>
             @enderror

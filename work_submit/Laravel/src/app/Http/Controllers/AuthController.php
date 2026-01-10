@@ -19,7 +19,14 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
-            return redirect('/dashboard');
+            $user = Auth::user();
+
+            // ユーザーか管理者か分岐
+            if ($user->role === 1) {
+                return redirect('/admin');
+            } else {
+                return redirect('/');
+            }
         }
 
         return back()->withErrors([
@@ -31,6 +38,6 @@ class AuthController extends Controller
     public function logout()
     {
         Auth::logout();
-        return redirect('/login');
+        return redirect('/');
     }
 }
