@@ -10,7 +10,6 @@ class Notification extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $dates = ['deleted_at'];
 
     protected $fillable = [
         'title',
@@ -22,5 +21,6 @@ class Notification extends Model
     protected $casts = [
         'start_at' => 'date',
         'end_at' => 'date',
+        'deleted_at' => 'datetime',
     ];
 }
