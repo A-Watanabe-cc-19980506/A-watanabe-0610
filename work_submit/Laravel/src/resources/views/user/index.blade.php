@@ -23,10 +23,7 @@
                     </li>
                     @auth
                     <li class="header_li">
-                        <form method="POST" action="/logout">
-                            @csrf
-                            <button type="submit" class="logout_text">ログアウト</button>
-                        </form>
+                        <a class="li_a" href="/logout">ログアウト</a>
                     </li>
                     @endauth
                     @guest

@@ -29,7 +29,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
 // ログイン・ログアウト用
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout']);
+Route::get('/logout', [AuthController::class, 'logout']);
 
 // ログイン必須ページまとめ
 Route::middleware('auth')->group(function () {

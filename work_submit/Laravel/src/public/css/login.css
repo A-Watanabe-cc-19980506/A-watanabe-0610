@@ -39,3 +39,9 @@
     bottom: -2rem;
     right: 0px;
 }
+
+.error_msg {
+    color: red;
+    list-style: none;
+    font-size: 12px;
+}

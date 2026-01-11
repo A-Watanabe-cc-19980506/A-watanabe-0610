@@ -16,22 +16,34 @@ class AuthController extends Controller
     // ログイン処理
     public function login(Request $request)
     {
-        $credentials = $request->only('email', 'password');
+        $request->validate(
+            [
+                'email' => 'required',
+                'password' => 'required',
+            ],
+            [
+                'email.required' => 'メールアドレスは必須です。',
+                'password.required' => 'パスワードは必須です。',
+            ]
+        );
 
-        if (Auth::attempt($credentials)) {
-            $user = Auth::user();
-
-            // ユーザーか管理者か分岐
-            if ($user->role === 1) {
-                return redirect('/admin');
-            } else {
-                return redirect('/');
-            }
+        // 登録されてないユーザーでログインした場合
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return back()
+                ->withErrors([
+                    'login' => '入力された情報に誤りがあります。',
+                ])
+                ->withInput();
         }
 
-        return back()->withErrors([
-            'email' => 'ログイン失敗しました',
-        ]);
+        //ユーザーか管理者か分岐
+        $user = Auth::user();
+
+        if ($user->role === 1) {
+            return redirect('/admin');
+        } else {
+            return redirect('/');
+        }
     }
 
     // ログアウト
