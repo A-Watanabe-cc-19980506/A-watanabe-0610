@@ -72,7 +72,7 @@ if ($contact === '') {
 }
 
 // 追加：ご要望　任意だが1000文字以内
-if ($request !== '' && mb_strlen($request) > 1000) {
+if (mb_strlen($request) > 1000) {
     $errors['request'] = 'ご要望は1000文字以内で入力してください。';
 }
 
@@ -168,9 +168,9 @@ function h($str)
             </div>
             <div class="display_outside">
                 <?php if ($display_flg === '1'): ?>
-                    <p class="display_confirm red">問い合わせ内容を公開する</p>
+                    <p class="display_confirm_red">問い合わせを公開する</p>
                 <?php else: ?>
-                    <p class="display_confirm">問い合わせ内容を公開しない</p>
+                    <p class="display_confirm">問い合わせを公開しない</p>
                 <?php endif; ?>
             </div>
             <p class="form_confirmation">

@@ -25,14 +25,14 @@ ORDER BY
 
 --問４の回答
 SELECT
-    gend,
+    gender,
     COUNT(*) AS amount
 FROM
     students
 GROUP BY
-    gend
+    gender
 ORDER BY
-    gend;
+    gender;
 
 --問５の回答
 SELECT
@@ -49,15 +49,16 @@ ORDER BY
 
 --問６の回答
 SELECT
-    S.student_id,
+    S.id AS student_id,
     S.name,
     SUM(SC.score) AS sum_all
 FROM
     students S
-    JOIN scores SC ON S.student_id = SC.student_id
+    JOIN scores SC ON S.id = SC.student_id
 GROUP BY
-    S.student_id,
+    S.id,
     S.name;
+
 
 --問７の回答
 SELECT
@@ -78,7 +79,7 @@ SELECT
     SUM(e.score) AS sum_all
 FROM
     students s
-    JOIN exams e ON s.id = e.student_id
+    JOIN scores e ON s.id = e.student_id
     JOIN subjects sub ON e.subject_id = sub.id
 GROUP BY
     s.id,

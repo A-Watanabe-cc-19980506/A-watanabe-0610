@@ -199,7 +199,7 @@ unset($_SESSION['original']);
                         <strong>お名前</strong>
                     </div>
                     <div class="form_input_area">
-                        <input class="form_text_input" name="name" type="text" value="<?php echo isset($original['name']) ? htmlspecialchars($original['name'], ENT_QUOTES, 'UTF-8') : ''; ?>" />
+                        <input class="form_text_input" name="name" type="text" maxlength="30" value="<?php echo isset($original['name']) ? htmlspecialchars($original['name'], ENT_QUOTES, 'UTF-8') : ''; ?>" />
                         <p class="error_name" style="min-height: 1.4em; margin-top: 4px; color: #d33;">
                             <?php
                             if (isset($flash['name'])) {
@@ -271,7 +271,7 @@ unset($_SESSION['original']);
                         <strong>お問い合わせ内容</strong>
                     </div>
                     <div class="form_input_area">
-                        <textarea class="form_message_input" name="contact"><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                        <textarea class="form_message_input" name="contact" maxlength="1000"><?php echo isset($original['contact']) ? htmlspecialchars($original['contact'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                         <p class="error_contact" style="min-height: 1.4em; margin-top: 6px; color: #d33;">
                             <?php
                             if (isset($flash['contact'])) {
@@ -286,12 +286,7 @@ unset($_SESSION['original']);
                         <strong>ご要望（任意）</strong>
                     </div>
                     <div class="form_input_area">
-                        <textarea
-                            class="form_message_input"
-                            name="request"
-                            maxlength="1000"><?php echo isset($original['request'])
-                                                    ? htmlspecialchars($original['request'], ENT_QUOTES, 'UTF-8')
-                                                    : ''; ?></textarea>
+                        <textarea class="form_message_input" name="request" maxlength="1000"><?php echo isset($original['request']) ? htmlspecialchars($original['request'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                         <p class="error_request" style="min-height: 1.4em; margin-top: 6px; color: #d33;">
                             <?php
                             if (isset($flash['request'])) {
