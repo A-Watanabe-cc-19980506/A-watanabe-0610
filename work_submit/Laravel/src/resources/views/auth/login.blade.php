@@ -9,6 +9,10 @@
 <body>
     <div id="container">
         <p class="title">ログイン</p>
+        @error('email')
+            <p style="color: red">{{ $message }}</p>
+        @enderror
+
         <form method="post" action="{{ route('login') }}">
             @csrf
             <label class="input_label" for="email">メールアドレス</label>
@@ -17,21 +21,11 @@
                 value="" required>
             <br>
 
-            @error('email')
-                <p style="color: red">{{ $message }}</p>
-                <br>
-            @enderror
-
             <label class="input_label" for="password">パスワード</label>
             <br>
             <input class="text_input" id="password" type="password" name="password" minlength="7" maxlength="50"
                 required>
             <br>
-
-            @error('password')
-                <p style="color: red">{{ $message }}</p>
-                <br>
-            @enderror
 
             <input class="submit_btn" type="submit" value="ログイン">
         </form>

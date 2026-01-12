@@ -21,21 +21,18 @@ class LoginController extends Controller
 
     
     public function login(LoginRequest $request)
-    {
-        
+    {        
         $credentials = $request->only('email', 'password');
 
-        
         if (Auth::attempt($credentials)) {
-            
-            if (Auth::user()->role == User::ADMIN) {
-                
+            if (Auth::user()->role == User::ADMIN) {   
                 return redirect()->route('admin.index');
             }
-            
             return redirect()->route('top');
         }
-
+        return back()->withErrors([
+        'email' => '入力された情報に誤りがあります。',
+    ]);
     }
 
 

@@ -8,7 +8,7 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\Admin\AdminController;
 
-use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,9 +27,11 @@ Route::group([
     'as' => 'admin.',
     'middleware' => 'admin.auth',
 ], function () {
+
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
-    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+    Route::get('/product/add', [ProductController::class, 'create'])
+    ->name('product.add');
 });
 
 // 会員登録画面
