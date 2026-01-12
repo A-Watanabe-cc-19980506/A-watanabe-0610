@@ -60,7 +60,7 @@ if (!empty($errors)) {
 <head>
   <meta charset="UTF-8">
   <title>お問い合わせ-確認</title>
-  <link rel="stylesheet" href="../phpwork/php_work.css">
+  <link rel="stylesheet" href="php_work.css">
 </head>
 <body>
   <div class="inquiry">
@@ -117,15 +117,13 @@ if (!empty($errors)) {
         </p>
       </div>
     </div>
-
   </div>
 
   <p class="check_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
   <div class="button_div">
     <input class="form_button" type="submit" value="送信">
-    <input class="form_button" type="button"
-           onclick="history.back()" value="戻る">
+    <input class="form_button" type="button" onclick="history.back()" value="戻る">
   </div>
 
 </form>
