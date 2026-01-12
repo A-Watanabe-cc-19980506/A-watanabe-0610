@@ -237,57 +237,56 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
               <?php endif; ?>
             </div>
           </div>
-        </div>
-        <!-- 性別 -->
-        <div class="form_row">
-          <div class="form_item">
-            <strong class="form_item_text">性別</strong>
-          </div>
-          <div class="form_content">
-            <div>
-              <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?=$gender==='1'
-                ? 'checked' : '' ?>
-              >
-              <label for="radio1">男性</label>
+          <!-- 性別 -->
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">性別</strong>
             </div>
-            <div>
-              <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?=$gender==='2' ? 'checked'
-                : '' ?>
-              >
-              <label for="radio2">女性</label>
-              <?php if (!empty($errors['gender'])): ?>
+            <div class="form_content">
+              <div>
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?=$gender==='1'
+                  ? 'checked' : '' ?>
+                >
+                <label for="radio1">男性</label>
+              </div>
+              <div>
+                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?=$gender==='2' ? 'checked'
+                  : '' ?>
+                >
+                <label for="radio2">女性</label>
+                <?php if (!empty($errors['gender'])): ?>
+                <p class="error" style="color: red">
+                  <?= $errors['gender'] ?>
+                </p>
+                <?php endif; ?>
+              </div>
+            </div>
+          </div>
+          <!-- 問い合わせ -->
+          <div class="form_row">
+            <div class="form_item">
+              <strong class="form_item_text">お問い合わせ内容</strong>
+            </div>
+            <div class="form_content">
+              <textarea class="form_textarea" name="content" required
+                maxlength="1000"><?= htmlspecialchars($content, ENT_QUOTES, 'UTF-8') ?></textarea>
+              <?php if (!empty($errors['content'])): ?>
               <p class="error" style="color: red">
-                <?= $errors['gender'] ?>
+                <?= $errors['content'] ?>
               </p>
-              <?php endif; ?>
+              <?php endif;?>
+              <p class="error" style="margin:0; color:red;">
+                <?= $errors['age'] ?>この項目は必須です
+              </p>
             </div>
           </div>
         </div>
-        <!-- 問い合わせ -->
-        <div class="form_row">
-          <div class="form_item">
-            <strong class="form_item_text">お問い合わせ内容</strong>
-          </div>
-          <div class="form_content">
-            <textarea class="form_textarea" name="content" required
-              maxlength="1000"><?= htmlspecialchars($content, ENT_QUOTES, 'UTF-8') ?></textarea>
-            <?php if (!empty($errors['content'])): ?>
-            <p class="error" style="color: red">
-              <?= $errors['content'] ?>
-            </p>
-            <?php endif;?>
-            <p class="error" style="margin:0; color:red;">
-              <?= $errors['age'] ?>この項目は必須です
-            </p>
-          </div>
+        <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <div class="button_div">
+          <button class="form_button" type="submit">送信</button>
         </div>
+      </form>
     </div>
-    <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-    <div class="button_div">
-      <button class="form_button" type="submit">送信</button>
-    </div>
-    </form>
-  </div>
   <footer>
     <p class="footer_text">2022 ©Carecon</p>
   </footer>
