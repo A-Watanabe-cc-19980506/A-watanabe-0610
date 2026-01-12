@@ -64,7 +64,7 @@ class RegisterRequest extends FormRequest
         ];
     }
 
-    // $messageで表示されるエラーメッセじ
+    // $messageで表示されるエラーメッセージ
 public function messages()
 {
     return [

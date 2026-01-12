@@ -8,6 +8,8 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\Admin\AdminController;
 
+use App\Http\Controllers\Admin\ProductController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -21,14 +23,14 @@ use App\Http\Controllers\Admin\AdminController;
 
 // 管理画面
 Route::group([
-  'prefix' => '/admin',
-  'as' => 'admin.',
-  'middleware' => 'auth',
-], function(){
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
-});
+    'prefix' => '/admin',
+    'as' => 'admin.',
+    'middleware' => 'admin.auth',
+], function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
 
+    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+});
 
 // 会員登録画面
 // GET で register に来たら、RegisterController の showRegistrationForm() を動かす
@@ -57,19 +59,8 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::post('/register/back', [RegisterController::class, 'back'])
     ->name('register.back');
 
-Route::get('/top', function () {
+Route::get('/', function () {
     return view('top.top');
 })->name('top');
 
-
-Route::get('/admin', function () {
-    return redirect('/top');
-});
-
-Route::group([
-    'prefix' => '/admin',
-    'middleware' => 'admin.auth',
-], function () {
-    Route::get('/', [AdminController::class, 'index']);
-});
 

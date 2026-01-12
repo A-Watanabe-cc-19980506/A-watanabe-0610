@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Http\Requests\LoginRequest;
 
+use App\Models\User;
+
 class LoginController extends Controller
 {
     
@@ -26,7 +28,7 @@ class LoginController extends Controller
         
         if (Auth::attempt($credentials)) {
             
-            if (Auth::user()->role == 1) {
+            if (Auth::user()->role == User::ADMIN) {
                 
                 return redirect()->route('admin.index');
             }
@@ -41,7 +43,6 @@ public function logout(Request $request)
 {
     Auth::logout();
     $request->session()->invalidate();
-    $request->session()->regenerateToken(); 
 
     return redirect()->route('top'); 
 }
