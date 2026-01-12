@@ -10,11 +10,6 @@
 <body>
     <div id="container">
         <p class="title">会員登録</p>
-        @if ($errors->any())
-            <p class="errors" style="text-align:center;color:red">
-                入力された内容に誤りがあります
-            </p>
-        @endif
         <form method="post" action="{{ route('register.confirm') }}">
             @csrf
             <div class="input_row">
@@ -108,7 +103,7 @@
             <div>
             </div>
             <input class="text_input_w100" id="email" type="email" value="{{ old('email') }}" name="email"
-                required maxlength="50" minlength="7">
+                required>
             <div class="error_msg">
                 @error('email')
                     <div class="error_text">{{ $message }}</div>

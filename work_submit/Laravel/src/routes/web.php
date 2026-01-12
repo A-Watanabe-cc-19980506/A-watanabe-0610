@@ -2,6 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Auth\LoginController;
+
+use App\Http\Controllers\Auth\RegisterController;
+
+use App\Http\Controllers\Admin\AdminController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -25,8 +31,6 @@ Route::group([
 
 
 // 会員登録画面
-// ここにあるRegisterControllerを使います
-use App\Http\Controllers\Auth\RegisterController;
 // GET で register に来たら、RegisterController の showRegistrationForm() を動かす
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
     ->name('register.form');
@@ -44,11 +48,6 @@ Route::get('/register/complete', function () {
 
 
 
-
-
-// ログイン画面
-use App\Http\Controllers\Auth\LoginController;
-
 // ログインボタンのために->name('login')を書く　urlを書かなくてもログインの処理ができる
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
@@ -62,4 +61,15 @@ Route::get('/top', function () {
     return view('top.top');
 })->name('top');
 
+
+Route::get('/admin', function () {
+    return redirect('/top');
+});
+
+Route::group([
+    'prefix' => '/admin',
+    'middleware' => 'admin.auth',
+], function () {
+    Route::get('/', [AdminController::class, 'index']);
+});
 

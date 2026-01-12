@@ -8,13 +8,13 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterRequest extends FormRequest
 {
-    // よくわかんないけど覚えなくて良いらしい
+    
     public function authorize()
     {
         return true;
     }
 
-    // ここからルールチェックを書きます。と言う意味
+    
     public function rules()
     {
         return [
