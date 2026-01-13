@@ -26,23 +26,22 @@ class AdminProductController extends Controller
     public function store(AdminProductStoreRequest $request)
     {
         $validated = $request->validated();
-        $validated['image_path'] = $request->file('image_path')->store('products', 'public');
+
+        if ($request->hasFile('image_path')) {
+            $validated['image_path'] = $request->file('image_path')->store('products', 'public');
+        }
+
         Product::create($validated);
 
         return redirect()->route('admin.products.index')->with('success', '商品を登録しました');
     }
 
+
     public function show(Product $product)
     {
+        $product->load('category');
         return view('admin.products.show', compact('product'));
     }
-
-    public function edit(Product $product)
-    {
-        $categories = Category::all();
-        return view('admin.products.edit', compact('product', 'categories'));
-    }
-
     public function update(AdminProductUpdateRequest $request, Product $product)
     {
         $validated = $request->validated();
@@ -55,12 +54,10 @@ class AdminProductController extends Controller
 
         return redirect()->route('admin.products.index')->with('success', '商品を更新しました');
     }
-
     public function destroy(Product $product)
     {
         $product->delete();
 
         return redirect()->route('admin.products.index')->with('success', '商品を削除しました');
     }
-
 }

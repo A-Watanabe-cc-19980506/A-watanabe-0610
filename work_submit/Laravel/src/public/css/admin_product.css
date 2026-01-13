@@ -41,6 +41,7 @@ p{
     font-size: 0.85rem;
     text-decoration: underline;
     margin-bottom : 30px;
+    cursor: pointer;
 }
 
 .submit_btn:hover{

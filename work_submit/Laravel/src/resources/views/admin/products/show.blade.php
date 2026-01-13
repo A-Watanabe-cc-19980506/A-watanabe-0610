@@ -48,14 +48,12 @@
             <p>画像なし</p>
             @endif
 
-            <input type="file" id="file" name="image" class="form-control" style="margin-top:10px;" accept="image/*">
-            @error('image')
+            <input type="file" id="file" name="image_path" class="form-control" style="margin-top:10px;" accept="image/*">
+            @error('image_path')
             <p class="error_msg">{{ $message }}</p>
             @enderror
             <br>
-
             <img id="preview" style="max-width: 200px; display: none; margin-top: 10px;">
-
             <input class="submit_btn" type="submit" value="更新">
         </form>
 
