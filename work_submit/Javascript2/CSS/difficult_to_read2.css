@@ -166,7 +166,7 @@ html {
   transition: opacity 3s;
 }
 
-.LifeWithFruits{
+.content_1{
   width: 85%;
   margin: 50px auto;
   display: flex;
@@ -526,74 +526,66 @@ footer{
   
 }
 
-@media screen and (max-width: 400px) {
-  /* 400px以下の幅の場合に適応される */
+  @media screen and (max-width: 400px) {
+    /* 400px以下の幅の場合に適応される */
+  
+    #nav-drawer{
+      z-index: 10002;
+    }
+  
+    .top_text {
+      font-size: 5.5vw;
+    }
+  
+    #global_nav{
+      display: none;
+    }
+  
+    .photo_div{
+      display: none;
+    }
+  
+    .slider_content{
+      width: 100%;
+      background-repeat : no-repeat;  
+      background-size: cover;
+    }
 
-  .content_child{
-    width: 100%;
+    .grobal_anchor{
+      font-size: 3vw;
+    }
+  
+    .slider_content_orange{
+      background-image: url('../img/orange.jpg');
+    }
+  
+    .slider_content_grape{
+      background-image: url('../img/grape.jpg');
+    }
+  
+    .slider_content_strawberry{
+      background-image: url('../img/strawberry.jpg');
+    }
+  
+    .content_title{
+      font-size: 8vw;
+      text-shadow: 1px 1px 2px black;
+    }
+    
+    .content_subtitle{
+      font-size: 4.9vw;
+      text-shadow: 1px 1px 2px black;
+    }
+  
+    .slider_text{
+      font-size: 4vw;
+      text-shadow: 1px 1px 2px black;
+      padding-bottom: 0px;
+    }
+   
+    .content_ul{
+      list-style: none;
+      padding: 0;
+    }
+    
   }
-
-  .content_child:nth-child(2){
-    margin-right: 0px;
-    margin-left: 0px;
-  }
-
-  #drawer_nav{
-    z-index: 10002;
-  }
-
-  .top_text {
-    font-size: 5.5vw;
-  }
-
-  #global_nav{
-    display: none;
-  }
-
-  .photo_div{
-    display: none;
-  }
-
-  .slider_content{
-    width: 100%;
-    background-repeat : no-repeat;
-    background-size: cover;
-  }
-
-  .grobal_anchor{
-    font-size: 3vw;
-  }
-
-  .slider_content_orange{
-    background-image: url('../img/orange.jpg');
-  }
-
-  .slider_content_grape{
-    background-image: url('../img/grape.jpg');
-  }
-
-  .slider_content_strawberry{
-    background-image: url('../img/strawberry.jpg');
-  }
-
-  .content_title{
-    font-size: 8vw;
-    text-shadow: 1px 1px 2px black;
-  }
- 
-  .content_subtitle{
-    font-size: 4.9vw;
-    text-shadow: 1px 1px 2px black;
-  }
-
-  .slider_text{
-    font-size: 4vw;
-    text-shadow: 1px 1px 2px black;
-    padding-bottom: 0px;
-  }
-
-  .content_ul{
-    list-style: none;
-    padding: 0;
-  } 
-}
