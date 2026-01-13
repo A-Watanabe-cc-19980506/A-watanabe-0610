@@ -26,20 +26,20 @@ class RegisterController extends Controller
     // 登録処理
     public function register(RegisterRequest $request)
     {
-        User::create([
-            'first_name_kana' => $request->first_name_kana,
-            'last_name_kana' => $request->last_name_kana,
-            'first_name_kanji' => $request->first_name_kanji,
-            'last_name_kanji' => $request->last_name_kanji,
-            'email' => $request->email,
-            // 暗号化して保存
-            'password' => Hash::make($request->password),
-            'role' => 0,
+        $data = session('register');
 
+        User::create([
+            'first_name_kana' => $data['first_name_kana'],
+            'last_name_kana' => $data['last_name_kana'],
+            'first_name_kanji' => $data['first_name_kanji'],
+            'last_name_kanji' => $data['last_name_kanji'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'role' => User::USER,
         ]);
+
         // 完了終わったらログイン画面に移動
         return redirect()->route('register.complete');
-
     }
 
 
@@ -54,18 +54,16 @@ class RegisterController extends Controller
     // エラーメッセージ出す
     public function confirm(RegisterRequest $request)
     {
-        return view('auth.confirm', [
-            
-            'input' => $request->all(),
-        ]);
+        session(['register' => $request->validated()]);
+
+        return view('auth.confirm');
     }
 
     // 戻るボタン押したときに保存される処理
-public function back(Request $request)
-{
-    return redirect()
-        ->route('register.form')
-        ->withInput();
-}
-
+    public function back(Request $request)
+    {
+        return redirect()
+            ->route('register.form')
+            ->withInput(session('register'));
+    }
 }

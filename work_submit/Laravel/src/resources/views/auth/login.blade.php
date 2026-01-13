@@ -10,14 +10,14 @@
     <div id="container">
         <p class="title">ログイン</p>
         @error('email')
-            <p style="color: red">{{ $message }}</p>
+            <p class="error_message">{{ $message }}</p>
         @enderror
 
         <form method="post" action="{{ route('login') }}">
             @csrf
             <label class="input_label" for="email">メールアドレス</label>
             <br>
-            <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email"
+            <input class="text_input mb_20" id="email" type="email" name="email"
                 value="" required>
             <br>
 

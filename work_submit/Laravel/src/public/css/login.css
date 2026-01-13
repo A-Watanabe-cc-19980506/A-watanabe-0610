@@ -37,3 +37,11 @@
     bottom: -2rem;
     right: 0px;
 }
+
+.mb_20 {
+  margin-bottom: 20px;
+}
+
+.error_message {
+    color: red;
+}

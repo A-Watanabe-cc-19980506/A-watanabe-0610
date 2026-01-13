@@ -8,13 +8,13 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterRequest extends FormRequest
 {
-    
+
     public function authorize()
     {
         return true;
     }
 
-    
+
     public function rules()
     {
         return [
@@ -65,33 +65,30 @@ class RegisterRequest extends FormRequest
     }
 
     // $messageで表示されるエラーメッセージ
-public function messages()
-{
-    return [
-        'last_name_kana.required' => 'セイは必ず入力してください。',
-        'last_name_kana.max' => 'セイは30文字以内で入力してください。',
-        'last_name_kana.regex' => 'セイは全角カタカナで入力してください。',
+    public function messages()
+    {
+        return [
+            'last_name_kana.required' => 'セイは必ず入力してください。',
+            'last_name_kana.max' => 'セイは30文字以内で入力してください。',
+            'last_name_kana.regex' => 'セイは全角カタカナで入力してください。',
 
-        'first_name_kana.required' => 'メイは必ず入力してください。',
-        'first_name_kana.max' => 'メイは30文字以内で入力してください。',
-        'first_name_kana.regex' => 'メイは全角カタカナで入力してください。',
+            'first_name_kana.required' => 'メイは必ず入力してください。',
+            'first_name_kana.max' => 'メイは30文字以内で入力してください。',
+            'first_name_kana.regex' => 'メイは全角カタカナで入力してください。',
 
-        'last_name_kanji.required' => '姓は必ず入力してください。',
-        'last_name_kanji.max' => '姓は30文字以内で入力してください。',
+            'last_name_kanji.required' => '姓は必ず入力してください。',
+            'last_name_kanji.max' => '姓は30文字以内で入力してください。',
 
-        'first_name_kanji.required' => '名は必ず入力してください。',
-        'first_name_kanji.max' => '名は30文字以内で入力してください。',
+            'first_name_kanji.required' => '名は必ず入力してください。',
+            'first_name_kanji.max' => '名は30文字以内で入力してください。',
 
-        'email.required' => 'メールアドレスは必ず入力してください。',
-        'email.email' => '正しいメール形式で入力してください。',
-        'email.unique' => 'このメールアドレスは既に使われています。',
+            'email.required' => 'メールアドレスは必ず入力してください。',
+            'email.email' => '正しいメール形式で入力してください。',
+            'email.unique' => 'このメールアドレスは既に使われています。',
 
-        'password.required' => 'パスワードは必ず入力してください。',
-        'password.min' => 'パスワードは7文字以上です。',
-        'password.max' => 'パスワードは50文字以内です。',
-    ];
+            'password.required' => 'パスワードは必ず入力してください。',
+            'password.min' => 'パスワードは7文字以上です。',
+            'password.max' => 'パスワードは50文字以内です。',
+        ];
+    }
 }
-
-}
-
-

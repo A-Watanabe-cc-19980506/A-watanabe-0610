@@ -8,8 +8,6 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\Admin\AdminController;
 
-use App\Http\Controllers\ProductController;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -30,8 +28,6 @@ Route::group([
 
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
-    Route::get('/product/add', [ProductController::class, 'create'])
-    ->name('product.add');
 });
 
 // 会員登録画面
