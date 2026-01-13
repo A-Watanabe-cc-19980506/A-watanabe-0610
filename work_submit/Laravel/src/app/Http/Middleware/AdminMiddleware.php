@@ -18,7 +18,7 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next)
     {
         // 未ログイン or 一般ユーザーならトップへ
-        if (!Auth::check() || Auth::user()->role !== 1) {
+        if (!auth()->check() || auth()->user()->role !== 1) {
             return redirect('/');
         }
         return $next($request);

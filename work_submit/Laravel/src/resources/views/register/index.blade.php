@@ -35,6 +35,7 @@
                     </div>
                 </div>
             </div>
+            <br>
             <div class="input_row">
                 <div class="input_part">
                     <div class="div_w_95">
@@ -57,6 +58,7 @@
                     </div>
                 </div>
             </div>
+            <br>
             <label class="input_label" for="email">メールアドレス</label>
             <br>
             <input class="text_input_w100" id="email" type="email" value="{{ old('email'), $data['email'] ?? '' }}" name="email" required>

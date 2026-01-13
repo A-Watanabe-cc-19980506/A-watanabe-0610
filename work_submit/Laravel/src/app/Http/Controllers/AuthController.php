@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
+use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -14,19 +16,8 @@ class AuthController extends Controller
     }
 
     // ログイン処理
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $request->validate(
-            [
-                'email' => 'required',
-                'password' => 'required',
-            ],
-            [
-                'email.required' => 'メールアドレスは必須です。',
-                'password.required' => 'パスワードは必須です。',
-            ]
-        );
-
         // 登録されてないユーザーでログインした場合
         if (!Auth::attempt($request->only('email', 'password'))) {
             return back()
@@ -39,7 +30,7 @@ class AuthController extends Controller
         //ユーザーか管理者か分岐
         $user = Auth::user();
 
-        if ($user->role === 1) {
+        if ($user->role === User::ADMIN) {
             return redirect('/admin');
         } else {
             return redirect('/');
@@ -47,9 +38,11 @@ class AuthController extends Controller
     }
 
     // ログアウト
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->invalidate();
         return redirect('/');
+
     }
 }

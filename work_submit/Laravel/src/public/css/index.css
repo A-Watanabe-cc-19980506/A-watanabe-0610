@@ -106,7 +106,10 @@
 }
 
 .error_msg {
+    display: block;
+    line-height: 1.4;
     color: red;
     list-style: none;
     font-size: 12px;
+    margin-top: 6px;
 }

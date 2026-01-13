@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\RegisterRequest;
 
 class RegisterController extends Controller
 {
@@ -17,44 +18,8 @@ class RegisterController extends Controller
     }
 
     // 確認画面
-    public function showConfirm(Request $request)
+    public function showConfirm(RegisterRequest $request)
     {
-        // バリデーション設定
-        $request->validate(
-            [
-                'last_name_kana'   => 'required|max:30|regex:/^[ァ-ヶー]+$/u',
-                'first_name_kana'  => 'required|max:30|regex:/^[ァ-ヶー]+$/u',
-                'last_name_kanji'  => 'required|max:30',
-                'first_name_kanji' => 'required|max:30',
-                'email'            => 'required|email|unique:users,email',
-                'password'         => 'required|min:7|max:50',
-            ],
-            [
-                // カタカナ
-                'last_name_kana.required'  => 'セイは必須です',
-                'last_name_kana.regex'     => 'セイは全角カタカナで入力してください',
-                'last_name_kana.max'      => 'セイは30文字以内で入力してください',
-                'first_name_kana.required' => 'メイは必須です',
-                'first_name_kana.regex'    => 'メイは全角カタカナで入力してください',
-                'first_name_kana.max'      => 'メイは30文字以内で入力してください',
-
-                // 漢字
-                'last_name_kanji.required'  => '姓は必須です',
-                'last_name_kanji.max'      => '姓は30文字以内で入力してください',
-                'first_name_kanji.required' => '名は必須です',
-                'first_name_kanji.max'      => '名は30文字以内で入力してください',
-
-                // メール
-                'email.required' => 'メールアドレスは必須です',
-                'email.email'    => 'メールアドレスの形式が正しくありません',
-                'email.unique'   => 'このメールアドレスは既に登録されています',
-
-                // パスワード
-                'password.required' => 'パスワードは必須です',
-                'password.min'      => 'パスワードは7文字以上で入力してください',
-                'password.max'      => 'パスワードは50文字以内で入力してください',
-            ]
-        );
         // 入力値の取得
         $data = $request->all();
         // 入力値をセッションに保存

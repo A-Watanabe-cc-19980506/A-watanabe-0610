@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\Admin\ProductController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -18,11 +20,15 @@ use App\Http\Controllers\admin\AdminController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
+Route::group([
+  'prefix' => 'admin',
+  'as' => 'admin.',
+  'middleware' => 'admin',
+], function () {
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+  Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
 });
 
 
@@ -30,18 +36,6 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/logout', [AuthController::class, 'logout']);
-
-// ログイン必須ページまとめ
-Route::middleware('auth')->group(function () {
-
-  Route::get('/dashboard', function () {
-    return view('practice.dashboard');
-  });
-
-  Route::get('/secret', function () {
-    return '秘密のページ';
-  });
-});
 
 
 // 会員登録画面つなげる
@@ -51,7 +45,3 @@ Route::post('/register/complete', [RegisterController::class, 'showComplete']);
 
 // トップページ
 Route::get('/', [UserController::class, 'index'])->name('user.index');
-
-// 
-Route::get('/admin', [AdminController::class, 'index'])
-  ->middleware('admin');
