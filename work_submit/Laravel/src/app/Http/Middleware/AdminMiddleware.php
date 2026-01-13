@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class AdminMiddleware
 {
@@ -18,7 +19,7 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next)
     {
         // 未ログイン or 一般ユーザーならトップへ
-        if (!auth()->check() || auth()->user()->role !== 1) {
+        if (!auth()->check() || auth()->user()->role !== User::ADMIN) {
             return redirect('/');
         }
         return $next($request);
