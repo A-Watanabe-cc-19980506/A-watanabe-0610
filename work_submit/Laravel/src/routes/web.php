@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\Admin\AdminController;
 
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -27,11 +28,13 @@ Route::group([
 ], function () {
 
     Route::get('/', [AdminController::class, 'index'])->name('index');
-
 });
 
 // 会員登録画面
 // GET で register に来たら、RegisterController の showRegistrationForm() を動かす
+Route::get('/register/confirm', [RegisterController::class, 'showConfirm'])
+    ->name('register.confirm.form');
+
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
     ->name('register.form');
 
@@ -60,5 +63,4 @@ Route::post('/register/back', [RegisterController::class, 'back'])
 Route::get('/', function () {
     return view('top.top');
 })->name('top');
-
 

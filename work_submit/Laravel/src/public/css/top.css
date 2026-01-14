@@ -177,3 +177,7 @@ input[name="tab_item"]{
   padding: 0;
   cursor: pointer;
 }
+
+.none {
+ background:none;border:none
+}

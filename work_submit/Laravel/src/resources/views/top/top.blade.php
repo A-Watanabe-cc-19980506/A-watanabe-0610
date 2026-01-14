@@ -34,7 +34,7 @@
     <li class="header_li">
       <form method="post" action="{{ route('logout') }}" class="logout_form">
         @csrf
-        <button type="submit" class="li_a" style="background:none;border:none;">
+        <button type="submit" class="li_a none">
           ログアウト
         </button>
       </form>
@@ -59,7 +59,7 @@
       <!-- 一覧 -->
       <div id="list_content">
         <div class="triple_div_parent">
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/14">
             <div class="product_list_div">
               <div class="product_upper">
@@ -72,7 +72,7 @@
             </div>
           </a>
         </div>
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/15">
             <div class="product_list_div">
               <div class="product_upper">
@@ -85,7 +85,7 @@
             </div>
           </a>
         </div>
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/16">
             <div class="product_list_div">
               <div class="product_upper">
@@ -100,7 +100,7 @@
         </div>
           </div>
       <div class="triple_div_parent">
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/17">
             <div class="product_list_div">
               <div class="product_upper">
@@ -113,7 +113,7 @@
             </div>
           </a>
         </div>
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/23">
             <div class="product_list_div">
               <div class="product_upper">
@@ -126,7 +126,7 @@
             </div>
           </a>
         </div>
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/26">
             <div class="product_list_div">
               <div class="product_upper">
@@ -141,7 +141,7 @@
         </div>
           </div>
       <div class="triple_div_parent">
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/27">
             <div class="product_list_div">
               <div class="product_upper">

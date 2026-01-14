@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Http\Requests\RegisterRequest;
 
+
 class RegisterController extends Controller
 
 
@@ -24,9 +25,13 @@ class RegisterController extends Controller
     }
 
     // 登録処理
-    public function register(RegisterRequest $request)
+    public function register()
     {
         $data = session('register');
+
+        if (!$data) {
+            return redirect()->route('register.form');
+        }
 
         User::create([
             'first_name_kana' => $data['first_name_kana'],
@@ -38,6 +43,7 @@ class RegisterController extends Controller
             'role' => User::USER,
         ]);
 
+        session()->forget('register');
         // 完了終わったらログイン画面に移動
         return redirect()->route('register.complete');
     }
@@ -65,5 +71,14 @@ class RegisterController extends Controller
         return redirect()
             ->route('register.form')
             ->withInput(session('register'));
+    }
+
+    public function showConfirm()
+    {
+        if (!session()->has('register')) {
+            return redirect()->route('register.form');
+        }
+
+        return view('auth.confirm');
     }
 }
