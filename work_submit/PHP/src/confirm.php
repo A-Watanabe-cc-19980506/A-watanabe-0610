@@ -13,8 +13,13 @@ $_SESSION['content'] = $_POST['content'] ?? '';
 
 $errors = [];
 // 必須項目の確認
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
 if(empty($_POST['name'])) {
 $errors['name'] = 'この項目は必須です。';
+} elseif( 30 < mb_strlen($_POST['name'], 'UTF-8') ) {
+$errors['name'] = '30文字以内で入力してください。';
 }
 
 if(empty($_POST['age'])) {
@@ -27,6 +32,8 @@ $errors['gender'] = 'この項目は必須です。';
 
 if(empty($_POST['content'])) {
 $errors['content'] = 'この項目は必須です。';
+} elseif( 1000 < mb_strlen($_POST['content'], 'UTF-8') ) {
+$errors['content'] = '1000文字以内で入力してください。';
 }
 
 ///エラーメッセージが存在していたら(確認をする)、入力画面にリダイレクトするコード記述
@@ -37,7 +44,12 @@ $_SESSION['old_input'] = $_POST;  ///入力保持
 header('Location:./work.php');
 exit();
 }
-
+}
+// エスケープ処理用関数 
+function h($str)
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
 ?>
 <html>
 
@@ -60,7 +72,8 @@ exit();
                     <?php 
                     echo h($_POST['name']); 
                     ?>
-                    <input type="hidden" name="name" value="<?php echo $_POST['name']; ?>">
+                    <input type="hidden" name="name" value="<?php echo $_POST['name']; 
+                    ?>">
                 </div>
             </div>
             <div class="form_row">
@@ -79,7 +92,8 @@ exit();
                         "7" => '70歳以上'
                     ];
                     $age_value = isset($_POST['age']) ? (int)$_POST['age'] : 0;
-                    echo isset($age_options[$age_value]) ? h($age_options[$age_value]):'';?>
+                    echo isset($age_options[$age_value]) ? h($age_options[$age_value]):'';
+                    ?>
                     <input type="hidden" name="age" value="<?php echo $_POST['age']; ?>">
                 </div>
             </div>
@@ -116,12 +130,5 @@ exit();
         </div>
     </form>
 </div>
-<?php
-// エスケープ処理用関数 
-function h($str)
-{
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
-?>
 </body>
 </html>
