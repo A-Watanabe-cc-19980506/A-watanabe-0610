@@ -2,6 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Auth\LoginController;
+
+use App\Http\Controllers\Auth\RegisterController;
+
+use App\Http\Controllers\Admin\AdminController;
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -14,9 +21,46 @@ use Illuminate\Support\Facades\Route;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+Route::group([
+    'prefix' => '/admin',
+    'as' => 'admin.',
+    'middleware' => 'admin.auth',
+], function () {
+
+    Route::get('/', [AdminController::class, 'index'])->name('index');
 });
+
+// 会員登録画面
+// GET で register に来たら、RegisterController の showRegistrationForm() を動かす
+Route::get('/register/confirm', [RegisterController::class, 'showConfirm'])
+    ->name('register.confirm.form');
+
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
+    ->name('register.form');
+
+Route::post('/register/confirm', [RegisterController::class, 'confirm'])
+    ->name('register.confirm');
+// POST で register にきたら、RegisterController の register()　を動かす
+Route::post('/register', [RegisterController::class, 'register'])
+    ->name('register');
+
+// 登録完了画面
+Route::get('/register/complete', function () {
+    return view('auth.complete');
+})->name('register.complete');
+
+
+
+// ログインボタンのために->name('login')を書く　urlを書かなくてもログインの処理ができる
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// 戻るボタン用ルート
+Route::post('/register/back', [RegisterController::class, 'back'])
+    ->name('register.back');
+
+Route::get('/', function () {
+    return view('top.top');
+})->name('top');
+

@@ -17,10 +17,19 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+
+    public const ADMIN = 1;
+    public const USER = 0;
+
     protected $fillable = [
-        'name',
+        'first_name_kana',
+        'last_name_kana' ,
+        'first_name_kanji',
+        'last_name_kanji',
         'email',
         'password',
+        'role',
+
     ];
 
     /**
