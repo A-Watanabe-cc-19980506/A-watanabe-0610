@@ -14,37 +14,42 @@ $_SESSION['content'] = $_POST['content'] ?? '';
 $errors = [];
 // 必須項目の確認
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if(!($_SERVER["REQUEST_METHOD"] == "POST")){
+    header('Location:./work.php'); 
+    exit();
+}
 
 if(empty($_POST['name'])) {
-$errors['name'] = 'この項目は必須です。';
-} elseif( 30 < mb_strlen($_POST['name'], 'UTF-8') ) {
-$errors['name'] = '30文字以内で入力してください。';
+    $errors['name'] = 'この項目は必須です。';
+} 
+elseif( 30 < mb_strlen($_POST['name'], 'UTF-8') ) {
+    $errors['name'] = '30文字以内で入力してください。';
 }
 
 if(empty($_POST['age'])) {
-$errors['age'] = 'この項目は必須です。';
+    $errors['age'] = 'この項目は必須です。';
 }
 
 if(empty($_POST['gender'])) {
-$errors['gender'] = 'この項目は必須です。';
+    $errors['gender'] = 'この項目は必須です。';
 }
 
 if(empty($_POST['content'])) {
-$errors['content'] = 'この項目は必須です。';
-} elseif( 1000 < mb_strlen($_POST['content'], 'UTF-8') ) {
-$errors['content'] = '1000文字以内で入力してください。';
+    $errors['content'] = 'この項目は必須です。';
+} 
+elseif( 1000 < mb_strlen($_POST['content'], 'UTF-8') ) {
+    $errors['content'] = '1000文字以内で入力してください。';
 }
 
 ///エラーメッセージが存在していたら(確認をする)、入力画面にリダイレクトするコード記述
 if(!empty($errors)) {
 ///エラーメッセージをセッションに入れる
-$_SESSION['errors'] = $errors;
-$_SESSION['old_input'] = $_POST;  ///入力保持
-header('Location:./work.php#inquiry_link');
-exit();
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old_input'] = $_POST;  ///入力保持
+    header('Location:./work.php#inquiry_link');
+    exit();
 }
-}
+
 // エスケープ処理用関数 
 function h($str)
 {
@@ -57,9 +62,9 @@ function h($str)
 <meta charset="utf-8">
 <link rel="stylesheet" href="work2.css">
 <title>お問い合わせ確認</title>
-<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-    </meta>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0"></meta>
 </head>
+
 <body>
 <div class="inquiry">
         <form id="main_form" method="post" action="complete.php">
@@ -123,4 +128,5 @@ function h($str)
     </form>
 </div>
 </body>
+
 </html>
