@@ -41,14 +41,5 @@ class AdminProductStoreRequest extends FormRequest
             'image_path.max'      => '商品画像は2MB以内でアップロードしてください。',
         ];
     }
-
-    public function attributes()
-    {
-        return [
-            'category_id' => 'カテゴリ',
-            'name'        => '商品名',
-            'price'       => '価格',
-            'image_path'  => '商品画像',
-        ];
-    }
 }
+
