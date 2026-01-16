@@ -9,8 +9,6 @@ unset($_SESSION['errors']);
 unset($_SESSION['old_input']);      
 ?>
 
-<!-- 入力値を保持し表示・valueに入力　 -->
-
 <html>
 
 <head>
@@ -200,7 +198,7 @@ unset($_SESSION['old_input']);
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input class="form_input" type="text" name="name" required maxlength="30" value="<?php echo htmlspecialchars($old_input['name'] ?? ''); ?>">
+                        <input class="form_input" type="text" name="name" required value="<?php echo htmlspecialchars($old_input['name'] ?? ''); ?>">
                         <!-- エラーメッセージが格納されている場合表示 -->
                         <?php if (!empty($errors)):?>
                         <!-- お名前のエラーメッセージを表示 -->
@@ -253,7 +251,7 @@ unset($_SESSION['old_input']);
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <textarea class="form_textarea" name="content" required maxlength="1000" value="<?php echo htmlspecialchars($old_input['content'] ?? ''); ?>"></textarea>
+                        <textarea class="form_textarea" name="content" required value="<?php echo htmlspecialchars($old_input['content'] ?? ''); ?>"></textarea>
                         <?php if (!empty($errors)):?>
                         <div class="error"><?= $errors['content']?></div>
                         <?php endif; ?>

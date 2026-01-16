@@ -41,7 +41,7 @@ if(!empty($errors)) {
 ///エラーメッセージをセッションに入れる
 $_SESSION['errors'] = $errors;
 $_SESSION['old_input'] = $_POST;  ///入力保持
-header('Location:./work.php');
+header('Location:./work.php#inquiry_link');
 exit();
 }
 }
@@ -69,11 +69,7 @@ function h($str)
                     <strong class="form_item_text">お名前</strong>
                 </div>
                 <div class="form_content">
-                    <?php 
-                    echo h($_POST['name']); 
-                    ?>
-                    <input type="hidden" name="name" value="<?php echo $_POST['name']; 
-                    ?>">
+                    <?php  echo h($_POST['name']); ?>   
                 </div>
             </div>
             <div class="form_row">
@@ -91,10 +87,8 @@ function h($str)
                         "6" => '60~69歳',
                         "7" => '70歳以上'
                     ];
-                    $age_value = isset($_POST['age']) ? (int)$_POST['age'] : 0;
-                    echo isset($age_options[$age_value]) ? h($age_options[$age_value]):'';
-                    ?>
-                    <input type="hidden" name="age" value="<?php echo $_POST['age']; ?>">
+                    $age_value = isset($_POST['age']) ? $_POST['age'] : '';
+                    echo isset($age_options[$age_value]) ? h($age_options[$age_value]):'';?>
                 </div>
             </div>
             <div class="form_row">
@@ -109,7 +103,6 @@ function h($str)
                     ];
                     $gender_value = isset($_POST['gender']) ? (int)$_POST['gender'] : 0;
                     echo isset($gender_options[$gender_value]) ? h($gender_options[$gender_value]):'';?>
-                    <input type="hidden" name="gender" value="<?php echo $_POST['gender']; ?>">
                 </div>                                          
             </div>
             <div class="form_row">
@@ -118,7 +111,6 @@ function h($str)
                 </div>
                 <div class="form_content">
                     <?php echo h($_POST['content']); ?>   
-                <input type="hidden" name="content" value="<?php echo $_POST['content']; ?>"> 
                 </div>
             </div>       
             </div>
