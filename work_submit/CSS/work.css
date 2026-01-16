@@ -1,6 +1,7 @@
 .separate_section {
     width: 100%;
     background-color: lightgray;
+    padding-bottom: 1px;
 }
 
 #main_table {
@@ -145,3 +146,10 @@
     color: white;
     text-shadow: 2px 2px black;
 }
+#box_1{margin-top: 0px;
+margin-bottom: 19.920px;}
+#box_2{margin-top: 43.12px;}
+#box_3{margin-top: 43.12px;}
+#box_4{margin-bottom: 43.12px;}
+#box_5{margin-bottom: 16px;
+margin-top: 39.2px;}

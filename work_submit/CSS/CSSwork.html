@@ -1,13 +1,13 @@
-<!DOCTYPE html>>
+<!DOCTYPE html>
   <head>
     <meta charset="utf-8" />
     <title>HTMLをCSSで装飾してみよう！</title>
-    <link rel="stylesheet" href="https://work.code-strategy.app/CSS/work_css.css">
+    <link rel="stylesheet" href="work.css">
     <metaname="viewport"content="width=device-width,initial-scale=1.0,minimum-scale=1.0"/>
   </head>
   <body>
     <div class="separate_section">
-      <h2>tableを装飾してみよう</h2>
+      <h2 id="box_1"">tableを装飾してみよう</h2>
       <table id="main_table">
         <tbody>
           <tr class="table_tr">
@@ -27,8 +27,7 @@
           </tr>
       </table>
     </div>
-    <br />
-    <h2>imgを装飾してみよう</h2>
+    <h2 id="box_2">imgを装飾してみよう</h2>
     <div class="justify_img">
       <p>
         画像が表示されない場合の<span class="text_decorate_red">alt</span
@@ -40,16 +39,14 @@
         alt="text"
       />
     </div>
-    <br />
     <div class="separate_section">
-      <h2>ulを装飾してみよう</h2>
+      <h2 id="box_3">ulを装飾してみよう</h2>
       <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
-      <ul class="language_ul">
+      <ul class="language_ul" id="box_4">
         <li><span class="language_li">HTML</span></li>
         <li><span class="language_li">CSS</span></li>
         <li><span class="language_li">Javascript</span></li>
       </ul>
-      <br />
     </div>
     <h2>要素を配置してみよう</h2>
     <div class="top_div">
@@ -67,7 +64,7 @@
         <p class="position_text">一番大きいdivの横幅と円の直径は10:1です。</p>
       </div>
     </div>
-    <br />
-    <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+    <div></div>
+    <p id="box_5">他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
   </body>
 </html>
