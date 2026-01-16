@@ -41,15 +41,6 @@ class NotificationUpdateRequest extends FormRequest
         ];
     }
 
-    public function attributes()
-    {
-        return [
-            'title'    => 'タイトル',
-            'text'     => 'お知らせ内容',
-            'start_at' => 'お知らせ開始日',
-            'end_at'   => 'お知らせ終了日',
-        ];
-    }
 }
 
 
