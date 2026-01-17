@@ -8,6 +8,8 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\Admin\AdminController;
 
+use App\Http\Controllers\Admin\ProductController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -64,3 +66,12 @@ Route::get('/', function () {
     return view('top.top');
 })->name('top');
 
+// 登録画面へ
+Route::get('/admin/product/add', [ProductController::class, 'add'])
+    ->name('admin.product.add')
+    ->middleware('admin.auth');
+
+    // 商品登録画面
+Route::post('/admin/product/add', [ProductController::class, 'store'])
+    ->name('admin.product.store')
+    ->middleware('admin.auth');
