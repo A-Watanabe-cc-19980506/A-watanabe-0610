@@ -1,7 +1,7 @@
 <?php
 session_start();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header('Location: ../phpwork/php_work.php');
+  header('Location: php_work.php');
   exit;
 }
 
@@ -39,7 +39,7 @@ if ($gender === '') {
 /* お問い合わせ内容 */
 if ($content === '') {
   $errors['content'] = 'この項目は必須です。';
-  } elseif (mb_strlen($content) > 1000) {
+} elseif (mb_strlen($content) > 1000) {
   $errors['content'] = '1000文字以内で入力してください。';
 }
 
