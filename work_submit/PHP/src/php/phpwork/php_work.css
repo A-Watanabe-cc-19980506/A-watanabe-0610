@@ -401,16 +401,16 @@ img {
   height: auto;
 }
 
+.form_row:last-child {
+  border-bottom: 1px solid silver;
+}
+
 .form_item {
   padding: 10px;
   width: 30%;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   background-color: #D5EAD8;
-}
-
-.form_row:last-child {
-  border-bottom: 1px solid silver;
 }
 
 .form_item {

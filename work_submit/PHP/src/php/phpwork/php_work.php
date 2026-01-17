@@ -237,15 +237,14 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
               <?php endif; ?>
             </div>
           </div>
-          <!-- 性別 -->
+                    <!-- 性別 -->
           <div class="form_row">
             <div class="form_item">
               <strong class="form_item_text">性別</strong>
             </div>
             <div class="form_content">
               <div>
-                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?=$gender==='1'
-                  ? 'checked' : '' ?>
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required <?=$gender==='1' ? 'checked' : '' ?>
                 >
                 <label for="radio1">男性</label>
               </div>
@@ -278,7 +277,7 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
               <p class="error" style="margin:0; color:red;">
                 <?= $errors['age'] ?>この項目は必須です
               </p>
-            </div>
+              </div>
           </div>
         </div>
         <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
@@ -287,9 +286,9 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
         </div>
       </form>
     </div>
-  <footer>
-    <p class="footer_text">2022 ©Carecon</p>
-  </footer>
+    <footer>
+      <p class="footer_text">2022 ©Carecon</p>
+    </footer>
   </div>
   <script src="php.js"></script>
 </body>
