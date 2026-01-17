@@ -274,9 +274,6 @@ $ages = ['20歳未満', '20〜29歳', '30〜39歳', '40〜49歳', '50〜59歳', 
                 <?= $errors['content'] ?>
               </p>
               <?php endif;?>
-              <p class="error" style="margin:0; color:red;">
-                <?= $errors['age'] ?>この項目は必須です
-              </p>
               </div>
           </div>
         </div>
