@@ -39,7 +39,10 @@ if ($gender === '') {
 /* お問い合わせ内容 */
 if ($content === '') {
   $errors['content'] = 'この項目は必須です。';
+  } elseif (mb_strlen($content) > 1000) {
+  $errors['content'] = '1000文字以内で入力してください。';
 }
+
 
 /* エラーがあったら入力画面へ戻す */
 if (!empty($errors)) {
@@ -72,13 +75,9 @@ if (!empty($errors)) {
         <strong class="form_item_text">お名前</strong>
       </div>
       <div class="form_content">
-        <input type="hidden" name="name"
-          value="<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>">
-        <p class="long_text">
-          <?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>
-        </p>
-      </div>
-    </div>
+        <p><?php echo htmlspecialchars($_SESSION['name'], ENT_QUOTES, 'UTF-8'); ?></p>
+        </div>
+     </div>
 
     <!-- 年齢 -->
     <div class="form_row">
@@ -86,9 +85,7 @@ if (!empty($errors)) {
         <strong class="form_item_text">ご年齢</strong>
       </div>
       <div class="form_content">
-        <input type="hidden" name="age"
-          value="<?= htmlspecialchars($age, ENT_QUOTES, 'UTF-8') ?>">
-        <p><?= htmlspecialchars($age, ENT_QUOTES, 'UTF-8') ?></p>
+        <p><?php echo htmlspecialchars($_SESSION['age'], ENT_QUOTES, 'UTF-8') ?></p>
       </div>
     </div>
 
@@ -98,9 +95,7 @@ if (!empty($errors)) {
         <strong class="form_item_text">性別</strong>
       </div>
       <div class="form_content">
-        <input type="hidden" name="gender"
-          value="<?= htmlspecialchars($gender, ENT_QUOTES, 'UTF-8') ?>">
-        <p><?= $gender === '1' ? '男性' : '女性' ?></p>
+        <p><?php echo $_SESSION['gender'] === '1' ? '男性' : '女性'; ?></p>
       </div>
     </div>
 
@@ -110,10 +105,8 @@ if (!empty($errors)) {
         <strong class="form_item_text">お問い合わせ内容</strong>
       </div>
       <div class="form_content">
-        <input type="hidden" name="content"
-          value="<?= htmlspecialchars($content, ENT_QUOTES, 'UTF-8') ?>">
         <p class="long_text">
-          <?= nl2br(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')) ?>
+          <?php echo nl2br(htmlspecialchars($_SESSION['content'], ENT_QUOTES, 'UTF-8')) ?>
         </p>
       </div>
     </div>
