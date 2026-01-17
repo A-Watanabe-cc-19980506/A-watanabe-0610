@@ -63,3 +63,10 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.error_msg{
+    font-size: 12px;
+    margin-top: 0%;
+    color: red;
+    line-height: 1.2;
+}

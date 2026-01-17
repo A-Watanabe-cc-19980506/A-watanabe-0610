@@ -67,11 +67,25 @@ Route::get('/', function () {
 })->name('top');
 
 // 登録画面へ
-Route::get('/admin/product/add', [ProductController::class, 'add'])
+Route::get('/admin/product/add', [ProductController::class, 'showAddForm'])
     ->name('admin.product.add')
     ->middleware('admin.auth');
 
-    // 商品登録画面
-Route::post('/admin/product/add', [ProductController::class, 'store'])
-    ->name('admin.product.store')
+// 商品登録画面
+Route::post('/admin/product/add', [ProductController::class, 'add'])
+    ->name('admin.product.index')
     ->middleware('admin.auth');
+
+    // 登録後画面の表示
+Route::get('/admin/product/index', [ProductController::class, 'showIndex'])
+    ->name('index');
+
+    
+
+    
+
+    
+
+    // POST できたら、ProductController の なんか()　を動かす
+// Route::post('/register', [ProductController::class, 'register'])
+//     ->name('register');

@@ -7,6 +7,6 @@
   <title>商品一覧</title>
 </head>
 <body>
-  
+  <h1 style="font-size: 1000%">商品登録画面です</h1>
 </body>
 </html>
