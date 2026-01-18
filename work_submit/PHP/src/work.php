@@ -242,15 +242,12 @@ unset($_SESSION['old_input']);
                         <div class="form_content">
                             <div>
                                 <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required
-                                    <?php if (!empty($old_input['gender']) && $old_input['gender'] === '1') {
-                                        echo 'checked';
-                                    } ?>>
+                                    <?php if (!empty($old_input['gender']) && $old_input['gender'] === '1') { echo 'checked'; } ?>>
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php if (!empty($old_input['gender']) && $old_input['gender'] === '2') {
-                                                                                                                echo 'checked';
-                                                                                                            } ?>>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2"
+                                    <?php if (!empty($old_input['gender']) && $old_input['gender'] === '2') { echo 'checked'; } ?>>
                                 <label for="radio2">女性</label>
                             </div>
                             <?php if (!empty($errors)): ?>
