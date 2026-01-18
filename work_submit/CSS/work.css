@@ -1,12 +1,11 @@
 
-h1 {    
+h1{    
     font-size: 1.5em;
 }
 ul{
     list-style: none;
 }
 .table_container{
-    margin-top:0px;
     background-color: lightgray;
     width: 100%;
 }
@@ -14,6 +13,9 @@ ul{
     text-align: center;
     border: 1px solid black;
     border-collapse: collapse;
+}
+.img_container {
+    margin-top: 30px;
 }
 .img_container p{
     text-align: center;
@@ -28,6 +30,7 @@ ul{
     border-radius: 10%;
 }
 .ul_container{
+    margin-top: 40px;
     background-color: lightgray;
     width: 100%;
     padding-bottom: 20px;
@@ -37,6 +40,10 @@ ul{
 }
 .color_change:hover{
     color: red;
+}
+.shapes_head{
+    margin-top: 30px;
+    margin-bottom: 30px;
 }
 .shapes_container{
     position: relative;
@@ -97,4 +104,7 @@ ul{
 .text{
     color: white;
     text-shadow: 2px 2px black;
+}
+.footer_text{
+    margin-top: 30px;
 }
