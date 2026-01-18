@@ -1,0 +1,100 @@
+
+h1 {    
+    font-size: 1.5em;
+}
+ul{
+    list-style: none;
+}
+.table_container{
+    margin-top:0px;
+    background-color: lightgray;
+    width: 100%;
+}
+.table_container table,th,td{
+    text-align: center;
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+.img_container p{
+    text-align: center;
+}
+.img_container span{
+    color: red;
+    font-weight: bold;
+}
+.img_container img{
+    display: block;
+    margin: auto;
+    border-radius: 10%;
+}
+.ul_container{
+    background-color: lightgray;
+    width: 100%;
+    padding-bottom: 20px;
+}
+.ul_container ul{
+    padding-left: 0%;
+}
+.color_change:hover{
+    color: red;
+}
+.shapes_container{
+    position: relative;
+    width: 1000px;
+    height: 500px;
+    background-color: grey;
+    margin: auto;
+}
+.circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color:lightgray;
+}
+.dia_box{
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+}
+.diamond{
+    width: 70.7px;
+    height: 70.7px;
+    transform: rotate(45deg);
+    background-color:lightgray;
+}
+.shapes_left_top{
+    position: absolute;
+    display: flex;
+    top: 0px;
+    left: 0px;
+    align-items: center;
+    gap: 0px;
+}
+.shapes_right_top{
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+.shapes_left_bottom{
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+.shapes_right_bottom{
+    position: absolute;
+    display: flex;
+    bottom: 0px;
+    right: 0px;
+    align-items: center;
+    gap: 0px;
+}
+.text_container{
+    position: absolute;
+    margin-top: 200px;
+    margin-left: 350px;
+}
+.text{
+    color: white;
+    text-shadow: 2px 2px black;
+}
