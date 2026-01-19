@@ -9,6 +9,10 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Admin\AdminController;
 
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
+
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Http\Request;
 
 
 /*
@@ -29,8 +33,22 @@ Route::group([
     'middleware' => 'admin.auth',
 ], function () {
 
+    //  管理者画面
     Route::get('/', [AdminController::class, 'index'])->name('index');
+
+    
+    Route::resources([
+        'products' => ProductController::class,
+    ]);
+
+        Route::resources([
+        'notifications' => NotificationController::class,
+    ]);
+
+    // ->middleware('admin.auth');
 });
+
+
 
 // 会員登録画面
 // GET で register に来たら、RegisterController の showRegistrationForm() を動かす
@@ -54,9 +72,11 @@ Route::get('/register/complete', function () {
 
 
 // ログインボタンのために->name('login')を書く　urlを書かなくてもログインの処理ができる
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::get('/login', [LoginController::class, 'showLoginForm'])
+    ->name('login');
 Route::post('/login', [LoginController::class, 'login']);
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->name('logout');
 
 // 戻るボタン用ルート
 Route::post('/register/back', [RegisterController::class, 'back'])
@@ -66,26 +86,3 @@ Route::get('/', function () {
     return view('top.top');
 })->name('top');
 
-// 登録画面へ
-Route::get('/admin/product/add', [ProductController::class, 'showAddForm'])
-    ->name('admin.product.add')
-    ->middleware('admin.auth');
-
-// 商品登録画面
-Route::post('/admin/product/add', [ProductController::class, 'add'])
-    ->name('admin.product.index')
-    ->middleware('admin.auth');
-
-    // 登録後画面の表示
-Route::get('/admin/product/index', [ProductController::class, 'showIndex'])
-    ->name('index');
-
-    
-
-    
-
-    
-
-    // POST できたら、ProductController の なんか()　を動かす
-// Route::post('/register', [ProductController::class, 'register'])
-//     ->name('register');

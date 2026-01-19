@@ -8,57 +8,61 @@
 
 <body>
     <div id="container">
-        <form method="post" action="{{ route('register.confirm') }}" enctype="multipart/form-data">
-            {{ csrf_field() }}
+        <form method="post" action="{{ route('admin.products.store') }}" enctype="multipart/form-data">
+            @csrf
             <label class="input_label" for="category_id">カテゴリ</label>
             <br>
 
             <select class="text_input_w100" name="category_id" required>
-                <option value="">選択してください</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}">
                         {{ $category->category }}
                     </option>
                 @endforeach
             </select>
+            @error('category_id')
+                <li class="error_msg">{{ $message }}</li>
+            @enderror
+            <br>
 
             {{-- 名前 --}}
             <div class="error_msg">
-                @error('name')
-                    <div class="error_msg">{{ $message }}</div>
-                @enderror
+
             </div>
             <label class="input_label" for="name">商品名</label>
             <br>
-            <input class="text_input_w100" type="text" value="{{ session('add.name') }}" name="name" required>
-            <br>
+            <input class="text_input_w100" type="text" value="{{ old('name') }}" name="name" required>
 
+            @error('name')
+                <li class="error_msg">{{ $message }}</li>
+            @enderror
+            <br>
             {{-- 値段 --}}
-            <div class="error_msg">
-                @error('price')
-                    <div class="error_msg">{{ $message }}</div>
-                @enderror
-            </div>
+
             <label class="input_label" for="price">価格</label>
             <br>
-            <input class="text_input_w100" type="number" value="{{ session('add.price') }}" name="price" required>
-            <br>
+            <input class="text_input_w100" type="number" value="{{ old('price') }}" name="price" required max="999999999">
 
+            @error('price')
+                <li class="error_msg">{{ $message }}</li>
+            @enderror
+            <br>
             {{-- 画像 --}}
             <div class="error_msg">
-                @error('image_path')
-                    <div class="error_msg">{{ $message }}</div>
-                @enderror
-            </div>
-            <label class="input_label" value="{{ session('image_path') }}" for="image_path">商品画像</label>
-            <br>
-            <input type="file" id="file" name="image_path" class="form-control">
-            <br>
 
+            </div>
+            <label class="input_label" value="{{ old('image_path') }}" for="image_path">商品画像</label>
+            <br>
+            <input type="file" id="file" name="image_path" required class="form-control">
+
+            @error('image_path')
+                <li class="error_msg">{{ $message }}</li>
+            @enderror
+            <br>
             <input class="submit_btn" type="submit" value="登録">
         </form>
         <div class="back_btn">
-            <a href="">戻る</a>
+            <a href="{{ route('admin.index') }}">戻る</a>
         </div>
     </div>
 </body>

@@ -71,10 +71,10 @@ class RegisterController extends Controller
 
     public function showConfirm()
     {
-        if (!session()->has('register')) {
-            return redirect()->route('register.form');
-        }
+        // if (!session()->has('register')) {
+        //     return redirect()->route('');
+        // }
 
-        return view('auth.confirm');
+        return view('register.form');
     }
 }

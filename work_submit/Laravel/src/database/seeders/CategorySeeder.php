@@ -15,8 +15,8 @@ class CategorySeeder extends Seeder
      */
     public function run()
     {
-        Category::create(['category' => '本']);
         Category::create(['category' => 'ファッション']);
-        Category::create(['category' => 'おもちゃ']);
+        Category::create(['category' => 'ホビー']);
+        Category::create(['category' => '書籍']);
     }
 }

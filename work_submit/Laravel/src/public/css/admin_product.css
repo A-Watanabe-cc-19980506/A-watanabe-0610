@@ -1,49 +1,49 @@
-#container{
+#container {
     padding-top: 50px;
     width: 50%;
     margin: auto;
     position: relative;
 }
 
-.input_label{
+.input_label {
     font-size: 0.9rem;
     font-weight: bold;
 }
 
-.text_input_w100{
+.text_input_w100 {
     width: 100%;
     border: solid 1px lightgray;
     margin-bottom: 30px;
     height: 5.6%;
 }
 
-.product_div{
+.product_div {
     width: 50%;
 }
 
-.label{
+.label {
     font-size: 0.9rem;
-    font-weight:bold;
+    font-weight: bold;
 }
 
-p{
+p {
     margin: 0;
 }
 
-.submit_btn{
-    margin-top:30px;
+.submit_btn {
+    margin-top: 30px;
     width: 100%;
-    border:none;
-    background-color:red;
-    color:white;
+    border: none;
+    background-color: red;
+    color: white;
     font-weight: bold;
-    height:5.6%;
+    height: 5.6%;
     font-size: 0.85rem;
     text-decoration: underline;
 }
 
-.submit_btn:hover{
-    cursor:hand;
+.submit_btn:hover {
+    cursor: hand;
 }
 
 .back_btn a {
@@ -51,22 +51,38 @@ p{
     display: flex;
     justify-content: space-around;
     align-items: center;
-    color: #FFF;
-    background: rgb(0,100,255);
-    height:5.6%;
+    color: #fff;
+    background: rgb(0, 100, 255);
+    height: 5.6%;
     width: 100%;
     font-weight: bold;
     font-size: 0.85rem;
 }
 
-.product_table th{
+.product_table th {
     text-align: left;
     padding-right: 40px;
 }
 
-.error_msg{
-    font-size: 12px;
+.error_msg {
+    
     margin-top: 0%;
     color: red;
     line-height: 1.2;
 }
+
+.link{
+  color: #0000EE !important;
+  text-decoration: underline !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font: inherit !important;
+  cursor: pointer !important;
+}
+
+.inline{
+  display: inline;
+}
+
