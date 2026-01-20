@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Favorite;
 
 class User extends Authenticatable
 {
@@ -45,9 +46,5 @@ class User extends Authenticatable
     {
         return $this->hasMany(Favorite::class);
     }
-
-    public function favoriteProducts()
-    {
-        return $this->belongsToMany(Product::class, 'favorites');
-    }
 }
+
