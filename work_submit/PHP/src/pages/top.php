@@ -1,24 +1,24 @@
 <?php
-
+// セッション再開
 session_start();
-///別のファイルでのエラーメッセージを取得
-$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : []; //errorsに格納している
-$old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : []; //old_inputに
-///セッションクリア
-unset($_SESSION['errors']);
-unset($_SESSION['old_input']);
+// 「お問い合わせ」エリアの入力内容をセッションから取得
+$inputInquiry = $_SESSION['inputInquiry'] ?? [];
+// エラーメッセージを取得
+$errors = $_SESSION['errors'] ?? [];
+
+// エスケープ処理
+function h($str)
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
 ?>
-
 <html>
-
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
-    <link rel="stylesheet" href="work.css">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-    </meta>
+    <link rel="stylesheet" href="../css/top.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0"></meta>
 </head>
-
 <body>
     <nav id="global_nav">
         <div class="logo_div">
@@ -117,7 +117,7 @@ unset($_SESSION['old_input']);
     <div class="gallery">
         <div class="slider_div">
             <div class="photo_div">
-                <img class="photo" alt="オレンジ" src="img/orange.jpg">
+                <img class="photo" alt="オレンジ" src="../img/orange.jpg">
             </div>
             <div class="slider_content slider_content_1">
                 <h3 class="content_title">オレンジ</h3>
@@ -137,7 +137,7 @@ unset($_SESSION['old_input']);
         </div>
         <div class="slider_div slider_div_hide">
             <div class="photo_div">
-                <img class="photo" alt="ブドウ" src="img/grape.jpg">
+                <img class="photo" alt="ブドウ" src="../img/grape.jpg">
             </div>
             <div class="slider_content slider_content_2">
                 <h3 class="content_title">ブドウ</h3>
@@ -157,7 +157,7 @@ unset($_SESSION['old_input']);
         </div>
         <div class="slider_div slider_div_hide">
             <div class="photo_div">
-                <img class="photo" alt="イチゴ" src="img/strawberry.jpg">
+                <img class="photo" alt="イチゴ" src="../img/strawberry.jpg">
             </div>
             <div class="slider_content slider_content_3">
                 <h3 class="content_title">イチゴ</h3>
@@ -198,8 +198,12 @@ unset($_SESSION['old_input']);
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" required
-                                value="<?php echo htmlspecialchars($old_input['name'] ?? ''); ?>">
+                            <input
+                                class="form_input"
+                                type="text"
+                                name="name"
+                                value="<?= h($inputInquiry['name'] ?? ''); ?>"
+                            >
                             <!-- エラーメッセージが格納されている場合表示 -->
                             <?php if (!empty($errors)): ?>
                                 <!-- お名前のエラーメッセージを表示 -->
@@ -248,9 +252,8 @@ unset($_SESSION['old_input']);
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php if (!empty($old_input['gender']) && $old_input['gender'] === '2') {
-                                                                                                                echo 'checked';
-                                                                                                            } ?>>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2"
+                                <?php if (!empty($old_input['gender']) && $old_input['gender'] === '2') { echo 'checked'; } ?>>
                                 <label for="radio2">女性</label>
                             </div>
                             <?php if (!empty($errors)): ?>
@@ -281,8 +284,7 @@ unset($_SESSION['old_input']);
     <footer>
         <p class="footer_text">2022 ©Carecon</p>
     </footer>
-    </div>
-    <script src="work.js"></script>
+    <script src="../js/top.js"></script>
 </body>
 
 </html>

@@ -1,5 +1,4 @@
 <?php
-
 session_start();
 
 ///入力があった場合、一旦セッションに保存
@@ -42,27 +41,25 @@ if (empty($_POST['content'])) {
 if (!empty($errors)) {
     ///エラーメッセージをセッションに入れる
     $_SESSION['errors'] = $errors;
-    $_SESSION['old_input'] = $_POST;  ///入力保持
+    $_SESSION['inputInquiry'] = $_POST;  ///入力保持
     header('Location:./work.php#inquiry_link');
     exit();
 }
 
-// エスケープ処理用関数 
+// エスケープ処理用関数
 function h($str)
 {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 ?>
 <html>
-
 <head>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="work2.css">
+    <link rel="stylesheet" href="../css/confirm.css">
     <title>お問い合わせ確認</title>
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </meta>
 </head>
-
 <body>
     <div class="inquiry">
         <form id="main_form" method="post" action="complete.php">
@@ -122,9 +119,7 @@ function h($str)
                 <button class="form_button" type="submit" name="submit" value="送信">送信</button>
                 <button class="form_button" type="button" onclick="history.back()">戻る</button>
             </div>
-    </div>
-    </form>
+        </form>
     </div>
 </body>
-
 </html>
