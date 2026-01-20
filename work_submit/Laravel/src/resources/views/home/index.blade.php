@@ -25,7 +25,11 @@
                     <a class="li_a" href="{{ route('home.notifications.list') }}">お知らせ</a>
                 </li>
                 @auth
-                    <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+                   @if (auth()->user()->email === 'admin000@sample.com')
+                      <li class="header_li">
+                        <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+                      </li>
+                   @endif
 
                     <li class= "header_li">
                         <form action="{{ route('logout') }}" method="POST">
