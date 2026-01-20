@@ -4,24 +4,34 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateFavoritesTable extends Migration
-{
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+return new class extends Migration {
+    public function up(): void
     {
-        Schema::create('favorites', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedInteger('user_id')->constrained('users')->onDelete('cascade');
-            $table->unsignedInteger('product_id')->constrained('products')->onDelete('cascade');
-            $table->timestamps();
-        });
+        
+Schema::create('favorites', function (Blueprint $table) {
+    $table->increments('id');
+
+    $table->integer('user_id')->unsigned();
+    $table->integer('product_id')->unsigned();
+
+    $table->timestamps();
+
+    $table->foreign('user_id')
+          ->references('id')
+          ->on('users')
+          ->cascadeOnDelete();
+
+    $table->foreign('product_id')
+          ->references('id')
+          ->on('products')
+          ->cascadeOnDelete();
+          
+    $table->unique(['user_id', 'product_id']);
+});
     }
-    public function down()
+
+    public function down(): void
     {
         Schema::dropIfExists('favorites');
     }
-}
+};

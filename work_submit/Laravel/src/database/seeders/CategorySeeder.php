@@ -13,17 +13,17 @@ class CategorySeeder extends Seeder
     {
         Category::create([
             'category' => 'ファッション',
-            'category_img_path' => 'categories/fashion.png',
+            'category_img_path' => 'fashion.jpg',
         ]);
 
         Category::create([
             'category' => 'ホビー',
-            'category_img_path' => 'categories/hobby.png',
+            'category_img_path' => 'toys.jpg',
         ]);
 
         Category::create([
             'category' => '書籍',
-            'category_img_path' => 'categories/book.png',
+            'category_img_path' => 'books.jpg',
         ]);
     }
 }
