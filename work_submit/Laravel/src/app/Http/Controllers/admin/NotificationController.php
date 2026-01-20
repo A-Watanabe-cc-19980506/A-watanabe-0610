@@ -42,7 +42,6 @@ class NotificationController extends Controller
      */
     public function store(StoreRequest $request)
     {
-           dd($request->all(), $request->validated());
         $data = $request->validated();
 
         Notification::create($data);
