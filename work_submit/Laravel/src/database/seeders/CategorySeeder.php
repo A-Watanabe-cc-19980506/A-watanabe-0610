@@ -15,19 +15,17 @@ class CategorySeeder extends Seeder
      */
     public function run()
     {
-        Category::create([
-            'category' => 'ファッション',
-            'category_img_path' => 'img/fashion.png',
-        ]);
+        $categories = [
+            'ファッション' => 'img/fashion.png',
+            'ホビー' => 'img/hobby.png',
+            '書籍' => 'img/book.png',
+        ];
 
-        Category::create([
-            'category' => 'ホビー',
-            'category_img_path' => 'img/hobby.png',
-        ]);
-
-        Category::create([
-            'category' => '書籍',
-            'category_img_path' => 'img/book.png',
-        ]);
+        foreach ($categories as $category => $category_img_path) {
+            Category::create([
+                'category' => $category,
+                'category_img_path' => $category_img_path,
+            ]);
+        }
     }
 }

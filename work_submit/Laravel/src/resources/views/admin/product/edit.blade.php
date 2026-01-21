@@ -28,7 +28,7 @@
 
           <br>
 
-          <p class="label" style="margin-top:30px;">商品画像</p>
+          <p class="label margin">商品画像</p>
           <img src="{{ asset('storage/' . $product->image_path) }}" alt="" class="product_div">
           <br>
 

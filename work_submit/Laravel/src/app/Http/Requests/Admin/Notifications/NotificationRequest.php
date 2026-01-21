@@ -37,8 +37,6 @@ class NotificationRequest extends FormRequest
     
         return [
             // タイトル
-            // タイトル
-
             'title.required' => 'タイトルは必ず入力してください。',
             'title.max' => 'タイトルは255文字以内で入力してください。',
 
