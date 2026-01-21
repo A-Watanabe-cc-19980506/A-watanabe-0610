@@ -4,13 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
 use App\Models\User;
-
 use Illuminate\Support\Facades\Hash;
-
 use Illuminate\Support\Facades\Auth;
-
 use App\Http\Requests\RegisterRequest;
 
 
@@ -75,10 +71,10 @@ class RegisterController extends Controller
 
     public function showConfirm()
     {
-        if (!session()->has('register')) {
-            return redirect()->route('register.form');
-        }
+        // if (!session()->has('register')) {
+        //     return redirect()->route('');
+        // }
 
-        return view('auth.confirm');
+        return view('register.form');
     }
 }

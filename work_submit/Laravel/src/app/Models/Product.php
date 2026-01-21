@@ -4,13 +4,15 @@ namespace App\Models;
 
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Model;
+
 
 class Product extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    
 
     protected $fillable = [
         'name',
@@ -18,6 +20,7 @@ class Product extends Model
         'image_path',
         'category_id',
         'description',
+        'deleted_at',
     ];
 
     protected $appends = [
