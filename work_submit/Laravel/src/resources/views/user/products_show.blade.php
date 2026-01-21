@@ -67,7 +67,7 @@
                 @endauth
 
                 <p>
-                    <span class="price">¥{{ number_format($product->price) }}</span>(税込)
+                    <span class="price">¥{{ number_format($product->taxed_price) }}</span>(税込)
                 </p>
 
                 <div class="note">

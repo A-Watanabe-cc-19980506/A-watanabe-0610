@@ -81,8 +81,8 @@
                 <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
               </div>
               <div class="product_bottom">
-                <span class="product_name">{{ $product->name }}</span>
-                <span class="product_price">¥{{ number_format($product->price) }}</span>
+                <span class="product_name ellipsis">{{ $product->name }}</span>
+                <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
               </div>
             </div>
           </a>
@@ -102,8 +102,8 @@
                 <img src="{{ url('storage/' . $product->image_path) }}" class="product_img">
               </div>
               <div class="product_bottom">
-                <span class="product_name">{{ $product->name }}</span>
-                <span class="product_price">¥{{ number_format($product->price) }}</span>
+                <span class="product_name ellipsis">{{ $product->name }}</span>
+                <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
               </div>
             </div>
           </a>

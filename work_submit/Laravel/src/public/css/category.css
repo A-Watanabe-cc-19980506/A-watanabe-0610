@@ -195,3 +195,12 @@ input[name="tab_item"]{
     text-align: center;
     margin-top: 20px;
 }
+
+.ellipsis {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+

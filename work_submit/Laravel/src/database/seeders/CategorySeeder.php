@@ -12,19 +12,19 @@ class CategorySeeder extends Seeder
         Category::create([
             'id' => 1,
             'category' => 'ファッション',
-            'category_img_path' => 'images/categories/fashion.jpg',
+            'category_img_path' => 'fashion.jpg',
         ]);
 
         Category::create([
             'id' => 2,
             'category' => 'ホビー',
-            'category_img_path' => 'images/categories/hobby.jpg',
+            'category_img_path' => 'hobby.jpg',
         ]);
 
         Category::create([
             'id' => 3,
             'category' => '書籍',
-            'category_img_path' => 'images/categories/book.jpg',
+            'category_img_path' => 'book.jpg',
         ]);
     }
 }
