@@ -20,6 +20,7 @@ class CreateProductsTable extends Migration
             $table->integer('price');
             $table->string('image_path')->nullable();
             $table->timestamps();
+            $table->softDeletes()->nullable();
         });
     }
 

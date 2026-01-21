@@ -125,7 +125,8 @@ p {
 }
 
 .ellipsis-one-line {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  max-width: 196px;      
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }

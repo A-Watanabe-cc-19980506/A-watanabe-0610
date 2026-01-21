@@ -21,7 +21,7 @@
             <tr>
                 <td>{{ $product->id }}</td>
                 <td class="ellipsis-one-line">{{ $product->name }}</td>
-                <td>{{ optional($product->category)->category }}</td>
+                <td>{{ $product->category }}</td>
                 <td>{{ $product->price }}</td>
 
                 {{-- 詳細 --}}

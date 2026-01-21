@@ -20,7 +20,7 @@ class CreateNotificationsTable extends Migration
             $table->date('start_at');
             $table->date('end_at');
             $table->timestamps();
-            // $table->deleted_at('deleted_at');
+            $table->softDeletes()->nullable();
         });
     }
 
