@@ -7,7 +7,7 @@ use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Models\Notification;
 use Illuminate\Support\Facades\Auth;
-
+use Carbon\Carbon;
 
 class HomeController extends Controller
 {
@@ -31,11 +31,19 @@ class HomeController extends Controller
     {
         return view('products.show', compact('product', 'isFavorite'));
     }
+
     public function list()
     {
-        $notifications = Notification::all();
-         return view('home.notifications.list', compact('notifications'));
+        $today = Carbon::today();
+
+        $notifications = Notification::whereDate('start_at', '<=', $today)
+        ->whereDate('end_at', '>=', $today)
+        ->orderBy('start_at', 'desc')
+        ->get();
+
+        return view('home.notifications.list', compact('notifications'));
     }
+
     public function detail(Notification $notification)
     {
         return view('home.notifications.detail', compact('notification'));
