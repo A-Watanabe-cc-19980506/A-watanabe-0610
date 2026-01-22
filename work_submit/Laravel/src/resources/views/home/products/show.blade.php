@@ -27,11 +27,11 @@
                     <a class="li_a" href="{{ route('home.notifications.list') }}">お知らせ</a>
                 </li>
                 @auth
-                   @if (auth()->user()->email === 'admin000@sample.com')
-                      <li class="header_li">
+                   @if (auth()->user()->isAdmin())
+                     <li class="header_li">
                         <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                      </li>
-                   @endif
+                     </li>
+                    @endif
                    
                     <li class="header_li">
                       <form action="{{ route('logout') }}" method="POST">
@@ -50,12 +50,12 @@
             </ul>
         </div>
     </div>
-        <div id="container">
-          <div class="product_div">
-            <div class="left_div">
-              <img src="{{ asset('storage/' . $product->image_path) }}" 
-              class="detail_image" alt="{{ $product->name }}">
-            </div>
+    <div id="container">
+      <div class="product_div">
+        <div class="left_div">
+          <img src="{{ asset('storage/' . $product->image_path) }}" 
+            class="detail_image" alt="{{ $product->name }}">
+          </div>
             <div class="right_div">
              <p class="product_name">{{ $product->name }}</p>
              <p>{{ $product->description }}</p>
@@ -66,7 +66,7 @@
              ♡</button>
              @endauth
 
-              <p><span class="price">￥{{ number_format($product->price) }}</span>(税込)</p>
+              <p><span class="price">￥{{ number_format($product->price_with_tax) }}</span>(税込)</p>
               <div class="note">
                 <p><strong>注意事項</strong></p>
                 <p>発送にはご注文から最長で1週間かかります。</p>
