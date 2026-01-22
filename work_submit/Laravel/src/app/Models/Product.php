@@ -17,6 +17,11 @@ class Product extends Model
         'image_path',
         'category_id',
     ];
+    
+    public function getPriceWithTaxAttribute()
+    {
+        return floor($this->price * 1.1);
+    }
 
     public function category()
     {

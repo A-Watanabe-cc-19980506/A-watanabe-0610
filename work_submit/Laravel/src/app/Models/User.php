@@ -16,6 +16,12 @@ class User extends Authenticatable
 
     const ROLE_ADMIN = 1;
     const ROLE_USER  = 0;
+
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
     /**
      * The attributes that are mass assignable.
      *
