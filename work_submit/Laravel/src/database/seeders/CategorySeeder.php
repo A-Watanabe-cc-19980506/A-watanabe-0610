@@ -18,13 +18,13 @@ class CategorySeeder extends Seeder
         Category::create([
             'id' => 2,
             'category' => 'ホビー',
-            'category_img_path' => 'hobby.jpg',
+            'category_img_path' => 'toys.jpg',
         ]);
 
         Category::create([
             'id' => 3,
             'category' => '書籍',
-            'category_img_path' => 'book.jpg',
+            'category_img_path' => 'books.jpg',
         ]);
     }
 }

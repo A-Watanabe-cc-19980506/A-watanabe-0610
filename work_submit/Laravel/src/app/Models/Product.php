@@ -47,4 +47,5 @@ class Product extends Model
     {
         return $this->favorites()->where('user_id', $user->id)->exists();
     }
+    
 }

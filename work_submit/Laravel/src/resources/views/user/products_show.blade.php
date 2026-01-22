@@ -91,5 +91,4 @@
     <script src="{{ asset('js/favorite.js') }}"></script>
 
 </body>
-
 </html>

@@ -135,7 +135,6 @@ input#category:checked ~ #container #category_content {
     display: block;
 }
 
-
 #category_content {
     display: none;
 }

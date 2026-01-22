@@ -55,6 +55,7 @@
             <a href="{{ route('admin.dashboard') }}">戻る</a>
         </div>
     </div>
+    
 </body>
 
 </html>
