@@ -6,7 +6,7 @@
     <meta name="viewport">
 </head>
 <body>
-    <h1 style="overflow-wrap:anywhere;">お知らせ</h1>
+    <h1>お知らせ</h1>
         <p>
             {{ (($notification->text)) }}
         </p>
