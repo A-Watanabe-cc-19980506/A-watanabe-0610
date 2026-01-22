@@ -25,11 +25,11 @@
                     <a class="li_a" href="{{ route('home.notifications.list') }}">お知らせ</a>
                 </li>
                 @auth
-                   @if (auth()->user()->email === 'admin000@sample.com')
-                      <li class="header_li">
+                   @if (auth()->user()->isAdmin())
+                     <li class="header_li">
                         <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                      </li>
-                   @endif
+                     </li>
+                    @endif
 
                     <li class= "header_li">
                         <form action="{{ route('logout') }}" method="POST">
@@ -74,7 +74,7 @@
                              class="product_img">
                         </div>
                         <div class="product_bottom">
-                            <span class="product_text">{{ $product->name }} ￥{{ number_format($product->price) }}</span>
+                            <span class="product_text">{{ $product->name }} ￥{{ number_format($product->price_with_tax) }}</span>
                         </div>
                     </div>
                 </a>
@@ -96,7 +96,7 @@
                              class="product_img">
                         </div>
                         <div class="product_bottom">
-                            <span class="product_text">{{ $product->name }} ￥{{ number_format($product->price) }}</span>
+                            <span class="product_text">{{ $product->name }} ￥{{ number_format($product->price_with_tax) }}</span>
                         </div>
                     </div>
                   </a>
