@@ -71,7 +71,7 @@ Route::get('/', [HomeController::class, 'index'])
 Route::get('/home/products/{product}', [ProductsController::class, 'show'])
     ->name('home.products.show');
 
-// お気に入り
+// お知らせ
 Route::prefix('home/notifications')->group(function () {
 
     // 一覧
