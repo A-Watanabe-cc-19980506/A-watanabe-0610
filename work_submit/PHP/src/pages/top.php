@@ -1,17 +1,15 @@
 <?php
-// セッション再開
+// 共通関数の呼び出し
+require_once '../app/functions.php';
+// セッション開始
 session_start();
 // 「お問い合わせ」エリアの入力内容をセッションから取得
 $inputInquiry = $_SESSION['inputInquiry'] ?? [];
 // エラーメッセージを取得
 $errors = $_SESSION['errors'] ?? [];
-
-// エスケープ処理
-function h($str)
-{
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
 ?>
+
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -217,7 +215,7 @@ function h($str)
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                            <select class="form_select" type="select" name="age" required>
+                            <select class="form_select" type="select" name="age">
                                 <option value="1" <?php ($old_input['age'] ?? '') === "1" ? 'selected' : '' ?>>20歳未満
                                 </option>
                                 <option value="2" <?php ($old_input['age'] ?? '') === "2" ? 'selected' : '' ?>>20~29歳
@@ -245,7 +243,7 @@ function h($str)
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1"
                                     <?php if (!empty($old_input['gender']) && $old_input['gender'] === '1') {
                                         echo 'checked';
                                     } ?>>
@@ -267,7 +265,7 @@ function h($str)
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" required
+                            <textarea class="form_textarea" name="content"
                                 value="<?php echo htmlspecialchars($old_input['content'] ?? ''); ?>"></textarea>
                             <?php if (!empty($errors)): ?>
                                 <div class="error"><?= $errors['content'] ?></div>
