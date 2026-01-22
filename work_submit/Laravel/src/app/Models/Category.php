@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Models;
 
@@ -13,5 +13,9 @@ class Category extends Model
         'category',
         'category_img_path',
     ];
-}
 
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'category_id');
+    }
+}

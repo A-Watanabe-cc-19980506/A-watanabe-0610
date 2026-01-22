@@ -27,7 +27,7 @@
 
             <label class="input_label" for="name">商品名</label>
             <br>
-            <input class="text_input_w100" type="text" name="name" value="{{ old('name') }}">
+            <input class="text_input_w100" type="text" name="name" value="{{ old('name') }}" maxlength="255">
             @error('name')
             <p class="error_msg">{{ $message }}</p>
             @enderror
@@ -51,11 +51,11 @@
 
             <input class="submit_btn" type="submit" value="登録">
         </form>
-
         <div class="back_btn">
             <a href="{{ route('admin.dashboard') }}">戻る</a>
         </div>
     </div>
+
 </body>
 
 </html>

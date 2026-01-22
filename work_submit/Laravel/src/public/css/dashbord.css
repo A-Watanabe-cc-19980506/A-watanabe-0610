@@ -130,3 +130,27 @@ input#category:checked ~ #container #category_content {
   font-size: 16px;
   font-weight: bold;
 }
+
+#category:checked ~ #container #category_content {
+    display: block;
+}
+
+#category_content {
+    display: none;
+}
+
+.logout_button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.ellipsis {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+

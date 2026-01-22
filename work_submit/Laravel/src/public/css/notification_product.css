@@ -112,3 +112,10 @@ p{
 .error_msg{
     color:red;
 }
+.notification_title {
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
