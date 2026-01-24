@@ -1,7 +1,6 @@
 <?php
-
 $dsn = 'mysql:host=db;dbname=database;charset=utf8mb4';
-$user = 'root';
+$user = 'user';
 $password = 'password';
 $options = [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -9,5 +8,4 @@ $options = [
 ];
 
 $pdo = new PDO($dsn, $user, $password, $options);
-
 ?>

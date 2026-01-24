@@ -1,16 +1,16 @@
 <?php
+require_once 'db_connect.php';
+
 $age_data = [];
 for ($i = 1; $i <= 7; $i++) {
-    if ($i === 1) {
-        $age_data[$i] = '20歳未満';
-    } elseif ($i === 7) {
-        $age_data[$i] = '70歳以上';
-    } else {
-        $age_data[$i] = (($i - 2) * 10 + 20) . '〜' . (($i - 1) * 10 + 19) . '歳';
-    }
+  if ($i === 1) {
+    $age_data[$i] = '20歳未満';
+  } elseif ($i === 7) {
+    $age_data[$i] = '70歳以上';
+  } else {
+    $age_data[$i] = (($i - 2) * 10 + 20) . '〜' . (($i - 1) * 10 + 19) . '歳';
+  }
 }
-
-require_once 'dbc.php';
 
 $sql = 'SELECT ROW_NUMBER() OVER(ORDER BY id ASC) AS number, age,gender,question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC;';
 $stmt = $pdo->query($sql);

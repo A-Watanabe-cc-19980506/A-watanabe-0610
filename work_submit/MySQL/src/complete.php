@@ -1,9 +1,10 @@
 <?php
 session_start();
+require_once('db_connect.php');
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: index.php");
 }
-require('dbc.php');
 
 if (!isset($_SESSION['posted_data'])) {
     header("Location: index.php");

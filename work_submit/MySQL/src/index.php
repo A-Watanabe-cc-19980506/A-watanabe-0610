@@ -16,9 +16,7 @@ $age_error = $errors['age'] ?? '';
 $gender_error = $errors['gender'] ?? '';
 $content_error = $errors['content'] ?? '';
 $request_error = $errors['request'] ?? '';
-
 ?>
-
 <!DOCTYPE html>
 <html lang="ja">
 
