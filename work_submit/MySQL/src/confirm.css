@@ -1,0 +1,76 @@
+/* work.css */
+body{
+    margin: 20px 60px;
+    max-width: 95%;
+}
+
+.form_row {
+    display: flex;
+    min-height: 80px;
+    align-items: stretch;
+    border-bottom: 1px solid silver;
+}
+
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+
+.form_item_text {
+    font-family: Serif;
+}
+
+.form_content {
+    padding: 1.5rem 1rem;
+    width: 70%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    min-width: 0;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+
+.long_text {
+    margin: auto 0 auto auto;
+    padding: 0;
+    word-break: break-all;
+} 
+
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.form_button {
+    border: solid 1px silver;
+}
+
+.to_complete {
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
+}
+
+.public-on {
+  color: red;
+  text-align: center;
+  font-family: serif;
+}
+
+.public-off {
+  color: #000;
+
+    text-align: center;
+    font-family: serif;
+}
+
