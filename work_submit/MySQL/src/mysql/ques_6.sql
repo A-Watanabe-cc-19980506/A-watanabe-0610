@@ -6,7 +6,7 @@ SELECT
   SUM(SC.score) AS sum_all
 FROM
   students S
-  JOIN scores SC ON S.id = S.id
+  JOIN scores SC ON S.id = SC.student_id
 GROUP BY
   S.id,
   S.name;
