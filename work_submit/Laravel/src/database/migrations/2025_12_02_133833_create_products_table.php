@@ -15,7 +15,7 @@ class CreateProductsTable extends Migration
     {
     Schema::create('products', function (Blueprint $table) {
     
-        $table->id();
+        $table->increments('id');
         $table->string('name', 255);
         $table->integer('price');
         $table->string('image_path');

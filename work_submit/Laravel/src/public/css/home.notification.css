@@ -1,0 +1,19 @@
+.notification_row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 600px;
+}
+
+.notification_date {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.notification_title {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

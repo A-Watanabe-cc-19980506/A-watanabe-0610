@@ -7,8 +7,15 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\User\ProductsController;
+use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\FavoriteController;
 
 
+// お気に入り（ログイン時のみ）
+Route::post('/favorites/{product}', [FavoriteController::class, 'toggle'])
+    ->middleware('auth')
+    ->name('favorites.toggle');
 
 //登録
 Route::get('/register', [RegisterController::class, 'showForm'])
@@ -55,6 +62,28 @@ Route::middleware('admin')
             ->only(['index', 'create', 'store', 'show', 'update', 'destroy']);
     });
 
+
 // 一般ユーザー画面
 Route::get('/', [HomeController::class, 'index'])
     ->name('home.index');
+
+// 商品一覧
+Route::get('/home/products/{product}', [ProductsController::class, 'show'])
+    ->name('home.products.show');
+
+// お知らせ
+Route::prefix('home/notifications')->group(function () {
+
+    // 一覧
+    Route::get('/list', [HomeController::class, 'list'])
+        ->name('home.notifications.list');
+
+    // 詳細
+    Route::get('/{notification}', [HomeController::class, 'detail'])
+        ->name('home.notifications.detail');
+});
+
+// カテゴリ
+Route::prefix('categories')->name('categories.')->group(function () {
+    Route::get('/{category}', [CategoryController::class, 'show'])->name('show');
+});
