@@ -9,48 +9,20 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <body>
-    <header class="top_area">
-    <div class="header_list">
-        {{--ロゴ--}}
-        <div class="start-section">
-            <a href="{{ route('home.index') }}">
-                <img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像" class="logo">
-            </a>
-        </div>
+  @include('layouts.header')
 
-        <div class="center-section"></div>
+  <div class="products_tub_list">
+        <input id="list" type="radio" name="tab_item" checked>
+        <label class="tab_label select_button" for="list">一覧</label>
 
-        {{--右--}}
-        <div class="end-section">
-            <ul class="header_ul">
-                <li class="header_li">
-                    <a class="li_a" href="{{ route('home.notifications.list') }}">お知らせ</a>
-                </li>
-                @auth
-                   @if (auth()->user()->isAdmin())
-                     <li class="header_li">
-                        <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-                     </li>
-                    @endif
-                   
-                    <li class="header_li">
-                      <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="li_a" id="logout_btn">ログアウト</button>
-                      </form>
-                    </li>
-                @else
-                    <li class="header_li">
-                        <a class="li_a" href="{{ route('login') }}">ログイン</a>
-                    </li>
-                    <li class="header_li">
-                        <a class="li_a" href="{{ route('register.index') }}">会員登録</a>
-                    </li>
-                @endauth
-            </ul>
-        </div>
-    </div>
-    <div id="container">
+        <input id="favorite" type="radio" name="tab_item">
+        <label class="tab_label select_button" for="favorite">お気に入り</label>
+
+        <input id="category" type="radio" name="tab_item">
+        <label class="tab_label select_button" for="category">カテゴリ別</label>
+  </div>
+  
+  <div id="container">
       <div class="product_div">
 
         <div class="left_div">
@@ -89,7 +61,7 @@
           <div class="buy_btn">
             <a href="#">購入に進む</a>
           </div>
-          
+
         </div>
       </div>
     </div>

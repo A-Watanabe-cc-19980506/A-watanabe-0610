@@ -128,7 +128,7 @@ input[name="tab_item"]{
     width: 90%;
     display: flex;
     flex-wrap: wrap;
-    gap: 40px;              /* 間隔は gap で */
+    gap: 40px;
     justify-content: flex-start;
     margin: auto;
 }
@@ -195,6 +195,17 @@ h1{
     align-items: center;
 }
 
+.product_text {
+    display: block;
+    max-width: 30%; 
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
-
-
+.p{
+  max-width: 155px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
