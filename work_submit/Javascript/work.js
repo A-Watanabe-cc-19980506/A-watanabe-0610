@@ -68,3 +68,8 @@ const target = document.getElementById('color_chenge');
 target.addEventListener("click", () => {
   target.style.backgroundColor = 'red';
 });
+
+// コンソールへの表示
+const result = document.getElementsByClassName('work_a');
+const text = result[0].textContent;
+console.log(text);
