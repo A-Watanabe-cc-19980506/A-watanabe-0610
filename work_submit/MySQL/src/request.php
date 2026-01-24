@@ -41,10 +41,7 @@ $gender_list = [
 <body>
   <?php foreach ($inquiries as $inquiry): ?>
     <p>No.<?php echo $inquiry['number']; ?></p>
-
-    <!-- 年齢・性別・質問の横並び -->
     <div class="row_wrap">
-
       <!-- 年齢 -->
       <div class="form_row age_col">
         <div class="form_item">
@@ -54,7 +51,6 @@ $gender_list = [
           <p><?php echo $age_data[$inquiry['age']] ?></p>
         </div>
       </div>
-
       <!-- 性別 -->
       <div class="form_row gender_col">
         <div class="form_item">
@@ -64,7 +60,6 @@ $gender_list = [
           <p><?php echo $gender_list[$inquiry['gender']] ?></p>
         </div>
       </div>
-
       <!-- 質問 -->
       <div class="form_row question_col">
         <div class="form_item question_label">
@@ -74,11 +69,8 @@ $gender_list = [
           <p class="long_text"><?php echo $inquiry['question']; ?></p>
         </div>
       </div>
-
     </div>
   <?php endforeach; ?>
-
-  <!-- 戻るリンク -->
   <div class="back_link">
     <a href="index.php">メインページに戻る</a>
   </div>
