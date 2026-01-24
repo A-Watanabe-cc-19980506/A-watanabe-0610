@@ -1,0 +1,63 @@
+/* request.css*/
+
+.row_wrap {
+    display: flex;
+    width: 90%;
+}
+
+.form_row {
+    display: flex;
+    border-right: 1px solid silver;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    flex-shrink: 0;
+}
+
+.age_col {
+    width: 10%;
+}
+
+.gender_col {
+    width: 10%;
+}
+
+.question_col {
+    min-width: 90%;
+}
+
+.form_item {
+    background-color: #cfe3cf;
+    /* 薄い緑 */
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ラベル文字 */
+.form_item_text {
+    writing-mode: vertical-rl;
+    text-align: center;
+    font-weight: bold;
+}
+
+.back_link {
+    width: 150px;
+    margin: 50px auto;
+}
+
+.form_item_text {
+    font-family: Serif;
+}
+
+.form_content {
+    padding: 10px 1rem;
+    width: 90%;
+}
+
+.long_text {
+    margin: auto 0 auto auto;
+    padding: 0;
+    word-break: break-all;
+}

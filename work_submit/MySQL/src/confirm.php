@@ -4,12 +4,20 @@ session_start();
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: index.php");
     exit;
+} else {
+    $name = $_POST['name']??'';
+    $age = intval($_POST['age']?? 0);
+    $gender = $_POST['gender']??'';
+    $content = $_POST['content']??'';
+    $request = $_POST['request']??'';
+    $display_flg = $_POST['display_flg'] ?? '0';
 }
 
 $name = $_POST["name"] ?? "";
 $age = $_POST["age"] ?? "";
 $gender = $_POST["gender"] ?? "";
 $content = $_POST["content"] ?? "";
+$request = $_POST["request"] ?? "";
 
 $gender_list = ['1' => '男性', '2' => '女性'];
 
@@ -27,6 +35,14 @@ function h($str)
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
+$_SESSION['posted_data'] = [
+    'name' => $name,
+    'age' => $age,
+    'gender' => $gender,
+    'content' => $content,
+    'request' => $request,
+    'display_flg' => $display_flg,
+];
 
 // エラー配列初期化
 $errors = [];
@@ -59,6 +75,24 @@ if ($content === "") {
     $errors['content'] = "1000文字以内で入力してください。";
 }
 
+// 要望
+if ($request === "") {
+    $errors['request'] = "この項目は必須です。";
+} elseif (mb_strlen($request) > 1000) {
+    $errors['request'] = "1000文字以内で入力してください。";
+}
+
+// 公開・非公開の表示用
+$display_flg = $_POST['display_flg'] ?? '0';
+
+if ($display_flg === '1') {
+    $display_text = '問い合わせ内容を公開する';
+    $class = 'public-on';
+} else {
+    $display_text = '問い合わせ内容を非公開にする';
+    $class = 'public-off';
+}
+
 // エラーがある場合
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
@@ -69,6 +103,7 @@ if (!empty($errors)) {
         'age' => $age,
         'gender' => $gender,
         'content' => $content,
+        'request' => $request,
     ];
 
     header("Location: index.php#inquiry_link");
@@ -94,7 +129,7 @@ if (!empty($errors)) {
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
+                        <div <? echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>></div>
                         <div class="long_text">
                             <?= h($name) ?>
                         </div>
@@ -106,7 +141,7 @@ if (!empty($errors)) {
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
+                        <div <? echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>></div>
                         <p class="long_text">
                             <?= h($age_list[$age] ?? '') ?>
                         </p>
@@ -118,7 +153,7 @@ if (!empty($errors)) {
                         <strong class="form_item_text">性別</strong>
                     </div>
                     <div class="form_content">
-                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
+                        <div <? echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>></div>
                         <p class="long_text">
                             <?= h($gender_list[$gender] ?? '') ?>
                         </p>
@@ -130,19 +165,42 @@ if (!empty($errors)) {
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <div <? echo htmlspecialchars($name,ENT_QUOTES,'UTF-8');?>></div>
+                        <div <? echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>></div>
                         <p class="long_text">
                             <?= nl2br(h($content)) ?>
                         </p>
                     </div>
                 </div>
             </div>
-            <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-            <div class="button_div">
-                <input class="form_button" type="submit" value="送信">
-                <input class="form_button" type="button" onclick="history.back()" value="戻る">
+            <!-- ご要望 -->
+            <div class="form_row">
+                <div class="form_item">
+                    <strong class="form_item_text">ご要望</strong>
+                </div>
+                <div class="form_content">
+                    <div <? echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>></div>
+                    <p class="long_text">
+                        <?= nl2br(h($request)) ?>
+                    </p>
+                </div>
             </div>
-        </form>
+            <p class="<?= $class ?>">
+                <?= htmlspecialchars($display_text, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+            <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+            <form action="complete.php" method="post">
+                <input type="hidden" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES); ?>">
+                <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES); ?>">
+                <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES); ?>">
+                <input type="hidden" name="content" value="<?= htmlspecialchars($content, ENT_QUOTES); ?>">
+                <input type="hidden" name="request" value="<?= htmlspecialchars($request, ENT_QUOTES); ?>">
+                <input type="hidden" name="display_flg" value="<?= htmlspecialchars($display_flg, ENT_QUOTES); ?>">
+
+                <div class="button_div">
+                    <input class="form_button" type="submit" value="送信">
+                    <input class="form_button" type="button" onclick="history.back()" value="戻る">
+                </div>
+            </form>
     </div>
 
 </body>

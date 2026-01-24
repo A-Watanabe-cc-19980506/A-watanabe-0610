@@ -1,5 +1,7 @@
 <?php
 session_start();
+unset($_SESSION['completed']);
+unset($_SESSION['posted_data']);
 
 // session から取得
 $errors = $_SESSION['errors'] ?? [];
@@ -13,6 +15,7 @@ $name_error = $errors['name'] ?? '';
 $age_error = $errors['age'] ?? '';
 $gender_error = $errors['gender'] ?? '';
 $content_error = $errors['content'] ?? '';
+$request_error = $errors['request'] ?? '';
 
 ?>
 
@@ -39,6 +42,7 @@ $content_error = $errors['content'] ?? '';
             <li><a href="#life_section" class="globar_anchor">果物のある生活</a></li>
             <li><a href="#fruit_section" class="globar_anchor">果物紹介</a></li>
             <li><a href="#inquiry_link" class="globar_anchor">お問い合わせ</a></li>
+            <li><a href="request.php" class="globar_anchor">お問い合わせ一覧</a></li>
           </ul>
         </div>
       </header>
@@ -250,13 +254,32 @@ $content_error = $errors['content'] ?? '';
           </div>
         </div>
       </div>
-
-      <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-
-      <div class="button_div">
-        <input class="form_button" type="submit" value="送信">
+      <!-- ご要望 -->
+      <div class="form_row">
+        <div class="form_item">
+          <strong class="form_item_text">ご要望</strong>
+        </div>
+        <div class="form_content">
+          <textarea class="form_textarea" name="request" required
+            maxlength="1000"><?= htmlspecialchars($old['request'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+          <p class="error_msg"><?php echo $request_error; ?></p>
+        </div>
       </div>
-    </form>
+  <div class="public-area">
+    <div class="public-inner">
+      <input type="checkbox" name="display_flg" value="1">
+      <p class="public-text">問い合わせ内容を公開する</p>
+    </div>
+  </div>
+
+
+
+  <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+
+  <div class="button_div">
+    <input class="form_button" type="submit" value="送信">
+  </div>
+  </form>
   </div>
 
   <!-- フッター -->

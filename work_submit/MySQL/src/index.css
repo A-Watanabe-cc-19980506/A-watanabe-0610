@@ -50,7 +50,7 @@ body {
     font-size: 1.5vw;
     font-weight: bold;
     display: inline;
-    padding: 10px 0;
+    padding: 10px 20px;
     margin: 15px
 }
 
@@ -448,12 +448,10 @@ h2 {
 .form_item {
     padding: 10px;
     width: 30%;
+    background-color: #D5EAD8;
+    flex-direction: column;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
-    background-color: #D5EAD8;
-}
-
-.form_row:last-child {
     border-bottom: 1px solid silver;
 }
 
@@ -467,12 +465,13 @@ h2 {
 
 .form_content {
     padding: 10px;
-    width: 70%;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
-    display: flex;
-    flex-direction: column;
+    border-bottom: 1px solid silver;
 }
 
 .samll_form_content {
@@ -526,6 +525,29 @@ h2 {
     margin: 30px auto;
     text-align: center;
 }
+
+/*公開・非公開切替*/
+
+.public-area {
+  width: 100%;
+  height: 40px;
+  text-align: center;
+}
+
+.public-inner {
+  width: 500px;
+  margin: 40px auto;
+}
+
+.public-inner input[type="checkbox"] {
+  transform: scale(1);
+}
+
+.public-text {
+  font-family: Serif;
+  display: inline;
+}
+
 
 /* フッター */
 footer {

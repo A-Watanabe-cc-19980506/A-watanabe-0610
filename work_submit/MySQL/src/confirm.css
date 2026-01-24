@@ -10,6 +10,7 @@ body{
     display: flex;
     min-height: 80px;
     align-items: stretch;
+    border-bottom: 1px solid silver;
 }
 
 .form_item {
@@ -60,5 +61,18 @@ body{
     text-align: center;
     font-family: Serif;
     font-size: 25px;
+}
+
+.public-on {
+  color: red;
+  text-align: center;
+  font-family: serif;
+}
+
+.public-off {
+  color: #000;
+
+    text-align: center;
+    font-family: serif;
 }
 
