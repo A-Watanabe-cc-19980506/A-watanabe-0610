@@ -56,3 +56,20 @@ globalAnchors.forEach((globalAnchor) => {
         checkbox.checked = false;
     });
 });
+
+/**
+ * Javascript(hands-on)
+ * 背景色を変える
+ */
+
+// 対象のDOMを取得
+const target = document.getElementById('color_chenge');
+
+target.addEventListener("click", () => {
+  target.style.backgroundColor = 'red';
+});
+
+// コンソールへの表示
+const result = document.getElementsByClassName('work_a');
+const text = result[0].textContent;
+console.log(text);
