@@ -74,7 +74,7 @@ $genders = [
     endforeach;
   ?>
   <div class="back_main">
-  <a href="work_1.php">メインページに戻る</a>
+  <a href="mysql_top.php">メインページに戻る</a>
   </div>
 
 </body>

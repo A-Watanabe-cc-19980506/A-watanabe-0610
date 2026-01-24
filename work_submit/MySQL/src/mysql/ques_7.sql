@@ -5,13 +5,13 @@ SELECT
   s.name,
   SUM(
     CASE
-      WHEN sub.category = 'bun' THEN e.score
+      WHEN sub.category = '1' THEN e.score
       ELSE 0
     END
   ) AS bun,
   SUM(
     CASE
-      WHEN sub.category = 'ri' THEN e.score
+      WHEN sub.category = '2' THEN e.score
       ELSE 0
     END
   ) AS ri,

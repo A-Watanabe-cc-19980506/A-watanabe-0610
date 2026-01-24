@@ -4,7 +4,7 @@ CREATE TABLE `contact_info` (
   `age` int NOT NULL,
   `gender` int NOT NULL,
   `question` text NOT NULL,
-  `display_flg` tinyint(1) NOT NULL,
+  `display_flg` BOOLEAN NOT NULL,
   `request` text,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4
+) ENGINE=InnoDB DEFAULT DEFAULT CHARSET=utf8mb4

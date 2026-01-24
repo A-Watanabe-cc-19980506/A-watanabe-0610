@@ -13,4 +13,3 @@ try {
   echo '接続失敗しました。';
   echo $e->getMessage();
 }
-?>
