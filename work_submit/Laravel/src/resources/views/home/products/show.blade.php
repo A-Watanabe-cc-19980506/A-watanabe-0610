@@ -10,17 +10,6 @@
 </head>
 <body>
   @include('layouts.header')
-
-  <div class="products_tub_list">
-        <input id="list" type="radio" name="tab_item" checked>
-        <label class="tab_label select_button" for="list">一覧</label>
-
-        <input id="favorite" type="radio" name="tab_item">
-        <label class="tab_label select_button" for="favorite">お気に入り</label>
-
-        <input id="category" type="radio" name="tab_item">
-        <label class="tab_label select_button" for="category">カテゴリ別</label>
-  </div>
   
   <div id="container">
       <div class="product_div">
