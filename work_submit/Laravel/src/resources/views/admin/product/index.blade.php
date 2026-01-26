@@ -1,8 +1,9 @@
-
-<html>
+<!DOCTYPE html>
+<html lang="ja">
     <head>
         <title>商品一覧</title>
         <link rel="stylesheet" href="{{ asset('css/admin_product.css') }}">
+        <meta charset="UTF-8">
     </head>
     <body>
         <table class="product_table">

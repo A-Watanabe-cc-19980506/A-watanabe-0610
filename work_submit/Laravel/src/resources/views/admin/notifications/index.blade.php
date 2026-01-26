@@ -1,7 +1,9 @@
-<html><head>
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
     <title>お知らせ一覧</title>
     <link rel="stylesheet" href="{{ asset('css/admin_notification.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <meta charset="UTF-8" name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <table class="notification_table">

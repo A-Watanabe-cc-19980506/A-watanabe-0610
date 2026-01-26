@@ -1,19 +1,23 @@
-<html>
+<!DOCTYPE html>
+<html lang="ja">
   <head>
     <title>商品追加</title>
     <link rel="stylesheet" href="{{ asset('/css/admin_product.css') }}">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <meta meta charset="UTF-8" name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
   </head>
   <body>
     <div id="container">
       <form method="post" action="{{ route('admin.products.index') }}" enctype="multipart/form-data">
         {{ csrf_field() }}
-        <label class="input_label" for="category_id">カテゴリ</label>
+         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
-        <select class="text_input_w100" name="category_id" > //
-          <option value="1">ファッション</option>
-          <option value="2">ホビー</option>
-          <option value="3">書籍</option>
+        <select class="text_input_w100" name="category_id">
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}"
+                    {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                    {{ $category->category }}
+                </option>
+            @endforeach
         </select>
         @error('category_id')
           <div class="error">{{ $message }}</div>
@@ -27,7 +31,6 @@
         @error('name')
           <div class="error">{{ $message }}</div>
         @enderror
-        <br>
 
         <label class="input_label" for="price">価格</label>
         <br>
@@ -36,7 +39,6 @@
         @error('price')
           <div class="error">{{ $message }}</div>
         @enderror
-        <br>
 
         <label class="input_label" for="image_path">商品画像</label>
         <br>
@@ -45,7 +47,6 @@
         @error('image')
           <div class="error">{{ $message }}</div>
         @enderror
-        <br>
 
         <input class="submit_btn" type="submit" value="登録">
       </form>

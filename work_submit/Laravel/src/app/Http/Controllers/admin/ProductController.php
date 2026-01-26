@@ -12,7 +12,7 @@ class ProductController extends Controller
   // $categories = Category::all()->toArray();
   // return view('admin.product.add', compact('categories'));
     // 商品登録画面
-  public function add()
+  public function create()
   {
       $categories = Category::all();
       return view('admin.product.add', compact('categories'));
