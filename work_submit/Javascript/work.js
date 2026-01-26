@@ -66,3 +66,16 @@ function setActiveButton(activeBtnId){
         btn.classList.toggle('is-active', btnId === activeBtnId);
     });
 }
+//Work_08(ハンバーガーメニュー)
+const drawer = document.getElementById('nav_drawer');
+const openBtn = document.getElementById('nav_open');
+const closeArea = document.getElementById('nav_close');
+const content = document.getElementById('nav_content');
+
+//ハンバーガーメニューの開閉
+const openMenu = () => drawer.classList.add('is-open');
+const closeMenu = () => drawer.classList.remove('is-open');
+
+openBtn.addEventListener('click', openMenu);
+closeArea.addEventListener('click', closeMenu);
+content.addEventListener('click', closeMenu);
