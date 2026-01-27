@@ -7,4 +7,4 @@ CREATE TABLE `contact_info` (
   `display_flg` BOOLEAN NOT NULL,
   `request` text,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT DEFAULT CHARSET=utf8mb4
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
