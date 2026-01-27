@@ -23,7 +23,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'first_name_kana',
-        'last_name_kana' ,
+        'last_name_kana',
         'first_name_kanji',
         'last_name_kanji',
         'email',
@@ -50,4 +50,10 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+
+    public function favorites()
+    {
+        return $this->belongsToMany(Product::class, 'favorites')->withTimestamps();
+    }
 }

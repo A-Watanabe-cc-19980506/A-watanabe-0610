@@ -121,6 +121,7 @@ input[name="tab_item"]{
     display: flex;
     margin: auto;
     justify-content: flex-start;
+    flex-wrap: wrap;
 }
 
 .triple_div_child{
@@ -180,4 +181,32 @@ input[name="tab_item"]{
 
 .none {
  background:none;border:none
+}
+
+#fav_icon {
+  color: #000;
+}
+
+#fav_icon.active {
+  color: red;
+}
+
+.height{
+    height: 3rem;
+}
+
+.padding-top{
+    padding-top: 8px;
+}
+
+.text-align{
+    text-align:center;
+}
+
+.overflow-wrap{
+    overflow-wrap:anywhere
+}
+
+.cursor{
+    cursor:pointer;
 }

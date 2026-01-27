@@ -10,9 +10,13 @@ use App\Http\Controllers\Admin\AdminController;
 
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Top\ListController;
 
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Http\Request;
+
+use App\Http\Controllers\Top\TopController;
+use App\Http\Controllers\Top\FavoriteController;
 
 
 /*
@@ -36,12 +40,12 @@ Route::group([
     //  管理者画面
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
-    
+
     Route::resources([
         'products' => ProductController::class,
     ]);
 
-        Route::resources([
+    Route::resources([
         'notifications' => NotificationController::class,
     ]);
 
@@ -82,7 +86,32 @@ Route::post('/logout', [LoginController::class, 'logout'])
 Route::post('/register/back', [RegisterController::class, 'back'])
     ->name('register.back');
 
-Route::get('/', function () {
-    return view('top.top');
-})->name('top');
+// トップ画面
+ROute::get('/', [TopController::class, 'index'])
+->name('top');
+
+
+Route::get('/top/detail/{id}', [TopController::class, 'showDetail'])
+->name('showDetail');
+
+// お気に入り
+Route::middleware('auth')->group(function () {
+    Route::post('/favorites/{product}', [FavoriteController::class, 'store'])->name('favorites.store');
+    Route::delete('/favorites/{product}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+});
+// お気に入り追加後、トップに表示
+Route::get('/top/favorites', [TopController::class, 'favoriteList'])
+    ->middleware('auth')
+    ->name('favorites.list');
+
+    // カテゴリの送信先
+Route::get('/top/category/{category}', [TopController::class, 'showCategory'])
+    ->name('top.category');
+
+Route::get('/notifications/list', [ListController::class, 'index'])
+    ->name('notification.list');
+
+Route::get('/notifications/detail/{notification}', [ListController::class, 'show'])
+    ->name('notification.detail');
+
 
