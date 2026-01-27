@@ -1,15 +1,21 @@
 <?php
+require_once '../app/functions.php';
+// セッション再開
 session_start();
 
-///入力があった場合、一旦セッションに保存
-$_SESSION['name'] = $_POST['name'] ?? '';
+// POST送信されたデータを格納
+$name = $_POST['name'] ?? '';
+$age = $_POST['age'] ?? '';
+$gender = $_POST['gender'] ?? '';
+$content = $_POST['content'] ?? '';
 
-$_SESSION['age'] = $_POST['age'] ?? '';
+// セッションに保存
+$_SESSION['name'] = $name;
+$_SESSION['age'] = $age;
+$_SESSION['gender'] = $gender;
+$_SESSION['content'] = $content;
 
-$_SESSION['gender'] = $_POST['gender'] ?? ''; ///空だったら値が入らない
-
-$_SESSION['content'] = $_POST['content'] ?? '';
-
+// エラーメッセージ初期化
 $errors = [];
 
 if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
@@ -45,13 +51,9 @@ if (!empty($errors)) {
     header('Location:./work.php#inquiry_link');
     exit();
 }
-
-// エスケープ処理用関数
-function h($str)
-{
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
 ?>
+
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -69,7 +71,7 @@ function h($str)
                         <strong class="form_item_text">お名前</strong>
                     </div>
                     <div class="form_content">
-                        <?php echo h($_POST['name']); ?>
+                        <?= $name ?>
                     </div>
                 </div>
                 <div class="form_row">
@@ -77,18 +79,7 @@ function h($str)
                         <strong class="form_item_text">ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <?php
-                        $age_options = [
-                            "1" => '20歳未満',
-                            "2" => '20~29歳',
-                            "3" => '30~39歳',
-                            "4" => '40~49歳',
-                            "5" => '50~59歳',
-                            "6" => '60~69歳',
-                            "7" => '70歳以上'
-                        ];
-                        $age_value = isset($_POST['age']) ? $_POST['age'] : '';
-                        echo isset($age_options[$age_value]) ? h($age_options[$age_value]) : ''; ?>
+                        <?= $age ?>
                     </div>
                 </div>
                 <div class="form_row">
@@ -96,13 +87,7 @@ function h($str)
                         <strong class="form_item_text">性別</strong>
                     </div>
                     <div class="form_content">
-                        <?php
-                        $gender_options = [
-                            1 => '男性',
-                            2 => '女性'
-                        ];
-                        $gender_value = isset($_POST['gender']) ? (int) $_POST['gender'] : 0;
-                        echo isset($gender_options[$gender_value]) ? h($gender_options[$gender_value]) : ''; ?>
+                        <?= $gender ?>
                     </div>
                 </div>
                 <div class="form_row">
@@ -110,7 +95,7 @@ function h($str)
                         <strong class="form_item_text">お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <?php echo h($_POST['content']); ?>
+                        <?= $content ?>
                     </div>
                 </div>
             </div>

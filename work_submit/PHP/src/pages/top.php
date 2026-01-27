@@ -7,6 +7,21 @@ session_start();
 $inputInquiry = $_SESSION['inputInquiry'] ?? [];
 // エラーメッセージを取得
 $errors = $_SESSION['errors'] ?? [];
+// 年齢リスト
+$ages = [
+    '20' => '20歳未満',
+    '20~29' => '20~29歳',
+    '30~39' => '30~39歳',
+    '40~49' => '40~49歳',
+    '50~59' => '50~59歳',
+    '50~59' => '60~69歳',
+    '70' => '70歳以上'
+];
+// 性別リスト
+$genders = [
+    '男性' => '男性',
+    '女性' => '女性'
+];
 ?>
 
 <!DOCTYPE html>
@@ -187,7 +202,7 @@ $errors = $_SESSION['errors'] ?? [];
     </div>
     <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
     <div class="inquiry">
-        <form action="confirm.php" method="post">
+        <form action="confirm.php" method="POST">
             <form id="main_form">
                 <div class="form_contents">
                     <!-- 名前 -->
@@ -202,10 +217,11 @@ $errors = $_SESSION['errors'] ?? [];
                                 name="name"
                                 value="<?= h($inputInquiry['name'] ?? ''); ?>"
                             >
-                            <!-- エラーメッセージが格納されている場合表示 -->
+                            <!-- エラーメッセージ -->
                             <?php if (!empty($errors)): ?>
-                                <!-- お名前のエラーメッセージを表示 -->
-                                <div class="error"><?= $errors['name'] ?></div>
+                                <div class="error">
+                                    <?= $errors['name'] ?>
+                                </div>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -215,21 +231,12 @@ $errors = $_SESSION['errors'] ?? [];
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                            <select class="form_select" type="select" name="age">
-                                <option value="1" <?php ($old_input['age'] ?? '') === "1" ? 'selected' : '' ?>>20歳未満
-                                </option>
-                                <option value="2" <?php ($old_input['age'] ?? '') === "2" ? 'selected' : '' ?>>20~29歳
-                                </option>
-                                <option value="3" <?php ($old_input['age'] ?? '') === "3" ? 'selected' : '' ?>>30~39歳
-                                </option>
-                                <option value="4" <?php ($old_input['age'] ?? '') === "4" ? 'selected' : '' ?>>40~49歳
-                                </option>
-                                <option value="5" <?php ($old_input['age'] ?? '') === "5" ? 'selected' : '' ?>>50~59歳
-                                </option>
-                                <option value="6" <?php ($old_input['age'] ?? '') === "6" ? 'selected' : '' ?>>60~69歳
-                                </option>
-                                <option value="7" <?php ($old_input['age'] ?? '') === "7" ? 'selected' : '' ?>>70歳以上
-                                </option>
+                            <select class="form_select" name="age">
+                                <?php foreach ($ages as $age): ?>
+                                    <option value="<?= $age ?>">
+                                        <?= $age ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                             <?php if (!empty($errors['age'])): ?>
                                 <div class="error"><?= $errors['age'] ?></div>
@@ -242,21 +249,12 @@ $errors = $_SESSION['errors'] ?? [];
                             <strong class="form_item_text">性別</strong>
                         </div>
                         <div class="form_content">
-                            <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1"
-                                    <?php if (!empty($old_input['gender']) && $old_input['gender'] === '1') {
-                                        echo 'checked';
-                                    } ?>>
-                                <label for="radio1">男性</label>
-                            </div>
-                            <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2"
-                                <?php if (!empty($old_input['gender']) && $old_input['gender'] === '2') { echo 'checked'; } ?>>
-                                <label for="radio2">女性</label>
-                            </div>
-                            <?php if (!empty($errors)): ?>
-                                <div class="error"><?= $errors['gender'] ?></div>
-                            <?php endif; ?>
+                            <?php foreach ($genders as $key => $value): ?>
+                                <div>
+                                    <input class="form_radio" id="radio1" type="radio" name="gender" value="<?= $value ?>">
+                                    <label for="radio1"><?= $value ?></label>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
                     </div>
                     <!-- 問い合わせ -->
@@ -266,7 +264,7 @@ $errors = $_SESSION['errors'] ?? [];
                         </div>
                         <div class="form_content">
                             <textarea class="form_textarea" name="content"
-                                value="<?php echo htmlspecialchars($old_input['content'] ?? ''); ?>"></textarea>
+                                value="<?= h($old_input['content'] ?? ''); ?>"></textarea>
                             <?php if (!empty($errors)): ?>
                                 <div class="error"><?= $errors['content'] ?></div>
                             <?php endif; ?>
@@ -284,5 +282,4 @@ $errors = $_SESSION['errors'] ?? [];
     </footer>
     <script src="../js/top.js"></script>
 </body>
-
 </html>
