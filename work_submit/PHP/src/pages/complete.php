@@ -1,6 +1,6 @@
 <?php
 if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
-    header('Location:./work.php');
+    header('Location:./top.php');
     exit();
 }
 ?>
@@ -11,6 +11,6 @@ if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
 </head>
 <body>
     <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
-    <a href="work.php">トップへ戻る</a>
+    <a href="./top.php">トップへ戻る</a>
 </body>
 </html>

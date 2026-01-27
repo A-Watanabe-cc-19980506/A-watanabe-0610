@@ -7,6 +7,8 @@ session_start();
 $inputInquiry = $_SESSION['inputInquiry'] ?? [];
 // エラーメッセージを取得
 $errors = $_SESSION['errors'] ?? [];
+// 入力内容の削除
+unset($inputInquiry);
 // エラーメッセージの削除
 unset($_SESSION['errors']);
 // 年齢リスト
@@ -257,6 +259,11 @@ $genders = [
                                     <label for="radio1"><?= $value ?></label>
                                 </div>
                             <?php endforeach; ?>
+                            <?php if (!empty($errors['gender'])): ?>
+                                <p class="error">
+                                    <?= $errors['gender'] ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <!-- 問い合わせ -->

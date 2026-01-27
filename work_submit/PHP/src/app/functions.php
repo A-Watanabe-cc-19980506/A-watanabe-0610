@@ -6,7 +6,7 @@ function h ($str)
 }
 
 // 全角スペース＋半角スペースチェック
-function checkSpace ($value)
+function removeSpace ($value)
 {
-    return preg_replace('/^[\s　]+|[\s　]+$/u', '', $value);
+    return preg_replace('/[ 　\t]+/u', '', $value);
 }
