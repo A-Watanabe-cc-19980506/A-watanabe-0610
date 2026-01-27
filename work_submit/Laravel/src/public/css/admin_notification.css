@@ -101,3 +101,13 @@ p{
     display: inline;
 }
 
+.notice_title {
+    max-width: 300px;
+    display: block;  
+}
+
+.ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

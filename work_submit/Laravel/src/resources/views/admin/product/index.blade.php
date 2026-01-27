@@ -19,7 +19,7 @@
             @foreach ($products as $product)
             <tr>
                 <td>{{ $product->id }}</td>
-                <td>{{ $product->name }}</td>
+                <td class="product_name ellipsis">{{ $product->name }}</td>
                 <td>{{ $product->category->category }}</td>
                 <td>{{ $product->price }}</td>
                 <td>

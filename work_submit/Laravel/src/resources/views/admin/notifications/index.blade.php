@@ -20,7 +20,7 @@
         @foreach ($notices as $notice)
         <tr>
           <td>{{ $notice->id }}</td>
-          <td>{{ $notice->title }}</td>
+          <td class="notice_title ellipsis">{{ $notice->title }}</td>
           <td>{{ $notice->start_date }}</td>
           <td>{{ $notice->end_date }}</td>
           <td>
