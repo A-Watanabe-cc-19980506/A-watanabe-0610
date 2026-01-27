@@ -3,11 +3,17 @@ require_once '../app/functions.php';
 // セッション再開
 session_start();
 
+// 直接遷移してきた場合、「トップ画面」にリダイレクト
+if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
+    header('Location:./top.php');
+    exit();
+}
+
 // POST送信されたデータを格納
-$name = $_POST['name'] ?? '';
+$name = checkSpace($_POST['name'] ?? '');
 $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
-$content = $_POST['content'] ?? '';
+$content = checkSpace($_POST['content'] ?? '');
 
 // セッションに保存
 $_SESSION['name'] = $name;
@@ -18,26 +24,22 @@ $_SESSION['content'] = $content;
 // エラーメッセージ初期化
 $errors = [];
 
-if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
-    header('Location:./work.php');
-    exit();
-}
 // 必須項目の確認
-if (empty($_POST['name'])) {
+if (empty($name)) {
     $errors['name'] = 'この項目は必須です。';
 } elseif (30 < mb_strlen($_POST['name'], 'UTF-8')) {
     $errors['name'] = '30文字以内で入力してください。';
 }
 
-if (empty($_POST['age'])) {
+if (empty($age)) {
     $errors['age'] = 'この項目は必須です。';
 }
 
-if (empty($_POST['gender'])) {
+if (empty($gender)) {
     $errors['gender'] = 'この項目は必須です。';
 }
 
-if (empty($_POST['content'])) {
+if (empty($content)) {
     $errors['content'] = 'この項目は必須です。';
 } elseif (1000 < mb_strlen($_POST['content'], 'UTF-8')) {
     $errors['content'] = '1000文字以内で入力してください。';
@@ -48,7 +50,7 @@ if (!empty($errors)) {
     ///エラーメッセージをセッションに入れる
     $_SESSION['errors'] = $errors;
     $_SESSION['inputInquiry'] = $_POST;  ///入力保持
-    header('Location:./work.php#inquiry_link');
+    header('Location:./top.php#inquiry_link');
     exit();
 }
 ?>

@@ -7,6 +7,8 @@ session_start();
 $inputInquiry = $_SESSION['inputInquiry'] ?? [];
 // エラーメッセージを取得
 $errors = $_SESSION['errors'] ?? [];
+// エラーメッセージの削除
+unset($_SESSION['errors']);
 // 年齢リスト
 $ages = [
     '20' => '20歳未満',
