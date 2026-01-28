@@ -20,7 +20,7 @@
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea class="notification_textarea ellipsis" name="text" required maxlength="255">{{ old('text', $notice->text) }}</textarea>
+            <textarea class="notification_textarea" name="text" required maxlength="255">{{ old('text', $notice->text) }}</textarea>
             @error('text')
             <p class="error_msg">{{ $message }}</p>
             @enderror

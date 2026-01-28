@@ -69,6 +69,13 @@ p {
 }
 
 .ellipsis {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ellipsis_200px {
     max-width: 200px;
     white-space: nowrap;
     overflow: hidden;
