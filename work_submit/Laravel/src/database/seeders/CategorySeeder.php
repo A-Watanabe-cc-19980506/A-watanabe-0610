@@ -16,9 +16,9 @@ class CategorySeeder extends Seeder
     public function run()
     {
         $categories = [
-            'ファッション' => 'img/fashion.png',
-            'ホビー' => 'img/hobby.png',
-            '書籍' => 'img/book.png',
+            'ファッション' => 'img/category/fashion.jpg',
+            'ホビー' => 'img/category/toys.jpg',
+            '書籍' => 'img/category/books.jpg',
         ];
 
         foreach ($categories as $category => $category_img_path) {
