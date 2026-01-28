@@ -10,11 +10,7 @@ use App\Models\User;
 class LoginController extends Controller
 {
     // ログイン画面表示
-    public function showLogin(){
-        // if (Auth::check()){
-        //     return view('auth.logout');
-        // }
-        
+    public function showLogin(){        
         // 未ログイン
         return view('auth.login');
     }
@@ -31,7 +27,7 @@ class LoginController extends Controller
             $user = Auth::user(); // 現在のユーザー情報を取得
 
             // 管理者だったら
-            if ($user->role === 1){
+            if ($user->role === ROLE_ADMIN){
                 return redirect() -> route('admin.index');
             }
             // 一般ユーザー
