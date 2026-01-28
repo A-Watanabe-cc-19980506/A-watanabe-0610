@@ -14,7 +14,6 @@ class TopController extends Controller
     public function index()
     {
         $products = Product::all();
-        // $taxPrice = $product->taxed_price;
         $favoriteProducts = collect();
 
         if (auth()->check()) {
@@ -24,7 +23,6 @@ class TopController extends Controller
         $categories = Category::all();
 
         return view('top.top', compact('products', 'favoriteProducts', 'categories',
-        //  'taxPrice'
         ));
     }
 
