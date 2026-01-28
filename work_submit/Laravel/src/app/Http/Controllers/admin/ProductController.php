@@ -9,8 +9,6 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-  // $categories = Category::all()->toArray();
-  // return view('admin.product.add', compact('categories'));
     // 商品登録画面
   public function create()
   {
