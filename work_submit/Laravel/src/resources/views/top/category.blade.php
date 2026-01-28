@@ -71,7 +71,7 @@
                             </div>
                             <div class="product_bottom">
                                 <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
-                                <span class="product_price">&yen;{{ $product->price }}</span>
+                                <span class="product_price">&yen;{{ number_format($taxPrice) }}</span>
                             </div>
                         </div>
                     </a>

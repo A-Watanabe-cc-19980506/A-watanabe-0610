@@ -73,7 +73,7 @@
                     </span>
                 @endauth
 
-                <p><span class="price">&yen;{{ $product->price }}</span>(税込)</p>
+                <p><span class="price">&yen;{{ number_format($taxPrice) }}円（税込）</span>(税込)</p>
                 <div class="note">
                     <p><strong>注意事項</strong></p>
                     <p>発送にはご注文から最長で1週間かかります。</p>

@@ -1,16 +1,18 @@
 const icon = document.getElementById("fav_icon");
+let isTest = false;
 
 if (icon) {
     const favorited = icon.dataset.favorited === "1";
 
-    // 枠ハート固定
     icon.style.fontVariationSettings =
         '"FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24';
 
-    // 色だけ反映
     icon.style.color = favorited ? "red" : "black";
 
     icon.addEventListener("click", async () => {
+        if (isTest) return;
+
+        isTest = true;
         const token = document.querySelector('meta[name="csrf-token"]').content;
 
         const productId = icon.dataset.productId;
@@ -42,6 +44,8 @@ if (icon) {
             icon.dataset.favorited = before ? "1" : "0";
             icon.style.color = before ? "red" : "black";
             console.error("エラー", error);
+        } finally {
+            isTest = false;
         }
     });
 }

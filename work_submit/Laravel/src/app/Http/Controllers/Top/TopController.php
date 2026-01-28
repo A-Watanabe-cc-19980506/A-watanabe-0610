@@ -14,6 +14,7 @@ class TopController extends Controller
     public function index()
     {
         $products = Product::all();
+        // $taxPrice = $product->taxed_price;
         $favoriteProducts = collect();
 
         if (auth()->check()) {
@@ -22,7 +23,9 @@ class TopController extends Controller
 
         $categories = Category::all();
 
-        return view('top.top', compact('products', 'favoriteProducts', 'categories'));
+        return view('top.top', compact('products', 'favoriteProducts', 'categories',
+        //  'taxPrice'
+        ));
     }
 
 
@@ -30,15 +33,17 @@ class TopController extends Controller
     {
         $product = Product::findOrFail($id);
 
+        $taxPrice = $product->taxed_price;
+
         $isFavorited = false;
         if (auth()->check()) {
             $isFavorited = auth()->user()
                 ->favorites()
                 ->where('product_id', $product->id)
                 ->exists();
-        }
+        } 
 
-        return view('top.detail', compact('product', 'isFavorited'));
+        return view('top.detail', compact('product', 'isFavorited' ,'taxPrice'));
     }
 
     public function showCategory(Category $category)

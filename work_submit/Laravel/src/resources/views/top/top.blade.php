@@ -76,6 +76,7 @@
         <div id="list_content">
             <div class="triple_div_parent">
                 @foreach ($products as $product)
+                  
                     <div class="triple_div_child">
                         <a class="product_link" href="{{ route('showDetail', $product->id) }}">
                             <div class="product_list_div">
@@ -83,8 +84,8 @@
                                     <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
                                 </div>
                                 <div class="product_bottom">
-                                    <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
-                                    <span class="product_price">&yen;{{ $product->price }}</span>
+                                    <span class="product_name overflow">{{ $product->name }}</span>&nbsp;&nbsp;
+                                    <span class="product_price">&yen;{{ $product->taxed_price }}</span>
                                 </div>
                             </div>
                         </a>
@@ -110,7 +111,7 @@
                                     </div>
                                     <div class="product_bottom">
                                         <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
-                                        <span class="product_price">&yen;{{ $product->price }}</span>
+                                        <span class="product_price">&yen;{{ $product->taxed_price }}</span>
                                     </div>
                                 </div>
                             </a>

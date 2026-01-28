@@ -12,9 +12,6 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Top\ListController;
 
-use Illuminate\Support\Facades\Redirect;
-use Illuminate\Http\Request;
-
 use App\Http\Controllers\Top\TopController;
 use App\Http\Controllers\Top\FavoriteController;
 
