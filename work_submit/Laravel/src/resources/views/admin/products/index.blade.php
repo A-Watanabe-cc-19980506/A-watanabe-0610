@@ -21,7 +21,7 @@
             @foreach ($products as $product)
             <tr>
                 <td>{{ $product->id }}</td>
-                <td>{{ $product->name }}</td>
+                <td class="ellipsis">{{ $product->name }}</td>
                 <td>{{ $product->category }}</td>
                 <td>{{ $product->price }}</td>
                 <td>
@@ -31,7 +31,7 @@
                     <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="return confirm('削除しますか?')">削除</button>
+                        <button type="submit" class="link_button" onclick="return confirm('削除しますか?')">削除</button>
                     </form>
 
                 </td>

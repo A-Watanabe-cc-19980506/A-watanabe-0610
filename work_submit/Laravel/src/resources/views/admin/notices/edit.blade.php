@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -12,14 +13,14 @@
             @csrf
             @method('PUT')
             <label class="input_label" for="title">タイトル</label>
-            <input type="text" class="text_input_w100" name="title" value="{{ old('title', $notice->title) }}" required maxlength="255">
+            <input type="text" class="text_input_w100 ellipsis" name="title" value="{{ old('title', $notice->title) }}" required maxlength="255">
             @error('title')
             <p class="error_msg">{{ $message }}</p>
             @enderror
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea class="notification_textarea" name="text" required maxlength="255">{{ old('text', $notice->text) }}</textarea>
+            <textarea class="notification_textarea ellipsis" name="text" required maxlength="255">{{ old('text', $notice->text) }}</textarea>
             @error('text')
             <p class="error_msg">{{ $message }}</p>
             @enderror

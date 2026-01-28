@@ -20,8 +20,8 @@
             </tr>
             @foreach ($notices as $notice)
             <tr>
-                <td>{{ $notice->id }}</td>
-                <td>{{ $notice->title }}</td>
+                <td class="ellipsis">{{ $notice->id }}</td>
+                <td class="ellipsis">{{ $notice->title }}</td>
                 <td>{{ $notice->start_at }}</td>
                 <td>{{ $notice->end_at }}</td>
                 <td>
@@ -31,7 +31,7 @@
                     <form action="{{ route('admin.notices.destroy', $notice->id) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="return confirm('削除しますか?')">削除</button>
+                        <button type="submit" class="link_button" onclick="return confirm('削除しますか?')">削除</button>
                     </form>
 
                 </td>

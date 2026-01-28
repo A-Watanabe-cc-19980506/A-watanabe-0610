@@ -25,7 +25,7 @@ class UpdateProductRequest extends FormRequest
     {
         return [
             'name' => 'required|max:255',
-            'price' => 'required|digits_between:1,9',
+            'price' => 'required|regex:/^[1-9][0-9]{0,8}$/',
         ];
     }
 

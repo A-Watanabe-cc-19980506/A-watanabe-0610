@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -30,7 +31,7 @@
       <br>
       <label class="input_label" for="price">価格</label>
       <br>
-      <input class="text_input_w100" type="number" name="price" required digits_between:1,9>
+      <input class="text_input_w100" type="number" name="price" required min="1" max="999999999">
       @error('price')
       <p class="error_msg">{{ $message }}</p>
       @enderror

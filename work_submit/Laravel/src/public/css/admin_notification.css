@@ -102,3 +102,21 @@ p{
 .error_msg{
     color:red;
 }
+
+.ellipsis {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.link_button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #0066cc;
+    text-decoration: underline;
+    font-size: inherit;
+    cursor: pointer;
+}

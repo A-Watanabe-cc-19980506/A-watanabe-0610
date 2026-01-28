@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -12,13 +13,13 @@
             @csrf
             @method('PUT')
             <label class="input_label" for="name">商品名</label>
-            <input type="text" class="text_input_w100" name="name" id="name" value="{{ old('name', $product->name) }}" required maxlength="255">
+            <input type="text" class="text_input_w100 ellipsis" name="name" id="name" value="{{ old('name', $product->name) }}" required maxlength="255">
             @error('name')
             <p class="error_msg">{{ $message }}</p>
             @enderror
             <br>
             <label class="input_label" for="price">値段</label>
-            <input type="number" class="text_input_w100" name="price" id="price" value="{{ old('price', $product->price) }}" required digits_between:1,9>
+            <input type="number" class="text_input_w100" name="price" id="price" value="{{ old('price', $product->price) }}" required min="1" max="999999999">
             @error('price')
             <p class="error_msg">{{ $message }}</p>
             @enderror

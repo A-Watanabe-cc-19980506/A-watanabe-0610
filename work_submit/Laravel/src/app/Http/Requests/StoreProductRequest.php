@@ -27,7 +27,7 @@ class StoreProductRequest extends FormRequest
             //商品登録のバリデーション
             'category_id' => 'required|exists:categories,id',
             'name'        => 'required|max:255',
-            'price'       => 'required|digits_between:1,9',
+            'price'       => 'required|regex:/^[1-9][0-9]{0,8}$/',
             'image_path'  => 'required|image'
         ];
     }
