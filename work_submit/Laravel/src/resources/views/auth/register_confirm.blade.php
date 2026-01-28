@@ -77,11 +77,9 @@
       <input type="hidden" name="last_name_kanji" value="{{session('register_data.last_name_kanji')}}">
       <input type="hidden" name="first_name_kanji" value="{{session('register_data.first_name_kanji')}}">
       <input type="hidden" name="email" value="{{session ('register_data.email')}}">
-
-      <form method='get' action="{{ route('register.form') }}">
-        <button type="submit" class="submit_btn btn_blue">戻る</button>
-      </form>
-    <!-- </form> -->
+        
+      <button type="submit" class="submit_btn btn_blue">戻る</button>
+    </form>
   </div>
 </body>
 </html>

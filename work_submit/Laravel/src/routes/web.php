@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\User\UserController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,20 +26,28 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
 
 
 // ユーザー画面
-Route::get('/',[ControllerUser::class,'top']);
+Route::get('/',[UserController::class,'user']) -> name('user');
+
+// ログイン後
+// Route::get('/top',[UserController::class,'top']) -> name('top');
 
 // 会員登録フォーム
 Route::get('/register',[RegisterController::class,'showRegister']) -> name('register.form');
+
+Route::post('/register',[RegisterController::class,'back']) -> name('register.back');
 // 確認画面
-Route::post('/register/confirm',[RegisterController::class,'confirm']) -> name('register.confirm');
-// 戻る
-Route::post('/register/back',[RegisterController::class,'back']) -> name('register.back');
+Route::post('/confirm',[RegisterController::class,'confirm']) -> name('register.confirm');
+
+
 // 登録完了
-Route::post('/register/complete',[RegisterController::class,'complete']) -> name('register.complete');
+Route::post('/complete',[RegisterController::class,'complete']) -> name('register.complete');
 
 // ログイン画面
 Route::get('/login',[LoginController::class,'showLogin']) -> name('showlogin');
 // ログイン認証
 Route::post('/login',[LoginController::class,'login']) -> name('login');
 // ログアウト
-Route::post('/logout',[LoginController::class,'logout']);   
+// Route::post('/logout',[LoginController::class,'logout']) -> name('logout');
+
+// お知らせ画面
+Route::get('/user',[UserController::class,'info']) -> name('info');

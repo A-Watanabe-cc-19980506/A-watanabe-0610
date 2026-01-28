@@ -11,7 +11,8 @@
 <body>
   <div id ="container">
     <p class="title">ログイン</p>
-    <form method="post" action="{{route('showlogin')}}">
+    
+    <form method="post" action="{{route('login')}}">
       @csrf
       <div class = "input_row">
         <label class="input_label" for="email">メールアドレス</label>
@@ -29,3 +30,4 @@
     <a class="regist_link" href="{{ route('register.form')}}">会員登録がまだの方はこちら</a>
   </div>
 </body>
+</html>

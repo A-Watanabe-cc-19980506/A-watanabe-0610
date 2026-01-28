@@ -11,14 +11,38 @@ class LoginController extends Controller
 {
     // ログイン画面表示
     public function showLogin(){
-        if (Auth::check()){
-            return view('auth.logout');
-        }
+        // if (Auth::check()){
+        //     return view('auth.logout');
+        // }
+        
+        // 未ログイン
         return view('auth.login');
     }
 
     public function login(LoginRequest $request){
 
+        // バリテーション済のデータを取得
         $credentials = $request->validated();
+
+        // 認証
+        if (Auth::attempt($credentials)){
+            $request -> session() -> regenerate();
+            // ユーザーは認証のみ
+            $user = Auth::user(); // 現在のユーザー情報を取得
+
+            // 管理者だったら
+            if ($user->role === 1){
+                return redirect() -> route('admin.index');
+            }
+            // 一般ユーザー
+            return redirect() -> route('user');
+        }
     }
+
+    // ログアウト
+    // public function logout(Request $request){
+
+    //     Auth::logout();
+    //     return redirect () -> rote('user');
+    // }
 }
