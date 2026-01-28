@@ -47,7 +47,7 @@ Route::get('/login',[LoginController::class,'showLogin']) -> name('showlogin');
 // ログイン認証
 Route::post('/login',[LoginController::class,'login']) -> name('login');
 // ログアウト
-// Route::post('/logout',[LoginController::class,'logout']) -> name('logout');
+Route::post('/logout',[LoginController::class,'logout']) -> name('logout');
 
 // お知らせ画面
 Route::get('/user',[UserController::class,'info']) -> name('info');

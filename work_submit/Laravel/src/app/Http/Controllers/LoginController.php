@@ -37,12 +37,21 @@ class LoginController extends Controller
             // 一般ユーザー
             return redirect() -> route('user');
         }
+
+        // エラー
+        return back()->withErrors([
+            'password' => '入力された情報に誤りがあります。',
+        ])->withInput();
     }
 
     // ログアウト
-    // public function logout(Request $request){
+    public function logout(Request $request){
 
-    //     Auth::logout();
-    //     return redirect () -> rote('user');
-    // }
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        
+        return redirect () -> route('user');
+    }
 }

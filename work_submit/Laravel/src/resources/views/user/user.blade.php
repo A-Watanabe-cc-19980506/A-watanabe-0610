@@ -27,7 +27,12 @@
 
         @auth
           <li class="header_li"><a class="li_a" href="{{route('info')}}">お知らせ</a></li>
-          <li class="header_li"><a class="li_a" href="{{route('login')}}">ログアウト</a></li>
+          <form method="post" action="{{route('logout')}}">
+            @csrf
+            <button type="submit" class="li_a" style="background:none;border:none;cursor:pointer;">
+              ログアウト
+            </button>
+          </form>
         @endauth
       </ul>
     </div>

@@ -13,6 +13,10 @@
     <p class="title">ログイン</p>
     
     <form method="post" action="{{route('login')}}">
+      @if ($errors->has('password'))
+        <p class="error">{{ $errors->first('password') }}</p>
+      @endif
+
       @csrf
       <div class = "input_row">
         <label class="input_label" for="email">メールアドレス</label>
