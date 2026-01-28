@@ -5,6 +5,7 @@ use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\admin\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,6 +24,41 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/', 'admin\AdminController@index')->name('index');
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  //追記（ここは削除行）
+//商品登録画面表示　管理者の場所に記載あり
+//DBにデータ保存
+  Route::post('/product', 'admin\ProductController@store')
+    ->name('product.store');
+
+  //商品一覧・詳細・削除機能
+//商品一覧画面表示
+  Route::get('/product', 'admin\ProductController@index')
+    ->name('product.index');
+  //商品詳細表示
+  Route::get('/product/{product}', 'admin\ProductController@show')
+    ->name('product.show');
+  //商品削除
+  Route::delete('/product/{product}', 'admin\ProductController@destroy')
+    ->name('product.destroy');
+  //商品削除後のトップへ更新
+  Route::get('/product', 'admin\ProductController@index')
+    ->name('product.index');
+
+  //商品詳細画面・機能実装
+//商品詳細表示
+  Route::get('/product/{product}', 'admin\ProductController@show')
+    ->name('product.show');
+  //商品更新実行
+  Route::put('/product/{product}', 'admin\ProductController@update')
+    ->name('product.update');
+  //更新後トップへ戻る
+  Route::get('/product', 'admin\ProductController@index')
+    ->name('product.index');
+  //商品詳細の戻るボタン
+  Route::get('/product', 'admin\ProductController@index')
+    ->name('product.index');
+  //お知らせ登録画面
+  //お知らせ登録画面
 });
 
 //トップページの表示
@@ -50,3 +86,4 @@ Route::post('/logout', 'LoginController@logout')
 //ログアウト後画面表示
 Route::get('/', 'UserController@index')
   ->name('user.index');
+

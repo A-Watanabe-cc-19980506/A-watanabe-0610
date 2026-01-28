@@ -13,28 +13,31 @@ class Product extends Model
     use SoftDeletes;
 
     protected $fillable = [
+        'id',
         'name',
         'price',
         'image_path',
         'category_id',
-        'description',
     ];
 
     protected $appends = [
         'category',
-        'taxed_price'
+        'catagory_img_path',
     ];
 
-    public function category(){
-        return $this->belongsTo('App\Models\Category');
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+    public function show()
+    {
+        $products = Product::with('category')->get(); // 一覧取得
+        return view('admin.product.table', compact('products'));
     }
 
-    public function getCategoryAttribute(){
+    public function getCategoryAttribute()
+    {
         return Category::find($this->category_id)->category;
     }
 
-    public function getTaxedPriceAttribute(){
-        return $this->price * 1.10;
-    }
-    
 }

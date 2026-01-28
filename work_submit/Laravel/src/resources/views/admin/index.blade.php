@@ -11,7 +11,7 @@
       <a class="btn_product" href="{{ route('admin.product.add') }}">商品登録</a>
     </div>
     <div class="btns">
-      <a class="btn_product" href="">商品一覧</a>
+      <a class="btn_product" href=" {{ route('admin.product.index') }}">商品一覧</a>
     </div>
     <div class="btns">
       <a class="btn_notification" href="">お知らせ登録</a>
