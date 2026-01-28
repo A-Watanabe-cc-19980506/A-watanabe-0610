@@ -16,7 +16,7 @@
     color:white;
     background-color: red;
     border:none;
-    height: 5.6%;
+    height: 48px;
     font-weight: bold;
 }
 
@@ -54,7 +54,7 @@
     width: 100%;
     border: solid 1px lightgray;
     margin-bottom: 30px;
-    height: 5.6%;
+    height: 48px;
 }
 
 .input_label{
@@ -69,7 +69,7 @@
     align-items: center;
     color: #FFF;
     background: rgb(0,100,255);
-    height:5.6%;
+    height:48px;
     width: 100%;
     font-weight: bold;
     font-size: 0.85rem;
@@ -82,7 +82,7 @@
     align-items: center;
     color: #FFF;
     background: rgb(255,0,0);
-    height:5.6%;
+    height:48px;
     width: 100%;
     font-weight: bold;
     font-size: 0.85rem;
@@ -96,7 +96,7 @@
     align-items: center;
     color: #FFF;
     background: rgb(0,100,255);
-    height:5.6%;
+    height:48px;
     width: 100%;
     font-weight: bold;
     font-size: 0.85rem;
@@ -109,5 +109,5 @@
 }
 
 .notice_textarea {
-    height: 11.2%;
+    height: 100px;
 }

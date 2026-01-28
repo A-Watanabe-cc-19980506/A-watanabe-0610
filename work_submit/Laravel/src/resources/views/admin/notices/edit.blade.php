@@ -39,6 +39,7 @@
             <br>
             <input class="submit_btn" type="submit" value="更新">
         </form>
+        <br>
         <div class="back_btn">
             <a href="{{ route('admin.notices.index') }}">戻る</a>
         </div>

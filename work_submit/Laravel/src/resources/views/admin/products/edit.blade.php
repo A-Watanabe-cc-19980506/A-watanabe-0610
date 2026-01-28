@@ -31,6 +31,7 @@
             <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="product_div">
             <input class="submit_btn" type="submit" value="更新">
         </form>
+        <br>
         <div class="back_btn">
             <a href="{{ route('admin.products.index') }}">戻る</a>
         </div>
