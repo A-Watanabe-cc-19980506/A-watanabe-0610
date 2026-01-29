@@ -51,7 +51,7 @@ class RegisterRequest extends FormRequest
             'first_name_kanji.required'=>'名は必ず入力してください。',
             'first_name_kanji.max'=>'名は30文字以内で入力してください。',
             // メール
-            'email.reqiored'=>'メールアドレスは必ず入力してください',
+            'email.required'=>'メールアドレスは必ず入力してください',
             'email.unique'=>'このメールアドレスはすでに使用されています。',  
             // パスワード
             'password.required'=>'パスワードは必ず入力してください。',
