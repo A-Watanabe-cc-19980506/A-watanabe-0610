@@ -13,18 +13,19 @@
 
 .top_btn a,
 .login_btn a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
+    display: block;         
+    text-align: center;
+    line-height: 30px;       
     height: 30px;
     width: 100%;
+    color: #fff;
     font-weight: bold;
     text-decoration: underline;
     text-decoration-color: white;
     text-decoration-thickness: 1px;
     margin-bottom: 30px;
 }
+
 
 .top_btn a {
     background: rgb(255, 0, 0);

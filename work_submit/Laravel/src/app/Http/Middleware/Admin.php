@@ -15,7 +15,7 @@ class Admin
             !auth()->check() ||
             auth()->user()->role !== User::ROLE_ADMIN
         ) {
-            abort(403);
+            return redirect()->route('top');
         }
 
         return $next($request);

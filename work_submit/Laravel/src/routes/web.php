@@ -6,6 +6,9 @@ use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\RegisterController; 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\admin\NotificationController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,10 +22,14 @@ use App\Http\Controllers\UserController;
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.' ,'middleware' => 'admin'], function(){
-  // 管理画面トップ
-  Route::get('/', [AdminController::class, 'index'])->name('index');
-  // 商品登録画面
-  Route::get('/product/add',  [ProductController::class, 'add'])->name('product.add');
+    // 管理画面トップ
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+
+    // 商品管理
+    Route::resource('products', ProductController::class);
+
+    // お知らせ管理
+    Route::resource('notifications', NotificationController::class);
 });
 
 // 会員登録画面
@@ -54,3 +61,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // 未ログイン用トップ画面
 Route::get('/top', function () {return view('user.top');})->name('top');
 
+Route::get('/product/{product}', [UserController::class, 'show'])
+    ->name('product.show');
+
+Route::get('/', [HomeController::class, 'index'])->name('user.index');

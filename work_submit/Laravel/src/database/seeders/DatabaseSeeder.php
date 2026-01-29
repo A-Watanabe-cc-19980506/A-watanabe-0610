@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
          // UserSeeder を呼び出す
         $this->call([
             UserSeeder::class,
+            CategorySeeder::class,
         ]);
     }
 }
