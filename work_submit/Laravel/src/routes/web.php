@@ -6,6 +6,7 @@ use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\RegisterController; 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\admin\NotificationController;
 
 /*
@@ -60,3 +61,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // 未ログイン用トップ画面
 Route::get('/top', function () {return view('user.top');})->name('top');
 
+Route::get('/product/{product}', [UserController::class, 'show'])
+    ->name('product.show');
+
+Route::get('/', [HomeController::class, 'index'])->name('user.index');

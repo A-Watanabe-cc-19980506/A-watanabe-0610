@@ -72,7 +72,7 @@ p{
 
 .notification_table th {
     text-align: left;
-    padding-right: 60px;
+    
 }
 
 .notification_table td {
@@ -94,8 +94,6 @@ p{
     cursor: pointer;
     font-size: 1em;
 }
-
-
 
 .notification_table td form {
     display: inline;

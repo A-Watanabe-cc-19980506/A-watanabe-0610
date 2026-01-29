@@ -51,7 +51,7 @@ class ProductController extends Controller
     return view('admin.product.product_edit', compact('product', 'categories'));
   }
   //更新
-  public function update(RegistProductRequest $request, $id)
+  public function update(Request $request, $id)
   {
     $request->validate([
         'name' => 'required|max:255',

@@ -26,7 +26,7 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" >
+        <input class="text_input_w100" type="text" name="name" required maxlength="255">
         <br>
         @error('name')
           <div class="error">{{ $message }}</div>
@@ -34,7 +34,7 @@
 
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" >
+        <input class="text_input_w100" type="number" name="price" required min="0" max="999999999">
         <br>
         @error('price')
           <div class="error">{{ $message }}</div>
