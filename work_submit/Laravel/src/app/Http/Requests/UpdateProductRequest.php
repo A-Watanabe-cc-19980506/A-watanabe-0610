@@ -36,7 +36,7 @@ class UpdateProductRequest extends FormRequest
             'name.max'             => '商品名は255文字以内で入力してください。',
 
             'price.required'       => '価格は必ず入力してください。',
-            'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
+            'price.regex' => '価格は1桁から9桁の間で指定してください。',
         ];
     }
 }

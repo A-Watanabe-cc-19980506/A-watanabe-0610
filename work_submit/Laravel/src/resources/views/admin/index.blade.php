@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <title>管理画面トップ</title>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
