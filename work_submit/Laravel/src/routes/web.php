@@ -5,8 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\admin\AdminController;
-use App\Http\Controllers\Admin\ProductController;
-
+use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\admin\NoticeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,8 +27,13 @@ Route::group([
 ], function () {
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
-  // 商品登録画面
-  Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+  // 商品管理（show は使わない）
+  Route::resource('products', ProductController::class)
+    ->except(['show']);
+
+  // お知らせ管理（show は使わない）
+  Route::resource('notices', NoticeController::class)
+    ->except(['show']);
 });
 
 

@@ -1,0 +1,129 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.text_input_w100 {
+    width: 100%;
+    border: solid 1px lightgray;
+    margin-bottom: 30px;
+    height: 48px;
+}
+
+.product_div {
+    width: 50%;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+p {
+    margin: 0;
+}
+
+.submit_btn {
+    margin-top: 30px;
+    width: 100%;
+    border: none;
+    background-color: red;
+    color: white;
+    font-weight: bold;
+    height: 48px;
+    font-size: 0.85rem;
+    text-decoration: underline;
+}
+
+.submit_btn:hover {
+    cursor: hand;
+}
+
+.back_btn a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0, 100, 255);
+    height: 48px;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.notification_table th {
+    text-align: left;
+    padding-right: 60px;
+}
+
+.notification_textarea {
+    width: 100%;
+    border: solid 1px lightgray;
+    resize: none;
+    height: 200px;
+}
+
+.submit_btn {
+    width: 100%;
+    border: none;
+    background-color: red;
+    color: white;
+    font-weight: bold;
+    height: 48px;
+    font-size: 0.85rem;
+    text-decoration: underline;
+}
+
+.submit_btn:hover {
+    cursor: hand;
+}
+
+.back_btn a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0, 100, 255);
+    height: 48px;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.error_msg {
+    color: red;
+}
+
+.ellipsis {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ellipsis_200px {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.link_button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #0066cc;
+    text-decoration: underline;
+    font-size: inherit;
+    cursor: pointer;
+}
