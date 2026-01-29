@@ -33,6 +33,7 @@ class UpdateProductRequest extends FormRequest
     {
         return [
             'name.required'        => '商品名は必ず入力してください。',
+            'name.max'             => '商品名は255文字以内で入力して下さい。',
 
             'price.required'       => '価格は必ず入力してください。',
             'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
