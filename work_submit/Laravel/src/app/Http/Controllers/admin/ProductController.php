@@ -3,6 +3,7 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RegistProductRequest;
+use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -51,13 +52,8 @@ class ProductController extends Controller
     return view('admin.product.product_edit', compact('product', 'categories'));
   }
   //更新
-  public function update(Request $request, $id)
+  public function update(UpdateProductRequest $request, $id)
   {
-    $request->validate([
-        'name' => 'required|max:255',
-        'price' => 'required|digits_between:1,9',
-    ]);
-
     $product = Product::findOrFail($id);
     $product->name = $request->name;
     $product->price = $request->price;
