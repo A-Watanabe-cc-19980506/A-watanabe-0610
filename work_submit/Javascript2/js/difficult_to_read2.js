@@ -81,14 +81,14 @@ const menuAnchor = document.getElementsByClassName('grobal_link');
 const menuAnc = document.getElementsByClassName('grobal_anchor');
 
 menuAnchor[3].addEventListener('click', () => {
-  document.getElementById('nav-input').checked = false;
+  document.getElementById('input_nav').checked = false;
 }
 );
 menuAnchor[4].addEventListener('click', () => {
-  document.getElementById('nav-input').checked = false;
+  document.getElementById('input_nav').checked = false;
 }
 );
 menuAnchor[5].addEventListener('click', () => {
-  document.getElementById('nav-input').checked = false;
+  document.getElementById('input_nav').checked = false;
 }
 );

@@ -7,7 +7,7 @@ html {
   width: 100%;
   height: 10%;
   top: 0;
-  z-index: 10000;
+  z-index: 9000;
   display: flex;
   justify-content: space-between;
   background-color: aliceblue;
@@ -338,7 +338,7 @@ html {
   font-size: 2.6vw;
   /* font-size: 40px; */
   margin: 20px 0 0 0;
-  text-shadow: 1px 1px 2px black;
+  /*text-shadow: 1px 1px 2px black;*/
 }
 
 .content_subtitle{
@@ -346,7 +346,7 @@ html {
   font-family: Serif;
   font-size: 1.6vw;
   margin: 0;
-  text-shadow: 1px 1px 2px black;
+  /*text-shadow: 1px 1px 2px black;*/
 }
 
 .content_ul{
@@ -360,7 +360,7 @@ html {
   overflow-wrap: normal;
   font-size: 1.3vw;
   padding-bottom: 10px;
-  text-shadow: 1px 1px 2px black;
+  /*text-shadow: 1px 1px 2px black;*/
 }
 
 .select_area{
@@ -530,7 +530,7 @@ footer{
     /* 400px以下の幅の場合に適応される */
   
     #nav-drawer{
-      z-index: 10002;
+      z-index: 9000;
     }
   
     .top_text {
@@ -569,17 +569,17 @@ footer{
   
     .content_title{
       font-size: 8vw;
-      text-shadow: 1px 1px 2px black;
+      /*text-shadow: 1px 1px 2px black;*/
     }
     
     .content_subtitle{
       font-size: 4.9vw;
-      text-shadow: 1px 1px 2px black;
+      /*text-shadow: 1px 1px 2px black;*/
     }
   
     .slider_text{
       font-size: 4vw;
-      text-shadow: 1px 1px 2px black;
+      /*text-shadow: 1px 1px 2px black;*/
       padding-bottom: 0px;
     }
    
