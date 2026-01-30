@@ -27,7 +27,7 @@ class LoginController extends Controller
             $user = Auth::user(); // 現在のユーザー情報を取得
 
             // 管理者だったら
-            if ($user->role === ROLE_ADMIN){
+            if ($user->role === User::ROLE_ADMIN){
                 return redirect() -> route('admin.index');
             }
             // 一般ユーザー
