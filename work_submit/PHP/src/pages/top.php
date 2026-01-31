@@ -8,7 +8,7 @@ $inputInquiry = $_SESSION['inputInquiry'] ?? [];
 // エラーメッセージを取得
 $errors = $_SESSION['errors'] ?? [];
 // 入力内容の削除
-unset($inputInquiry);
+unset($_SESSION['inputInquiry']);
 // エラーメッセージの削除
 unset($_SESSION['errors']);
 // 年齢リスト
@@ -18,7 +18,7 @@ $ages = [
     '30~39' => '30~39歳',
     '40~49' => '40~49歳',
     '50~59' => '50~59歳',
-    '50~59' => '60~69歳',
+    '60~59' => '60~69歳',
     '70' => '70歳以上'
 ];
 // 性別リスト
@@ -219,7 +219,7 @@ $genders = [
                                 class="form_input"
                                 type="text"
                                 name="name"
-                                value="<?= h($inputInquiry['name'] ?? ''); ?>"
+                                value="<?= $inputInquiry['name'] ? h($inputInquiry['name']) : '' ?>"
                             >
                             <!-- エラーメッセージ -->
                             <?php if (!empty($errors)): ?>
@@ -237,7 +237,7 @@ $genders = [
                         <div class="form_content">
                             <select class="form_select" name="age">
                                 <?php foreach ($ages as $age): ?>
-                                    <option value="<?= $age ?>">
+                                    <option value="<?= $age ?>" <?= $inputInquiry['age'] === $age ? 'selected' : '' ?>>
                                         <?= $age ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -253,15 +253,21 @@ $genders = [
                             <strong class="form_item_text">性別</strong>
                         </div>
                         <div class="form_content">
-                            <?php foreach ($genders as $key => $value): ?>
+                            <?php foreach ($genders as $gender): ?>
                                 <div>
-                                    <input class="form_radio" id="radio1" type="radio" name="gender" value="<?= $value ?>">
-                                    <label for="radio1"><?= $value ?></label>
+                                    <input 
+                                      class="form_radio" 
+                                      id="radio1" 
+                                      type="radio" 
+                                      name="gender" 
+                                      value="<?= $gender ?>" <?= $inputInquiry['gender'] === $gender ? 'checked' : '' ?>
+                                    >
+                                    <label for="radio1"><?= $gender ?></label>
                                 </div>
                             <?php endforeach; ?>
                             <?php if (!empty($errors['gender'])): ?>
                                 <p class="error">
-                                    <?= $errors['gender'] ?>
+                                  <?= $errors['gender'] ?>
                                 </p>
                             <?php endif; ?>
                         </div>
@@ -272,8 +278,7 @@ $genders = [
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content"
-                                value="<?= h($old_input['content'] ?? ''); ?>"></textarea>
+                            <textarea class="form_textarea" name="content"><?= $inputInquiry['content'] ? h($inputInquiry['content']) : '' ?></textarea>
                             <?php if (!empty($errors)): ?>
                                 <div class="error"><?= $errors['content'] ?></div>
                             <?php endif; ?>

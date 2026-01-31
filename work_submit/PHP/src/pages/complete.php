@@ -1,9 +1,11 @@
 <?php
-if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header('Location:./top.php');
     exit();
 }
 ?>
+
+<!DOCTYPE html>
 <html>
 <head>
     <title>お問い合わせ完了</title>

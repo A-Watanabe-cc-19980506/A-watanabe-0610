@@ -4,7 +4,7 @@ require_once '../app/functions.php';
 session_start();
 
 // 直接遷移してきた場合、「トップ画面」にリダイレクト
-if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header('Location:./top.php');
     exit();
 }
