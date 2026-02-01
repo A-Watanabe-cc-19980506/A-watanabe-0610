@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html>
 
 <head>
@@ -22,14 +21,14 @@
                 <tr>
                     <td>{{ $product->id }}</td>
                     <td>{{ $product->name }}</td>
-                    <td>{{ $product->category_id->category ?? '' }}</td>
+                    <td>{{ $product->category->category }}</td>
                     <td>{{ $product->price }}</td>
                     <td><a href="{{ route('admin.product.show', $product->id) }}">詳細</a></td>
                     <td>
                         <form action="{{ route('admin.product.destroy', $product->id) }}" method="POST">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" onclick="alert('削除しますか？')">削除</button>
+                            <button class="delete-link" type="submit" onclick="alert('削除しますか？')">削除</button>
                         </form>
                     </td>
                 </tr>

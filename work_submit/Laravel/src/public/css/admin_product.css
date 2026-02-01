@@ -67,3 +67,11 @@ p {
 .error_msg {
     color: red;
 }
+
+.delete-link {
+    background: none;
+    border: none;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+}

@@ -1,30 +1,33 @@
 <html>
 
 <head>
-  <title>商品商品詳細</title>
+  <title>商品詳細</title>
   <link rel="stylesheet" href="{{ asset('/css/admin_product.css') }}">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
 <body>
   <div id="container">
-    <form method="post" action="{{ route('admin.product.store') }}" enctype="multipart/form-data">
-      {{ csrf_field() }}
+    <form method="post" action="{{ route('admin.product.update', ['product' => $product->id]) }}"
+      enctype="multipart/form-data">
+      @csrf
+      @method('PUT')
       <label class="input_label" for="name">商品名</label>
-      <input class="text_input_w100" type="text" name="name" required value="{{ old('name', $product->name ?? '') }}">
+      <input class="text_input_w100" type="text" name="name" required value="{{ old('name', $product->name) }}">
       <br>
       <label class="input_label" for="price">価格</label>
       <br>
       <input class="text_input_w100" type="number" name="price" required
         value="{{ old('price', $product->price ?? '') }}">
       <br>
-      <label class="input_label" for="category_id">カテゴリー</label>
-      <>
-      </>
+      <label class="input_label">カテゴリー</label>
+      <p>{{ $product->category->category }}</p>
       <br>
-      <label class="input_label" for="image_path">商品画像</label>
-      <>
-      </>
+      <label class="input_label">カテゴリー画像</label>
+      <br>
+      <img class="product_div" src="{{ asset('img/category/' . $product->category->category_img_path) }}">
+      <img>
+
       <br>
       <input class="submit_btn" type="submit" value="更新">
     </form>

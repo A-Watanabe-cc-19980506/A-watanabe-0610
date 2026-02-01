@@ -12,7 +12,7 @@
         @error('login')
             <li>{{ $message }}</li>
         @enderror
-        <form method="post" action="{{ route('login') }}">
+        <form method="post" action="{{ route('post.login') }}">
             @csrf
             <label class="input_label" for="email">メールアドレス</label>
             <br>

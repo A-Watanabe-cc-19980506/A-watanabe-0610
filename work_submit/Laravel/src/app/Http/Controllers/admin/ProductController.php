@@ -20,10 +20,10 @@ class ProductController extends Controller
   {
     // バリデーション
     $validated = $request->validate([
-      'name' => 'required',
-      'category_id' => 'required',
-      'price' => 'required',
-      'image_path' => 'required',
+      'name' => ['required', 'string', 'max:255'],
+      'category_id' => ['required', 'exisrs:categories,id'],
+      'price' => ['required', 'digits_between:1,9'],
+      'image_path' => ['required', 'image'],
     ]);
 
     // DB保存処理
@@ -41,25 +41,30 @@ class ProductController extends Controller
   public function index()
   {
     $products = Product::with('category')->get();
-
     return view('admin.product.table', compact('products'));
   }
 
   //商品詳細表示
   public function show(Product $product)
   {
+    $product->load('category');
     return view('admin.product.detail', compact('product'));
   }
 
   //商品詳細更新
-  public function update(Product $productModel, Request $product)
+  public function update(Request $request, Product $product)
   {
-    $productModel->update([
-      'name' => $product->name,
-      'price' => $product->price,
+    $product->validate([
+      'category_id' => 'required|exists:categories,id',
+      'name' => $request->name,
     ]);
 
-    return redirect('admin/product');
+    $product->update([
+      'name' => $request->name,
+      'price' => $request->price,
+    ]);
+
+    return redirect()->route('admin.product.index');
 
   }
 
