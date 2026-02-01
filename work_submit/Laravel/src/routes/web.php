@@ -25,14 +25,10 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   Route::get('/', 'admin\AdminController@index')->name('index');
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
-  //追記（ここは削除行）
-//商品登録画面表示　管理者の場所に記載あり
-//DBにデータ保存
+  //商品登録をDBにデータ保存
   Route::post('/product', 'admin\ProductController@store')
     ->name('product.store');
-
-  //商品一覧・詳細・削除機能
-//商品一覧画面表示
+  //商品一覧画面表示
   Route::get('/product', 'admin\ProductController@index')
     ->name('product.index');
   //商品詳細表示
@@ -41,34 +37,27 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   //商品削除
   Route::delete('/product/{product}', 'admin\ProductController@destroy')
     ->name('product.destroy');
-  //商品削除後のトップへ更新
+  //商品削除後の商品一覧へ更新
   Route::get('/product', 'admin\ProductController@index')
     ->name('product.index');
-
-  //商品詳細画面・機能実装
-//商品詳細表示
+  //商品詳細表示
   Route::get('/product/{product}', 'admin\ProductController@show')
     ->name('product.show');
   //商品更新実行
   Route::put('/product/{product}', 'admin\ProductController@update')
     ->name('product.update');
-  //更新後トップへ戻る
+  //更新後商品一覧へ戻る
   Route::get('/product', 'admin\ProductController@index')
     ->name('product.index');
   //商品詳細の戻るボタン
   Route::get('/product', 'admin\ProductController@index')
     ->name('product.index');
-
-  //お知らせ登録画面
-//おしらせ登録画面表示　管理者の場所に記載あり
-//登録画面表示
+  //おしらせ登録画面表示
   Route::get('/notification/add', 'admin\NotificationController@add')->name('notification.add');
   //DBにデータ保存
   Route::post('/notification', 'admin\NotificationController@store')
     ->name('notification.store');
-
-  //おしらせ一覧・詳細・削除機能
-//おしらせ一覧画面表示
+  //おしらせ一覧画面表示
   Route::get('/notification', 'admin\NotificationController@index')
     ->name('notification.index');
   //おしらせ詳細表示
@@ -77,21 +66,19 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   //おしらせ削除
   Route::delete('/notification/{notification}', 'admin\NotificationController@destroy')
     ->name('notification.destroy');
-  //おしらせ削除後のトップへ更新
+  //おしらせ削除後のおしらせ一覧へ更新
   Route::get('/notification', 'admin\NotificationController@index')
     ->name('notification.index');
-
-  //商品詳細画面・機能実装
-//商品詳細表示
+  //おしらせ詳細表示
   Route::get('/notification/{notification}', 'admin\NotificationController@show')
     ->name('notification.show');
-  //商品更新実行
+  //おしらせ更新実行
   Route::put('/notification/{notification}', 'admin\NotificationController@update')
     ->name('notification.update');
-  //更新後トップへ戻る
+  //更新後おしらせ一覧へ戻る
   Route::get('/notification', 'admin\NotificationController@index')
     ->name('notification.index');
-  //商品詳細の戻るボタン
+  //おしらせ詳細の戻るボタン
   Route::get('/notification', 'admin\NotificationController@index')
     ->name('notification.index');
 });
