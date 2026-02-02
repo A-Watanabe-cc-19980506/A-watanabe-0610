@@ -13,20 +13,20 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
+     * 一括代入を許可するカラム
      */
     protected $fillable = [
-        'name',
+        'last_name_kana',
+        'first_name_kana',
+        'last_name_kanji',
+        'first_name_kanji',
         'email',
         'password',
+        'role',
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
+     * JSONなどで非表示にするカラム
      */
     protected $hidden = [
         'password',
@@ -34,9 +34,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
+     * キャスト設定
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
