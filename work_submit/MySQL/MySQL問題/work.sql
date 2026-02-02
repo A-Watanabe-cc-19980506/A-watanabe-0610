@@ -37,6 +37,3 @@ FROM students
 JOIN scores ON students.id = scores.student_id
 JOIN subjects ON subjects.id = scores.subject_id
 GROUP BY students.id, students.name;
-
-SELECT * FROM scores;
-SELECT * FROM subjects;

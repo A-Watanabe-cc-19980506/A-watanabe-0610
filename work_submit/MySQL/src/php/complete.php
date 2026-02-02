@@ -2,31 +2,23 @@
 session_start();
 
 // 直接来た場合は入力画面に戻す
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' && empty($_SESSION['complete'])) {
+if (empty($_SESSION['contact'])) {
     header('Location: MySQL_work.php');
     exit;
 }
 
-// POST時DB登録処理
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$contact = $_SESSION['contact'];
 
-$name    = $_POST['name'] ?? '';
-$age     = $_POST['age'] ?? '';
-$gender  = $_POST['gender'] ?? '';
-$content = $_POST['content'] ?? '';
-$requests = $_POST['requests'] ?? '';
-$public   = $_POST['public'] ?? 0;
+$name     = $contact['name'];
+$age      = $contact['age'];
+$gender   = $contact['gender'];
+$content  = $contact['content'];
+$requests = $contact['requests'];
+$public   = $contact['public'];
+
+require_once '../connection.php';
 
 try {
-    // PDO接続
-    $dsn = 'mysql:host=db;dbname=detabase;charset=utf8mb4';
-    $user = 'root';
-    $password = 'password';
-
-    $pdo = new PDO($dsn, $user, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-    ]);
-
     // INSERT文
     $sql = "
         INSERT INTO contact_info
@@ -48,24 +40,13 @@ try {
     // 実行
     $stmt->execute();
 
+    unset($_SESSION['contact']);
     $_SESSION['complete'] = true;
-
-    header('Location: complete.php');
-    exit;
 
 } catch (PDOException $e) {
     echo $e->getMessage();
     exit;
 }
-}
-
-// 二重送信防止
-if (empty($_SESSION['complete'])) {
-    header('Location: MySQL_work.php');
-    exit;
-}
-
-unset($_SESSION['complete']);
 ?>
 
 <html>

@@ -46,8 +46,18 @@ $name =$_POST["name"];
 $age = $_POST["age"];
 $gender = $_POST["gender"];
 $content = $_POST["content"];
-$requests = $_POST["requests"];
-$public = $_POST["public"];
+$requests = $_POST["requests"] ?? '';
+$public = $_POST["public"] ?? 0;
+
+$_SESSION['contact'] = [
+    'name'     => $name,
+    'age'      => $age,
+    'gender'   => $gender,
+    'content'  => $content,
+    'requests' => $requests,
+    'public'   => $public,
+];
+
 ?>
 
 <html>
@@ -57,12 +67,6 @@ $public = $_POST["public"];
     </head>
     <body>
         <form method="post" action="complete.php">
-        <input type="hidden" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES) ?>">
-        <input type="hidden" name="age" value="<?= htmlspecialchars($age, ENT_QUOTES) ?>">
-        <input type="hidden" name="gender" value="<?= htmlspecialchars($gender, ENT_QUOTES) ?>">
-        <input type="hidden" name="content" value="<?= htmlspecialchars($content, ENT_QUOTES) ?>">
-        <input type="hidden" name="requests" value="<?= htmlspecialchars($requests, ENT_QUOTES) ?>">
-        <input type="hidden" name="public" value="<?= htmlspecialchars($public, ENT_QUOTES) ?>">
         <div class="inquiry">
             <div class="form_contents">
                 <!--名前-->
@@ -96,19 +100,20 @@ $public = $_POST["public"];
                     </div>
                 </div>
                 <!--性別-->
-            <div class="form_row">
-            <?php    
-                $form_radio = [
-                    1 => '男性',
-                    2 => '女性'
-                ];
-            ?>
-                <div class="form_item">
-                    <strong class="form_item_text">性別</strong>
-                </div>
-                <div class="form_content">
-                    <div>
-                        <?php echo $form_radio[$gender]; ?>
+                <div class="form_row">
+                    <?php    
+                        $form_radio = [
+                            1 => '男性',
+                            2 => '女性'
+                        ];
+                    ?>
+                    <div class="form_item">
+                        <strong class="form_item_text">性別</strong>
+                    </div>
+                    <div class="form_content">
+                        <div>
+                            <?php echo $form_radio[$gender]; ?>
+                        </div>
                     </div>
                 </div>
             </div>

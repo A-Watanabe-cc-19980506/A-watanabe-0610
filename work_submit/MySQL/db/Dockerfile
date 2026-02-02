@@ -1,3 +1,3 @@
-FROM mysql:8.1
+FROM mysql:8.0
 
 COPY ./db/my.conf /etc/my.conf

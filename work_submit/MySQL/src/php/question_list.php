@@ -1,7 +1,7 @@
 <?php
 session_start();
     // PDO接続
-    $dsn = 'mysql:host=db;dbname=detabase;charset=utf8mb4';
+    $dsn = 'mysql:host=db;dbname=database;charset=utf8mb4';
     $user = 'root';
     $password = 'password';
 
@@ -17,6 +17,20 @@ session_start();
     $stmt = $pdo->query($sql);
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+$ageList = [
+    1 => '20歳未満',
+    2 => '20歳〜29歳',
+    3 => '30歳〜39歳',
+    4 => '40歳〜49歳',
+    5 => '50歳〜59歳',
+    6 => '60歳〜69歳',
+    7 => '70歳以上',
+];
+
+$genderList = [
+    1 => '男性',
+    2 => '女性',
+];
 ?>
 
 <html>
@@ -34,25 +48,7 @@ session_start();
                         <strong class="form_item_text">年齢</strong>
                     </div>
                     <div class="form_content samll_form_content">
-                    <?php
-                    if ($row['age'] == 1) {
-                        echo '20歳未満';
-                    } elseif ($row['age'] == 2) {
-                        echo '20歳〜29歳';
-                    } elseif ($row['age'] == 3) {
-                        echo '30歳〜39歳';
-                    } elseif ($row['age'] == 4) {
-                        echo '40歳〜49歳';
-                    } elseif ($row['age'] == 5) {
-                        echo '50歳〜59歳';
-                    } elseif ($row['age'] == 6) {
-                        echo '60歳〜69歳';
-                    } elseif ($row['age'] == 7) {
-                        echo '70歳以上';
-                    } else {
-                        echo '';
-                    }
-                    ?>
+                    <?= $ageList[$row['age']] ?? '' ?>
                     </div>
                 </div>
                 <div class="form_row">
@@ -60,15 +56,7 @@ session_start();
                         <strong class="form_item_text">性別</strong>
                     </div>
                     <div class="form_content samll_form_content">
-                    <?php 
-                    if ($row['gender'] == 1) {
-                        echo '男性';
-                        }elseif ($row['gender'] == 2) {
-                        echo '女性';
-                        }else {
-                        echo '';
-                        }
-                    ?>
+                    <?= $genderList[$row['gender']] ?? '' ?>
                     </div>
                 </div>
                 <div class="form_row2">
@@ -80,7 +68,6 @@ session_start();
                 </div>
             </div>
             <?php endforeach; ?>
-        </div>
         <div class="back_main">
         <p><a href="MySQL_work.php">メインページに戻る</a></p>
         </div>
