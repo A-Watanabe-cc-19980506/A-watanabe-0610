@@ -29,10 +29,13 @@
       @enderror
       <br>
       <label class="input_label">カテゴリー</label>
+      <br>
+      <input type="hidden" name="category_id" value="{{ $product->category_id }}">
       <p>{{ $product->category->category }}</p>
       <br>
       <label class="input_label">カテゴリー画像</label>
       <br>
+      <input type="hidden" name="category_id" value="{{ $product->category_id }}">
       <img class="product_div" src="{{ asset('img/category/' . $product->category->category_img_path) }}">
       <img>
 
