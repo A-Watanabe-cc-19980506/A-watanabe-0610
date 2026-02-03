@@ -15,8 +15,8 @@ class CategoriesSeeder extends Seeder
 
     public function run(): void
     {
-        Category::create(['category' => 'ファッション', 'category_img_path' => 'fashion.png']);
-        Category::create(['category' => 'ホビー', 'category_img_path' => 'hobby.png']);
-        Category::create(['category' => '書籍', 'category_img_path' => 'book.png']);
+        Category::create(['category' => 'ファッション', 'category_img_path' => 'fashion.jpg']);
+        Category::create(['category' => 'ホビー', 'category_img_path' => 'hobby.jpg']);
+        Category::create(['category' => '書籍', 'category_img_path' => 'book.jpg']);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\NotificationRequest;
 use App\Models\Notification;
 use Illuminate\Http\Request;
 
@@ -14,26 +15,12 @@ class NotificationController extends Controller
         return view('admin.notification.add');
 
     }
-
-    public function store(Request $request)
+    public function store(NotificationRequest $request)
     {
-        // バリデーション
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'text' => ['required', 'string', 'max:255'],
-            'start_at' => ['required', 'date'],
-            'end_at' => ['required', 'after_or_equal:start_at'],
-        ]);
-
         // DB保存処理
-        Notification::create([
-            'title' => $validated['title'],
-            'text' => $validated['text'],
-            'start_at' => $validated['start_at'],
-            'end_at' => $validated['end_at'],
-        ]);
+        Notification::create($request->validated());
         // 登録後リダイレクト（302）
-        return redirect('admin/notification');
+        return redirect()->route('admin.notification.index');
     }
     //おしらせリスト
     public function index()
@@ -41,42 +28,22 @@ class NotificationController extends Controller
         $notifications = Notification::all();
         return view('admin.notification.table', compact('notifications'));
     }
-
     //おしらせ詳細表示
     public function show(Notification $notification)
     {
         return view('admin.notification.detail', compact('notification'));
     }
-
     //おしらせ詳細更新
-    public function update(Request $request, Notification $notification)
+    public function update(NotificationRequest $request, Notification $notification)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'text' => ['required', 'string', 'max:255'],
-            'start_at' => ['required', 'date'],
-            'end_at' => ['required', 'after_or_equal:start_at'],
-        ]);
-
-        $notification->update([
-            'title' => $request->title,
-            'text' => $request->text,
-            'start_at' => $request->start_at,
-            'end_at' => $request->end_at,
-        ]);
-
+        $notification->update($request->validated());
         return redirect()->route('admin.notification.index');
-
     }
     //おしらせ削除
     public function destroy(Notification $notification)
     {
         $notification->delete();
-
-        // 削除後、トップ（商品一覧）へリダイレクト（302）
-        return redirect('/admin/notification');
+        // 削除後、トップ（おしらせ一覧）へリダイレクト（302）
+        return redirect()->route('admin.notification.index');
     }
-
-
-
 }

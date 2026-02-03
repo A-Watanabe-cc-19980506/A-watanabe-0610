@@ -18,19 +18,35 @@
         <option value="3">書籍</option>
       </select>
       <br>
+      @error('category_id')
+        <p class="error_msg">{{$message}}</p>
+      @enderror
+      <br>
       <label class="input_label" for="name">商品名</label>
       <br>
       <input class="text_input_w100" type="text" name="name" required value="{{ old('name', $product->name ?? '') }}">
+      <br>
+      @error('name')
+        <p class="error_msg">{{$message}}</p>
+      @enderror
       <br>
       <label class="input_label" for="price">価格</label>
       <br>
       <input class="text_input_w100" type="number" name="price" required
         value="{{ old('price', $product->price ?? '') }}">
       <br>
+      @error('price')
+        <p class="error_msg">{{$message}}</p>
+      @enderror
+      <br>
       <label class="input_label" for="image_path">商品画像</label>
       <br>
       <input type="file" id="file" name="image_path" class="form-control"
         value="{{ old('image_path', $product['image_path'] ?? '') }}">
+      <br>
+      @error('image_path')
+        <p class="error_msg">{{$message}}</p>
+      @enderror
       <br>
       <input class="submit_btn" type="submit" value="登録">
     </form>

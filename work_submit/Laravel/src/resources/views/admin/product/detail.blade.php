@@ -15,10 +15,18 @@
       <label class="input_label" for="name">商品名</label>
       <input class="text_input_w100" type="text" name="name" required value="{{ old('name', $product->name) }}">
       <br>
+      @error('name')
+        <p class="error_msg">{{$message}}</p>
+      @enderror
+      <br>
       <label class="input_label" for="price">価格</label>
       <br>
       <input class="text_input_w100" type="number" name="price" required
         value="{{ old('price', $product->price ?? '') }}">
+      <br>
+      @error('price')
+        <p class="error_msg">{{$message}}</p>
+      @enderror
       <br>
       <label class="input_label">カテゴリー</label>
       <p>{{ $product->category->category }}</p>
