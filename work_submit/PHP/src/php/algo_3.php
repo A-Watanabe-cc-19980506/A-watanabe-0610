@@ -143,4 +143,3 @@ foreach ($info as $person) {
 
     echo "<br>";
 }
-?>
