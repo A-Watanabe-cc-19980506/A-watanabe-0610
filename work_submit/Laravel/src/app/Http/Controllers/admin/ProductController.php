@@ -11,6 +11,12 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+  //商品登録リスト
+  public function index()
+  {
+    $products = Product::with('category')->get();
+    return view('admin.product.table', compact('products'));
+  }
   public function add()
   {
     $categories = Category::all();
@@ -23,12 +29,6 @@ class ProductController extends Controller
     Product::create($request->validated());
     // 登録後リダイレクト（302）
     return redirect()->route('admin.product.index');
-  }
-  //商品登録リスト
-  public function index()
-  {
-    $products = Product::with('category')->get();
-    return view('admin.product.table', compact('products'));
   }
   //商品詳細表示
   public function show(Product $product)

@@ -22,90 +22,57 @@ use App\Http\Controllers\admin\NotificationController;
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+  Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
-  //商品登録をDBにデータ保存
-  Route::post('/product', 'admin\ProductController@store')
-    ->name('product.store');
-  //商品一覧画面表示
-  Route::get('/product', 'admin\ProductController@index')
-    ->name('product.index');
-  //商品詳細表示
-  Route::get('/product/{product}', 'admin\ProductController@show')
-    ->name('product.show');
-  //商品削除
-  Route::delete('/product/{product}', 'admin\ProductController@destroy')
-    ->name('product.destroy');
-  //商品削除後の商品一覧へ更新
-  Route::get('/product', 'admin\ProductController@index')
-    ->name('product.index');
-  //商品詳細表示
-  Route::get('/product/{product}', 'admin\ProductController@show')
-    ->name('product.show');
-  //商品更新実行
-  Route::put('/product/{product}', 'admin\ProductController@update')
-    ->name('product.update');
-  //更新後商品一覧へ戻る
-  Route::get('/product', 'admin\ProductController@index')
-    ->name('product.index');
-  //商品詳細の戻るボタン
-  Route::get('/product', 'admin\ProductController@index')
-    ->name('product.index');
+  Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+  //商品の登録・一覧・詳細・更新・削除
+  Route::resource('products', ProductController::class);
+  Route::post('/product', [ProductController::class, 'store'])->name('product.store');
+  Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
+  Route::get('/product', [ProductController::class, 'index'])->name('product.index');
+  Route::delete('/product/{product}', [ProductController::class, 'destroy'])->name('product.destroy');
+  Route::put('/product/{product}', [ProductController::class, 'update'])->name('product.update');
+
   //おしらせ登録画面表示
-  Route::get('/notification/add', 'admin\NotificationController@add')->name('notification.add');
-  //DBにデータ保存
-  Route::post('/notification', 'admin\NotificationController@store')
-    ->name('notification.store');
-  //おしらせ一覧画面表示
-  Route::get('/notification', 'admin\NotificationController@index')
-    ->name('notification.index');
-  //おしらせ詳細表示
-  Route::get('/notification/{notification}', 'admin\NotificationController@show')
-    ->name('notification.show');
-  //おしらせ削除
-  Route::delete('/notification/{notification}', 'admin\NotificationController@destroy')
-    ->name('notification.destroy');
-  //おしらせ削除後のおしらせ一覧へ更新
-  Route::get('/notification', 'admin\NotificationController@index')
-    ->name('notification.index');
-  //おしらせ詳細表示
-  Route::get('/notification/{notification}', 'admin\NotificationController@show')
-    ->name('notification.show');
-  //おしらせ更新実行
-  Route::put('/notification/{notification}', 'admin\NotificationController@update')
-    ->name('notification.update');
-  //更新後おしらせ一覧へ戻る
-  Route::get('/notification', 'admin\NotificationController@index')
-    ->name('notification.index');
-  //おしらせ詳細の戻るボタン
-  Route::get('/notification', 'admin\NotificationController@index')
-    ->name('notification.index');
+  Route::get('/notification/add', [NotificationController::class, 'add'])->name('notification.add');
+  //お知らせの登録・一覧・詳細・更新・削除
+  Route::resources([
+    'notifications' => NotificationController::class,
+  ]);
+  Route::resource('notifications', NotificationController::class);
+  Route::post('/notification', [NotificationController::class, 'store'])->name('notification.store');
+  Route::get('/notification/{notification}', [NotificationController::class, 'show'])->name('notification.show');
+  Route::get('/notification', [NotificationController::class, 'index'])->name('notification.index');
+  Route::delete('/notification/{notification}', [NotificationController::class, 'destroy'])->name('notification.destroy');
+  Route::put('/notification/{notification}', [NotificationController::class, 'update'])->name('notification.update');
+
+
+
 });
 
 //トップページの表示
-Route::get('/', action: 'UserController@index')->name('user.index');
+Route::get('/', [LoginController::class, 'index'])->name('user.index');
 //ログインページ表示
-Route::get('/login', action: 'LoginController@index')->name('login');
+Route::get('/login', [LoginController::class, 'index'])->name('login');
 //送信機能
-Route::post('/login', 'LoginController@login')
+Route::post('/login', [LoginController::class, 'login'])
   ->name('post.login');
 //ユーザー
-Route::get('/', 'UserController@index')
+Route::get('/', [UserController::class, 'index'])
   ->name('user.index');
 // 会員登録入力画面
-Route::get('/registration/index', action: 'RegistrationController@create')
+Route::get('/registration/index', [RegistrationController::class, 'create'])
   ->name('registration.index');
 // 登録情報確認画面
-Route::post('/registration/confirm', 'RegistrationController@show')
+Route::post('/registration/confirm', [RegistrationController::class, 'show'])
   ->name('registration.confirm');
 // 登録完了画面
-Route::post('/registration/completed', 'RegistrationController@store')
+Route::post('/registration/completed', [RegistrationController::class, 'store'])
   ->name('registration.completed');
 //ログアウト処理
-Route::post('/logout', 'LoginController@logout')
+Route::post('/logout', [LoginController::class, 'logout'])
   ->name('logout');
 //ログアウト後画面表示
-Route::get('/', 'UserController@index')
+Route::get('/', [UserController::class, 'index'])
   ->name('user.index');
 
