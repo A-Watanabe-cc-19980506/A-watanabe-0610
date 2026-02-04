@@ -12,7 +12,7 @@
             {{ csrf_field() }}
             <label class="input_label" for="title">タイトル</label>
             <br>
-            <input class="text_input_w100" type="text" name="title" required
+            <input class="text_input_w100" type="text" name="title" required maxlength="255"
                 value="{{ old('title', $notification->title ?? '') }}">
             <br>
             @error('title')
@@ -21,7 +21,7 @@
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea style="height: 11.2%" class="text_input_w100" name="text"
+            <textarea style="height: 11.2%" class="text_input_w100" name="text" maxlength="255"
                 required>{{ old('text', $notification->text ?? '') }}</textarea>
             <br>
             @error('text')

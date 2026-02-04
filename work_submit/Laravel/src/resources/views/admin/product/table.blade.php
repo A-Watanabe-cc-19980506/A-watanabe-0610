@@ -20,7 +20,9 @@
             @foreach($products as $product)
                 <tr>
                     <td>{{ $product->id }}</td>
-                    <td>{{ $product->name }}</td>
+                    <td>
+                        <p class="compact">{{ $product->name }}</p>
+                    </td>
                     <td>{{ $product->category->category }}</td>
                     <td>{{ $product->price }}</td>
                     <td><a href="{{ route('admin.product.show', $product->id) }}">詳細</a></td>

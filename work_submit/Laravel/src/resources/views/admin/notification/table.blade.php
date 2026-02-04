@@ -20,7 +20,9 @@
             @foreach($notifications as $notification)
                 <tr>
                     <td>{{ $notification->id }}</td>
-                    <td>{{ $notification->title }}</td>
+                    <td>
+                        <p class="compact">{{ $notification->title }}</p>
+                    </td>
                     <td>{{ $notification->start_at }}</td>
                     <td>{{ $notification->end_at }}</td>
                     <td><a href="{{ route('admin.notification.show', $notification->id) }}">詳細</a></td>

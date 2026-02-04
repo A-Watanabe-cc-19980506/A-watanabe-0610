@@ -100,9 +100,18 @@ p {
 }
 
 .delete-link {
+    font-size: 16px;
+    text-align: center;
     background: none;
     border: none;
     color: blue;
     text-decoration: underline;
     cursor: pointer;
+}
+
+.compact {
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

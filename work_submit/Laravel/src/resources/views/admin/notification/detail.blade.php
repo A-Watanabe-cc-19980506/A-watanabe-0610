@@ -13,7 +13,7 @@
             @csrf
             @method('PUT')
             <label class="input_label" for="title">タイトル</label>
-            <input type="text" class="text_input_w100" name="title" required
+            <input type="text" class="text_input_w100" name="title" required maxlength="255"
                 value="{{ old('title', $notification->title) }}">
             <br>
             @error('title')
@@ -22,8 +22,8 @@
             <br>
             <label class="input_label" for="text">お知らせ内容</label>
             <br>
-            <textarea class="notification_textarea" name="text"
-                required>{{ old('text', $notification->text) }}</textarea>
+            <textarea class="notification_textarea" name="text" required
+                maxlength="255">{{ old('text', $notification->text) }}</textarea>
             <br>
             @error('text')
                 <li class="error_msg">{{$message}}</li>

@@ -60,6 +60,7 @@ p {
 }
 
 .product_table th {
+    position: relative;
     text-align: left;
     padding-right: 40px;
 }
@@ -68,10 +69,26 @@ p {
     color: red;
 }
 
+.delete-form {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
 .delete-link {
+    font-size: 16px;
+    text-align: center;
     background: none;
     border: none;
     color: blue;
     text-decoration: underline;
     cursor: pointer;
+}
+
+.compact {
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
