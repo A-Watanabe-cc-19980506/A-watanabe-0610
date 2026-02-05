@@ -5,5 +5,5 @@ CREATE TABLE IF NOT EXISTS contact_info (
     gender INT NOT NULL,
     question TEXT NOT NULL,
     request TEXT,
-    display_flg TINYINT NOT NULL DEFAULT 1,
+    display_flg TINYINT NOT NULL DEFAULT 1
 );
