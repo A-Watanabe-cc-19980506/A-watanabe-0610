@@ -1,0 +1,79 @@
+.body {
+    display: block;
+    margin: 8px;
+}
+
+.record_box {
+  display: flex;
+  width: 100%;
+}
+
+
+.form_row{
+  display: flex;
+  min-height: 80px;
+  height: auto;
+  border-bottom: solid silver 1px;
+  width: 10%;
+}
+
+.form_item{
+  padding: 10px;
+  width: 30%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  background-color: #D5EAD8;
+}
+
+.form_item2 {
+  width: 2.4%;
+}
+
+.form_item_text{
+  font-family: Serif;
+  text-align: center;
+}
+
+.form_content{
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  overflow-wrap: anywhere;
+}
+
+.form_content2{
+  padding: 10px;
+  width: 70%;
+  border-top: 1px solid silver;
+  border-left: 1px solid silver;
+  border-right: 1px solid silver;
+  overflow-wrap: anywhere;
+  width: 100%;
+}
+
+
+.samll_form_content{
+  border-right: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.long_text{
+    word-break: break-all;
+}
+
+.form_row2{
+  display: flex;
+  min-height: 80px;
+  height: auto;
+  border-bottom: solid silver 1px;
+  width: 80%;
+}
+
+.back_main{
+  width: 150px;
+  margin: 50px auto;
+}
