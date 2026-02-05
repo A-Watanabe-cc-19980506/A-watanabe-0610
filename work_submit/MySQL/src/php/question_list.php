@@ -1,13 +1,7 @@
 <?php
 session_start();
-    // PDO接続
-    $dsn = 'mysql:host=db;dbname=database;charset=utf8mb4';
-    $user = 'root';
-    $password = 'password';
 
-    $pdo = new PDO($dsn, $user, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-    ]);
+require_once '../connection.php';
 
     $sql = "SELECT age, gender, question 
     FROM contact_info 
@@ -17,20 +11,20 @@ session_start();
     $stmt = $pdo->query($sql);
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$ageList = [
-    1 => '20歳未満',
-    2 => '20歳〜29歳',
-    3 => '30歳〜39歳',
-    4 => '40歳〜49歳',
-    5 => '50歳〜59歳',
-    6 => '60歳〜69歳',
-    7 => '70歳以上',
-];
+    $ageList = [
+        1 => '20歳未満',
+        2 => '20歳〜29歳',
+        3 => '30歳〜39歳',
+        4 => '40歳〜49歳',
+        5 => '50歳〜59歳',
+        6 => '60歳〜69歳',
+        7 => '70歳以上',
+    ];
 
-$genderList = [
-    1 => '男性',
-    2 => '女性',
-];
+    $genderList = [
+        1 => '男性',
+        2 => '女性',
+    ];
 ?>
 
 <html>
