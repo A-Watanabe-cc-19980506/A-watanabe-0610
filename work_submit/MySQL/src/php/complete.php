@@ -3,7 +3,7 @@ session_start();
 
 // 直接来た場合は入力画面に戻す
 if (empty($_SESSION['contact'])) {
-    header('Location: MySQL_work.php');
+    header('Location: work.php');
     exit;
 }
 
@@ -56,6 +56,6 @@ try {
   </head>
   <body>
     <h2 class="sub_title end_text">お問い合わせいただき、誠にありがとうございました。</h2>
-    <p><a href="MySQL_work.php#main_form">トップへ戻る</a></p>
+    <p><a href="work.php#main_form">トップへ戻る</a></p>
   </body>
 </html>

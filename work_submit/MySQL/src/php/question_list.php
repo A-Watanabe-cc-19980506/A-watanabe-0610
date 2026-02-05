@@ -30,7 +30,7 @@ require_once '../connection.php';
 <html>
     <head>
         <title>お問い合わせ 一覧画面</title>
-        <link rel="stylesheet" href="MySQL_work.css">
+        <link rel="stylesheet" href="work.css">
     </head>
     <body>
         <?php $no = count($results); ?>
@@ -63,7 +63,7 @@ require_once '../connection.php';
             </div>
             <?php endforeach; ?>
         <div class="back_main">
-        <p><a href="MySQL_work.php">メインページに戻る</a></p>
+        <p><a href="work.php">メインページに戻る</a></p>
         </div>
     </body>
 </html>

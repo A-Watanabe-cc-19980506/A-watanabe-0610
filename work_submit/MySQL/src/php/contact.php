@@ -5,7 +5,7 @@ $errors = [];
 $old = $_POST;
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: MySQL_work.php');
+    header('Location: work.php');
     exit;
 }
 
@@ -38,7 +38,7 @@ if (!empty($_POST['requests']) && mb_strlen($_POST['requests']) > 1000) {
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
     $_SESSION['old'] = $old;
-    header('Location: MySQL_work.php#main_form'); 
+    header('Location: work.php#main_form'); 
     exit;
 }
 
