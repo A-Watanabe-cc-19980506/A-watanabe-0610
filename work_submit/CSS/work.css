@@ -1,0 +1,44 @@
+#table_section,#img_section,#ul_section,#itemm_section,#test_section{
+    max-width: 100%;
+
+}
+
+.grey_back{
+    background-color: d3d3d3;
+}
+
+
+/*テーブル*/
+.info_table{
+    border-collapse: collapse;
+    border: solid 1px grey;
+}
+.table_h{
+    border: solid 1px grey;
+    text-align: center;
+}
+.table_r{
+    border: solid 1px grey;
+    text-align: center;
+}
+
+/*画像*/
+.highlight{
+    color: red;
+    font-weight: bold;
+}
+.img_style{
+  border-radius: 10%; 
+  object-fit: cover; 
+  display: block;
+  margin: 0px auto;
+}
+
+/*リスト*/
+.li_style{
+    list-style: none;
+    padding: 0px;
+}
+.focus_style:hover{
+    color: red;
+}
