@@ -26,7 +26,9 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
   // 商品登録画面
   Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
   //商品の登録・一覧・詳細・更新・削除
-  Route::resource('products', ProductController::class);
+  Route::resources([
+    'products' => ProductController::class,
+  ]);
   Route::post('/product', [ProductController::class, 'store'])->name('product.store');
   Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
   Route::get('/product', [ProductController::class, 'index'])->name('product.index');

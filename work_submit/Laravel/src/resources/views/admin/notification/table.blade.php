@@ -27,7 +27,8 @@
                     <td>{{ $notification->end_at }}</td>
                     <td><a href="{{ route('admin.notification.show', $notification->id) }}">詳細</a></td>
                     <td>
-                        <form action="{{ route('admin.notification.destroy', $notification->id) }}" method="POST">
+                        <form class="delete-form" action="{{ route('admin.notification.destroy', $notification->id) }}"
+                            method="POST">
                             @csrf
                             @method('DELETE')
                             <button class="delete-link" type="submit" onclick="alert('削除しますか？')">削除</button>
