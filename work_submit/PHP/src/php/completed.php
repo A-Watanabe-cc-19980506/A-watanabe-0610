@@ -2,12 +2,12 @@
     session_start();
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: index.php#section03');
+        header('Location: index.php');
         exit;
     }
 
     if (empty($_SESSION['form'])) {
-        header('Location: index.php#section03');
+        header('Location: index.php');
         exit;
     }
 
