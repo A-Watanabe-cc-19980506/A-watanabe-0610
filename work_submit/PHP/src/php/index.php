@@ -11,7 +11,6 @@
         "7" => '70歳以上'
     ];
 
-
     $form = $_SESSION['form'] ?? [
         'name' => '',
         'age' => '',
@@ -19,52 +18,6 @@
         'inquiry' => '',
         ];
 
-    $errors = $_SESSION['errors'] ?? [];
-
-    unset($_SESSION['errors']);
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $form['name'] = trim($_POST['name'] ?? '');
-        $form['age'] = $_POST['age'] ?? '';
-        $form['sex'] = $_POST['sex'] ?? '';
-        $form['inquiry'] = trim($_POST['inquiry'] ?? '');
-
-        // バリデーション
-        $errors = [];
-
-        if ($form['name'] === '') {
-            $errors['name'] = 'この項目は必須です。';
-        } elseif (mb_strlen($form['name'], 'UTF-8') > 30) {
-            $errors['name'] = 'この項目は30文字以内で入力してください。';
-        }
-
-        if ($form['age'] === '') {
-            $errors['age'] = 'この項目は必須です。';
-        }
-
-        if ($form['sex'] === '') {
-            $errors['sex'] = 'この項目は必須です。';
-        }
-
-        if ($form['inquiry'] === '') {
-            $errors['inquiry'] = 'この項目は必須です。';
-        } elseif (mb_strlen($form['inquiry'], 'UTF-8') > 1000) {
-            $errors['inquiry'] = 'この項目は1000文字以内で入力してください。';
-        }
-
-        // セッションに保存
-        $_SESSION['form'] = $form;
-
-        // 分岐
-        if (!empty($errors)) {
-            $_SESSION['errors'] = $errors;
-            header('Location: index.php#section03');
-            exit;
-        }
-
-        header('Location: confirmation.php');
-        exit;
-    }
 ?>
 
 <!DOCTYPE html>

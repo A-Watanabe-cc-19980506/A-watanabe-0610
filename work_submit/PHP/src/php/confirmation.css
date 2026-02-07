@@ -74,6 +74,7 @@ body{
     font-size: 1.5rem;
 }
 .submit_button{
+    display: flex;
     text-align: center;
     margin: 30px;
 }
