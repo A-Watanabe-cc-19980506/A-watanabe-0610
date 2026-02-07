@@ -41,4 +41,11 @@ class Product extends Model
     {
         return $this->price * 1.10;
     }
+
+    public function favoritedUsers()
+    {
+        return $this->belongsToMany(User::class, 'favorites');
+    }
+
+
 }

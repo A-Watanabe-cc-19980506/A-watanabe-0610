@@ -6,7 +6,8 @@ use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\RegisterController; 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\NoticeController;
 use App\Http\Controllers\admin\NotificationController;
 
 /*
@@ -44,9 +45,6 @@ Route::post('/register/back', [RegisterController::class, 'back'])->name('regist
 // 完了画面
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('register.complete');
 
-// トップページ用
-Route::get('/top', function () {return view('top');});
-
 // ログイン画面
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login.form');
 
@@ -59,9 +57,20 @@ Route::get('/', [UserController::class, 'index'])->name('user.index')->middlewar
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // 未ログイン用トップ画面
-Route::get('/top', function () {return view('user.top');})->name('top');
+Route::get('/top', [UserController::class, 'index'])->name('top');
 
 Route::get('/product/{product}', [UserController::class, 'show'])
     ->name('product.show');
 
-Route::get('/', [HomeController::class, 'index'])->name('user.index');
+Route::post('/favorite/toggle', [FavoriteController::class, 'toggle'])
+    ->middleware('auth');
+
+Route::get('/category/{category}', [UserController::class, 'category'])
+     ->name('user.category');
+
+// ユーザー画面：お知らせ一覧
+Route::get('/notification', [NoticeController::class, 'index'])
+     ->name('user.notice.index');
+// ユーザー画面：お知らせ詳細
+Route::get('/notification/detail/{id}', [NoticeController::class, 'show'])
+      ->name('user.notice.show');
