@@ -11,12 +11,12 @@
         "7" => '70歳以上'
     ];
 
-    $form = $_SESSION['form'] ?? [
-        'name' => '',
-        'age' => '',
-        'sex' => '',
-        'inquiry' => '',
-        ];
+    $form = $_SESSION['form'] ?? [];
+
+    $errors = $_SESSION['errors'] ?? [];
+
+    unset($_SESSION['form']);
+    unset($_SESSION['errors']);
 
 ?>
 
@@ -210,101 +210,74 @@
         <section class="contact_section">
         <h2 class="contact_title anchor" id="section03">お問い合わせ</h2>
         <div class="contact_container">
-            <form class="form_container" action="#section03" method="post">
-            <div class="form_row">
-                <div class="form_item">
-                    <label class="form_item_text" for="name">お名前</label>
+            <form class="form_container" action="confirmation.php" method="post">
+                <div class="form_row">
+                    <div class="form_item">
+                        <label class="form_item_text" for="name">お名前</label>
+                    </div>
+                    <div class="form_content">
+                        <input class="form_input <?= !empty($errors['name']) ? 'is-error' : '' ?>" id="name" type="text" name="name" value="<?= htmlspecialchars($form['name'], ENT_QUOTES, 'UTF-8') ?>">
+                        <p class="form_text">例）山田 太郎</p>
+                        <?php if (!empty($errors['name'])): ?>
+                            <p class="error_text"><?= htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <?php endif; ?>
+                    </div>
                 </div>
-                <div class="form_content">
-                    <input
-                        class="form_input <?= !empty($errors['name']) ? 'is-error' : '' ?>"
-                        id="name"
-                        type="text"
-                        name="name"
-                        value="<?= htmlspecialchars($form['name'], ENT_QUOTES, 'UTF-8') ?>"
-                    >
-                    <p class="form_text">例）山田 太郎</p>
-                    <?php if (!empty($errors['name'])): ?>
-                        <p class="error_text"><?= htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <?php endif; ?>
+                <div class="form_row">
+                    <div class="form_item">
+                        <label class="form_item_text" for="age">ご年齢</label>
+                    </div>
+                    <div class="form_content">
+                        <select class="select_age <?= !empty($errors['age']) ? 'is-error' : '' ?>" id="age" name="age">
+                            <option value="">選択してください</option>
+                            <?php foreach ($ageOption as $key => $value): ?>
+                                <option
+                                    value="<?= htmlspecialchars($key, ENT_QUOTES, 'UTF-8') ?>" <?= ($form['age'] === $key) ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <?php if (!empty($errors['age'])): ?>
+                            <p class="error_text"><?= htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <?php endif; ?>
+                    </div>
                 </div>
-            </div>
-            <div class="form_row">
-                <div class="form_item">
-                    <label class="form_item_text" for="age">ご年齢</label>
+                <div class="form_row sex_row">
+                    <div class="form_item">
+                        <label class="form_item_text" for="sex">性別</label>
+                    </div>
+                    <div class="form_content">
+                        <div class="form_radio">
+                            <label class="form_radio_man">
+                                <input type="radio" id="man" name="sex" value="男性" <?= ($form['sex'] === '男性') ? 'checked' : '' ?>>男性
+                            </label>
+                            <label class="form_radio_woman">
+                                <input type="radio" id="woman" name="sex" value="女性" <?= ($form['sex'] === '女性') ? 'checked' : '' ?>>女性
+                            </label>
+                        </div>
+                        <?php if (!empty($errors['sex'])): ?>
+                            <p class="error_text"><?= htmlspecialchars($errors['sex'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <?php endif; ?>
+                    </div>
                 </div>
-                <div class="form_content">
-                    <select class="select_age <?= !empty($errors['age']) ? 'is-error' : '' ?>" id="age" name="age">
-                        <option value="">選択してください</option>
-                        <?php foreach ($ageOption as $key => $value): ?>
-                        <option
-                            value="<?= htmlspecialchars($key, ENT_QUOTES, 'UTF-8') ?>"
-                            <?= ($form['age'] === $key) ? 'selected' : '' ?>
-                        >
-                            <?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>
-                        </option>
-                        <?php endforeach; ?>
-                    </select>
-                    <?php if (!empty($errors['age'])): ?>
-                        <p class="error_text"><?= htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <?php endif; ?>
+                <div class="form_row inquiry_row">
+                    <div class="form_item">
+                        <label class="form_item_text" for="inquiry">お問い合わせ内容</label>
+                    </div>
+                    <div class="form_content">
+                        <textarea class="form_inquiry <?= !empty($errors['inquiry']) ? 'is-error' : '' ?>" id="inquiry" name="inquiry"><?= htmlspecialchars($form['inquiry'], ENT_QUOTES, 'UTF-8') ?></textarea>
+                        <?php if (!empty($errors['inquiry'])): ?>
+                            <p class="error_text"><?= htmlspecialchars($errors['inquiry'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <?php endif; ?>
+                    </div>
                 </div>
-            </div>
-            <div class="form_row sex_row">
-                <div class="form_item">
-                    <label class="form_item_text" for="sex">性別</label>
-                </div>
-                <div class="form_content">
-                <div class="form_radio">
-                    <label class="form_radio_man">
-                    <input
-                        type="radio"
-                        id="man"
-                        name="sex"
-                        value="男性"
-                        <?= ($form['sex'] === '男性') ? 'checked' : '' ?>
-                    >
-                    男性
-                    </label>
-                    <label class="form_radio_woman">
-                    <input
-                        type="radio"
-                        id="woman"
-                        name="sex"
-                        value="女性"
-                        <?= ($form['sex'] === '女性') ? 'checked' : '' ?>
-                    >
-                    女性
-                    </label>
-                </div>
-                <?php if (!empty($errors['sex'])): ?>
-                    <p class="error_text"><?= htmlspecialchars($errors['sex'], ENT_QUOTES, 'UTF-8') ?></p>
-                <?php endif; ?>
-                </div>
-            </div>
-            <div class="form_row inquiry_row">
-                <div class="form_item">
-                <label class="form_item_text" for="inquiry">お問い合わせ内容</label>
-                </div>
-                <div class="form_content">
-                <textarea
-                    class="form_inquiry <?= !empty($errors['inquiry']) ? 'is-error' : '' ?>"
-                    id="inquiry"
-                    name="inquiry"
-                ><?= htmlspecialchars($form['inquiry'], ENT_QUOTES, 'UTF-8') ?></textarea>
-
-                <?php if (!empty($errors['inquiry'])): ?>
-                    <p class="error_text"><?= htmlspecialchars($errors['inquiry'], ENT_QUOTES, 'UTF-8') ?></p>
-                <?php endif; ?>
-                </div>
-                </div>
-                    <p class="check_text">上記内容で間違いなければ、送信ボタンを押してください。</p>
+                <p class="check_text">上記内容で間違いなければ、送信ボタンを押してください。</p>
                 <div class="submit_button">
                     <input type="submit" value="送信">
                 </div>
             </form>
         </div>
-    </section>
+        </section>
     </main>
     <!--work_07-->
     <footer>

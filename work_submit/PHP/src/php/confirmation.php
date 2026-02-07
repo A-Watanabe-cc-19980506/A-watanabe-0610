@@ -6,10 +6,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-if (empty($_SESSION['form'])) {
-    header('Location: index.php#section03');
-    exit;
-}
 
 $form = $_SESSION['form'];
 
@@ -25,11 +21,10 @@ $ageOption = [
 
 $errors = $_SESSION['errors'] ?? [];
 
-unset($_SESSION['errors']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $form['name'] = trim($_POST['name'] ?? '');
-        $form['age'] = $_POST['age'] ?? '';
+        $form['age'] = (int)$_POST['age'] ?? 0;
         $form['sex'] = $_POST['sex'] ?? '';
         $form['inquiry'] = trim($_POST['inquiry'] ?? '');
 
@@ -42,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors['name'] = 'この項目は30文字以内で入力してください。';
         }
 
-        if ($form['age'] === '') {
+        if ($form['age'] === 0) {
             $errors['age'] = 'この項目は必須です。';
         }
 
@@ -115,13 +110,10 @@ $ageLabel = $ageOption[$form['age']] ?? '';
             <p class="check_text">上記内容で間違いなければ、送信ボタンを押してください。</p>
             <div class="submit_button">
                 <input type="submit" value="送信">
+                <button type="submit" form="backForm">戻る</button>
             </div>
         </form>
-        <form class="form_container" action="index.php" method="post">
-            <div class="submit_button">
-                <input type="submit" value="戻る">
-            </div>        
-        </form>
+        <form id="backForm" action="index.php#section03" method="post"></form>
 </section>
 </body>
 </html>

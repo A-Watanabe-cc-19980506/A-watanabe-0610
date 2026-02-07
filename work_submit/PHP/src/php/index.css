@@ -508,6 +508,9 @@ body{
     border-bottom: 1px solid silver;
     box-sizing: border-box;
 }
+.inquiry_row{
+    border-bottom: 1px solid silver;
+}
 .error_text{
     margin: 0;
     font-size: 12px;
