@@ -1,6 +1,6 @@
- <!-- 
- 配列infoを使って、以下の表示を実現してください。
- 
+<!-- 
+配列infoを使って、以下の表示を実現してください。
+
 $info = [
   [
     'name' => '米田',
@@ -75,3 +75,67 @@ $info = [
 
 
 -->
+<?php
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+
+//不可を格納する変数
+$tgt_result=0;
+//合計を格納する変数
+$Sum=0;
+
+foreach($info as $key=>$value){
+    echo "{$value['name']}さんの試験結果は以下になります。"."<br>";
+      foreach($value['point'] as $key => $value){
+        $Sum+=$value;
+        if($value>=80){
+          echo "{$key}は{$value}点で、成績は優です。"."<br>";
+        }elseif($value>=60){
+          echo "{$key}は{$value}点で、成績は良です。"."<br>";
+        }elseif($value>=30){
+          echo "{$key}は{$value}点で、成績は可です。"."<br>";
+        }else{
+          echo "{$key}は{$value}点で、成績は不可です。"."<br>";
+          $tgt_result++;
+        }
+      }
+      if($tgt_result>=2){
+        echo "不可が{$tgt_result}つあるので、落第です。"."<br>";
+      }
+      if($Sum<200){
+        echo "合計点数が{$Sum}点なので、落第です。"."<br>";
+      }
+    $tgt_result=0;
+    $Sum=0;
+    echo "<br>";
+}
