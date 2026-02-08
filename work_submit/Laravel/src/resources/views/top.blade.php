@@ -55,127 +55,74 @@
     <!-- 一覧 -->
     <div id="list_content">
       <div class="triple_div_parent">
-        <div class="triple_div_child" style="">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/14">
-            <div class="product_list_div">
-              <div class="product_upper">
-                <img src="https://work.code-strategy.app/img/laravel_shopping/clothing/suit.jpg" class="product_img">
+        @foreach ($products as $product)
+          <div class="triple_div_child" style="">
+            <a class="product_link" href="">
+              <div class="product_list_div">
+                <div class="product_upper">
+                  <img src="{{ asset('img/category/' . $product->category->category_img_path) }}" class="product_img">
+                </div>
+                <div class="product_bottom">
+                  <span class="product_name">aaaaaaaaa…</span>&nbsp;&nbsp;
+                  <span class="product_price">¥55,000</span>
+                </div>
               </div>
-              <div class="product_bottom">
-                <span class="product_name">キーケース</span>&nbsp;&nbsp;
-                <span class="product_price">¥330</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="triple_div_child" style="">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/15">
-            <div class="product_list_div">
-              <div class="product_upper">
-                <img src="https://work.code-strategy.app/img/laravel_shopping/books/book.jpg" class="product_img">
-              </div>
-              <div class="product_bottom">
-                <span class="product_name">田中太郎</span>&nbsp;&nbsp;
-                <span class="product_price">¥2,200</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="triple_div_child" style="">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/16">
-            <div class="product_list_div">
-              <div class="product_upper">
-                <img src="https://work.code-strategy.app/img/laravel_shopping/clothing/suit.jpg" class="product_img">
-              </div>
-              <div class="product_bottom">
-                <span class="product_name">コラックス</span>&nbsp;&nbsp;
-                <span class="product_price">¥1,100,000</span>
-              </div>
-            </div>
-          </a>
-        </div>
+            </a>
+          </div>
+        @endforeach
       </div>
-      <div class="triple_div_parent">
-        <div class="triple_div_child" style="">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/17">
-            <div class="product_list_div">
+      <!-- お気に入り -->
+      <div id="favorite_content">
+      </div>
+      <!-- カテゴリ -->
+      <div id="category_content">
+        <div class="triple_div_parent">
+          <div class="triple_div_child">
+            <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/1">
               <div class="product_upper">
-                <img src="https://work.code-strategy.app/img/laravel_shopping/clothing/suit.jpg" class="product_img">
+                <div class="img_space"></div>
+                <img src="https://work.code-strategy.app/img/laravel_shopping/category/fashion.jpg" class="product_img">
+                <div class="img_space"></div>
               </div>
               <div class="product_bottom">
-                <span class="product_name">猫</span>&nbsp;&nbsp;
-                <span class="product_price">¥2,200,000</span>
+                <div class="img_space"></div>
+                <span>ファッション</span>&nbsp;&nbsp;
+                <div class="img_space"></div>
               </div>
-            </div>
-          </a>
-        </div>
-        <div class="triple_div_child" style="">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/20">
-            <div class="product_list_div">
+            </a>
+          </div>
+          <div class="triple_div_child">
+            <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/2">
               <div class="product_upper">
-                <img src="https://work.code-strategy.app/img/laravel_shopping/clothing/suit.jpg" class="product_img">
+                <div class="img_space"></div>
+                <img src="https://work.code-strategy.app/img/laravel_shopping/category/toys.jpg" class="product_img">
+                <div class="img_space"></div>
               </div>
               <div class="product_bottom">
-                <span class="product_name">aaaaaaaaa…</span>&nbsp;&nbsp;
-                <span class="product_price">¥55,000</span>
+                <div class="img_space"></div>
+                <span>ホビー</span>&nbsp;&nbsp;
+                <div class="img_space"></div>
               </div>
-            </div>
-          </a>
+            </a>
+          </div>
+          <div class="triple_div_child">
+            <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/3">
+              <div class="product_upper">
+                <div class="img_space"></div>
+                <img src="https://work.code-strategy.app/img/laravel_shopping/category/books.jpg" class="product_img">
+                <div class="img_space"></div>
+              </div>
+              <div class="product_bottom">
+                <div class="img_space"></div>
+                <span>書籍</span>&nbsp;&nbsp;
+                <div class="img_space"></div>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </div>
-    <!-- お気に入り -->
-    <div id="favorite_content">
-    </div>
-    <!-- カテゴリ -->
-    <div id="category_content">
-      <div class="triple_div_parent">
-        <div class="triple_div_child">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/1">
-            <div class="product_upper">
-              <div class="img_space"></div>
-              <img src="https://work.code-strategy.app/img/laravel_shopping/category/fashion.jpg" class="product_img">
-              <div class="img_space"></div>
-            </div>
-            <div class="product_bottom">
-              <div class="img_space"></div>
-              <span>ファッション</span>&nbsp;&nbsp;
-              <div class="img_space"></div>
-            </div>
-          </a>
-        </div>
-        <div class="triple_div_child">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/2">
-            <div class="product_upper">
-              <div class="img_space"></div>
-              <img src="https://work.code-strategy.app/img/laravel_shopping/category/toys.jpg" class="product_img">
-              <div class="img_space"></div>
-            </div>
-            <div class="product_bottom">
-              <div class="img_space"></div>
-              <span>ホビー</span>&nbsp;&nbsp;
-              <div class="img_space"></div>
-            </div>
-          </a>
-        </div>
-        <div class="triple_div_child">
-          <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/3">
-            <div class="product_upper">
-              <div class="img_space"></div>
-              <img src="https://work.code-strategy.app/img/laravel_shopping/category/books.jpg" class="product_img">
-              <div class="img_space"></div>
-            </div>
-            <div class="product_bottom">
-              <div class="img_space"></div>
-              <span>書籍</span>&nbsp;&nbsp;
-              <div class="img_space"></div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
+    <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
 
 </body>
 

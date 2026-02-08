@@ -5,15 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
 class Category extends Model
 {
-    use HasFactory;
-
-    protected $fillable = [
-        'category',
-    ];
-
-    public function product(){
-        return $this->hasMany('App\Models\Product');
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'category_id');
     }
 }
