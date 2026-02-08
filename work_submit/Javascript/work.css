@@ -1,37 +1,89 @@
+/* #region 汎用*/
 /*-------汎用デザイン-------*/
-body{
+body {
     font-family: serif;
     margin-top: 0;
     margin-right: 0;
     margin-bottom: 0;
 }
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+main{
+    margin-top: 12px;
+}
+/* #endregion */
+
+/* #region ボディヘッダ*/
 /*-------ボディヘッダ-------*/
-.body-header{
+.body-header {
     display: flex;
     width: 100%;
     background-color: aliceblue;
 
 }
-.bh-left{
+
+.bh-left {
     display: flex;
-    width:25%;
+    width: 25%;
 
 }
-.bh-right{
+
+.bh-right {
     display: flex;
     justify-content: flex-end;
-    width:75%;
+    width: 75%;
 
 }
-.bh__name{
+
+.bh__name {
     font-size: 10px;
     font-weight: bold;
 }
-.bh__section1, .bh__section2, .bh__form{
+
+.bh__section1,
+.bh__section2,
+.bh__form {
     margin-right: 28px;
     font-size: 10px;
 }
-.bh__name, .bh__section1, .bh__section2, .bh__form{
+
+.bh__name,
+.bh__section1,
+.bh__section2,
+.bh__form {
     margin-top: 32px;
     margin-bottom: 32px;
 }
+/* #endregion */
+
+/* #region メインヘッダ*/
+.main-header{
+    display: flex;
+    justify-content: center;
+    background-image: url('./img/main.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(240, 248, 255, 0.2);
+    background-blend-mode:lighten;
+    margin-top: 84px;
+}
+.mh__text{
+    z-index: 100;
+    font-size: 30px;
+    font-weight: bold;
+    color: aliceblue;
+}
+
+/* #endregion */
+
+/* #region セクション1*/
+.s1__title{
+    font-size: 22px;
+    font-weight: bold;
+}
+/* #endregion */
