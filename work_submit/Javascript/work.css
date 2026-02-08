@@ -49,7 +49,7 @@ main {
 }
 
 .bh__name {
-    font-size: 10px;
+    font-size: clamp(10px,1.5vw,90px);
     font-weight: bold;
 }
 
@@ -66,8 +66,8 @@ main {
 .bh__section1,
 .bh__section2,
 .bh__form {
-    margin-top: 32px;
-    margin-bottom: 32px;
+    margin-top: 30px;
+    margin-bottom: 30px;
 }
 
 /* #endregion */
@@ -116,7 +116,9 @@ main {
 }
 
 .s1__top,
-.s1__main {
+.s1__main,
+.s2__top,
+.s2__main {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -124,7 +126,8 @@ main {
     align-items: center;
 }
 
-.s1__title {
+.s1__title,
+.s2__title {
     font-size: 22px;
     font-weight: bold;
 }
@@ -132,12 +135,14 @@ main {
 .s1__border {
     border: solid 3px;
     border-color: lightgray;
-    border-radius: 25%;
+    border-radius: 8%;
     width: 85vw;
     height: auto;
     display: flex;
+    flex-direction: column;
     justify-content: center;
-
+    align-items: center;
+    margin-bottom: 30px;
 }
 
 /* #endregion */
