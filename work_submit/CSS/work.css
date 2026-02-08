@@ -1,0 +1,151 @@
+/* ーーーーーーーーーーーーーーー
+   header
+   ーーーーーーーーーーーーーーー */
+
+header {
+  background-color: #d3d3d3;
+}
+
+table {
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #333;
+  text-align: center;
+}
+
+/* ーーーーーーーーーーーーーーー
+   middle Section 1
+   ーーーーーーーーーーーーーーー */
+
+h1 {
+  font-size: 24px;
+}
+
+h2 + p {
+  text-align: center;
+}
+
+.p_red {
+  color: red;
+  font-weight: bold;
+}
+
+/* 画像 */
+.img-radius {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10%;
+}
+
+/* ーーーーーーーーーーーーーーー
+   middle Section 2
+   ーーーーーーーーーーーーーーー */
+
+h3 {
+  font-size: 24px;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+/* ホバーエフェクト */
+li:hover {
+  color: red;
+  cursor: pointer;
+}
+
+.middle {
+  background-color: #d3d3d3;
+  padding: 0 0 30px;
+}
+
+/* ーーーーーーーーーーーーーーー
+   bottom
+   ーーーーーーーーーーーーーーー */
+
+.background {
+  width: 1100px;              
+  height: 550px;
+  background-color: #888;
+  margin: 0 auto 40px;
+  position: relative;
+}
+
+/* 中央テキスト */
+.center-text {
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: left;
+   text-shadow: 2px 2px black;
+  line-height: 2.2;
+}
+
+/* 円 */
+.circle {
+  width: 80px;
+  height: 80px;
+  background-color: #ddd;
+  border-radius: 50%;
+  position: absolute;
+}
+
+/* ひし形 */
+.diamond {
+  width: 55px;
+  height: 55px;
+  background-color: #cbc8c8;
+  position: absolute;
+  transform: rotate(45deg);
+}
+
+/* ===== 位置指定 =====  */
+
+/* 左上 */
+.circle-top-left {
+  top: 0px;
+  left: 0px;
+}
+.diamond-top-left {
+  top: 13px;
+  left: 93px;
+}
+
+/* 右上 */
+.circle-top-right {
+  top: 0px;
+  right: 0px;
+}
+.diamond-top-right {
+  top: 93px;
+  right: 13px;
+}
+
+/* 左下 */
+.circle-bottom-left {
+  bottom: 0px;
+  left: 0px;
+}
+.diamond-bottom-left {
+  bottom: 93px;
+  left: 13px;
+}
+
+/* 右下 */
+.circle-bottom-right {
+  bottom: 0px;
+  right: 0px;
+}
+.diamond-bottom-right {
+  bottom: 13px;
+  right: 93px;
+}
