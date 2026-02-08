@@ -13,9 +13,17 @@ header {
     width: 100%;
     z-index: 100;
 }
-main{
+
+main {
     margin-top: 12px;
 }
+
+#section1,
+#section2,
+#connection {
+    scroll-margin-top: 84px;
+}
+
 /* #endregion */
 
 /* #region ボディヘッダ*/
@@ -61,18 +69,21 @@ main{
     margin-top: 32px;
     margin-bottom: 32px;
 }
+
 /* #endregion */
 
 /* #region メインヘッダ*/
-.main-header{
+.main-header {
     position: relative;
 }
-.mh__img{
+
+.mh__img {
     width: 100%;
     display: block;
 }
+
 /* 淡色オーバーレイ */
-.main-header::before{
+.main-header::before {
     content: '';
     position: absolute;
     top: 0;
@@ -82,12 +93,13 @@ main{
     background-color: rgba(255, 255, 255, 0.2);
     z-index: 1;
 }
-.mh__text{
+
+.mh__text {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 30px;
+    font-size: clamp(30px, 6vw, 90px);
     font-weight: bold;
     color: aliceblue;
     z-index: 2;
@@ -96,8 +108,36 @@ main{
 /* #endregion */
 
 /* #region セクション1*/
-.s1__title{
+.section1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.s1__top,
+.s1__main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.s1__title {
     font-size: 22px;
     font-weight: bold;
 }
+
+.s1__border {
+    border: solid 3px;
+    border-color: lightgray;
+    border-radius: 25%;
+    width: 85vw;
+    height: auto;
+    display: flex;
+    justify-content: center;
+
+}
+
 /* #endregion */
