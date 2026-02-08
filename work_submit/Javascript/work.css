@@ -1,0 +1,37 @@
+/*-------汎用デザイン-------*/
+body{
+    font-family: serif;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+}
+/*-------ボディヘッダ-------*/
+.body-header{
+    display: flex;
+    width: 100%;
+    background-color: aliceblue;
+
+}
+.bh-left{
+    display: flex;
+    width:25%;
+
+}
+.bh-right{
+    display: flex;
+    justify-content: flex-end;
+    width:75%;
+
+}
+.bh__name{
+    font-size: 10px;
+    font-weight: bold;
+}
+.bh__section1, .bh__section2, .bh__form{
+    margin-right: 28px;
+    font-size: 10px;
+}
+.bh__name, .bh__section1, .bh__section2, .bh__form{
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
