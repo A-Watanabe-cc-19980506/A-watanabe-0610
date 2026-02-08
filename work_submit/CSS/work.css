@@ -18,6 +18,9 @@
 }
 
 /* ========== テーブル ========== */
+.info-table__title{
+    margin-top: 0;
+}
 .info-table {
     border-collapse: collapse;
     border: solid 1px grey;
