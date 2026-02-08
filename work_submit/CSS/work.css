@@ -50,6 +50,10 @@
     padding: 0;
 }
 
+.list-plain__item {
+    width: fit-content;
+}
+
 .list-plain__item:hover {
     color: red;
 }
