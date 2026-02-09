@@ -4,6 +4,7 @@
 
 header {
   background-color: #d3d3d3;
+  margin-bottom: 45px;
 }
 
 table {
@@ -22,6 +23,7 @@ th, td {
 
 h1 {
   font-size: 24px;
+  padding-bottom: 5px;
 }
 
 h2 + p {
@@ -38,6 +40,7 @@ h2 + p {
   display: block;
   margin-left: auto;
   margin-right: auto;
+  margin-bottom: 43px;
   border-radius: 10%;
 }
 
@@ -56,7 +59,7 @@ ul {
 }
 
 /* ホバーエフェクト */
-li:hover {
+li span:hover {
   color: red;
   cursor: pointer;
 }
