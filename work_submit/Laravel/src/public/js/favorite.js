@@ -1,5 +1,15 @@
 $(function () {
+
+    let isProcessing = false; // 通信中フラグ
+
     $('.fav_icon').on('click', function () {
+
+         if (isProcessing) {
+            return; // 処理中なら何もしない　戻す
+        }
+
+        isProcessing = true; // 処理開始
+
         const icon = $(this);
         const productId = icon.data('product-id');
 
@@ -22,6 +32,10 @@ $(function () {
             },
             error: function (err) {
                 console.error(err);
+            },
+
+            complete: function () {
+                isProcessing = false; // 通信終了（ロック解除）
             }
         });
     });

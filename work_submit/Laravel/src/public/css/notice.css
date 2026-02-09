@@ -1,3 +1,15 @@
-.notice-title {
-    overflow-wrap: anywhere;
+.notice_row {
+    display: flex;
+    gap: 8px;
+}
+
+.notice_date {
+    flex-shrink: 0; 
+}
+
+.notice_title {
+    flex: 1;                  
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

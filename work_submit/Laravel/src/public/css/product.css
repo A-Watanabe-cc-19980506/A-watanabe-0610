@@ -65,7 +65,9 @@ body{
 .product_name{
     font-size: 1.5rem;
     font-weight: bold;
+    white-space: normal;
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .buy_btn{
