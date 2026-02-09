@@ -1,8 +1,23 @@
 /* ========== レイアウト ========== */
-#table_section,
-#img_section,
-#ul_section,
-#item_section,
+#table_section {
+    max-width: 100%;
+    margin-bottom: 38.5px;
+}
+
+#img_section {
+    max-width: 100%;
+    margin-bottom: 38px;
+}
+
+#ul_section {
+    max-width: 100%;
+}
+
+#item_section {
+    max-width: 100%;
+    margin-bottom: 35px;
+}
+
 #test_section {
     max-width: 100%;
 }
@@ -18,9 +33,10 @@
 }
 
 /* ========== テーブル ========== */
-.info-table__title{
+.info-table__title {
     margin-top: 0;
 }
+
 .info-table {
     border-collapse: collapse;
     border: solid 1px grey;
@@ -48,6 +64,7 @@
 .list-plain {
     list-style: none;
     padding: 0;
+    padding-bottom: 35px;
 }
 
 .list-plain__item {
