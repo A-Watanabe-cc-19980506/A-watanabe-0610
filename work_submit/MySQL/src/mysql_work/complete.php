@@ -40,7 +40,7 @@ unset($_SESSION['form']);
   <link rel="stylesheet" href="php_work.css">
 </head>
 <body>
-  <h2 class="sub_title" style="margin-top: 50px;">
+  <h2 class="sub_title">
     お問い合わせいただき、誠にありがとうございました。
   </h2>
   <a href="php_work.php" class="back_link">トップへ戻る</a>
