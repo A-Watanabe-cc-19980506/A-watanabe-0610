@@ -24,8 +24,17 @@ class RegisterController extends Controller
     // 戻る処理
     public function back(Request $request)
     {
+         $data = session('register_data');
+
+        // SESSIONがなければ入力画面へ
+        if (!$data) {
+            return redirect()->route('register.index');
+        }
+
+    // パスワードは保持しない
+    unset($data['password']);
         return redirect()->route('register.index')
-            ->withInput($request->except(['_token', 'password']));
+            ->withInput($data);
     }
 
     // 完了処理
