@@ -1,33 +1,31 @@
 <ul class="header_ul">
-  <li class="header_li">
-    <a class="li_a" href="#">お知らせ</a>
-  </li>
-
-  @guest
-    {{-- 未ログイン --}}
     <li class="header_li">
-      <a class="li_a" href="{{ route('login') }}">ログイン</a>
+        <a class="li_a" href="{{ route('user.notice.index') }}">お知らせ</a>
     </li>
-    <li class="header_li">
-      <a class="li_a" href="{{ route('register.index') }}">会員登録</a>
-    </li>
-  @endguest
 
-  @auth
-    @if (Auth::user()->role === 1)
-      {{-- 管理ユーザー --}}
-      <li class="header_li">
-        <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
-      </li>
-    @endif
+    @guest
+        <li class="header_li">
+            <a class="li_a" href="{{ route('login') }}">ログイン</a>
+        </li>
+        <li class="header_li">
+            <a class="li_a" href="{{ route('register.index') }}">会員登録</a>
+        </li>
+    @endguest
 
-   <li class="header_li">
-        <form id="logout-form" method="POST" action="{{ route('logout') }}">
-            @csrf
-        </form>
-        <a href="#" class="li_a" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-            ログアウト
-        </a>
-    </li>
-  @endauth
+    @auth
+        @if(Auth::user()->role === 1)
+            <li class="header_li">
+                <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+            </li>
+        @endif
+
+        <li class="header_li">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="li_a" style="background:none;border:none;padding:0;">
+                    ログアウト
+                </button>
+            </form>
+        </li>
+    @endauth
 </ul>

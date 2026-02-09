@@ -1,0 +1,23 @@
+.notice_row {
+    display: flex;
+    gap: 8px;
+}
+
+.notice_date {
+    flex-shrink: 0; 
+}
+
+.notice_title {
+    flex: 1;                  
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.notice-title-show {
+    white-space: normal;          
+    overflow: visible;            
+    text-overflow: clip;          
+    word-break: break-word;       
+    overflow-wrap: break-word;
+}

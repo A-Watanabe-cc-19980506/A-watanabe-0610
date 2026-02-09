@@ -4,17 +4,47 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
+
 
 class UserController extends Controller
 {
     public function index()
     {
         $products = Product::all();
-        return view('user.user_index', compact('products'));// ここに作った一般ユーザー用トップ画面
+        $categories = Category::all();
+
+        $favoriteProducts = collect();
+        if (Auth::check()) {
+            $favoriteProducts = Auth::user()
+                ->favoriteProducts()
+                ->get();
+        }
+
+        return view('home.index', compact('products', 'favoriteProducts','categories'));
     }
 
-     public function show(Product $product)
+    public function show(Product $product)
     {
-        return view('user.product_detail', compact('product'));
+        // favoriteProductsをロード 
+        if (Auth::check()) {
+            Auth::user()->load('favoriteProducts');
+        }
+
+        return view('user.product.show', compact('product'));
+    }
+    public function category(Category $category)
+    {
+        $products = Product::where('category_id', $category->id)->get();
+        $categories = Category::all(); 
+        $favoriteProducts = collect();
+        if (Auth::check()) {
+            $favoriteProducts = Auth::user()
+                ->favoriteProducts()
+                ->get();
+        }
+
+        return view('home.index', compact('products', 'category','categories','favoriteProducts'));
     }
 }
