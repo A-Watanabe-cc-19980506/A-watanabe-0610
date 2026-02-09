@@ -48,7 +48,7 @@
                 </div>
 
                 <label class="input_label" for="email">メールアドレス</label>
-                <input class="text_input_w100" value="{{ $inputs['email'] }}" id="email" type="email" name="email" readonly>
+                <input class="text_input_w100" value="{{ $inputs['email'] }}" id="email" type="email" readonly>
                 
                 <input class="submit_btn" type="submit" value="登録">
             </form>     
