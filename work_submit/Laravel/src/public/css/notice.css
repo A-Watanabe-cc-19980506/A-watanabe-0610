@@ -13,3 +13,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.notice-title-show {
+    white-space: normal;          
+    overflow: visible;            
+    text-overflow: clip;          
+    word-break: break-word;       
+    overflow-wrap: break-word;
+}

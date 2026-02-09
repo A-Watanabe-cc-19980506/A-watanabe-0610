@@ -47,6 +47,6 @@ class LoginController extends Controller
     public function logout()
     {
         Auth::logout();
-        return redirect('top'); // 未ログイントップ
+        return redirect('/'); // 未ログイントップ
     }
 }

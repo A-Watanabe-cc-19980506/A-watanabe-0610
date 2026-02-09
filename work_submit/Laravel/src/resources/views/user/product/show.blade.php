@@ -33,7 +33,7 @@
 
              {{-- 金額 --}}
             <p class="price_area">
-                <span class="price">¥{{ number_format($product->price * 1.1) }}</span>(税込)
+                <span class="price">¥{{ number_format($product->taxed_price) }}</span>(税込)
             </p>
 
             <div class="note">

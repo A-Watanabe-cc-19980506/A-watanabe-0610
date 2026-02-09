@@ -17,6 +17,7 @@ class RegisterController extends Controller
     public function confirm(Request $request)
     {
         $validated = $request->validate($this->rules());
+        session(['register_data' => $validated]);
         return view('user.register_confirm', ['inputs' => $validated]);
     }
 
@@ -28,20 +29,28 @@ class RegisterController extends Controller
     }
 
     // 完了処理
-    public function complete(Request $request)
+    public function complete()
     {
-        $validated = $request->validate($this->rules());
+        $data = session('register_data');
+
+        // SESSIONがなければ不正遷移
+        if (!$data) {
+            return redirect()->route('register.index');
+        }
 
         // データ登録
         User::create([
-            'last_name_kana'   => $validated['last_name_kana'],
-            'first_name_kana'  => $validated['first_name_kana'],
-            'last_name_kanji'  => $validated['last_name_kanji'],
-            'first_name_kanji' => $validated['first_name_kanji'],
-            'email'            => $validated['email'],
-            'password'         => bcrypt($validated['password']),
+            'last_name_kana'   => $data['last_name_kana'],
+            'first_name_kana'  => $data['first_name_kana'],
+            'last_name_kanji'  => $data['last_name_kanji'],
+            'first_name_kanji' => $data['first_name_kanji'],
+            'email'            => $data['email'],
+            'password'         => bcrypt($data['password']),
             'role'             => User::ROLE_USER, // 一般ユーザー
         ]);
+
+        // 登録後はSESSION削除
+        session()->forget('register_data');
 
         return view('user.register_complete');
     }

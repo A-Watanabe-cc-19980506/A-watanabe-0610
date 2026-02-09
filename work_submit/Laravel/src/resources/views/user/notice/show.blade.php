@@ -6,7 +6,7 @@
         <link rel="stylesheet" href="{{ asset('css/notice.css') }}">
     </head>
     <body>
-        <h1  class="notice-title">{{ $notice->title }}</h1>
+        <h1  class="notice-title notice-title-show">{{ $notice->title }}</h1>
 
         <div>
             <p>{!! nl2br(e($notice->body)) !!}</p>

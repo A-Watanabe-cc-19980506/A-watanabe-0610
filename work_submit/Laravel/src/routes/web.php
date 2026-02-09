@@ -51,13 +51,10 @@ Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login.for
 // ログイン処理
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 
-// 一般ユーザー用のページ
-Route::get('/', [UserController::class, 'index'])->name('user.index')->middleware('auth');
+// 一般ユーザー用トップ（ログイン・未ログイン共通）
+Route::get('/', [UserController::class, 'index'])->name('user.index');
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-
-// 未ログイン用トップ画面
-Route::get('/top', [UserController::class, 'index'])->name('top');
 
 Route::get('/product/{product}', [UserController::class, 'show'])
     ->name('product.show');
