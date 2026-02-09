@@ -29,6 +29,7 @@ h2 {
 }
 
 .text_decorate_red {
+    font-weight: bold;
     color: red;
 }
 
@@ -38,8 +39,6 @@ img {
     border-radius: 60px;
     padding-top: 20px;
 }
-
-
 
 .language_li:hover {
     color: red;
@@ -134,9 +133,12 @@ ul {
     right: 114.3px;
     transform: rotate(45deg);
 }
-.position_text_div{
+
+.position_text_div {
     padding-top: 200px;
-    text-align: center;
+    width: fit-content;
+    margin-inline: auto;
+    text-align: left;
     color: white;
     text-shadow: 2px 2px black
 }
