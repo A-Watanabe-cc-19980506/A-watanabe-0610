@@ -3,7 +3,7 @@
 
 <head>
     <title>登録情報確認</title>
-    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="{{ asset('css/index.css') }}">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
@@ -51,7 +51,7 @@
         </form>
         <br>
         <div class="back_btn">
-            <a href="/register">戻る</a>
+            <a href="{{ route('register.index') }}">戻る</a>
         </div>
     </div>
 </body>
