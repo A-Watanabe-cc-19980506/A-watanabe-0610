@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <title>HTMLをCSSで装飾してみよう!</title>
+    <meta name="description" content="HTMLをCSSで装飾してみよう!">
+    <link rel="stylesheet" href="./work.css">
+</head>
+
+<body>
+    <section id="table_section" class="bg-grey">
+        <h2 class="info-table__title">tableを装飾してみよう</h2>
+        <table id="info_table" class="info-table">
+            <tbody>
+                <tr>
+                    <th class="info-table__th">名前</th>
+                    <th class="info-table__th">年齢</th>
+                    <th class="info-table__th">出身</th>
+                </tr>
+                <tr>
+                    <td class="info-table__td">田中</td>
+                    <td class="info-table__td">20</td>
+                    <td class="info-table__td">東京</td>
+                </tr>
+                <tr>
+                    <td class="info-table__td">山田</td>
+                    <td class="info-table__td">30</td>
+                    <td class="info-table__td">大阪</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="img_section">
+        <h2>imgを装飾してみよう</h2>
+        <div style="text-align: center;">
+            <p>画像が表示されない場合の<span class="text-highlight">alt</span>も設定してください。</p>
+            <img id="code" class="img-rounded" src="./img/code.jpg" alt="エディター画像">
+        </div>
+    </section>
+    <section id="ul_section" class="bg-grey">
+        <h2>ulを装飾してみよう</h2>
+        <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+        <ul class="list-plain">
+            <li class="list-plain__item">HTML</li>
+            <li class="list-plain__item">CSS</li>
+            <li class="list-plain__item">Javascript</li>
+        </ul>
+    </section>
+
+    <section id="item_section">
+        <h2>要素を配置してみよう</h2>
+        <div class="container">
+            <div class="left">
+                <div class="left-top">
+                    <div id="circle1" class="circle"></div>
+                    <div id="square1" class="square"></div>
+                </div>
+                <div class="left-bottom">
+                    <div id="square3" class="square"></div>
+                    <div id="circle3" class="circle"></div>
+                </div>
+            </div>
+            <div class="middle">
+                <div class="text-description">
+                    <p> 各要素のpxは自由に指定してください。</p>
+                    <p> 一番大きいdivの横幅と円の直径は10:1です。 </p>
+                </div>
+            </div>
+            <div class="right">
+                <div class="right-top">
+                    <div id="circle2" class="circle"></div>
+                    <div id="square2" class="square"></div>
+                </div>
+                <div class="right-bottom">
+                    <div id="square4" class="square"></div>
+                    <div id="circle4" class="circle"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <p>他に使ってみたいCSSがあったらこの下で書いてみてください!</p>
+    <section id="test_section">
+        <!--todo-->
+    </section>
+</body>
+
+</html>
