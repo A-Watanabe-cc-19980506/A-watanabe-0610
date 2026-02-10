@@ -22,7 +22,7 @@
             <div class="end-section">
                 <ul class="header_ul">
                     <li class="header_li">
-                        <a class="li_a">お知らせ</a>
+                        <a class="li_a" href="{{ route('notices.index') }}">お知らせ</a>
                     </li>
                     @auth
                     @if(Auth::user()->role === \App\Models\User::ADMIN)
