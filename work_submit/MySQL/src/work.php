@@ -2,9 +2,9 @@
 session_start();
 
 $errors = $_SESSION['errors'] ?? [];
-$old = $_SESSION['old'] ?? [];
+$form = $_SESSION['form'] ?? [];
 
-unset($_SESSION['errors'], $_SESSION['old']);
+unset($_SESSION['errors'], $_SESSION['form']);
 
 
 $kind = [];
@@ -209,7 +209,7 @@ $kind[7] = '70歳以上';
                     </strong>
                   </div>
                   <div class="form_content">
-                    <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES) ?>" required maxlength="30">
+                    <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($form['name'] ?? '', ENT_QUOTES) ?>" required maxlength="30">
                     <?php if (isset($errors['name'])): ?>
                       <p class="error">
                         <?= $errors['name'] ?>
@@ -227,7 +227,7 @@ $kind[7] = '70歳以上';
                         <select type="select" name="age" class="select_age">
                           <?php foreach($kind as $i => $v){ ?>   
                             <option value="<?= $i; ?>"
-                             <?php if (!empty($old['age']) && $old['age'] == $i) echo 'selected'; ?>>
+                             <?php if (!empty($form['age']) && $form['age'] == $i) echo 'selected'; ?>>
                              <?php echo htmlspecialchars($v, ENT_QUOTES); ?>
                             </option>
                           <?php } ?>
@@ -247,13 +247,13 @@ $kind[7] = '70歳以上';
                   </div>
                   <div class="form_content">
                     <div>
-                        <input class="male" type="radio" name="gender" value="男性" <?= (isset($old['gender']) && $old['gender'] === '男性') ? 'checked' : '' ?> required>
+                        <input class="male" type="radio" name="gender" value="男性" <?= (isset($form['gender']) && $form['gender'] === '男性') ? 'checked' : '' ?> required>
                         <label class="gender_male" for="radio1">
                             男性
                         </label>
                     </div>
                     <div>
-                        <input class="famale" type="radio" name="gender" value="女性" <?= (isset($old['gender']) && $old['gender'] === '女性') ? 'checked' : '' ?> required>
+                        <input class="famale" type="radio" name="gender" value="女性" <?= (isset($form['gender']) && $form['gender'] === '女性') ? 'checked' : '' ?> required>
                         <label class="gender_famale" for="radio2">
                             女性
                         </label>
@@ -272,10 +272,10 @@ $kind[7] = '70歳以上';
                     </strong>
                   </div>
                   <div class="form_content">
-                    <textarea name="contact_body" class="form_textarea" required maxlength="1000"><?= htmlspecialchars($old['contact_body'] ?? '', ENT_QUOTES) ?></textarea>
-                    <?php if (isset($errors['contact_body'])): ?>
+                    <textarea name="question" class="form_textarea" required maxlength="1000"><?= htmlspecialchars($form['question'] ?? '', ENT_QUOTES) ?></textarea>
+                    <?php if (isset($errors['question'])): ?>
                     <p class="error">
-                      <?= $errors['contact_body']; ?>
+                      <?= $errors['question']; ?>
                     </p>
                     <?php endif; ?>  
                   </div>
@@ -287,7 +287,7 @@ $kind[7] = '70歳以上';
                     </strong>
                   </div>
                   <div class="form_content">
-                    <textarea class="form_textarea" name="request" maxlength="1000"><?= htmlspecialchars($old['request'] ?? '', ENT_QUOTES) ?></textarea>
+                    <textarea class="form_textarea" name="request" maxlength="1000"><?= htmlspecialchars($form['request'] ?? '', ENT_QUOTES) ?></textarea>
                     <?php if(isset($errors['request'])): ?>
                     <p class="error">
                       <?= $errors['request']; ?>
@@ -296,10 +296,10 @@ $kind[7] = '70歳以上';
                   </div>    
                 </div>
                 <div class="public_box">
-                  <input type="hidden" name="public_ok" value="0">
+                  <input type="hidden" name="display_flg" value="0">
                   <div class="public_text_box">
-                    <input class="check_box" type="checkbox" name="public_ok" value="1"
-                      <?php if (!empty($old['public_ok'])) echo 'checked'; ?>>
+                    <input class="check_box" type="checkbox" name="display_flg" value="1"
+                      <?php if (!empty($form['display_flg'])) echo 'checked'; ?>>
                     <p class="checktext">お問い合わせ内容を公開する</p>
                   </div>
                 </div>

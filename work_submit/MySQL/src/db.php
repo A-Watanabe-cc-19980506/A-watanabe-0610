@@ -12,20 +12,20 @@ try {
     ]
     );
 } catch (PDOException $e) {
-    echo 'DB接続失敗:' . $e->getMessage();
+    echo 'DB接続失敗:';
     exit;
 }
 
-//$sql = "
-//CREATE TABLE contact_info(
-//    id INT auto_increment primary key,
-//    name VARCHAR(30) not null,
-//    age INT(1) not null,
-//    gender INT(1) not null,
-//    question TEXT not null,
-//    display_flg BOOLEAN not null DEFAULT FALSE,
-//    request TEXT)";
+$sql = "
+CREATE TABLE IF NOT EXISTS contact_info(
+    id INT auto_increment primary key,
+    name VARCHAR(30) not null,
+    age INT(1) not null,
+    gender INT(1) not null,
+    question TEXT not null,
+    display_flg BOOLEAN not null DEFAULT FALSE,
+    request TEXT)";
 
-//    $res = $pdo->exec($sql);
+$pdo->exec($sql);
 
 ?>

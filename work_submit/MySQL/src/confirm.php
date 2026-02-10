@@ -1,4 +1,3 @@
-
 <?php
   session_start();
 
@@ -17,14 +16,14 @@
   $kind[7] = '70歳以上';
 
 
-  $name = trim($_POST['name'] ?? '');
-  $age = trim($_POST['age'] ?? '');
-  $gender = trim($_POST['gender'] ?? '');
-  $contact_body = trim($_POST['contact_body'] ?? '');
-  $request = trim($_POST['request'] ?? '');
+  $name = $_POST['name'] ?? '';
+  $age = $_POST['age'] ?? '';
+  $gender = $_POST['gender'] ?? '';
+  $question = $_POST['question'] ?? '';
+  $request = $_POST['request'] ?? '';
 
   //公開チェックボックス判定
-  $publicOk = trim($_POST['public_ok']);
+  $display_flg = $_POST['display_flg'];
 
   $errors = [];
 
@@ -44,10 +43,10 @@
     $errors['gender'] = 'この項目は必須です。';
   }
 
-  if($contact_body === ''){
-    $errors['contact_body'] = 'この項目は必須です。';
-  } elseif (mb_strlen($contact_body) > 1000) {
-      $errors['contact_body'] = '1000文字以内で入力してください。';
+  if($question === ''){
+    $errors['question'] = 'この項目は必須です。';
+  } elseif (mb_strlen($question) > 1000) {
+      $errors['question'] = '1000文字以内で入力してください。';
   }
 
   if($request !== '' && mb_strlen($request) > 1000) {
@@ -57,7 +56,7 @@
   if(!empty($errors)){
 
     $_SESSION['errors'] = $errors;
-    $_SESSION['old'] = $_POST;
+    $_SESSION['form'] = $_POST;
 
     header('Location: work.php#inquiry_link');
     exit;
@@ -67,8 +66,8 @@
     'name' => $name,
     'age' => $age,
     'gender' => $gender,
-    'contact_body' => $contact_body,
-    'public_ok'=> $publicOk,
+    'question' => $question,
+    'display_flg' => $display_flg,
     'request' => $request,
   ];
 ?>
@@ -129,7 +128,7 @@
             </div>
             <div class="form_content">
               <p class="long_text">
-                <?= htmlspecialchars($contact_body, ENT_QUOTES) ?>
+                <?= htmlspecialchars($question, ENT_QUOTES) ?>
               </p>                    
             </div>
           </div>
@@ -144,13 +143,13 @@
                 <?= htmlspecialchars($request, ENT_QUOTES) ?>
               </p>
             </div>
+            
           </div>
-          <?php if ($publicOk): ?>
-            <p style="font-family: Serif; text-align: center; color:red;">問い合わせを公開する</p>
+          <?php if ($display_flg): ?>
+            <p class="public_ok">問い合わせを公開する</p>
           <?php else: ?>
-            <p style="font-family: Serif; text-align: center;">問い合わせを公開しない</P>
+            <p class="public_off">問い合わせを公開しない</P>
           <?php endif; ?>
-          <input type="hidden" name="public_ok" value="<?= $publicOk ? '1' : ''; ?>">
         </div>
         <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
         <div class="button_div">

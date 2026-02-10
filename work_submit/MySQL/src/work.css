@@ -525,12 +525,45 @@ html{
     margin: 0;
     color: red;
 }
+/*確認ページ公開チェックボックス*/
+.public_ok{
+    font-family: Serif;
+    text-align: center;
+    color:red;
+}
+.public_off{
+    font-family: Serif;
+    text-align: center;
+}
 /*お問い合わせ一覧*/
+.list_top{
+    display: flex;
+    width: 100%;
+}
+.samll_form_row{
+    border-bottom: solid silver 1px;
+    width: 10%;
+}
 .samll_form_content{
     border-right: none;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.samll_form_row_last{
+    border-bottom: solid silver 1px;
+    width: 80%;
+    box-sizing: border-box
+}
+.samll_form_item{
+    width: 2.4%;
+}
+.form_content_last{
+    width: 100%
+}
+.return{
+    width: 150px;
+    margin: 50px auto;
 }
 @media screen and (max-width: 1024px){
     .title_box{

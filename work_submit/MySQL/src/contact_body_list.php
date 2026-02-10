@@ -16,9 +16,9 @@ $kind[5] = '50~59歳';
 $kind[6] = '60~69歳';
 $kind[7] = '70歳以上';
 
-$spl="SELECT id, age, gender, contact_body
+$spl="SELECT id, age, gender, question
         FROM contact_info
-        WHERE public_ok = 1
+        WHERE display_flg = 1
         ORDER BY id DESC";
 
 $stmt = $pdo->prepare($spl);
@@ -35,12 +35,12 @@ $list = $stmt->fetchAll();
         <link rel="stylesheet" href="work.css">
     </head>
     <body>
+        <?php $no = count($list); ?>
         <?php foreach($list as $row): ?>
-        <p>
-            No.<?= $row['id'] ?><br>
-        <div style="display: flex; width: 100%;">
+        No.<?= $no ?>
+        <div class="list_top">
             <!--年齢-->
-            <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
+            <div class="form_row samll_form_row">
                 <div class="form_item">
                     <strong class="form_item_text">年齢</strong>
                 </div>
@@ -49,7 +49,7 @@ $list = $stmt->fetchAll();
                 </div>
             </div>
             <!--性別-->
-            <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
+            <div class="form_row samll_form_row">
                 <div class="form_item">
                     <strong class="form_item_text">性別</strong>
                 </div>
@@ -58,19 +58,20 @@ $list = $stmt->fetchAll();
                 </div>
             </div>
             <!--質問-->
-            <div class="form_row" style="border-bottom: solid silver 1px; width: 80%; box-sizing: border-box;">
-                <div class="form_item" style="width: 2.4%;">
+            <div class="form_row samll_form_row_last">
+                <div class="form_item samll_form_item">
                     <strong class="form_item_text">質問</strong>
                 </div>
-                <div class="form_content" style="width: 100%;">
+                <div class="form_content form_content_last">
                     <p class="long_text">
-                        <?= nl2br(htmlspecialchars($row['contact_body'])) ?>
+                        <?= nl2br(htmlspecialchars($row['question'])) ?>
                     </p>
                 </div>
             </div>
         </div>
+        <?php $no--; ?>
         <?php endforeach; ?>
-        <div style="width: 150px; margin: 50px auto;">
+        <div class="return">
             <a href="work.php">メインページに戻る</a>
         </div>
     </body>

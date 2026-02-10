@@ -1,35 +1,55 @@
 <?php
 session_start();
-require_once 'db.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    header('Location: work.php');
+    exit;
+}
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (empty($_SESSION['form'])){
+    header('Location: work.php');
+    exit;
+}
+// if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if (empty($_SESSION['form'])){
-        header('Location: work.php');
-        exit;
-    }
+//     if (empty($_SESSION['form'])){
+//         header('Location: work.php');
+//         exit;
+//     }
 
     $genderList = [
         '男性' => 1,
         '女性' => 2
     ];
 
+    // $name = $_POST['name'] ?? '';
+    // $age = $_POST['age'] ?? '';
+    // $gender = $_POST['gender'] ?? '';
+    // $question = $_POST['question'] ?? '';
+    // $request = $_POST['request'] ?? '';
+
     $form = $_SESSION['form'];
 
+    $name = $form['name'];
+    $age = $form['age'];
     $gender = $genderList[$form['gender']] ?? null;
+    $question = $form['question'];
+    $display_flg = $form['display_flg'];
+    $request = $form['request'];
 
-    $sql = 'INSERT INTO contact_info (name, age, gender, contact_body, public_ok, request)
-            VALUES (:name, :age, :gender, :contact_body, :public_ok, :request)';
+    require_once 'db.php';
+
+    $sql = 'INSERT INTO contact_info (name, age, gender, question, display_flg, request)
+            VALUES (:name, :age, :gender, :question, :display_flg, :request)';
 
     $stmt = $pdo->prepare($sql);
 
-    $stmt->bindValue(':name', $form['name']);
-    $stmt->bindValue(':age', $form['age']);
+    $stmt->bindValue(':name', $name);
+    $stmt->bindValue(':age', $age);
     $stmt->bindValue(':gender', $gender, PDO::PARAM_INT);
-    $stmt->bindValue(':contact_body', $form['contact_body']);
-    $stmt->bindValue(':public_ok', $form['public_ok']);
-    $stmt->bindValue(':request', $form['request']);
+    $stmt->bindValue(':question', $question);
+    $stmt->bindValue(':display_flg', $display_flg);
+    $stmt->bindValue(':request', $request);
 
     $stmt->execute();
 
@@ -37,9 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $_SESSION['completed'] = true;
     
-    header('Location: complete.php');
-    exit;
-}
+    // header('Location: complete.php');
+    // exit;
+//}
 
 if (empty($_SESSION['completed'])) {
     header('Location: work.php');
