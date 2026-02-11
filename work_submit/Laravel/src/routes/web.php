@@ -5,8 +5,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\admin\AdminController;
-use App\Http\Controllers\admin\ProductController;
-use App\Http\Controllers\admin\NoticeController;
+use App\Http\Controllers\admin\ProductController as AdminProductController;
+use App\Http\Controllers\admin\NoticeController as AdminNoticeController;
+use App\Http\Controllers\User\ProductController as UserProductController;
+use App\Http\Controllers\User\FavoriteController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\User\NoticeController as UserNoticeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,26 +31,37 @@ Route::group([
 ], function () {
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
-  // 商品管理（show は使わない）
-  Route::resource('products', ProductController::class)
-    ->except(['show']);
-
-  // お知らせ管理（show は使わない）
-  Route::resource('notices', NoticeController::class)
-    ->except(['show']);
+  // 商品管理
+  Route::resource('products', AdminProductController::class)->except(['show']);
+  // お知らせ管理
+  Route::resource('notices', AdminNoticeController::class)->except(['show']);
 });
 
 
 // ログイン・ログアウト用
 Route::get('/login', [AuthController::class, 'index'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-Route::get('/logout', [AuthController::class, 'logout']);
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
 // 会員登録画面つなげる
-Route::get('/register', [RegisterController::class, 'index']);
-Route::post('/register/confirm', [RegisterController::class, 'showConfirm']);
-Route::post('/register/complete', [RegisterController::class, 'showComplete']);
+Route::get('/register', [RegisterController::class, 'index'])->name('register.index');
+Route::post('/register/confirm', [RegisterController::class, 'showConfirm'])->name('register.confirm');
+Route::post('/register/complete', [RegisterController::class, 'showComplete'])->name('register.complete');
 
 // トップページ
-Route::get('/', [UserController::class, 'index'])->name('user.index');
+Route::get('/', [UserProductController::class, 'index'])->name('user.index');
+Route::get('/products/{product_id}', [UserProductController::class, 'show'])->name('products.show');
+
+// お気に入り機能
+Route::post('/favorites/{product_id}', [FavoriteController::class, 'store'])
+  ->name('favorites.store')
+  ->middleware('auth');
+Route::delete('/favorites/{product_id}', [FavoriteController::class, 'destroy'])->middleware('auth'); 
+
+// カテゴリ
+Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
+
+// ユーザートップお知らせ
+Route::get('/notices', [UserNoticeController::class, 'index'])->name('notices.index');
+Route::get('/notices/{id}', [UserNoticeController::class, 'show'])->name('notices.show');

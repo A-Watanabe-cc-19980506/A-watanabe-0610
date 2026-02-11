@@ -3,14 +3,14 @@
 
 <head>
     <title>新規会員登録</title>
-    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="{{ asset('css/index.css') }}">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
 <body>
     <div id="container">
         <p class="title">会員登録</p>
-        <form method="POST" action="/register/confirm">
+        <form method="POST" action="{{ route('register.confirm') }}">
             @csrf
             <div class="input_row">
                 <div class="input_part">

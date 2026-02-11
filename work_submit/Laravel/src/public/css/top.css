@@ -119,6 +119,7 @@ input[name="tab_item"] {
 .triple_div_parent {
     width: 90%;
     display: flex;
+    flex-wrap: wrap;
     margin: auto;
     justify-content: flex-start;
 }
@@ -165,4 +166,24 @@ input[name="tab_item"] {
 
 #container {
     padding-top: 50px;
+}
+
+.display_none {
+    display: none;
+}
+
+.display_block {
+    display: block;
+}
+
+.center {
+    text-align: center;
+}
+
+.overflow_wrap {
+    overflow-wrap: anywhere;
+}
+
+.white_space {
+    white-space: pre-wrap;
 }
