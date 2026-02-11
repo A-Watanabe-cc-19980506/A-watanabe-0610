@@ -199,6 +199,44 @@ main {
 
 /* #region セクション2 */
 
+.index-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.btn-container {
+    margin: 20px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orange-btn,
+.grape-btn,
+.strawberry-btn {
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+}
+
+.orange-btn:hover,
+.grape-btn:hover,
+.strawberry-btn:hover {
+    width: 42px;
+    height: 42px;
+}
+
+.orange-btn{
+    background-color: orange;
+}
+.grape-btn{
+    background-color: rgb(181,74,199);
+}
+.strawberry-btn{
+    background-color: rgb(224,0,57);
+}
 
 /* #endregion */
 
