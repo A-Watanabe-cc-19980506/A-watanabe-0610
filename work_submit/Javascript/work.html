@@ -38,7 +38,7 @@
                     <div class="circle1">
                         <p class="s1__thema">健康</p>
                     </div>
-                    <div class="s1__title">
+                    <div class="s1__subtitle">
                         <p>健康的な生活の助けに</p>
                     </div>
                     <div class="s1__body">
@@ -55,7 +55,7 @@
                     <div class="circle2">
                         <p class="s1__thema">美容</p>
                     </div>
-                    <div class="s1__title">
+                    <div class="s1__subtitle">
                         <p>内側からキレイに</p>
                     </div>
                     <div class="s1__body">
@@ -70,7 +70,7 @@
                     <div class="circle3">
                         <p class="s1__thema">贈物</p>
                     </div>
-                    <div class="s1__title">
+                    <div class="s1__subtitle">
                         <p>友達から大切な人まで</p>
                     </div>
                     <div class="s1__body">
@@ -119,46 +119,61 @@
             <div class="s3__top">
                 <p class="s3__title">お問い合わせ</p>
             </div>
-            <table id="contact-form">
-                <tr>
-                    <th>
-                        <p class="table-header">お名前</p>
-                    </th>
-                    <td>
-                        <input class="table-name">
-                        <p class="table-example">例)山田　太郎</p>
-                    </td>
-                </tr>
-                <tr>
-                    <th>
-                        <p class="table-header">ご年齢</p>
-                    </th>
-                    <td>
-                        <section id="table-age">
-                            <option value="20">20歳未満</option>
-                            <option value="30">30歳未満</option>
-                        </section>
-                    </td>
-                </tr>
-                <tr>
-                    <th>
-                        <p class="table-header">性別</p>
-                    </th>
-                    <td>
-                        <section id="table-gender">
-                            <option value="20">TODO</option>
-                        </section>
-                    </td>
-                </tr>
-                <tr>
-                    <th>
-                        <p class="table-header">お問い合わせ内容</p>
-                    </th>
-                    <td>
-                        <input class="contact-detail">
-                    </td>
-                </tr>
-            </table>
+            <div class="s3__main">
+                <table id="contact-form">
+                    <tr>
+                        <th>
+                            <p class="table-header">お名前</p>
+                        </th>
+                        <td>
+                            <div class="input-part">
+                                <input id="input_name" class="input-name">
+                                <div class="table-example">例)山田　太郎</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <p class="table-header">ご年齢</p>
+                        </th>
+                        <td>
+                            <div class="input-part">
+                                <select class="combo-age">
+                                    <option value="20">20歳未満</option>
+                                    <option value="30">30歳未満</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <p class="table-header">性別</p>
+                        </th>
+                        <td>
+                            <div class="input-part">
+                                <div>
+                                    <input type="radio" id="male" name="gender" value="male">
+                                    <label for="male">男性</label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="female" name="gender" value="female">
+                                    <label for="female">女性</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <p class="table-header">お問い合わせ内容</p>
+                        </th>
+                        <td>
+                            <div class="input-part">
+                                <input id="input_detail" class="input-detail">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
             <p class="contact-describe">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <button class="btn-send">送信</button>
         </div>

@@ -2,10 +2,10 @@
 /*-------汎用デザイン-------*/
 body {
     font-family: serif;
-    margin-top: 8;
-    margin-bottom: 8;
-    margin-left: 8;
-    margin-right: 8;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
 }
 
 header {
@@ -21,7 +21,7 @@ main {
 
 #section1,
 #section2,
-#connection {
+#contact {
     scroll-margin-top: 84px;
 }
 
@@ -181,7 +181,7 @@ main {
     text-align: center;
 }
 
-.s1__title {
+.s1__subtitle {
     font-size: 17px;
     font-weight: bold;
 }
@@ -197,6 +197,11 @@ main {
 
 /* #endregion */
 
+/* #region セクション2 */
+
+
+/* #endregion */
+
 /* #region 問い合わせ */
 
 .contact {
@@ -207,25 +212,62 @@ main {
 
 .table-header {
     text-align: left;
-    margin-left: 8px;
+    margin: 10px 10px 10px 10px;
+}
+
+.input-part {
+    width: 100%;
+    height: 80px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.input-name,
+.input-detail,
+.combo-age {
+    border-style: solid;
+    border-color: rgb(192, 192, 192);
+    border-width: 1px;
+    box-sizing: border-box;
+}
+
+.input-name,
+.combo-age {
+    width: 100%;
+    height: 50%;
+}
+
+.input-detail {
+    width: 100%;
+    height: 100%;
 }
 
 .table-example {
-    font-size: small;
+    font-size: 8px;
+    width: 100%;
+    margin-top: 10px;
 }
 
 table {
     width: 87vw;
+    border-collapse: collapse;
 }
 
 th {
     background-color: rgb(217, 234, 218);
     width: 32%;
+    vertical-align: top;
 }
 
 td {
-    font-family: 'Courier New', Courier, monospace;
     width: 68%;
+}
+
+tr {
+    height: 80px;
 }
 
 table,
@@ -234,8 +276,6 @@ td {
     border: 1px;
     border-style: solid;
     border-color: rgb(192, 192, 192);
-    border-collapse: collapse;
-
 }
 
 .contact-describe {
