@@ -25,6 +25,15 @@ main {
     scroll-margin-top: 84px;
 }
 
+#section2,
+#contact {
+    margin-top: 30px;
+}
+
+#contact {
+    margin-bottom: 30px;
+}
+
 /* #endregion */
 
 /* #region ボディヘッダ*/
@@ -58,7 +67,7 @@ main {
 .body-header__section2,
 .body-header__form {
     margin-right: 28px;
-    font-size: 10px;
+    font-size: 1.1vw;
     color: black;
     text-decoration: none;
 }
@@ -76,11 +85,18 @@ main {
 /* #region メインヘッダ*/
 .main-header {
     position: relative;
+    height: 38vw;
+    width: 100%;
 }
 
 .main-header__img {
     width: 100%;
+    max-width: 1282px;
     display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 /* 淡色オーバーレイ */
@@ -100,10 +116,11 @@ main {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: clamp(30px, 6vw, 90px);
+    font-size: 6vw;
     font-weight: bold;
-    color: aliceblue;
+    color: white;
     z-index: 2;
+    margin: 0;
 }
 
 /* #endregion */
@@ -142,13 +159,14 @@ main {
     border-color: lightgray;
     border-radius: 8%;
     width: 82vw;
-    max-width: 1024px;
     height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     margin-top: 40px;
+    margin-right: 20px;
+    margin-left: 20px;
 }
 
 .circle {
@@ -193,6 +211,18 @@ main {
     font-weight: bold;
 }
 
+@media (min-width: 1024px) {
+    .fruit-life__main {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .fruit-life__border {
+        width: 27vw;
+        margin: 40px 25px 0;
+    }
+}
+
 /* #endregion */
 
 /* #region セクション2 */
@@ -201,13 +231,15 @@ main {
     display: flex;
     justify-content: center;
     width: 87vw;
-    height: 360px;
+    height: 75vh;
 }
+
 .fruit-showcase__item {
     display: flex;
     width: 100%;
     height: 100%;
 }
+
 .img-container {
     width: 50%;
     height: 100%;
@@ -216,13 +248,15 @@ main {
     align-items: center;
     overflow: hidden;
 }
-.img-fruit{
+
+.img-fruit {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
 }
-.fruit-detail{
+
+.fruit-detail {
     width: 50%;
     height: 100%;
     background-color: orange;
@@ -231,6 +265,7 @@ main {
     padding-top: 20px;
     box-sizing: border-box;
 }
+
 .text-title,
 .text-top-part,
 .text-bottom-part {
@@ -238,23 +273,27 @@ main {
     padding-right: 20px;
     color: white;
 }
-.text-title{
+
+.text-title {
     height: 10%;
     text-align: center;
     font-weight: bold;
-    font-size: large;
+    font-size: 2.6vw;
 }
+
 .text-top-part,
 .text-bottom-part {
     height: 45%;
 }
-.text-subtitle{
+
+.text-subtitle {
     font-weight: bold;
-    font-size: smaller;
+    font-size: 1.6vw;
     margin-bottom: 15px;
 }
-.fruit-detail__body{
-    font-size: x-small;
+
+.fruit-detail__body {
+    font-size: 1.3vw;
 }
 
 
@@ -264,6 +303,7 @@ main {
     justify-content: center;
     align-items: center;
 }
+
 .btn-container {
     margin: 20px;
     width: 50px;
@@ -284,14 +324,16 @@ main {
     height: 42px;
 }
 
-.index-btn--orange{
+.index-btn--orange {
     background-color: orange;
 }
-.index-btn--grape{
-    background-color: rgb(181,74,199);
+
+.index-btn--grape {
+    background-color: rgb(181, 74, 199);
 }
-.index-btn--strawberry{
-    background-color: rgb(224,0,57);
+
+.index-btn--strawberry {
+    background-color: rgb(224, 0, 57);
 }
 
 /* #endregion */
@@ -350,20 +392,26 @@ table {
     border-collapse: collapse;
 }
 
+th,
+td {
+    box-sizing: border-box;
+}
+
 th {
     background-color: rgb(217, 234, 218);
-    width: 32%;
+    width: 30%;
     vertical-align: top;
 }
 
 td {
-    width: 68%;
+    width: 70%;
 }
 
 tr {
     height: 80px;
 }
 
+.btn-send,
 table,
 th,
 td {
@@ -374,6 +422,8 @@ td {
 
 .contact-describe {
     text-align: center;
+    margin-top: 40px;
+    margin-bottom: 30px;
 }
 
 /* #endregion */
