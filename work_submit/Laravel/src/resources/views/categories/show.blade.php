@@ -22,7 +22,7 @@
                         <a class="li_a" href="{{ route('notices.index') }}">お知らせ</a>
                     </li>
                     @auth
-                    @if(Auth::user()->role === \App\Models\User::ADMIN)
+                    @if($isAdmin)
 
                     <li class="header_li">
                         <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>

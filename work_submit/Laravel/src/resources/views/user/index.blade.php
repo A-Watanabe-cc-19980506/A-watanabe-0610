@@ -22,7 +22,7 @@
                         <a class="li_a" href="{{ route('notices.index') }}">お知らせ</a>
                     </li>
                     @auth
-                    @if(Auth::user()->role === \App\Models\User::ADMIN)
+                    @if($isAdmin)
 
                     <li class="header_li">
                         <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
@@ -47,8 +47,7 @@
             <input id="list" type="radio" name="tab_item" checked>
             <label class="tab_label" for="list">一覧</label>
             <input id="favorite" type="radio" name="tab_item">
-            <label class="tab_label" for="favorite" id="favorite_tab"
-                data-logged-in="{{ Auth::check() ? 'true' : 'false' }}">お気に入り</label>
+            <label class="tab_label" for="favorite">お気に入り</label>
             <input id="category" type="radio" name="tab_item">
             <label class="tab_label" for="category">カテゴリ別</label>
         </div>
@@ -77,14 +76,42 @@
         </div>
 
         {{-- お気に入り --}}
-        <div id="favorite_content" class="display_none">
-            <p id="favorite_message" class="display_none">
+        <div id="favorite_content">
+            @guest
+            <p>
                 お気に入り機能はログインするとご利用できます。
             </p>
-            <p id="favorite_empty_message" class="display_none">
+            @endguest
+
+            @auth
+            @php
+            $favoriteProducts = $products->where('is_favorited', true);
+            @endphp
+            @if ($favoriteProducts->isEmpty())
+            <p class="display_none">
                 お気に入り登録されている商品はありません。
             </p>
-            <div class="triple_div_parent" id="favorite_list"></div>
+            @else
+            <div class="triple_div_parent">
+                @foreach ($favoriteProducts as $product)
+                <div class="triple_div_child">
+                    <a class="product_link" href="{{ route('products.show', $product->id) }}">
+                        <div class="product_list_div">
+                            <div class="product_upper">
+                                <img src="{{ asset('storage/' . $product->image_path) }}"
+                                    class="product_img">
+                            </div>
+                            <div class="product_bottom">
+                                <span class="product_name">{{ $product->name }}</span>
+                                <span class="product_price">¥{{ number_format($product->price) }}</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                @endforeach
+            </div>
+            @endif
+            @endauth
         </div>
 
         {{-- カテゴリ --}}

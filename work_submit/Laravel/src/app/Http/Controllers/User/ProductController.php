@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Favorite;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class ProductController extends Controller
 {
@@ -30,7 +31,9 @@ class ProductController extends Controller
             return $product;
         });
         
-        return view('user.index', compact('products'));
+        $isAdmin = Auth::check() && Auth::user()->role === User::ADMIN;
+
+        return view('user.index', compact('products', 'isAdmin'));
     }
 
     //商品詳細
