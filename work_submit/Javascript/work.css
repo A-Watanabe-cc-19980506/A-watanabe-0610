@@ -199,6 +199,70 @@ main {
 
 /* #region セクション2 */
 
+.display {
+    display: flex;
+    justify-content: center;
+    width: 87vw;
+    height: 360px;
+}
+.display-item {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+.img-container {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.img-fruit{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.text-container{
+    width: 50%;
+    height: 100%;
+    background-color: orange;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    box-sizing: border-box;
+}
+.text-title,
+.text-top-part,
+.text-bottom-part {
+    padding-left: 20px;
+    padding-right: 20px;
+    color: white;
+}
+.text-title{
+    height: 10%;
+}
+.text-top-part,
+.text-bottom-part {
+    height: 45%;
+}
+.text-title{
+    text-align: center;
+    font-weight: bold;
+    font-size: large;
+}
+.text-subtitle{
+    font-weight: bold;
+    font-size: smaller;
+    margin-bottom: 15px;
+}
+.text-body{
+    font-size: x-small;
+}
+
+
+
 .index-button {
     display: flex;
     justify-content: center;
