@@ -33,6 +33,10 @@ main {
 #contact {
     margin-bottom: 30px;
 }
+.flex-center{
+    height: auto;
+    width: auto;
+}
 
 /* #endregion */
 
@@ -205,6 +209,11 @@ main {
 .fruit-life__body {
     margin-top: auto;
     width: 85.5%;
+    opacity: 0;
+    transition: opacity 1.5s ease-out;
+}
+.fruit-life__body.is-visible{
+    opacity: 1;
 }
 
 .fruit-life__highlight {
@@ -268,7 +277,6 @@ main {
     display: flex;
     position: relative;
     flex-direction: column;
-    padding-top: 20px;
     box-sizing: border-box;
 }
 
@@ -307,6 +315,9 @@ main {
     text-align: center;
     font-weight: bold;
     font-size: 2.6vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .text-top-part,
