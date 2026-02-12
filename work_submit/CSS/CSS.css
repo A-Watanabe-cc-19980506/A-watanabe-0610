@@ -1,0 +1,48 @@
+p {
+  font-size: 10px;
+}
+ul {
+  width: 100px;
+}
+li {
+  color: rgb(72, 255, 0);
+}
+#title{
+  color: red;
+  font-family: "Times";
+  display: inline-block;
+  animation: sampleAnimation 10s ease;
+}
+.sample_text{
+  font-size: 12px;
+  text-align: center;
+}
+a[href="https://www.notion.so/care-con/3-2-3-5-2ef4383c47c381c99efaf54c809934a3"] {
+  pointer-events: none;
+}
+#sample {
+  background-color: red;
+}
+@media screen and (max-width:1000px) {
+  #sample {
+    background-color: blue;
+  }
+}
+@media screen and (max-width:600px) {
+  #sample {
+    background-color: black;
+  }
+}
+.sample{
+  animation: sampleAnimation 10s ease;
+}
+@keyframes sampleAnimation{
+  from {
+    color: blue;
+    0%;
+  }
+  to {
+    color: red;
+    100%;
+  }
+}
