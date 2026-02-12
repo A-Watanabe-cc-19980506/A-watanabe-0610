@@ -44,16 +44,11 @@ if ($content === '') {
   $errors['content'] = '1000文字以内で入力してください。';
 }
 
-<<<<<<< HEAD
 /* ご要望 */
-if ($request === '') {
-  (mb_strlen($request) > 1000) {
+if (mb_strlen($request) > 1000) {
   $errors['request'] = '1000文字以内で入力してください。';
 }
-}
 
-=======
->>>>>>> submit/20251112/S_Manaka/parent
 /* エラーがあったら入力画面へ戻す */
 if (!empty($errors)) {
   $_SESSION['errors'] = $errors;
@@ -126,12 +121,8 @@ $_SESSION['form'] = [
             <?php echo nl2br(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')) ?></p>
           </div>
         </div>
-        <!-- ご要望　-->
-<<<<<<< HEAD
-       <div class="form_row">
-=======
+        <!-- ご要望 -->
        <div class="form_row" style="border-bottom: 1px solid silver;">
->>>>>>> submit/20251112/S_Manaka/parent
           <div class="form_item">
            <strong class="form_item_text">ご要望</strong>
           </div>
