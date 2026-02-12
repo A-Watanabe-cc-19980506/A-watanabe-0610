@@ -244,26 +244,54 @@ main {
     width: 50%;
     height: 100%;
     display: flex;
+    position: relative;
     justify-content: center;
     align-items: center;
     overflow: hidden;
 }
 
-.img-fruit {
+.img-orange,
+.img-grape,
+.img-strawberry {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 
 .fruit-detail {
     width: 50%;
     height: 100%;
-    background-color: orange;
     display: flex;
+    position: relative;
     flex-direction: column;
     padding-top: 20px;
     box-sizing: border-box;
+}
+
+#orange-container,
+#grape-container,
+#strawberry-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#orange-container {
+    background-color: orange;
+}
+
+#grape-container {
+    background-color: rgb(181, 74, 199);
+}
+
+#strawberry-container {
+    background-color: rgb(224, 0, 57);
 }
 
 .text-title,

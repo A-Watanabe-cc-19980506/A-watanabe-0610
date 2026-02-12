@@ -28,7 +28,6 @@
             <p class="main-header__text">果物のある生活を</p>
         </div>
         <div id="section1" class="section1">
-            <!--todo: 本文にハイライトの追加！-->
             <div class="fruit-life__top">
                 <p class="fruit-life__title">果物のある生活</p>
             </div>
@@ -90,25 +89,66 @@
                 <div class="fruit-showcase">
                     <div id="display-item" class="fruit-showcase__item">
                         <div class="img-container">
-                            <!--todo:javascriptでsrcを変更?-->
-                            <img id="img-fruit" src="./img/orange.jpg" class="img-fruit">
+                            <img id="img-orange" src="./img/orange.jpg" class="img-orange">
+                            <img id="img-grape" src="./img/grape.jpg" class="img-grape">
+                            <img id="img-strawberry" src="./img/strawberry.jpg" class="img-strawberry">
                         </div>
                         <div class="fruit-detail">
-                            <div class="text-title">{オレンジ}</div>
-                            <div class="text-top-part">
-                                <div class="text-subtitle">効能</div>
-                                <div class="fruit-detail__body">
-                                    <p id="function1">豊富なビタミンCには美容効果がある</p>
-                                    <p id="function2">ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</p>
-                                    <p id="function3">抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</p>
+                            <div id="orange-container">
+                                <div class="text-title">オレンジ</div>
+                                <div class="text-top-part">
+                                    <div class="text-subtitle">効能</div>
+                                    <div class="fruit-detail__body">
+                                        <p id="function1">豊富なビタミンCには美容効果がある</p>
+                                        <p id="function2">ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</p>
+                                        <p id="function3">抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</p>
+                                    </div>
+                                </div>
+                                <div class="text-bottom-part">
+                                    <div class="text-subtitle">良い{オレンジ}の選び方</div>
+                                    <div class="fruit-detail__body">
+                                        <p id="tips1">濃いオレンジ色でツヤがある</p>
+                                        <p id="tips2">持つと重量感がある</p>
+                                        <p id="tips3">皮が薄めでなめらか</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="text-bottom-part">
-                                <div class="text-subtitle">良い{オレンジ}の選び方</div>
-                                <div class="fruit-detail__body">
-                                    <p id="tips1">濃いオレンジ色でツヤがある</p>
-                                    <p id="tips2">持つと重量感がある</p>
-                                    <p id="tips3">皮が薄めでなめらか</p>
+                            <div id="grape-container">
+                                <div class="text-title">ブドウ</div>
+                                <div class="text-top-part">
+                                    <div class="text-subtitle">効能</div>
+                                    <div class="fruit-detail__body">
+                                        <p id="function1">眼精疲労に効果があるアントシアンを多く含む</p>
+                                        <p id="function2">赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
+                                        <p id="function3">果実に多く含まれるブドウ糖には疲労回復効果がある</p>
+                                    </div>
+                                </div>
+                                <div class="text-bottom-part">
+                                    <div class="text-subtitle">良いブドウの選び方</div>
+                                    <div class="fruit-detail__body">
+                                        <p id="tips1">軸がきれいな緑色をしている</p>
+                                        <p id="tips2">皮にブルーム(白い粉)がついている</p>
+                                        <p id="tips3">ハリがある</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="strawberry-container">
+                                <div class="text-title">イチゴ</div>
+                                <div class="text-top-part">
+                                    <div class="text-subtitle">効能</div>
+                                    <div class="fruit-detail__body">
+                                        <p id="function1">豊富なビタミンCには美容効果がある</p>
+                                        <p id="function2">貧血予防になる葉酸を含む</p>
+                                        <p id="function3">血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</p>
+                                    </div>
+                                </div>
+                                <div class="text-bottom-part">
+                                    <div class="text-subtitle">良いイチゴの選び方</div>
+                                    <div class="fruit-detail__body">
+                                        <p id="tips1">ヘタがピンとしている</p>
+                                        <p id="tips2">果実の先端まで赤い</p>
+                                        <p id="tips3">甘い香りがする</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
