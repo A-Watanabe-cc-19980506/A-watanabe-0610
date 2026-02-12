@@ -7,14 +7,16 @@ $form = $_SESSION['form'] ?? [];
 unset($_SESSION['errors'], $_SESSION['form']);
 
 
-$kind = [];
-$kind[1] = '20歳未満';
-$kind[2] = '20~29歳';
-$kind[3] = '30~39歳';
-$kind[4] = '40~49歳';
-$kind[5] = '50~59歳';
-$kind[6] = '60~69歳';
-$kind[7] = '70歳以上';
+
+$ages = [
+  1 => '20歳未満',
+  2 => '20~29歳',
+  3 => '30~39歳',
+  4 => '40~49歳',
+  5 => '50~59歳',
+  6 => '60~69歳',
+  7 => '70歳以上'
+];
 ?>
 <!DOCTYPE html>
  <html>
@@ -225,7 +227,7 @@ $kind[7] = '70歳以上';
                   </div>
                   <div class="form_content">
                         <select type="select" name="age" class="select_age">
-                          <?php foreach($kind as $i => $v){ ?>   
+                          <?php foreach($ages as $i => $v){ ?>   
                             <option value="<?= $i; ?>"
                              <?php if (!empty($form['age']) && $form['age'] == $i) echo 'selected'; ?>>
                              <?php echo htmlspecialchars($v, ENT_QUOTES); ?>
@@ -272,7 +274,7 @@ $kind[7] = '70歳以上';
                     </strong>
                   </div>
                   <div class="form_content">
-                    <textarea name="question" class="form_textarea" required maxlength="1000"><?= htmlspecialchars($form['question'] ?? '', ENT_QUOTES) ?></textarea>
+                    <textarea name="question" class="form_textarea" required maxlength="1000"><?= nl2br(htmlspecialchars($form['question'] ?? '', ENT_QUOTES)); ?></textarea>
                     <?php if (isset($errors['question'])): ?>
                     <p class="error">
                       <?= $errors['question']; ?>

@@ -7,14 +7,15 @@ $genderId = [
     2 => '女性'
 ];
 
-$kind = [];
-$kind[1] = '20歳未満';
-$kind[2] = '20~29歳';
-$kind[3] = '30~39歳';
-$kind[4] = '40~49歳';
-$kind[5] = '50~59歳';
-$kind[6] = '60~69歳';
-$kind[7] = '70歳以上';
+$ages = [
+    1 => '20歳未満',
+    2 => '20~29歳',
+    3 => '30~39歳',
+    4 => '40~49歳',
+    5 => '50~59歳',
+    6 => '60~69歳',
+    7 => '70歳以上'
+];
 
 $spl="SELECT id, age, gender, question
         FROM contact_info
@@ -45,7 +46,7 @@ $list = $stmt->fetchAll();
                     <strong class="form_item_text">年齢</strong>
                 </div>
                 <div class="form_content samll_form_content">
-                <?=  $kind[$row['age']] ?? '' ?>
+                <?=  $ages[$row['age']] ?? '' ?>
                 </div>
             </div>
             <!--性別-->

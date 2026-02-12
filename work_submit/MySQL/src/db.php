@@ -16,16 +16,4 @@ try {
     exit;
 }
 
-$sql = "
-CREATE TABLE IF NOT EXISTS contact_info(
-    id INT auto_increment primary key,
-    name VARCHAR(30) not null,
-    age INT(1) not null,
-    gender INT(1) not null,
-    question TEXT not null,
-    display_flg BOOLEAN not null DEFAULT FALSE,
-    request TEXT)";
-
-$pdo->exec($sql);
-
 ?>

@@ -6,15 +6,15 @@
       exit;
   }
 
-  $kind = [];
-  $kind[1] = '20歳未満';
-  $kind[2] = '20~29歳';
-  $kind[3] = '30~39歳';
-  $kind[4] = '40~49歳';
-  $kind[5] = '50~59歳';
-  $kind[6] = '60~69歳';
-  $kind[7] = '70歳以上';
-
+$ages = [
+  1 => '20歳未満',
+  2 => '20~29歳',
+  3 => '30~39歳',
+  4 => '40~49歳',
+  5 => '50~59歳',
+  6 => '60~69歳',
+  7 => '70歳以上'
+];
 
   $name = $_POST['name'] ?? '';
   $age = $_POST['age'] ?? '';
@@ -35,7 +35,7 @@
 
   if($age === ''){
     $errors['age'] = 'この項目は必須です。';
-  } elseif (!array_key_exists($age, $kind)) {
+  } elseif (!array_key_exists($age, $ages)) {
       $errors['age'] = '正しい年齢を記載してください。';
   }
 
@@ -102,7 +102,7 @@
             </div>
             <div class="form_content">
               <p class>
-                <?= htmlspecialchars($kind[$age], ENT_QUOTES) ?>
+                <?= htmlspecialchars($ages[$age], ENT_QUOTES) ?>
               </p>
             </div>
           </div>
@@ -128,7 +128,7 @@
             </div>
             <div class="form_content">
               <p class="long_text">
-                <?= htmlspecialchars($question, ENT_QUOTES) ?>
+                <?= nl2br(htmlspecialchars($question, ENT_QUOTES)); ?>
               </p>                    
             </div>
           </div>

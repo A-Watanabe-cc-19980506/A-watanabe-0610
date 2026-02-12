@@ -10,23 +10,12 @@ if (empty($_SESSION['form'])){
     header('Location: work.php');
     exit;
 }
-// if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-//     if (empty($_SESSION['form'])){
-//         header('Location: work.php');
-//         exit;
-//     }
 
     $genderList = [
         '男性' => 1,
         '女性' => 2
     ];
 
-    // $name = $_POST['name'] ?? '';
-    // $age = $_POST['age'] ?? '';
-    // $gender = $_POST['gender'] ?? '';
-    // $question = $_POST['question'] ?? '';
-    // $request = $_POST['request'] ?? '';
 
     $form = $_SESSION['form'];
 
@@ -56,10 +45,6 @@ if (empty($_SESSION['form'])){
     unset($_SESSION['form']);
 
     $_SESSION['completed'] = true;
-    
-    // header('Location: complete.php');
-    // exit;
-//}
 
 if (empty($_SESSION['completed'])) {
     header('Location: work.php');
