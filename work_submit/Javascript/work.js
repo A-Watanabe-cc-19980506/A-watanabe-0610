@@ -24,7 +24,12 @@ window.addEventListener("scroll", () => {
 // Main Header ,Circle 表示動画
 document.addEventListener("DOMContentLoaded", () => {
     const targets = document.querySelectorAll(".circle, .main-header__text");
-    targets.forEach(el => el.classList.add("is-visible"));
+    targets.forEach(el => el.classList.remove("is-visible"));
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            targets.forEach(el => el.classList.add("is-visible"));
+        });
+    });
 });
 
 
