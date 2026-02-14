@@ -62,16 +62,25 @@ function setVisible(pTarget, pVisible) {
 // Mobile Menu
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
 const mobileOverlay = document.getElementById("mobile-overlay");
-const mobileLinks = document.getElementById("mobile-links");
+const mobileMenu = document.getElementById("mobile-menu");
 
 mobileMenuBtn.addEventListener("click", function () {
-    mobileLinks.classList.add("is-active");
+    mobileMenu.classList.add("is-active");
     mobileOverlay.classList.add("is-active");
     mobileMenuBtn.classList.add("is-active");
 });
 
 mobileOverlay.addEventListener("click", function () {
-    mobileLinks.classList.remove("is-active");
+    mobileMenu.classList.remove("is-active");
     mobileOverlay.classList.remove("is-active");
     mobileMenuBtn.classList.remove("is-active");
+});
+
+const mobileLinks = mobileMenu.querySelectorAll("a");
+mobileLinks.forEach(element => {
+    element.addEventListener("click", function () {
+        mobileMenu.classList.remove("is-active");
+        mobileOverlay.classList.remove("is-active");
+        mobileMenuBtn.classList.remove("is-active");
+    });
 });

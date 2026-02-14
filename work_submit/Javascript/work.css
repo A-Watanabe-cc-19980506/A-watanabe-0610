@@ -93,7 +93,7 @@ main {
     display: none;
 }
 
-.mobile-links {
+.mobile-menu {
     display: none;
 }
 
@@ -116,7 +116,6 @@ main {
         width: 25px;
         height: 20px;
         z-index: 300;
-        cursor: pointer;
     }
 
     .mobile-menu-btn.is-active {
@@ -146,7 +145,7 @@ main {
         display: block;
     }
 
-    .mobile-links {
+    .mobile-menu {
         display: flex;
         position: fixed;
         justify-content: center;
@@ -159,11 +158,11 @@ main {
         transition: left 0.3s ease;
     }
 
-    .mobile-links.is-active {
+    .mobile-menu.is-active {
         left: 0;
     }
 
-    .mobile-links a {
+    .mobile-menu a {
         font-size: 3vw;
         color: black;
         text-decoration: none;
