@@ -33,7 +33,8 @@ main {
 #contact {
     margin-bottom: 30px;
 }
-.flex-center{
+
+.flex-center {
     height: auto;
     width: auto;
 }
@@ -125,6 +126,12 @@ main {
     color: white;
     z-index: 2;
     margin: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease-out;
+}
+
+.main-header__text.is-visible {
+    opacity: 1;
 }
 
 /* #endregion */
@@ -180,6 +187,12 @@ main {
     display: flex;
     align-items: center;
     margin-top: 15px;
+    opacity: 0;
+    transition: opacity 1.5s ease-out;
+}
+
+.circle.is-visible {
+    opacity: 1;
 }
 
 .circle--health {
@@ -212,7 +225,8 @@ main {
     opacity: 0;
     transition: opacity 1.5s ease-out;
 }
-.fruit-life__body.is-visible{
+
+.fruit-life__body.is-visible {
     opacity: 1;
 }
 

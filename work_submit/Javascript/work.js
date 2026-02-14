@@ -1,10 +1,25 @@
 const target = ["orange", "strawberry", "grape"];
 
+// Body Header 表示動画
+
+// Circle 表示動画
+
 // 紹介文表示動画
-const observerOptions = {
-    threshold: 0.5,
-}
-const observer = new IntersectionObserver((entries, observer) => {
+let isScrolled = false;
+const observerOptions = { threshold: 0.5, };
+const scrollOptions = { once: true };
+
+const observerAfterScroll = new IntersectionObserver((entries, observer) => {
+    if (isScrolled) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+            }
+        });
+    }
+}, observerOptions);
+
+const observerAfterLoad = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
@@ -12,9 +27,15 @@ const observer = new IntersectionObserver((entries, observer) => {
     });
 }, observerOptions);
 
-document.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("scroll", () => {
+    isScrolled = true;
     const targets = document.querySelectorAll(".fruit-life__body");
-    targets.forEach(el => observer.observe(el));
+    targets.forEach(el => observerAfterScroll.observe(el));
+}, scrollOptions);
+
+document.addEventListener("DOMContentLoaded", () => {
+    const targets = document.querySelectorAll(".circle, .main-header__text");
+    targets.forEach(el => observerAfterLoad.observe(el));
 });
 
 
