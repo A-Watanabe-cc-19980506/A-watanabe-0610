@@ -31,13 +31,13 @@ document.addEventListener("DOMContentLoaded", () => {
 // Button Event
 document.getElementById("strawberry-btn").addEventListener("click", function () {
     showDisplay("strawberry")
-})
+});
 document.getElementById("orange-btn").addEventListener("click", function () {
     showDisplay("orange")
-})
+});
 document.getElementById("grape-btn").addEventListener("click", function () {
     showDisplay("grape")
-})
+});
 
 function showDisplay(pTargetDisplay) {
     resetVisible();
@@ -57,3 +57,21 @@ function setVisible(pTarget, pVisible) {
     target = document.getElementById(targetContainer);
     target.style.visibility = visibility;
 }
+
+
+// Mobile Menu
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileOverlay = document.getElementById("mobile-overlay");
+const mobileLinks = document.getElementById("mobile-links");
+
+mobileMenuBtn.addEventListener("click", function () {
+    mobileLinks.classList.add("is-active");
+    mobileOverlay.classList.add("is-active");
+    mobileMenuBtn.classList.add("is-active");
+});
+
+mobileOverlay.addEventListener("click", function () {
+    mobileLinks.classList.remove("is-active");
+    mobileOverlay.classList.remove("is-active");
+    mobileMenuBtn.classList.remove("is-active");
+});

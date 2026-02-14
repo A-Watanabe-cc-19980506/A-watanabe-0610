@@ -37,12 +37,12 @@ main {
 /* #endregion */
 
 /* #region ボディヘッダ*/
-/*-------ボディヘッダ-------*/
+/*-------ボディヘッダpc-------*/
 .body-header {
     display: flex;
     width: 100%;
     background-color: aliceblue;
-
+    height: 80px;
 }
 
 .body-header__left {
@@ -78,6 +78,96 @@ main {
 .body-header__form {
     margin-top: 30px;
     margin-bottom: 30px;
+}
+
+/*-------ボディヘッダmobile-------*/
+.body-header-mobile {
+    display: none;
+}
+
+.mobile-menu-btn {
+    display: none;
+}
+
+.mobile-overlay {
+    display: none;
+}
+
+.mobile-links {
+    display: none;
+}
+
+@media (max-width: 400px) {
+    .body-header {
+        display: none;
+    }
+
+    .body-header-mobile {
+        display: block;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: fixed;
+        top: 10px;
+        left: 8px;
+        width: 25px;
+        height: 20px;
+        z-index: 300;
+        cursor: pointer;
+    }
+
+    .mobile-menu-btn.is-active {
+        display: none;
+    }
+
+    .mobile-menu-btn span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: rgb(85,85,85);
+        border-radius: 2px;
+    }
+
+    .mobile-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 150;
+    }
+
+    .mobile-overlay.is-active {
+        display: block;
+    }
+
+    .mobile-links {
+        display: flex;
+        position: fixed;
+        justify-content: center;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 80px;
+        background-color: white;
+        z-index: 200;
+        transition: left 0.3s ease;
+    }
+
+    .mobile-links.is-active {
+        left: 0;
+    }
+
+    .mobile-links a {
+        font-size: 3vw;
+        color: black;
+        text-decoration: none;
+    }
 }
 
 /* #endregion */
@@ -116,7 +206,7 @@ main {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 6vw;
+    font-size: 5.5vw;
     font-weight: bold;
     color: white;
     z-index: 2;
@@ -279,6 +369,7 @@ main {
     top: 0;
     left: 0;
 }
+
 .img-grape,
 .img-strawberry {
     visibility: hidden;
@@ -357,25 +448,31 @@ main {
 
 
 @media (max-width: 400px) {
+
+    /* 果物紹介 */
     .fruit-name {
         height: auto;
         width: auto;
         font-size: 8vw;
     }
-    .text-subtitle{
+
+    .text-subtitle {
         font-weight: bold;
         font-size: 4.9vw;
         margin-bottom: 15px;
     }
-    .fruit-detail__body{
+
+    .fruit-detail__body {
         font-size: 4vw;
     }
+
     .fruit-showcase__item {
         position: relative;
         width: 100%;
         height: 100%;
     }
-    .img-container{
+
+    .img-container {
         position: absolute;
         top: 0;
         left: 0;
@@ -383,11 +480,13 @@ main {
         height: 100%;
         z-index: 0;
     }
+
     .img-grape,
     .img-strawberry {
         visibility: hidden;
     }
-    .fruit-detail{
+
+    .fruit-detail {
         position: relative;
         width: 100%;
         height: 100%;
@@ -396,15 +495,18 @@ main {
         box-sizing: border-box;
         z-index: 1;
     }
+
     #orange-container,
     #grape-container,
     #strawberry-container {
         background: fixed;
     }
+
     #grape-container,
     #strawberry-container {
         visibility: hidden;
     }
+
     .text-title,
     .text-top-part,
     .text-bottom-part {
@@ -413,14 +515,17 @@ main {
         color: white;
         text-shadow: 1px 1px 2px black;
     }
+
     .text-top-part {
         margin-bottom: 15px;
     }
+
     .function,
-    .tips{
+    .tips {
         margin-top: 0;
         margin-bottom: 0;
     }
+
     .text-top-part,
     .text-bottom-part {
         height: auto;
