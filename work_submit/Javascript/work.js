@@ -1,8 +1,4 @@
-const target = ["orange", "strawberry", "grape"];
-
-// Body Header 表示動画
-
-// Circle 表示動画
+const targetFruits = ["orange", "strawberry", "grape"];
 
 // 紹介文表示動画
 let isScrolled = false;
@@ -19,23 +15,16 @@ const observerAfterScroll = new IntersectionObserver((entries, observer) => {
     }
 }, observerOptions);
 
-const observerAfterLoad = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-        }
-    });
-}, observerOptions);
-
 window.addEventListener("scroll", () => {
     isScrolled = true;
     const targets = document.querySelectorAll(".fruit-life__body");
     targets.forEach(el => observerAfterScroll.observe(el));
 }, scrollOptions);
 
+// Main Header ,Circle 表示動画
 document.addEventListener("DOMContentLoaded", () => {
     const targets = document.querySelectorAll(".circle, .main-header__text");
-    targets.forEach(el => observerAfterLoad.observe(el));
+    targets.forEach(el => el.classList.add("is-visible"));
 });
 
 
@@ -55,7 +44,7 @@ function showDisplay(pTargetDisplay) {
     setVisible(pTargetDisplay, true);
 }
 function resetVisible() {
-    target.forEach(element => {
+    targetFruits.forEach(element => {
         setVisible(element, false)
     });
 }
