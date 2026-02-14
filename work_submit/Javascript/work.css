@@ -211,7 +211,7 @@ main {
     z-index: 2;
     margin: 0;
     opacity: 0;
-    transition: opacity 1.5s ease-out;
+    transition: opacity 1.9s ease-out;
 }
 
 .main-header__text.is-visible {
@@ -271,24 +271,37 @@ main {
     display: flex;
     align-items: center;
     margin-top: 15px;
-    opacity: 0;
-    transition: opacity 1.5s ease-out;
 }
 
-.circle.is-visible {
+.circle--health.is-visible {
+    opacity: 1;
+}
+.circle--beauty.is-visible {
+    opacity: 1;
+}
+.circle--gift.is-visible {
     opacity: 1;
 }
 
 .circle--health {
     background-color: rgb(239, 134, 92);
+    opacity: 0;
+    transition: opacity 1.9s ease-out;
+    transition-delay: 0s;
 }
 
 .circle--beauty {
     background-color: rgb(219, 193, 193);
+    opacity: 0;
+    transition: opacity 1.7s ease-out;
+    transition-delay: 0.2s;
 }
 
 .circle--gift {
     background-color: rgb(217, 234, 218);
+    opacity: 0;
+    transition: opacity 1.6s ease-out;
+    transition-delay: 0.3s;
 }
 
 .fruit-life__thema {
