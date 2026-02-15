@@ -1,0 +1,72 @@
+*{
+    font-family: sans-serif;
+}
+.aspirations_all{
+    display: flex;
+    width: 100%;
+}
+.aspirations_div{
+    display: flex;
+    min-height: 80px;
+    width: 10%;
+    height: auto;
+    border-bottom: solid silver 1px;
+}
+.question_div{
+    display: flex;
+    min-height: 80px;
+    width: 80%;
+    height: auto;
+    border-bottom: solid silver 1px;
+}
+.age_labels_div{
+    padding: 10px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+    width: 30%;
+}
+
+.gender_labels_div{
+    padding: 10px;
+    border-top: 1px solid silver;
+    background-color: #D5EAD8;
+    width: 30%;
+}
+.question_label_div{
+    padding: 10px;
+    border-top: 1px solid silver;
+    background-color: #D5EAD8;
+    width: 2.5%;
+}
+.aspirations_label{
+    text-align: center;
+}
+.aspirations_text_div{
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    align-items: center;
+    display: flex;
+}
+.question_text_div{
+    padding: 10px;
+    width: 100%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    align-items: center;
+    display: flex;
+}
+.aspirations_text{
+    margin: auto;
+}
+.question_text{
+    word-break: break-all;
+}
+.return_link_div{
+    width: 150px;
+    margin: 50px auto;
+}
