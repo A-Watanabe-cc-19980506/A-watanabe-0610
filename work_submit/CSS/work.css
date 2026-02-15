@@ -11,8 +11,13 @@ th, td {
   text-align: center;
 }
 
+.padding {
+  padding-bottom: 20px;
+}
+
 .img {
   text-align: center;
+  padding-bottom: 20px;
 }
 
 .text_red {
@@ -26,6 +31,10 @@ th, td {
 
 .ul {
   background-color: lightgray;
+}
+
+.text_hover {
+    padding-bottom: 40px;
 }
 
 .text_hover span:hover{
