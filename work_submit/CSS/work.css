@@ -1,0 +1,133 @@
+.table {
+  background-color: lightgray;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #919191;
+  text-align: center;
+}
+
+.padding {
+  padding-bottom: 20px;
+}
+
+.img {
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.text_red {
+  color: red;
+  font-weight: bold;
+}
+
+.gazou {
+  border-radius: 10%
+}
+
+.ul {
+  background-color: lightgray;
+}
+
+.text_hover {
+    padding-bottom: 40px;
+}
+
+.text_hover span:hover{
+  color: red;
+}
+
+.rectangle {
+  width: 1000px;
+  height: 500px;
+  background-color: rgb(129, 129, 129);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.rectangle_text {
+  color: white;
+  text-shadow: 2px 2px black;
+}
+
+.circle_left_top {
+  border-radius: 50%;
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background-color: lightgray;
+  top: 0px;
+  left: 0px;
+}
+.Square_left_top {
+  transform: rotate(45deg);
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  top: 15px;
+  left: 113px;
+  background-color: lightgray;
+}
+.circle_right_top {
+  border-radius: 50%;
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: 0px;
+  right: 0px;
+  background-color: lightgray;
+}
+.Square_right_top {
+  transform: rotate(45deg);
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  top: 114px;
+  right: 15px;
+  background-color: lightgray;
+}
+.circle_left_bottom {
+  border-radius: 50%;
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  bottom: 0px;
+  left: 0px;
+  background-color: lightgray;
+}
+.Square_left_bottom {
+  transform: rotate(45deg);
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  bottom: 114px;
+  left: 13px;
+  background-color: lightgray;
+}
+.circle_right_bottom {
+  border-radius: 50%;
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  bottom: 0px;
+  right: 0px;
+  background-color: lightgray;
+}
+.Square_right_bottom {
+  transform: rotate(45deg);
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  bottom: 13px;
+  right: 114px;
+  background-color: lightgray;
+}
