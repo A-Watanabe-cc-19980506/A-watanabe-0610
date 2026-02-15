@@ -16,5 +16,8 @@ class Notification extends Model
         'start_at',
         'end_at',
     ];
-
+    protected $casts = [
+        'start_at' => 'date',
+        'end_at' => 'date',
+    ];
 }

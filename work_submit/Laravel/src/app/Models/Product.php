@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Models\Category;
+use App\Models\Favorite;
+use Dom\Comment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -22,5 +24,11 @@ class Product extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
 
 }
