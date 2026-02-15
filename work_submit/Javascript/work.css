@@ -1,0 +1,183 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: serif;
+}
+
+#nav {
+    position: fixed;
+    background-color: aliceblue;
+    display: flex;
+    /*横並び*/
+    justify-content: space-between;
+    /*両端*/
+    width: 100%;
+    height: 10%;
+    top: 0;
+    z-index: 1000;
+    /*ヘッダーに隠れない*/
+}
+
+.logo {
+    font-size: 1.5vw;
+    font-weight: bold;
+    display: inline;
+    font-family: Serif;
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
+
+.nav_box {
+    margin: 10px 20px 0 0;
+}
+
+.menu {
+    display: flex;
+    margin: 10px 20px 0 0;
+    list-style: none;
+}
+
+.link {
+    padding: 0 15px;
+}
+
+.link_name {
+    text-decoration: none;
+    color: black;
+    font-family: Serif;
+    font-size: 1.1vw;
+}
+
+.top_fruits {
+    background-image: url(img/main.jpg);
+    width: 100%;
+    height: 38vw;
+    background-repeat: no-repeat;
+    /*繰り返さない*/
+    background-position: center;
+    /*真ん中に表示*/
+    filter: opacity(80%);
+    display: flex;
+    /*中身を自由に動かせる状態にする */
+    justify-content: center;
+    align-items: center;
+    /*中央*/
+}
+
+.text_box {
+    text-align: center;
+}
+
+.fruits_life {
+    /* --- 元々の設定 --- */
+    color: white;
+    font-size: 6vw;
+    font-weight: bold;
+    margin: 0;
+
+    /*浮き上がる */
+    opacity: 0;
+    /* 最初は透明 */
+    transition: opacity 1.5s, transform 1.5s;
+    /* 1.5秒かけて変化させる */
+}
+
+/* JSでこのクラスがついた瞬間にフェードインする */
+.fruits_life.is-visible {
+    opacity: 1;
+    /* 見えるようになる */
+    transform: translateY(0);
+    /* 元の高さに戻る */
+}
+
+.life_title {
+    text-align: center;
+}
+
+.life {
+    display: flex;
+    width: 85%;
+    justify-content: space-between;
+    margin: 50px auto;
+    gap: 3vw;
+}
+
+.card {
+    flex: 1;
+    min-width: 0;
+    border: 2px solid gray;
+    border-radius: 40px;
+}
+
+.title {
+    text-align: center;
+}
+
+.circle_title {
+    /*形の共通項目*/
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /*円は50％*/
+
+    /*文字の指定*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: auto;
+    margin-top: 1vw;
+
+    font-weight: bold;
+}
+
+/* それぞれの色を指定 */
+.circle_title_1 {
+    background-color: #ff7f50;
+}
+
+.circle_title_2 {
+    background-color: #e0c0c0;
+}
+
+.circle_title_3 {
+    background-color: #d5ead8;
+}
+
+.content_h3{
+    text-align: center;
+}
+
+.explain {
+    margin-left: 2vw;
+    margin-right: 2vw;
+}
+
+.circle_title_1,.circle_title_2,.circle_title_3,
+.content_text_1,.content_text_2,.content_text_3 {
+    /*浮き上がる */
+    opacity: 0;
+    /* 最初は透明 */
+    transition: opacity 1s, transform 1s;
+    /* 1秒かけて変化させる */
+}
+
+.circle_title_1, .content_text_1 { transition: opacity 1s, transform 1.5s; }
+.circle_title_2, .content_text_2 { transition: opacity 1.5s, transform 2s; }
+.circle_title_3, .content_text_3 { transition: opacity 2s, transform 2.5s; }
+
+/* --- 表示状態（クラスがついた時） --- */
+.circle_title_1.is-visible, 
+.circle_title_2.is-visible, 
+.circle_title_3.is-visible,
+.content_text_1.is-visible,
+.content_text_2.is-visible,
+.content_text_3.is-visible {
+    opacity: 1;
+}
