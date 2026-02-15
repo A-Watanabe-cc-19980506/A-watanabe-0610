@@ -1,6 +1,6 @@
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name CHAR(30) NOT NULL,
+    name VARCHAR(30) NOT NULL,
     age INT NOT NULL,
     gender INT NOT NULL,
     question TEXT NOT NULL,

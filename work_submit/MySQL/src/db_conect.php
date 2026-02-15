@@ -1,6 +1,6 @@
 <?php
-    $dsn = 'mysql:host=db;dbname=work_mysql;charset=utf8mb4';
-    $user = 'root';
+    $dsn = 'mysql:host=db;dbname=database;charset=utf8mb4';
+    $user = 'user';
     $password = 'password';
 
     try {
