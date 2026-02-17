@@ -44,17 +44,9 @@
                     </div>
                 @endguest
             </div>
-            <div class="products_tub_list">
-                <input id="list" type="radio" name="tab_item" checked>
-                <label class="tab_label" for="list">一覧</label>
-                <input id="favorite" type="radio" name="tab_item">
-                <label class="tab_label" for="favorite">お気に入り</label>
-                <input id="category" type="radio" name="tab_item">
-                <label class="tab_label" for="category">カテゴリ別</label>
-            </div>
         </header>
         <div id="container">
-            <h1 style="text-align:center;">ファッション</h1>
+            <h1 style="text-align:center;">{{ $categories->category}}</h1>
             <div id="list_content">
                 <div class="triple_div_parent">
                     @foreach ($products as $product)

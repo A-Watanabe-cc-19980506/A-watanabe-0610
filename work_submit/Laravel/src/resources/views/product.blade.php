@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ asset('css/puroduct.css') }}">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <script src="{{ asset('/js/product.js') }}" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
 
@@ -70,20 +71,20 @@
                     <!--ログイン状態だとお気に入り機能表示-->
                     @auth
                         @if ($product->favorites->where('user_id', auth()->id())->count())
+                            {{-- いいね --}}
+                            <form action="{{ route('favorites.store', $product->id) }}" method="POST">
+                                @csrf
+                                <span class="like-button" id="like+1">
+                                    <span class="material-symbols-outlined fav_on" id="fav_icon">favorite</span>
+                                </span>
+                            </form>
                             {{-- いいね解除 --}}
+                        @else
                             <form action="{{ route('favorites.destroy', $product->id) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
                                 <span class="like-button" id="like-1">
                                     <span class="material-symbols-outlined" id="fav_icon">favorite</span>
-                                </span>
-                            </form>
-                        @else
-                            {{-- いいね --}}
-                            <form action="{{ route('favorites.store', $product->id) }}" method="POST">
-                                @csrf
-                                <span class="like-button" id="like-1">
-                                    <span class="material-symbols-outlined fav_on" id="fav_icon">favorite</span>
                                 </span>
                             </form>
                         @endif
@@ -101,11 +102,27 @@
                 </div>
             </div>
         </div>
-        <script src="{{ asset('/js/product.js') }}"></script>
         <script>
-            const elementHeight = document.querySelector('.top_area').offsetHeight;
-            const container = document.getElementById("container");
-            container.style.height = 'calc(100% - ' + elementHeight + 'px)';
+            const likeButton = document.querySelector('.material-symbols-outlined');
+            likeButton.addEventListener('click', async (e) => {
+                //クリックされた要素を取得しています。
+                const clickedEl = e.target
+                //クリックされた要素にfav_onというクラスがあれば削除し、なければ付与します。これにより星の色の切り替えができます。      
+                clickedEl.classList.toggle('fav_on')
+                //商品のidを取得しています。
+                const Fav_iconId = e.target.id
+                //fetchメソッドを利用し、バックエンドと通信します。非同期処理のため、画面がかくついたり、真っ白になることはありません。
+                const res = await fetch('/products/{$product}', {
+                    //リクエストメソッドはPOST
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    //バックエンドにいいねをした記事のidを送信します。
+                    body: JSON.stringify({ product_id: product_id })
+                })
+                    .then((res) => res.json())
+            })
         </script>
 </body>
 

@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    //すでにお気に入り追加の確認
-    public function store(Product $product)
+    //新規お気に入り追加
+    public function store(Request $request, Product $product)
     {
         Favorite::create([
             'user_id' => Auth::id(),
@@ -20,7 +20,7 @@ class FavoriteController extends Controller
         return back();
     }
 
-    public function destroy(Product $product)
+    public function destroy(Request $request, Product $product)
     {
         Favorite::where('user_id', Auth::id())
             ->where('product_id', $product->id)
