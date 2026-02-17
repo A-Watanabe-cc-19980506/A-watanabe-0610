@@ -9,11 +9,41 @@
 <body>
     <?php
     $name = $_POST["name"];
-    $age = $_POST["age"];
-    $gender = $_POST["gender"];
     $detail = $_POST["detail"];
-    $ageDisp = "todo";
-    $genderDisp = "todo test";
+    function displayAge(){
+        $age = $_POST["age"];
+        switch ($age){
+            case 0:
+                return "20歳未満";
+                break;
+            case 1:
+                return "20~29歳";
+                break;
+            case 2:
+                return "30~39歳";
+                break;
+            case 3:
+                return "40~49歳";
+                break;
+            case 4:
+                return "50~59歳";
+                break;
+            case 5:
+                return "60~69歳";
+                break;
+            case 6:
+                return "70歳以上";
+                break;
+        }
+    }
+    function displayGender(){
+        $gender = $_POST["gender"];
+        if($gender == "male"){
+            return "男性";
+        }else{
+            return "女性";
+        }
+    }
 
     ?>
     <table>
@@ -36,7 +66,7 @@
             <td>
                 <div class="form-field">
                     <?php
-                    echo $ageDisp;
+                    echo displayAge();
                     ?>
                 </div>
             </td>
@@ -48,7 +78,7 @@
             <td>
                 <div class="form-field">
                     <?php
-                    echo $genderDisp;
+                    echo displayGender();
                     ?>
                 </div>
             </td>
@@ -66,5 +96,5 @@
             </td>
         </tr>
     </table>
-
+</body>
 </html>

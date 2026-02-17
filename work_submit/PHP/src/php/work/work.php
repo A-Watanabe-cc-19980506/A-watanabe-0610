@@ -192,7 +192,7 @@
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <input type="text" id="input-name" class="input-name" name="name">
+                                    <input type="text" id="input-name" class="input-name" name="name" required maxlength="10">
                                     <div class="table-example">例)山田　太郎</div>
                                 </div>
                             </td>
@@ -203,14 +203,21 @@
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <select class="combo-age" name="age">
-                                        <option value="0">20歳未満</option>
-                                        <option value="1">20~29歳</option>
-                                        <option value="2">30~39歳</option>
-                                        <option value="3">40~49歳</option>
-                                        <option value="4">50~59歳</option>
-                                        <option value="5">60~69歳</option>
-                                        <option value="6">70歳以上</option>
+                                    <select class="combo-age" name="age" required>
+                                        <?php
+                                        $list = [
+                                            "0" => "20歳未満",
+                                            "1" => "20~29歳",
+                                            "2" => "30~39歳",
+                                            "3" => "40~49歳",
+                                            "4" => "50~59歳",
+                                            "5" => "60~69歳",
+                                            "6" => "70歳以上",
+                                        ];
+                                        foreach ($list as $value => $display) {
+                                            echo "<option value={$value}>{$display}</option>";
+                                        }
+                                        ?>
                                     </select>
                                 </div>
                             </td>
@@ -222,11 +229,11 @@
                             <td>
                                 <div class="form-field">
                                     <div>
-                                        <input type="radio" id="male" name="gender" value="male">
+                                        <input type="radio" id="male" name="gender" value="male" required>
                                         <label for="male">男性</label>
                                     </div>
                                     <div>
-                                        <input type="radio" id="female" name="gender" value="female">
+                                        <input type="radio" id="female" name="gender" value="female" required>
                                         <label for="female">女性</label>
                                     </div>
                                 </div>
@@ -238,7 +245,7 @@
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <input type="text" id="input-detail" class="input-detail" name="detail">
+                                    <input type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000">
                                 </div>
                             </td>
                         </tr>
