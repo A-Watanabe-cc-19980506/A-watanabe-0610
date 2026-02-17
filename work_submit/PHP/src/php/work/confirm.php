@@ -46,55 +46,63 @@
     }
 
     ?>
-    <table>
-        <tr>
-            <th>
-                <p class="form-label">お名前</p>
-            </th>
-            <td>
-                <div class="form-field">
-                    <?php
-                    echo $name;
-                    ?>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <th>
-                <p class="form-label">ご年齢</p>
-            </th>
-            <td>
-                <div class="form-field">
-                    <?php
-                    echo displayAge();
-                    ?>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <th>
-                <p class="form-label">性別</p>
-            </th>
-            <td>
-                <div class="form-field">
-                    <?php
-                    echo displayGender();
-                    ?>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <th>
-                <p class="form-label">お問い合わせ内容</p>
-            </th>
-            <td>
-                <div class="form-field">
-                    <?php
-                    echo $detail;
-                    ?>
-                </div>
-            </td>
-        </tr>
-    </table>
+    <form class="submit-form" method="post" action="finished.php">
+        <table>
+            <tr>
+                <th>
+                    <p class="form-label">お名前</p>
+                </th>
+                <td>
+                    <div class="form-field">
+                        <?php
+                        echo $name;
+                        ?>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    <p class="form-label">ご年齢</p>
+                </th>
+                <td>
+                    <div class="form-field">
+                        <?php
+                        echo displayAge();
+                        ?>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    <p class="form-label">性別</p>
+                </th>
+                <td>
+                    <div class="form-field">
+                        <?php
+                        echo displayGender();
+                        ?>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    <p class="form-label">お問い合わせ内容</p>
+                </th>
+                <td>
+                    <div class="form-field">
+                        <?php
+                        echo $detail;
+                        ?>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <p class="contact-describe">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+        <div class="index-button">
+            <button id="btn-send" type="submit" class="button">送信</button>
+            <button id="btn-back" type="button" class="button">戻る</button>
+        </div>
+    </form>
+    <script src="confirm.js"></script>
 </body>
 </html>

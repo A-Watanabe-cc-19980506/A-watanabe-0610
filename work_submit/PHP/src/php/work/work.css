@@ -657,13 +657,16 @@ tr {
     height: 80px;
 }
 
-.btn-send,
+.button,
 table,
 th,
 td {
     border: 1px;
     border-style: solid;
     border-color: rgb(192, 192, 192);
+}
+.button{
+    margin: 5px;
 }
 
 .contact-describe {

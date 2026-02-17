@@ -251,7 +251,7 @@
                         </tr>
                     </table>
                     <p class="contact-describe">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                    <button id="btn-send" type="submit" class="btn-send">送信</button>
+                    <button id="btn-send" type="submit" class="button">送信</button>
                 </form>
             </div>
         </div>
