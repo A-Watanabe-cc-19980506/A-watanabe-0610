@@ -8,11 +8,46 @@
 
 <body>
     <?php
-    $name = $_POST["name"];
-    $detail = $_POST["detail"];
-    function displayAge(){
+
+    function validateInput($pRequired, $pMaxLength, $pValue)
+    {
+        if ($pRequired && empty($pValue)) {
+            return false;
+        }
+        if ($pMaxLength != null && mb_strlen($pValue) > $pMaxLength) {
+            return false;
+        }
+        return true;
+    }
+
+    function returnErrorMsg() {
+        //todo: set message
+        //todo sessionで入力した値を保持
+    }
+
+    function displayName()
+    {
+        $name = $_POST["name"];
+        if (!validateInput(true, 30, $name)) {
+            returnErrorMsg();
+        }
+        return $name;
+    }
+    function displayDetail()
+    {
+        $detail = $_POST["detail"];
+        if (!validateInput(true, 1000, $detail)) {
+            returnErrorMsg();
+        }
+        return $detail;
+    }
+    function displayAge()
+    {
         $age = $_POST["age"];
-        switch ($age){
+        if (!validateInput(true, null, $age)) {
+            returnErrorMsg();
+        }
+        switch ($age) {
             case 0:
                 return "20歳未満";
                 break;
@@ -36,11 +71,15 @@
                 break;
         }
     }
-    function displayGender(){
+    function displayGender()
+    {
         $gender = $_POST["gender"];
-        if($gender == "male"){
+        if (!validateInput(true, null, $gender)) {
+            returnErrorMsg();
+        }
+        if ($gender == "male") {
             return "男性";
-        }else{
+        } else {
             return "女性";
         }
     }
@@ -55,7 +94,7 @@
                 <td>
                     <div class="form-field">
                         <?php
-                        echo $name;
+                        echo displayName();
                         ?>
                     </div>
                 </td>
@@ -91,7 +130,7 @@
                 <td>
                     <div class="form-field">
                         <?php
-                        echo $detail;
+                        echo displayDetail();
                         ?>
                     </div>
                 </td>
@@ -105,4 +144,5 @@
     </form>
     <script src="confirm.js"></script>
 </body>
+
 </html>
