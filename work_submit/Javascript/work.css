@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Times New Roman", "Yu Mincho", "游明朝", "MS PMincho", "MS Mincho", serif;
+    font-family: serif;
 }
 
 .header {
@@ -26,6 +26,15 @@
     align-items: center; 
 }
 
+.id{
+    text-align: center;   
+}
+
+.header-anchor {
+    text-decoration: none;
+    color: inherit;
+}
+
 .image{
     position: relative;
     width: 80%;
@@ -47,4 +56,179 @@ position: absolute;
     color: white;
     font-size: 6.5rem;
     white-space: nowrap;
+}
+.explanation {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.explanation-item {
+    text-align: center;
+    margin: 50px 0;
+    font-size: 1.5rem;
+}
+.explanation-card{
+    display: flex;               /* 横並びにする */
+    justify-content: center; 
+    align-items: stretch;    /* 中央に寄せる */
+    gap: 30px;                   /* カード同士の隙間を等間隔にする */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.explanation{
+    flex: 1; 
+    height:auto;                   /* 3つの幅を均等にする */
+    background: #fff;
+    border: 1px solid #ccc;      /* グレーの枠線 */
+    border-radius: 20px;         /* 角を丸くする */
+    padding: 40px 20px;
+    text-align: center;          /* 中身を中央ぞろえ */
+    display: flex;
+    flex-direction: column;      /* 中身を縦に並べる */
+    align-items: center;         /* 中身を左右中央に */
+}
+.title {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;          /* 正円にする */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+.circle {
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    flex-shrink: 0
+}
+.title-left   { background-color: #e6a082; }
+.title-center { background-color: #d8c3c3; }
+.title-right  { background-color: #d2e0d3; }
+.introduction{
+    position: relative;
+    width: 80%;
+    height: 500px;
+    margin: 50px auto;
+}
+.introduction-card{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    opacity: 0;
+    z-index: 1;
+}
+/* アクティブを表示する */
+.introduction-card.active {
+    opacity: 1;
+    z-index: 2;
+}
+.introduction-image img {
+    width: 80%;
+    height: 100%;
+    object-fit: cover;
+}
+.introduction-image {
+    flex: 1;    /* 左半分を占める */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 画像を枠いっぱいに広げる */
+}
+
+/* テキスト側の設定 */
+.introduction-text {
+    flex: 1;    /* 右半分を占める */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 中身を上下中央に */
+}
+.introduction-title {
+    text-align: center;
+}
+.dots {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;      /* ドットを横に並べる */
+    gap: 10px;          /* ドット同士の隙間 */
+}
+.dot {
+    width: 15px;        /* 幅 */
+    height: 15px;       /* 高さ */
+    background-color: #bbb; /* グレー（非選択時） */
+    border-radius: 50%;
+    cursor: pointer;
+    display: block;
+}
+.dot-orange { background-color: orange; }
+.dot-grape { background-color: purple; }
+.dot-strawberry { background-color: red; }
+
+.contact-form{
+    width:60%;
+    margin: 30px auto;
+}
+.form-row {
+    display: flex;              /* 左右に並べる  */
+    width:90%;
+    margin:auto;
+    border-top: 1px solid silver;
+    border-bottom: 1px solid silver; /* 下線 */
+    border-left: 1px solid silver;   /* 左線 */
+    border-right: 1px solid silver;  /* 右線 */
+}
+.form-left {
+    width: 30%;
+    display: flex;
+    padding: 20px;
+    display: flex;
+    background-color: #cbe3cc;
+    align-items: center;     /* 上下中央 */
+    border-right: 1px solid silver;
+}
+.form-right {
+    width: 70%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+.form-text{
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+.form-right input[type="text"],
+.form-right select,
+.form-right textarea {
+    width: 100%;             /* 枠いっぱいに広げる */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.confirmation {
+    text-align: center;
+    margin: 30px auto;
+}
+.footer {
+    text-align: center;
+    margin: 30px auto;
 }
