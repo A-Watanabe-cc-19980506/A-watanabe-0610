@@ -7,13 +7,19 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Product;
 use App\Models\Favorite;
+use App\Models\Category;
 class UserController extends Controller
 {
     public function index()
     {
         // 登録商品を取得する
         $products = Product::latest()->get();
+        // カテゴリを取得する
+        $categories = Category::latest()->get();
+        //お気に入りの取得する
+        //$favorites = Favorite::latest()->get();
+
         // top.blade.phpに$productsを渡す
-        return view('top', compact('products'));
+        return view('top', compact('products', 'categories'));
     }
 }

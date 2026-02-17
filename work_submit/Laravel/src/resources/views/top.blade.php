@@ -79,8 +79,8 @@
     </div>
     <!-- カテゴリ -->
     <div id="category_content">
-      @foreach ($categories as $category)
-        <div class="triple_div_parent">
+      <div class="triple_div_parent">
+        @foreach ($categories as $category)
           <div class="triple_div_child">
             <a class="product_link" href="{{ route('category.show', $category->id) }}">
               <div class="product_upper">
@@ -95,13 +95,10 @@
               </div>
             </a>
           </div>
-        </div>
-      @endforeach
+        @endforeach
+      </div>
     </div>
   </div>
-  <!--カテゴリ別表示処理-->
-
-
   <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
 
 </body>
