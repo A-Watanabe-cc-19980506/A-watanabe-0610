@@ -28,5 +28,11 @@ class FavoriteController extends Controller
 
         return back();
     }
+    public function index()
+    {
+        // ログイン中のユーザーのお気に入り商品だけを取得
+        $favorites = Auth::user()->favoriteProducts()->paginate(10); // paginateは任意
 
+        return view('top', compact('favorites'));
+    }
 }

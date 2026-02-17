@@ -17,9 +17,9 @@ class UserController extends Controller
         // カテゴリを取得する
         $categories = Category::latest()->get();
         //お気に入りの取得する
-        //$favorites = Favorite::latest()->get();
+        $favorites = Favorite::latest()->get();
 
-        // top.blade.phpに$productsを渡す
-        return view('top', compact('products', 'categories'));
+        // top.blade.phpに$を渡す
+        return view('top', compact('products', 'categories', 'favorites'));
     }
 }
