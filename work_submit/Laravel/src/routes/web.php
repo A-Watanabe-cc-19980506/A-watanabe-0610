@@ -25,10 +25,10 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/', [AdminController::class,'index'])->name('index'); 
 
   // 商品管理
-  Route::resource('products','ProductController');
+  Route::resource('products',ProductController::class);
 
   // お知らせ一覧
-  Route::resource('notification','NotificationController');
+  Route::resource('notifications',NotificationController::class);
 });
 
 

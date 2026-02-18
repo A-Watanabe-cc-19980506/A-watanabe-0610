@@ -1,0 +1,29 @@
+body{
+    display: block;
+    margin: 8px;
+}
+
+.product_table{
+    width: auto;
+    border-collapse: collapse;
+}
+
+.product_table th{
+    text-align: left;
+    padding-right: 40px;
+}
+
+.link-button{
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: #0000EE;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.product_table td form {
+    display: inline;
+}

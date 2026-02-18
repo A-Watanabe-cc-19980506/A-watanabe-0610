@@ -17,7 +17,7 @@ class CreateCategoriesTable extends Migration
             $table->id();
             $table->timestamps();
             $table->string('category'); //カテゴリ名
-            $tabel->string('category_img_path');//画像パス
+            $table->string('category_img_path');//画像パス
             $table->softDeletes();
         });
     }
