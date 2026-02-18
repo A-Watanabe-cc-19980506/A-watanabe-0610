@@ -7,7 +7,7 @@
   <body>
     <table class="notification_table">
       <tr>
-        <th>お知らせ</th>
+        <th>お知らせid</th>
         <th>タイトル</th>
         <th>開始日</th>
         <th>終了日</th>
@@ -18,7 +18,7 @@
       @foreach($notifications as $notification)
       <tr>
         <td>{{$notification->id}}</td>
-        <td>{{$notification->title}}</td>
+        <td class="compact">{{$notification->title}}</td>
         <td>{{$notification->start_at}}</td>
         <td>{{$notification->end_at}}</td>
         <td>
