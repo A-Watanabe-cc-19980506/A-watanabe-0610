@@ -1,3 +1,10 @@
+<?php
+    session_start();
+    $_SESSION["name"] = $_POST["name"];
+    $_SESSION["age"] = $_POST["age"];
+    $_SESSION["gender"] = $_POST["gender"];
+    $_SESSION["detail"] = $_POST["detail"];
+?>
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -20,32 +27,39 @@
         return true;
     }
 
-    function returnErrorMsg() {
-        //todo: set message
-        //todo sessionで入力した値を保持
+    function returnErrorMsg($pTarget, $pMaxLength, $pValue, $pFieldId) {
+        if(empty($pValue)){
+            $errorMessage = "{$pTarget}は必須です。";
+        } else{
+            $errorMessage = "{$pTarget}は{$pMaxLength}桁以内で入力してください。";
+        }
+        $_SESSION["errorMessage"] = $errorMessage;
+        $_SESSION["errorField"] = $pFieldId;
+        header("Location: work.php");
+        exit;
     }
 
     function displayName()
     {
         $name = $_POST["name"];
         if (!validateInput(true, 30, $name)) {
-            returnErrorMsg();
+            returnErrorMsg("お名前", 30, $name, "input-name");
         }
-        return $name;
+        return htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
     }
     function displayDetail()
     {
         $detail = $_POST["detail"];
         if (!validateInput(true, 1000, $detail)) {
-            returnErrorMsg();
+            returnErrorMsg("お問い合わせ内容", 1000, $detail, "input-detail");
         }
-        return $detail;
+        return htmlspecialchars($detail, ENT_QUOTES, 'UTF-8');
     }
     function displayAge()
     {
         $age = $_POST["age"];
         if (!validateInput(true, null, $age)) {
-            returnErrorMsg();
+            returnErrorMsg("ご年齢", null, $age, "combo-age");
         }
         switch ($age) {
             case 0:
@@ -75,7 +89,7 @@
     {
         $gender = $_POST["gender"];
         if (!validateInput(true, null, $gender)) {
-            returnErrorMsg();
+            returnErrorMsg("性別", null, $gender, "male");
         }
         if ($gender == "male") {
             return "男性";
