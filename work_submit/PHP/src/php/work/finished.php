@@ -1,7 +1,13 @@
 <?php
-    session_start();
+session_start();
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
     session_unset();
     session_destroy();
+    header("Location: work.php");
+    exit;
+}
+session_unset();
+session_destroy();
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -15,4 +21,5 @@
     <p class="contact-describe">お問い合わせいただき、誠にありがとうございました。</p>
     <a href="work.php">トップへ戻る</a>
 </body>
+
 </html>

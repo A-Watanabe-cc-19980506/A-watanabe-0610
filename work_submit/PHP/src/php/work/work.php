@@ -1,13 +1,13 @@
 <?php
-    session_start();
-    $name = isset($_SESSION["name"]) ? $_SESSION["name"] : "";
-    $age = isset($_SESSION["age"]) ? $_SESSION["age"] : "";
-    $gender = isset($_SESSION["gender"]) ? $_SESSION["gender"] : "";
-    $detail = isset($_SESSION["detail"]) ? $_SESSION["detail"] : "";
-    $errorMessage = isset($_SESSION["errorMessage"]) ? $_SESSION["errorMessage"] : "";
-    $errorField = isset($_SESSION["errorField"]) ? $_SESSION["errorField"] : "";
-    session_unset();
-    session_destroy();
+session_start();
+$name = isset($_SESSION["name"]) ? $_SESSION["name"] : "";
+$age = isset($_SESSION["age"]) ? $_SESSION["age"] : "";
+$gender = isset($_SESSION["gender"]) ? $_SESSION["gender"] : "";
+$detail = isset($_SESSION["detail"]) ? $_SESSION["detail"] : "";
+$errorMessage = isset($_SESSION["errorMessage"]) ? $_SESSION["errorMessage"] : "";
+$errorField = isset($_SESSION["errorField"]) ? $_SESSION["errorField"] : "";
+session_unset();
+session_destroy();
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -203,7 +203,7 @@
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <input type="text" id="input-name" class="input-name" name="name" required maxlength="30" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?>">
+                                    <input type="text" id="input-name" class="input-name" name="name" required maxlength="30" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
                                     <div class="table-example">例)山田　太郎</div>
                                 </div>
                             </td>
@@ -226,9 +226,9 @@
                                             "6" => "70歳以上",
                                         ];
                                         foreach ($list as $value => $display) {
-                                            if($value == $age){
+                                            if ($value == $age) {
                                                 echo "<option value={$value} selected>{$display}</option>";
-                                            }else{
+                                            } else {
                                                 echo "<option value={$value}>{$display}</option>";
                                             }
                                         }
@@ -244,11 +244,15 @@
                             <td>
                                 <div class="form-field">
                                     <div>
-                                        <input type="radio" id="male" name="gender" value="male" required <?php if($gender=="male"){echo "checked";}?>>
+                                        <input type="radio" id="male" name="gender" value="male" required <?php if ($gender == "male") {
+                                                                                                                echo "checked";
+                                                                                                            } ?>>
                                         <label for="male">男性</label>
                                     </div>
                                     <div>
-                                        <input type="radio" id="female" name="gender" value="female" required <?php if($gender=="female"){echo "checked";}?>>
+                                        <input type="radio" id="female" name="gender" value="female" required <?php if ($gender == "female") {
+                                                                                                                    echo "checked";
+                                                                                                                } ?>>
                                         <label for="female">女性</label>
                                     </div>
                                 </div>
@@ -260,7 +264,7 @@
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <input type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000" value="<?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8');?>">
+                                    <input type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000" value="<?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?>">
                                 </div>
                             </td>
                         </tr>
@@ -277,19 +281,22 @@
     </footer>
 
     <script src="./work.js"></script>
-    <?php if(!empty($errorField) && !empty($errorMessage)): ?>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            var errorField = "<?php echo htmlspecialchars($errorField, ENT_QUOTES, 'UTF-8');?>";
-            var errorMessage = "<?php echo htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8');?>";
-            var el = document.getElementById(errorField);
-            if (el) {
-                alert(errorMessage);
-                el.scrollIntoView({ behavior: "smooth", block: "center" });
-                el.focus();
-            }
-        });
-    </script>
+    <?php if (!empty($errorField) && !empty($errorMessage)): ?>
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                var errorField = "<?php echo htmlspecialchars($errorField, ENT_QUOTES, 'UTF-8'); ?>";
+                var errorMessage = "<?php echo htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8'); ?>";
+                var el = document.getElementById(errorField);
+                if (el) {
+                    alert(errorMessage);
+                    el.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+                    el.focus();
+                }
+            });
+        </script>
     <?php endif; ?>
 </body>
 
