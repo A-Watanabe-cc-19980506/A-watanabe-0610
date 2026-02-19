@@ -34,15 +34,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // Button Event
-document.getElementById("strawberry-btn").addEventListener("click", function () {
-    showDisplay("strawberry")
-});
-document.getElementById("orange-btn").addEventListener("click", function () {
-    showDisplay("orange")
-});
-document.getElementById("grape-btn").addEventListener("click", function () {
-    showDisplay("grape")
-});
+// document.getElementById("strawberry-btn").addEventListener("click", function () {
+//     showDisplay("strawberry")
+// });
+// document.getElementById("orange-btn").addEventListener("click", function () {
+//     showDisplay("orange")
+// });
+// document.getElementById("grape-btn").addEventListener("click", function () {
+//     showDisplay("grape")
+// });
+targetFruits.forEach(fruit => {
+    const btn = document.getElementById(`${fruit}-btn`);
+    if (btn) {
+        btn.addEventListener("click", () => showDisplay(fruit));
+    }
+})
 
 function showDisplay(pTargetDisplay) {
     resetVisible();
