@@ -12,12 +12,9 @@
   <div id="container">
     <p class="title">ログイン</p>
     <form method="post" action="{{route('login')}}">
-      @if ($errors->has('password'))
-        <p class="error">{{ $errors->first('password') }}</p>
-      @endif
 
-      @if ($errors->has('email'))
-        <p class="error">{{ $errors->first('email') }}</p>
+      @if ($errors->any())
+        <p class="error">入力された情報に誤りがあります。</p>
       @endif
 
       @csrf

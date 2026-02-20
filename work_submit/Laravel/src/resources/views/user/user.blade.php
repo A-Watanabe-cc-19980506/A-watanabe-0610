@@ -13,7 +13,7 @@
     <div class="header_list">
       <div class="logo">
         <a href="{{ route('user')}}">
-          <img src="{{ asset('img/logo.png') }}" alt="ロゴ画像">
+          <img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像">
         </a>
     </div>
     <div class="center-section"></div>

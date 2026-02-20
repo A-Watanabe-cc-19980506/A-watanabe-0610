@@ -38,3 +38,5 @@ Route::post('/register',[RegisterController::class,'back']) -> name('register.ba
 Route::post('/confirm',[RegisterController::class,'confirm']) -> name('register.confirm');
 
 Route::post('/complete',[RegisterController::class,'complete']) -> name('register.complete');
+
+Route::get('/user',[UserController::class,'info']) -> name('info');
