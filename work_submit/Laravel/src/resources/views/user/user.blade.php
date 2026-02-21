@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -26,14 +28,29 @@
         @endguest
 
         @auth
-          <li class="header_li"><a class="li_a" href="{{route('info')}}">お知らせ</a></li>
-          <form method="post" action="{{route('logout')}}">
-            @csrf
-            <button type="submit" class="li_a" style="background:none;border:none;cursor:pointer;">
-              ログアウト
-            </button>
-          </form>
+          <!-- 管理ユーザー1 -->
+          @if(Auth::user()->role === 1)
+            <li class="header_li"><a class="li_a" href="{{route('info')}}">お知らせ</a></li>
+            <li class="header_li"><a class="li_a" href="{{route('admin.index')}}">管理画面</a></li>
+            <form method="post" action="{{route('logout')}}">
+              @csrf
+              <button type="submit" class="li_a" href="background:none;border:none;cursor:pointer;">
+                ログアウト
+              </button>
+            </form>
+
+          @else
+            <!-- 一般ユーザー -->
+            <li class="header_li"><a class="li_a" href="{{route('info')}}">お知らせ</a></li>
+            <form method="post" action="{{route('logout')}}">
+              @csrf
+              <button type="submit" class="li_a" style="background:none;border:none;cursor:pointer;">
+                ログアウト
+              </button>
+            </form>
+          @endif
         @endauth
+
       </ul>
     </div>
   </div>
