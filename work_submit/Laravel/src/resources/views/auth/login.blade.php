@@ -4,55 +4,71 @@
 <head>
     <meta charset="UTF-8">
     <title>ログイン</title>
-    <link rel="stylesheet" href="https://work.code-strategy.app/CSS/laravel/login.css">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+
+    <link rel="stylesheet" href="https://work.code-strategy.app/CSS/laravel/registration.css">
+
+    <style>
+        .text_input_w100 {
+            height: 48px;
+            box-sizing: border-box;
+        }
+
+        .submit_btn {
+            height: 48px;
+            box-sizing: border-box;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.85rem;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+    </style>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 </head>
 
 <body>
     <div id="container">
         <p class="title">ログイン</p>
-        @error('login')
-        <div style="color:red; margin-bottom:20px;">
-            {{ $message }}
-        </div>
-        @enderror
 
-        <form method="POST" action="{{ route('login.post') }}">
+        <form method="post" action="{{ route('login') }}" novalidate>
             @csrf
 
-            <label class="input_label" for="email">メールアドレス</label>
-            <br>
-            <input
-                class="text_input"
-                style="margin-bottom:20px; height:56px;"
-                id="email"
+            <!-- メールアドレス -->
+            <label class="input_label">メールアドレス</label>
+            <input class="text_input_w100"
                 type="email"
                 name="email"
-                value="{{ old('email') }}"
-                required>
-            <br>
+                value="{{ old('email') }}">
+            @error('email')
+            <div class="error">{{ $message }}</div>
+            @enderror
 
-            <label class="input_label" for="password">パスワード</label>
-            <br>
-            <input
-                class="text_input"
-                style="margin-bottom:20px; height:56px;"
-                id="password"
+            <!-- パスワード -->
+            <label class="input_label">パスワード</label>
+            <input class="text_input_w100"
                 type="password"
-                name="password"
-                required>
-            <br>
+                name="password">
+            @error('password')
+            <div class="error">{{ $message }}</div>
+            @enderror
 
-            <input
-                class="submit_btn"
-                style="height:56px;"
-                type="submit"
-                value="ログイン">
+            <!-- 認証失敗メッセージ -->
+            @error('login')
+            <div class="error">{{ $message }}</div>
+            @enderror
+
+            <!-- ログインボタン -->
+            <input class="submit_btn" type="submit" value="ログイン">
+
         </form>
 
-        <a class="regist_link" href="{{ route('register') }}">
-            会員登録がまだの方はコチラ
-        </a>
+        <p style="text-align:right; margin-top:20px;">
+            <a href="{{ route('register') }}">会員登録がまだの方はコチラ</a>
+        </p>
+
     </div>
 </body>
 

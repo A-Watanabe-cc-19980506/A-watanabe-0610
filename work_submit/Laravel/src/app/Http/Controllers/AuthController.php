@@ -17,13 +17,19 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         // バリデーション
+        $request->validate(
+            [
+                'email'    => 'required|email',
+                'password' => 'required',
+            ],
+            [
+                'email.required'    => 'メールアドレスは必須項目です。',
+                'email.email'       => '正しいメール形式で入力してください。',
+                'password.required' => 'パスワードは必須項目です。',
+            ]
+        );
 
-        $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required',
-        ]);
-
-        // 認証
+        // 認証処理
         if (Auth::attempt($request->only('email', 'password'))) {
 
             $request->session()->regenerate();
@@ -31,12 +37,14 @@ class AuthController extends Controller
             if ((int) Auth::user()->role === 1) {
                 return redirect()->route('admin.index');
             }
+
             return redirect()->route('top');
         }
-        //  ログイン失敗
+
+        // 認証失敗
         return back()
             ->withErrors([
-                'login' => '入力された情報に誤りがあります。',
+                'login' => 'メールアドレスまたはパスワードが正しくありません。',
             ])
             ->withInput();
     }
