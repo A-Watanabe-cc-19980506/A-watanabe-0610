@@ -116,10 +116,9 @@
                border:none; font-weight:bold; margin-bottom:30px;">
         </form>
 
-
-        <!-- 戻る（入力値を保持・パスワードは保持しない） -->
+        <!-- 戻る -->
         <div class="back_btn">
-            <form method="post" action="{{ route('register.confirm') }}">
+            <form method="post" action="{{ route('register.back') }}">
                 @csrf
 
                 @foreach($inputs as $key => $value)
@@ -130,14 +129,13 @@
 
                 <button type="submit"
                     style="display:flex; justify-content:space-around; align-items:center;
-              width:100%; height:48px; background:rgb(0,100,255);
-              color:#fff; font-weight:bold; font-size:0.85rem;
-              border:none;">
+            width:100%; height:48px; background:rgb(0,100,255);
+            color:#fff; font-weight:bold; font-size:0.85rem;
+            border:none;">
                     戻る
                 </button>
             </form>
         </div>
-
 </body>
 
 </html>

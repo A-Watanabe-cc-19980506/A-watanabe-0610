@@ -7,8 +7,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 
-
-
 class RegisterController extends Controller
 {
     // 入力画面
@@ -17,21 +15,20 @@ class RegisterController extends Controller
         return view('auth.register');
     }
 
-    // 確認画面
-    public function confirm(Request $request)
+    // 確認画面（POSTのみ）
+    public function confirm(UserRegisterRequest $request)
     {
-        // 「戻る」押下時（passwordが無い）
-        if (!$request->has('password')) {
-            return redirect()
-                ->route('register')
-                ->withInput($request->except('_token'));
-        }
-
-        // 通常の確認画面表示
         $inputs = $request->all();
         return view('auth.register_confirm', compact('inputs'));
     }
 
+    // 戻る
+    public function back(Request $request)
+    {
+        return redirect()
+            ->route('register')
+            ->withInput($request->except('password'));
+    }
 
     // 登録処理（POST）
     public function store(UserRegisterRequest $request)

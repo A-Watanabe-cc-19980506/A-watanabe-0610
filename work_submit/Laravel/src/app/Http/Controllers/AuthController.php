@@ -36,7 +36,7 @@ class AuthController extends Controller
         //  ログイン失敗
         return back()
             ->withErrors([
-                'login' => 'メールアドレスまたはパスワードが違います',
+                'login' => '入力された情報に誤りがあります。',
             ])
             ->withInput();
     }

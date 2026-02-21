@@ -12,9 +12,6 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * 一括代入を許可するカラム
-     */
     protected $fillable = [
         'last_name_kana',
         'first_name_kana',
@@ -25,17 +22,11 @@ class User extends Authenticatable
         'role',
     ];
 
-    /**
-     * JSONなどで非表示にするカラム
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * キャスト設定
-     */
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
