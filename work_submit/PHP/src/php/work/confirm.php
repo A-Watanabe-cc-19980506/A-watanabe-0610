@@ -49,7 +49,7 @@ function displayDetail()
 	if (!validateInput(true, 1000, $detail)) {
 		returnErrorMsg("お問い合わせ内容", 1000, $detail, "input-detail");
 	}
-	return htmlspecialchars($detail, ENT_QUOTES, 'UTF-8');
+	return nl2br(htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'));
 }
 function displayAge()
 {

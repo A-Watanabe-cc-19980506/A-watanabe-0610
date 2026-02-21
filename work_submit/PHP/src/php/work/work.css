@@ -599,7 +599,7 @@ main {
 
 .form-field {
     width: 100%;
-    height: 80px;
+    min-height: 80px;
     padding-left: 10px;
     padding-right: 10px;
     padding-top: 10px;
@@ -625,6 +625,7 @@ main {
 .input-detail {
     width: 100%;
     height: 100%;
+    min-height: 60px;
 }
 
 .table-example {
@@ -654,7 +655,7 @@ td {
 }
 
 tr {
-    height: 80px;
+    height: auto;
 }
 
 .button,

@@ -264,7 +264,7 @@ session_destroy();
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <input type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000" value="<?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?>">
+                                    <textarea type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000" value="<?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?>"></textarea>
                                 </div>
                             </td>
                         </tr>
