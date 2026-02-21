@@ -87,7 +87,7 @@ function displayGender()
 	if (!validateInput(true, null, $gender)) {
 		returnErrorMsg("性別", null, $gender, "male");
 	}
-	if ($gender == "male") {
+	if ($gender == "0") {
 		return "男性";
 	} else {
 		return "女性";

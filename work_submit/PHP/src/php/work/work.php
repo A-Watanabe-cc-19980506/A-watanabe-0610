@@ -244,13 +244,13 @@ session_destroy();
                             <td>
                                 <div class="form-field">
                                     <div>
-                                        <input type="radio" id="male" name="gender" value="male" required <?php if ($gender == "male") {
+                                        <input type="radio" id="male" name="gender" value="0" required <?php if ($gender == "male") {
                                                                                                                 echo "checked";
                                                                                                             } ?>>
                                         <label for="male">男性</label>
                                     </div>
                                     <div>
-                                        <input type="radio" id="female" name="gender" value="female" required <?php if ($gender == "female") {
+                                        <input type="radio" id="female" name="gender" value="1" required <?php if ($gender == "female") {
                                                                                                                     echo "checked";
                                                                                                                 } ?>>
                                         <label for="female">女性</label>
