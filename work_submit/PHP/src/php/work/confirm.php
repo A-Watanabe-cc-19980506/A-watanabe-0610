@@ -57,29 +57,16 @@ function displayAge()
 	if (!validateInput(true, null, $age)) {
 		returnErrorMsg("ご年齢", null, $age, "combo-age");
 	}
-	switch ($age) {
-		case 0:
-			return "20歳未満";
-			break;
-		case 1:
-			return "20~29歳";
-			break;
-		case 2:
-			return "30~39歳";
-			break;
-		case 3:
-			return "40~49歳";
-			break;
-		case 4:
-			return "50~59歳";
-			break;
-		case 5:
-			return "60~69歳";
-			break;
-		case 6:
-			return "70歳以上";
-			break;
-	}
+	$ageDisp = [
+		0 => "20歳未満",
+		1 => "20~29歳",
+		2 => "30~39歳",
+		3 => "40~49歳",
+		4 => "50~59歳",
+		5 => "60~69歳",
+		6 => "70歳以上",
+	];
+	return $ageDisp[$age];
 }
 function displayGender()
 {
