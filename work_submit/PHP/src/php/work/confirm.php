@@ -31,7 +31,7 @@ function returnErrorMsg($pTarget, $pMaxLength, $pValue, $pFieldId)
 	}
 	$_SESSION["errorMessage"] = $errorMessage;
 	$_SESSION["errorField"] = $pFieldId;
-	header("Location: work.php");
+	header("Location: work.php#contact");
 	exit;
 }
 
