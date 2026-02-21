@@ -13,18 +13,32 @@ class RegisterRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
-    public function rules()
+    public function rules(): array
     {
         return [
-            //
+            'last_name_kana' => ['required', 'max:30', 'regex:/^[ァ-ヶー]+$/u'],
+            'first_name_kana' => ['required', 'max:30', 'regex:/^[ァ-ヶー]+$/u'],
+            'last_name_kanji' => ['required', 'max:30'],
+            'first_name_kanji' => ['required', 'max:30'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'password' => ['required', 'min:7', 'max:50'],
         ];
     }
+    public function messages()
+{
+    return [
+        'last_name_kana.required' => '姓（カナ）は必須です。',
+        'first_name_kana.required' => '名（カナ）は必須です。',
+        'last_name_kanji.required' => '姓は必須です。',
+        'first_name_kanji.required' => '名は必須です。',
+        'email.required' => 'メールアドレスは必須です。',
+        'email.email' => '正しいメールアドレス形式で入力してください。',
+        'email.unique' => 'このメールアドレスはすでに使用されています。',
+        'password.required' => 'パスワードは必須です。',
+        'password.min' => 'パスワードは7文字以上で入力してください。',
+    ];
+}
 }
