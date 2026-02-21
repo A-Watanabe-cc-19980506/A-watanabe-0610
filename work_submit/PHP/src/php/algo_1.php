@@ -11,7 +11,7 @@ $list3 = array(2000,2010,2030,2040); -->
     $list1 = array(1, 91, 111, 201);
     $list2 = array(1, 100, 101, 301);
     $list3 = array(2000, 2010, 2030, 2040);
-    function sum($list)
+    function sumByForeach($list)
     {
         $ret = 0;
         foreach ($list as $value) {
@@ -19,9 +19,27 @@ $list3 = array(2000,2010,2030,2040); -->
         }
         echo $ret . "<br>";
     }
-    sum($list1);
-    sum($list2);
-    sum($list3);
+    function sumByWhile($list)
+    {
+        $ret = 0;
+        $i = 0;
+        while ($i < count($list)):
+            $ret += $list[$i];
+            $i++;
+        endwhile;
+        echo $ret . "<br>";
+    }
+    function sumByFor($list)
+    {
+        $ret = 0;
+        for ($i = 0; $i < count($list); $i++) {
+            $ret += $list[$i];
+        }
+        echo $ret . "<br>";
+    }
+    sumByForeach($list1);
+    sumByWhile($list2);
+    sumByFor($list3);
     ?>
 </body>
 
