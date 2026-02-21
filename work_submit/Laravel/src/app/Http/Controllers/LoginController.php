@@ -28,7 +28,8 @@ class LoginController extends Controller
 
             // 管理者だったら
             if ($user->role === User::ROLE_ADMIN){
-                return redirect() -> route('admin.index');
+                // return redirect() -> route('admin.index');
+                return redirect() -> route('user');
             }
             // 一般ユーザー
             return redirect() -> route('user');
