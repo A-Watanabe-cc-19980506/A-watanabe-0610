@@ -10,7 +10,7 @@
         <header class="top_area">
             <div class="header_list">
                 <div class="start-section">
-                    <a href="https://work.code-strategy.app/work/laravel"><img
+                    <a href="{{ route('user.index') }}"><img
                             src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像"
                             class="logo"></a>
                 </div>

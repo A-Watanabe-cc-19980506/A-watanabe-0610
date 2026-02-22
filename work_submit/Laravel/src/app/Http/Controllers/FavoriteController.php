@@ -17,22 +17,16 @@ class FavoriteController extends Controller
             'product_id' => $product->id,
         ]);
 
-        return back();
+        return response()->json(['status' => 'added']);
     }
 
-    public function destroy(Request $request, Product $product)
+    public function destroy(Product $product)
     {
         Favorite::where('user_id', Auth::id())
             ->where('product_id', $product->id)
             ->delete();
 
-        return back();
+        return response()->json(['status' => 'removed']);
     }
-    public function index()
-    {
-        // ログイン中のユーザーのお気に入り商品だけを取得
-        $favorites = Auth::user()->favoriteProducts()->paginate(10); // paginateは任意
 
-        return view('top', compact('favorites'));
-    }
 }

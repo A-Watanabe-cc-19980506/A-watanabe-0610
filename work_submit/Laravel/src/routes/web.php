@@ -68,9 +68,9 @@ Route::post('/logout', [LoginController::class, 'logout'])
 //商品詳細画面表示
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('product.show');
 //お気に入り追加
-Route::post('/favorites/{product}', [FavoriteController::class, 'store'])->name('favorites.store');
+Route::post('/favorites/{product}', [FavoriteController::class, 'store'])->name('favorite.store');
 //お気に入り削除
-Route::delete('/favorites/{product}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+Route::delete('/favorites/{product}', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
 //カテゴリー別の表示
 Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('category.show');
 //おしらせリスト表示

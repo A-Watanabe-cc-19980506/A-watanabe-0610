@@ -10,8 +10,8 @@
   <header class="top_area">
     <div class="header_list">
       <div class="start-section">
-        <a href="https://work.code-strategy.app/work/laravel"><img
-            src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
+        <a href="{{ route('user.index') }}"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png"
+            alt="ロゴ画像" class="logo"></a>
       </div>
       <div class="center-section">
       </div>
@@ -61,7 +61,8 @@
             <a class="product_link" href="{{ route('product.show', $product->id) }}">
               <div class="product_list_div">
                 <div class="product_upper">
-                  <img src="{{ asset('img/category/' . $product->category->category_img_path) }}" class="product_img">
+                  <img src="{{ asset('img/category/' . optional($product->category)->category_img_path) }}"
+                    class="product_img">
                 </div>
                 <div class="product_bottom">
                   <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
@@ -74,30 +75,55 @@
       </div>
     </div>
     <!-- お気に入り -->
-    <div id="favorite_content" style="display: block;">
-      お気に入り機能はログインするとご利用できます。
-    </div>
-    <!-- カテゴリ -->
-    <div id="category_content">
-      <div class="triple_div_parent">
-        @foreach ($categories as $category)
-          <div class="triple_div_child">
-            <a class="product_link" href="{{ route('category.show', $category->id) }}">
-              <div class="product_upper">
-                <div class="img_space"></div>
-                <img src="{{ asset('img/category/' . $category->category_img_path) }}" class="product_img">
-                <div class="img_space"></div>
-              </div>
-              <div class="product_bottom">
-                <div class="img_space"></div>
-                <span>{{ $category->category }}</span>&nbsp;&nbsp;
-                <div class="img_space"></div>
-              </div>
-            </a>
-          </div>
-        @endforeach
+    @auth
+      <div id="favorite_content" style="display: block;">
+        <div class="triple_div_parent">
+          @foreach ($favoriteProducts as $product)
+            <div class="triple_div_child">
+              <a class="product_link" href="{{ route('product.show', $product->id) }}">
+                <div class="product_list_div">
+                  <div class="product_upper">
+                    <img src="{{ asset('img/category/' . optional($product->category)->category_img_path) }}"
+                      class="product_img">
+                  </div>
+                  <div class="product_bottom">
+                    <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
+                    <span class="product_price">￥{{ $product->price }}</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          @endforeach
+        </div>
       </div>
+    @endauth
+    @guest
+        <div id="favorite_content" style="display: block;">
+          お気に入り機能はログインするとご利用できます。
+        </div>
+      </div>
+    @endguest
+  <!-- カテゴリ -->
+  <div id="category_content">
+    <div class="triple_div_parent">
+      @foreach ($categories as $category)
+        <div class="triple_div_child">
+          <a class="product_link" href="{{ route('category.show', $category->id) }}">
+            <div class="product_upper">
+              <div class="img_space"></div>
+              <img src="{{ asset('img/category/' . $category->category_img_path) }}" class="product_img">
+              <div class="img_space"></div>
+            </div>
+            <div class="product_bottom">
+              <div class="img_space"></div>
+              <span>{{ $category->category }}</span>&nbsp;&nbsp;
+              <div class="img_space"></div>
+            </div>
+          </a>
+        </div>
+      @endforeach
     </div>
+  </div>
   </div>
   <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
 

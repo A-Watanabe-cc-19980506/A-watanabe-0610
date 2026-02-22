@@ -7,13 +7,14 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 <body>
     <header class="top_area">
         <div class="header_list">
             <div class="start-section">
-                <a href="https://work.code-strategy.app/work/laravel"><img
+                <a href="{{ route('user.index') }}"><img
                         src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
@@ -46,14 +47,6 @@
                 </div>
             @endguest
         </div>
-        <div class="products_tub_list">
-            <input id="list" type="radio" name="tab_item" checked="">
-            <label class="tab_label" for="list">一覧</label>
-            <input id="favorite" type="radio" name="tab_item">
-            <label class="tab_label" for="favorite">お気に入り</label>
-            <input id="category" type="radio" name="tab_item">
-            <label class="tab_label" for="category">カテゴリ別</label>
-        </div>
     </header>
     <div id="container">
         <!--商品詳細ページ-->
@@ -69,14 +62,14 @@
                     <p class="product_name">{{ $product->name }}</p>
                     <!--ログイン状態だとお気に入り機能表示-->
                     @auth
-                        @if ($product->favorites->where('user_id', auth()->id())->count())
-                            {{-- いいね解除 --}}
-                            <span class="material-symbols-outlined fav_on" id="fav_icon"
-                                date-fav="{{ $product->id }}">favorite</span>
-                        @else
-                            {{-- いいね --}}
-                            <span class="material-symbols-outlined" id="fav_icon" date-fav="{{ $product->id }}">favorite</span>
-                        @endif
+                        <spam
+                            class="material-symbols-outlined favorite-btn
+                                            {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
+                            data-product-id="{{ $product->id }}"
+                            data-store-url="{{ route('favorite.store', $product->id) }}"
+                            data-delete-url="{{ route('favorite.destroy', $product->id) }}">
+                            favorite
+                        </spam>
                     @endauth
                     <p><span class="price">¥{{ $product->price }}</span>(税込)</p>
                     <div class="note">

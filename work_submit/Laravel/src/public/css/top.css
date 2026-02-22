@@ -188,3 +188,12 @@ input[name="tab_item"] {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.favorite-btn {
+    cursor: pointer;
+    user-select: none;
+}
+
+.favorite-btn.is-favorited {
+    color: red;
+}
