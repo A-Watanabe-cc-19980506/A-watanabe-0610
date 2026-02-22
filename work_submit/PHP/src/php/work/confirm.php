@@ -11,81 +11,63 @@ $_SESSION["age"] = $_POST["age"];
 $_SESSION["gender"] = $_POST["gender"];
 $_SESSION["detail"] = $_POST["detail"];
 
-function validateInput($pRequired, $pMaxLength, $pValue)
-{
-	if ($pRequired && ($pValue === "" || $pValue === null)) {
-		return false;
-	}
-	if ($pMaxLength != null && mb_strlen($pValue) > $pMaxLength) {
-		return false;
-	}
-	return true;
-}
-
-function returnErrorMsg($pTarget, $pMaxLength, $pValue, $pFieldId)
-{
-	if (empty($pValue)) {
-		$errorMessage = "{$pTarget}は必須です。";
-	} else {
-		$errorMessage = "{$pTarget}は{$pMaxLength}桁以内で入力してください。";
-	}
-	$_SESSION["errorMessage"] = $errorMessage;
-	$_SESSION["errorField"] = $pFieldId;
+// チェックしてエラー情報を取得
+$errors = validateAll($_POST);
+if (!empty($errors)) {
+	$firstField = array_key_first($errors);
+	$_SESSION["errorMessage"] = $errors[$firstField];
+	$_SESSION["errorField"]   = $firstField;
 	header("Location: work.php#contact");
 	exit;
 }
 
-function displayName()
-{
-	$name = $_POST["name"];
-	if (!validateInput(true, 30, $name)) {
-		returnErrorMsg("お名前", 30, $name, "input-name");
-	}
-	return htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-}
-function displayDetail()
-{
-	$detail = $_POST["detail"];
-	if (!validateInput(true, 1000, $detail)) {
-		returnErrorMsg("お問い合わせ内容", 1000, $detail, "input-detail");
-	}
-	return nl2br(htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'));
-}
-function displayAge()
-{
-	$age = $_POST["age"];
-	if (!validateInput(true, null, $age)) {
-		returnErrorMsg("ご年齢", null, $age, "combo-age");
-	}
-	$ageDisp = [
-		0 => "20歳未満",
-		1 => "20~29歳",
-		2 => "30~39歳",
-		3 => "40~49歳",
-		4 => "50~59歳",
-		5 => "60~69歳",
-		6 => "70歳以上",
-	];
-	return $ageDisp[$age];
-}
-function displayGender()
-{
-	$gender = $_POST["gender"];
-	if (!validateInput(true, null, $gender)) {
-		returnErrorMsg("性別", null, $gender, "male");
-	}
-	if ($gender == "0") {
-		return "男性";
-	} else {
-		return "女性";
-	}
-}
+// チェックしてから表示値をセット
+$ageDisp = [
+	0 => "20歳未満",
+	1 => "20~29歳",
+	2 => "30~39歳",
+	3 => "40~49歳",
+	4 => "50~59歳",
+	5 => "60~69歳",
+	6 => "70歳以上",
+];
 
-$displayName = displayName();
-$displayAge = displayAge();
-$displayGender = displayGender();
-$displayDetail = displayDetail();
+$displayName   = htmlspecialchars($_POST["name"],   ENT_QUOTES, 'UTF-8');
+$displayAge    = $ageDisp[$_POST["age"]];
+$displayGender = $_POST["gender"] == "0" ? "男性" : "女性";
+$displayDetail = nl2br(htmlspecialchars($_POST["detail"], ENT_QUOTES, 'UTF-8'));
 
+// チェック用ファンクション
+function validateAll($post)
+{
+	$errors = [];
+
+	$name = $post["name"] ?? "";
+	if ($name === "" || $name === null) {
+		$errors["input-name"] = "お名前は必須です。";
+	} elseif (mb_strlen($name) > 30) {
+		$errors["input-name"] = "お名前は30桁以内で入力してください。";
+	}
+
+	$age = $post["age"] ?? "";
+	if ($age === "" || $age === null) {
+		$errors["combo-age"] = "ご年齢は必須です。";
+	}
+
+	$gender = $post["gender"] ?? "";
+	if ($gender === "" || $gender === null) {
+		$errors["male"] = "性別は必須です。";
+	}
+
+	$detail = $post["detail"] ?? "";
+	if ($detail === "" || $detail === null) {
+		$errors["input-detail"] = "お問い合わせ内容は必須です。";
+	} elseif (mb_strlen($detail) > 1000) {
+		$errors["input-detail"] = "お問い合わせ内容は1000桁以内で入力してください。";
+	}
+
+	return $errors;
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">

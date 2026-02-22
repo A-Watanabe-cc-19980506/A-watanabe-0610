@@ -244,13 +244,13 @@ session_destroy();
                             <td>
                                 <div class="form-field">
                                     <div>
-                                        <input type="radio" id="male" name="gender" value="0" required <?php if ($gender == "male") {
+                                        <input type="radio" id="male" name="gender" value="0" required <?php if ($gender == "0") {
                                                                                                                 echo "checked";
                                                                                                             } ?>>
                                         <label for="male">男性</label>
                                     </div>
                                     <div>
-                                        <input type="radio" id="female" name="gender" value="1" required <?php if ($gender == "female") {
+                                        <input type="radio" id="female" name="gender" value="1" required <?php if ($gender == "1") {
                                                                                                                     echo "checked";
                                                                                                                 } ?>>
                                         <label for="female">女性</label>
@@ -264,7 +264,7 @@ session_destroy();
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <textarea type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000" value="<?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?>"></textarea>
+                                    <textarea type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000" ><?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?></textarea>
                                 </div>
                             </td>
                         </tr>
@@ -289,10 +289,6 @@ session_destroy();
                 var el = document.getElementById(errorField);
                 if (el) {
                     alert(errorMessage);
-                    el.scrollIntoView({
-                        behavior: "smooth",
-                        block: "center"
-                    });
                     el.focus();
                 }
             });
