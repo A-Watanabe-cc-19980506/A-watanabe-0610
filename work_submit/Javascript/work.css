@@ -12,11 +12,51 @@
     padding: 20px 40px;
     background-color: rgb(201, 198, 198);
     border-bottom: 1px solid #ccc;
+    z-index: 101;
+}
+
+.hamburger {
+  position: fixed;
+  left: 20px;
+  top: 30px;
+  width: 30px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 90;
+}
+.hamburger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #333;
+}
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 11px; }
+.hamburger span:nth-child(3) { bottom: 0; }
+
+.mask {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* 黒の半透明 */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  z-index: 90; /* メニュー(99)より下、コンテンツより上 */
+}
+
+.mask.is-active {
+  opacity: 1;
+  visibility: visible;
 }
 
 .header-left {
     font-size: 1.2rem;
     font-weight: bold;
+    margin-left: 20px;
 }
 
 .header-menu {
@@ -231,4 +271,85 @@ position: absolute;
 .footer {
     text-align: center;
     margin: 30px auto;
+}
+
+
+
+
+/* フレキシブル */
+/* スマホ向けのスタイル（画面幅768px以下） */
+@media screen and (max-width: 768px) {
+    /* ここにスマホ用の修正を書いていく */
+}
+@media screen and (max-width: 768px) {
+    .img-text {
+        font-size: 2.5rem; /* スマホで見やすいサイズに小さくする */
+        width: 90%;
+        white-space: normal; /* 折り返しを許可する */
+        text-align: center;
+    }
+    .main-image {
+        height: 300px; /* 画像の高さも少し抑える */
+    }
+}
+@media screen and (max-width: 768px) {
+    .explanation-card {
+        flex-direction: column; /* 縦並びに変更 */
+        align-items: center;
+    }
+    .explanation {
+        width: 100%; /* 横幅いっぱいにする */
+        margin-bottom: 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+    .form-left {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid silver;
+    }
+    .form-right {
+        width: 100%;
+    }
+}
+@media screen and (max-width: 768px) {
+    /* 1. カード全体の高さを親(500px)に合わせる */
+    .introduction-card {
+        flex-direction: column;
+        height: 100%; 
+    }
+
+    /* 2. 画像の高さを半分（50%）に固定する */
+    .introduction-image {
+        flex: none;    /* flexによる自動計算をオフにする */
+        height: 50%;   /* 常にカードの上半分にする */
+        width: 100%;
+    }
+
+    .introduction-image img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover; /* 縦横比を保ってトリミング */
+    }
+
+    /* 3. テキスト部分も半分（50%）に固定してスクロール可能に */
+    .introduction-text {
+        flex: 1;       /* 残りの半分を占める */
+        height: 50%;
+        padding: 20px;
+        overflow-y: auto; /* 万が一テキストが溢れたら中でスクロールさせる */
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header-menu {
+        display: none; /* スマホでは通常のメニューを消す */
+    }
+    .header-left {
+        margin-left: 60px; /* ハンバーガーボタンとの距離を保つ */
+    }
 }

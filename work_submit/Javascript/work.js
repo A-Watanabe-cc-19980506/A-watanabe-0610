@@ -14,3 +14,18 @@ allDots.forEach(dot => {
         this.classList.add('active');
     });
 });
+
+const hamburger = document.getElementById('js-hamburger');
+const mask = document.getElementById('js-mask');
+
+// ボタンクリック時の動き
+hamburger.addEventListener('click', function() {
+  hamburger.classList.toggle('is-active');
+  mask.classList.toggle('is-active'); // マスクの出し入れ
+});
+
+// 追加：マスクをクリックした時にもメニューを閉じる
+mask.addEventListener('click', function() {
+  hamburger.classList.remove('is-active');
+  mask.classList.remove('is-active');
+});
