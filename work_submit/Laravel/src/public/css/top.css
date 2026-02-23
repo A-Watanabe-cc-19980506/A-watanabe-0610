@@ -197,3 +197,11 @@ input[name="tab_item"] {
 .favorite-btn.is-favorited {
     color: red;
 }
+
+.category_top_area {
+    height: 3rem;
+}
+
+.category_header_list {
+    padding-top: 8px;
+}

@@ -7,8 +7,8 @@
     </head>
 
     <body>
-        <header class="top_area">
-            <div class="header_list">
+        <header class="top_area category_top_area">
+            <div class="header_list .category_header_list">
                 <div class="start-section">
                     <a href="{{ route('user.index') }}"><img
                             src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像"

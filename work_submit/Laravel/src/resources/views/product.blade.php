@@ -11,8 +11,8 @@
 </head>
 
 <body>
-    <header class="top_area">
-        <div class="header_list">
+    <header class="top_area product_top_area">
+        <div class="header_list product_header_list">
             <div class="start-section">
                 <a href="{{ route('user.index') }}"><img
                         src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
@@ -64,7 +64,7 @@
                     @auth
                         <spam
                             class="material-symbols-outlined favorite-btn
-                                            {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
+                                                    {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
                             data-product-id="{{ $product->id }}"
                             data-store-url="{{ route('favorite.store', $product->id) }}"
                             data-delete-url="{{ route('favorite.destroy', $product->id) }}">

@@ -82,3 +82,11 @@ body {
 .buy_btn a:hover {
     background: rgb(155, 0, 0);
 }
+
+.product_top_area {
+    height: 3rem;
+}
+
+.product_header_list {
+    padding-top: 8px;
+}
