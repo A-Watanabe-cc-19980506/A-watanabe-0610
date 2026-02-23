@@ -6,8 +6,9 @@ body {
 /* ナビゲーションバー全体の設定 */
 .navbar {
   display: flex;
-  justify-content: space-between; /* ロゴを左、メニューを右へ */
-  align-items: center;         /* 全ての要素を同じ高さ（中央）に揃える */
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
   padding: 20px 0;
   background-color: #f3f8ff;
 }
@@ -28,4 +29,49 @@ body {
   font-size: 1.1vw;
   text-decoration: none;
   color: black;
+}
+
+.image_main {
+  position: relative;
+  width: 100%;
+}
+
+.image_main img {
+  display: block;
+  width: calc(100% - 15px);
+  max-width: 1280px;
+  max-height: 30vw;
+  margin: 0 auto;
+  padding-right: 15px;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.8;
+}
+
+.text_fruit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /*アニメーションの設定*/
+  opacity: 0;
+  animation-name: fadeUp;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.text_fruit p {
+  color: white;
+  font-size: 6vw;
+  font-weight: bold;
 }
