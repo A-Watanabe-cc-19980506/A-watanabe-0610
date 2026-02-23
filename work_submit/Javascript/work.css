@@ -1,56 +1,83 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: serif;
 }
 
+.fade-in-left, .fade-in-up {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out !important;
+}
+
+.fade-in-up {
+    transform: translateY(30px) !important;
+}
+
+.fade-in-left.show, .fade-in-up.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+.delay-1 { transition-delay: 0.3s !important; }
+.delay-2 { transition-delay: 0.6s !important; }
+
+body {
+    overflow-x: hidden;
+}
+
 .header {
     display: flex;
     justify-content: space-between; 
     align-items: center; 
-    padding: 20px 40px;
-    background-color: rgb(201, 198, 198);
-    border-bottom: 1px solid #ccc;
+    padding: 40px 40px;
+    background-color: aliceblue;
     z-index: 101;
+    margin-bottom: 0;
+    position: relative;
 }
 
 .hamburger {
-  position: fixed;
-  left: 20px;
-  top: 30px;
-  width: 30px;
-  height: 24px;
-  cursor: pointer;
-  z-index: 90;
+    position: fixed;
+    left: 20px;
+    top: 30px;
+    width: 30px;
+    height: 24px;
+    cursor: pointer;
+    z-index: 100;
+    display: none;
 }
+
 .hamburger span {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: #333;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #333;
 }
+
 .hamburger span:nth-child(1) { top: 0; }
 .hamburger span:nth-child(2) { top: 11px; }
 .hamburger span:nth-child(3) { bottom: 0; }
 
 .mask {
-  position: fixed;
-  top: 80px;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* 黒の半透明 */
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s;
-  z-index: 90; /* メニュー(99)より下、コンテンツより上 */
-}
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 2000px;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 90;
+} 
 
 .mask.is-active {
-  opacity: 1;
-  visibility: visible;
+    opacity: 1;
+    visibility: visible;
 }
 
 .header-left {
@@ -63,10 +90,11 @@
     display: flex;
     list-style: none;
     gap: 10px;
-    align-items: center; 
+    align-items:center; 
+    margin-left: auto;
 }
 
-.id{
+.id {
     text-align: center;   
 }
 
@@ -75,7 +103,7 @@
     color: inherit;
 }
 
-.image{
+.image {
     position: relative;
     width: 80%;
     margin: 0 auto;
@@ -89,7 +117,7 @@
 }
 
 .img-text {
-position: absolute; 
+    position: absolute; 
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%); 
@@ -97,51 +125,30 @@ position: absolute;
     font-size: 6.5rem;
     white-space: nowrap;
 }
-.explanation {
+
+.explanation-card {
     display: flex;
-    justify-content: center;
+    justify-content: center; 
+    align-items: stretch;
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
-.explanation-item {
-    text-align: center;
-    margin: 50px 0;
-    font-size: 1.5rem;
-}
-.explanation-card{
-    display: flex;               /* 横並びにする */
-    justify-content: center; 
-    align-items: stretch;    /* 中央に寄せる */
-    gap: 30px;                   /* カード同士の隙間を等間隔にする */
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-.explanation{
+.explanation {
     flex: 1; 
-    height:auto;                   /* 3つの幅を均等にする */
+    height:auto;
     background: #fff;
-    border: 1px solid #ccc;      /* グレーの枠線 */
-    border-radius: 20px;         /* 角を丸くする */
+    border: 1px solid #ccc;
+    border-radius: 20px;
     padding: 40px 20px;
-    text-align: center;          /* 中身を中央ぞろえ */
+    text-align: center;
     display: flex;
-    flex-direction: column;      /* 中身を縦に並べる */
-    align-items: center;         /* 中身を左右中央に */
-}
-.title {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;          /* 正円にする */
-    display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 20px;
-    color: #333;
 }
+
 .circle {
     text-align: center;
     width: 100px;
@@ -152,18 +159,21 @@ position: absolute;
     align-items: center;
     margin-bottom: 20px;
     font-weight: bold;
-    flex-shrink: 0
+    flex-shrink: 0;
 }
+
 .title-left   { background-color: #e6a082; }
 .title-center { background-color: #d8c3c3; }
 .title-right  { background-color: #d2e0d3; }
-.introduction{
+
+.introduction {
     position: relative;
     width: 80%;
     height: 500px;
     margin: 50px auto;
 }
-.introduction-card{
+
+.introduction-card {
     position: absolute;
     top: 0;
     left: 0;
@@ -173,77 +183,77 @@ position: absolute;
     opacity: 0;
     z-index: 1;
 }
-/* アクティブを表示する */
+
 .introduction-card.active {
     opacity: 1;
     z-index: 2;
 }
-.introduction-image img {
-    width: 80%;
+
+.introduction-image {
+    flex: 1;
+    width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.introduction-image {
-    flex: 1;    /* 左半分を占める */
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* 画像を枠いっぱいに広げる */
-}
 
-/* テキスト側の設定 */
 .introduction-text {
-    flex: 1;    /* 右半分を占める */
+    flex: 1;
     padding: 40px;
     display: flex;
     flex-direction: column;
-    justify-content: center; /* 中身を上下中央に */
+    justify-content: center;
+    height: 100%;
+    overflow-y: auto;
 }
+
 .introduction-title {
     text-align: center;
 }
+
 .dots {
     position: absolute;
     bottom: -40px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
-    display: flex;      /* ドットを横に並べる */
-    gap: 10px;          /* ドット同士の隙間 */
+    display: flex;
+    gap: 10px;
 }
+
 .dot {
-    width: 15px;        /* 幅 */
-    height: 15px;       /* 高さ */
-    background-color: #bbb; /* グレー（非選択時） */
+    width: 15px;
+    height: 15px;
+    background-color: #bbb;
     border-radius: 50%;
     cursor: pointer;
     display: block;
 }
+
 .dot-orange { background-color: orange; }
 .dot-grape { background-color: purple; }
 .dot-strawberry { background-color: red; }
 
-.contact-form{
+.contact-form {
     width:60%;
     margin: 30px auto;
 }
+
 .form-row {
-    display: flex;              /* 左右に並べる  */
+    display: flex;
     width:90%;
     margin:auto;
-    border-top: 1px solid silver;
-    border-bottom: 1px solid silver; /* 下線 */
-    border-left: 1px solid silver;   /* 左線 */
-    border-right: 1px solid silver;  /* 右線 */
+    border: 1px solid silver;
 }
+
 .form-left {
     width: 30%;
     display: flex;
     padding: 20px;
-    display: flex;
     background-color: #cbe3cc;
-    align-items: center;     /* 上下中央 */
+    align-items: center;
     border-right: 1px solid silver;
 }
+
 .form-right {
     width: 70%;
     padding: 20px;
@@ -252,104 +262,190 @@ position: absolute;
     justify-content: center;
     gap: 10px;
 }
-.form-text{
+
+.form-text {
     font-size: 1.1rem;
     font-weight: bold;
 }
+
 .form-right input[type="text"],
 .form-right select,
 .form-right textarea {
-    width: 100%;             /* 枠いっぱいに広げる */
+    width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
 }
-.confirmation {
+
+.confirmation, .footer {
     text-align: center;
     margin: 30px auto;
 }
-.footer {
-    text-align: center;
-    margin: 30px auto;
-}
 
-
-
-
-/* フレキシブル */
-/* スマホ向けのスタイル（画面幅768px以下） */
-@media screen and (max-width: 768px) {
-    /* ここにスマホ用の修正を書いていく */
-}
-@media screen and (max-width: 768px) {
-    .img-text {
-        font-size: 2.5rem; /* スマホで見やすいサイズに小さくする */
-        width: 90%;
-        white-space: normal; /* 折り返しを許可する */
-        text-align: center;
-    }
-    .main-image {
-        height: 300px; /* 画像の高さも少し抑える */
-    }
-}
 @media screen and (max-width: 768px) {
     .explanation-card {
-        flex-direction: column; /* 縦並びに変更 */
+        flex-direction: column;
         align-items: center;
+        gap: 50px; 
     }
+
     .explanation {
-        width: 100%; /* 横幅いっぱいにする */
+        width: 100%;
         margin-bottom: 20px;
     }
-}
 
-@media screen and (max-width: 768px) {
+    .fade-in-up {
+        transform: translateY(20px) !important;
+    }
+
+    .fade-in-left {
+        transform: none !important;
+    }
+
+    .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        padding: 0;
+        background-color: transparent;
+        z-index: 101;
+    }
+
+    .header-left {
+        display: none;
+    }
+
+    .header-menu {
+        display: none; 
+        list-style: none;
+    }
+
+    .header-menu.is-active {
+        display: flex;
+        flex-direction: row; 
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background-color: rgba(240, 248, 255, 0.95);
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        gap: 15px; 
+        z-index: 105;
+    }
+
+    .header-left.is-active {
+        display: block;
+        margin-left: 60px;
+    }
+
+    .hamburger {
+        display: block;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 110;
+    }
+
+    .hamburger.is-active {
+        display: none;
+    }
+
+    .mask {
+        top: 80%;
+        height: 3000px;
+        width: 100%;
+        position: absolute;
+    }
+
+    .image {
+        width: 95%;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .img-text {
+        font-size: 2.5rem;
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .main-image {
+        height: 250px;
+    }
+
+    .introduction {
+        height: 650px; 
+    }
+
+    .introduction-card {
+        display: block; 
+        height: 100%; 
+    }
+
+    .introduction-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%; 
+        object-fit: cover;
+        z-index: 1; 
+    }
+
+    .introduction-text {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        display: block;
+        background-color: transparent !important;
+        padding: 30px 20px;
+        overflow-y: hidden;
+    }
+
+    .introduction-title {
+        text-align: center;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.9), -1px -1px 4px rgba(0,0,0,0.9);
+    }
+
+    .sub {
+        text-align: left;
+        font-size: 1.1rem; 
+        margin-top: 10px;
+        margin-bottom: 5px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.9), -1px -1px 4px rgba(0,0,0,0.9);
+    }
+
+    .introduction-text p {
+        text-align: left;
+        font-size: 0.9rem; 
+        line-height: 1.5;  
+        margin-bottom: 5px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.9), -1px -1px 4px rgba(0,0,0,0.9);
+    }
+
     .form-row {
         flex-direction: column;
     }
+
     .form-left {
         width: 100%;
         border-right: none;
         border-bottom: 1px solid silver;
     }
+
     .form-right {
         width: 100%;
-    }
-}
-@media screen and (max-width: 768px) {
-    /* 1. カード全体の高さを親(500px)に合わせる */
-    .introduction-card {
-        flex-direction: column;
-        height: 100%; 
-    }
-
-    /* 2. 画像の高さを半分（50%）に固定する */
-    .introduction-image {
-        flex: none;    /* flexによる自動計算をオフにする */
-        height: 50%;   /* 常にカードの上半分にする */
-        width: 100%;
-    }
-
-    .introduction-image img {
-        height: 100%;
-        width: 100%;
-        object-fit: cover; /* 縦横比を保ってトリミング */
-    }
-
-    /* 3. テキスト部分も半分（50%）に固定してスクロール可能に */
-    .introduction-text {
-        flex: 1;       /* 残りの半分を占める */
-        height: 50%;
-        padding: 20px;
-        overflow-y: auto; /* 万が一テキストが溢れたら中でスクロールさせる */
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .header-menu {
-        display: none; /* スマホでは通常のメニューを消す */
-    }
-    .header-left {
-        margin-left: 60px; /* ハンバーガーボタンとの距離を保つ */
     }
 }

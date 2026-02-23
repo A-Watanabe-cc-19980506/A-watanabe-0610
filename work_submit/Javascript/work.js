@@ -1,31 +1,52 @@
-// 全てのドットにクリックイベントをつける
-const allDots = document.querySelectorAll('.dot');
+document.addEventListener("DOMContentLoaded", function() {
+    const leftElements = document.querySelectorAll('.fade-in-left');
+    setTimeout(() => {
+        leftElements.forEach(el => el.classList.add('show'));
+    }, 200);
 
-allDots.forEach(dot => {
-    dot.addEventListener('click', function() {
-        const targetId = this.getAttribute('data-target');
+    const isMobile = window.innerWidth <= 768;
+    const marginValue = isMobile ? "-350px" : "-150px";
 
-        // 1. 全てのカードとドットから active を消す
-        document.querySelectorAll('.introduction-card').forEach(c => c.classList.remove('active'));
-        document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+    const observerOptions = {
+        root: null,
+        threshold: 0.1, 
+        rootMargin: `0px 0px ${marginValue} 0px`
+    };
 
-        // 2. IDが一致するカードと、クリックされたドットに active をつける
-        document.getElementById(targetId).classList.add('active');
-        this.classList.add('active');
+    const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                scrollObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    const upElements = document.querySelectorAll('.fade-in-up');
+    upElements.forEach(el => scrollObserver.observe(el));
+
+    const allDots = document.querySelectorAll('.dot');
+    allDots.forEach(dot => {
+        dot.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            document.querySelectorAll('.introduction-card').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+            const targetCard = document.getElementById(targetId);
+            if(targetCard) targetCard.classList.add('active');
+            this.classList.add('active');
+        });
     });
-});
 
-const hamburger = document.getElementById('js-hamburger');
-const mask = document.getElementById('js-mask');
+    const hamburger = document.getElementById('js-hamburger');
+    const mask = document.getElementById('js-mask');
+    const menu = document.querySelector('.header-menu');
+    
+    const toggleMenu = () => {
+        if(hamburger) hamburger.classList.toggle('is-active');
+        if(mask) mask.classList.toggle('is-active'); 
+        if(menu) menu.classList.toggle('is-active');
+    };
 
-// ボタンクリック時の動き
-hamburger.addEventListener('click', function() {
-  hamburger.classList.toggle('is-active');
-  mask.classList.toggle('is-active'); // マスクの出し入れ
-});
-
-// 追加：マスクをクリックした時にもメニューを閉じる
-mask.addEventListener('click', function() {
-  hamburger.classList.remove('is-active');
-  mask.classList.remove('is-active');
+    if(hamburger) hamburger.addEventListener('click', toggleMenu);
+    if(mask && mask.id === 'js-mask') mask.addEventListener('click', toggleMenu);
 });
