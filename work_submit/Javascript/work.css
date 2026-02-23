@@ -212,6 +212,7 @@ html {
   .explain_area{
     width: 85%;
     margin: auto;
+    opacity: 0;
   }
   
   .content_h3{
@@ -219,7 +220,6 @@ html {
     font-family: Serif;
   }
   .content_text{
-    opacity: 0;
     overflow-wrap: normal;
     font-family: Serif;
   }
