@@ -1,0 +1,31 @@
+/* 画面全体のフォントをSerifに統一 */
+body {
+  font-family: serif;
+}
+
+/* ナビゲーションバー全体の設定 */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* ロゴを左、メニューを右へ */
+  align-items: center;         /* 全ての要素を同じ高さ（中央）に揃える */
+  padding: 20px 0;
+  background-color: #f3f8ff;
+}
+
+.logo {
+    font-size: 1.5vw;
+    font-weight: bold;
+} 
+
+.nav_link {
+  display: flex;
+  list-style: none;
+  padding-right: 20px;
+  gap: 30px;
+}
+
+.nav_link li a {
+  font-size: 1.1vw;
+  text-decoration: none;
+  color: black;
+}
