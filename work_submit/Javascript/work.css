@@ -14,8 +14,8 @@ body {
 }
 
 .logo {
-    font-size: 1.5vw;
-    font-weight: bold;
+  font-size: 1.5vw;
+  font-weight: bold;
 } 
 
 .nav_link {
@@ -73,5 +73,82 @@ body {
 .text_fruit p {
   color: white;
   font-size: 6vw;
+  font-weight: bold;
+}
+
+#fruit_life p {
+  text-align: center;
+  font-weight: bold;
+  font-size: 25px;
+}
+
+.card_container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 50px;
+  flex-wrap: wrap;
+}
+
+.card{
+  flex: 1;
+  max-width: 450px;
+  border: 3px solid #c4c3c3;
+  border-radius: 8%;
+  margin: 15px;
+  padding: 15px 30px;
+  text-align: center;
+  background-color: #fff;
+}
+
+#fruit_life .card_container .card p {
+  font-size: 16px;
+  text-align: left;
+  font-weight: normal;
+}
+
+.circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 25px;
+  /* --- ここからアニメーション追加 --- */
+  background-repeat: no-repeat;
+  background-size: 20% 100%;
+  background-position: left;
+  animation: fillRight 1s ease-out forwards;
+}
+
+@keyframes fillRight {
+  0% {
+   background-size: 0% 100%;
+   opacity: 0;
+  }
+  100% {
+    background-size: 100% 100%;
+    opacity: 1;
+  }
+}
+
+/* 4. 各アイコンの色 */
+.orange { 
+  background-color: #ff8e5a;
+  animation-delay: 0.2s;
+}
+.pink   {
+  background-color: #eed3d3;
+  animation-delay: 0.3s;
+}
+.green  {
+  background-color: #dbe7e0;
+  animation-delay: 0.5s;
+}
+
+.text-bold {
   font-weight: bold;
 }
