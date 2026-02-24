@@ -103,10 +103,12 @@ body {
 }
 
 .main-image {
-    width:100%;
+    width:90%;
     height: 300px;
     object-fit: cover;
-    display: block;    
+    display: block;  
+    opacity: 0.8;  
+    margin: 0 auto;
 }
 
 .img-text {
