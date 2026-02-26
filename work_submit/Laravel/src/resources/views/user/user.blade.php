@@ -12,7 +12,7 @@
   <header class="top_area">
     <div class="header_list">
       <div class="logo">
-        <a href="{{ route('user')}}">
+        <a href="{{ route('top')}}">
           <img src="{{ asset('img/category/logo.png') }}" alt="ロゴ画像">
         </a>
     </div>

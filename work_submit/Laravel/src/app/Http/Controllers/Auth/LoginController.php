@@ -22,7 +22,7 @@ class LoginController extends Controller
       if ($user->role === User::ROLE_ADMIN) {
         return redirect() -> route('admin.index');
       }
-      return redirect() -> route('user');
+      return redirect() -> route('top');
     }
 
     return back()->withErrors([
@@ -37,6 +37,6 @@ class LoginController extends Controller
     $request->session()->invalidate();
     $request->session()->regenerateToken();
         
-    return redirect () -> route('user');
+    return redirect () -> route('top');
   }
 }

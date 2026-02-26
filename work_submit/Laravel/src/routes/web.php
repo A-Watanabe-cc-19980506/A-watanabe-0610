@@ -23,7 +23,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
-Route::get('/',[UserController::class,'user']) -> name('user');
+Route::get('/',[UserController::class,'user']) -> name('top');
 
 Route::get('/login',[LoginController::class,'showLogin']) -> name('showlogin');
 
