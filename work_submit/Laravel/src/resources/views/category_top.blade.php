@@ -10,8 +10,7 @@
         <header class="top_area category_top_area">
             <div class="header_list .category_header_list">
                 <div class="start-section">
-                    <a href="{{ route('user.index') }}"><img
-                            src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像"
+                    <a href="{{ route('user.index') }}"><img src="{{ asset('img/logo.jpg')}}" alt="ロゴ画像"
                             class="logo"></a>
                 </div>
                 <div class="center-section">
@@ -21,7 +20,7 @@
                     <div class="end-section">
                         <ul class="header_ul">
                             <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li>
-                            @if(Auth::user()->role === 1)
+                            @if(Auth::user()->isAdmin())
                                 <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理者画面</a></li>
                             @endif
                             <li class="header_li">
@@ -59,7 +58,7 @@
                                     </div>
                                     <div class="product_bottom">
                                         <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
-                                        <span class="product_price">￥{{ $product->price }}</span>
+                                        <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
                                     </div>
                                 </div>
                             </a>

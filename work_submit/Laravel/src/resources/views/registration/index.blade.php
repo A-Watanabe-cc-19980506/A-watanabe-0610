@@ -18,7 +18,7 @@
                         <label class="input_label" for="last_name_kana">セイ</label>
                         <input class="text_input" type="text"
                             value="{{ old('last_name_kana', $form['last_name_kana'] ?? '') }}" name="last_name_kana"
-                            id="last_name_kana" maxlength="30">
+                            id="last_name_kana" maxlength="30" required>
                         @error('last_name_kana') <li class="error_msg">{{ $message }}</li> @enderror
                     </div>
                     <div class="div_w_5">
@@ -31,7 +31,7 @@
                         <label class="input_label" for="first_name_kana">メイ</label>
                         <input class="text_input" type="text"
                             value="{{ old('first_name_kana', $form['first_name_kana'] ?? '') }}" name="first_name_kana"
-                            id="first_name_kana" maxlength="30">
+                            id="first_name_kana" maxlength="30" required>
                         @error('first_name_kana') <li class="error_msg">{{ $message }}</li> @enderror
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                         <label class="input_label" for="last_name_kanji">姓</label>
                         <input class="text_input" type="text"
                             value="{{ old('last_name_kanji', $form['last_name_kanji'] ?? '') }}" name="last_name_kanji"
-                            id="last_name_kanji" maxlength="30">
+                            id="last_name_kanji" maxlength="30" required>
                         @error('last_name_kanji') <li class="error_msg">{{ $message }}</li> @enderror
                     </div>
                     <div class="div_w_5">
@@ -57,7 +57,7 @@
                         <label class="input_label" for="first_name_kanji">名</label>
                         <input class="text_input" type="text"
                             value="{{ old('first_name_kanji', $form['first_name_kanji'] ?? '') }}"
-                            name="first_name_kanji" id="first_name_kanji" maxlength="30">
+                            name="first_name_kanji" id="first_name_kanji" maxlength="30" required>
                         @error('first_name_kanji') <li class="error_msg">{{ $message }}</li> @enderror
                     </div>
                 </div>
@@ -66,13 +66,13 @@
             <label class="input_label" for="email">メールアドレス</label>
             <br>
             <input class="text_input_w100" id="email" type="email" value="{{ old('email', $form['email'] ?? '') }}"
-                name="email">
+                name="email" required>
             <br>
             @error('email') <li class="error_msg">{{ $message }}</li> @enderror
             {{-- パスワード --}}
             <label class="input_label" for="password">パスワード</label>
             <br>
-            <input class="text_input_w100" id="password" type="password" name="password">
+            <input class="text_input_w100" id="password" type="password" name="password" required>
             <br>
             @error('password') <li class="error_msg">{{ $message }}</li> @enderror
             {{-- 確認ボタン --}}

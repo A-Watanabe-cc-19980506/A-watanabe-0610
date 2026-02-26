@@ -14,8 +14,7 @@
     <header class="top_area product_top_area">
         <div class="header_list product_header_list">
             <div class="start-section">
-                <a href="{{ route('user.index') }}"><img
-                        src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
+                <a href="{{ route('user.index') }}"><img src="{{ asset('img/logo.jpg')}}" alt="ロゴ画像" class="logo"></a>
             </div>
             <div class="center-section">
             </div>
@@ -24,7 +23,7 @@
                 <div class="end-section">
                     <ul class="header_ul">
                         <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li>
-                        @if(Auth::user()->role === 1)
+                        @if(Auth::user()->isAdmin())
                             <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理者画面</a></li>
                         @endif
                         <li class="header_li">
@@ -33,6 +32,7 @@
                                 <input type="submit" name="tab_item" id="logout_input">
                                 <label for="logout_input" class="logout_a">ログアウト</label>
                             </form>
+                        </li>
                     </ul>
                 </div>
             @endauth
@@ -64,23 +64,31 @@
                     @auth
                         <spam
                             class="material-symbols-outlined favorite-btn
-                                                    {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
+                                                                {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
                             data-product-id="{{ $product->id }}"
                             data-store-url="{{ route('favorite.store', $product->id) }}"
                             data-delete-url="{{ route('favorite.destroy', $product->id) }}">
                             favorite
                         </spam>
                     @endauth
-                    <p><span class="price">¥{{ $product->price }}</span>(税込)</p>
+                    <p><span class="price">¥{{ number_format($product->taxed_price) }}</span>(税込)</p>
                     <div class="note">
                         <p><strong>注意事項</strong></p>
                         <p>発送にはご注文から最長で1週間かかります。</p>
                         <p>お住いの地域によっては、発送からご到着まで最長3日間かかります。</p>
                         <p>離島への配送は、別途料金をいただく場合がございます。</p>
                     </div>
-                    <div class="buy_btn">
-                        <a href="#">購入に進む</a>
-                    </div>
+                    @auth
+                        <div class="buy_btn">
+                            <a
+                                href="https://docs.google.com/spreadsheets/d/1H8RFINXM27LuWLLDbRn2KJB24XnxCjK8/edit?gid=1401422591#gid=1401422591">購入に進む</a>
+                        </div>
+                    @endauth
+                    @guest
+                        <div class="buy_btn">
+                            <a href="#" onclick="alert('購入するにはログインが必要です。');">購入に進む</a>
+                        </div>
+                    @endguest
                 </div>
             </div>
         </div>

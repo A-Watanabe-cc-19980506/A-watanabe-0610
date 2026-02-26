@@ -14,3 +14,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.enter {
+    white-space: pre-wrap
+}

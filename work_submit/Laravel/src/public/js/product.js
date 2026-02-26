@@ -1,11 +1,12 @@
+let isProcessing = false;
 document.querySelectorAll('.favorite-btn').forEach(el => {
     el.addEventListener('click', async () => {
+        if (isProcessing) return;
+        isProcessing = true;
         const storeUrl = el.dataset.storeUrl;
         const deleteUrl = el.dataset.deleteUrl;
         const csrf = document.querySelector('meta[name="csrf-token"]').content;
-
         const isFavorited = el.classList.contains('is-favorited');
-
         try {
             const response = await fetch(isFavorited ? deleteUrl : storeUrl, {
                 method: isFavorited ? 'DELETE' : 'POST',
@@ -30,6 +31,8 @@ document.querySelectorAll('.favorite-btn').forEach(el => {
         } catch (error) {
             console.error('favorite error:', error);
             alert('通信エラーが発生しました');
+        } finally {
+            isProcessing = false;
         }
     });
 });

@@ -25,24 +25,26 @@ use App\Http\Controllers\NotificationController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
-  // 管理画面トップ
-  Route::get('/', [AdminController::class, 'index'])->name('index');
-  // 商品登録画面
-  Route::get('/product/add', [AdminProductController::class, 'add'])->name('product.add');
-  //商品の登録・一覧・詳細・更新・削除
-  Route::resource(
-    'product',
-    AdminProductController::class,
-  );
+Route::middleware(['admin', 'auth'])->group(function () {
+  Route::group(['prefix' => '/admin', 'as' => 'admin.'], function () {
+    // 管理画面トップ
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    // 商品登録画面
+    Route::get('/product/add', [AdminProductController::class, 'add'])->name('product.add');
+    //商品の登録・一覧・詳細・更新・削除
+    Route::resource(
+      'product',
+      AdminProductController::class,
+    );
 
-  //おしらせ登録画面表示
-  Route::get('/notification/add', [AdminNotificationController::class, 'add'])->name('notification.add');
-  //お知らせの登録・一覧・詳細・更新・削除
-  Route::resource(
-    'notification',
-    AdminNotificationController::class,
-  );
+    //おしらせ登録画面表示
+    Route::get('/notification/add', [AdminNotificationController::class, 'add'])->name('notification.add');
+    //お知らせの登録・一覧・詳細・更新・削除
+    Route::resource(
+      'notification',
+      AdminNotificationController::class,
+    );
+  });
 });
 
 //トップページの表示
@@ -64,13 +66,16 @@ Route::post('/registration/completed', [RegistrationController::class, 'store'])
 //ログアウト処理
 Route::post('/logout', [LoginController::class, 'logout'])
   ->name('logout');
-//追記
+
 //商品詳細画面表示
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('product.show');
-//お気に入り追加
-Route::post('/favorites/{product}', [FavoriteController::class, 'store'])->name('favorite.store');
-//お気に入り削除
-Route::delete('/favorites/{product}', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
+//お気に入り機能
+Route::middleware(['auth'])->group(function () {
+  //お気に入り追加
+  Route::post('/favorites/{product}', [FavoriteController::class, 'store'])->name('favorite.store');
+  //お気に入り削除
+  Route::delete('/favorites/{product}', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
+});
 //カテゴリー別の表示
 Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('category.show');
 //おしらせリスト表示

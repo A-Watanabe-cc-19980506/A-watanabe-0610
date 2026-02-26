@@ -10,8 +10,7 @@
   <header class="top_area">
     <div class="header_list">
       <div class="start-section">
-        <a href="{{ route('user.index') }}"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png"
-            alt="ロゴ画像" class="logo"></a>
+        <a href="{{ route('user.index') }}"><img src="{{ asset('img/logo.jpg')}}" alt="ロゴ画像" class="logo"></a>
       </div>
       <div class="center-section">
       </div>
@@ -20,7 +19,7 @@
         <div class="end-section">
           <ul class="header_ul">
             <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li>
-            @if(Auth::user()->role === 1)
+            @if(Auth::user()->isAdmin())
               <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理者画面</a></li>
             @endif
             <li class="header_li">
@@ -66,7 +65,7 @@
                 </div>
                 <div class="product_bottom">
                   <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
-                  <span class="product_price">￥{{ $product->price }}</span>
+                  <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
                 </div>
               </div>
             </a>
@@ -76,26 +75,32 @@
     </div>
     <!-- お気に入り -->
     @auth
-      <div id="favorite_content" style="display: block;">
-        <div class="triple_div_parent">
-          @foreach ($favoriteProducts as $product)
-            <div class="triple_div_child">
-              <a class="product_link" href="{{ route('product.show', $product->id) }}">
-                <div class="product_list_div">
-                  <div class="product_upper">
-                    <img src="{{ asset('img/category/' . optional($product->category)->category_img_path) }}"
-                      class="product_img">
-                  </div>
-                  <div class="product_bottom">
-                    <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
-                    <span class="product_price">￥{{ $product->price }}</span>
-                  </div>
-                </div>
-              </a>
-            </div>
-          @endforeach
+      @if($favoriteProducts->isEmpty())
+        <div id="favorite_content" style="display: block;">
+          お気に入り登録されている商品はありません。
         </div>
-      </div>
+      @else
+        <div id="favorite_content" style="display: block;">
+          <div class="triple_div_parent">
+            @foreach ($favoriteProducts as $product)
+              <div class="triple_div_child">
+                <a class="product_link" href="{{ route('product.show', $product->id) }}">
+                  <div class="product_list_div">
+                    <div class="product_upper">
+                      <img src="{{ asset('img/category/' . optional($product->category)->category_img_path) }}"
+                        class="product_img">
+                    </div>
+                    <div class="product_bottom">
+                      <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
+                      <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            @endforeach
+          </div>
+        </div>
+      @endif
     @endauth
     @guest
         <div id="favorite_content" style="display: block;">
@@ -125,7 +130,7 @@
     </div>
   </div>
   </div>
-  <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
+  <script src="{{ asset('/js/top.js') }}"></script>
 
 </body>
 

@@ -29,4 +29,10 @@ class Product extends Model
         return $this->hasMany(Favorite::class);
     }
 
+    const TAX_RATE = 1.1;
+
+    public function getTaxedPriceAttribute(): int
+    {
+        return (int) ($this->price * self::TAX_RATE);
+    }
 }
