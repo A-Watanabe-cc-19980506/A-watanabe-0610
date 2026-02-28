@@ -4,8 +4,10 @@ $name = isset($_SESSION["name"]) ? $_SESSION["name"] : "";
 $age = isset($_SESSION["age"]) ? $_SESSION["age"] : "";
 $gender = isset($_SESSION["gender"]) ? $_SESSION["gender"] : "";
 $detail = isset($_SESSION["detail"]) ? $_SESSION["detail"] : "";
-$errorMessage = isset($_SESSION["errorMessage"]) ? $_SESSION["errorMessage"] : "";
-$errorField = isset($_SESSION["errorField"]) ? $_SESSION["errorField"] : "";
+$inputNameErr = isset($_SESSION["input-name-err"]) ? $_SESSION["input-name-err"] : "";
+$ageErr = isset($_SESSION["age-err"]) ? $_SESSION["age-err"] : "";
+$genderErr = isset($_SESSION["gender-err"]) ? $_SESSION["gender-err"] : "";
+$inputDetailErr = isset($_SESSION["input-detail-err"]) ? $_SESSION["input-detail-err"] : "";
 session_unset();
 session_destroy();
 ?>
@@ -203,8 +205,9 @@ session_destroy();
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <input type="text" id="input-name" class="input-name" name="name" required maxlength="30" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
+                                    <input type="text" id="input-name" class="input-name" name="name" maxlength="30" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
                                     <div class="table-example">例)山田　太郎</div>
+                                    <div class="alarm"><?php echo $inputNameErr;?></div>
                                 </div>
                             </td>
                         </tr>
@@ -214,7 +217,7 @@ session_destroy();
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <select class="combo-age" name="age" required>
+                                    <select class="combo-age" name="age" >
                                         <?php
                                         $list = [
                                             "0" => "20歳未満",
@@ -234,6 +237,7 @@ session_destroy();
                                         }
                                         ?>
                                     </select>
+                                    <div class="alarm"><?php echo $ageErr;?></div>
                                 </div>
                             </td>
                         </tr>
@@ -244,17 +248,18 @@ session_destroy();
                             <td>
                                 <div class="form-field">
                                     <div>
-                                        <input type="radio" id="male" name="gender" value="0" required <?php if ($gender == "0") {
+                                        <input type="radio" id="male" name="gender" value="0" <?php if ($gender == "0") {
                                                                                                                 echo "checked";
                                                                                                             } ?>>
                                         <label for="male">男性</label>
                                     </div>
                                     <div>
-                                        <input type="radio" id="female" name="gender" value="1" required <?php if ($gender == "1") {
+                                        <input type="radio" id="female" name="gender" value="1" <?php if ($gender == "1") {
                                                                                                                     echo "checked";
                                                                                                                 } ?>>
                                         <label for="female">女性</label>
                                     </div>
+                                    <div class="alarm"><?php echo $genderErr;?></div>
                                 </div>
                             </td>
                         </tr>
@@ -264,7 +269,8 @@ session_destroy();
                             </th>
                             <td>
                                 <div class="form-field">
-                                    <textarea type="text" id="input-detail" class="input-detail" name="detail" required maxlength="1000" ><?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?></textarea>
+                                    <textarea type="text" id="input-detail" class="input-detail" name="detail" maxlength="1000" ><?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?></textarea>
+                                    <div class="alarm"><?php echo $inputDetailErr;?></div>
                                 </div>
                             </td>
                         </tr>
@@ -281,19 +287,6 @@ session_destroy();
     </footer>
 
     <script src="./work.js"></script>
-    <?php if (!empty($errorField) && !empty($errorMessage)): ?>
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                var errorField = "<?php echo htmlspecialchars($errorField, ENT_QUOTES, 'UTF-8'); ?>";
-                var errorMessage = "<?php echo htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8'); ?>";
-                var el = document.getElementById(errorField);
-                if (el) {
-                    alert(errorMessage);
-                    el.focus();
-                }
-            });
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

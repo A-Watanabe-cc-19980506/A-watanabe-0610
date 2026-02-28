@@ -1,3 +1,3 @@
 document.getElementById("btn-back").addEventListener("click", function () {
-    history.back();
+    window.location.href = "work.php#contact";
 });

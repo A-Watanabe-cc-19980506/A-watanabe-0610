@@ -14,9 +14,11 @@ $_SESSION["detail"] = $_POST["detail"];
 // チェックしてエラー情報を取得
 $errors = validateAll($_POST);
 if (!empty($errors)) {
-	$firstField = array_key_first($errors);
-	$_SESSION["errorMessage"] = $errors[$firstField];
-	$_SESSION["errorField"]   = $firstField;
+	$_SESSION["input-name-err"] = $errors["input-name"];
+	$_SESSION["age-err"] = $errors["age"];
+	$_SESSION["gender-err"] = $errors["gender"];
+	$_SESSION["input-detail-err"] = $errors["input-detail"];
+
 	header("Location: work.php#contact");
 	exit;
 }
@@ -51,12 +53,12 @@ function validateAll($post)
 
 	$age = $post["age"] ?? "";
 	if ($age === "" || $age === null) {
-		$errors["combo-age"] = "ご年齢は必須です。";
+		$errors["age"] = "ご年齢は必須です。";
 	}
 
 	$gender = $post["gender"] ?? "";
 	if ($gender === "" || $gender === null) {
-		$errors["male"] = "性別は必須です。";
+		$errors["gender"] = "性別は必須です。";
 	}
 
 	$detail = $post["detail"] ?? "";

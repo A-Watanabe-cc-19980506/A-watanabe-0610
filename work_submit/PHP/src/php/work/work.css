@@ -607,7 +607,10 @@ main {
     box-sizing: border-box;
     word-break: break-all;
 }
-
+.alarm{
+    font-size: clamp(10px, 2.5vw, 12px);
+    color: red;
+}
 .input-name,
 .input-detail,
 .combo-age {
