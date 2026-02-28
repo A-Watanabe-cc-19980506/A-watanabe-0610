@@ -61,6 +61,6 @@ input:focus{
 .error{
     color: #87101a;
 }
-.register_link{
-    text-align: center;
+.link_container {
+    text-align: right;
 }

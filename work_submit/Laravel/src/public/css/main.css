@@ -37,3 +37,12 @@ body{
     color: black;
     font-size: 1.1vw;
 }
+form{
+    display:inline;
+}
+.logout{
+    background:none;
+    border:none;
+    font-family: sans-serif;
+    cursor:pointer;
+}

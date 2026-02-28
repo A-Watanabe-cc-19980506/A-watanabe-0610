@@ -10,33 +10,33 @@
     <div class="container">
         <h1 class="title">会員登録</h1>
         <div class="register_form">
-            <form action="/confirm" method="post" novalidate>
+            <form action="{{ route('confirm' )}}" method="post" >
                 @csrf
                 <div class="name_input">
                     <div>
                         <label>セイ</label>
-                        <input type="text" name="kana_surname" value="{{ old('kana_surname', $data['kana_surname'] ?? '') }}">
+                        <input type="text" name="kana_surname" value="{{ old('kana_surname', $data['kana_surname'] ?? '') }}" required>
                         @error('kana_surname')
                             <p class="error">{{$message}}</p>
                         @enderror
                     </div>
                     <div>
                         <label>メイ</label>
-                        <input type="text" name="kana_name" value="{{ old('kana_name',$data['kana_name'] ?? '') }}">
+                        <input type="text" name="kana_name" value="{{ old('kana_name',$data['kana_name'] ?? '') }}" required>
                         @error('kana_name')
                             <p class="error">{{$message}}</p>
                         @enderror
                     </div>
                     <div>
                         <label>姓</label>
-                        <input type="text" name="surname" value="{{ old('surname',$data['surname'] ?? '') }}">
+                        <input type="text" name="surname" value="{{ old('surname',$data['surname'] ?? '') }}" required>
                         @error('surname')
                             <p class="error">{{$message}}</p>
                         @enderror
                     </div>
                     <div>
                         <label>名</label>
-                        <input type="text" name="name" value="{{ old('name',$data['name'] ?? '') }}">
+                        <input type="text" name="name" value="{{ old('name',$data['name'] ?? '') }}" required>
                         @error('name')
                             <p class="error">{{$message}}</p>
                         @enderror
@@ -44,14 +44,14 @@
                 </div>
                 <div class="info_input">
                     <label>メールアドレス</label>
-                    <input type="email" name="email" value="{{ old('email',$data['email'] ?? '') }}">
+                    <input type="email" name="email" value="{{ old('email',$data['email'] ?? '') }}" required>
                     @error('email')
                         <p class="error">{{$message}}</p>
                     @enderror
                 </div>
                 <div class="info_input">
                     <label>パスワード</label>
-                    <input type="password" name="password" value="{{ old('password') }}">
+                    <input type="password" name="password" value="{{ old('password') }}" required>
                     @error('password')
                         <p class="error">{{$message}}</p>
                     @enderror

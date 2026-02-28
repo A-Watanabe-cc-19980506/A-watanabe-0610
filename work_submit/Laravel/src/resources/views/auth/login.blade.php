@@ -10,18 +10,18 @@
     <div class="container">
         <h1 class="title">ログイン</h1>
         <div class="login_form">
-            <form action="{{ route('login_post') }}" method="POST" novalidate>
+            <form action="{{ route('login') }}" method="POST">
                 @csrf
                 <div class="info_input">
                     <label>メールアドレス</label>
-                    <input type="email" name="email">
+                    <input type="email" name="email" value="{{ old('email')}}" required>
                     @error('email')
                         <p class="error">{{ $message }}</p>
                     @enderror
                 </div>
                 <div class="info_input">
                     <label>パスワード</label>
-                    <input type="password" name="password">
+                    <input type="password" name="password" required>
                     @error('password')
                         <p class="error">{{ $message }}</p>
                     @enderror
@@ -29,7 +29,9 @@
                 <div class="submit_container">
                     <input class="submit_btn" type="submit" value="ログイン">
                 </div>
-                <a class="register_link" href="/register">会員登録がまだの方はこちら</a>
+                <div class="link_container">
+                    <a href="{{ route('register') }}">会員登録がまだの方はこちら</a>
+                </div>
             </form>
         </div>
     </div>

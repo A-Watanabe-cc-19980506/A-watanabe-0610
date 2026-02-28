@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -14,28 +15,18 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $credentials = $request->validate(
-            [
-                'email'    => ['required', 'email'],
-                'password' => ['required'],
-            ],
-            [
-                'email.required' => 'メールアドレスは必須です。',
-                'email.email'    => '正しいメール形式で入力してください。',
-                'password.required' => 'パスワードは必須です。',
-            ]
-        );
+        $validated = $request->validated();
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($validated)) {
 
             $request->session()->regenerate();
 
             if (Auth::user()->role == 1) {
                 return redirect()->route('admin.index');
             }
-                return redirect()->route('user.index');
+                return redirect()->route('main');
         }
 
         return back()->withErrors(
@@ -45,6 +36,10 @@ class AuthController extends Controller
         )->onlyInput('email');
     }
 
+    public function showLogout()
+    {
+        return view('auth.logout');
+    }
     public function logout(Request $request)
     {
         Auth::logout();

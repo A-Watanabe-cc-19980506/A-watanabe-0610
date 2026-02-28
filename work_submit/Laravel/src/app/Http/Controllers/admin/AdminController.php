@@ -1,7 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\admin; //このクラスのアドレス指定(LaravelがURLを探す手掛かり)
-
+namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 

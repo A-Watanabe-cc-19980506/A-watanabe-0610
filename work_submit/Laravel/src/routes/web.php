@@ -21,48 +21,31 @@ use App\Http\Controllers\AdministratorController;
 */
 
 
-//トップページ
+//メインページ
 Route::get('/',[MainController::class,'main'])->name('main');
 
-
-Route::get('/debug-auth', function () {
-    return response()->json([
-        'url' => request()->fullUrl(),
-        'host' => request()->getHost(),
-        'session_id' => session()->getId(),
-        'auth_check' => Auth::check(),
-        'auth_id' => Auth::id(),
-        'cookie_names' => array_keys(request()->cookies->all()),
-        'session_cookie_value' => request()->cookie(config('session.cookie')),
-        'session_cookie_name' => config('session.cookie'),
-    ]);
+//ログイン画面
+Route::middleware('guest')->group(function(){
+  Route::get('/login',[AuthController::class,'showLogin'])->name('login');
+  Route::post('/login',[AuthController::class,'login']);
+});
+//ログアウト
+Route::middleware('auth')->group(function(){
+  Route::get('/logout',[AuthController::class, 'showLogout'])->name('logout_page');
+  Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-//ログイン画面
-Route::get('/login',[AuthController::class,'showLogin'])->name('login');
-Route::post('/login',[AuthController::class,'login'])->name('login_post');
-//ログアウト
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-Route::middleware('auth')->group(function () {
-  //管理者ユーザーログイン
+//管理者ユーザーログイン
+Route::middleware(['auth','is_admin'])->group(function(){
   Route::prefix('admin')->name('admin.')->group(function(){
     Route::get('/',[AdminController::class,'index'])->name('index');
     Route::get('/product/add',[ProductController::class,'add'])->name('product.add');
-    Route::get('/administrator',[AdministratorController::class,'user'])->name('user');
-  });
-  //一般ユーザーログイン
-  Route::prefix('user')->name('user.')->group(function(){
-    Route::get('/',[UserController::class,'index'])->name('index');
   });
 });
 
-
 //会員登録画面
-Route::get('/register',[RegisterController::class,'showRegister'])->name('register');
+Route::get('/register',[RegisterController::class,'register'])->name('register');
 //確認画面
 Route::post('/confirm',[RegisterController::class,'confirm'])->name('confirm');
-//DB登録用
-Route::post('/completed',[RegisterController::class,'store'])->name('completed_store');
 //完了画面
-Route::get('/completed',[RegisterController::class,'complete'])->name('completed');
+Route::post('/complete',[RegisterController::class,'complete'])->name('complete');

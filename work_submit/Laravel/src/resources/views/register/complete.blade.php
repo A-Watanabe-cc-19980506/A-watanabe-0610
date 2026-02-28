@@ -10,14 +10,14 @@
     <div class="container">
         <h1 class="title">ユーザー登録が完了しました。</h1>
         <div class="register_form">
-            <form action="/register" method="get">
+            <form action="{{ route('main') }}" method="get">
                 <div class="submit_container">
-                    <input class="submit_btn" type="submit" name="" value="トップへ戻る">
+                    <input class="submit_btn" type="submit" value="トップへ戻る">
                 </div>
             </form>
-            <form action="/login" method="get">
+            <form action="{{ route('login') }}" method="get">
                 <div class="submit_container">
-                    <input class="submit_btn back" type="submit" name="" value="ログイン">
+                    <input class="submit_btn back" type="submit" value="ログイン">
                 </div>
             </form>
         </div>
