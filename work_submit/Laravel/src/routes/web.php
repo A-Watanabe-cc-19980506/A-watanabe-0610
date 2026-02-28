@@ -6,7 +6,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\User\TopController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Middleware\AdminMiddleware;
+use Illuminate\Support\Facades\Auth;
 
 
 /*
@@ -46,7 +46,17 @@ Route::post('/register/confirm', [RegisterController::class, 'confirm'])->name('
 // 会員登録完了
 Route::post('/register/complete', [RegisterController::class, 'complete'])->name('complete');
 
-// ユーザー画面（ログイン必須）
-Route::middleware('auth')->group(function () {
-    Route::get('/', [TopController::class, 'index'])->name('user.top');
-});
+// 会員トップ
+Route::get('/', function () {
+    if (Auth::check()) {
+        if (Auth::user()->role === 'admin') {
+            return redirect()->route('admin.index');
+        }
+        return redirect()->route('user.top');
+    }
+    return view('guest.top');
+})->name('guest.top');
+
+Route::get('/user/top', [TopController::class, 'index'])
+    ->middleware('auth')
+    ->name('user.top');
