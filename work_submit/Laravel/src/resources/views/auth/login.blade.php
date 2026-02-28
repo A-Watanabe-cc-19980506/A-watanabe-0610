@@ -9,23 +9,31 @@
 <body>
   <div id="container">
     <p class="title">ログイン</p>
+    @error('email')
+      <div class="error">{{ $message }}</div>
+    @enderror
     <form method="post" action="{{ route('login') }}">
       @csrf
-      
-      <label class="input_label" for="email">メールアドレス</label>
-      <br>
-      <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" value="" required>
+      <!-- メールアドレス -->
       @error('email')
-      <div class="error">{{ $message }}</div>
+        <div class="error">{{ $message }}</div>
       @enderror
-      <br>
-      <label class="input_label" for="password">パスワード</label>
-      <br>
-      <input class="text_input" id="password" type="password" name="password" required>
+      <label class="input_label" for="email">メールアドレス</label><br>
+      <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email"
+        value="{{ old('email') }}" required>
+
+      <!-- パスワード -->
       @error('password')
-      <div class="error">{{ $message }}</div>
+        <div class="error">{{ $message }}</div>
       @enderror
-      <br>
+      <label class="input_label" for="password">パスワード</label><br>
+      <input class="text_input" id="password" type="password" name="password" required>
+
+      <!-- 認証失敗メッセージ -->
+      @if($errors->has('login'))
+        <div class="error">{{ $errors->first('login') }}</div>
+      @endif
+
       <input class="submit_btn" type="submit" value="ログイン">
     </form>
     <a class="regist_link" href="{{ route('register') }}">会員登録がまだの方はコチラ</a>

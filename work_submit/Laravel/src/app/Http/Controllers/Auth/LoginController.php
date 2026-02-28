@@ -36,7 +36,7 @@ class LoginController extends Controller
         }
 
         return back()->withErrors([
-            'login' => 'メールアドレスまたはパスワードが違います。'
+            'login' => '入力された情報に誤りがあります。'
         ]);
     }
 
