@@ -4,6 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
   </head>
   <body>
+    @csrf
     <div id="container">
       <div class="btns">
         <a class="btn_product" href="{{ route('admin.product.add') }}">商品登録</a>

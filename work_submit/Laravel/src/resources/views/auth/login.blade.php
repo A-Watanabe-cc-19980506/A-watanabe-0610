@@ -11,7 +11,6 @@
     <p class="title">ログイン</p>
     <form method="post" action="{{ route('login') }}">
       @csrf
-      <input type="hidden" name="_token" value="SBEJNmgO9Jfucg6Mw3ljLYQQ8r4z1BmNtrfzwreK">
       
       <label class="input_label" for="email">メールアドレス</label>
       <br>

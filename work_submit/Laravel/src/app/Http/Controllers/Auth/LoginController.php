@@ -12,26 +12,30 @@ class LoginController extends Controller
     {
         return view('auth.login');
     }
-    public function login(Request $request)
-    {
-        // ===== バリデーション =====
-        $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+   public function login(Request $request)
+{
+    // ===== バリデーション =====
+    $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
 
-        // ===== 認証 =====
-        $credentials = $request->only('email', 'password');
+    $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt($credentials)) {
+    // ===== 認証処理 =====
+    if (Auth::attempt($credentials)) {
 
-            $request->session()->regenerate(); 
+        $request->session()->regenerate();
 
-            return redirect('/');
+        // role によってリダイレクト先を変える
+        if (Auth::user()->role == 1) {
+            return redirect()->route('admin.index');
+        } else {
+            return redirect()->route('user.top');
         }
-
-        return back()->withErrors([
-            'login' => 'メールアドレスまたはパスワードが違います。'
-        ]);
     }
-}
+
+    return back()->withErrors([
+        'login' => 'メールアドレスまたはパスワードが違います。'
+    ]);
+}}
