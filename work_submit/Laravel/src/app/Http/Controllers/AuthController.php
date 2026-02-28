@@ -35,11 +35,6 @@ class AuthController extends Controller
             ]
         )->onlyInput('email');
     }
-
-    public function showLogout()
-    {
-        return view('auth.logout');
-    }
     public function logout(Request $request)
     {
         Auth::logout();

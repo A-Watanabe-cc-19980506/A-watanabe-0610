@@ -59,7 +59,7 @@ input:focus{
     cursor: pointer;
 }
 .error{
-    color: #87101a;
+    color: red;
 }
 .link_container {
     text-align: right;

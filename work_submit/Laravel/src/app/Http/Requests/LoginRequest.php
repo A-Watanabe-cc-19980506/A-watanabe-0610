@@ -28,12 +28,4 @@ class LoginRequest extends FormRequest
             'password' => ['required'],
         ];
     }
-    public function messages()
-    {
-        return[
-            'email.required'=>'メールアドレスは必須です。',
-            'email.email'=>'正しいメール形式で入力してください。',
-            'password.required'=>'パスワードは必須です。',
-        ];
-    }
 }
