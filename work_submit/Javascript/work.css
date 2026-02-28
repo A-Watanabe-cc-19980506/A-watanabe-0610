@@ -1,0 +1,709 @@
+/* ===============================
+   Base
+================================= */
+
+html{
+    scroll-padding-top:80px;
+}
+
+body{
+    margin:0;
+    font-family:serif;
+}
+
+.mobile-menu{
+  display: none;
+}
+
+h2.section-title{
+    margin-top: 0px;
+}
+
+/* ===============================
+   Header
+================================= */
+
+.header-wrapper{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:10vh;
+    background:aliceblue;
+    z-index:10000;
+}
+
+.header-inner{
+    margin:0 auto;      
+    height:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand-name{
+    margin:0;
+    font-size:clamp(10px, 1.5vw, 36px);
+    font-weight:bold;
+    position:relative;
+    text-align: left;
+}
+
+.header ul{
+    display:flex;
+    list-style:none;
+    padding:0;
+}
+
+.header li{
+   padding: 0 15.6px 10px 
+}
+
+.nav-list li:last-child {
+    margin-right: 17px; 
+}
+
+.header a{
+    text-decoration:none;
+    color:#000;
+    font-size:clamp(5px, 1.1vw, 28px);
+}
+
+
+/* ===============================
+   mid section
+================================= */
+
+.section-title{
+    text-align:center;
+    font-size:24px;
+}
+
+.fade-in-title {
+    opacity: 0;
+}
+
+/* カードタイトルの順番 */
+.info-card:nth-child(1) .fade-in-title {
+    animation-delay: 0.2s;
+}
+.info-card:nth-child(2) .fade-in-title {
+    animation-delay: 0.4s;
+}
+.info-card:nth-child(3) .fade-in-title {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.fade-in-text {
+    opacity: 0;
+    transition: opacity 3s ease;
+}
+
+.fade-in-text.show {
+    opacity: 1;
+}
+
+.card-header {
+    opacity: 0;
+    transition: opacity 1.3s ease;
+}
+
+.card-header.show-circle {
+    opacity: 1;
+}
+
+/* ===============================
+   画面トップ
+================================= */
+
+.top-area{
+  position:relative;
+  width:100%;
+  max-width:clamp(1200px, 62.5vw, 1280px);
+  height:clamp(250px, 35vw, 550px);
+  margin:clamp(0px, 5vw, 100px) auto 0;
+  margin-bottom:clamp(0px, 6vw, 200px) ;
+  background:url('img/main.jpg') center center / contain no-repeat;
+}
+
+main{
+    padding-top:2.5vh;
+}
+
+.top-area::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0.2);
+}
+
+.top-inner{
+    width:90%;
+    margin:0 auto;
+    height:100%;
+}
+
+.top-message{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:2;
+}
+
+.top-text{
+    color:#fff;
+    font-size:6vw;
+    font-weight:bold;
+    white-space: nowrap; 
+}
+
+/* ===============================
+   Cards
+================================= */
+
+.card-container{
+    width:85%;
+    margin:50px auto;
+    display:flex;
+    justify-content:space-between;
+    gap:50px;
+}
+
+.info-card{
+    width:33%;
+    border:3px solid silver;
+    border-radius:8%;
+    margin-top:50px;
+}
+
+.card-header{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    margin:17px auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.theme-1{ background:#ff7f50; }
+.theme-2{ background:#e0c0c0; }
+.theme-3{ background:#D5EAD8; }
+
+.card-body{
+    width:85%;
+    margin:auto;
+}
+
+.card-body h3{
+    text-align:center;
+}
+
+.card-body p{
+    line-height:1.6;
+}
+
+/* ===============================
+   Slider
+================================= */
+
+.slider-wrapper{
+    width:90%;
+    height:75vh;
+    margin:auto;
+    position:relative;
+}
+
+.slide-item{
+    position:absolute;
+    width:100%;
+    display:flex;
+}
+
+.image-area{
+    width:50%;
+}
+
+.image-area img{
+    width:100%;
+    height:75vh;
+    object-fit:cover;
+}
+
+.slide-content{
+    width:50%;
+    height:75vh;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+.type-1{ background:orange; }
+.type-2{ background:#ba55d3; }
+.type-3{ background:#dc143c; }
+
+.slide-content h3,
+.slide-content h4,
+.slide-content li{
+    color:#fff;
+}
+
+.slider-control{
+    width:50%;
+    margin:50px auto;
+    display:flex;
+    justify-content:center;
+}
+
+.slider-control span{
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    margin:0 10px;
+}
+
+.dot-1{ background:orange; }
+.dot-2{ background:#ba55d3; }
+.dot-3{ background:#dc143c; }
+
+.slider-control span {
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    margin:0 34px;
+    transition: none;
+}
+
+.slider-control span:hover {
+    transform:scale(2);
+}
+
+#fruit_section .section-title{
+    margin-top:150px;
+}
+
+/* フルーツタイトル */
+.slide-content h3{
+    font-size: clamp(10px, 2.6vw, 73px);
+    text-align:center;
+    margin-top:0;
+    margin-bottom:0;
+}
+
+/* 効能　*/
+.slide-content h4{
+    font-size: clamp(4px, 1.7vw, 33px);    
+    margin-bottom:10px;
+    margin-top:0;
+}
+
+/* 良い～の選び方 */
+.slide-content ul{
+    font-size: clamp(3px, 1.3vw, 27px);
+    list-style:none;
+    padding-left:0;
+    margin-top:0;
+    line-height:1.8;
+}
+
+/* ===============================
+   Contact
+================================= */
+#contact_section .section-title{
+    margin-top:80px;
+    margin-bottom:25px;
+}
+
+.form-box{
+    border:1px solid #c8c8c8;   
+}
+
+.form-group{
+    display:flex;
+    align-items:stretch; 
+    min-height:80px;
+    border-bottom:1px solid #c8c8c8;
+}
+
+.form-group:first-child{
+    border-top:none;
+}
+
+.form-group:last-child{
+    border-bottom:none;
+}
+
+.form-group > label{
+    width:30%;
+    padding:10px;
+    background:#D5EAD8;
+    font-weight:bold; 
+}
+
+.note{
+    font-size:9px;
+    margin-top:5px;
+}
+
+.input-area input,
+.input-area select{
+    height:30px;
+}
+
+.input-area{
+    width:70%;
+    padding:8px;
+    display:flex;
+    flex-direction:column;
+}
+
+.input-area input,
+.input-area select,
+.input-area textarea{
+    width:100%;
+    box-sizing:border-box;
+    border:1px solid #cccccc; 
+}
+
+.radio-area{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:0px;              
+    padding-top:2px;   
+    font-size: 15px;
+}
+
+
+.radio-area label{
+    display:flex;
+    align-items:center;
+    white-space:nowrap; 
+    padding-top: 5px;
+    margin: -5px 0;     
+    line-height:0;   
+}
+
+/* ===============================
+   Footer
+================================= */
+
+.site-footer{
+    border-top:1px solid silver;
+    height:50px;
+    text-align:center;
+    line-height:50px;
+}
+
+/* ===============================
+   1024pxを境に縦並び
+================================= */
+
+@media(max-width:1024px){
+    .card-container{
+        display:flex;
+        flex-direction:column;
+        gap:50px;  
+    }
+    .info-card{
+        width:100%;
+        margin:0;  
+    }
+}
+
+/* ===============================
+   レスポンシブ対応
+================================= */
+
+@media (max-width:400px) {
+ .brand-name {
+    display: none;
+  }
+
+ .mobile-menu{
+    display:block;
+    position:fixed;
+    top:8px;
+    left:7px;
+    z-index:10002;
+  }
+
+ .header-wrapper {
+      left: 0;
+      width: 95%;
+  }
+
+  .header-wrapper .header-inner {
+      display: flex;
+      justify-content: flex-start;
+  }
+
+  .header-wrapper nav.header {
+      display: none;
+  }
+
+  .header-wrapper {
+    display: none ;
+  }
+
+  .menu-close {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      display: none;
+      transition: opacity 0.3s ease;
+      z-index: 10000;
+  }
+
+  .menu-panel .nav-list{
+    display:flex;
+    flex-direction:row;  
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    list-style:none;
+    padding:0;
+  }
+
+
+  .menu-panel a{
+    color:#000;        
+    font-size:18px;
+    text-decoration:none;
+  }
+
+  .slider-wrapper{
+      width:85%;
+      height:auto;
+  }
+
+  .slide-item{
+      position:relative;
+  }
+
+  .slider-control{
+      width:100%;
+      margin:30px auto;
+      gap:30px;
+  }
+
+  .slider-control span{
+    margin:0;   
+  }
+
+  .header-inner {
+      width: 95%;
+      margin: 0 auto;
+  }
+
+  .top-area {
+      width: 95%;
+      margin: 0 auto 20px; 
+  }
+
+  .image-area{
+    width:100%;
+  }
+
+  .image-area img{
+    width:100%;
+    height:75vh;
+    object-fit:cover;
+  }
+  
+   #nav-drawer{
+    display:block;
+    position: fixed;
+    top:20px;
+    left:20px;
+    z-index:10002;
+   }
+
+  .slide-content{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.01);
+    padding-top: 20px;
+    padding-left:20px;
+    padding-right:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:flex-start;
+    text-align:left;
+  }
+
+  .slide-content h3{
+    align-self:center;
+    font-size: 25px;    
+  }
+
+  .slide-content h4{
+    font-size:16.5px;   
+    margin-bottom: 15px; 
+  }
+
+  .slide-content ul{
+    font-size:13px;
+      line-height:1.4;
+  }
+
+  .slide-content h3,
+  .slide-content h4,
+  .slide-content li{
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7),
+                 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  main{
+    padding-top: 13px;
+  }
+  
+  h2.section-title{
+    margin-top: 22px;
+  }
+
+  #menuToggle:checked ~ .menu-close {
+      display: block;
+      opacity: 1;
+  }
+
+  #menuToggle:checked ~ .menu-panel {
+      transform: translateX(0);
+      box-shadow: 6px 0 25px rgba(0,0,0,0.15);
+  }
+  
+  .card-container{
+        display:flex;
+        flex-direction:column;
+        gap:50px;   
+  }
+
+  .info-card{
+        margin:0;   
+  }
+
+  .top-area {
+    position: relative;
+    max-width: 1200px;
+    height: clamp(75px, 16vw, 250px);
+    margin: 0px auto;
+    left:0;
+    padding-bottom: 40px;
+    background: url('img/main.jpg') center center / contain no-repeat;
+  }
+  p.top-text {
+    font-size: 18px;
+  }
+
+  .menu-open{
+    display:inline-block;
+    width:30px;
+    height:22px;
+    position:relative;
+  }
+
+  .menu-hidden{
+    display:none;
+  }
+
+  .menu-open span,
+  .menu-open span::before,
+  .menu-open span::after{
+    content:"";
+    position:absolute;
+    width:25px;
+    height:3px;
+    background:#555;
+    border-radius:3px;
+  }
+
+  .menu-open span::before{ bottom:-8px; }
+  .menu-open span::after{ bottom:-16px; }
+  .menu-close{
+    position:fixed;
+    top:72px;   
+    left:0;
+    right:0;
+    bottom:0;
+    background:rgba(0,0,0,0.5);
+    opacity:0;
+    display:none;
+    transition:.3s;
+    z-index:9999;
+  }
+
+  .menu-panel{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:72px;
+    background:#fff;
+    transform:translateX(-110%);
+    transition:.3s;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  #menuToggle:checked ~ .menu-close{
+    display:block;
+    opacity:.5;
+  }
+
+  #menuToggle:checked ~ .menu-panel{
+    transform:translateX(0);
+    box-shadow:6px 0 25px rgba(0,0,0,.15);
+  }
+
+  .menu-panel a{
+    font-size:10px;   
+  }
+}
+
+/* ===============================
+   Mobile 
+================================= */
+
+.contact-form{
+    width:90%;
+    margin:auto;
+}
+
+.form-group{
+    display:flex;
+    height:70px; 
+}
+
+textarea{
+    height:70px;
+    resize:none;
+}
+
+.confirm-message{
+    text-align:center;
+    margin-top:50px;
+}
+
+.submit-area{
+    margin:20px auto;
+    text-align:center;
+}
+
+.submit-area input{
+    padding:1px 6px;  
+    font-size:14px;
+    border:1px solid #c8c8c8;
+}
+
+
