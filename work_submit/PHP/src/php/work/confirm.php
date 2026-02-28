@@ -75,6 +75,7 @@ function validateAll($post)
 <head>
 	<meta charset="utf-8">
 	<link rel="stylesheet" href="./work.css">
+	<title>問い合わせ-確認</title>
 </head>
 
 <body>
