@@ -630,7 +630,7 @@ main {
 }
 
 .table-example {
-    font-size: 8px;
+    font-size: clamp(10px, 2.5vw, 12px);
     width: 100%;
     margin-top: 10px;
 }
