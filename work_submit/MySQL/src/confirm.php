@@ -10,6 +10,7 @@ $_SESSION["name"] = $_POST["name"];
 $_SESSION["age"] = $_POST["age"];
 $_SESSION["gender"] = $_POST["gender"];
 $_SESSION["detail"] = $_POST["detail"];
+$_SESSION["request"] = $_POST["request"];
 
 // チェックしてエラー情報を取得
 $errors = validateAll($_POST);
@@ -18,6 +19,7 @@ if (!empty($errors)) {
 	$_SESSION["age-err"] = $errors["age"];
 	$_SESSION["gender-err"] = $errors["gender"];
 	$_SESSION["input-detail-err"] = $errors["input-detail"];
+	$_SESSION["input-request-err"] = $errors["input-request"];
 
 	header("Location: work.php#contact");
 	exit;
@@ -38,6 +40,7 @@ $displayName   = htmlspecialchars($_POST["name"],   ENT_QUOTES, 'UTF-8');
 $displayAge    = $ageDisp[$_POST["age"]];
 $displayGender = $_POST["gender"] == "0" ? "男性" : "女性";
 $displayDetail = nl2br(htmlspecialchars($_POST["detail"], ENT_QUOTES, 'UTF-8'));
+$displayRequest = nl2br(htmlspecialchars($_POST["request"], ENT_QUOTES, 'UTF-8'));
 
 // チェック用ファンクション
 function validateAll($post)
@@ -72,6 +75,13 @@ function validateAll($post)
 		$errors["input-detail"] = "お問い合わせ内容は必須です。";
 	} elseif (mb_strlen($detail) > 1000) {
 		$errors["input-detail"] = "お問い合わせ内容は1000桁以内で入力してください。";
+	}
+
+	$request = $post["request"] ?? "";
+	if ($request === "" || $request === null) {
+		$errors["input-request"] = "ご要望は必須です。";
+	} elseif (mb_strlen($request) > 1000) {
+		$errors["input-request"] = "ご要望の内容は1000桁以内で入力してください。";
 	}
 
 	return $errors;
@@ -133,6 +143,18 @@ function validateAll($post)
 					<div class="form-field">
 						<?php
 						echo $displayDetail;
+						?>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<p class="form-label">ご要望</p>
+				</th>
+				<td>
+					<div class="form-field">
+						<?php
+						echo $displayRequest;
 						?>
 					</div>
 				</td>

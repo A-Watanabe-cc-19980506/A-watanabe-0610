@@ -4,10 +4,12 @@ $name = isset($_SESSION["name"]) ? $_SESSION["name"] : "";
 $age = isset($_SESSION["age"]) ? $_SESSION["age"] : "";
 $gender = isset($_SESSION["gender"]) ? $_SESSION["gender"] : "";
 $detail = isset($_SESSION["detail"]) ? $_SESSION["detail"] : "";
+$request = isset($_SESSION["request"]) ? $_SESSION["request"] : "";
 $inputNameErr = isset($_SESSION["input-name-err"]) ? $_SESSION["input-name-err"] : "";
 $ageErr = isset($_SESSION["age-err"]) ? $_SESSION["age-err"] : "";
 $genderErr = isset($_SESSION["gender-err"]) ? $_SESSION["gender-err"] : "";
 $inputDetailErr = isset($_SESSION["input-detail-err"]) ? $_SESSION["input-detail-err"] : "";
+$inputRequestErr = isset($_SESSION["input-request-err"]) ? $_SESSION["input-request-err"] : "";
 session_unset();
 session_destroy();
 ?>
@@ -32,6 +34,7 @@ session_destroy();
                 <a class="body-header__section1" href="#section1">果物のある生活</a>
                 <a class="body-header__section2" href="#section2">果物紹介</a>
                 <a class="body-header__form" href="#contact">お問い合わせ</a>
+                <a class="body-header__form" href="contacts.php">お問い合わせ一覧</a>
             </div>
         </div>
         <div id="body-header-mobile" class="body-header-mobile">
@@ -45,6 +48,7 @@ session_destroy();
                 <a class="body-header__section1" href="#section1">果物のある生活</a>
                 <a class="body-header__section2" href="#section2">果物紹介</a>
                 <a class="body-header__form" href="#contact">お問い合わせ</a>
+                <a class="body-header__form" href="contacts.php">お問い合わせ一覧</a>
             </div>
         </div>
     </header>
@@ -271,6 +275,17 @@ session_destroy();
                                 <div class="form-field">
                                     <textarea type="text" id="input-detail" class="input-detail" name="detail" maxlength="1000" ><?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?></textarea>
                                     <div class="alarm"><?php echo $inputDetailErr;?></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <p class="form-label">ご要望</p>
+                            </th>
+                            <td>
+                                <div class="form-field">
+                                    <textarea type="text" id="input-request" class="input-detail" name="request" maxlength="1000" ><?php echo htmlspecialchars($request, ENT_QUOTES, 'UTF-8'); ?></textarea>
+                                    <div class="alarm"><?php echo $inputRequestErr;?></div>
                                 </div>
                             </td>
                         </tr>

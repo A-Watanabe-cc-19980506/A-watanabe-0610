@@ -1,0 +1,77 @@
+body {
+    font-family: serif;
+    font-size: 12px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+.index{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-family: 'Courier New', Courier, monospace;
+}
+table {
+    width: 98vw;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    box-sizing: border-box;
+}
+
+th {
+    background-color: rgb(217, 234, 218);
+    width: 40px;
+    vertical-align: top;
+}
+
+.th-text{
+    margin-top: 8px;
+    margin-bottom: 15px;
+    margin-left: 5px;
+    margin-right: 15px;
+}
+
+td {
+    width: auto;
+}
+
+.td-text{
+    margin: 8px;
+}
+
+.td-age{
+    width: 90px;
+}
+
+.td-gender{
+    width: 80px;
+}
+
+tr {
+    height: auto;
+}
+
+table,
+th,
+td {
+    border: 1px;
+    border-style: solid;
+    border-color: rgb(192, 192, 192);
+}
+
+.submit-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.back-link{
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+}
+
