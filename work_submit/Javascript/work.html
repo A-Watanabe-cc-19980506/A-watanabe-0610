@@ -78,9 +78,145 @@
                 </div>
             </div>
         </div>
-
     </div>
-
+    <h2 id="introduction_link" class="sub_title">果物紹介</h2>
+    <div class="gallery">
+        <div class="slider_div">
+            <div class="photo_div">
+                <img class="photo" src="/Javascript/img/orange.jpg">
+            </div>
+            <div class="slider_content slider_content_1">
+                <h3 class="content_title">オレンジ</h3>
+                <h4 class="content_subtitle">効能</h4>
+                <ul class="content_ul">
+                    <li class="slider_text">豊富なビタミンCには美容効果がある</li>
+                    <li class="slider_text">ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</li>
+                    <li class="slider_text">抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</li>
+                </ul>
+                <h4 class="content_subtitle">良いオレンジの選び方</h4>
+                <ul class="content_ul">
+                    <li class="slider_text">濃いオレンジ色でツヤがある</li>
+                    <li class="slider_text">持つと重量感がある</li>
+                    <li class="slider_text">皮が薄めでなめらか</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slider_div slider_div_hide">
+            <div class="photo_div">
+                <img class="photo" src="/Javascript/img/grape.jpg">
+            </div>
+            <div class="slider_content slider_content_2">
+                <h3 class="content_title">ブドウ</h3>
+                <h4 class="content_subtitle">効能</h4>
+                <ul class="content_ul">
+                    <li class="slider_text">眼精疲労に効果があるアントシアンを多く含む</li>
+                    <li class="slider_text">赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</li>
+                    <li class="slider_text">果実に多く含まれるブドウ糖には疲労回復効果がある</li>
+                </ul>
+                <h4 class="content_subtitle">良いブドウの選び方</h4>
+                <ul class="content_ul">
+                    <li class="slider_text">軸がきれいな緑色をしている</li>
+                    <li class="slider_text">皮にブルーム(白い粉)がついている</li>
+                    <li class="slider_text">ハリがある</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slider_div slider_div_hide">
+            <div class="photo_div">
+                <img class="photo" src="/Javascript/img/strawberry.jpg">
+            </div>
+            <div class="slider_content slider_content_3">
+                <h3 class="content_title">イチゴ</h3>
+                <h4 class="content_subtitle">効能</h4>
+                <ul class="content_ul">
+                    <li class="slider_text">豊富なビタミンCには美容効果がある</li>
+                    <li class="slider_text">貧血予防になる葉酸を含む</li>
+                    <li class="slider_text">血糖値の上昇やコレステロールの吸収を抑えるペクチンを含む</li>
+                </ul>
+                <h4 class="content_subtitle">良いイチゴの選び方</h4>
+                <ul class="content_ul">
+                    <li class="slider_text">ヘタがピンとしている</li>
+                    <li class="slider_text">果実の先端まで赤い</li>
+                    <li class="slider_text">甘い香りがする</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="select_area">
+        <div class="button_cover">
+            <div class="select_button select_1"></div>
+        </div>
+        <div class="button_cover">
+            <div class="select_button select_2"></div>
+        </div>
+        <div class="button_cover">
+            <div class="select_button select_3"></div>
+        </div>
+    </div>
+    <h2 id="toiawase">お問い合わせ</h2>
+    <div class="inquiry">
+        <form id="main_form">
+            <div class="form">
+                <div class="form_block">
+                    <div class="form_item">
+                        <label class="form_item_text" for="name">お名前</label>
+                    </div>
+                    <div class="form_content">
+                        <input class="form_input" type="text" name="name" id="name">
+                        <p class="form_text">例)山田 太郎</p>
+                    </div>
+                </div>
+                <div class="form_block">
+                    <div class="form_item">
+                        <label class="form_item_text" for="age">ご年齢</label>
+                    </div>
+                    <div class="form_content">
+                        <select class="form_select" name="age" id="age">
+                            <option value="1">20歳未満</option>
+                            <option value="2">20~29歳</option>
+                            <option value="3">30~39歳</option>
+                            <option value="4">40~49歳</option>
+                            <option value="5">50~59歳</option>
+                            <option value="6">60~69歳</option>
+                            <option value="7">70歳以上</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form_block">
+                    <div class="form_item">
+                        <label class="form_item_text">性別</label>
+                    </div>
+                    <div class="form_content">
+                        <div>
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1">
+                            <label for="radio1">男性</label>
+                        </div>
+                        <div>
+                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
+                            <label for="radio2">女性</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form_block">
+                    <div class="form_item">
+                        <label class="form_item_text" for="toiawase_text">お問い合わせ内容</label>
+                    </div>
+                    <div class="inquiry_text">
+                        <textarea class="form_textarea" name="text" id="toiawase_text"></textarea>
+                    </div>
+                </div>
+            </div>
+            <p class="confirm">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+            <div class="button_div">
+                <input class="form_button" type="button" value="送信">
+            </div>
+        </form>
+    </div>
+    <footer>
+        <div class="footer">
+            <p class="footer_text">2022 ©Carecon</p>
+        </div>
+    </footer>
     <script src="work.js"></script>
 </body>
 

@@ -1,29 +1,33 @@
-window.addEventListener('scroll', function () {
-    // 1. 動かしたい要素を「全部」取得する
-    const targets = document.querySelectorAll('.fruits_life, .circle_title_1, .circle_title_2, .circle_title_3, .content_text, .content_text_2, .content_text3');
-
-    // 2. 1つずつの要素に対してチェックを行う（forEach）
-    targets.forEach(function (target) {
-        const rect = target.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
-
-        // 画面の9割まで来たらクラスをつける
-        if (rect < windowHeight * 0.9) {
-            target.classList.add('is-visible');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
         }
+    });
+}, { threshold: 0.1 }); // 10%見えたら実行
+
+document.querySelectorAll('.fruits_life, [class*="circle_title_"], [class*="content_text_"]').forEach(el => {
+    observer.observe(el);
+});
+
+const buttons = document.querySelectorAll('.select_button');
+const slides = document.querySelectorAll('.slider_div');
+
+// Javaの buttons.forEach((btn, index) -> { ... }) と同じ感覚です
+buttons.forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+        // 1. 全てのカードから「is-active」クラスを削除
+        slides.forEach(slide => slide.classList.remove('is-active'));
+        
+        // 2. クリックされたボタンのインデックスと同じカードに付与
+        slides[index].classList.add('is-active');
+
+        // (オプション) ボタン自体の見た目も変えたい場合はここに追加
+        buttons.forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
     });
 });
 
-// 読み込み時も同様に「全部」をチェック
-window.addEventListener('load', function () {
-    const targets = document.querySelectorAll('.fruits_life, .circle_title_1, .circle_title_2, .circle_title_3, .content_text_1, .content_text_2, .content_text_3');
-    targets.forEach(function (target) {
-        const rect = target.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
-
-        // 読み込んだ時点で画面内にあれば即表示
-        if (rect < windowHeight) {
-            target.classList.add('is-visible');
-        }
-    });
-});
+// 初期状態として1枚目のスライドと1枚目のボタンをアクティブにする
+slides[0].classList.add('is-active');
+buttons[0].classList.add('is-active');

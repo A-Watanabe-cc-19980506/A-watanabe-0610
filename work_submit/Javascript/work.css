@@ -12,6 +12,7 @@ body {
     display: flex;
     /*横並び*/
     justify-content: space-between;
+    align-items: center;
     /*両端*/
     width: 100%;
     height: 10%;
@@ -31,10 +32,6 @@ body {
     margin-inline-start: 0px;
     margin-inline-end: 0px;
     unicode-bidi: isolate;
-}
-
-.nav_box {
-    margin: 10px 20px 0 0;
 }
 
 .menu {
@@ -80,7 +77,6 @@ body {
     font-size: 6vw;
     font-weight: bold;
     margin: 0;
-
     /*浮き上がる */
     opacity: 0;
     /* 最初は透明 */
@@ -150,7 +146,7 @@ body {
     background-color: #d5ead8;
 }
 
-.content_h3{
+.content_h3 {
     text-align: center;
 }
 
@@ -159,8 +155,12 @@ body {
     margin-right: 2vw;
 }
 
-.circle_title_1,.circle_title_2,.circle_title_3,
-.content_text_1,.content_text_2,.content_text_3 {
+.circle_title_1,
+.circle_title_2,
+.circle_title_3,
+.content_text_1,
+.content_text_2,
+.content_text_3 {
     /*浮き上がる */
     opacity: 0;
     /* 最初は透明 */
@@ -168,16 +168,229 @@ body {
     /* 1秒かけて変化させる */
 }
 
-.circle_title_1, .content_text_1 { transition: opacity 1s, transform 1.5s; }
-.circle_title_2, .content_text_2 { transition: opacity 1.5s, transform 2s; }
-.circle_title_3, .content_text_3 { transition: opacity 2s, transform 2.5s; }
+.circle_title_1,
+.content_text_1 {
+    transition: opacity 1s, transform 1.5s;
+}
+
+.circle_title_2,
+.content_text_2 {
+    transition: opacity 1.5s, transform 2s;
+}
+
+.circle_title_3,
+.content_text_3 {
+    transition: opacity 2s, transform 2.5s;
+}
 
 /* --- 表示状態（クラスがついた時） --- */
-.circle_title_1.is-visible, 
-.circle_title_2.is-visible, 
+.circle_title_1.is-visible,
+.circle_title_2.is-visible,
 .circle_title_3.is-visible,
 .content_text_1.is-visible,
 .content_text_2.is-visible,
 .content_text_3.is-visible {
     opacity: 1;
+}
+
+
+#introduction_link {
+    text-align: center;
+}
+
+.gallery {
+    width: 90%;
+    margin: 50px auto;
+    position: relative;
+    height: 75vh;
+    margin-top: 0%;
+}
+
+.slider_div {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    opacity: 0;
+    /*隠す*/
+    visibility: hidden;
+}
+
+.slider_div.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.photo_div {
+    flex: 0 0 50%;
+    /*画像半分に強制*/
+    height: 100%;
+}
+
+.photo {
+    width: 100%;
+    height: 75Vh;
+    /*真ん中で切り抜き枠いっぱい*/
+    object-fit: cover;
+    object-position: center;
+}
+
+.slider_content {
+    flex: 0 0 50%;
+    /*テキスト半分に強制*/
+    padding: 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.content_title {
+    font-weight: bold;
+    text-align: center;
+    font-size: 2.6vw;
+    /* font-size: 40px; */
+    margin: 20px 0 0 0;
+}
+
+.content_subtitle {
+    font-weight: bold;
+    font-size: 1.8vw;
+    margin: 20px 0 0 0;
+}
+
+.content_ul {
+    list-style: none;
+    /* これでマル（マーカー）が消えます */
+    padding: 0;
+    /* マルが消えても左側に余白が残るので、0にして詰めると綺麗です */
+}
+
+.slider_text {
+    font-size: 1.3vw;
+
+    margin: 0;
+}
+
+.slider_content_1 {
+    background-color: orange;
+}
+
+.slider_content_2 {
+    background-color: #ba55d3;
+}
+
+.slider_content_3 {
+    background-color: #dc143c;
+}
+
+.select_area {
+    display: flex;
+    justify-content: center;
+    gap: 4vw;
+    margin-top: 40px;
+    /* galleryのすぐ下に配置される */
+}
+
+.select_button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.select_1 {
+    background-color: orange;
+}
+
+.select_2 {
+    background-color: #ba55d3;
+}
+
+.select_3 {
+    background-color: #dc143c;
+}
+
+/* 選択されているボタンを少し大きくする演出（JavaのFocusに近い）*/
+.select_button:hover {
+    transform: scale(2.0);
+    outline-offset: 20px;
+}
+
+#toiawase {
+    margin-top: 15vh;
+    text-align: center;
+}
+
+.inquiry {
+    width: 90%;
+    margin: 50px auto;
+    position: relative;
+    margin-top: 0%;
+    margin-bottom: 0%;
+}
+
+.form_block {
+    display: grid;
+    grid-template-columns: 3fr 7fr;
+    grid-template-rows: 11vh;
+    border: 1px solid #ccc;
+    margin-bottom: -1px;
+}
+
+.form_item {
+    font-weight: bold;
+    background-color: #D5EAD8;
+    padding: 10px;
+}
+
+.form_content {
+    padding: 10px;
+}
+
+.form_input {
+    width: 100%;
+    height: 50%;
+}
+
+.form_text {
+    width: 100%;
+    font-size: 8px;
+}
+
+.form_select {
+    width: 100%;
+    height: 50%;
+}
+
+.form_textarea {
+    width: 100%;
+    height: 100%;
+}
+
+.inquiry_text {
+    padding: 10px;
+}
+
+.confirm {
+    margin-top: 8vh;
+    text-align: center;
+}
+
+.button_div {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+footer {
+    border-top: solid 1px silver;
+    height: 50px;
+}
+
+.footer_text {
+    font-family: Serif;
+    text-align: center;
+    line-height: 25px;
 }
