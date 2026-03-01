@@ -42,6 +42,8 @@ $displayAge    = $ageDisp[$_POST["age"]];
 $displayGender = $_POST["gender"] == "0" ? "男性" : "女性";
 $displayDetail = nl2br(htmlspecialchars($_POST["detail"], ENT_QUOTES, 'UTF-8'));
 $displayRequest = nl2br(htmlspecialchars($_POST["request"], ENT_QUOTES, 'UTF-8'));
+$displayAgree = $_POST["agree"] == "1" ? "問い合わせを公開する" : "問い合わせを公開しない";
+$agreeClass = $_POST["agree"] == "1" ? "class=\"agree\"" : "";
 
 // チェック用ファンクション
 function validateAll($post)
@@ -159,6 +161,7 @@ function validateAll($post)
 				</td>
 			</tr>
 		</table>
+		<p <?php echo $agreeClass; ?>><?php echo $displayAgree; ?></p>
 		<p class="contact-describe">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 		<div class="index-button">
 			<button id="btn-send" type="submit" class="button">送信</button>
