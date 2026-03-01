@@ -19,11 +19,11 @@
                 @endif
                 <div class="info_input">
                     <label>メールアドレス</label>
-                    <input type="email" name="email" value="{{ old('email')}}">
+                    <input type="email" name="email" value="{{ old('email')}}" required>
                 </div>
                 <div class="info_input">
                     <label>パスワード</label>
-                    <input type="password" name="password">
+                    <input type="password" name="password" required>
                 </div>
                 <div class="submit_container">
                     <input class="submit_btn" type="submit" value="ログイン">
