@@ -53,8 +53,7 @@
                             <a class="product_link" href="{{ route('product.show', $product->id) }}">
                                 <div class="product_list_div">
                                     <div class="product_upper">
-                                        <img src="{{ asset('img/category/' . $product->category->category_img_path) }}"
-                                            class="product_img">
+                                        <img src="{{ asset('img/product/' . $product->image_path) }}" class="product_img">
                                     </div>
                                     <div class="product_bottom">
                                         <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;

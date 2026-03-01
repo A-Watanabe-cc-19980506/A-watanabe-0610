@@ -25,9 +25,18 @@ class ProductController extends Controller
   }
   public function store(ProductRequest $request)
   {
-    // DB保存処理
-    Product::create($request->validated());
-    // 登録後リダイレクト（302）
+    $data = $request->validated();
+
+    if ($request->hasFile('image')) {
+      $image = $request->file('image');
+      $filename = time() . '.' . $image->getClientOriginalExtension();
+      $image->move(public_path('img/product'), $filename);
+      // DBに保存するのはファイル名だけ
+      $data['image_path'] = $filename;
+    }
+
+    Product::create($data);
+
     return redirect()->route('admin.product.index');
   }
   //商品詳細表示
@@ -39,7 +48,15 @@ class ProductController extends Controller
   //商品詳細更新
   public function update(UpdateProductRequest $request, Product $product)
   {
-    $product->update($request->validated());
+    $data = $request->validated();
+    if ($request->hasFile('image')) {
+      $image = $request->file('image');
+      $filename = time() . '.' . $image->getClientOriginalExtension();
+      $image->move(public_path('img/product'), $filename);
+      //DBに画像パスを保存
+      $data['image_path'] = $filename;
+    }
+    $product->update($data);
     return redirect()->route('admin.product.index');
   }
   //商品削除

@@ -60,8 +60,7 @@
             <a class="product_link" href="{{ route('product.show', $product->id) }}">
               <div class="product_list_div">
                 <div class="product_upper">
-                  <img src="{{ asset('img/category/' . optional($product->category)->category_img_path) }}"
-                    class="product_img">
+                  <img src="{{ asset('img/product/' . $product->image_path) }}" class="product_img">
                 </div>
                 <div class="product_bottom">
                   <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
@@ -74,21 +73,18 @@
       </div>
     </div>
     <!-- お気に入り -->
-    @auth
-      @if($favoriteProducts->isEmpty())
-        <div id="favorite_content" style="display: block;">
-          お気に入り登録されている商品はありません。
-        </div>
-      @else
-        <div id="favorite_content" style="display: block;">
+    <div id="favorite_content">
+      @auth
+        @if($favoriteProducts->isEmpty())
+          <p>お気に入り登録されている商品はありません。</p>
+        @else
           <div class="triple_div_parent">
             @foreach ($favoriteProducts as $product)
               <div class="triple_div_child">
                 <a class="product_link" href="{{ route('product.show', $product->id) }}">
                   <div class="product_list_div">
                     <div class="product_upper">
-                      <img src="{{ asset('img/category/' . optional($product->category)->category_img_path) }}"
-                        class="product_img">
+                      <img src="{{ asset('img/product/' . $product->image_path) }}" class="product_img">
                     </div>
                     <div class="product_bottom">
                       <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
@@ -99,36 +95,33 @@
               </div>
             @endforeach
           </div>
-        </div>
-      @endif
-    @endauth
-    @guest
-        <div id="favorite_content" style="display: block;">
-          お気に入り機能はログインするとご利用できます。
-        </div>
-      </div>
-    @endguest
-  <!-- カテゴリ -->
-  <div id="category_content">
-    <div class="triple_div_parent">
-      @foreach ($categories as $category)
-        <div class="triple_div_child">
-          <a class="product_link" href="{{ route('category.show', $category->id) }}">
-            <div class="product_upper">
-              <div class="img_space"></div>
-              <img src="{{ asset('img/category/' . $category->category_img_path) }}" class="product_img">
-              <div class="img_space"></div>
-            </div>
-            <div class="product_bottom">
-              <div class="img_space"></div>
-              <span>{{ $category->category }}</span>&nbsp;&nbsp;
-              <div class="img_space"></div>
-            </div>
-          </a>
-        </div>
-      @endforeach
+        @endif
+      @endauth
+      @guest
+        <p>お気に入り機能はログインするとご利用できます。</p>
+      @endguest
     </div>
-  </div>
+    <!-- カテゴリ -->
+    <div id="category_content">
+      <div class="triple_div_parent">
+        @foreach ($categories as $category)
+          <div class="triple_div_child">
+            <a class="product_link" href="{{ route('category.show', $category->id) }}">
+              <div class="product_upper">
+                <div class="img_space"></div>
+                <img src="{{ asset('img/category/' . $category->category_img_path) }}" class="product_img">
+                <div class="img_space"></div>
+              </div>
+              <div class="product_bottom">
+                <div class="img_space"></div>
+                <span>{{ $category->category }}</span>&nbsp;&nbsp;
+                <div class="img_space"></div>
+              </div>
+            </a>
+          </div>
+        @endforeach
+      </div>
+    </div>
   </div>
   <script src="{{ asset('/js/top.js') }}"></script>
 

@@ -17,7 +17,7 @@ class ProductRequest extends FormRequest
             'category_id' => ['required', 'exists:categories,id'],
             'name' => ['required', 'max:255'],
             'price' => ['required', 'regex:/^[1-9][0-9]{0,8}$/'],
-            'image_path' => ['required', 'image'],
+            'image' => ['required', 'image'],
         ];
     }
 

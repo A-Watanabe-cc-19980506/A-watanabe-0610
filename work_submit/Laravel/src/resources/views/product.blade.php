@@ -54,8 +54,7 @@
             <div class="product_div">
                 <div class="left_div">
                     @if($product->category)
-                        <img class="detail_image"
-                            src="{{ asset('img/category/' . $product->category->category_img_path) }}">
+                        <img class="detail_image" src="{{ asset('img/product/' . $product->image_path) }}">
                     @endif
                 </div>
                 <div class=" right_div">
@@ -64,7 +63,7 @@
                     @auth
                         <spam
                             class="material-symbols-outlined favorite-btn
-                                                                {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
+                                                                        {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
                             data-product-id="{{ $product->id }}"
                             data-store-url="{{ route('favorite.store', $product->id) }}"
                             data-delete-url="{{ route('favorite.destroy', $product->id) }}">
