@@ -50,7 +50,7 @@ session_destroy();
     </header>
     <main>
         <div id="main-header" class="main-header">
-            <img class="main-header__img" src="../img/main.jpg" alt="果物">
+            <img class="main-header__img" src="./img/main.jpg" alt="果物">
             <p class="main-header__text">果物のある生活を</p>
         </div>
         <div id="section1" class="section1">
@@ -114,9 +114,9 @@ session_destroy();
                 <div class="fruit-showcase">
                     <div id="display-item" class="fruit-showcase__item">
                         <div class="img-container">
-                            <img id="img-orange" src="../img/orange.jpg" class="img-orange" alt="オレンジ">
-                            <img id="img-grape" src="../img/grape.jpg" class="img-grape" alt="ブドウ">
-                            <img id="img-strawberry" src="../img/strawberry.jpg" class="img-strawberry" alt="イチゴ">
+                            <img id="img-orange" src="./img/orange.jpg" class="img-orange" alt="オレンジ">
+                            <img id="img-grape" src="./img/grape.jpg" class="img-grape" alt="ブドウ">
+                            <img id="img-strawberry" src="./img/strawberry.jpg" class="img-strawberry" alt="イチゴ">
                         </div>
                         <div class="fruit-detail">
                             <div id="orange-container">
