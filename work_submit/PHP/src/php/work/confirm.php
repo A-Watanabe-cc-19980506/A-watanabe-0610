@@ -52,13 +52,19 @@ function validateAll($post)
 	}
 
 	$age = $post["age"] ?? "";
+	$ageList = ["0","1","2","3","4","5","6"];
 	if ($age === "" || $age === null) {
 		$errors["age"] = "ご年齢は必須です。";
+	} elseif(!in_array($age, $ageList, true)){
+		$errors["age"] = "ご年齢の値は不正です。";
 	}
 
 	$gender = $post["gender"] ?? "";
+	$genderList = ["0","1"];
 	if ($gender === "" || $gender === null) {
 		$errors["gender"] = "性別は必須です。";
+	} elseif(!in_array($gender, $genderList, true)){
+		$errors["gender"] = "性別の値は不正です。";
 	}
 
 	$detail = $post["detail"] ?? "";
