@@ -21,6 +21,9 @@
                     <label>メールアドレス</label>
                     <input type="email" name="email" value="{{ old('email')}}" required>
                 </div>
+                @error('password')
+                    <p class="error">{{ $message }}</p>
+                @enderror
                 <div class="info_input">
                     <label>パスワード</label>
                     <input type="password" name="password" required>
