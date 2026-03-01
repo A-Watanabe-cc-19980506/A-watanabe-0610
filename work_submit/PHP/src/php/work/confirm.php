@@ -1,0 +1,150 @@
+<?php
+session_start();
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+	session_unset();
+	session_destroy();
+	header("Location: work.php");
+	exit;
+}
+$_SESSION["name"] = $_POST["name"];
+$_SESSION["age"] = $_POST["age"];
+$_SESSION["gender"] = $_POST["gender"];
+$_SESSION["detail"] = $_POST["detail"];
+
+// チェックしてエラー情報を取得
+$errors = validateAll($_POST);
+if (!empty($errors)) {
+	$_SESSION["input-name-err"] = $errors["input-name"];
+	$_SESSION["age-err"] = $errors["age"];
+	$_SESSION["gender-err"] = $errors["gender"];
+	$_SESSION["input-detail-err"] = $errors["input-detail"];
+
+	header("Location: work.php#contact");
+	exit;
+}
+
+// チェックしてから表示値をセット
+$ageDisp = [
+	0 => "20歳未満",
+	1 => "20~29歳",
+	2 => "30~39歳",
+	3 => "40~49歳",
+	4 => "50~59歳",
+	5 => "60~69歳",
+	6 => "70歳以上",
+];
+
+$displayName   = htmlspecialchars($_POST["name"],   ENT_QUOTES, 'UTF-8');
+$displayAge    = $ageDisp[$_POST["age"]];
+$displayGender = $_POST["gender"] == "0" ? "男性" : "女性";
+$displayDetail = nl2br(htmlspecialchars($_POST["detail"], ENT_QUOTES, 'UTF-8'));
+
+// チェック用ファンクション
+function validateAll($post)
+{
+	$errors = [];
+
+	$name = $post["name"] ?? "";
+	if ($name === "" || $name === null) {
+		$errors["input-name"] = "お名前は必須です。";
+	} elseif (mb_strlen($name) > 30) {
+		$errors["input-name"] = "お名前は30桁以内で入力してください。";
+	}
+
+	$age = $post["age"] ?? "";
+	$ageList = ["0","1","2","3","4","5","6"];
+	if ($age === "" || $age === null) {
+		$errors["age"] = "ご年齢は必須です。";
+	} elseif(!in_array($age, $ageList, true)){
+		$errors["age"] = "ご年齢の値は不正です。";
+	}
+
+	$gender = $post["gender"] ?? "";
+	$genderList = ["0","1"];
+	if ($gender === "" || $gender === null) {
+		$errors["gender"] = "性別は必須です。";
+	} elseif(!in_array($gender, $genderList, true)){
+		$errors["gender"] = "性別の値は不正です。";
+	}
+
+	$detail = $post["detail"] ?? "";
+	if ($detail === "" || $detail === null) {
+		$errors["input-detail"] = "お問い合わせ内容は必須です。";
+	} elseif (mb_strlen($detail) > 1000) {
+		$errors["input-detail"] = "お問い合わせ内容は1000桁以内で入力してください。";
+	}
+
+	return $errors;
+}
+?>
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="./work.css">
+	<title>問い合わせ-確認</title>
+</head>
+
+<body>
+	<form class="submit-form" method="post" action="finished.php">
+		<table>
+			<tr>
+				<th>
+					<p class="form-label">お名前</p>
+				</th>
+				<td>
+					<div class="form-field">
+						<?php
+						echo $displayName;
+						?>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<p class="form-label">ご年齢</p>
+				</th>
+				<td>
+					<div class="form-field">
+						<?php
+						echo $displayAge;
+						?>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<p class="form-label">性別</p>
+				</th>
+				<td>
+					<div class="form-field">
+						<?php
+						echo $displayGender;
+						?>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<p class="form-label">お問い合わせ内容</p>
+				</th>
+				<td>
+					<div class="form-field">
+						<?php
+						echo $displayDetail;
+						?>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<p class="contact-describe">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+		<div class="index-button">
+			<button id="btn-send" type="submit" class="button">送信</button>
+			<button id="btn-back" type="button" class="button">戻る</button>
+		</div>
+	</form>
+	<script src="confirm.js"></script>
+</body>
+
+</html>
