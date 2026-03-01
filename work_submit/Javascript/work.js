@@ -33,10 +33,9 @@ indicatorDots.forEach((dot, idx) => {
 });
 
 function switchSlide(activeIndex) {
-    slides.forEach(slide => {
-        slide.style.display = "none";
+    slides.forEach((slide, idx) => {
+        slide.style.display = idx === activeIndex ? "flex" : "none";
     });
-    slides[activeIndex].style.display = "flex";
 }
 
 // =====================================
