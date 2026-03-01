@@ -78,9 +78,7 @@ function validateAll($post)
 	}
 
 	$request = $post["request"] ?? "";
-	if ($request === "" || $request === null) {
-		$errors["input-request"] = "ご要望は必須です。";
-	} elseif (mb_strlen($request) > 1000) {
+	if (mb_strlen($request) > 1000) {
 		$errors["input-request"] = "ご要望の内容は1000桁以内で入力してください。";
 	}
 
