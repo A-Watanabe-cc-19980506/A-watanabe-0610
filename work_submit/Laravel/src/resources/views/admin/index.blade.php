@@ -1,3 +1,4 @@
+
 <html>
   <head>
     <title>管理画面トップ</title>
@@ -18,7 +19,7 @@
         <a class="btn_notification" href="">お知らせ一覧</a>
       </div>  
       <div class="btns">
-        <a class="btn_user_index" href="">ユーザー画面</a>
+        <a class="btn_user_index" href="{{ route('main') }}">ユーザー画面</a>
       </div>  
     </div>
   </body>
