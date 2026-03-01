@@ -11,6 +11,7 @@ $_SESSION["age"] = $_POST["age"];
 $_SESSION["gender"] = $_POST["gender"];
 $_SESSION["detail"] = $_POST["detail"];
 $_SESSION["request"] = $_POST["request"];
+$_SESSION["agree"] = $_POST["agree"];
 
 // チェックしてエラー情報を取得
 $errors = validateAll($_POST);

@@ -10,6 +10,7 @@ $ageErr = isset($_SESSION["age-err"]) ? $_SESSION["age-err"] : "";
 $genderErr = isset($_SESSION["gender-err"]) ? $_SESSION["gender-err"] : "";
 $inputDetailErr = isset($_SESSION["input-detail-err"]) ? $_SESSION["input-detail-err"] : "";
 $inputRequestErr = isset($_SESSION["input-request-err"]) ? $_SESSION["input-request-err"] : "";
+$agreeShow = $_SESSION["agree"] == "1" ? "checked" : "";
 session_unset();
 session_destroy();
 ?>
@@ -289,7 +290,8 @@ session_destroy();
                                 </div>
                             </td>
                         </tr>
-                    </table>
+                    </table> 
+                    <p><input type="checkbox" id="agree" name="agree" value="1" <?php echo $agreeShow; ?> class="contact-checkbox"><label for="agree">問い合わせ内容を公開する</label></p>
                     <p class="contact-describe">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                     <button id="btn-send" type="submit" class="button">送信</button>
                 </form>
