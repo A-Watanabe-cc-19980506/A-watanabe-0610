@@ -34,15 +34,17 @@ GROUP BY
 
 -- 問題７
 SELECT 
-    scores.student_id,
-    students.name,
-    SUM(CASE WHEN subject_id IN (1, 2, 5) THEN score ELSE 0 END) AS bun,
-    SUM(CASE WHEN subject_id IN (3, 4) THEN score ELSE 0 END) AS ri,
-    SUM(score) AS sum_all
+    students.id AS student_id, 
+    students.name, 
+    SUM(CASE WHEN subjects.category = 1 THEN scores.score ELSE 0 END) AS bun, 
+    SUM(CASE WHEN subjects.category = 2 THEN scores.score ELSE 0 END) AS ri, 
+    SUM(scores.score) AS sum_all 
 FROM 
-    scores
-JOIN 
-    students ON scores.student_id = students.id
+    students
+LEFT JOIN 
+    scores ON students.id = scores.student_id
+LEFT JOIN 
+    subjects ON scores.subject_id = subjects.id
 GROUP BY 
-    scores.student_id, 
+    students.id, 
     students.name;
