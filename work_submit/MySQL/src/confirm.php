@@ -1,4 +1,5 @@
 <?php
+require_once("db_connection.php");
 session_start();
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
 	session_unset();
@@ -44,6 +45,28 @@ $displayDetail = nl2br(htmlspecialchars($_POST["detail"], ENT_QUOTES, 'UTF-8'));
 $displayRequest = nl2br(htmlspecialchars($_POST["request"], ENT_QUOTES, 'UTF-8'));
 $displayAgree = $_POST["agree"] == "1" ? "問い合わせを公開する" : "問い合わせを公開しない";
 $agreeClass = $_POST["agree"] == "1" ? "class=\"agree\"" : "";
+
+// 接続確認
+$test = "";
+
+try{
+	$dbh = db_connect();
+	//例外処理を投げるようにする（throw）
+	$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+	// データベースから値を取ってきたり、 データを挿入したりする処理 
+	$statement = $dbh->query('SELECT id FROM subjects limit 2');
+	$test = $statement->rowCount();
+
+	//データベース接続切断
+	$statement = null;
+	$dbh = null;
+
+} catch(PDOException $e){
+	header('Content-Type: text/plain; charset=UTF-8', true, 500);
+	// エラー内容は本番環境ではログファイルに記録して， Webブラウザには出さないほうが望ましい
+	exit($e->getMessage()); 
+}
 
 // チェック用ファンクション
 function validateAll($post)
@@ -168,6 +191,7 @@ function validateAll($post)
 			<button id="btn-back" type="button" class="button">戻る</button>
 		</div>
 	</form>
+	<div id="testdiv">xxx<?php echo $test; ?></div>
 	<script src="confirm.js"></script>
 </body>
 
