@@ -38,6 +38,7 @@ $ageDisp = [
 </head>
 
 <body>
+    <div id="err"><?php echo $errorMessage; ?></div>
     <?php foreach($rows as $row): ?>
     <div class="index">No.<?php echo htmlspecialchars($row["id"]); ?></div>
     <div>
