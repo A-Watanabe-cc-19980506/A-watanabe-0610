@@ -6,6 +6,7 @@ use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Favorite;
 
 class Product extends Model
 {
@@ -35,6 +36,18 @@ class Product extends Model
 
     public function getTaxedPriceAttribute(){
         return $this->price * 1.10;
+    }
+
+    public function favorites(){
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function favorited($user){
+        if (!$user) return false;
+
+        return $this->favorites()
+                    ->where('user_id', $user->id)
+                    ->exists();
     }
     
 }
