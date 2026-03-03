@@ -22,7 +22,7 @@ session_destroy();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     <meta name="description" content="株式会社LWF">
-    <link rel="stylesheet" href="./work.css">
+    <link rel="stylesheet" href="./css/work.css">
 </head>
 
 <body>
@@ -303,7 +303,7 @@ session_destroy();
         <p class="footer">2022 ©Carecon</p>
     </footer>
 
-    <script src="./work.js"></script>
+    <script src="./js/work.js"></script>
 </body>
 
 </html>

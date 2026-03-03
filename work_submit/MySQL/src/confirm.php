@@ -116,7 +116,7 @@ function validateAll($post)
 
 <head>
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="./work.css">
+	<link rel="stylesheet" href="./css/work.css">
 	<title>問い合わせ-確認</title>
 </head>
 
@@ -192,7 +192,7 @@ function validateAll($post)
 		</div>
 	</form>
 	<div id="testdiv">xxx<?php echo $test; ?></div>
-	<script src="confirm.js"></script>
+	<script src="./js/confirm.js"></script>
 </body>
 
 </html>

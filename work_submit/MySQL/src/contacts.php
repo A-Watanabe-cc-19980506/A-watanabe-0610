@@ -14,7 +14,7 @@ session_destroy();
 
 <head>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="./contacts.css">
+    <link rel="stylesheet" href="./css/contacts.css">
     <title>お問い合わせ-一覧</title>
 </head>
 
