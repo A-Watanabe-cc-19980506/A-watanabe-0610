@@ -10,6 +10,7 @@ session_start();
 session_unset();
 session_destroy();
 $errorMessage = "";
+$rows = [];
 try{
     $dbh = db_connect();
     $stmt = $dbh->query("SELECT ROW_NUMBER() OVER (ORDER BY id) AS id, age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC ;");
@@ -39,47 +40,51 @@ $ageDisp = [
 
 <body>
     <div id="err"><?php echo $errorMessage; ?></div>
-    <?php foreach($rows as $row): ?>
-    <div class="index">No.<?php echo htmlspecialchars($row["id"]); ?></div>
-    <div>
-        <form class="submit-form" method="post" action="finished.php">
-            <table>
-                <tr>
-                    <th>
-                        <div class="th-text">
-                            年齢
-                        </div>
-                    </th>
-                    <td class="td-age">
-                        <div class="td-text td-age">
-                            <?php echo htmlspecialchars($ageDisp[$row["age"]]); ?>
-                        </div>
-                    </td>
-                    <th>
-                        <div class="th-text">
-                            性別
-                        </div>
-                    </th>
-                    <td class="td-gender">
-                        <div class="td-text">
-                            <?php echo htmlspecialchars($row["gender"] == "1"?"女性":"男性"); ?>
-                        </div>
-                    </td>
-                    <th>
-                        <div class="th-text">
-                            質問
-                        </div>
-                    </th>
-                    <td>
-                        <div class="td-text">
-                            <?php echo nl2br(htmlspecialchars($row["question"])); ?>
-                        </div>
-                    </td>
-                </tr>
-            </table>
-        </form>
-    </div>
-    <?php endforeach; ?>
+	<?php if (count($rows) == 0): ?>
+        <div id="empty"><?php echo "データがありません"; ?></div>
+	<?php else: ?>
+        <?php foreach($rows as $row): ?>
+        <div class="index">No.<?php echo htmlspecialchars($row["id"]); ?></div>
+        <div>
+            <form class="submit-form" method="post" action="finished.php">
+                <table>
+                    <tr>
+                        <th>
+                            <div class="th-text">
+                                年齢
+                            </div>
+                        </th>
+                        <td class="td-age">
+                            <div class="td-text td-age">
+                                <?php echo htmlspecialchars($ageDisp[$row["age"]]); ?>
+                            </div>
+                        </td>
+                        <th>
+                            <div class="th-text">
+                                性別
+                            </div>
+                        </th>
+                        <td class="td-gender">
+                            <div class="td-text">
+                                <?php echo htmlspecialchars($row["gender"] == "1"?"女性":"男性"); ?>
+                            </div>
+                        </td>
+                        <th>
+                            <div class="th-text">
+                                質問
+                            </div>
+                        </th>
+                        <td>
+                            <div class="td-text">
+                                <?php echo nl2br(htmlspecialchars($row["question"])); ?>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <?php endforeach; ?>
+	<?php endif; ?>
     <div class="back-link">
         <a href="work.php">メインページに戻る</a>
     </div>
