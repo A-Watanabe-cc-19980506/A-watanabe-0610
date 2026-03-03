@@ -54,10 +54,9 @@ try {
 <body>
 	<?php if ($errorMessage): ?>
 		<div id="debug-div"><?php echo htmlspecialchars($errorMessage); ?></div>
-	<?php else: ?>
-		<p class="contact-describe">お問い合わせいただき、誠にありがとうございました。</p>
-		<a href="work.php">トップへ戻る</a>
 	<?php endif; ?>
+	<p class="contact-describe">お問い合わせいただき、誠にありがとうございました。</p>
+	<a href="work.php">トップへ戻る</a>
 </body>
 
 </html>
