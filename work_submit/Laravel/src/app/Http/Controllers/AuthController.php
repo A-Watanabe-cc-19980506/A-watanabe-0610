@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;   // ← 追加
 
 class AuthController extends Controller
 {
@@ -34,9 +35,11 @@ class AuthController extends Controller
 
             $request->session()->regenerate();
 
-            if ((int) Auth::user()->role === 1) {
+            // ▼▼▼ 修正箇所 ▼▼▼
+            if ((int) Auth::user()->role === User::ROLE_ADMIN) {
                 return redirect()->route('admin.index');
             }
+            // ▲▲▲ 修正箇所 ▲▲▲
 
             return redirect()->route('top');
         }

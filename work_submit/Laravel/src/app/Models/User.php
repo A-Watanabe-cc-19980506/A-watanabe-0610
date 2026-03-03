@@ -12,6 +12,9 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    const ROLE_ADMIN = 1;
+    const ROLE_USER  = 0;
+
     protected $fillable = [
         'last_name_kana',
         'first_name_kana',

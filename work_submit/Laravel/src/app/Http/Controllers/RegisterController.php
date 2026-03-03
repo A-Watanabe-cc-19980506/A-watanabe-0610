@@ -18,30 +18,43 @@ class RegisterController extends Controller
     // 確認画面（POSTのみ）
     public function confirm(UserRegisterRequest $request)
     {
-        $inputs = $request->all();
-        return view('auth.register_confirm', compact('inputs'));
+        // セッションに保存
+        $request->session()->put('register_inputs', $request->all());
+
+        return view('auth.register_confirm', [
+            'inputs' => $request->all(),
+        ]);
     }
 
     // 戻る
     public function back(Request $request)
     {
-        return redirect()
-            ->route('register')
-            ->withInput($request->except('password'));
+        return redirect()->route('register')
+            ->withInput();
     }
 
     // 登録処理（POST）
-    public function store(UserRegisterRequest $request)
+    public function store(Request $request)
     {
+        // セッションから取得
+        $inputs = $request->session()->get('register_inputs');
+
+        if (!$inputs) {
+            return redirect()->route('register');
+        }
+
         User::create([
-            'last_name_kana'   => $request->last_name_kana,
-            'first_name_kana'  => $request->first_name_kana,
-            'last_name_kanji'  => $request->last_name_kanji,
-            'first_name_kanji' => $request->first_name_kanji,
-            'email'            => $request->email,
-            'password'         => Hash::make($request->password),
-            'role'             => 0,
+            'last_name_kana'   => $inputs['last_name_kana'],
+            'first_name_kana'  => $inputs['first_name_kana'],
+            'last_name_kanji'  => $inputs['last_name_kanji'],
+            'first_name_kanji' => $inputs['first_name_kanji'],
+            'email'            => $inputs['email'],
+            'password'         => Hash::make($inputs['password']),
+            'role'             => User::ROLE_USER,
         ]);
+
+        // セッション削除
+        $request->session()->forget('register_inputs');
 
         return redirect()->route('register.complete');
     }

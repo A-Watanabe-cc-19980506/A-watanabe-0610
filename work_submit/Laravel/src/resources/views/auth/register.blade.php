@@ -5,32 +5,7 @@
     <meta charset="UTF-8">
     <title>新規会員登録</title>
 
-    <link rel="stylesheet" href="https://work.code-strategy.app/CSS/laravel/registration.css">
-
-    <style>
-        /* inputの元の余白は触らない */
-        .text_input,
-        .text_input_w100 {
-            height: 48px;
-            box-sizing: border-box;
-        }
-
-        .submit_btn {
-            height: 48px;
-            box-sizing: border-box;
-        }
-
-        /* エラー表示だけ調整 */
-        .error {
-            color: red;
-            font-size: 0.85rem;
-            margin-top: 4px;
-            /* inputのすぐ下 */
-            margin-bottom: 10px;
-            /* 次の項目との間 */
-        }
-    </style>
-
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 </head>
 
@@ -52,7 +27,7 @@
                             value="{{ old('last_name_kana') }}"
                             maxlength="30">
                         @error('last_name_kana')
-                        <div class="error">{{ $message }}</div>
+                        <div class="error_msg">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="div_w_5"></div>
@@ -68,7 +43,7 @@
                             value="{{ old('first_name_kana') }}"
                             maxlength="30">
                         @error('first_name_kana')
-                        <div class="error">{{ $message }}</div>
+                        <div class="error_msg">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
@@ -85,7 +60,7 @@
                             value="{{ old('last_name_kanji') }}"
                             maxlength="30">
                         @error('last_name_kanji')
-                        <div class="error">{{ $message }}</div>
+                        <div class="error_msg">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="div_w_5"></div>
@@ -101,7 +76,7 @@
                             value="{{ old('first_name_kanji') }}"
                             maxlength="30">
                         @error('first_name_kanji')
-                        <div class="error">{{ $message }}</div>
+                        <div class="error_msg">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
@@ -114,7 +89,7 @@
                 name="email"
                 value="{{ old('email') }}">
             @error('email')
-            <div class="error">{{ $message }}</div>
+            <div class="error_msg">{{ $message }}</div>
             @enderror
 
             <!-- パスワード -->
@@ -123,7 +98,7 @@
                 type="password"
                 name="password">
             @error('password')
-            <div class="error">{{ $message }}</div>
+            <div class="error_msg">{{ $message }}</div>
             @enderror
 
             <!-- 送信 -->
