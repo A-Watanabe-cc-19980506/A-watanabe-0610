@@ -42,10 +42,14 @@
           <p>お住まいの地域によっては、発送からご到着まで最長３日間かかります。</p>
           <p>離島への配送は、別途料金をいただく場合がございます。</p>
         </div>
+        @auth
+          <input class="buy_btn" type="submit" value="購入に進む">
+        @endauth
 
-        <div class="buy_btn">
-          <a href="#">購入に進む</a>
-        </div>
+        @guest
+          <input class="buy_btn" type="submit"
+            onclick="alert('購入するにはログインが必要です。')" value="購入に進む">
+        @endguest
       </div>
     </div>
 

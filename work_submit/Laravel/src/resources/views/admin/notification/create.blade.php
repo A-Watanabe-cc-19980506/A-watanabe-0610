@@ -20,8 +20,8 @@
 
       <label class="input_label" for="text">お知らせ内容</label>
       <br>
-      <input class="text_input_w100 notification_title" type="text" name="text"
-      value="{{old('text')}}" required maxlength="255">
+      <textarea class="text_input_w100 notification_title" type="text" name="text"
+      value="{{old('text')}}" required maxlength="255"></textarea>
 
       @error('text')
         <div class="error">{{$message}}</div>

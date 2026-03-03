@@ -12,7 +12,7 @@
 <body>
   <h1>{{$notification->title}}</h1>
   <div>
-    <p>{{$notification->text}}</p>
+    <p>{!!nl2br(htmlspecialchars($notification->text))!!}</p>
   </div>
 
   <a href="{{route('info.list')}}">お知らせ一覧へ戻る</a>

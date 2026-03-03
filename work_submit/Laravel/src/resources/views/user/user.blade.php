@@ -51,6 +51,10 @@
   @auth
   <div id="favorite_content" style="dexplay:block;">
     <div class="triple_div_parent">
+      @if ($favoriteProducts->isEmpty())
+        <p>お気に入り登録されている商品はありません。</p>
+      @endif
+
       @foreach($favoriteProducts as $product)
       <div class="triple_div_child">
         <a class="product_link" href="{{route('home.products.show', $product->id)}}">
