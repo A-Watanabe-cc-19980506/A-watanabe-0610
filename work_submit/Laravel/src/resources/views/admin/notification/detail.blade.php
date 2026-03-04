@@ -31,7 +31,7 @@
             <br>
             <label class="input_label" for="start_at">開始日</label>
             <input type="date" class="text_input_w100" name="start_at" required
-                value="{{ old('start_at', $notification->start_at) }}">
+                value="{{ old('start_at', $notification->start_at->format('Y-m-d')) }}">
             <br>
             @error('start_at')
                 <li class="error_msg">{{$message}}</li>
@@ -39,7 +39,7 @@
             <br>
             <label class="input_label" for="end_at">終了日</label>
             <input type="date" class="text_input_w100" name="end_at" required
-                value="{{ old('end_at', $notification->end_at) }}">
+                value="{{ old('end_at', $notification->end_at->format('Y-m-d')) }}">
             <br>
             @error('end_at')
                 <li class="error_msg">{{$message}}</li>

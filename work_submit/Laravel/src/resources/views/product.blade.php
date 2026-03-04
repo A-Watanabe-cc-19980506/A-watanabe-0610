@@ -12,58 +12,21 @@
 
 <body>
     <header class="top_area product_top_area">
-        <div class="header_list product_header_list">
-            <div class="start-section">
-                <a href="{{ route('user.index') }}"><img src="{{ asset('img/logo.jpg')}}" alt="ロゴ画像" class="logo"></a>
-            </div>
-            <div class="center-section">
-            </div>
-            <!--ログイン後表示-->
-            @auth
-                <div class="end-section">
-                    <ul class="header_ul">
-                        <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li>
-                        @if(Auth::user()->isAdmin())
-                            <li class="header_li"><a class="li_a" href="{{ route('admin.index') }}">管理者画面</a></li>
-                        @endif
-                        <li class="header_li">
-                            <form class="logout_form" method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <input type="submit" name="tab_item" id="logout_input">
-                                <label for="logout_input" class="logout_a">ログアウト</label>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-            @endauth
-            <!--ログアウト後表示-->
-            @guest
-                <div class="end-section">
-                    <ul class="header_ul">
-                        <li class="header_li"><a class="li_a" href="{{ route('notification.index') }}">お知らせ</a></li>
-                        <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
-                        <li class="header_li"><a class="li_a" href="{{ route('registration.index') }}">会員登録</a></li>
-                    </ul>
-                </div>
-            @endguest
-        </div>
+        @include('head')
     </header>
     <div id="container">
         <!--商品詳細ページ-->
         <div id="container" style="height: calc(100% - 49px);">
             <div class="product_div">
                 <div class="left_div">
-                    @if($product->category)
-                        <img class="detail_image" src="{{ asset('img/product/' . $product->image_path) }}">
-                    @endif
+                    <img src="{{ Storage::url($product->image_path) }}" class="detail_image product_img">
                 </div>
                 <div class=" right_div">
                     <p class="product_name">{{ $product->name }}</p>
                     <!--ログイン状態だとお気に入り機能表示-->
                     @auth
-                        <spam
-                            class="material-symbols-outlined favorite-btn
-                                                                        {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
+                        <spam class="material-symbols-outlined favorite-btn
+                                {{ $product->favorites->where('user_id', auth()->id())->count() ? 'is-favorited' : '' }}"
                             data-product-id="{{ $product->id }}"
                             data-store-url="{{ route('favorite.store', $product->id) }}"
                             data-delete-url="{{ route('favorite.destroy', $product->id) }}">
