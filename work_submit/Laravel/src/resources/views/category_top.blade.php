@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    <header class="top_area category_top_area">
+    <header class="top_area">
         @include('head')
     </header>
     <div id="container">
