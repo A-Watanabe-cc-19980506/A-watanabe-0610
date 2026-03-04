@@ -42,10 +42,9 @@
       <br>
       <label class="input_label" for="image_path">商品画像</label>
       <br>
-      <input type="file" id="file" name="image_path" class="form-control"
-        value="{{ old('image_path', $product['image_path'] ?? '') }}">
+      <input type="file" id="file" name="image" class="form-control">
       <br>
-      @error('image_path')
+      @error('image')
         <p class="error_msg">{{$message}}</p>
       @enderror
       <br>

@@ -39,7 +39,6 @@
       <input type="hidden" name="category_id" value="{{ $product->category_id }}">
       <img class="product_div" src="{{ asset('img/category/' . $product->category->category_img_path) }}">
       <img>
-
       <br>
       <input class="submit_btn" type="submit" value="更新">
     </form>

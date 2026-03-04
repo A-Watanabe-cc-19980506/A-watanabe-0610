@@ -30,7 +30,10 @@
                         <form class="delete-form" action="{{ route('admin.product.destroy', $product->id) }}" method="POST">
                             @csrf
                             @method('DELETE')
-                            <button class="delete-link" type="submit" onclick="alert('削除しますか？')">削除</button>
+                            <button class="delete-link" type="submit"
+                                onclick="if(confirm('削除しますか？')){ alert('削除しました'); } else { alert('キャンセルしました'); }">
+                                削除
+                            </button>
                         </form>
                     </td>
                 </tr>

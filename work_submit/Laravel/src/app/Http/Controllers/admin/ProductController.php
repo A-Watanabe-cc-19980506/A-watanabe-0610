@@ -25,8 +25,14 @@ class ProductController extends Controller
   }
   public function store(ProductRequest $request)
   {
+    $path = $request->file('image')->store('images', 'public');
     // DB保存処理
-    Product::create($request->validated());
+    Product::create([
+      'name' => $request->name,
+      'price' => $request->price,
+      'image_path' => $path,
+      'category_id' => $request->category_id,
+    ]);
     // 登録後リダイレクト（302）
     return redirect()->route('admin.product.index');
   }

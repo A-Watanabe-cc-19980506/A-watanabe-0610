@@ -8,42 +8,9 @@
 
 <body>
   <header class="top_area">
-    <div class="header_list">
-      <div class="start-section">
-        <a href="https://work.code-strategy.app/work/laravel"><img
-            src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
-      </div>
-      <div class="center-section">
-      </div>
-      <!--ログイン後表示-->
-      @auth
-        <div class="end-section">
-          <ul class="header_ul">
-            <li class="header_li"><a class="li_a"
-                href="https://work.code-strategy.app/work/laravel/notification/list">お知らせ</a></li>
-            <li class="header_li">
-              <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <input type="submit" name="tab_item" id="logout_input">
-                <label for="logout_input" class="li_a">ログアウト</label>
-              </form>
-          </ul>
-        </div>
-      @endauth
-      <!--ログアウト後表示-->
-      @guest
-        <div class="end-section">
-          <ul class="header_ul">
-            <li class="header_li"><a class="li_a"
-                href="https://work.code-strategy.app/work/laravel/notification/list">お知らせ</a></li>
-            <li class="header_li"><a class="li_a" href="{{ route('login') }}">ログイン</a></li>
-            <li class="header_li"><a class="li_a" href="{{ route('registration.index') }}">会員登録</a></li>
-          </ul>
-        </div>
-      @endguest
-    </div>
+    @include('head')
     <div class="products_tub_list">
-      <input id="list" type="radio" name="tab_item" checked="">
+      <input id="list" type="radio" name="tab_item" checked>
       <label class="tab_label" for="list">一覧</label>
       <input id="favorite" type="radio" name="tab_item">
       <label class="tab_label" for="favorite">お気に入り</label>
@@ -56,73 +23,74 @@
     <div id="list_content">
       <div class="triple_div_parent">
         @foreach ($products as $product)
-          <div class="triple_div_child" style="">
-            <a class="product_link" href="">
+          <div class="triple_div_child">
+            <a class="product_link" href="{{ route('product.show', $product->id) }}">
               <div class="product_list_div">
                 <div class="product_upper">
-                  <img src="{{ asset('img/category/' . $product->category->category_img_path) }}" class="product_img">
+                  <img src="{{ Storage::url($product->image_path) }}" class="product_img">
                 </div>
                 <div class="product_bottom">
-                  <span class="product_name">aaaaaaaaa…</span>&nbsp;&nbsp;
-                  <span class="product_price">¥55,000</span>
+                  <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
+                  <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
                 </div>
               </div>
             </a>
           </div>
         @endforeach
       </div>
-      <!-- お気に入り -->
-      <div id="favorite_content">
-      </div>
-      <!-- カテゴリ -->
-      <div id="category_content">
-        <div class="triple_div_parent">
+    </div>
+    <!-- お気に入り -->
+    <div id="favorite_content">
+      @auth
+        @if($favoriteProducts->isEmpty())
+          <p>お気に入り登録されている商品はありません。</p>
+        @else
+          <div class="triple_div_parent">
+            @foreach ($favoriteProducts as $product)
+              <div class="triple_div_child">
+                <a class="product_link" href="{{ route('product.show', $product->id) }}">
+                  <div class="product_list_div">
+                    <div class="product_upper">
+                      <img src="{{ Storage::url($product->image_path) }}" class="product_img">
+                    </div>
+                    <div class="product_bottom">
+                      <span class="product_name compact">{{ $product->name }}</span>&nbsp;&nbsp;
+                      <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            @endforeach
+          </div>
+        @endif
+      @endauth
+      @guest
+        <p>お気に入り機能はログインするとご利用できます。</p>
+      @endguest
+    </div>
+    <!-- カテゴリ -->
+    <div id="category_content">
+      <div class="triple_div_parent">
+        @foreach ($categories as $category)
           <div class="triple_div_child">
-            <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/1">
+            <a class="product_link" href="{{ route('category.show', $category->id) }}">
               <div class="product_upper">
                 <div class="img_space"></div>
-                <img src="https://work.code-strategy.app/img/laravel_shopping/category/fashion.jpg" class="product_img">
+                <img src="{{ asset('img/category/' . $category->category_img_path) }}" class="product_img">
                 <div class="img_space"></div>
               </div>
               <div class="product_bottom">
                 <div class="img_space"></div>
-                <span>ファッション</span>&nbsp;&nbsp;
+                <span>{{ $category->category }}</span>&nbsp;&nbsp;
                 <div class="img_space"></div>
               </div>
             </a>
           </div>
-          <div class="triple_div_child">
-            <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/2">
-              <div class="product_upper">
-                <div class="img_space"></div>
-                <img src="https://work.code-strategy.app/img/laravel_shopping/category/toys.jpg" class="product_img">
-                <div class="img_space"></div>
-              </div>
-              <div class="product_bottom">
-                <div class="img_space"></div>
-                <span>ホビー</span>&nbsp;&nbsp;
-                <div class="img_space"></div>
-              </div>
-            </a>
-          </div>
-          <div class="triple_div_child">
-            <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/category/3">
-              <div class="product_upper">
-                <div class="img_space"></div>
-                <img src="https://work.code-strategy.app/img/laravel_shopping/category/books.jpg" class="product_img">
-                <div class="img_space"></div>
-              </div>
-              <div class="product_bottom">
-                <div class="img_space"></div>
-                <span>書籍</span>&nbsp;&nbsp;
-                <div class="img_space"></div>
-              </div>
-            </a>
-          </div>
-        </div>
+        @endforeach
       </div>
     </div>
-    <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
+  </div>
+  <script src="{{ asset('/js/top.js') }}"></script>
 
 </body>
 

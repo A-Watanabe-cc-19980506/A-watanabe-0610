@@ -18,7 +18,7 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next)
     {
         if (!Auth::check() || !Auth::user()->isAdmin()) {
-            return redirect()->route('admin.login'); // 管理者用のログインページのルート名
+            return redirect()->route('user.index'); // 管理者用のログインページのルート名
         }
         return $next($request);
     }

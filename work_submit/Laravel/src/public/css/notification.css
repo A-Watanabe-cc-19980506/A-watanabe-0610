@@ -1,0 +1,20 @@
+.box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.box p {
+    margin: 0;
+}
+
+.compact {
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.enter {
+    white-space: pre-wrap
+}
