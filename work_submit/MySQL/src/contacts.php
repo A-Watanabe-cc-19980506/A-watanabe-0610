@@ -1,14 +1,5 @@
 <?php
 require_once("db_connection.php");
-session_start();
-// if ($_SERVER["REQUEST_METHOD"] != "POST") {
-//     session_unset();
-//     session_destroy();
-//     header("Location: work.php");
-//     exit;
-// }
-session_unset();
-session_destroy();
 $errorMessage = "";
 $rows = [];
 try{
