@@ -33,7 +33,7 @@ $info = [
 ];
 
 foreach ($info as $student) {
-    echo "{$student['name']}さんの試験結果は以下になります。\n";
+    echo "{$student['name']}さんの試験結果は以下になります。<br>";
 
     $totalPoint = 0;
     $fCount = 0; 
@@ -51,15 +51,15 @@ foreach ($info as $student) {
             $fCount++;
         }
 
-        echo "{$subject}は{$point}点で、成績は{$grade}です。\n";
+        echo "{$subject}は{$point}点で、成績は{$grade}です。<br>";
         $totalPoint += $point;
     }
 
     // 落第判定
     if ($fCount >= 2) {
-        echo "不可が{$fCount}つあるので、落第です。\n";
+        echo "不可が{$fCount}つあるので、落第です。<br>";
     } elseif ($totalPoint < 200) {
-        echo "合計点数が{$totalPoint}点なので、落第です。\n";
+        echo "合計点数が{$totalPoint}点なので、落第です。<br>";
     }
-    echo "\n"; 
+    echo "<br>"; 
 }

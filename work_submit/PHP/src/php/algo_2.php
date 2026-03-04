@@ -11,5 +11,5 @@ $count = count($data);
 for ($i = 0; $i < $count; $i++) {
     $name = $data[$i]['name'];
     $age = $data[$i]['age'];
-    echo "名前は" . $name . "です。年齢は" . $age . "歳です。\n";
+    echo "名前は" . $name . "です。年齢は" . $age . "歳です。<br>";
 }
