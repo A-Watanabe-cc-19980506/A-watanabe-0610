@@ -3,8 +3,6 @@ require_once("db_connection.php");
 session_start();
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-	session_unset();
-	session_destroy();
 	header("Location: work.php");
 	exit;
 }
@@ -17,8 +15,6 @@ $updateInfo = [
 	"request"     => $_SESSION["request"],
 	"display_flg" => $_SESSION["agree"],
 ];
-session_unset();
-session_destroy();
 
 $errorMessage = "";
 
@@ -41,6 +37,9 @@ try {
 	error_log($e->getMessage());
 	$errorMessage = "データの保存に失敗しました。";
 }
+
+session_unset();
+session_destroy();
 ?>
 <!DOCTYPE html>
 <html lang="ja">
