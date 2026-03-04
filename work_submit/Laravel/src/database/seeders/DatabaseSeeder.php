@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         // \App\Models\User::factory(10)->create();
         // UserSeedeeを呼び出し
         $this->call([
-            // UserSeeder::class,
+            UserSeeder::class,
             CategorySeeder::class,
         ]);
     }

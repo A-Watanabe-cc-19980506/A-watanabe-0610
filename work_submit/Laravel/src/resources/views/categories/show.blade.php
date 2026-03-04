@@ -23,7 +23,7 @@
           </div>
           <div class="product_bottom">
             <span class="product_name compact">{{$product->name}}</span>
-            <span class="product_price comapct">¥{{$product->price}}</span>
+            <span class="product_price comapct">¥{{number_format($product->taxed_price)}}</span>
           </div>
         </a>
       </div>
