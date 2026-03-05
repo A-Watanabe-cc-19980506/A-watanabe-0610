@@ -6,7 +6,8 @@ $list3 = array(2000, 2010, 2030, 2040);
 // for文
 function SumFor($list) {
     $sum = 0;
-    for ($i = 0; $i < count($list); $i++) {
+    $length = count($list);
+    for ($i = 0; $i < $length; $i++) {
         $sum += $list[$i];
     }
     return $sum;
@@ -16,7 +17,8 @@ function SumFor($list) {
 function SumWhile($list) {
     $sum = 0;
     $i = 0;
-    while ($i < count($list)) {
+    $length = count($list);
+    while ($i < $length) {
         $sum += $list[$i];
         $i++;
     }

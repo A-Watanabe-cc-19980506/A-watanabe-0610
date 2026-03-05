@@ -1,3 +1,23 @@
+<?php
+session_start();
+
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+
+unset($_SESSION['errors'], $_SESSION['old']);
+
+$ages = [
+    "" => "選択してください",
+    "1" => "20歳未満",
+    "2" => "20~29歳",
+    "3" => "30~39歳",
+    "4" => "40~49歳",
+    "5" => "50~59歳",
+    "6" => "60~69歳",
+    "7" => "70歳以上"
+];
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -195,14 +215,14 @@
     <section id="contact_section" class="section-block">
         <h2 class="section-title">お問い合わせ</h2>
         <div class="contact-wrapper">
-            <form class="contact-form">
+            <form class="contact-form" action="confirm.php" method="post">
                  <div class="form-box">
 
             <div class="form-group">
             <label>お名前</label>
 
             <div class="input-area">
-                <input type="text" name="name">
+                <input type="text" name="name" maxlength="30" required>
                 <p class="note">例)山田 太郎</p>
             </div>
         </div>
@@ -211,14 +231,10 @@
                     <label>ご年齢</label>
 
                 <div class="input-area">
-                    <select name="age">
-                        <option value="1">20歳未満</option>
-                        <option value="2">20~29歳</option>
-                        <option value="3">30~39歳</option>
-                        <option value="4">40~49歳</option>
-                        <option value="5">50~59歳</option>
-                        <option value="6">60~69歳</option>
-                        <option value="7">70歳以上</option>
+                   <select name="age" required>
+                    <?php foreach($ages as $value => $label): ?>
+                        <option value="<?= $value ?>"><?= $label ?></option>
+                    <?php endforeach; ?>
                     </select>
                 </div>
             </div>
@@ -227,7 +243,7 @@
                     <label>性別</label>
 
                      <div class="input-area radio-area">
-                        <label><input type="radio" name="gender" value="1">男性</label>
+                        <label><input type="radio" name="gender" value="1" required>男性</label>
                         <label><input type="radio" name="gender" value="2">女性</label>
                     </div>
                 </div>
@@ -236,7 +252,7 @@
                     <label>お問い合わせ内容</label>
 
                     <div class="input-area">
-                        <textarea name="content"></textarea>
+                        <textarea name="content" maxlength="1000" required></textarea>
                     </div>
                 </div>
             </div>
@@ -246,7 +262,7 @@
                 </p>
 
                 <div class="submit-area">
-                    <input type="button" value="送信">
+                    <input type="submit" value="送信">
                 </div>
             </form>
         </div>
