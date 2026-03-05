@@ -7,6 +7,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\admin\NotificationController;
+use App\Http\Controllers\User\ProductsController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\NoticeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,7 +37,7 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
 
 
 // ユーザー画面
-Route::get('/',[UserController::class,'user']) -> name('user');
+Route::get('/',[UserController::class,'index']) -> name('user');
 
 // ログイン後
 // Route::get('/top',[UserController::class,'top']) -> name('top');
@@ -56,5 +60,25 @@ Route::post('/login',[LoginController::class,'login']) -> name('login');
 // ログアウト
 Route::post('/logout',[LoginController::class,'logout']) -> name('logout');
 
-// お知らせ画面
-Route::get('/user',[UserController::class,'info']) -> name('info');
+
+// 商品一覧
+Route::get('/products/{product}', [ProductsController::class, 'show'])
+    ->name('home.products.show');
+
+// お気に入り
+Route::post('/favorites/{product}', [FavoriteController::class, 'toggle'])
+  ->middleware('auth')
+  ->name('favorites.toggle');
+
+// カテゴリー
+Route::prefix('categories')->group(function (){
+  route::get('/{category}',[CategoryController::class,'show'])
+  ->name('category.show');
+});
+
+
+// お知らせ一覧
+Route::get('/notifications',[NoticeController::class,'index'])->name('info.list');
+
+// お知らせ詳細
+Route::get('/notifications/{id}',[NoticeController::class,'show']) -> name('home.notifications.show');
