@@ -51,7 +51,7 @@
                     {{-- ログイン済 --}}
                     @auth
 
-                    @if((int)auth()->user()->role === 1)
+                    @if((int)auth()->user()->role === \App\Models\User::ROLE_ADMIN)
                     <li class="header_li">
                         <a class="li_a" href="{{ route('admin.index') }}">
                             管理画面
