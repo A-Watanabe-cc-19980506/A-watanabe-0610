@@ -1,0 +1,47 @@
+/*グローバルナビ*/
+#global_nav {
+    position: fixed;
+    width: 100%;
+    height: 10%;
+    top: 0;
+    background-color: aliceblue;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10000;
+}
+
+.logo_div {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.company_name {
+    font-weight: bold;
+    font-family: Serif;
+    font-size: 1.5vw;
+    display: inline;
+}
+
+.inner_global_nav {
+    margin: 10px 20px 0 0;
+}
+
+.link_collection {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 0%;
+}
+
+.global_link {
+    padding: 0 15px;
+}
+
+.global_anchor {
+    text-decoration: none;
+    color: black;
+    font-family: Serif;
+    font-size: 1.1vw;
+}
