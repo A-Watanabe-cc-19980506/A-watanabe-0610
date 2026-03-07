@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -15,10 +16,17 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         // ===== バリデーション =====
-        $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+        $request->validate(
+            [
+                'email' => ['required', 'email'],
+                'password' => ['required'],
+            ],
+            [
+                'email.required' => 'メールアドレスは必ず入力してください。',
+                'email.email' => '正しいメールアドレス形式で入力してください。',
+                'password.required' => 'パスワードは必ず入力してください。',
+            ]
+        );
 
         $credentials = $request->only('email', 'password');
 
@@ -28,11 +36,12 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             // role によってリダイレクト先を変える
-            if (Auth::user()->role == 1) {
+            $user = Auth::user();
+
+            if ($user->isAdmin()) {
                 return redirect()->route('admin.index');
-            } else {
-                return redirect()->route('user.top');
             }
+            return redirect()->route('user.top');
         }
 
         return back()->withErrors([
@@ -47,6 +56,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('guest.top');
+        return redirect()->route('user.top');
     }
 }

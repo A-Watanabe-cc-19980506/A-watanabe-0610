@@ -7,7 +7,6 @@
 </head>
 
 <body>
-    @csrf
 
     <header class="top_area">
         <div class="header_list">
