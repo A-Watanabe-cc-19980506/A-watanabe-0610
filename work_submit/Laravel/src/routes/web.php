@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\UserController;
+use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\admin\NoticeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -16,12 +19,17 @@ use App\Http\Controllers\Auth\UserController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin',], function(){
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+  Route::get('/', [AdminController::class, 'index'])->name('index');
+
+  Route::resource('products', ProductController::class)->except(['show']);
+
+  Route::resource('notices', NoticeController::class)->except(['show']);
 });
+
+
+
 
 Route::get('/',[UserController::class,'user']) -> name('top');
 

@@ -14,7 +14,7 @@
     width: 100%;
     border: solid 1px lightgray;
     margin-bottom: 30px;
-    height: 5.6%;
+    height: 48px;
 }
 
 .product_div{
@@ -37,7 +37,7 @@ p{
     background-color:red;
     color:white;
     font-weight: bold;
-    height:5.6%;
+    height:48px;
     font-size: 0.85rem;
     text-decoration: underline;
 }
@@ -53,7 +53,7 @@ p{
     align-items: center;
     color: #FFF;
     background: rgb(0,100,255);
-    height:5.6%;
+    height:48px;
     width: 100%;
     font-weight: bold;
     font-size: 0.85rem;
@@ -62,4 +62,33 @@ p{
 .product_table th{
     text-align: left;
     padding-right: 40px;
+}
+
+.error_msg {
+    color: red;
+}
+
+.ellipsis {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ellipsis_200px {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.link_button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #0066cc;
+    text-decoration: underline;
+    font-size: inherit;
+    cursor: pointer;
 }
