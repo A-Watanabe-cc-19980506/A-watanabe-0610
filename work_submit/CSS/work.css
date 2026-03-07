@@ -1,0 +1,97 @@
+.decoration_gray{
+    background-color: lightgray;
+}
+
+table,
+th,
+tr,
+td{
+    border: 1px solid;
+    border-collapse: collapse;
+    border-color: gray;
+    text-align: center;
+}
+
+img{
+    border-radius:10%;
+}
+
+.red_text{
+    color: red;
+    font-weight: bold;
+}
+
+.center_class{
+    text-align: center;
+}
+
+ul{
+    padding:0;
+    list-style: none;
+}
+
+.li_hover:hover{
+    color: red;
+}
+
+.square{
+    z-index:-1;
+    width: 1000px;
+    height: 500px;
+    background: gray;
+    margin:auto;
+    position: relative;
+}
+
+.circle{
+    display: inline-block;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius:50%;
+    background: lightgray;
+}
+
+.rhombus{
+    display: inline-block;
+    width: 100px;
+    height: 100px;
+    background: lightgray;
+    transform:rotate(45deg) translate(-4px,4px) scale(0.70); 
+}
+
+.white_shadow_text{
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    color:white;
+    text-shadow: 2px 2px  #000000;
+}
+
+.circle_and_rhombus_left_up{
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.circle_and_rhombus_right_up{
+    transform:translate(50px,50px) rotate(90deg); 
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.circle_and_rhombus_left_down{
+    transform: translate(-50px,-50px) rotate(-90deg); 
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+.circle_and_rhombus_right_down{
+    transform:  rotate(180deg); 
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
