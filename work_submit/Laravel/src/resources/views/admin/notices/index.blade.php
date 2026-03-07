@@ -28,7 +28,7 @@
         <td>{{ $notice->start_at }}</td>
         <td>{{ $notice->end_at }}</td>
         <td>
-          <a href="{{ route('admin.notices.edit', $notice->id) }}"></a>
+          <a href="{{ route('admin.notices.edit', $notice->id) }}">詳細</a>
         </td>
         <td>
           <form action="{{ route('admin.notices.destroy', $notice->id) }}" method="POST">

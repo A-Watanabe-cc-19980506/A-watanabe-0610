@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Notice extends Model {
   use HasFactory;
   use SoftDeletes;
+  protected $table = 'notifications';
 
   protected $fillable = [
     'title',
