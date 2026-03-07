@@ -19,7 +19,7 @@ use App\Http\Controllers\admin\NoticeController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin',], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.',], function(){
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
