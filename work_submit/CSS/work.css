@@ -2,6 +2,10 @@
     background-color: lightgray;
 }
 
+#bottom{
+    margin-bottom: 40px;
+}
+
 table,
 th,
 tr,
