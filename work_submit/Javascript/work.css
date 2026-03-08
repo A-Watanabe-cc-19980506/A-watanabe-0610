@@ -158,12 +158,16 @@ body {
 }
 
 .orange2, .grape, .strawberry {
-  display: flex;
+  display: none;
   width: 100%;
   max-width: 1680px;
   margin: 0 auto 50px;
   height: 650px;
   align-items: stretch;
+}
+
+.is-active {
+  display: flex !important;
 }
 
 .fruit_image {
