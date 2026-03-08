@@ -10,15 +10,15 @@ body {
     position: fixed;
     background-color: aliceblue;
     display: flex;
-    /*横並び*/
+    /* 横並び */
     justify-content: space-between;
     align-items: center;
-    /*両端*/
+    /* 両端 */
     width: 100%;
     height: 10%;
     top: 0;
     z-index: 1000;
-    /*ヘッダーに隠れない*/
+    /* ヘッダーに隠れない */
 }
 
 .logo {
@@ -40,6 +40,12 @@ body {
     list-style: none;
 }
 
+#fruits_life,
+#fruits_introduction,
+#toiawase {
+    scroll-margin-top: 100px;
+}
+
 .link {
     padding: 0 15px;
 }
@@ -56,15 +62,15 @@ body {
     width: 100%;
     height: 38vw;
     background-repeat: no-repeat;
-    /*繰り返さない*/
+    /* 繰り返さない */
     background-position: center;
-    /*真ん中に表示*/
+    /* 真ん中に表示 */
     filter: opacity(80%);
     display: flex;
-    /*中身を自由に動かせる状態にする */
+    /* 中身を自由に動かせる状態にする */
     justify-content: center;
     align-items: center;
-    /*中央*/
+    /* 中央 */
 }
 
 .text_box {
@@ -77,7 +83,7 @@ body {
     font-size: 6vw;
     font-weight: bold;
     margin: 0;
-    /*浮き上がる */
+    /* 浮き上がる */
     opacity: 0;
     /* 最初は透明 */
     transition: opacity 1.5s, transform 1.5s;
@@ -92,6 +98,7 @@ body {
     /* 元の高さに戻る */
 }
 
+/* 果物のある生活 */
 .life_title {
     text-align: center;
 }
@@ -107,7 +114,7 @@ body {
 .card {
     flex: 1;
     min-width: 0;
-    border: 2px solid gray;
+    border: 2px solid silver;
     border-radius: 40px;
 }
 
@@ -116,13 +123,13 @@ body {
 }
 
 .circle_title {
-    /*形の共通項目*/
+    /* 形の共通項目 */
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    /*円は50％*/
+    /* 円は50％ */
 
-    /*文字の指定*/
+    /* 文字の指定 */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -161,7 +168,7 @@ body {
 .content_text_1,
 .content_text_2,
 .content_text_3 {
-    /*浮き上がる */
+    /* 浮き上がる */
     opacity: 0;
     /* 最初は透明 */
     transition: opacity 1s, transform 1s;
@@ -193,8 +200,8 @@ body {
     opacity: 1;
 }
 
-
-#introduction_link {
+/* 果物紹介 */
+#fruits_introduction {
     text-align: center;
 }
 
@@ -212,7 +219,7 @@ body {
     height: 100%;
     position: absolute;
     opacity: 0;
-    /*隠す*/
+    /* 隠す */
     visibility: hidden;
 }
 
@@ -223,21 +230,21 @@ body {
 
 .photo_div {
     flex: 0 0 50%;
-    /*画像半分に強制*/
+    /* 画像半分に強制 */
     height: 100%;
 }
 
 .photo {
     width: 100%;
     height: 75Vh;
-    /*真ん中で切り抜き枠いっぱい*/
+    /* 真ん中で切り抜き枠いっぱい */
     object-fit: cover;
     object-position: center;
 }
 
 .slider_content {
     flex: 0 0 50%;
-    /*テキスト半分に強制*/
+    /* テキスト半分に強制 */
     padding: 40px;
     color: white;
     display: flex;
@@ -248,7 +255,6 @@ body {
     font-weight: bold;
     text-align: center;
     font-size: 2.6vw;
-    /* font-size: 40px; */
     margin: 20px 0 0 0;
 }
 
@@ -260,9 +266,9 @@ body {
 
 .content_ul {
     list-style: none;
-    /* これでマル（マーカー）が消えます */
+    /* マル消す */
     padding: 0;
-    /* マルが消えても左側に余白が残るので、0にして詰めると綺麗です */
+    /* 余白0にして詰める */
 }
 
 .slider_text {
@@ -311,12 +317,13 @@ body {
     background-color: #dc143c;
 }
 
-/* 選択されているボタンを少し大きくする演出（JavaのFocusに近い）*/
+/* 選択時にボタンを大きくする */
 .select_button:hover {
     transform: scale(2.0);
     outline-offset: 20px;
 }
 
+/* 問い合わせ */
 #toiawase {
     margin-top: 15vh;
     text-align: center;
@@ -332,10 +339,11 @@ body {
 
 .form_block {
     display: grid;
-    grid-template-columns: 3fr 7fr;
-    grid-template-rows: 11vh;
+    grid-template-columns: 30% 70%;
+    grid-template-rows: auto;
+    min-height: 11vh;
     border: 1px solid #ccc;
-    margin-bottom: -1px;
+    margin-bottom: 0;
 }
 
 .form_item {
@@ -393,4 +401,187 @@ footer {
     font-family: Serif;
     text-align: center;
     line-height: 25px;
+}
+
+/* レスポンシブ */
+
+#hamburger_nav {
+    display: none;  /* PC では完全に隠す */
+}
+
+@media screen and (max-width: 400px) {
+    .mask {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+
+    .mask.is-open {
+        display: block;
+    }
+
+    #nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 10000;
+    }
+
+    .hamburger span {
+        display: block;
+        width: 30px;
+        height: 3px;
+        border-radius: 3px;
+        background-color: rgb(76, 75, 75);
+    }
+
+    #hamburger_nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 10%;
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: .3s ease-in-out;
+        transform: translateX(-105%);
+        /* 最初は画面外 */
+    }
+
+    #hamburger_nav.is-open {
+        transform: translateX(0%);
+        /* スライドイン */
+    }
+
+    .link_collection {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 20px;
+    }
+
+    .grobal_anchor {
+        text-decoration: none;
+        color: black;
+        font-size: 3vw;
+    }
+
+    /*果物のある生活を*/
+
+    .top_fruits {
+        background-image: url(img/main.jpg);
+        width: 100%;
+        height: 38vw;
+        background-repeat: no-repeat;
+        /* 繰り返さない */
+        background-position: center;
+        /* 枠いっぱいに広げる */
+        background-size: cover;
+        /* 真ん中に表示 */
+        filter: opacity(80%);
+        display: flex;
+        /* 中身を自由に動かせる状態にする */
+        justify-content: center;
+        align-items: center;
+        /* 中央 */
+    }
+
+    /* 果物のある生活 */
+
+    .life {
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+        gap: 10vh;
+    }
+
+    .card {
+        display: block;
+    }
+
+    .explain {
+        width: 85%;
+        margin: auto;
+    }
+
+    /* 果物の紹介 */
+
+    .slider_div {
+        /* 重ねる */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        /* 中身を真ん中に寄せる、親子にする */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .photo_div {
+        /* 画像を背景として背面に固定する */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* 画像は下 */
+        z-index: 1;
+    }
+
+    .slider_content {
+        padding-top: 0%;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        background-color: transparent !important;
+        flex: 0 0 100%;
+        padding: 0 20px;
+    }
+
+    .content_title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .content_subtitle {
+        margin-top: 0;
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .slider_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+
+    .select_area {
+        gap: 10vw;
+    }
+
+    .form_block {
+    min-height: 18vh;
+}
+
+
 }

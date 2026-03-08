@@ -13,7 +13,6 @@ document.querySelectorAll('.fruits_life, [class*="circle_title_"], [class*="cont
 const buttons = document.querySelectorAll('.select_button');
 const slides = document.querySelectorAll('.slider_div');
 
-// Javaの buttons.forEach((btn, index) -> { ... }) と同じ感覚です
 buttons.forEach((btn, index) => {
     btn.addEventListener('click', () => {
         // 1. 全てのカードから「is-active」クラスを削除
@@ -30,4 +29,25 @@ buttons.forEach((btn, index) => {
 
 // 初期状態として1枚目のスライドと1枚目のボタンをアクティブにする
 slides[0].classList.add('is-active');
-buttons[0].classList.add('is-active');
+buttons[0].classList.add('is-selected');
+
+//レスポンシブ対応
+const hamburger = document.getElementById('hamburger');
+const hamburgerNav = document.getElementById('hamburger_nav');
+const mask = document.getElementById('mask');
+
+function openMenu() {
+    hamburgerNav.classList.add('is-open');
+    mask.classList.add('is-open');
+    hamburger.style.display = 'none';
+}
+
+function closeMenu() {
+    hamburgerNav.classList.remove('is-open');
+    mask.classList.remove('is-open');
+    hamburger.style.display = 'flex';
+}
+
+hamburger.addEventListener('click', openMenu);
+mask.addEventListener('click', closeMenu);
+hamburgerNav.addEventListener('click', closeMenu);
