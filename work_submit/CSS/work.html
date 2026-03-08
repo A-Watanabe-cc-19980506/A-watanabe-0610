@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <title>HTMLをCSSで装飾してみよう!</title>
+        <meta charset="utf-8">
+        <meta name="description" content="このLESSONではCSSについて学べます。">
+        <link rel="stylesheet" href="work.css">
+    </head>
+    <body>
+        <div class="decoration_gray bottom-40">
+            <h2>tableを装飾してみよう</h2>
+            <table>
+                <tbody>
+                    <tr>
+                        <th>名前</th>
+                        <th>年齢</th>
+                        <th>出身</th>
+                    </tr>
+                    <tr>
+                        <td>田中</td>
+                        <td>20</td>
+                        <td>東京</td>
+                    </tr>
+                    <tr>
+                        <td>山田</td>
+                        <td>30</td>
+                        <td>大阪</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2>imgを装飾してみよう</h2>
+            <div class="center_class bottom-40">
+                <p>画像が表示されない場合の<span class="red_text">alt</span>も設定してください。</p>
+                <img src="img/code.jpg" alt="code.jpg">
+            </div>
+        </div>
+        <div  class="decoration_gray">
+            <h2>ulを装飾してみよう</h2>
+            <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+            <ul>
+                <li><span class="li_hover">HTML</span></li>
+                <li><span class="li_hover">CSS</span></li>
+                <li><span class="li_hover">Javascript</span></li>
+            </ul>
+        <br>
+        </div>
+        <h2>要素を配置してみよう</h2>
+            <div class="square">
+                <div class="circle_and_rhombus_left_up">
+                    <div class="circle"></div>
+                    <div class="rhombus"></div>
+                </div>
+                <div class="circle_and_rhombus_right_up">
+                    <div class="circle"></div>
+                    <div class="rhombus"></div>
+                </div>
+                <div class="white_shadow_text">
+                    <p>各要素のpxは自由に指定してください。</p>
+                    <p>一番大きいdivの横幅と円の直径は10:1です。</p>
+                </div>
+                <div class="circle_and_rhombus_left_down">
+                    <div class="circle"></div>
+                    <div class="rhombus"></div>
+                </div>
+                <div class="circle_and_rhombus_right_down">
+                    <div class="circle"></div>
+                    <div class="rhombus"></div>
+                </div>
+            </div>
+        <p>他に使ってみたいCSSがあったらこの下に書いてみてください！</p>
+    </body>
+</html>
