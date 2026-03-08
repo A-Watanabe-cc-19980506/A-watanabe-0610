@@ -2,7 +2,7 @@
     background-color: lightgray;
 }
 
-#bottom{
+.bottom-40{
     margin-bottom: 40px;
 }
 
@@ -44,6 +44,7 @@ ul{
     height: 500px;
     background: gray;
     margin:auto;
+    margin-bottom: 40px;
     position: relative;
 }
 
