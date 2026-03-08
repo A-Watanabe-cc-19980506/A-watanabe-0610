@@ -214,49 +214,82 @@ $ages = [
     <!-- contact -->
     <section id="contact_section" class="section-block">
         <h2 class="section-title">お問い合わせ</h2>
-        <div class="contact-wrapper">
+          <div class="contact-wrapper">
             <form class="contact-form" action="confirm.php" method="post">
-                 <div class="form-box">
+                <div class="form-box">
 
-            <div class="form-group">
-            <label>お名前</label>
+                    <div class="form-group">
+                        <label>お名前</label>
+                        <div class="input-area">
+                            <input
+                                type="text"
+                                name="name"
+                                maxlength="30"
+                                value="<?= htmlspecialchars($old['name'] ?? '') ?>">
+                            <?php if(isset($errors['name'])): ?>
+                                <p class="error"><?= htmlspecialchars($errors['name']) ?></p>
+                            <?php endif; ?>
+                            <p class="note">例)山田 太郎</p>
+                        </div>
+                    </div>
 
-            <div class="input-area">
-                <input type="text" name="name" maxlength="30" required>
-                <p class="note">例)山田 太郎</p>
-            </div>
-        </div>
+                    <div class="form-group">
+                        <label>ご年齢</label>
 
-                <div class="form-group">
-                    <label>ご年齢</label>
+                        <div class="input-area">
+                            <select name="age">
+                                <option value="">選択してください</option>
 
-                <div class="input-area">
-                   <select name="age" required>
-                    <?php foreach($ages as $value => $label): ?>
-                        <option value="<?= $value ?>"><?= $label ?></option>
-                    <?php endforeach; ?>
-                    </select>
-                </div>
-            </div>
+                                <?php foreach($ages as $value => $label): ?>
+                                    <?php if($value !== ""): ?>
+                                        <option value="<?= $value ?>"
+                                          <?= (($old['age'] ?? '') == $value) ? 'selected' : '' ?>>
+                                         <?= $label ?>
+                                        </option>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </select>
 
-                <div class="form-group">
-                    <label>性別</label>
+                            <?php if(isset($errors['age'])): ?>
+                                <p class="error"><?= htmlspecialchars($errors['age']) ?></p>
+                            <?php endif; ?>
+                        </div>
+                    </div>
 
-                     <div class="input-area radio-area">
-                        <label><input type="radio" name="gender" value="1" required>男性</label>
-                        <label><input type="radio" name="gender" value="2">女性</label>
+                    <div class="form-group">
+                        <label>性別</label>
+                        <div class="input-area radio-area">
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="gender"
+                                    value="1"
+                                    <?= (($old['gender'] ?? '') == '1') ? 'checked' : '' ?>>男性
+                            </label>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="gender"
+                                    value="2"
+                                    <?= (($old['gender'] ?? '') == '2') ? 'checked' : '' ?>>女性
+                            </label>
+                            <?php if(isset($errors['gender'])): ?>
+                                <p class="error"><?= htmlspecialchars($errors['gender']) ?></p>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>お問い合わせ内容</label>
+                        <div class="input-area">
+                            <textarea name="content" maxlength="1000"><?= htmlspecialchars($old['content'] ?? '') ?></textarea>
+                            <?php if(isset($errors['content'])): ?>
+                                <p class="error"><?= htmlspecialchars($errors['content']) ?></p>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>お問い合わせ内容</label>
-
-                    <div class="input-area">
-                        <textarea name="content" maxlength="1000" required></textarea>
-                    </div>
-                </div>
-            </div>
-            
                 <p class="confirm-message">
                     上記の内容でお間違いなければ、送信ボタンを押してください。
                 </p>
@@ -274,5 +307,6 @@ $ages = [
 </footer>
 
 <script src="work.js"></script>
+
 </body>
 </html>

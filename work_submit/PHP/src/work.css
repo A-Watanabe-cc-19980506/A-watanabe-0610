@@ -332,6 +332,16 @@ main{
     border-bottom:1px solid #c8c8c8;
 }
 
+.input-area{
+    flex:1;
+}
+
+.input-area p{
+    margin:0;
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+
 .form-group:first-child{
     border-top:none;
 }
@@ -362,6 +372,12 @@ main{
     padding:8px;
     display:flex;
     flex-direction:column;
+    word-break:break-word;
+}
+
+.input-area p{
+    margin:0;
+    white-space:pre-wrap;
 }
 
 .input-area input,
@@ -370,6 +386,11 @@ main{
     width:100%;
     box-sizing:border-box;
     border:1px solid #cccccc; 
+}
+
+.input-area p {
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .radio-area{
@@ -390,6 +411,12 @@ main{
     padding-top: 5px;
     margin: -5px 0;     
     line-height:0;   
+}
+
+.error{
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
 }
 
 /* ===============================
@@ -682,7 +709,8 @@ main{
 
 .form-group{
     display:flex;
-    height:70px; 
+    align-items:stretch;
+    min-height:70px;
 }
 
 textarea{
@@ -705,4 +733,3 @@ textarea{
     font-size:14px;
     border:1px solid #c8c8c8;
 }
-
