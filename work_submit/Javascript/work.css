@@ -134,8 +134,6 @@ body {
     opacity: 1;
   }
 }
-
-/* 4. 各アイコンの色 */
 .orange { 
   background-color: #ff8e5a;
   animation-delay: 0.2s;
@@ -151,4 +149,100 @@ body {
 
 .text-bold {
   font-weight: bold;
+}
+
+#fruit p {
+  text-align: center;
+  font-weight: bold;
+  font-size: 25px;
+}
+
+.orange2, .grape, .strawberry {
+  display: flex;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto 50px;
+  height: 650px;
+  align-items: stretch;
+}
+
+.fruit_image {
+  flex: 0 0 50%;
+  overflow: hidden;
+}
+
+.fruit_image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fruit_container {
+  flex: 0 0 50%;
+  box-sizing: border-box;
+  padding: 0 20px;
+  color: white
+}
+
+.fruit_container h3 {
+  text-align: center;
+  font-weight: bold;
+  font-size: 2.6vw;
+  margin: 0;
+  padding-top: 20px;
+}
+
+.fruit_container h4 {
+  font-weight: bold;
+  font-size: 1.6vw;
+  margin: 0;
+  padding-top: 10px;
+}
+
+.fruit_container p {
+  font-size: 1.3vw;
+  margin: 0;
+  padding-top: 10px;
+}
+
+.orange-bg { background-color: #ffa600; }
+.grape-bg { background-color: #b350ec; }
+.strawberry-bg { background-color: #e63946; }
+
+.select {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+}
+
+.select_button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: block;
+}
+.select_button:hover {
+  transform: scale(1.8);
+}
+
+.orange-button { background-color: #ffa600; }
+.grape-button  { background-color: #b350ec; }
+.strawberry-button { background-color: #e63946; }
+
+.view-box {
+  display: flex;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto 50px;
+  overflow-x: auto;
+}
+
+.view-box::-webkit-scrollbar {
+  display: none;
+}
+
+.orange2, .grape, .strawberry {
+  flex: 0 0 100%;
 }
