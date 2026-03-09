@@ -1,0 +1,54 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    font-family: sans-serif;
+    color: #111;
+}
+
+table{
+    width: 70%;
+    border-collapse: collapse;
+    background: #fff;
+}
+th,td{
+    padding: 5px 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th{
+    font-weight: bold;
+    white-space: nowrap;
+}
+.product_name{
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+td a{
+    color: #1a56db;
+}
+form{
+    margin: 0;
+}
+button{
+    border: none;
+    background: none;
+    color: #1a56db;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+}
+.back_link{
+    display: inline-block;
+    margin: 0 auto;
+    color: #1a56db;
+    text-decoration: none;
+}
+.back_area{
+    margin-top: 5px;
+    margin-left: 5px;
+}
