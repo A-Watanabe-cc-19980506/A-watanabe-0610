@@ -12,28 +12,28 @@
         @csrf
         <div class="title">
           <label class="input_label">タイトル</label>
-          <input class="input_text" name="title" value="{{ old('title') }}"  >
+          <input class="input_text" type="text" name="title" value="{{ old('title') }}" required maxlength="255">
           @error('title')
             <p class="error">{{ $message }}</p>
           @enderror
         </div>
         <div class="text">
           <label class="input_label">お知らせ内容</label>
-          <textarea class="input_text" type="text" name="text" value="{{ old('text') }}" ></textarea>
+          <textarea class="input_text" type="text" name="text" value="{{ old('text') }}" required maxlength="255"></textarea>
           @error('text')
             <p class="error">{{ $message }}</p>
           @enderror
         </div>
         <div class="start_at">
           <label class="input_label">開始日時</label>
-          <input class="input_text" type="date" name="start_at" value="{{ old('start_at') }}">
+          <input class="input_text" type="date" name="start_at" value="{{ old('start_at') }}" required>
           @error('start_at')
             <p class="error">{{ $message }}</p>
           @enderror
         </div>
         <div class="end_at">
           <label class="input_label">終了日時</label>
-          <input class="input_text" type="date" name="end_at" value="{{ old('end_at') }}">
+          <input class="input_text" type="date" name="end_at" value="{{ old('end_at') }}" required>
           @error('end_at')
             <p class="error">{{ $message }}</p>
           @enderror

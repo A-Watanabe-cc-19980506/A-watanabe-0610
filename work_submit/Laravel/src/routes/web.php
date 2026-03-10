@@ -25,9 +25,9 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(
     //管理画面TOP
     Route::get('/', [AdminController::class, 'index'])->name('index');
     //商品登録・一覧
-    Route::resource('products', ProductController::class);
+    Route::resource('products', ProductController::class)->except(['show']);
     //お知らせ登録・一覧
-    Route::resource('notifications', NotificationController::class);
+    Route::resource('notifications', NotificationController::class)->except(['show']);
 });
 
 //会員登録フロー
