@@ -5,20 +5,10 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\AdministratorController;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
 
 
 //メインページ
@@ -32,8 +22,12 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 //管理者ページ
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {
+    //管理画面TOP
     Route::get('/', [AdminController::class, 'index'])->name('index');
-    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
+    //商品登録・一覧
+    Route::resource('products', ProductController::class)->except(['show']);
+    //お知らせ登録・一覧
+    Route::resource('notifications', NotificationController::class)->except(['show']);
 });
 
 //会員登録フロー
