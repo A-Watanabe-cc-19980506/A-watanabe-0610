@@ -250,3 +250,85 @@ body {
 .orange2, .grape, .strawberry {
   flex: 0 0 100%;
 }
+
+#contact {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#contact h2 {
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+}
+.form {
+  border: 1px solid #ccc;
+  
+}
+
+.form_row {
+  display: flex;
+  border-bottom: 1px solid #ccc;
+  height: 80px;
+}
+
+.form_row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  background-color: #dceddc;
+  border-right: 1px solid #ccc;
+  width: 30%;
+  padding: 10px;
+  display: flex;
+  font-weight: bold;
+}
+
+.input_field {
+  font-family: sans-serif;
+  width: 70%;
+  padding: 10px;
+  text-align: left;
+}
+
+.example_text {
+  font-size: 9px;
+}
+
+input[type="text"], select, [type="text2"] {
+  width: 100%;
+  padding: 3px;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+input[type="text"] {
+  height: 60%;
+}
+
+select {
+  height: 50%;
+  font-size: 13px;
+}
+
+input[type="text2"] {
+  height: 60px;
+}
+
+.note {
+  margin-top: 50px;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+.submit_btn {
+  padding: 2px 6px;
+  margin-bottom: 30px;
+  background-color: #f0f0f0;
+  border: 1px solid #cccaca;
+  cursor: pointer;
+}
