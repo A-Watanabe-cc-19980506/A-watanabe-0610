@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SampleController;
+use App\Http\Controllers\AuthController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -20,3 +23,20 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+Route::group(['prefix' => '/auth', 'as' => 'auth.'], function(){
+  // ログイン画面
+  Route::get('/login', [AuthController::class, 'login'])->name('login');
+  // ログイン処理
+  Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+
+  // ↓追加
+  Route::match(['get', 'post'], '/register', [AuthController::class, 'showRegister'])->name('register');
+  Route::post('/register/confirm', [AuthController::class, 'confirm'])->name('register.confirm');
+  Route::post('/register/complete', [AuthController::class, 'complete'])->name('register.complete');
+
+  // ログアウト処理
+  Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');
