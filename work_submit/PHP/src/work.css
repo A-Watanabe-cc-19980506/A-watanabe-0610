@@ -336,12 +336,6 @@ main{
     flex:1;
 }
 
-.input-area p{
-    margin:0;
-    white-space:pre-wrap;
-    word-break:break-word;
-}
-
 .form-group:first-child{
     border-top:none;
 }
@@ -375,11 +369,6 @@ main{
     word-break:break-word;
 }
 
-.input-area p{
-    margin:0;
-    white-space:pre-wrap;
-}
-
 .input-area input,
 .input-area select,
 .input-area textarea{
@@ -388,8 +377,10 @@ main{
     border:1px solid #cccccc; 
 }
 
-.input-area p {
-    word-break: break-word;
+.input-area p{
+    margin:0;
+    white-space:pre-wrap;
+    word-break:break-word;
     overflow-wrap: break-word;
 }
 
