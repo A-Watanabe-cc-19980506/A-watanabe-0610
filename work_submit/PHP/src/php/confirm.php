@@ -1,6 +1,10 @@
 <?php
   session_start();
 
+  if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    header('Location: work.php');
+    exit;
+  }
   function h($str){
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
   }
@@ -12,10 +16,16 @@
 
   $errors = [];
 
-  if($name === '') $errors[]='お名前は必須です';
-  if($age === '') $errors[]='年齢は必須です';
-  if($gender === '') $errors[]='性別は必須です';
-  if($content === '') $errors[]='内容は必須です';
+  if($name === '') $errors['name'] = 'この項目は必須です。';
+  if($age === '') $errors['age'] = 'この項目は必須です。';
+  if($gender === '') $errors['gender'] = 'この項目は必須です。';
+  if($content === '') $errors['content'] = 'この項目は必須です。';
+
+  if($errors){
+    $_SESSION['errors'] = $errors;
+    header('Location: work.php#main_form');
+    exit;
+  }
 
   $ages = [
   '1'=>'20歳未満',
@@ -53,16 +63,6 @@
 
   <body>
 
-    <?php if($errors): ?>
-
-    <?php foreach($errors as $e){ ?>
-    <p style="color:red"><?php echo h($e); ?></p>
-    <?php } ?>
-
-    <a href="form.php#main_form">戻る</a>
-
-    <?php else: ?>
-
     <form id="conf_item" action="complete.php" method="post">
       <div class="conf_contents">
         <div class="form_row">
@@ -92,17 +92,15 @@
             <?php echo nl2br(h($content)); ?>
           </div>
         </div>
+      </div> 
+
+      <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+
+      <div class="button_div">
+        <button type="submit">送信</button>  
+        <button type="submit" formaction="work.php#main_form">戻る</button>
       </div>
-    </form>  
-
-    <p class="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-
-    <form class="button_div" method="post">
-      <button formaction="complete.php">送信</button>  
-      <button formaction="work.php#main_form">戻る</button>
     </form>
-
-    <?php endif; ?>
 
   </body>
 </html>
