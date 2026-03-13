@@ -207,7 +207,7 @@
           <div class="form_row">
             <div class="form_item"><strong>お名前</strong></div>
             <div class="form_content">
-              <input class="form_input" type="text" name="name" value="<?php echo h($_SESSION['name'] ?? $_POST['name'] ?? ''); ?>" required maxlength="30">
+              <input class="form_input" type="text" name="name" value="<?php echo h($_POST['name'] ?? ''); ?>" required maxlength="30">
               
               <?php if(!empty($errors['name'])): ?>
               <p class="error_text">この項目は必須です。</p>
@@ -232,7 +232,7 @@
                   '6' => '60〜69歳',
                   '7' => '70歳以上'
                 ];
-                $selectedAge = $_SESSION['age'] ?? $_POST['age'] ?? '1';
+                $selectedAge =$_POST['age'] ?? '1';
                 
                 foreach ($ages as $key => $label) {
                   $selected = ($selectedAge == $key) ? 'selected' : '';
@@ -248,12 +248,17 @@
           <div class="form_row">
             <div class="form_item"><strong>性別</strong></div>
             <div class="form_content">
+              <?php
+                $selectedGender = $_POST['gender'] ?? '';
+              ?>
               <div>
-                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" <?php if(($_SESSION['gender'] ?? $_POST['gender'] ?? '') === '1') echo 'checked'; ?>required>
+                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" 
+                <?php if($selectedGender == '1') echo 'checked'; ?> required>
                 <label for="radio1">男性</label>
               </div>
               <div>
-                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" <?php if(($_SESSION['gender'] ?? $_POST['gender'] ?? '') === '2') echo 'checked'; ?>required>
+                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" 
+                <?php if($selectedGender == '2') echo 'checked'; ?> required>
                 <label for="radio2">女性</label>
               </div>
 
@@ -268,7 +273,7 @@
           <div class="form_row">
             <div class="form_item"><strong>お問い合わせ内容</strong></div>
             <div class="form_content">
-              <textarea class="form_textarea" name="content" required maxlength="1000"><?php echo h($_SESSION['content'] ?? $_POST['content'] ?? ''); ?></textarea>
+              <textarea class="form_textarea" name="content" required maxlength="1000"><?php echo h($_POST['content'] ?? ''); ?></textarea>
               <?php if(!empty($errors['content'])): ?>
               <p class="error_text">この項目は必須です。</p>
               <?php endif; ?>

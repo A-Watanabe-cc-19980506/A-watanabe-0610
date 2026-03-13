@@ -1,7 +1,10 @@
 <?php
   session_start();
 
+   /* POST以外でリダイレクト */
   if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    session_unset();
+    session_destroy();
     header('Location: work.php');
     exit;
   }
@@ -38,19 +41,6 @@
   ];
 
   $genderText = ($gender==='1') ? '男性':'女性';
-
-  /* 戻るとき値保存 */
-  $_SESSION['name']=$name;
-  $_SESSION['age']=$age;
-  $_SESSION['gender']=$gender;
-  $_SESSION['content']=$content;
-
-  /* POST以外でリダイレクト */
-  if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-    header('Location: work.php');
-    exit;
-  }
-
 ?>
 
 <!DOCTYPE html>
@@ -64,6 +54,12 @@
   <body>
 
     <form id="conf_item" action="complete.php" method="post">
+
+      <input type="hidden" name="name" value="<?php echo h($name); ?>">
+      <input type="hidden" name="age" value="<?php echo h($age); ?>">
+      <input type="hidden" name="gender" value="<?php echo h($gender); ?>">
+      <input type="hidden" name="content" value="<?php echo h($content); ?>">
+
       <div class="conf_contents">
         <div class="form_row">
           <div class="form_item"><strong>お名前</strong></div>

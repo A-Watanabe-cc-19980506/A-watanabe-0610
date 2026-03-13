@@ -1,14 +1,15 @@
 <?php
     session_start();
 
-    $name = $_SESSION['name'] ?? '';
-
-    session_destroy();
-
     if($_SERVER['REQUEST_METHOD'] !== 'POST'){
         header('Location: work.php');
         exit;
     }
+    
+    $name = $_SESSION['name'] ?? '';
+
+    session_unset();
+    session_destroy();
     ?>
 
 <!DOCTYPE html>
