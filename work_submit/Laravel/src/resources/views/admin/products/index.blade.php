@@ -23,8 +23,8 @@
       @foreach ($products as $product)
       <tr>
         <td>{{ $product->id }}</td>
-        <td class="ellipsis_200px">{{ $product->name }}</td>
-        <td>{{ $product->category }}</td>
+        <td class="ellipsis_200px" title="{{ $product->name }}">{{ $product->name }}</td>
+        <td>{{ $product->category->category ?? '未設定' }}</td>
         <td>{{ $product->price }}</td>
         <td>
         <a href="{{ route('admin.products.edit', $product->id) }}">詳細</a>

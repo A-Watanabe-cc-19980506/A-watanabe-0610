@@ -59,6 +59,12 @@ p {
     font-size: 0.85rem;
 }
 
+.notification_table {
+    width: 100%;     
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
 .notification_table th {
     text-align: left;
     padding-right: 60px;
@@ -126,4 +132,12 @@ p {
     text-decoration: underline;
     font-size: inherit;
     cursor: pointer;
+}
+
+.title-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 200px; 
+  cursor: default;
 }

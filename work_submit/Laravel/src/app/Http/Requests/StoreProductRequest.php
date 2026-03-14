@@ -23,7 +23,7 @@ class StoreProductRequest extends FormRequest {
 
   public function rules() {
     return [
-      'category_id' => 'required|exists:categories,id',
+      'category_id' => 'required',
       'name'        => 'required|max:255',
       'price'       => 'required|regex:/^[1-9][0-9]{0,8}$/',
       'image_path'  => 'required|image'
@@ -33,7 +33,6 @@ class StoreProductRequest extends FormRequest {
   public function messages() {
     return [
       'category_id.required' => 'カテゴリは必ず入力してください。',
-      'category_id.exists'   => '存在しないカテゴリです。',
 
       'name.required'        => '商品名は必ず入力してください。',
       'name.max'             => '商品名は255文字以内で入力してください。',

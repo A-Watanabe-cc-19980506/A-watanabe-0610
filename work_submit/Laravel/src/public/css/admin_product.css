@@ -59,6 +59,12 @@ p{
     font-size: 0.85rem;
 }
 
+.product_table {
+    width: 100%;     
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
 .product_table th{
     text-align: left;
     padding-right: 40px;
@@ -80,6 +86,7 @@ p{
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    cursor: default;
 }
 
 .link_button {

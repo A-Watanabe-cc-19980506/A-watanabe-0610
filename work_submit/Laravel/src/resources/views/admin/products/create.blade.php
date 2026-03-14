@@ -16,9 +16,12 @@
       <label class="input_label" for="category_id">カテゴリ</label>
 
       <select class="text_input_w100" name="category_id" required>
-        <option value="1">ファッション</option>
-        <option value="2">ホビー</option>
-        <option value="3">書籍</option>
+        <option value="">選択してください</option>
+        @foreach ($categories as $category)
+        <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+        {{ $category->category }}
+        </option>
+        @endforeach
       </select>
 
       @error('category_id')
@@ -48,7 +51,7 @@
 
       <input class="submit_btn" type="submit" value="登録">
     </form>
-
+    <br>
     <div class="back_btn">
       <a href="{{ route('admin.index') }}">戻る</a>
     </div>

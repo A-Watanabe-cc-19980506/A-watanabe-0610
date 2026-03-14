@@ -12,13 +12,13 @@ use Illuminate\Support\Facades\Storage;
 class ProductController extends Controller {
 
   public function create() {
-    // $categories = Category::all()->toArray();
+    $categories = Category::all();
     // return view('admin.product.create', compact('categories'));
-    return view('admin.products.create');
+    return view('admin.products.create', compact('categories'));
   }
 
   public function index() {
-    $products = Product::all();
+    $products = Product::with('category')->get();
     return view('admin.products.index', compact('products'));
   }
 
@@ -44,17 +44,21 @@ class ProductController extends Controller {
 
   public function edit($id) {
     $product = Product::findOrFail($id);
+    $categories = Category::all();
 
-    return view('admin.products.edit', compact('product'));
+    return view('admin.products.edit', compact('product','categories'));
   }
 
   public function update(UpdateProductRequest $request, $id) {
     $product = Product::findOrFail($id);
 
-    $product->update([
-      'name'  => $request->name,
-      'price' => $request->price,
-    ]);
+    $inputs =$request->all();
+    
+    if ($request->hasFile('image_path')) {
+      $inputs['image_path'] = $request->file('image_path')->store('product', 'public');
+    }
+    
+    $product->update($inputs);
 
     return redirect()->route('admin.products.index');
   }

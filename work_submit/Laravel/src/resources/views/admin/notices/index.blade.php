@@ -24,7 +24,7 @@
 
       <tr>
         <td>{{ $notice->id }}</td>
-        <td>{{ $notice->title }}</td>
+        <td><div class="title-ellipsis" title="{{ $notice->title}}">{{ $notice->title }}</div></td>
         <td>{{ $notice->start_at }}</td>
         <td>{{ $notice->end_at }}</td>
         <td>
