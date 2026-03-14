@@ -1,6 +1,4 @@
-*,
-*::before,
-*::after{
+*,*::before,*::after{
     box-sizing: border-box;
 }
 body{
@@ -18,26 +16,23 @@ ul{
 }
 .header{
     width: 100%;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid #d9d9d9;
 }
 .header_top{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 30px 10px 30px;
+    padding: 14px 22px 10px;
 }
-
 .head_logo a{
-    font-size: 28px;
+    font-size: 30px;
     color: #222;
 }
-
 .top_nav_list{
     display: flex;
     align-items: center;
-    gap: 50px;
+    gap: 48px;
 }
-
 .top_nav_list a,.logout{
     font-size: 16px;
     color: #000;
@@ -47,25 +42,27 @@ ul{
     font: inherit;
     padding: 0;
 }
-.header_bottom {
-    padding: 0 80px;
+.header_bottom{
+    padding: 0 30px;
 }
-.bottom_nav_list {
+.bottom_nav_list{
     display: flex;
-    gap: 100px;
+    gap: 48px;
 }
-.bottom_nav_list li a {
+.bottom_nav_list li a{
     display: inline-block;
-    padding: 15px 10px 15px 0;
+    min-width: 140px;
+    text-align: center;
+    padding: 16px 0 14px;
     font-size: 18px;
     font-weight: bold;
-    color: #777;
+    color: #7a7a7a;
     position: relative;
 }
-.bottom_nav_list li a.active {
+.bottom_nav_list li a.active{
     color: #666;
 }
-.bottom_nav_list li a.active::after {
+.bottom_nav_list li a.active::after{
     content: "";
     position: absolute;
     left: 50%;
@@ -74,4 +71,170 @@ ul{
     width: 190px;
     height: 3px;
     background-color: red;
+}
+.bottom_nav_list li a:not(.active):hover {
+    background-color: #e0dcdc;
+}
+.product_container{
+    max-width: 1420px;
+    margin: 56px auto 0;
+    padding: 0 70px 50px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 70px;
+    row-gap: 40px;
+}
+.product_card_link{
+    display: block;
+    color: inherit;
+}
+.product_card{
+    background: #fff;
+}
+.image_area{
+    background: #efefef;
+    padding: 20px 0;
+}
+.product_image,.category_image{
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    display: block;
+}
+.product_text{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0 0 0;
+}
+.product_name{
+    margin: 0;
+    max-width: 190px;
+    font-size: 17px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.product_price{
+    margin: 0;
+    font-size: 17px;
+}
+.product_show_container{
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+.show_image_area{
+    background-color: #efefef;
+    padding: 200px 0 200px;
+    display: flex;
+    align-items: flex-end;
+}
+.show_product_image{
+    width: 100%;
+    height: 415px;
+    object-fit: cover;
+    display: block;
+}
+.show_text_area{
+    background-color:white;
+    padding: 40px 50px 0 15px;
+}
+.show_product_name{
+    margin: 0 0 28px;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.3;
+    word-break: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.show_product_price{
+    margin: 0 0 58px;
+    font-size: 25px;
+    font-weight: normal;
+    color: red;
+}
+.show_product_price span{
+    font-size: 18px;
+    color: #333;
+    margin-left: 2px;
+}
+.show_notice_title{
+    margin: 0 0 18px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #111;
+}
+.show_notice_list{
+    margin: 0 0 54px;
+    padding: 0;
+    list-style: none;
+}
+.show_notice_list li{
+    margin-bottom: 14px;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #222;
+}
+.btn{
+    display: block;
+    text-decoration: underline;
+    width: 100%;
+    background-color: red;
+    color: #fff;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px 0;
+}
+.favorite_form{
+    margin: 0 0 18px;
+}
+.favorite_button{
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 30px;
+    line-height: 1;
+    color: red;
+    cursor: pointer;
+    font-family: inherit;
+}
+.favorite_button:hover{
+    opacity: 0.8;
+}
+.tab_content{
+    display: none;
+}
+.tab_content.active{
+    display: block;
+}
+.favorite_message{
+    margin-left: 10px;
+    font-size: 20px;
+    white-space: nowrap;
+}
+.category_show_title{
+    margin-top: 50px;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.3;
+    text-align: center;
+}
+.favorite_button{
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+.favorite_button{
+    color: black;
+}
+.favorite_button.is-favorite{
+    color: red;
 }

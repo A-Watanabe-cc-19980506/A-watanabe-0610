@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>商品詳細</title>
-    <link rel="stylesheet" href="{{ asset('css/product_edit.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/product_edit.css') }}">
 </head>
 <body>
     <div class="container">

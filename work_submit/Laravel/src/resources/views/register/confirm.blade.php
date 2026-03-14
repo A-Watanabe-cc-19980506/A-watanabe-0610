@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>確認画面</title>
-    <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/register/confirm.css') }}">
 </head>
 <body>
     <div class="container">

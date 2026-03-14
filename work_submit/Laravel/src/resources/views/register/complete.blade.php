@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>完了画面</title>
-    <link rel="stylesheet" href="{{ asset('css/completed.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/register/complete.css') }}">
 </head>
 <body>
     <div class="container">
