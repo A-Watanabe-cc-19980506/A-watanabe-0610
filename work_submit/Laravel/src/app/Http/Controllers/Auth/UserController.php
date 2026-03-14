@@ -9,7 +9,7 @@ class UserController extends Controller {
     return view('user.user');
   }
 
-  public function info() {
-    return view('user.info');
+  public function index() {
+    return view('user.index');
   }
 }
