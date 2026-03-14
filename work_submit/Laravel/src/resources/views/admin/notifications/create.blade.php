@@ -3,7 +3,7 @@
     <title>お知らせ追加</title>
     <link rel="stylesheet" href="{{ asset('/css/admin_product.css') }}">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/notification_create.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/notification_create.css') }}">
   </head>
   <body>
   <body>
@@ -19,7 +19,7 @@
         </div>
         <div class="text">
           <label class="input_label">お知らせ内容</label>
-          <textarea class="input_text" type="text" name="text" value="{{ old('text') }}" required maxlength="255"></textarea>
+          <textarea class="input_text" type="text" name="text" rows="10" value="{{ old('text') }}" required maxlength="255"></textarea>
           @error('text')
             <p class="error">{{ $message }}</p>
           @enderror

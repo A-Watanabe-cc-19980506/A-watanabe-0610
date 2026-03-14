@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>お知らせ詳細</title>
-    <link rel="stylesheet" href="{{ asset('css/notification_edit.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/notification_edit.css') }}">
 </head>
 <body>
     <div class="container">
