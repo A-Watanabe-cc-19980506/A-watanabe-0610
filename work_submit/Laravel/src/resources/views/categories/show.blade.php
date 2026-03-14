@@ -12,7 +12,7 @@
                         </div>
                         <div class="product_text">
                             <h3 class="product_name">{{ $product->name }}</h3>
-                            <p class="product_price">¥{{ number_format($product->price) }}</p>
+                            <p class="product_price">¥{{ number_format($product->taxed_price) }}</p>
                         </div>
                     </div>
                 </a>
