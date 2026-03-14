@@ -12,3 +12,15 @@ const obs = new IntersectionObserver(entries => {
 });
 document.querySelectorAll('.explain_area').forEach(el => obs.observe(el));
 // 文字が出てくるexplain_area
+
+// ギャラリー切り替える
+const slider = document.getElementsByClassName('slider_div');
+const button = document.getElementsByClassName('select_button');
+    for (let j = 0; j < button.length; j++) {
+        button[j].addEventListener('click',function() {
+            for (let i = 0; i < slider.length; i++) {
+                slider[i].classList.add('slider_div_hide');
+            }
+            slider[j].classList.remove('slider_div_hide');
+        });
+    }
