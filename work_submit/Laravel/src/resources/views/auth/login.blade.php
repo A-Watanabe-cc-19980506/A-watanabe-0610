@@ -11,7 +11,7 @@
 <body>
   <div id="container">
     <p class="title">ログイン</p>
-    <form method="post" action="{{route('login')}}">
+    <form method="post" action="{{route('login')}}" autocomplete="off">
 
       @if ($errors->any())
         <p class="error">入力された情報に誤りがあります。</p>
