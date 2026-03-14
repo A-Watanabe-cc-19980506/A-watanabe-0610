@@ -214,7 +214,7 @@ $ages = [
     <!-- contact -->
     <section id="contact_section" class="section-block">
         <h2 class="section-title">お問い合わせ</h2>
-          <div class="contact-wrapper">
+        <div class="contact-wrapper">
             <form class="contact-form" action="confirm.php" method="post">
                 <div class="form-box">
 
@@ -225,8 +225,8 @@ $ages = [
                                 type="text"
                                 name="name"
                                 maxlength="30"
-                                value="<?= htmlspecialchars($old['name'] ?? '') ?>">
-                            <?php if(isset($errors['name'])): ?>
+                                value="<?= htmlspecialchars($old['name'] ?? '') ?>"
+                                required> <?php if(isset($errors['name'])): ?>
                                 <p class="error"><?= htmlspecialchars($errors['name']) ?></p>
                             <?php endif; ?>
                             <p class="note">例)山田 太郎</p>
@@ -235,11 +235,8 @@ $ages = [
 
                     <div class="form-group">
                         <label>ご年齢</label>
-
                         <div class="input-area">
-                            <select name="age">
-                                <option value="">選択してください</option>
-
+                            <select name="age" required> <option value="">選択してください</option>
                                 <?php foreach($ages as $value => $label): ?>
                                     <?php if($value !== ""): ?>
                                         <option value="<?= $value ?>"
@@ -249,7 +246,6 @@ $ages = [
                                     <?php endif; ?>
                                 <?php endforeach; ?>
                             </select>
-
                             <?php if(isset($errors['age'])): ?>
                                 <p class="error"><?= htmlspecialchars($errors['age']) ?></p>
                             <?php endif; ?>
@@ -264,8 +260,8 @@ $ages = [
                                     type="radio"
                                     name="gender"
                                     value="1"
-                                    <?= (($old['gender'] ?? '') == '1') ? 'checked' : '' ?>>男性
-                            </label>
+                                    <?= (($old['gender'] ?? '') == '1') ? 'checked' : '' ?>
+                                    required>男性 </label>
                             <label>
                                 <input
                                     type="radio"
@@ -282,8 +278,7 @@ $ages = [
                     <div class="form-group">
                         <label>お問い合わせ内容</label>
                         <div class="input-area">
-                            <textarea name="content" maxlength="1000"><?= htmlspecialchars($old['content'] ?? '') ?></textarea>
-                            <?php if(isset($errors['content'])): ?>
+                            <textarea name="content" maxlength="1000" required><?= htmlspecialchars($old['content'] ?? '') ?></textarea> <?php if(isset($errors['content'])): ?>
                                 <p class="error"><?= htmlspecialchars($errors['content']) ?></p>
                             <?php endif; ?>
                         </div>
