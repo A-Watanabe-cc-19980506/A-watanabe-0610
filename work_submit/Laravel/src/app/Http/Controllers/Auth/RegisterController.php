@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Http\Request;
 
 class RegisterController extends Controller
 {
@@ -20,7 +19,7 @@ class RegisterController extends Controller
 
         return view('auth.confirm', compact('validated'));
     }
-    public function complete(Request $request)
+    public function complete(RegisterRequest $request)
 {
     $request->validate([
         'email' => 'required|email',
@@ -37,7 +36,7 @@ class RegisterController extends Controller
 
     $user->password = Hash::make($request->password);
 
-    $user->role = 0;
+    $user->role = User::ROLE_USER;
     
     $user->save();
 

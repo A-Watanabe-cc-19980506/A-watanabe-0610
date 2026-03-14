@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -13,21 +12,8 @@ class LoginController extends Controller
     {
         return view('auth.login');
     }
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        // ===== バリデーション =====
-        $request->validate(
-            [
-                'email' => ['required', 'email'],
-                'password' => ['required'],
-            ],
-            [
-                'email.required' => 'メールアドレスは必ず入力してください。',
-                'email.email' => '正しいメールアドレス形式で入力してください。',
-                'password.required' => 'パスワードは必ず入力してください。',
-            ]
-        );
-
         $credentials = $request->only('email', 'password');
 
         // ===== 認証処理 =====
@@ -49,7 +35,7 @@ class LoginController extends Controller
         ]);
     }
 
-    public function logout(Request $request)
+    public function logout(LoginRequest $request)
     {
         Auth::logout();
 
