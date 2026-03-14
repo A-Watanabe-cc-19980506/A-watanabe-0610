@@ -8,4 +8,8 @@ class UserController extends Controller {
   public function user() {
     return view('user.user');
   }
+
+  public function index() {
+    return view('user.index');
+  }
 }

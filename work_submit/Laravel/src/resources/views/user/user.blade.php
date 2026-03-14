@@ -20,13 +20,13 @@
     <div class="end-section">
       <ul class="header_ul">
         @guest
-          <li class="header_li"><a class="li_a" href="{{route('info')}}">お知らせ</a></li>
+          <li class="header_li"><a class="li_a" href="{{route('index')}}">お知らせ</a></li>
           <li class="header_li"><a class="li_a" href="{{route('login')}}">ログイン</a></li>
           <li class="header_li"><a class="li_a" href="{{route('register.form')}}">会員登録</a></li>
         @endguest
 
         @auth
-          <li class="header_li"><a class="li_a" href="{{route('info')}}">お知らせ</a></li>
+          <li class="header_li"><a class="li_a" href="{{route('index')}}">お知らせ</a></li>
           <form method="post" action="{{route('logout')}}">
             @csrf
             <button type="submit" class="li_a" style="background:none;border:none;cursor:pointer;">

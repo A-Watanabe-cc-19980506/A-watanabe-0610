@@ -47,3 +47,5 @@ Route::post('/confirm',[RegisterController::class,'confirm']) -> name('register.
 
 Route::post('/complete',[RegisterController::class,'complete']) -> name('register.complete');
 
+Route::get('/user',[UserController::class,'index']) -> name('index');
+
