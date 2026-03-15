@@ -141,6 +141,7 @@ body {
     opacity: 1;
   }
 }
+
 .orange { 
   background-color: #ff8e5a;
   animation-delay: 0.2s;
@@ -151,6 +152,21 @@ body {
 }
 .green  {
   background-color: #dbe7e0;
+  animation-delay: 0.5s;
+}
+
+.text_orange, .text_pink, .text_green {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.text_orange { 
+  animation-delay: 0.2s;
+}
+.text_pink   {
+  animation-delay: 0.3s;
+}
+.terxt_green  {
   animation-delay: 0.5s;
 }
 
