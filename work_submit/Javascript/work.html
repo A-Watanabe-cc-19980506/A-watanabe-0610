@@ -129,18 +129,18 @@
     </div>
     <div id="contact">
       <h2>お問い合わせ</h2>
-      <div class="form">
+      <form action="#" method="POST" class="form">
         <div class="form_row" >
           <div class="label">お名前</div>
           <div class="input_field">
-            <input type="text">
+            <input type="text" name="username">
             <span class="example_text">例)山田 太郎</span>
           </div>
         </div>
         <div class="form_row">
           <div class="label">ご年齢</div>
           <div class="input_field">
-            <select>
+            <select name="age">
               <option>20歳未満</option>
               <option>20～29歳</option>
               <option>30～39歳</option>
@@ -161,13 +161,12 @@
         <div class="form_row">
           <div class="label">お問い合わせ内容</div>
           <div class="input_field">
-            <textarea class="text2"></textarea>
+            <textarea class="text2" name="message"></textarea>
           </div>
         </div>
-      </div>
       <p class="note">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
       <button type="submit" class="submit_btn">送信</button>
-    </div>
+      </form>
     </div>
     <script src="work.js"></script>
   </body>
