@@ -726,6 +726,39 @@ Route::delete('/products/{product}', [ProductController::class, 'destroy']);
 
 ---
 
+#### POST専用ルートにGETでアクセスしたときにLaravelのエラー画面が出る
+
+**間違い方**
+
+`/logout` は `Route::post()` のみ定義されているため、ブラウザのアドレスバーから直接アクセスすると以下のエラーが表示される。
+
+```
+Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException
+The GET method is not supported for this route. Supported methods: POST.
+http://localhost:8081/logout
+```
+
+フレームワークの素のエラー画面が出ることはセキュリティ上（サーバー情報の露出）・UX上（ユーザーが混乱する）どちらも望ましくない。
+
+**修正案**
+
+GETルートを別途定義し、適切な画面にリダイレクトする。
+
+```php
+// POST /logout → ログアウト処理（既存）
+Route::post('/logout', [LoginController::class, 'logout']);
+
+// GET /logout → トップにリダイレクト
+Route::get('/logout', fn() => redirect()->route('user.top'));
+```
+
+**チェックポイント**
+
+- ログアウト以外にも、POST/DELETE専用のルートにGETで直アクセスしたときのふるまいを確認する
+- カスタムエラービュー（`resources/views/errors/405.blade.php`）を用意してアプリ全体の405エラーを統一的に処理する方法もある
+
+---
+
 #### 不要なルートを残す・スコープ外のルートを先行実装
 
 **間違い方**
