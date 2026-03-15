@@ -1,5 +1,4 @@
 // 文字が出てくるexplain_area
-
 const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {

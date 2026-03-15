@@ -1,7 +1,9 @@
 /* フォント指定 */
 body {
     font-family: Serif;
-    
+}
+* {
+    box-sizing: border-box;
 }
 html {
     scroll-padding-top: 72px;
@@ -20,7 +22,7 @@ html {
 }
 
 .logo_div {
-    height: 102%;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -33,8 +35,7 @@ html {
 }
 
 .inner_global_nav {
-    margin: 11px 20px 0 0;
-    
+    margin: 10px 20px 0 0;
 }
 
 .link_collection {
@@ -46,6 +47,7 @@ html {
 
 .global_link {
     padding: 0 15px;
+    list-style-position: unset;
 }
 
 .global_anchor {
@@ -80,7 +82,7 @@ html {
     font-weight: bold;
     color:white;
 }
-
+/* テキストがフェードインしてくるアニメーション */
 .top_text_animation {
     opacity: 0;
     animation: fadeIn 3s ease-out forwards;
@@ -139,7 +141,7 @@ html {
 .bg_color_3 {
     background-color: #D5EAD8;
 }
-
+/* 円のタイトルとアニメーション*/
 .circle_title_after_1 {
     opacity: 1;
     animation: fadeIn 1s ease-out forwards;
@@ -170,11 +172,11 @@ html {
     opacity: 0;
     transition: opacity 3s ease;
 }
-/* JSで追加 */
+/* JSで説明文の追加のアニメーション */
 .explain_area.active {
     opacity: 1;
 }
-
+/* 果物紹介ギャラリー */
 .gallery {
     width: 90%;
     height: 75vh;
@@ -203,7 +205,7 @@ html {
     padding: 0 20px;
     box-sizing: border-box;
 }
-
+/* 果物説明の背景の色 */
 .slider_content_1 {
     background-color: orange;
 }
@@ -213,20 +215,20 @@ html {
 .slider_content_3 {
     background-color: #dc143c;
 }
-
+/* 果物紹介のタイトル */
 .content_title {
     text-align: center;
     color: white;
     font-size: 2.6vw;
     margin: 20px 0 0 0;
 }
-
+/* 果物紹介のサブタイトル */
 .content_subtitle {
     color: white;
     font-size: 1.6vw;
     margin: 0;
 }
-
+/* 果物紹介の説明文 */
 .content_ul {
     list-style: none;
     padding: 0;
@@ -237,14 +239,11 @@ html {
     margin: 0;
     padding-bottom: 10px;
 }
-/* jsで他を隠す */
+/* JSで表示したい要素を表示して、他を隠す */
 .slider_div_hide {
     display: none;
 }
-._hide {
-    display: none;
-}
-
+/* ギャラリーの選択エリア*/
 .select_area {
     width: 50%;
     height: 50px;
@@ -252,6 +251,7 @@ html {
     display: flex;
     justify-content: center;
 }
+/* ボタンのエリア */
 .select_button {
     width: 20px;
     height: 20px;
@@ -259,6 +259,7 @@ html {
     margin: auto;
     border: none;
 }
+/* ボタンをホバーしたときに大きくなる要素 */
 .select_button:hover {
     width: 40px;
     height: 40px;
@@ -268,6 +269,7 @@ html {
 .button_cover {
     width: 90px;
 }
+/* ボタンの色 */
 .select_1{
     background-color: orange
 }
@@ -277,21 +279,26 @@ html {
 .select_3{
     background-color: #dc143c
 }
-
+/* お問い合わせフォーム */
 .inquiry {
     width: 100%;
     margin: auto;
 }
-
+/* フォーム全体 */
 .main_form {
     margin: auto;
     width: 90%;
 }
-
+/* フォームの区分け */
 .form_row {
     display: flex;
     height: 80px;
 }
+/* 最後の線 */
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+/* 左側の要素 */
 .form_item {
     padding: 10px;
     width: 30%;
@@ -303,7 +310,16 @@ html {
     width: 100%;
     height: 50%;
     border: solid 1px silver;
+    box-sizing: border-box;
 }
+/* 性別のところに変なスペースがあったのを直す */
+input[type="radio"] {
+    margin-right: 0;
+}
+.form_radio {
+    box-sizing: border-box;
+}
+/* 右側の要素 */
 .form_content {
     padding: 10px;
     width: 70%;
@@ -312,21 +328,23 @@ html {
     border-right: 1px solid silver;
     font-family: sans-serif;
 }
+/* 名前の入力欄の下にある例の文字サイズ */
 .form_text {
     font-size: 8px;
 }
-
+/* 年齢のセレクター */
 .form_select {
     width: 100%;
     height: 50%;
     border: 1px solid silver;
 }
+/* お問い合わせ内容の入力欄 */
 .form_textarea {
     width: 100%;
-    height: 100%;
+    height: 90%;
     resize: none;
     border: 1px solid silver;
-    border-bottom: 1px solid silver;
+    box-sizing: border-box;
 }
 .confirm_text {
     margin-top: 50px;
@@ -337,3 +355,68 @@ html {
     margin: 30px auto;
     text-align: center;
 }
+.form_button {
+    border:1px solid silver;
+}
+footer {
+    border-top: 1px solid silver;
+}
+.footer_text {
+    text-align: center;
+    line-height: 25px
+}
+/* ハンバーガー */
+#nav-drawer {
+    position: fixed;
+}
+.nav_unshown {
+    display: none;
+}
+#nav-open span, #nav-open span:before, #nav-open span:after {
+    position: absolute;
+    height: 3px;
+    width: 25px;
+    border-radius: 3px;
+    background: #555;
+    display: block;
+    content: '';
+    cursor: pointer;
+}
+#nav-open span:before {
+    bottom: -8px;
+}
+#nav-open span:after {
+    bottom: -16px;
+}
+#nav-close {
+    display: none;
+    position: fixed;
+    z-index: 99;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    transition: .3s ease-in-out;
+}
+#nav-content {
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 10%;
+    background: #fff;
+    transition: .3s ease-in-out;
+    transform: translateX(-105%);
+    display: flex;
+    justify-content: center;
+}
+#nav-input:checked~#nav-content {
+    -webkit-transform: translateX(0%);
+    transform: translateX(0%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, 15)
+}
+/* /ハンバーガー */
