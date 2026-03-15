@@ -1,3 +1,10 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
 /* 画面全体のフォントをSerifに統一 */
 body {
   font-family: serif;
@@ -265,7 +272,6 @@ body {
 }
 .form {
   border: 1px solid #ccc;
-  
 }
 
 .form_row {
