@@ -43,8 +43,14 @@
         </div>
         <label class="input_label" for="email">メールアドレス</label>
         <input class="text_input_w100" id="email" type="email" name="email" required value="{{ old('email')}}">
+        @error('email')
+        <li class="error_msg">{{ $message }}</li>
+        @enderror
         <label class="input_label" for="password">パスワード</label>
         <input class="text_input_w100" id="password" value="" type="password" name="password" required>
+        @error('password')
+        <li class="error_msg">{{ $message }}</li>
+        @enderror
         <input class="submit_btn" type="submit">
        </form>
      </div>

@@ -7,10 +7,10 @@
   <body>
     <div id="container">
         <p class="title">ログイン</p>
-        <form method="post" action="{{ route('login') }}"> @csrf
+        <form method="POST" action="{{ route('login.submit') }}"> @csrf
           <label class="input_label" for="email">メールアドレス</label>
           <br>
-          <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" value="" required>
+          <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" required>
              <br>
           <label class="input_label" for="password">パスワード</label>
              <br>

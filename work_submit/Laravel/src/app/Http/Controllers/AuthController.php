@@ -10,20 +10,28 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('admin');
+        return view('login');
     }
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-       
-        //管理者
-        if (Auth::check() && Auth::id() ==1){
-            return redirect()->route('admin');
-        }
-        //管理者以外
-        elseif (Auth::check()){
-            return redirect()->route('members_top');
-        }
-    }
+        $credential = $request->only('email', 'password');
+
+        //ログイン認証
+        if (Auth::attempt($credential)){
+            $request->session()->regenerate();
+            //管理者
+              if (Auth::user()->role == 1){
+              return redirect()->route('admin.index');
+             }else {
+              return redirect()->route('members.top');
+             }
+             }
+        //エラー
+        return back ()->withErrors([
+            'email' => '入力された情報に誤りがあります。',
+        ])->withInput();
+    } 
+
 	public function logout(Request $request)
     {
         Auth::logout();

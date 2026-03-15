@@ -8,7 +8,7 @@
     <header class="top_area">
       <div class="header_list">
         <div class="start-section">
-          <a href="{{ route('toppage') }}"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
+          <a href="{{ route('admin.top') }}"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
         </div>
         <div class="center-section">
         </div>
@@ -16,7 +16,7 @@
           <ul class="header_ul">
              <li class="header_li"><a class="li_a" href="/notification_list">お知らせ</a></li>
              <li class="header_li"><a class="li_a" href="/admin">管理画面</a></li>
-              <li class="header_li"><a class="li_a" href="">ログアウト</a></li>
+              <li class="header_li"><a class="li_a" href="{{ route('guest.top') }}">ログアウト</a></li>
           </ul>  
         </div>
       </div>

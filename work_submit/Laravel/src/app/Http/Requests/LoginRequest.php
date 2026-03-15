@@ -16,10 +16,6 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return[
-            'last_name_kana' => 'required|max:30|regex:/^[ア-ン゛゜ァ-ォャ-ョー]+$/u',
-            'first_name_kana' => 'required|max:30|regex:/^[ア-ン゛゜ァ-ォャ-ョー]+$/u',
-            'last_name_kanji' => 'required|max:30',
-            'first_name_kanji' => 'required|max:30',
             'email' => 'required|email',
             'password' => 'required|between:7,50',
         ];

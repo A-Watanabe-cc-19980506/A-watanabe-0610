@@ -24,4 +24,12 @@ class RegistrationRequest extends FormRequest
             'password' => 'required|between:7,50',
         ];
     }
+        public function messages()
+    {
+    return [
+        'email.unique' => 'このメールアドレスはすでに使用されています。',
+        'password.between' => 'パスワードは7~50文字で入力してください。',
+        ];
+        }
+
 }
