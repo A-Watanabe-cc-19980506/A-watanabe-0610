@@ -49,7 +49,8 @@ PR #{PR番号} のコードをレビューし、結果を YAML 形式で返し�
 
 1. `gh pr diff {PR番号}` で差分を取得する
 2. `.claude/lesson-review/test-specs/{単元}.md` を読む
-3. `.claude/lesson-review/patterns/{単元}.md` を読む
+3. `.claude/lesson-review/patterns/common.md` を読む
+4. `.claude/lesson-review/patterns/{単元}.md` を読む
 
 ### 作者について
 

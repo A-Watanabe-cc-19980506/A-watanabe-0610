@@ -8,99 +8,11 @@ PHP学習者のPRに対して講師が行った指摘を分析・分類したも
 
 ---
 
-## 目次
-
-- [頻出指摘（Fat-Head）](#頻出指摘fat-head)
-  - [インデントの乱れ](#1-インデントの乱れ)
-  - [PHPサーバーサイドバリデーションの不備](#2-phpサーバーサイドバリデーションの不備)
-  - [1000文字入力時の確認画面レイアウト崩れ](#3-1000文字入力時の確認画面レイアウト崩れ)
-  - [POST以外アクセス時のリダイレクト処理の欠落](#4-post以外アクセス時のリダイレクト処理の欠落)
-  - [確認画面→完了画面へのデータ送信（改ざんリスク）](#5-確認画面完了画面へのデータ送信改ざんリスク)
-  - [バリデーションエラー後のUI問題](#6-バリデーションエラー後のui問題)
-  - [完了後にセッションをリセットしていない](#7-完了後にセッションをリセットしていない)
-  - [インラインCSSの使用](#8-インラインcssの使用)
-  - [algo_3のelseif条件が冗長](#9-algo_3のelseif条件が冗長)
-  - [年齢・性別の選択肢をforeachで回さずベタ書きしている](#10-年齢性別の選択肢をforeachで回さずベタ書きしている)
-- [まれな指摘（Long-Tail）](#まれな指摘long-tail)
-  - [セキュリティ](#セキュリティ)
-  - [コード品質](#コード品質)
-  - [ファイル管理・命名](#ファイル管理命名)
-  - [algo問題固有](#algo問題固有)
-  - [提出・確認作業](#提出確認作業)
-
----
-
 ## 頻出指摘（Fat-Head）
 
 ---
 
-### 1. インデントの乱れ
-
-#### 間違い方
-
-ファイル: `input.php`・`confirm.php`・`complete.php` など
-
-```php
-<?php
-// NG: インデントがバラバラ
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-$name = $_POST['name'];
-  $age = $_POST['age'];
-      $gender = $_POST['gender'];
-    $errors = [];
-if (empty($name)) {
-$errors['name'] = 'お名前を入力してください';
-  }
-}
-```
-
-2スペースと4スペースが混在、または全くインデントされていないケースが最多指摘。
-
-#### 修正案
-
-```php
-<?php
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name   = $_POST['name'];
-    $age    = $_POST['age'];
-    $gender = $_POST['gender'];
-    $errors = [];
-
-    if (empty($name)) {
-        $errors['name'] = 'お名前を入力してください';
-    }
-}
-```
-
-VS Code の「ドキュメントのフォーマット」で自動整形する。
-
-#### チェックポイント
-
-- PHPコードが2スペースまたは4スペースで統一されているか
-- HTMLとPHPが混在するファイルで、PHPのインデントも統一されているか
-- 不要な改行・空行が多すぎないか
-
----
-
-### 2. PHPサーバーサイドバリデーションの不備
-
-#### 間違い方
-
-ファイル: `input.php`
-
-```php
-// NG1: PHPのバリデーションが全くない（HTML属性だけでチェック）
-$name = $_POST['name'];
-// バリデーションなしで確認画面へ遷移
-
-// NG2: 必須チェックしかない（文字数・選択肢のチェックなし）
-if (empty($name)) {
-    $errors['name'] = 'お名前を入力してください';
-}
-// 文字数制限なし → 開発者ツールでmaxlengthを書き換えると制限を突破できる
-```
-
-HTML の `required`・`maxlength` 属性はブラウザ側のチェックであり、開発者ツールで削除・変更できる。サーバーサイドでも必ず検証が必要。
+### PHPサーバーサイドバリデーションの不備
 
 #### 修正案
 
@@ -148,18 +60,7 @@ if (empty($inquiry)) {
 
 ---
 
-### 3. 1000文字入力時の確認画面レイアウト崩れ
-
-#### 間違い方
-
-ファイル: `confirm.php`
-
-```html
-<!-- NG: 長いアルファベット文字列が折り返されずレイアウトが崩れる -->
-<td><?= htmlspecialchars($inquiry) ?></td>
-```
-
-お問い合わせ内容に `aaa...` を1000文字入力すると、確認画面でテーブルが横に広がりレイアウトが崩れる。
+### 1000文字入力時の確認画面レイアウト崩れ
 
 #### 修正案
 
@@ -181,21 +82,7 @@ if (empty($inquiry)) {
 
 ---
 
-### 4. POST以外アクセス時のリダイレクト処理の欠落
-
-#### 間違い方
-
-ファイル: `confirm.php`・`complete.php`
-
-```php
-<?php
-// NG: GETで確認画面URLに直アクセスできてしまう
-// POSTチェックなし → バリデーションエラーが表示されたりDBエラーになる
-$name    = $_POST['name'];
-$age     = $_POST['age'];
-```
-
-確認画面・完了画面のURLをブラウザで直接入力するとエラーや空白の画面が表示される。
+### POST以外アクセス時のリダイレクト処理の欠落
 
 #### 修正案
 
@@ -222,24 +109,7 @@ $age     = (int)($_POST['age'] ?? 0);
 
 ---
 
-### 5. 確認画面→完了画面へのデータ送信（改ざんリスク）
-
-#### 間違い方
-
-ファイル: `confirm.php`
-
-```html
-<!-- NG: hiddenフィールドで入力値を完了画面に送信 -->
-<form action="complete.php" method="post">
-  <input type="hidden" name="name"    value="<?= htmlspecialchars($name) ?>">
-  <input type="hidden" name="age"     value="<?= $age ?>">
-  <input type="hidden" name="gender"  value="<?= $gender ?>">
-  <input type="hidden" name="inquiry" value="<?= htmlspecialchars($inquiry) ?>">
-  <button type="submit">送信する</button>
-</form>
-```
-
-開発者ツールでhiddenフィールドの値を書き換えて送信すると、バリデーション済みの値を改ざんできてしまう。
+### 確認画面→完了画面へのデータ送信（改ざんリスク）
 
 #### 修正案
 
@@ -286,25 +156,7 @@ session_destroy();
 
 ---
 
-### 6. バリデーションエラー後のUI問題
-
-#### 間違い方
-
-ファイル: `input.php`
-
-```php
-// NG: エラー時に「#お問い合わせ」位置へ移動しない
-header('Location: input.php');
-exit;
-```
-
-```html
-<!-- NG: エラーがない場合も空のpタグが表示される -->
-<p class="error"><?= $errors['name'] ?? '' ?></p>
-```
-
-エラーが発生して入力画面に戻っても「お問い合わせ」フォームが画面外にあり気づきにくい。
-エラーがないのに空の `<p>` タグが表示されてレイアウトが崩れる。
+### バリデーションエラー後のUI問題
 
 #### 修正案
 
@@ -329,21 +181,7 @@ exit;
 
 ---
 
-### 7. 完了後にセッションをリセットしていない
-
-#### 間違い方
-
-ファイル: `complete.php`
-
-```php
-<?php
-// NG: セッションをリセットしていない
-session_start();
-$contact = $_SESSION['contact'];
-// INSERT処理のみでセッションを削除しない
-```
-
-完了画面を表示した後に入力画面に戻ると、前回の入力値がフォームに残っている。
+### 完了後にセッションをリセットしていない
 
 #### 修正案
 
@@ -369,60 +207,7 @@ session_destroy();
 
 ---
 
-### 8. インラインCSSの使用
-
-#### 間違い方
-
-ファイル: `input.php`・`confirm.php` など
-
-```html
-<!-- NG: style属性に直接CSSを書いている -->
-<p style="color: red; margin-top: 10px;">エラーメッセージ</p>
-<table style="width: 100%; border-collapse: collapse;">
-```
-
-保守性が下がり、公式でも非推奨の書き方。
-
-#### 修正案
-
-```css
-/* work.css */
-.error-message { color: red; margin-top: 10px; }
-.data-table    { width: 100%; border-collapse: collapse; }
-```
-
-```html
-<p class="error-message">エラーメッセージ</p>
-<table class="data-table">
-```
-
-#### チェックポイント
-
-- HTML属性に `style="..."` が使われていないか
-- スタイルはCSSファイルに定義してクラスで適用しているか
-
----
-
-### 9. algo_3のelseif条件が冗長
-
-#### 間違い方
-
-ファイル: `algo_3.php`
-
-```php
-// NG: 前のif文でチェック済みの条件を重ねて書いている
-if ($point >= 80) {
-    echo '優';
-} elseif ($point >= 60 && $point < 80) {  // ← && $point < 80 は不要
-    echo '良';
-} elseif ($point >= 40 && $point < 60) {  // ← && $point < 60 は不要
-    echo '可';
-} else {
-    echo '不可';
-}
-```
-
-`if ($point >= 80)` でfalseになった時点で `$point < 80` は確定しているため、次の `elseif` に `&& $point < 80` を書くのは冗長。
+### algo_3のelseif条件が冗長
 
 #### 修正案
 
@@ -446,24 +231,7 @@ if ($point >= 80) {
 
 ---
 
-### 10. 年齢・性別の選択肢をforeachで回さずベタ書きしている
-
-#### 間違い方
-
-ファイル: `input.php`
-
-```html
-<!-- NG: optionタグを1行ずつ手書きしている -->
-<select name="age">
-  <option value="1">20歳未満</option>
-  <option value="2">20代</option>
-  <option value="3">30代</option>
-  <option value="4">40代</option>
-  <option value="5">50歳以上</option>
-</select>
-```
-
-選択肢が増えた場合にHTMLを直接修正する必要があり保守性が低い。
+### 年齢・性別の選択肢をforeachで回さずベタ書きしている
 
 #### 修正案
 
@@ -504,28 +272,9 @@ $ageOptions = [
 
 ### セキュリティ
 
-#### XSS対策（エスケープ）の漏れ
-
-**間違い方**
-
-```html
-<!-- NG: ユーザー入力をそのまま出力している -->
-<td><?= $name ?></td>
-<td><?= $_POST['inquiry'] ?></td>
-```
-
-名前欄に `<script>alert("XSS")</script>` を入力すると実行される。
-
-**修正案**
-
-```html
-<!-- OK: htmlspecialcharsでエスケープ -->
-<td><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></td>
-```
-
-ユーザーからの入力値を画面に表示する箇所は全て `htmlspecialchars()` を通す。
-
----
+| パターン | 検出キー | 修正方向 | 備考 |
+|--|--|--|--|
+| XSS対策（エスケープ）の漏れ | `<?= $name ?>`、`<?= $_POST['...'] ?>` などエスケープなしの出力 | `htmlspecialchars($var, ENT_QUOTES, 'UTF-8')` を通して出力する | ユーザー入力値を表示する箇所は全て対象 |
 
 #### CSRFトークンの未実装
 
@@ -566,96 +315,12 @@ if ($_POST['token'] !== $_SESSION['csrf_token']) {
 
 ### コード品質
 
-#### 同じ$_POST['~~']を何度も直接使う
-
-**間違い方**
-
-```php
-// NG: $_POSTを何度も参照している
-if (empty($_POST['name'])) { ... }
-$_SESSION['name'] = $_POST['name'];
-echo htmlspecialchars($_POST['name']);
-```
-
-**修正案**
-
-```php
-// OK: 最初に変数に代入してから使う
-$name = $_POST['name'] ?? '';
-
-if (empty($name)) { ... }
-$_SESSION['name'] = $name;
-echo htmlspecialchars($name);
-```
-
----
-
-#### 変数名・関数名の命名が不適切
-
-**間違い方**
-
-```php
-function h($s) { ... }   // 何をする関数か不明
-function ride($v) { ... } // 意味不明
-$i = $_POST['inquiry'];   // 1文字変数
-```
-
-**修正案**
-
-```php
-function escapeHtml(string $str): string { ... }
-function validateInput(array $data): array { ... }
-$inquiry = $_POST['inquiry'] ?? '';
-```
-
-関数名・変数名はキャメルケース（`camelCase`）で統一し、何をするものか読んでわかる名前を付ける。
-
----
-
-#### ループの非効率
-
-**間違い方**
-
-```php
-// NG: ループ内でcount()を毎回実行している
-for ($i = 0; $i < count($list); $i++) { ... }
-
-// NG: 配列を複数回ループしている
-foreach ($list as $item) { /* 計算 */ }
-foreach ($list as $item) { /* 出力 */ }
-```
-
-**修正案**
-
-```php
-// OK: ループ前にcount()を変数に保存
-$count = count($list);
-for ($i = 0; $i < $count; $i++) { ... }
-
-// OK: 1つのループにまとめる
-foreach ($list as $item) {
-    // 計算と出力をまとめて処理
-}
-```
-
----
-
-#### PHPオンリーファイルの閉じタグ ?>
-
-**間違い方**
-
-```php
-<?php
-// PHPのみのファイル（HTMLなし）
-
-function getConnection() { ... }
-
-?>  // NG: 閉じタグがあり、後ろに改行が入るとバグになる
-```
-
-**修正案**
-
-PHPのみのファイルでは閉じタグ `?>` を省略する（PSR推奨）。
+| パターン | 検出キー | 修正方向 | 備考 |
+|--|--|--|--|
+| 同じ$_POST['~~']を何度も直接使う | `$_POST['name']` が同一ファイル内に複数回 | 最初に `$name = $_POST['name'] ?? '';` と変数に代入してから使う | - |
+| 変数名・関数名の命名が不適切 | `h($s)`、`ride($v)`、`$i` など意味不明・1文字変数 | キャメルケースで役割がわかる名前に変更（`escapeHtml`、`$inquiry`） | - |
+| ループの非効率 | ループ内に `count($list)`、同一配列を複数回 `foreach` | `count()` はループ前に変数化。計算と出力は1ループにまとめる | - |
+| PHPオンリーファイルの閉じタグ `?>` | PHPのみのファイルの末尾に `?>` がある | 閉じタグを省略する（PSR推奨）。後ろの改行がバグの原因になる | - |
 
 ---
 
