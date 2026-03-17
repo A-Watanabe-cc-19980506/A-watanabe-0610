@@ -24,6 +24,10 @@
   if($gender === '') $errors['gender'] = 'この項目は必須です。';
   if($content === '') $errors['content'] = 'この項目は必須です。';
 
+  if($name !== '' && mb_strlen($name) > 30) $errors['name'] = '30文字以内で入力してください。';
+  if($content !== '' && mb_strlen($content) > 1000) $errors['content'] = '1000文字以内で入力してください。';
+
+
   if($errors){
     $_SESSION['errors'] = $errors;
     header('Location: work.php#main_form');

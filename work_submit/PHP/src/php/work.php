@@ -210,7 +210,7 @@
               <input class="form_input" type="text" name="name" value="<?php echo h($_POST['name'] ?? ''); ?>" required maxlength="30">
               
               <?php if(!empty($errors['name'])): ?>
-              <p class="error_text">この項目は必須です。</p>
+                <p class="error_text"><?php echo h($errors['name']); ?></p>
               <?php endif; ?>
 
             </div>
@@ -275,7 +275,7 @@
             <div class="form_content">
               <textarea class="form_textarea" name="content" required maxlength="1000"><?php echo h($_POST['content'] ?? ''); ?></textarea>
               <?php if(!empty($errors['content'])): ?>
-              <p class="error_text">この項目は必須です。</p>
+                <p class="error_text"><?php echo h($errors['content']); ?></p>
               <?php endif; ?>
             </div>
           </div>
