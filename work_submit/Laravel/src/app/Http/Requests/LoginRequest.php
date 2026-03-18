@@ -20,4 +20,11 @@ class LoginRequest extends FormRequest
             'password' => 'required|between:7,50',
         ];
     }
+    public function messages()
+    {
+        return [
+            'email.required' => 'メールアドレスは必ず入力してください。',
+            'password.required' => 'パスワードは必ず入力してください。',
+        ];
+    }
 }

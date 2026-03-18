@@ -36,8 +36,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // 会員登録
 //入力画面
 Route::get('/registration', [RegistrationController::class, 'showRegister'])->name ('registration');
-Route::post('/registration',
-[RegistrationController::class, 'showRegister']);
+Route::post('/registration',[RegistrationController::class, 'showRegister']);
 //確認画面
 Route::post('/confirm', [RegistrationController::class, 'confirm'])->name ('confirm');
 //完了画面
