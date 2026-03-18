@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\RegistProductRequest;
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Notification;
+use App\Models\User;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\RegistNotificationRequest;
+use App\Http\Requests\UpdateNotificationRequest;
 
-class ProductController extends Controller
+class NotificationController extends Controller
 {
     public function __construct()
     {
@@ -30,109 +29,62 @@ class ProductController extends Controller
         });
     }
 
-    /**
-     * 商品一覧を表示
-     */
+    // 一覧
     public function index()
     {
-        $products = Product::with('category')->get();
-        return view('admin.products.index', compact('products'));
+        $notifications = Notification::all();
+        return view('admin.notifications.index', compact('notifications'));
     }
 
-    /**
-     * 商品登録画面を表示
-     */
+    // 作成フォーム
     public function create()
     {
-        if (Category::count() === 0) {
-            Category::insert([
-                ['name' => 'ファッション', 'created_at' => now(), 'updated_at' => now()],
-                ['name' => 'ホビー', 'created_at' => now(), 'updated_at' => now()],
-                ['name' => '書籍', 'created_at' => now(), 'updated_at' => now()],
-            ]);
-        }
-
-        $categories = Category::all();
-        return view('admin.products.create', compact('categories'));
+        return view('admin.notifications.create');
     }
 
-    /**
-     * 商品を保存
-     */
-    public function store(RegistProductRequest $request)
+    // 保存
+    public function store(RegistNotificationRequest $request)
     {
-        $imagePath = null;
+        Notification::create($request->validated());
 
-        if ($request->hasFile('image_path')) {
-            $imagePath = $request->file('image_path')->store('products', 'public');
-        }
-
-        Product::create([
-            'category_id'  => $request->category_id,
-            'product_name' => $request->product_name,
-            'price'        => $request->price,
-            'image_path'   => $imagePath,
-        ]);
-
-        return redirect()->route('admin.products.index')->with('success', '商品を登録しました');
+        return redirect()
+            ->route('admin.notifications.index')
+            ->with('success', 'お知らせを登録しました。');
     }
 
-    /**
-     * 商品詳細兼編集画面を表示
-     */
-    public function show($id)
+    // 詳細
+    public function show(Notification $notification)
     {
-        $product = Product::with('category')->findOrFail($id);
-        return view('admin.products.show', compact('product'));
+        return view('admin.notifications.show', compact('notification'));
     }
 
-    /**
-     * 商品を更新
-     */
-    public function update(Request $request, $id)
+    // 編集フォーム
+    public function edit($id)
     {
-        $product = Product::findOrFail($id);
-
-        $request->validate([
-            'category_id'  => 'required|exists:categories,id',
-            'product_name' => 'required|max:255',
-            'price'        => 'required|digits_between:1,9',
-            'image'        => 'nullable|image',
-        ]);
-
-        $imagePath = $product->image_path;
-
-        if ($request->hasFile('image')) {
-            if ($product->image_path && Storage::disk('public')->exists($product->image_path)) {
-                Storage::disk('public')->delete($product->image_path);
-            }
-
-            $imagePath = $request->file('image')->store('products', 'public');
-        }
-
-        $product->update([
-            'category_id'  => $request->category_id,
-            'product_name' => $request->product_name,
-            'price'        => $request->price,
-            'image_path'   => $imagePath,
-        ]);
-
-        return redirect()->route('admin.products.index')->with('success', '商品を更新しました');
+        $notification = Notification::findOrFail($id);
+        return view('admin.notifications.edit', compact('notification'));
     }
 
-    /**
-     * 商品を削除
-     */
+    // 更新処理
+    public function update(UpdateNotificationRequest $request, $id)
+    {
+        $notification = Notification::findOrFail($id);
+
+        $notification->update($request->validated());
+
+        return redirect()
+            ->route('admin.notifications.index')
+            ->with('success', 'お知らせを更新しました。');
+    }
+
+    // 削除
     public function destroy($id)
     {
-        $product = Product::findOrFail($id);
+        $notification = Notification::findOrFail($id);
+        $notification->delete();
 
-        if ($product->image_path && Storage::disk('public')->exists($product->image_path)) {
-            Storage::disk('public')->delete($product->image_path);
-        }
-
-        $product->delete();
-
-        return redirect()->route('admin.products.index')->with('success', '商品を削除しました');
+        return redirect()
+            ->route('admin.notifications.index')
+            ->with('success', 'お知らせを削除しました。');
     }
 }
