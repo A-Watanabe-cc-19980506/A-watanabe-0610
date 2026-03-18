@@ -10,7 +10,7 @@
     font-weight: bold;
 }
 
-.text_input_w100{
+.text_input {
     width: 100%;
     border: solid 1px lightgray;
     margin-bottom: 30px;
@@ -62,4 +62,8 @@ p{
 .product_table th{
     text-align: left;
     padding-right: 40px;
+}
+
+.destroy_display {
+    display: inline;
 }
