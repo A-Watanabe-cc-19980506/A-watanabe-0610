@@ -21,6 +21,7 @@ element.style {
     border-bottom: solid silver 1px;
     width: 10%;
 }
+
 .form_row {
     display: flex;
     min-height: 80px;
@@ -69,17 +70,16 @@ element.style {
     border-right: 1px solid silver;
 }
 
-
-
 .contact_row { 
   display: flex; 
-  border-bottom: 1px solid silver; 
-  margin-bottom: 10px; padding: 10px 0;
+  margin-bottom: 10px; 
 }
 
 .form_item { 
-  background: #f4f4f4;
   padding: 5px; 
-  margin-right: 10px;
   font-size: 0.9em; 
+}
+
+.long_text {
+    word-break: break-all;
 }
