@@ -101,7 +101,7 @@ $info = [
 ];
 
 foreach ($info as $student) {
-    echo $student['name'] . "さんの試験結果は以下になります。\n";
+    echo $student['name'] . "さんの試験結果は以下になります。<br>";
 
     $totalScore = 0; 
     $failingCount = 0;
@@ -119,13 +119,13 @@ foreach ($info as $student) {
         }
 
         $totalScore += $score;
-        echo "{$subject}は{$score}点で、成績は{$grade}です。\n";
+        echo "{$subject}は{$score}点で、成績は{$grade}です。<br>";
     }
 
     if ($failingCount >= 2) {
-        echo "不可が{$failingCount}つあるので、落第です。\n";
+        echo "不可が{$failingCount}つあるので、落第です。<br><br>";
     } elseif ($failingCount <= 1 && $totalScore < 200) {
-        echo "合計点数が{$totalScore}点なので、落第です。\n";
+        echo "合計点数が{$totalScore}点なので、落第です。<br><br>";
     }
 
 }
