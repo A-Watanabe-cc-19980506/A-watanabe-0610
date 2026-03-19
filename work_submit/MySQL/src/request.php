@@ -23,12 +23,10 @@ $total_count = count($results);
 
 <html>
 <head>
-    <meta charset="UTF-8">
     <title>お問い合わせ一覧</title>
     <link rel="stylesheet" href="work4.css">
 </head>
 <body>
-<div class="container">
     <?php if (!empty($results)): ?>
         <?php 
         // 全件数を初期値にする
@@ -37,22 +35,24 @@ $total_count = count($results);
         <?php foreach ($results as $row): ?>
             <!-- No.表示 -->
             <p class="post_no">No.<?php echo $display_no; ?></p>
-            
-            <div class="contact_row">
+            <!-- 年齢 -->
                 <div style="display: flex; width: 100%;">
-                    <!-- 年齢 -->
                     <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
                         <div class="form_item">
                             <strong class="form_item_text">年齢</strong>
                         </div>
-                        <div class="form_content"><?php echo h($age_options[$row['age']] ?? '不明'); ?></div>
+                        <div class="form_content samll_form_content">
+                            <a><?php echo h($age_options[$row['age']] ?? ''); ?></a>
+                        </div>
                     </div>
                     <!-- 性別 -->
                     <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
                         <div class="form_item">
                             <strong class="form_item_text">性別</strong>
                         </div>
-                        <div class="form_content"><?php echo h($gender_options[$row['gender']] ?? '不明'); ?></div>
+                        <div class="form_content samll_form_content">
+                            <a><?php echo h($gender_options[$row['gender']] ?? ''); ?></a>
+                        </div>
                     </div>
                     <!-- 質問 -->
                     <div class="form_row" style="border-bottom: solid silver 1px; width: 80%;">
@@ -60,10 +60,11 @@ $total_count = count($results);
                             <strong class="form_item_text">質問</strong>
                         </div>
                         <div class="form_content" style="width:100%;">  
-                            <div class="long_text"><?php echo nl2br(h($row['question'] ?? '')); ?></div>    
+                            <a class="long_text">
+                                <?php echo nl2br(h($row['question'] ?? '')); ?></a>
+                            </div>    
                         </div>
                     </div>
-                </div>
             </div>
             <?php 
             $display_no--; 

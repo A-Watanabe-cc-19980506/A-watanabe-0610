@@ -9,7 +9,7 @@ p {
 
 element.style {
     display: flex;
-    width: 100%;
+    width: 10%;
 }
 
 div {
@@ -20,6 +20,15 @@ div {
 element.style {
     border-bottom: solid silver 1px;
     width: 10%;
+}
+
+element.style {
+    border-bottom: solid silver 1px;
+    width: 80%;
+}
+
+strong {
+    font-weight: bolder;
 }
 
 .form_row {
@@ -47,13 +56,6 @@ element.style {
     align-items: center;
     justify-content: center;
 }
-.form_content {
-    padding: 10px;
-    width: 70%;
-    border-top: 1px solid silver;
-    border-left: 1px solid silver;
-    border-right: 1px solid silver;
-}
 
 .samll_form_content {
     border-right: none;
@@ -67,7 +69,6 @@ element.style {
     width: 70%;
     border-top: 1px solid silver;
     border-left: 1px solid silver;
-    border-right: 1px solid silver;
 }
 
 .contact_row { 
