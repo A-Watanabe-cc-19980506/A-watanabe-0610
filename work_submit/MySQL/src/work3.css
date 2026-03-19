@@ -1,0 +1,44 @@
+html {
+    display: block;
+}
+
+head {
+    display: none;
+}
+
+title {
+    display: none;
+}
+
+link {
+    display: none;
+}
+
+body {
+    display: block;
+    margin: 8px;
+}
+
+element.style {
+    margin-top: 50px;
+}
+
+.sub_title {
+    height: 1px;
+    padding-top: 40px;
+    margin-top: -20px;
+    padding-bottom: 35px;
+    text-align: center;
+    font-family: Serif;
+}
+
+h2 {
+    display: block;
+    font-size: 1.5em;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+}

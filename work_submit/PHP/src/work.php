@@ -2,11 +2,11 @@
 
 session_start();
 ///別のファイルでのエラーメッセージを取得
-$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : []; //errorsに格納している
-$old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : []; //old_inputに
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : []; //errorsに格納
+$old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : []; //old_inputに格納
 ///セッションクリア
 unset($_SESSION['errors']);
-unset($_SESSION['old_input']);
+unset($_SESSION['old_input']);  
 ?>
 
 <html>

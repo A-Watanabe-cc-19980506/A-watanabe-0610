@@ -8,8 +8,9 @@ $age         = (int)($_SESSION['age'] ?? 0);
 $gender      = (int)($_SESSION['gender'] ?? 0);
 $question    = $_SESSION['content'] ?? '';
 $request     = $_SESSION['request'] ?? '';
+$display_flg = (int)($_SESSION['display_flg'] ?? 0);
 
-if (!empty($name) && isset($pdo)) {
+if (!empty($name) && $display_flg === 1 && isset($pdo)) {
     try {
         $sql = "INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
             VALUES (:name, :age, :gender, :question, :display_flg, :request)";
@@ -20,7 +21,7 @@ if (!empty($name) && isset($pdo)) {
     $stmt->bindValue(':age',         (int)$age,    PDO::PARAM_INT);
     $stmt->bindValue(':gender',      (int)$gender, PDO::PARAM_INT);
     $stmt->bindValue(':question',    $question,    PDO::PARAM_STR);
-    $stmt->bindValue(':display_flg', 0,            PDO::PARAM_INT);
+    $stmt->bindValue(':display_flg', $display_flg, PDO::PARAM_INT);
     $stmt->bindValue(':request',     $request,     PDO::PARAM_STR);
     
     $stmt->execute();

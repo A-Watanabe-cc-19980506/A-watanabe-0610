@@ -2,6 +2,9 @@
 
 session_start();
 
+$display_val = !empty($_POST['display_flg']) ? 1 : 0;
+$_SESSION['display_flg'] = $display_val;
+
 if (!empty($_POST['display_flg'])) {
     $message = "問い合わせを公開する";
     $color = "red";
