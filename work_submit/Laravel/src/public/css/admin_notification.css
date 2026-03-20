@@ -59,9 +59,16 @@ p {
     font-size: 0.85rem;
 }
 
-.product_table th {
+.product_table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.product_table th,
+.product_table td {
     text-align: left;
     padding-right: 40px;
+    overflow: hidden;
 }
 
 .error_msg {
