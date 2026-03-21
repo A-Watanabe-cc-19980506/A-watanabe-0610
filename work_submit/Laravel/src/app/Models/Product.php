@@ -12,6 +12,7 @@ class Product extends Model
     use HasFactory;
     use SoftDeletes;
 
+    // 保存可能なカラム
     protected $fillable = [
         'name',
         'price',
@@ -20,21 +21,33 @@ class Product extends Model
         'description',
     ];
 
+    // 自動追加される属性
     protected $appends = [
         'category',
         'taxed_price'
     ];
 
-    public function category(){
-        return $this->belongsTo('App\Models\Category');
+    /**
+     * カテゴリとのリレーション
+     */
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
 
-    public function getCategoryAttribute(){
-        return Category::find($this->category_id)->category;
+    /**
+     * カテゴリ名取得
+     */
+    public function getCategoryAttribute()
+    {
+        return $this->category ? $this->category->name : null;
     }
 
-    public function getTaxedPriceAttribute(){
+    /**
+     * 税込価格取得
+     */
+    public function getTaxedPriceAttribute()
+    {
         return $this->price * 1.10;
     }
-    
 }
