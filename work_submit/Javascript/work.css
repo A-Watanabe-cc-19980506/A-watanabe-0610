@@ -2,9 +2,6 @@
 body {
     font-family: Serif;
 }
-* {
-    box-sizing: border-box;
-}
 html {
     scroll-padding-top: 72px;
 }
@@ -42,7 +39,7 @@ html {
     display: flex;
     align-items: center;
     list-style-type: none;
-    padding: 0%;
+    padding: 0;
 }
 
 .global_link {
@@ -341,7 +338,7 @@ input[type="radio"] {
 /* お問い合わせ内容の入力欄 */
 .form_textarea {
     width: 100%;
-    height: 90%;
+    height: 100%;
     resize: none;
     border: 1px solid silver;
     box-sizing: border-box;
@@ -369,9 +366,18 @@ footer {
 #nav-drawer {
     position: fixed;
 }
-.nav_unshown {
+/* チェックボックスなど非表示 */
+.nav-unshown {
     display: none;
 }
+/* アイコンのスペース */
+#nav-open {
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    vertical-align: middle;
+}
+/* ハンバーガーのアイコン */
 #nav-open span, #nav-open span:before, #nav-open span:after {
     position: absolute;
     height: 3px;
@@ -388,10 +394,10 @@ footer {
 #nav-open span:after {
     bottom: -16px;
 }
+/* 閉じる用の漆黒箇所 */
 #nav-close {
     display: none;
     position: fixed;
-    z-index: 99;
     top: 0;
     left: 0;
     width: 100%;
@@ -400,23 +406,92 @@ footer {
     opacity: 0;
     transition: .3s ease-in-out;
 }
-#nav-content {
+/* メニューの中身 */
+.nav-content {
     overflow: auto;
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 9999;
     width: 100%;
     height: 10%;
     background: #fff;
     transition: .3s ease-in-out;
+    -webkit-transform: translateX(-105%);
     transform: translateX(-105%);
     display: flex;
     justify-content: center;
 }
-#nav-input:checked~#nav-content {
-    -webkit-transform: translateX(0%);
-    transform: translateX(0%);
-    box-shadow: 6px 0 25px rgba(0, 0, 0, 15)
+/* チェックが付いたら表示 */
+#nav-input:checked ~ #nav-close {
+    display: block;
+    opacity: .5;
 }
-/* /ハンバーガー */
+#nav-input:checked ~ .nav-content {
+    -webkit-transform: translateX(0%);
+    transform: translate(0%);
+    box-shadow: 6px 0 25px rgba(0,0,0,.15);
+}
+
+/* /ハンバーガー〆 */
+/* メディアクエリ */
+@media screen and (max-width: 1024px) {
+    .top_area {
+        background-size: 100%
+    }
+    .content_1 {
+        display: block;
+    }
+    .content_child {
+        width: 100%;
+    }
+    .content_child:nth-child(2) {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+}
+@media screen and (max-width: 400px) {
+    #nav-drawer {
+        z-index: 1;
+    }
+    #global_nav {
+        display: none;
+    }
+    .top_text {
+        font-size: 5.5vw;
+    }
+    /* 中のメニュー表示の文字の大きさ */
+    .global_anchor {
+        font-size: 3vw;
+    }
+    /* 果物紹介エリア */
+    .photo_div {
+        display: none;
+    }
+    .slider_content {
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .slider_content_1 {
+        background-image: url('/img/orange.jpg')
+    }
+    .slider_content_2 {
+        background-image: url('img/grape.jpg')
+    }
+    .slider_content_3 {
+        background-image: url('img/strawberry.jpg')
+    }
+    .content_title {
+        font-size: 8vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .content_subtitle {
+        font-size: 4.9vw;
+        text-shadow: 1px 1px 2px black;
+    }
+    .slider_text {
+        font-size: 4vw;
+        text-shadow: 1px 1px 2px black;
+        padding-bottom: 0px;
+    }
+}
