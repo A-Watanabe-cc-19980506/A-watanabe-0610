@@ -38,11 +38,14 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
 
             if (Auth::user()->role == 1) {
-                return redirect()->route('admin.users');
+                return redirect()->route('admin.index');
             }
 
-            return redirect('/');
+            return redirect()->route('user.index');
         }
+        
+        return redirect()->route('auth.login');
+
     }
 
     public function complete(Request $request)
@@ -59,4 +62,16 @@ class AuthController extends Controller
 
     return view('auth.complete');
 }
+    public function logout(Request $request)
+    {
+        // ログアウト処理
+        Auth::logout();
+
+        // セキュリティ対策
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        // トップページへリダイレクト
+        return redirect()->route('user.index');
+    }
 }
