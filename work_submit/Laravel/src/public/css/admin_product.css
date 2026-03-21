@@ -80,3 +80,7 @@ p{
 .destroy_display {
     display: inline;
 }
+
+.error_msg{
+    color: red;
+}

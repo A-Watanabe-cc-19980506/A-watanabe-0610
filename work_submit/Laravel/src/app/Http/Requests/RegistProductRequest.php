@@ -40,7 +40,7 @@ class RegistProductRequest extends FormRequest
             'product_name.max'       => '・商品名は255文字以内で入力してください。',
             'price.required'         => '・価格は必ず入力してください。',
             'price.digits_between'   => '・価格は1桁から9桁の間で指定してください。',
-            'price.regex'            => '・価格は先頭に0をつけずに入力してください。',
+            'price.regex'            => '・価格の先頭は1-9を入力してください。',
             'image_path.required'    => '・商品画像は必ず入力してください。',
             'image_path.image'       => '・商品画像は画像ファイルを選択してください。',
         ];
