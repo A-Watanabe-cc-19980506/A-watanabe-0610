@@ -7,7 +7,7 @@
   <body>
     <div id="container">
       <p class="title">ログイン</p>
-      <form method="POST" action="{{ route('login.submit') }}"> @csrf
+      <form method="POST" action="{{ route('login.submit') }}" autocomplete="off"> @csrf
         @error('login_error')
         <li class="error_msg">{{ $message }}</li>
         @enderror
