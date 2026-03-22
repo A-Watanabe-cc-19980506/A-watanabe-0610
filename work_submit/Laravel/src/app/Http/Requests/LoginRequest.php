@@ -25,6 +25,7 @@ class LoginRequest extends FormRequest
         return [
             'email.required' => 'メールアドレスは必ず入力してください。',
             'password.required' => 'パスワードは必ず入力してください。',
+            'password.between' => 'パスワードは7~50文字で入力してください。',
         ];
     }
 }

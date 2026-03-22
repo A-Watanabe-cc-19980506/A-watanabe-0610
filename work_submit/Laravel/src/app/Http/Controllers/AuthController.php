@@ -28,7 +28,7 @@ class AuthController extends Controller
              }
         //エラー
         return back ()->withErrors([
-            'email' => '入力された情報に誤りがあります。',
+            'login_error' => '入力された情報に誤りがあります。',
         ])->withInput();
     } 
 

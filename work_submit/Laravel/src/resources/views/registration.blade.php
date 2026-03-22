@@ -14,6 +14,9 @@
               <label class="input_label" for="last_name_kana">セイ</label>
               <input class="text_input" type="text" name="last_name_kana" id="last_name_kana" required maxlength="30" value
               ="{{ old('last_name_kana')}}">
+              @error('last_name_kana')
+              <li class="error_msg">{{ $message }}</li>
+              @enderror
             </div>
             <div class="div_w_5"></div>
           </div>
@@ -22,6 +25,9 @@
             <div class="div_w_95">
               <label class="input_label" for="first_name_kana">メイ</label>
               <input class="text_input" type="text" name="first_name_kana" id="first_name_kana" required maxlength="30" value="{{ old('first_name_kana')}}">
+              @error('first_name_kana')
+              <li class="error_msg">{{ $message }}</li>
+              @enderror
             </div>
           </div>
         </div>
@@ -30,6 +36,9 @@
             <div class="div_w_95">
               <label class="input_label" for="last_name_kanji">姓</label>
               <input class="text_input" type="text" name="last_name_kanji" id="last_name_kanji" required maxlength="30" value="{{ old('last_name_kanji')}}">
+              @error('last_name_kanji')
+              <li class="error_msg">{{ $message }}</li>
+              @enderror
               <div class="div_w_5"></div>
             </div>
           </div>
@@ -38,6 +47,10 @@
             <div class="div_w_95">
               <label class="input_label" for="first_name_kanji">名</label>
               <input class="text_input" type="text" name="first_name_kanji" id="first_name_kanji" required maxlength="30" value="{{ old('first_name_kanji')}}">
+               @error('first_name_kanji')
+              <li class="error_msg">{{ $message }}</li>
+              @enderror
+
             </div>
           </div>
         </div>
