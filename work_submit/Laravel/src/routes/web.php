@@ -1,22 +1,45 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\TopController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+
 
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+  Route::get('/', [AdminController::class, 'index'])
+  ->name('index');
+  //管理者用ユーザートップ
+  Route::get('/top', [AdminController::class,'userTop'])->name('top');
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+//ゲストトップ
+Route::get('/', [TopController::class, 'toppage'])->name ('guest.top');
+//会員トップページ
+Route::get('/members/top', 
+[TopController::class, 'members_top'])->name ('members.top');
+
+//ログインページ
+Route::get('/login',  [AuthController::class, 'showLogin'])->name('login');
+//ログイン処理
+Route::post('/login',  [AuthController::class, 'login'])->name('login.submit');
+// ログアウト機能
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+// 会員登録
+//入力画面
+Route::get('/registration', [RegistrationController::class, 'showRegister'])->name ('registration');
+Route::post('/registration',[RegistrationController::class, 'showRegister']);
+//確認画面
+Route::post('/confirm', [RegistrationController::class, 'confirm'])->name ('confirm');
+//完了画面
+Route::post('/complete', [RegistrationController::class, 'complete'])->name ('complete');
+
+
