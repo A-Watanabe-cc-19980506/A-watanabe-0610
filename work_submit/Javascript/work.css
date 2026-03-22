@@ -41,6 +41,8 @@ body {
 .image_main {
   position: relative;
   width: 100%;
+  margin-top: 60px;
+  margin-bottom: 7vw;
 }
 
 .image_main img {
@@ -225,6 +227,11 @@ body {
   font-size: 1.6vw;
   margin: 0;
   padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.benefits {
+  padding-bottom: 20px;
 }
 
 .fruit_container p {
@@ -262,7 +269,7 @@ body {
   display: flex;
   width: 100%;
   max-width: 1680px;
-  margin: 0 auto 50px;
+  margin: 0 auto 10px;
   overflow-x: auto;
 }
 
@@ -330,9 +337,10 @@ input[type="text"] {
   height: 60%;
 }
 
-select {
+.select {
   height: 50%;
   font-size: 13px;
+  margin-bottom: 90px;
 }
 
 .text2 {
