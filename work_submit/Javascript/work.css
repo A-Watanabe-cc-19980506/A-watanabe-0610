@@ -358,3 +358,12 @@ select {
   border: 1px solid #cccaca;
   cursor: pointer;
 }
+
+footer {
+  border-top: solid 1px #cccaca;
+  height: 50px;
+}
+
+.footer_text {
+  text-align: center;
+}
