@@ -58,7 +58,6 @@
             @csrf
             <button class="back_btn">戻る</button>
         </form>
-
     </div>
 </body>
 

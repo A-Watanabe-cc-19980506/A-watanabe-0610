@@ -10,7 +10,7 @@
     font-weight: bold;
 }
 
-.text_input_w100{
+.text_input {
     width: 100%;
     border: solid 1px lightgray;
     margin-bottom: 30px;
@@ -59,7 +59,28 @@ p{
     font-size: 0.85rem;
 }
 
-.product_table th{
+.product_table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.product_table th,
+.product_table td{
     text-align: left;
     padding-right: 40px;
+    overflow: hidden;
+}
+
+.product_name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.destroy_display {
+    display: inline;
+}
+
+.error_msg{
+    color: red;
 }
