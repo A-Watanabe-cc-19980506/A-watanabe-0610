@@ -286,14 +286,12 @@ body {
   font-weight: bold;
   font-size: 24px;
 }
-.form {
-  border: 1px solid #ccc;
-}
 
 .form_row {
   display: flex;
-  border-bottom: 1px solid #ccc;
+  border: 1px solid #ccc;
   height: 80px;
+  margin-top: -1px;
 }
 
 .form_row:last-child {
