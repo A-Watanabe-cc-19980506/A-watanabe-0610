@@ -1,15 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>株式会社LWF</title>
     <meta charset="utf-8">
+    <title>株式会社LWF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="work.css">
   </head>
   <body>
     <header>
       <nav class="navbar">
         <div class="logo"><p>株式会社LWF</p></div>
-        <ul class="nav_link">
+        <div class="hamburger" id="js-hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="nav_link" id="js-nav">
           <li><a href="#fruit_life">果物のある生活</a></li>
           <li><a href="#fruit">果物紹介</a></li>
           <li><a href="#contact">お問い合わせ</a></li>
@@ -59,7 +65,7 @@
         <div class="card">
           <div class="circle green">贈品</div>
           <h3>友達から大切な人まで</h3>
-          <div class="text_green"></div>
+          <div class="text_green">
             <p>最近果物を食べましたか？</p>
             <p>お祝い事や自分へのご褒美以外に、果物を食べる機会はあまりないと思います。</p>
             <p>日常的に買う人でない限り、果物には少し特別感があるでしょう。</p>
@@ -139,12 +145,6 @@
       <a href="#grape-section" class="select_button grape-button"></a>
       <a href="#strawberry-section" class="select_button strawberry-button"></a>
     </div>
-    <div class="view-box">
-      <div id="orange-section" class="orange2"></div>
-      <div id="grape-section" class="grape"></div>
-      <div id="strawberry-section" class="strawberry"></div>
-    </div>
-    </div>
     <div id="contact">
       <h2>お問い合わせ</h2>
       <form action="#" method="POST" class="form">
@@ -189,6 +189,7 @@
     <footer>
       <p class="footer_text">2022 🄫Carecon</p>
     </footer>
+    <div class="mask" id="js-mask"></div>
     <script src="work.js"></script>
   </body>
 </html>

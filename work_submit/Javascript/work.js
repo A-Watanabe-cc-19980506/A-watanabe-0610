@@ -19,3 +19,28 @@ buttons.forEach(btn => {
     }
   });
 });
+
+const hamburger = document.getElementById('js-hamburger');
+const nav = document.getElementById('js-nav');
+const mask = document.getElementById('js-mask');
+
+// クリックでメニューを開閉
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('is-active');
+  nav.classList.toggle('is-active');
+  mask.classList.toggle('is-active');
+});
+
+// マスクをクリックで閉じる
+mask.addEventListener('click', () => {
+  hamburger.classList.remove('is-active');
+  nav.classList.remove('is-active');
+  mask.classList.remove('is-active');
+});
+
+// リンクをクリックで閉じる
+nav.addEventListener('click', () => {
+  hamburger.classList.remove('is-active');
+  nav.classList.remove('is-active');
+  mask.classList.remove('is-active');
+});
