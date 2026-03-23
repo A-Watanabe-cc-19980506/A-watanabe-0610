@@ -134,7 +134,7 @@ body {
   justify-content: center;
   font-weight: bold;
   font-size: 25px;
-  /* --- ここからアニメーション追加 --- */
+  /* アニメーション追加 */
   background-repeat: no-repeat;
   background-size: 20% 100%;
   background-position: left;
@@ -167,17 +167,13 @@ body {
 
 .text_orange, .text_pink, .text_green {
   opacity: 0;
-  animation: fadeUp 1s ease-out forwards;
+  transition: opacity 1.5s ease-in-out;
 }
 
-.text_orange { 
-  animation-delay: 0.2s;
-}
-.text_pink   {
-  animation-delay: 0.3s;
-}
-.text_green  {
-  animation-delay: 0.5s;
+.text_orange.is-show, 
+.text_pink.is-show, 
+.text_green.is-show {
+  opacity: 1;
 }
 
 .text-bold {
@@ -197,6 +193,7 @@ body {
   margin: 0 auto 50px;
   height: 650px;
   align-items: stretch;
+  flex: 0 0 100%;
 }
 
 .is-active {
@@ -283,10 +280,6 @@ body {
 
 .view-box::-webkit-scrollbar {
   display: none;
-}
-
-.orange2, .grape, .strawberry {
-  flex: 0 0 100%;
 }
 
 #contact {

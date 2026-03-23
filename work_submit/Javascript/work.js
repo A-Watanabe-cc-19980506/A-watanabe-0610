@@ -1,3 +1,19 @@
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    // 画面の文字が表示される位置に来たら実行
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-show');
+    }
+  });
+}, {
+  rootMargin: '0px 0px -10% 0px'
+});
+
+const animeTargets = document.querySelectorAll('.text_orange, .text_pink, .text_green');
+animeTargets.forEach((target) => {
+  observer.observe(target);
+});
+
 const buttons = document.querySelectorAll('.select_button');
 const sections = document.querySelectorAll('.orange2, .grape, .strawberry');
 
