@@ -1,0 +1,92 @@
+.gray{
+    background-color: lightgray;
+    padding-bottom: 0.1px;
+}
+.size{
+    font-size: 24px;
+}
+table {
+ border-collapse: collapse;
+}
+table, th, td {
+ border: 1px solid black;
+ text-align: center;
+}
+.centar{
+    text-align: center;
+}
+img {
+    display: block;
+    margin: auto;
+    border-radius: 10%;
+}
+.alt{
+    color:  red;
+    font-weight: bold; 
+}
+ul{
+    list-style: none;
+    padding-left: 0%;
+}
+li{
+    list-style: none;
+}
+.red:hover{
+    color: red;
+}
+
+.final{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    position: relative;
+}
+.mosh{
+    position: absolute;
+    color: white;
+    text-shadow: 2px 2px black;
+    top: 200px;
+    left: 350px;
+}
+.pit{
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 50%;
+}
+.wall{
+    width: 70px;
+    height: 70px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    margin: 15px;
+}
+.topleft{
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+}
+.topright{
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+.underleft{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+.underright{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+}
+.br{
+    margin-bottom: 43.5px;
+}
