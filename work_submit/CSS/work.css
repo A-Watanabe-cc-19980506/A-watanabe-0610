@@ -18,7 +18,7 @@
 .table_td_right{
     border-right: solid 1px gray;
 }
-.border-td-bottom {
+.table_td_bottom {
     border-bottom: solid 1px gray;
 }
 img{
@@ -56,7 +56,7 @@ p{
     margin-block-start: 1em;
     margin-block-end: 1em;
     margin-inline-start: 0px;
-    margin-inline-end: 0%;
+    margin-inline-end: 0ex;
     unicode-bidi:isolate;
 }
 .div_circle_left_top{
@@ -87,7 +87,7 @@ p{
     position: absolute;
     width: 71.4px;
     height: 71.4px;
-    left: 14.3px;
+    right: 14.3px;
     top: 114.3px;
     transform: rotate(45deg);
     background-color: lightgray;
@@ -115,7 +115,7 @@ p{
     height: 71.4px;
     background-color: lightgray;
     bottom: 14.3px;
-    left: 114.3px;
+    right: 114.3px;
     transform: rotate(45deg);
 }
 .div_circle_right_bottom{
@@ -133,8 +133,36 @@ p{
     left: 350px;
 }
 .h2{
-    margin-top: 50px;
+    margin-top: 55px;
 }
-.spase_1{
-    margin-top: 50px;
+.down1{
+    margin-top: 100px;
+}
+.top_div{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+.main_img{
+    border-radius: 10%;
+    margin: auto;
+}
+.spe{
+    margin-bottom: 20px;
+}
+.margin{
+    margin-top: 43px;
+}
+.spe2{
+    margin: 43px;
+}
+.spe3{
+    margin-bottom: -59px;
+}
+.separate_section2{
+    width: 100%;
+    background-color: lightgray;
+    padding-bottom: 23px;
 }
