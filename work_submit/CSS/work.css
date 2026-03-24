@@ -1,6 +1,7 @@
 .gray{
     background-color: lightgray;
     padding-bottom: 0.1px;
+    margin-bottom: 43.5px;
 }
 .size{
     font-size: 24px;
@@ -19,6 +20,11 @@ img {
     display: block;
     margin: auto;
     border-radius: 10%;
+    margin-bottom: 43.5px;
+}
+.gray2{
+    background-color: lightgray;
+    padding-bottom: 23px;
 }
 .alt{
     color:  red;
@@ -44,6 +50,7 @@ li{
     align-items: center;
     margin: 0 auto;
     position: relative;
+    margin-bottom: 43.5px;
 }
 .mosh{
     position: absolute;
@@ -86,7 +93,4 @@ li{
     bottom: 0;
     right: 0;
     display: flex;
-}
-.br{
-    margin-bottom: 43.5px;
 }
