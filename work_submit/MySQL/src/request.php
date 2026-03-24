@@ -36,32 +36,32 @@ $total_count = count($results);
             <!-- No.表示 -->
             <p class="post_no">No.<?php echo $display_no; ?></p>
             <!-- 年齢 -->
-                <div style="display: flex; width: 100%;">
-                    <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
+                <div class="form_container">
+                    <div class="form_row last_row">
                         <div class="form_item">
                             <strong class="form_item_text">年齢</strong>
                         </div>
                         <div class="form_content samll_form_content">
-                            <a><?php echo h($age_options[$row['age']] ?? ''); ?></a>
+                            <?php echo h($age_options[$row['age']] ?? ''); ?>
                         </div>
                     </div>
                     <!-- 性別 -->
-                    <div class="form_row" style="border-bottom: solid silver 1px; width: 10%;">
+                    <div class="form_row">
                         <div class="form_item">
                             <strong class="form_item_text">性別</strong>
                         </div>
                         <div class="form_content samll_form_content">
-                            <a><?php echo h($gender_options[$row['gender']] ?? ''); ?></a>
+                            <?php echo h($gender_options[$row['gender']] ?? ''); ?> 
                         </div>
                     </div>
                     <!-- 質問 -->
-                    <div class="form_row" style="border-bottom: solid silver 1px; width: 80%;">
-                        <div class="form_item" style="width:2.4%;">
+                    <div class="form_row row-long">
+                        <div class="form_item question-label">
                             <strong class="form_item_text">質問</strong>
                         </div>
-                        <div class="form_content" style="width:100%;">  
-                            <a class="long_text">
-                                <?php echo nl2br(h($row['question'] ?? '')); ?></a>
+                        <div class="form_content">  
+                            <p class="long_text">
+                                <?php echo nl2br(h($row['question'] ?? '')); ?></p>
                             </div>    
                         </div>
                     </div>
@@ -71,8 +71,8 @@ $total_count = count($results);
             ?>
         <?php endforeach; ?>
     <?php endif; ?>
-    </div>
-    <div style="width: 150px; margin: 50px auto;" >  
+    </div>  
+    <div class="center-box">
         <a href="index.php">メインページに戻る</a>
     </div>
 </body>

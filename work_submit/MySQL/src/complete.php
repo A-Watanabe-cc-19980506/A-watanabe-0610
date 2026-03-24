@@ -49,7 +49,7 @@ if (!($_SERVER["REQUEST_METHOD"] == "POST")) {
 </head>
 
 <body>
-    <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+    <h2 class="sub_title">お問い合わせいただき、誠にありがとうございました。</h2>
     <a href="index.php">トップへ戻る</a>
 </body>
 

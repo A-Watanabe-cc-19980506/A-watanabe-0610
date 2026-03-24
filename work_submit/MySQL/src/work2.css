@@ -103,7 +103,7 @@ input {
     height: auto;
 }
 
-.form_row:last-child {
+.form_row:last-of-type {
     border-bottom: 1px solid silver;
 }
 
@@ -172,3 +172,10 @@ element.style {
     text-align: center;
 }
 
+.custom-text {
+    font-family: Serif;
+    display: block;
+    text-align: center;
+    width: 100%;
+    margin: 20px 0;
+}

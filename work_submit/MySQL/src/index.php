@@ -273,7 +273,7 @@ require_once 'db_connect.php';
                         </div>
                         </div>
                             <!--ご要望-->  
-                        <div class="form_row" style="border-bottom: 1px solid silver;">
+                        <div class="form_row last_row">
                         <div class="form_item">
                 <strong class="form_item_text">ご要望</strong>
             </div>
@@ -285,11 +285,11 @@ require_once 'db_connect.php';
                             <?php endif; ?>
             </div>
             </div>
-            <div style="width: 100%;height: 50px;text-align: center;">
+            <div class="center-container">
             <input type="hidden" name="display_flg" value="0">
-            <div style="width: 500px; margin: 20px auto;">
+            <div class="content-inner">
                 <input style="transform:scale(1);" type="checkbox" name="display_flg" value="1">     
-                <p style="font-family: Serif; display:inline;">問い合わせ内容を公開する</p>
+                <p class="text-line">問い合わせ内容を公開する</p>
             </div> 
             </div>
             </div>

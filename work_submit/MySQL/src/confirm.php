@@ -135,7 +135,7 @@ function h($str)
                         <p><?php echo h($_POST['content']); ?></p>
                     </div>
                 </div>
-                <div class="form_row" style="border-bottom: 1px solid silver;">
+                <div class="form_row">
                 <div class="form_item">
                 <strong class="form_item_text">ご要望</strong>
                 </div>
@@ -143,7 +143,7 @@ function h($str)
                 <p><?php echo h($_POST['request']); ?></p>
                 </div>
                 </div>
-                <p style="color: <?php echo $color; ?>; font-family: Serif; text-align: center;">
+                <p class="custom-text" style="color: <?php echo $color; ?>;">   
                 <?php echo h($message); ?>
                 </p>
             </div>
