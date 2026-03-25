@@ -3,11 +3,12 @@ require_once 'db_connect.php';
 
 try {
     // 公開フラグが1のものだけを取得
-    $sql = "SELECT * FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
+    $sql = "SELECT age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC";
     $stmt = $pdo->query($sql);
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    exit("エラー: " . $e->getMessage());
+    error_log("接続エラー:".$e->getMessage());
+    exit("データベース接続に失敗しました。");
 }
 
 function h($str) {
@@ -23,6 +24,7 @@ $total_count = count($results);
 
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>お問い合わせ一覧</title>
     <link rel="stylesheet" href="work4.css">
 </head>
@@ -64,14 +66,12 @@ $total_count = count($results);
                                 <?php echo nl2br(h($row['question'] ?? '')); ?></p>
                             </div>    
                         </div>
-                    </div>
             </div>
             <?php 
             $display_no--; 
             ?>
         <?php endforeach; ?>
     <?php endif; ?>
-    </div>  
     <div class="center-box">
         <a href="index.php">メインページに戻る</a>
     </div>
