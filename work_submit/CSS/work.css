@@ -168,3 +168,6 @@ p{
     background-color: lightgray;
     padding-bottom: 23px;
 }
+.language_li:hover{
+    color: red;
+}
