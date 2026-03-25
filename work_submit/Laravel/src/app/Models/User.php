@@ -28,7 +28,7 @@ class User extends Authenticatable
     ];
 
     protected $attributes = [
-        'role' => 0,
+        'role' => self::ROLE_GENERAL,
     ];
     /**
      * The attributes that should be hidden for serialization.
@@ -49,5 +49,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-
+    public const ROLE_GENERAL = 0;
+    public const ROLE_ADMIN= 1;
 }

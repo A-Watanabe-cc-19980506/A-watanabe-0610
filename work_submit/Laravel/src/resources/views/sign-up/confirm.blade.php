@@ -46,7 +46,6 @@
             <input class="text_input_w100" value="{{ old('email', $signupData['email'] ?? '') }}" id="email" type="email" name="email" readonly>
             <form class="form_blank" method="POST" action="{{ route('sign-up.complete') }}">
                 @csrf
-                <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <input class="submit_btn" type="submit" value="登録">
             </form>
             <div class="back_btn">

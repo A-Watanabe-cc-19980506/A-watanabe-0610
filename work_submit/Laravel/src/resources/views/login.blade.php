@@ -12,7 +12,6 @@
             @enderror
             <form method="post" action="{{ route('login') }}">
             @csrf
-                <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <label class="input_label" for="email">メールアドレス</label>
                 <br>
                 <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" value="{{ old('email') }}" required>

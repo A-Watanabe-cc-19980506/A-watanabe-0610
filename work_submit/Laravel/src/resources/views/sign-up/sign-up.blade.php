@@ -10,7 +10,6 @@
             <p class="title">会員登録</p>
             <form method="POST" action="{{ route('sign-up.confirm') }}">
                 @csrf
-                <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <div class="input_row">
                     <div class="input_part">
                         <div class="div_w_95">

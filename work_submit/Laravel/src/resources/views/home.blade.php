@@ -29,9 +29,9 @@
                         @endguest
 
                         @auth
-                            @if(Auth::user()->role === 1)
+                            @if(Auth::user()->role === \App\Models\User::ROLE_ADMIN)
                                 <li class="header_li">
-                                    <a class="li_a" href="">管理画面</a>
+                                    <a class="li_a" href="{{ url('/admin') }}">管理画面</a>
                                 </li>
                             @endif
                             <li class="header_li">
@@ -61,7 +61,7 @@
                         <a class="product_link" href="">
                             <div class="product_list_div">
                                 <div class="product_upper">
-                                    <img src="{{ asset('img/suit.jpg') }}" class="product_img">
+                                    <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
                                 </div>
                                 <div class="product_bottom">
                                     <span class="product_name">aaaaaaaaa…</span>
@@ -75,7 +75,7 @@
                         <a class="product_link" href="">
                             <div class="product_list_div">
                                 <div class="product_upper">
-                                    <img src="{{ asset('img/marbles.jpg') }}" class="product_img">
+                                    <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
                                 </div>
                                 <div class="product_bottom">
                                     <span class="product_name">1</span>
@@ -89,7 +89,7 @@
                         <a class="product_link" href="">
                             <div class="product_list_div">
                                 <div class="product_upper">
-                                    <img src="{{ asset('img/book.jpg') }}" class="product_img">
+                                    <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
                                 </div>
                                 <div class="product_bottom">
                                     <span class="product_name">aaaa</span>

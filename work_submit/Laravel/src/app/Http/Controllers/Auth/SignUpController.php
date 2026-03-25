@@ -22,17 +22,6 @@ class SignUpController extends Controller
         return view('sign-up.confirm', compact('signupData'));
     }
     
-            // 'last_name_kana' => 'required|max:30|regex:/^[ァ-ヶー]+$/u',
-            // 'first_name_kana' => 'required|max:30|regex:/^[ァ-ヶー]+$/u',
-            // 'last_name_kanji' => 'required|max:30',
-            // 'first_name_kanji' => 'required|max:30',
-            // 'email' => 'required|email|unique:users,email',
-            // 'password' => 'required|min:7|max:50|' //confirmed
-        // $request->session()->put('signup_data', $validated);
-        // return view('sign-up.confirm', [
-        //     'data' => $validated
-        // ]);
-
     public function complete(Request $request)
     {
         $data = $request->session()->get('signup_data');
@@ -48,7 +37,7 @@ class SignUpController extends Controller
             'first_name_kanji' => $data['first_name_kanji'],
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
-            'role' => 0,
+            'role' => User::ROLE_GENERAL,
         ]);
 
         $request->session()->forget('signup_data');

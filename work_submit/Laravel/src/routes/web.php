@@ -27,15 +27,24 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
+//商品登録画面
+
+//商品登録処理
+
+//商品一覧
+
+//お知らせ登録
+
+//お知らせ処理
+
+//お知らせ一覧
+
 //画面トップ
-Route::get('/home', 'UserController@index')->name('home');/*->middleware('auth');*/
+Route::get('/', 'UserController@index')->name('home');/*->middleware('auth');*/
 
 Route::get('/user', function () {
   return "テスト";
 });
-
-/*パスgetアクセス→コントローラーのアクション呼ぶ*/
-Route::get('/test', [TestController::class, 'input']);
 
 
 /*ログイン画面*/
@@ -51,5 +60,6 @@ Route::get('/sign-up', [SignUpController::class, 'showSignupForm'])->name('sign-
 Route::post('/sign-up/confirm', [SignUpController::class, 'confirm'])->name('sign-up.confirm');
 /*完了画面*/
 Route::post('/sign-up/complete', [SignUpController::class, 'complete'])->name('sign-up.complete');
+
 
 
