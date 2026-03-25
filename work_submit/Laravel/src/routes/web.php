@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\SignUpController;
 use App\Http\Controllers\UserController;
-//use App\Http\Controllers\admin\AdminController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -27,24 +27,8 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
-//商品登録画面
-
-//商品登録処理
-
-//商品一覧
-
-//お知らせ登録
-
-//お知らせ処理
-
-//お知らせ一覧
-
 //画面トップ
-Route::get('/', 'UserController@index')->name('home');/*->middleware('auth');*/
-
-Route::get('/user', function () {
-  return "テスト";
-});
+Route::get('/', 'UserController@index')->name('home');
 
 
 /*ログイン画面*/
