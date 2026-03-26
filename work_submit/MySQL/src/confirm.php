@@ -115,21 +115,20 @@ $genders = [
                     </div>
 
                     <div class="form-group">
-    <label>ご要望</label>
-    <div class="input-area">
-        <p><?= nl2br(h($request)) ?></p>
-    </div>
-</div>
-</div>
+                    <label>ご要望</label>
+                    <div class="input-area">
+                        <p><?= nl2br(h($request)) ?></p>
+                    </div>
+                </div>
+                </div>
 
-<!-- 確認画面の公開フラグ -->
-<div class="publish-display">
-    <p class="<?= $display_flg ? 'active' : '' ?>">
-        <?= $display_flg ? '公開する' : '公開しない' ?>
-    </p>
-</div>
+                <!-- 確認画面の公開フラグ -->
+                <div class="publish-display">
+                    <p class="<?= $display_flg ? 'active' : '' ?>">
+                        <?= $display_flg ? '公開する' : '公開しない' ?>
+                    </p>
+                </div>
                 
-
                 <p class="confirm-message">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
 
                 <div class="submit-area" style="display: flex; justify-content: center; gap: 20px;">
