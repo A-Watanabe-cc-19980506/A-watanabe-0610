@@ -83,7 +83,7 @@
                 <div></div>
                 <label class="input_label" for="password">パスワード</label>
                 <div></div>
-                <input class="text_input_w100" id="password" value="" type="password" name="password" required>
+                <input class="text_input_w100" id="password" value="" type="password" name="password" autocomplete="new-password" required>
                 @if ($errors->has('password'))
                     <ul class="error_list">
                         @foreach ($errors->get('password') as $message)

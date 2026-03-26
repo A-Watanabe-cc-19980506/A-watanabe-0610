@@ -21,7 +21,7 @@
                 <br>
                 <label class="input_label" for="password">パスワード</label>
                 <br>
-                <input class="text_input" id="password" type="password" name="password" required>
+                <input class="text_input" id="password" type="password" name="password" autocomplete="new-password" required>
                 @error('password')
                     <div class="login_error">{{ $message }}</div>
                 @enderror
