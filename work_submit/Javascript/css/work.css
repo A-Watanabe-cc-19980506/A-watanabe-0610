@@ -1,5 +1,8 @@
-p {
+html{
     font-family: Serif;
+}
+
+p {
     display: block;
     margin-block-start: 1em;
     margin-block-end: 1em;
@@ -85,7 +88,6 @@ body{
 }
 
 .nav_text{
-    font-family: serif;
     font-size: 3vw;
     align-items: center;
     margin-block-start: 1em;
@@ -93,7 +95,6 @@ body{
     padding: 0;
     color: black;
     text-decoration: none;
-    font-family: serif;
 }
 
 .slide_in{
@@ -194,7 +195,6 @@ footer{
 }
 
 .form_text{
-    font-family: Serif;
     font-weight: bold;
 }
 
@@ -309,7 +309,6 @@ footer{
 
 
 .fruit_sub_title{
-    font-family: serif;
     font-weight: bold;
     font-size: 1.6vw;
     width: 85%;
@@ -323,7 +322,6 @@ footer{
 
 .fruit_text li{
     font-size: 1.3vw;
-    font-family: serif;
     color: white;
     padding-bottom: 10px;
 }
@@ -510,7 +508,6 @@ footer{
 
 .circle_text{
     font-weight: bold;
-    font-family: Serif;
     color: rgb(0, 0, 0);
     font-size: 1.5em;
 }
@@ -550,7 +547,6 @@ footer{
     position: absolute;
 
     font-weight: bold;
-    font-family: Serif;
     color: white;
     font-size:6vw;
     
@@ -599,7 +595,6 @@ footer{
     font-size: 1.5vw;
     display: inline;
     font-weight: bold;
-    font-family: Serif;
 }
 
 .right_item{
@@ -627,5 +622,4 @@ ul{
     text-decoration: none;
     color: black;
     font-size:1.1vw;
-    font-family: Serif;
 }
