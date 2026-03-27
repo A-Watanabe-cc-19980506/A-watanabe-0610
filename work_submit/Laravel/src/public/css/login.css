@@ -1,0 +1,98 @@
+#container{
+    width: 50%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+}
+
+#container-wider{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+}
+
+form{
+    width: 100%;
+}
+
+.title{
+    font-size: x-large;
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: 50px;
+}
+
+.btns{
+    border-radius: 0%;
+    border-width: 0;
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    width: 100%;
+    height: 6vh;
+    min-height: 20px;
+    font-size: smaller;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.btn-submit{
+    background-color: red;
+}
+
+.btn-back{
+    background-color: blue;
+}
+
+.inputs{
+    margin-bottom: 30px;
+}
+
+.input-container-yoko{
+    display: flex;
+    column-gap: 10px;
+}
+
+.input-container{
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items:flex-start;
+    margin: 0 auto;
+    font-weight: 600;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.label{
+    font-weight: 600;
+    font-size: small;
+}
+
+.box{
+    border-radius: 0%;
+    border-color: lightgray;
+    border-style: solid;
+    border-width: 1px;
+    width: 100%;
+    height: 6vh;
+    min-height: 20px;
+}
+
+.link-signup{
+    display: flex;
+    justify-content: flex-end;
+}
+
+.txt-underline{
+    text-decoration: underline;
+}
