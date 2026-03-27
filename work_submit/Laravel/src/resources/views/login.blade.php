@@ -10,7 +10,7 @@
             @error('login')
                 <div class="login_error">{{ $message }}</div>
             @enderror
-            <form method="post" action="{{ route('login') }}" autocomplete="off">
+            <form method="post" action="{{ route('login') }}">
             @csrf
                 <label class="input_label" for="email">メールアドレス</label>
                 <br>
