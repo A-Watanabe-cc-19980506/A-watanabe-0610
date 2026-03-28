@@ -4,17 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Product;
 
-class Category extends Model
-{
-    use HasFactory;
 
-    protected $fillable = [
-        'category',
-        'category_img_path',
-    ];
+class Category extends Model { 
+  use HasFactory;
 
-    public function product(){
-        return $this->hasMany('App\Models\Product');
-    }
+  protected $fillable = [
+    'category',
+    'category_img_path',
+  ];
+
+  public function products(){
+    return $this->hasMany(Product::class);
+  }
 }
