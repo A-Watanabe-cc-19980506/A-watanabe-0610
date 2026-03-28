@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -22,7 +23,7 @@ class UserSeeder extends Seeder
       'first_name_kanji' => '太郎',
       'email' => 'admin000@sample.com',
       'password' => Hash::make('admin000'),
-      'role' => 1,
+      'role' => User::ROLE_ADMIN,
     ]);
   }
 }
