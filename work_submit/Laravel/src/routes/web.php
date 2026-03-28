@@ -11,6 +11,7 @@ use App\Http\Controllers\User\ProductController as UserProductController;
 use App\Http\Controllers\User\FavoriteController;
 use App\Http\Controllers\User\CategoryController;
 use App\Http\Controllers\User\NoticeController as UserNoticeController;
+use App\Http\Middleware\AdminMiddleware;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -23,7 +24,7 @@ use App\Http\Controllers\User\NoticeController as UserNoticeController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.',], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' => ['auth', AdminMiddleware::class]], function(){
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
 

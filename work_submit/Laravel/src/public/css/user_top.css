@@ -176,6 +176,14 @@ input[name="tab_item"] {
     display: block;
 }
 
+.no_favorite_message {
+    width: 100%;
+    padding: 50px 0;
+    font-weight: bold;
+    color: black;
+    text-align: center;
+}
+
 .center {
     text-align: center;
 }
