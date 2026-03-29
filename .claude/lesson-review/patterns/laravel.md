@@ -1,5 +1,5 @@
 ---
-last_pr: 1197
+last_pr: 1231
 ---
 # Laravel レビュー指摘事例集
 
@@ -368,6 +368,7 @@ return redirect('/login');
 | 管理者チェックを各アクションに直書き | コントローラーの各メソッド内に `if (Auth::user()->role !== ...)` | ルートグループに `middleware(['auth', 'admin'])` を一括適用 |
 | 同じクエリを同一メソッド内で複数回発行する | 同一メソッド内に同一モデルの `::all()` 等が複数回 | 一度変数に入れて使い回す |
 | API レスポンスで不要な値を返す | URL に既にある `product_id` 等をレスポンスに含む | 成功ステータスのみ返す（`['success' => true]` または `response()->noContent()`） |
+| ログイン失敗時のメッセージがメールアドレス/パスワードのどちらが誤りか推測可能 | Blade で `@error('email')`・`@error('password')` をそれぞれ表示 | コントローラー側で「メールアドレスかパスワードが間違っています」と一括メッセージを返し、どちらが誤りか特定できないようにする |
 
 #### お気に入りの detach で全削除バグ
 
@@ -396,6 +397,8 @@ await fetch(`/favorites/${productId}`, { method: 'DELETE' });
 | お知らせ本文の改行が反映されない | `{{ $notification->content }}` | `{!! nl2br(e($notification->content)) !!}` または CSS で `white-space: pre-wrap` |
 | `<!DOCTYPE html>` 宣言・`lang` 属性がない | `<html>` のみ、`lang="ja"` なし | `<!DOCTYPE html><html lang="ja">` に修正 |
 | ヘッダーを `@include` で共通化していない | 同じヘッダー HTML が複数 Blade ファイルに存在 | `components/header.blade.php` を作成して `@include('components.header')` |
+| `@csrf` と手動 `_token` フィールドが重複している | `@csrf` ディレクティブと `<input type="hidden" name="_token">` が同一フォームに共存 | `@csrf` のみ残し、手動の `_token` フィールドを削除 |
+| フォームの `autocomplete` が有効なまま | ログイン・登録フォームにブラウザの自動補完が残る | `<form autocomplete="off">` を追加 |
 
 ---
 

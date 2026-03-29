@@ -1,10 +1,36 @@
 ---
 description: 指摘一覧JSONから事例集（patterns/{単元}.md）を生成・更新します
 argument-hint: <単元名> (html / css / javascript / mysql / php / laravel)
-allowed-tools: Read, Write, Bash(wc:*)
+allowed-tools: Read, Write, Bash(wc:*), Bash(python3:*)
 ---
 
 `.claude/lesson-review/reviews/$1.json` を分析し、`.claude/lesson-review/patterns/$1.md` を生成・更新してください。
+
+## ステップ 0: レビューデータの準備
+
+**引数 `$1` の扱い:**
+
+- `$1` が指定されている場合 → その単元のみ処理する
+- `$1` が空（引数なし）の場合 → 全単元（`html css javascript mysql php laravel`）を対象とし、以下のループで全件取得・処理する
+
+`.claude/lesson-review/reviews/$1.json` が存在しない場合は、以下のコマンドを実行してデータを取得してください。
+
+単一単元の場合:
+```bash
+python3 .claude/lesson-review/fetch_reviews.py $1
+```
+
+引数なし（全単元）の場合:
+```bash
+for subject in html css javascript mysql php laravel; do
+  python3 .claude/lesson-review/fetch_reviews.py $subject
+done
+```
+
+実行後、対象の `reviews/{単元}.json` が生成されたことを確認してからステップ 1 に進む。
+スクリプトがエラーで終了した場合は処理を中止し、エラー内容をユーザーに報告してください。
+
+引数なし（全単元）の場合は、以降のステップ 1〜4 を各単元について繰り返す。
 
 ## ステップ 1: 既存ファイルの確認
 

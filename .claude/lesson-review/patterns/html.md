@@ -1,5 +1,5 @@
 ---
-last_pr: 1213
+last_pr: 1242
 ---
 # HTML レビュー指摘事例集
 
@@ -226,6 +226,8 @@ work.html.txt ← 二重拡張子
 |--|--|--|--|
 | 全角スペースの混入 | `\u3000`（正規表現検索）、`　`（全角スペース） | 半角スペースに置換 | VS Code の検索で検出可能 |
 | 属性値の書き方の問題 | `src = "..."` など `=` の前後にスペース | `src="..."` とスペースなしで記述 | - |
+| `>` が全角になっている | `＞`（全角 U+FF1E）を使っている | `>`（半角）に修正。タグが閉じられず文字列として表示される | - |
+| `charset` が小文字 | `charset="utf-8"`（小文字） | `charset="UTF-8"`（大文字）に統一。HTMLでは区別なしだが慣例的に大文字 | - |
 
 ### HTMLセマンティクス
 
@@ -235,6 +237,35 @@ work.html.txt ← 二重拡張子
 | h1タグの複数使用 | ページ内に `<h1>` が2つ以上 | h1 はページに1つ。次の見出しは `<h2>` を使う | - |
 | ul/ol直下にli以外の要素を置く | `<ul>` や `<ol>` の直接の子が `<p>`、`<div>` 等 | `<ul>`/`<ol>` の直接の子は `<li>` のみ | - |
 | headタグ内のメタ情報不足 | `<head>` に `charset`・`title`・`description` がない | `<meta charset="UTF-8">`、`<title>`、`<meta name="description">` を追加 | - |
+| テキストのみのコンテンツ | 「性別」「tableタグ」などラベル・項目名がタグなしの裸テキストとして配置されている | `<p>` や `<span>` などHTMLタグで囲む。後でCSSが当てやすくなる | - |
+
+---
+
+### フォーム実装
+
+#### フォーム要素が `<form>` タグで囲われていない
+
+**間違い方**
+
+```html
+<!-- NG: form タグなしにフォーム部品を並べている -->
+<input type="text" name="name" placeholder="氏名">
+<input type="email" name="email" placeholder="メール">
+<button type="submit">送信</button>
+```
+
+送信ボタンを押してもデータが送信されず、何も起こらない。
+
+**修正案**
+
+```html
+<!-- OK: form タグで送信先・メソッドを指定して囲む -->
+<form action="confirm.php" method="post">
+  <input type="text" name="name" placeholder="氏名">
+  <input type="email" name="email" placeholder="メール">
+  <button type="submit">送信</button>
+</form>
+```
 
 ---
 

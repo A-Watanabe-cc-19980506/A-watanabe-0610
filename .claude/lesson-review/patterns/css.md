@@ -1,5 +1,5 @@
 ---
-last_pr: 1215
+last_pr: 1235
 ---
 # CSS レビュー指摘事例集
 
@@ -192,6 +192,9 @@ table { border: 1px solid black; }
 |--|--|--|--|
 | デフォルト値のプロパティを明示的に書いている（冗長） | `display: block` を `div` に指定など | ブラウザのデフォルト値と同じプロパティは省略する | - |
 | CSS構文エラー・スペルミス | `mardin`、`text-align: relative` など存在しないプロパティ/値 | Stylelint などで検出して修正 | - |
+| 空の `<div>` で余白を取っている | `<div></div>` や `<br>` が連続 | CSSの `margin` / `padding` で余白を実現する | - |
+| ホバー時の色変化が実装されていない | ナビゲーション `a` タグに `:hover` 擬似クラスが定義されていない | `a:hover { color: xxx; }` を追加 | 見本サイトのホバー動作と一致させる |
+| `<html>` タグに `lang="ja"` がない | `<html>` のみで `lang` 属性なし | `<html lang="ja">` に修正 | HTML単元でも同様の指摘あり |
 
 ### ファイル管理
 

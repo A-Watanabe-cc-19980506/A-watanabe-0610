@@ -1,5 +1,5 @@
 ---
-last_pr: 1207
+last_pr: 1240
 ---
 # MySQL レビュー指摘事例集
 
@@ -267,12 +267,17 @@ FROM subjects;
 |--|--|--|--|
 | SELECT * の使用 | `SELECT * FROM` | 必要なカラムのみ指定する | データ量増加時のパフォーマンス低下を防ぐ |
 | 長いJOINクエリを1行で書いている | JOIN/GROUP BY/ORDER BY を含む1行の長いSQL | 句ごとに改行してインデントする | - |
+| `INT(N)` の表示幅指定 | `INT(1)`、`TINYINT(1)` のように括弧に数値 | 表示幅指定は MySQL 8.0.17 以降非推奨。`INT`、`TINYINT` とのみ書く | - |
+| テーブルの文字セット未指定 | `CREATE TABLE` に `DEFAULT CHARSET` がない | `DEFAULT CHARSET=utf8mb4` を末尾に追加。絵文字・多言語対応のため | - |
+| データ型指定が小文字 | `int`、`varchar`、`datetime` など小文字 | `INT`、`VARCHAR`、`DATETIME` と大文字で統一。MySQLは区別なしだが慣例 | - |
+| `AUTO_INCREMENT` 初期値が無意味な値 | `AUTO_INCREMENT=6` など1以外の固定値 | 意図がなければ `AUTO_INCREMENT=1`、または省略する | - |
 
 ### PHP品質
 
 | パターン | 検出キー | 修正方向 | 備考 |
 |--|--|--|--|
 | header()リダイレクト後にexitを呼んでいない | `header('Location: ...')` の直後に `exit` がない | `header()` の直後に `exit;` を追加 | headerの後も後続処理が実行されてしまう |
+| 例外メッセージをそのまま画面に出力している | `catch` 内で `echo $e->getMessage()` や `var_dump` | `error_log($e->getMessage())` でログに記録し、画面には汎用メッセージを表示 | エラー詳細がユーザーに見えるとセキュリティリスク |
 
 ---
 
