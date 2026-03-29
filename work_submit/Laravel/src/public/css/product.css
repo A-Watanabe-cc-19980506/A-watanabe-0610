@@ -1,0 +1,106 @@
+body {
+    margin: 0;
+}
+
+#container {
+    width: 90%;
+    margin: 40px auto 0;
+}
+
+.product_div {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+}
+
+.left_div {
+    width: 50%;
+    background-color: #f5f5f5;
+    padding: 60px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.right_div {
+    width: 50%;
+    padding: 40px 10px 10px;
+}
+
+.detail_img {
+    display: block;
+    width: 80%;
+    max-width: 520px;
+    height: auto;
+    object-fit: contain;
+}
+
+.price {
+    color: red;
+    font-size: 1.5rem;
+}
+
+.note {
+    margin-top: 50px;
+    line-height: 2;
+}
+
+.material-symbol-outlined {
+    font-feature-settings: 'Fill' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    font-family: 'Material Symbols Outlined';
+    font-size: 24px;
+    font-weight: normal;
+    font-style: normal;
+}
+
+.material-symbol-outlined.fav_off {
+    color: black;
+}
+
+.material-symbol-outlined.fav_on {
+    color: red;
+}
+
+.favorite-btn {
+    cursor: pointer;
+    display: inline-block;
+    user-select: none;
+    margin-bottom: 10px;
+}
+
+.product_name {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.product_name_detail {
+    display: block;
+    width: 100%;
+    white-space: normal !important;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    margin-bottom: 10px;
+}
+
+.buy_btn {
+    margin-top: 50px;
+}
+
+.buy_btn a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 16px 25px;
+    color: #FFF;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+    font-weight: 600;
+    background: rgb(255, 0, 0);
+    box-sizing: border-box;
+}
+
+.buy_btn a:hover {
+    background: rgb(155, 0, 0);
+}

@@ -53,4 +53,14 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function favoriteProducts()
+    {
+        return $this->belongsToMany(
+            \App\Models\Product::class,
+            'favorites',
+            'user_id',
+            'product_id'
+        );
+    }
 }
