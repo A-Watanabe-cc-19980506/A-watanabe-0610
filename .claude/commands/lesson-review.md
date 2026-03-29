@@ -32,8 +32,17 @@ YAML→JSON 変換ツールの利用可否を `which` コマンドで確認し�
 PR タイトルに含まれるキーワード (大小文字不問) から対象単元を特定してください。
 対応する単元: `html` / `css` / `javascript` / `mysql` / `php` / `laravel`
 
-- 特定できた場合 → 分析フェーズへ進む
-- 特定できない場合 (キーワードなし・複数該当) → **ユーザーに単元を確認してから**分析フェーズへ進む
+- 特定できた場合 → 次のステップへ進む
+- 特定できない場合 (キーワードなし・複数該当) → **ユーザーに単元を確認してから**次のステップへ進む
+
+### ステップ 3: マージ先ブランチを確認する
+
+`gh pr view $1 --json baseRefName,headRefName` で確認する。
+
+提出ブランチは `submit/{日付}/{氏名}/{単元}` の形式で、正しいマージ先は同じ `{日付}/{氏名}` を持つ `/parent` ブランチ (`submit/{日付}/{氏名}/parent`) になる。
+
+- 正しい場合 → 分析フェーズへ進む
+- 誤っている場合 → サブエージェントへの依頼に「マージ先が `{実際のbase}` になっているが、正しくは `{正しいbase}` のはず」と付記し、YAML の `body` に含めるよう指示する
 
 ## 分析フェーズ
 
@@ -82,7 +91,6 @@ test-specs ファイルが存在する単元でのみ実施してください。
 
 - 挨拶文や導入部分の褒め言葉は書かない
 - 励ましつつ、批判的・上から目線にならないトーンで書く
-- 初学者が初めて触れる概念には **日常的な例え話** を添える
 - 専門用語を使う場合は直後に一言で補足する (例:「セッション (サーバー側にデータを一時保存する仕組み)」)
 
 ### 問題指摘の構成
@@ -121,7 +129,7 @@ test-specs ファイルが存在する単元でのみ実施してください。
 - 80文字で改行しない
 - 番号ラベル (【2-1】・【セキュリティ】 等) を書かない
 - テスト仕様番号 (「テスト仕様 6」等) への参照を書かない
-- 行範囲 (start_line + line + start_side) を指定する。単一行の場合は line のみ
+- 行範囲 (start_line + line + start_side + side) を必ず指定する。単一行の場合も start_line = line で揃える
 - `@csrf`・`@error` 等、メンションに解釈されうる `@` ディレクティブはバッククォートで囲む
 - Markdown テーブルは先頭・末尾のパイプ文字を書かない
 - Markdown テーブルのセパレータ行は `--|--|--` 形式にする
@@ -156,3 +164,27 @@ comments:
   - `python3` 利用時: `python3 -c "import yaml,json,sys; print(json.dumps(yaml.safe_load(open('pr$1_review.yaml'))))" | gh api ... --input -`
 - `event` を省略することで pending 状態になる。`review_id` をユーザーに報告して確認を得てから送信する
 - 確認なしに `events` エンドポイントで送信してはならない
+
+## pending コメントの編集
+
+pending レビューのインラインコメントは REST API (`PATCH /repos/.../pulls/comments/{id}`) では編集できない (404 になる)。GraphQL を使うこと。
+
+`GET .../reviews/{id}/comments` で取得したコメントの `line` フィールドは pending 状態では `null` になるが、これは API の返却仕様であり行への紐付けが失敗しているわけではない。GitHub UI では正しくインラインコメントとして表示される。
+
+```bash
+# コメントの node_id を取得
+gh api repos/{owner}/{repo}/pulls/{pr}/reviews/{review_id}/comments --jq '.[] | {id, node_id, body: .body[:40]}'
+
+# GraphQL で編集
+gh api graphql -f query='
+mutation {
+  updatePullRequestReviewComment(input: {
+    pullRequestReviewCommentId: "PRRC_...",
+    body: "新しいコメント本文"
+  }) {
+    pullRequestReviewComment { body }
+  }
+}'
+```
+
+ユーザーが GitHub UI で手動編集した内容がある場合は、変更対象のコメントのみ更新し、他には触れないこと。

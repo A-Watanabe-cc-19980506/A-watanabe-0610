@@ -170,16 +170,30 @@ VS Code の拡張機能「Code Spell Checker」を導入すると気づきやす
   <option value="osaka">大阪</option>
 </select>
 
+<!-- 年齢のような区分は連番の数字を使う -->
+<select name="age">
+  <option value="1">20歳未満</option>
+  <option value="2">20代</option>
+  <option value="3">30代</option>
+  <option value="4">40代</option>
+  <option value="5">50歳以上</option>
+</select>
+
 <textarea name="message"></textarea>
 
 <input type="radio" name="gender" value="male"> 男性
 ```
+
+年齢区分に連番の数字を使う理由: PHP 側では「どの選択肢が選ばれたか」を数字で受け取り、許可リスト (`[1, 2, 3, 4, 5]`) と照合してバリデーションします。数字にしておくと、表示テキストが変わっても送信される値を変える必要がなく、DB にも `INT` 型でそのまま保存できます。
+
+<!-- レビュアー向け: PHP・MySQL 単元での実装パターン（$ageOptions 配列のキーが整数、DBスキーマが age INT）と value の型を統一するため。学習者はこの時点では PHP・DB をまだ学んでいないので、連番を使う理由を説明するときは PHP・DB の用語を使わず「サーバー側のプログラムが処理しやすい」程度の表現にとどめること。 -->
 
 #### チェックポイント
 
 - 全フォーム要素（`input`・`select`・`textarea`）に `name` 属性があるか
 - `<option>` タグに `value` 属性があるか
 - ラジオボタン・チェックボックスに `value` 属性があるか
+- 年齢区分の `<option value>` は文字列ではなく連番の数字になっているか
 
 ---
 
