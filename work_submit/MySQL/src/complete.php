@@ -1,7 +1,11 @@
 <?php
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !isset($_GET['success'])) {
+if (
+    $_SERVER['REQUEST_METHOD'] !== 'POST' &&
+    ($_GET['success'] ?? '') !== '1' &&
+    empty($_SESSION['contact_completed'])
+) {
     header('Location: index.php');
     exit;
 }
@@ -34,6 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $display_flg,
             $request
         ]);
+
+        // セッションを削除
+        unset($_SESSION['contact_completed']);
 
         // DBへの保存後にリダイレクト
         header("Location: complete.php?success=1");

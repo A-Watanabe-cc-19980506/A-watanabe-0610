@@ -312,7 +312,7 @@ $ages = [
                             value="1"
                             <?= isset($old['display_flg']) ? 'checked' : '' ?>
                         >
-                        問い合わせを公開する
+                        問い合わせ内容を公開する
                     </label>
                 </div>
 

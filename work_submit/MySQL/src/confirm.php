@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+$_SESSION['contact_completed'] = true;
+
 $request = $_POST['request'] ?? '';
 $display_flg = $_POST['display_flg'] ?? 0;
 
@@ -125,7 +127,7 @@ $genders = [
                 <!-- 確認画面の公開フラグ -->
                 <div class="publish-display">
                     <p class="<?= $display_flg ? 'active' : '' ?>">
-                        <?= $display_flg ? '公開する' : '公開しない' ?>
+                        <?= $display_flg ? '問い合わせを公開する' : '問い合わせを公開しない' ?>
                     </p>
                 </div>
                 
