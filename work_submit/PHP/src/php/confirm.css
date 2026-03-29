@@ -1,0 +1,79 @@
+/* お問い合わせフォーム */
+.inquiry {
+    width: 100%;
+    margin: auto;
+}
+/* フォーム全体 */
+.main_form {
+    margin: auto;
+    width: 90%;
+}
+/* フォームの区分け */
+.form_row {
+    display: flex;
+    height: 80px;
+}
+/* 最後の線 */
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+/* 左側の要素 */
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+.form_input {
+    width: 100%;
+    height: 50%;
+    border: solid 1px silver;
+    box-sizing: border-box;
+}
+/* 性別のところに変なスペースがあったのを直す */
+input[type="radio"] {
+    margin-right: 0;
+}
+.form_radio {
+    box-sizing: border-box;
+}
+/* 右側の要素 */
+.form_content {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    font-family: sans-serif;
+}
+/* 名前の入力欄の下にある例の文字サイズ */
+.form_text {
+    font-size: 8px;
+}
+/* 年齢のセレクター */
+.form_select {
+    width: 100%;
+    height: 50%;
+    border: 1px solid silver;
+}
+/* お問い合わせ内容の入力欄 */
+.form_textarea {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: 1px solid silver;
+    box-sizing: border-box;
+}
+.confirm_text {
+    margin-top: 50px;
+    text-align: center;
+}
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.form_button {
+    border:1px solid silver;
+}

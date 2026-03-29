@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -86,7 +89,7 @@
                         <p>果物には美容効果もあります。</p>
                         <p>酸化はシミ・シワ・たるみの原因になりますが、<strong>ぶどう</strong>に含まれるアントシアンは体の酸化を防ぎます。</p>
                         <p>ビタミンCたっぷりの<strong>柿</strong>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
-                        <p>知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。
+                        <p>知る人ぞ知る<strong>カムカム</strong>には、美白効果があるエラグ酸が含まれています。</p>
                         <p>色々な果物を調べてみるのも楽しめるかもしれません。</p>
                     </div>
                 </div>
@@ -104,7 +107,6 @@
                         <p>そんな果物を、あなたの友人や大切な人に贈ってみてはいかがですか。</p>
                         <p>何気ない日常でも、特別なお祝いでも、きっと喜ばれるでしょう。</p>
                     </div>
-                </div>
             </div>
         </div>
     </div>
@@ -191,8 +193,19 @@
     </div>
     <!-- お問い合わせフォーム -->
     <h2 id="3_link" class="sub_title">お問い合わせ</h2>
+    <?php
+    $Flag = 0;
+    if (!empty($_POST['confirm'])){ // 入力画面の値が空ではなかったら１に変更
+        $Flag = 1;
+    }elseif (!empty($_POST['submit'])){ // 送信画面の値が空じゃなかったら２に変更
+        $Flag = 2;
+    }else { 
+        $Flag = 0; 
+    }
+    ?>
+    <?php if ($Flag === 0) :?> <!-- 入力画面 -->
     <div class="inquiry">
-        <form class="main_form">
+        <form class="main_form" method="POST" action="confirm.php">
             <div>
                 <!-- 名前 -->
                 <div class="form_row">
@@ -200,7 +213,7 @@
                         <strong>お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input class="form_input" type="text" name="name">
+                        <input class="form_input" type="text" name="name" value="<?php if (!empty($_POST['name'])){ echo $_POST['name'];} ?>" maxlength="30" required><br>
                         <p class="form_text">例)山田 太郎</p>
                     </div>
                 </div>
@@ -210,14 +223,23 @@
                         <strong>ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <select class="form_select" type="select" name="age">
-                            <option value="1">20歳未満</option>
-                            <option value="2">20~29歳</option>
-                            <option value="3">30~39歳</option>
-                            <option value="4">40~49歳</option>
-                            <option value="5">50~59歳</option>
-                            <option value="6">60~69歳</option>
-                            <option value="7">70歳以上</option>
+                        <select class="form_select" type="select" name="age" required>
+                            <?php
+                            $age = [
+                                1 => "20歳未満",
+                                2 => "20～29歳",
+                                3 => "30～39歳",
+                                4 => "40～49歳",
+                                5 => "50～59歳",
+                                6 => "60～69歳",
+                                7 => "70歳以上",
+                            ];
+                            foreach ($age as $key => $value) {
+                                $age .= "<option value=".$key;
+                                $age .= ">".$value."</option>";
+                            }
+                            echo $age;
+                            ?>
                         </select>
                     </div>
                 </div>
@@ -228,11 +250,11 @@
                     </div>
                     <div class="form_content">
                         <div>
-                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1">
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="<?php if (!empty($_POST['gender'])){ echo $_POST['gender'];} ?>" required>
                             <label for="radio1">男性</label>
                         </div>
                         <div>
-                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
+                            <input class="form_radio" id="radio2" type="radio" name="gender" value="<?php if (!empty($_POST['gender'])){ echo $_POST['gender'];} ?>" required>
                             <label for="radio2">女性</label>
                         </div>
                     </div>
@@ -243,15 +265,16 @@
                         <strong>お問い合わせ内容</strong>
                     </div>
                     <div class="form_content">
-                        <textarea class="form_textarea" name="content"></textarea>
+                        <textarea class="form_textarea" name="content" value="<?php if (!empty($_POST['content'])){ echo hsc($_POST['content']);} ?>" maxlength="1000" required></textarea>
                     </div>
                 </div>
             </div>
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
-                <input class="form_button" type="button" value="送信">
+                <input class="form_button" name="confirm" type="submit" value="送信">
             </div>
         </form>
+        <?php endif; ?>
     </div>
     <footer>
         <p class="footer_text">2022 ©Carecon</p>
