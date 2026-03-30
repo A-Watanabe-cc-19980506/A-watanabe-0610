@@ -64,12 +64,10 @@ $total_count = count($results);
                         <div class="form_content">  
                             <p class="long_text">
                                 <?php echo nl2br(h($row['question'] ?? '')); ?></p>
-                            </div>    
+                        </div>    
                         </div>
-            </div>
-            <?php 
-            $display_no--; 
-            ?>
+                        </div>
+            <?php $display_no--; ?>
         <?php endforeach; ?>
     <?php endif; ?>
     <div class="center-box">

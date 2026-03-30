@@ -10,25 +10,23 @@ $question    = $_SESSION['content'] ?? '';
 $request     = $_SESSION['request'] ?? '';
 $display_flg = (int)($_SESSION['display_flg'] ?? 0);
 
-if (!empty($name) && isset($pdo)) {
     try {
-        $sql = "INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
-            VALUES (:name, :age, :gender, :question, :display_flg, :request)";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':name',$name,PDO::PARAM_STR);
-    $stmt->bindValue(':age',(int)$age,PDO::PARAM_INT);
-    $stmt->bindValue(':gender',(int)$gender,PDO::PARAM_INT);
-    $stmt->bindValue(':question',$question,PDO::PARAM_STR);
-    $stmt->bindValue(':display_flg',$display_flg,PDO::PARAM_INT);
-    $stmt->bindValue(':request',$request,PDO::PARAM_STR);
-    
-    $stmt->execute();
-    
+            $sql = "INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
+                VALUES (:name, :age, :gender, :question, :display_flg, :request)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':name',$name,PDO::PARAM_STR);
+            $stmt->bindValue(':age',(int)$age,PDO::PARAM_INT);
+            $stmt->bindValue(':gender',(int)$gender,PDO::PARAM_INT);
+            $stmt->bindValue(':question',$question,PDO::PARAM_STR);
+            $stmt->bindValue(':display_flg',$display_flg,PDO::PARAM_INT);
+            $stmt->bindValue(':request',$request,PDO::PARAM_STR);
+            
+            $stmt->execute();
+        
     }catch (PDOException $e) {
         error_log("接続エラー:".$e->getMessage());
         exit("データベース接続に失敗しました。");
     }
-}
 
 $_SESSION = array(); // 全てのセッション変数をクリア
 session_destroy();   // セッション自体を破棄
