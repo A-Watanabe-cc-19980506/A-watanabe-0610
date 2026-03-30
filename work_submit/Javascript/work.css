@@ -1,0 +1,359 @@
+html,body{
+    font-family: serif;
+    margin: 0;
+    padding: 0;
+}
+#top{
+    background-color: aliceblue;
+    position: fixed;
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    top: 0;
+}
+a{
+    color: inherit;
+    text-decoration: none;
+}
+#name{
+    font-size: 1.5vw;
+    font-weight: bold;
+    font-family: Serif;
+}
+#right{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    position: static;
+    font-size: 1.1vw;
+    margin-right: 20px;
+}
+#right li{
+    flex: unset;
+    text-align: center;
+}
+#big{
+    position: relative;
+}
+#iroiro{
+    width: 100%;
+    height: auto;
+    filter: opacity(80%);
+    z-index: 10;
+    object-fit: cover;
+}
+#title{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: white;
+    font-size: 6vw;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation-name: up;
+    animation-duration: 1.5s;
+    animation-fill-mode: forwards;
+}
+@keyframes up{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+#life{
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+.merit{
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    margin: 10px;
+    justify-content: center;
+}
+.three{
+    border: 2px solid silver;
+    padding: 10px;
+    width: 250px;
+    text-align: center;
+    border-radius: 8%;
+}
+.circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto; 
+}
+.hell{
+    background-color: rgb(213, 146, 20);
+}
+.beauty{
+    background-color: rgb(209, 183, 191);
+}
+.present{
+    background-color: rgb(158, 236, 153);   
+}
+.in{
+    opacity: 0;
+    transition: 2s;
+}
+.in.get{
+    opacity: 1;
+}
+#intro{
+    text-align: center;
+
+}
+#fluit{
+    position: relative;
+    height: 75vh;
+}
+.wall{
+    width: 80%;
+    height: 75vh;
+    display: flex;
+    margin: 0 auto;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+}
+.wall.high{
+    opacity: 1;
+}
+.image, .word{
+    width: 50%;
+    height: 100%;
+}
+.image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.word{
+    color: white;
+}
+.word h2{
+    text-align: center;
+}
+.orange{
+    background-color: orange;
+}
+.grape{
+    background-color: blueviolet;
+}
+.strawberry{
+    background-color: red;
+}
+#button{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 50px 0;
+}
+#button ul{
+    display: flex;
+    gap: 50px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.maru{
+    display: block;
+    font-size: 50px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+.maru:hover{
+    transform: scale(2);
+}
+.maru1{
+    background-color: orange;
+}
+.maru2{
+    background-color: blueviolet;
+}
+.maru3{
+    background-color: red;
+}
+#form{
+    text-align: center;
+    margin-top:100px;
+}
+.threeseven{
+    display: flex;
+    margin: auto;
+    width: 90%;
+    border-top: 1px solid gray;
+    border-left: 1px solid gray;
+    border-right:1px solid gray ;
+    min-height: 80px;
+}
+.threeseven h3{
+    width: 30%;
+    background-color: aquamarine;
+    margin: 0;
+    display: flex;
+    padding: 10px;
+}
+.sevenright{
+    width: 70%;
+    padding: 10px;
+}
+.sevenright input[type="text"],
+.sevenright select,
+.sevenright textarea{
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid gray;
+}
+.sevenright label{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sevenright p{
+    font-size: 8px;
+}
+.sevenright select{
+    height: 30px;
+}
+.sevenright textarea{
+    height: 50px;
+    resize: none;
+}
+.last{
+    border-bottom:1px solid gray;
+}
+.submit{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+#carecon{
+    border-top: 1px solid gray;
+    text-align: center;
+    margin-top: 30px;
+}
+#hamburger{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    position: fixed;
+}
+#hamburger span{
+    width: 30px;
+    height: 5px;
+    background: black;
+    margin: 4px 0;
+}
+#hamburger.active{
+    display: none;
+}
+#mask{
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 50;
+}
+#mask.active{
+    opacity: 1;
+    visibility: visible;
+}
+@media (max-width: 400px){
+    body{
+        margin: 0;
+    }
+    #top{
+        background-color: transparent;
+        position: fixed;
+        top: 0;
+        height: 56px;
+    }
+    #name{
+        display: none;
+    }
+    #hamburger{
+        display: flex;
+        position: fixed;
+        top: 5px;
+        left: 10px;
+        z-index: 100;
+    }
+    #right{
+        position: fixed;
+        top: 0;
+        background: white;
+        flex-direction: row;
+        left: -100%;
+        transition: left 0.3s ease;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        font-size: 15px;
+        height: 56px;
+        margin: 0;
+        padding: 0;
+    }
+    #right.active{
+        top:0;
+        left: 0;
+        display: flex;
+        height: 56px;
+    }
+    .merit{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #intro{
+        text-align: center;
+    }
+    .wall{
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .image{
+        width: 100%;
+        height: 100%;
+    }
+    .image img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+    .word{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 0px;
+        line-height: 1.0;
+        text-shadow: 1px 1px 2px black;
+    }
+}
