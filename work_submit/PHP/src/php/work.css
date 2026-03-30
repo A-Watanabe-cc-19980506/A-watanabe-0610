@@ -396,7 +396,8 @@ html {
   
   .form_row{
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    height: auto;
   }
   
   .form_item{
@@ -476,7 +477,11 @@ html {
     text-align:center;
     line-height: 25px;
   }
-  
+  .error {
+  margin: 0;
+  color: red;
+  font-size: 14px;
+}
   @media screen and (max-width: 1024px) {
     .top_area {
       background-size: 100%;
@@ -556,5 +561,4 @@ html {
       list-style: none;
       padding: 0;
     }
-    
-  }
+}

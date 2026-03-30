@@ -42,3 +42,12 @@ window.addEventListener("load", () => {
   circleAppear();
   textAppear();
 });
+window.addEventListener('load', function() {
+  const error = document.querySelector('.error');
+  if (error) {
+    error.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  }
+});
