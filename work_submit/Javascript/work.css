@@ -43,7 +43,6 @@ a{
     width: 100%;
     height: 38vw;
     filter: opacity(80%);
-    background-size: 103%;
 }
 #title{
     position: absolute;
@@ -75,9 +74,10 @@ a{
     display: flex;
     flex-direction: row;
     gap: 50px;
-    margin: 50px;
+    margin: 50px auto;
     justify-content: center;
     padding-top: 50px;
+    width: 85%;
 }
 .three{
     border: 3px solid silver;
@@ -121,9 +121,11 @@ a{
 #fluit{
     position: relative;
     height: 75vh;
+    width: 90%;
+    margin: auto;
 }
 .wall{
-    width: 80%;
+    width: 100%;
     height: 75vh;
     display: flex;
     margin: 0 auto;
@@ -160,6 +162,11 @@ a{
 }
 .word h2{
     text-align: center;
+    font-size: 2.6vw;
+}
+.word h3{
+    font-size: 1.6vw;
+    margin: 20px 0 0 0;
 }
 .orange{
     background-color: orange;
