@@ -31,4 +31,12 @@ document.addEventListener('DOMContentLoaded', () =>{
         mask.classList.remove('active');
         hamburger.classList.remove('active');
     });
+    const rotten = document.querySelectorAll('#right a');
+    rotten.forEach(link =>{
+        link.addEventListener('click',() =>{
+            menu.classList.remove('active');
+            mask.classList.remove('active');
+            hamburger.classList.remove('active');
+        })
+    })
 });
