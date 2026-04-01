@@ -3,30 +3,30 @@ session_start();
 require_once 'db_connect.php';
 
 // 1. セッションから値を取得
-$name        = $_SESSION['name'] ?? '';
-$age         = (int)($_SESSION['age'] ?? 0);
-$gender      = (int)($_SESSION['gender'] ?? 0);
-$question    = $_SESSION['content'] ?? '';
-$request     = $_SESSION['request'] ?? '';
-$display_flg = (int)($_SESSION['display_flg'] ?? 0);
+$name = $_SESSION['name'] ?? '';
+$age = (int) ($_SESSION['age'] ?? 0);
+$gender = (int) ($_SESSION['gender'] ?? 0);
+$question = $_SESSION['content'] ?? '';
+$request = $_SESSION['request'] ?? '';
+$display_flg = (int) ($_SESSION['display_flg'] ?? 0);
 
-    try {
-            $sql = "INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
-                VALUES (:name, :age, :gender, :question, :display_flg, :request)";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':name',$name,PDO::PARAM_STR);
-            $stmt->bindValue(':age',(int)$age,PDO::PARAM_INT);
-            $stmt->bindValue(':gender',(int)$gender,PDO::PARAM_INT);
-            $stmt->bindValue(':question',$question,PDO::PARAM_STR);
-            $stmt->bindValue(':display_flg',$display_flg,PDO::PARAM_INT);
-            $stmt->bindValue(':request',$request,PDO::PARAM_STR);
-            
-            $stmt->execute();
-        
-    }catch (PDOException $e) {
-        error_log("接続エラー:".$e->getMessage());
-        exit("データベース接続に失敗しました。");
-    }
+try {
+    $sql = "INSERT INTO contact_info (name, age, gender, question, display_flg, request) 
+            VALUES (:name, :age, :gender, :question, :display_flg, :request)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindValue(':name', $name, PDO::PARAM_STR);
+    $stmt->bindValue(':age', (int) $age, PDO::PARAM_INT);
+    $stmt->bindValue(':gender', (int) $gender, PDO::PARAM_INT);
+    $stmt->bindValue(':question', $question, PDO::PARAM_STR);
+    $stmt->bindValue(':display_flg', $display_flg, PDO::PARAM_INT);
+    $stmt->bindValue(':request', $request, PDO::PARAM_STR);
+
+    $stmt->execute();
+
+} catch (PDOException $e) {
+    error_log("接続エラー:" . $e->getMessage());
+    exit("データベース接続に失敗しました。");
+}
 
 $_SESSION = array(); // 全てのセッション変数をクリア
 session_destroy();   // セッション自体を破棄
