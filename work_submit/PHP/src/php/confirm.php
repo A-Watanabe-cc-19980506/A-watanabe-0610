@@ -1,66 +1,69 @@
 <?php
 session_start();
 
+$error = $_SESSION['error'];
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header('Location: work.php');
-  exit;
-}
 
-$errors = [];
+$error = [];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  $name = $_POST['name'] ?? '';
+  $age = $_POST['age'] ?? '';
+  $gender = $_POST['gender'] ?? '';
+  $content = $_POST['content'] ?? '';
+  unset($_SESSION['error']);
 
-$name = $_POST['name'] ?? '';
-$age = $_POST['age'] ?? '';
-$gender = $_POST['gender'] ?? '';
-$content = $_POST['content'] ?? '';
 
-// 年齢配列
-$age = [
-  1 => '20歳未満',
-  2 => '20~29歳',
-  3 => '30~39歳',
-  4 => '40~49歳',
-  5 => '50~59歳',
-  6 => '60~69歳',
-  7 => '70歳以上'
-];
+  // 年齢配列
+  $ages = [
+    1 => '20歳未満',
+    2 => '20~29歳',
+    3 => '30~39歳',
+    4 => '40~49歳',
+    5 => '50~59歳',
+    6 => '60~69歳',
+    7 => '70歳以上'
+  ];
 
-// 性別
-$gender = [
-  1 => '男性',
-  2 => '女性'
-];
+  // 性別
+  $genders = [
+    1 => '男性',
+    2 => '女性'
+  ];
 
-// バリデーション
-if (empty($name)) {
-  $errors['name'] = "名前は必須です。";
-} elseif (mb_strlen($name) > 30) {
-  $errors['name'] = '名前は30文字以内で入力してください。';
-}
+  // バリデーション
+  if (empty($name)) {
+    $errors['name'] = "名前は必須です。";
+  } elseif (mb_strlen($name) > 30) {
+    $errors['name'] = '名前は30文字以内で入力してください。';
+  }
 
-if (empty($age)) {
-  $errors['age'] = "年齢は必須です。";
-}
+  if (empty($_POST['age'])) {
+    $errors['age'] = 'お問い合わせ種別を選択してください。';
+  }
 
-if (empty($gender)) {
-  $errors['gender'] = "性別は必須です。";
-}
 
-if (empty($content)) {
-  $errors['content'] = "コメントは必須です。";
-} elseif (mb_strlen($content) > 1000) {
-  $errors['content'] = '1000文字以内で入力してください。';
-}
+  if (empty($_POST['gender'])) {
+    $errors['gender'] = '同意の有無を選択してください。';
+  }
 
-if (!empty($errors)) {
-  $_SESSION['form'] = $_POST;
-  $_SESSION['error'] = $errors;
+  if (empty($content)) {
+    $errors['content'] = "コメントは必須です。";
+  } elseif (mb_strlen($content) > 1000) {
+    $errors['content'] = '1000文字以内で入力してください。';
+  }
 
-  header('Location: work.php');
-  exit;
+  if (!empty($errors)) {
+    $_SESSION['form'] = $_POST;
+    $_SESSION['error'] = $errors;
+
+    header('Location: work.php');
+    exit;
+  }
+  $_SESSION = [];
+  session_destroy();
 }
 ?>
-<!DOCTYPE html>
+<!DOCTYPE html lang="ja">
 <html>
 
 <head>
@@ -72,51 +75,52 @@ if (!empty($errors)) {
 <body>
 
 
-    <div class="inquiry">
-      <form id="main_form" method="post" action="complete.php">
-        <div class="form_contents">
-          <!-- 名前 -->
-          <div class="form_row">
-            <div class="form_item">
-              <strong class="form_item_text">お名前</strong>
-            </div>
-            <div class="form_content">
-              <p><?php echo htmlspecialchars($name); ?></p>
-            </div>
+  <div class="inquiry">
+    <form id="main_form" method="post" action="complete.php">
+      <div class="form_contents">
+        <!-- 名前 -->
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">お名前</strong>
           </div>
-          <div class="form_row">
-            <div class="form_item">
-              <strong class="form_item_text">ご年齢</strong>
-            </div>
-            <div class="form_content">
-              <p><?php echo $age[$age]; ?></p>
-            </div>
-          </div>
-          <div class="form_row">
-            <div class="form_item">
-              <strong class="form_item_text">性別</strong>
-            </div>
-            <div class="form_content">
-              <p><?php echo $gender[$gender]; ?></p>
-            </div>
-          </div>
-          <div class="form_row">
-            <div class="form_item">
-              <strong class="form_item_text">お問い合わせ内容</strong>
-            </div>
-            <div class="form_content">
-              <p><?php echo nl2br(htmlspecialchars($content)); ?></p>
-            </div>
+          <div class="form_content">
+            <p><?php echo htmlspecialchars($name); ?></p>
           </div>
         </div>
-        <div>
-          <h2 class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</h2>
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">ご年齢</strong>
+          </div>
+          <div class="form_content">
+            <p><?php echo $ages[$age]; ?></p>
+          </div>
         </div>
-        <div class="button_div">
-          <input class="form_button" type="submit" value="送信">
-          <input class="form_button" type="button" onclick="history.back()" value="戻る">
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">性別</strong>
+          </div>
+          <div class="form_content">
+            <p><?php echo $genders[$gender]; ?></p>
+          </div>
         </div>
+        <div class="form_row">
+          <div class="form_item">
+            <strong class="form_item_text">お問い合わせ内容</strong>
+          </div>
+          <div class="form_content">
+            <p><?php echo nl2br(htmlspecialchars($content)); ?></p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</h2>
+      </div>
+      <div class="button_div">
+        <input class="form_button" type="submit" value="送信">
+        <input class="form_button" type="button" onclick="history.back()" value="戻る">
+      </div>
 
 </body>
+
 
 </html>

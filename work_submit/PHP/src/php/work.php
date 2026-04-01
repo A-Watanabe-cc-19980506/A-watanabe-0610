@@ -1,8 +1,7 @@
 <?php
 session_start();
 $error = $_SESSION['error'];
-unset($_SESSION['error']);
-$ages = [
+$age = [
   1 => '20歳未満',
   2 => '20~29歳',
   3 => '30~39歳',
@@ -11,8 +10,12 @@ $ages = [
   6 => '60~69歳',
   7 => '70歳以上'
 ];
+$gender = [
+  1 => '男性',
+  2 => '女性'
+];
 ?>
-<html>
+<!DOCTYPE html lang="ja">
 
 <head>
   <meta charset="utf-8">
@@ -223,14 +226,14 @@ $ages = [
                   </div>
                   <div class="form_content">
                     <select name="age">
-                      <?php foreach ($ages as $key => $label): ?>
+                      <?php foreach ($age as $key => $label): ?>
                         <option value="<?= $key ?>">
                           <?= $label ?>
                         </option>
                       <?php endforeach; ?>
-                      <?php if (!empty($error['age'])): ?>
-                        <p class="error"><?php echo $error['age']; ?></p>
-                      <?php endif; ?>
+                      <?php if (!empty($error['age']))
+                        echo '<span style="color:red;">' . $error['age'] . '</span>';
+                      ?>
                     </select>
                   </div>
                 </div>
@@ -249,10 +252,8 @@ $ages = [
                         <?php if ($gender == '2') echo 'checked'; ?>>女性
                     </div>
                     <div>
-                      <?php if (!empty($error['gender'])): ?>
-                        <p class="error"><?php echo $error['gender']; ?></p>
-                      <?php endif ?>
-                      <?php var_dump($_POST['gender']);?>
+                      <?php if (!empty($error['gender']))
+                        echo '<span style="color:red;">' . $error['gender'] . '</span>'; ?>
                     </div>
                   </div>
                 </div>
@@ -283,5 +284,19 @@ $ages = [
   </div>
   <script src="work.js"></script>
 </body>
+<?php
+
+// セッションを開始（未開始の場合）
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
+
+// セッション変数を空にする
+$_SESSION = array();
+
+
+// セッションを破壊する
+session_destroy();
+?>
 
 </html>

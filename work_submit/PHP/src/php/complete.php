@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 ?>
 
-<html>
+<!DOCTYPE html lang="ja">
 
 <head>
     <title>お問い合わせ-完了</title>

@@ -37,17 +37,15 @@ const after = document.querySelectorAll(".explain_area");
 after.forEach((el) => {
   observer.observe(el);
 });
+const error = document.querySelector(".error");
+if (error) {
+  error.scrollIntoView({
+    behavior: "smooth",
+    block: "center",
+  });
+}
 //ブラウザ開いたらブラウザ全体のイベント発火
 window.addEventListener("load", () => {
   circleAppear();
   textAppear();
-});
-window.addEventListener('load', function() {
-  const error = document.querySelector('.error');
-  if (error) {
-    error.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-    });
-  }
 });

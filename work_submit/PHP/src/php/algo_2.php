@@ -8,5 +8,5 @@ $data = [
 ];
 
 foreach ($data as $value) {
-  echo "<p>名前は{$value['name']}です。年齢は{$value['age']}です。</p>";
+echo "<p>名前は{$value['name']}です。年齢は{$value['age']}です。</p>";
 }
