@@ -7,10 +7,10 @@ use App\Http\Controllers\Auth\UserController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController as AdminProductController;
 use App\Http\Controllers\admin\NoticeController as AdminNoticeController;
-use App\Http\Controllers\User\ProductController as UserProductController;
+use App\Http\Controllers\User\ProductController;
 use App\Http\Controllers\User\FavoriteController;
 use App\Http\Controllers\User\CategoryController;
-use App\Http\Controllers\User\NoticeController as UserNoticeController;
+use App\Http\Controllers\User\NoticeController;
 use App\Http\Middleware\AdminMiddleware;
 /*
 |--------------------------------------------------------------------------
@@ -52,17 +52,17 @@ Route::post('/confirm',[RegisterController::class,'confirm']) -> name('register.
 
 Route::post('/complete',[RegisterController::class,'complete']) -> name('register.complete');
 
-Route::get('/user',[UserProductController::class,'index']) -> name('index');
+Route::get('/user',[ProductController::class,'index']) -> name('index');
 
-Route::get('/products/{product_id}', [UserProductController::class, 'show'])->name('products.show');
+Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
 
-Route::post('/favorites/{product_id}', [FavoriteController::class, 'store'])
-  ->name('favorites.store')
+Route::get('/products/{product}/favorite', [FavoriteController::class, 'create'])
+  ->name('favorites.create')
   ->middleware('auth');
-Route::delete('/favorites/{product_id}', [FavoriteController::class, 'destroy'])->middleware('auth'); 
+Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy'])->middleware('auth'); 
 
 Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
 
-Route::get('/notices', [UserNoticeController::class, 'index'])->name('notices.index');
-Route::get('/notices/{id}', [UserNoticeController::class, 'show'])->name('notices.show');
+Route::get('/notices', [NoticeController::class, 'index'])->name('notices.index');
+Route::get('/notices/{notice}', [NoticeController::class, 'show'])->name('notices.show');
 

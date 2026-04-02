@@ -18,8 +18,8 @@ class NoticeController extends Controller {
     return view('notices.index', compact('notices'));
   }
 
-  public function show($id) {
-    $notice = Notice::findOrFail($id);
+  public function show($notice) {
+    $notice = Notice::findOrFail($notice);
 
     return view('notices.show', compact('notice'));
   }

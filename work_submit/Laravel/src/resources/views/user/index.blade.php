@@ -66,7 +66,7 @@
               </div>
               <div class="product_bottom">
                 <span class="product_name">{{ $product->name }}</span>
-                <span class="product_price">¥{{ number_format($product->price) }}</span>
+                <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
               </div>
             </div>
           </a>
@@ -103,7 +103,7 @@
                 </div>
                 <div class="product_bottom">
                   <span class="product_name">{{ $product->name }}</span>
-                  <span class="product_price">¥{{ number_format($product->price) }}</span>
+                  <span class="product_price">¥{{ number_format($product->taxed_price) }}</span>
                 </div>
               </div>
             </a>
@@ -125,9 +125,9 @@
               <div class="img_space"></div>
             </div>
             <div class="product_bottom">
-              <div class="img_space"></div>
-              <span>ファッション</span>
-              <div class="img_space"></div>
+              
+              <span class="product_name">ファッション</span>
+              <span class="product_price"></span>
             </div>
           </a>
         </div>
@@ -139,9 +139,9 @@
               <div class="img_space"></div>
             </div>
             <div class="product_bottom">
-              <div class="img_space"></div>
-              <span>ホビー</span>
-              <div class="img_space"></div>
+              
+              <span class="product_name">ホビー</span>
+              <div class="product_price"></div>
             </div>
           </a>
         </div>
@@ -153,9 +153,9 @@
               <div class="img_space"></div>
             </div>
             <div class="product_bottom">
-              <div class="img_space"></div>
-              <span>書籍</span>
-              <div class="img_space"></div>
+              
+              <span class="product_name">書籍</span>
+              <div class="product_price"></div>
             </div>
           </a>
         </div>

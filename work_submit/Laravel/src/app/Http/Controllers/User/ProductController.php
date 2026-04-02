@@ -30,8 +30,8 @@ class ProductController extends Controller {
     return view('user.index', compact('products', 'isAdmin'));
   }
 
-  public function show($product_id) {
-    $product = Product::findOrFail($product_id);
+  public function show($product) {
+    $product = Product::findOrFail($product);
 
     $isFavorited = false;
 

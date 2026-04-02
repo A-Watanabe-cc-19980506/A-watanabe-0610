@@ -72,7 +72,7 @@
       @enderror
 
       <label class="input_label" for="password">パスワード</label>
-      <input class="text_input_w100" id="password" type="password" name="password" required autocomplete="off">
+      <input class="text_input_w100" id="password" type="password" name="password" autocomplete="new-password" required autocomplete="off">
       @error('password')
         <div class ="error_message">{{$message}}</div>
       @enderror

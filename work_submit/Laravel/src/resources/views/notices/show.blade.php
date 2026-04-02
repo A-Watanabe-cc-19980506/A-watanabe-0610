@@ -10,7 +10,7 @@
 <body>
   <h1 class="overflow_wrap">{{ $notice->title }}</h1>
   <div>
-    <p class="white_space">{{ $notice->text }}</p>
+    <p class="white_space overflow_wrap">{{ $notice->text }}</p>
   </div>
   <a href="{{ route('notices.index') }}">お知らせ一覧へ戻る</a>
 
