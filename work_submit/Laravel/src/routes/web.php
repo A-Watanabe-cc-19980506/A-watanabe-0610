@@ -15,7 +15,7 @@ use App\Http\Controllers\NotificationController;
 // 管理画面
 Route::prefix('admin')
     ->name('admin.')
-    ->middleware(['auth', 'can:isAdmin'])
+    ->middleware(['auth'])
     ->group(function () {
 
         Route::get('/', [AdminController::class, 'index'])->name('index');
@@ -41,7 +41,7 @@ Route::get('/', [UserController::class, 'index'])->name('top');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
 
-// ★ カテゴリ一覧（←これを追加）
+// カテゴリ一覧
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 
 // カテゴリ別商品一覧
