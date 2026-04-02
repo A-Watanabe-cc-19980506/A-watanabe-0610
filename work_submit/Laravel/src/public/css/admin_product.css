@@ -63,3 +63,17 @@ p {
     text-align: left;
     padding-right: 40px;
 }
+
+.error_msg {
+    color: red;
+}
+
+.delete-link {
+    background: none;
+    border: none;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}

@@ -29,3 +29,13 @@
 .btn_user_index {
     background: rgb(0, 139, 0);
 }
+
+.delete-link {
+    background: none;
+    border: none;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}

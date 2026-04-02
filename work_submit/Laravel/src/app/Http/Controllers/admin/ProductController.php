@@ -12,7 +12,7 @@ class ProductController extends Controller
   // 商品一覧
   public function index()
   {
-    $products = Product::all();
+    $products = Product::with('category')->get();
     return view('admin.product.index', compact('products'));
   }
 
@@ -54,16 +54,15 @@ class ProductController extends Controller
       ->with('success', '商品を登録しました');
   }
 
-  // 🔥 編集画面表示
+  // 編集画面表示
   public function edit($id)
   {
     $product = Product::findOrFail($id);
     $categories = Category::all();
-
     return view('admin.product.edit', compact('product', 'categories'));
   }
 
-  // 🔥 更新処理
+  // 更新処理
   public function update(Request $request, $id)
   {
     $request->validate([
@@ -90,9 +89,7 @@ class ProductController extends Controller
   public function destroy($id)
   {
     $product = Product::findOrFail($id);
-
     $product->delete();
-
     return redirect()->route('admin.product.index')
       ->with('success', '商品を削除しました');
   }

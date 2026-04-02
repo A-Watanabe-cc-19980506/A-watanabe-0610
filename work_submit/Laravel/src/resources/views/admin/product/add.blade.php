@@ -59,7 +59,7 @@
         min="1"
         max="999999999">
 
-      <!-- 商品名のエラーをここに表示 -->
+      <!-- 商品名のエラ--->
       @error('name')
       <p style="color:red">・{{ $message }}</p>
       @enderror

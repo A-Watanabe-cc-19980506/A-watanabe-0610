@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class News extends Model
 {
     use HasFactory;
+
+    protected $fillable = ['title', 'body', 'start_date', 'end_date'];
 }

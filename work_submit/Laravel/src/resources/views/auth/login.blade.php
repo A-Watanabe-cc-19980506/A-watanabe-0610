@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <title>ログイン</title>
 
-    <!-- 自作CSS -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -39,7 +38,7 @@
             <div class="error_msg">{{ $message }}</div>
             @enderror
 
-            <!-- 認証失敗メッセージ -->
+            <!-- 認証失敗-->
             @error('login')
             <div class="error_msg">{{ $message }}</div>
             @enderror

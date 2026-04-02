@@ -1,0 +1,67 @@
+#container {
+    padding-top: 50px;
+    width: 50%;
+    margin: auto;
+    position: relative;
+}
+
+.input_label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.text_input_w100 {
+    width: 100%;
+    border: solid 1px lightgray;
+    margin-bottom: 20px;
+    height: 40px;
+    padding: 5px;
+    box-sizing: border-box;
+    display: block;
+    font-size: 0.85rem;
+}
+
+.notification_textarea {
+    width: 100%;
+    border: solid 1px lightgray;
+    resize: none;
+    height: 200px;
+    margin-bottom: 20px;
+    padding: 5px;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+}
+
+.submit_btn {
+    width: 100%;
+    color: white;
+    background-color: red;
+    border: none;
+    height: 50px;
+    font-weight: bold;
+    margin-top: 30px;
+    cursor: pointer;
+    text-decoration: underline;
+    display: block;
+    font-size: 0.85rem;
+}
+
+.submit_btn:hover {
+    cursor: pointer;
+}
+
+.back_btn a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFF;
+    background: rgb(0, 100, 255);
+    height: 50px;
+    width: 100%;
+    text-decoration: underline;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
