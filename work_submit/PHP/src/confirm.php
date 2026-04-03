@@ -7,6 +7,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$age_groups = ["20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上"];
+$genders = ["male" => "男性", "female" => "女性"];
+
 // 戻った時に消えないようにセッション
 $_SESSION['input_data'] = $_POST;
 $errors = [];
@@ -17,12 +20,13 @@ $genders = ["male" => "男性", "female" => "女性"];
 if (empty($_POST['name']) || mb_strlen($_POST['name']) > 30) { 
     $errors['name'] = "お名前を30文字以内で入力してください。"; 
 }
-// 選択されてるか
-if (empty($_POST['age'])) { 
-    $errors['age'] = "ご年齢を選択してください。"; 
+// 選択されてるか(in_arrayで年齢グループの配列にあるか判断)
+if (empty($_POST['age']) || !in_array($_POST['age'], $age_groups)) { 
+    $errors['age'] = "ご年齢を正しく選択してください。"; 
 }
-if (empty($_POST['gender'])) { 
-    $errors['gender'] = "性別を選択してください。"; 
+// 選択されてるか(array_key_existsで性別の配列にあるか判断)
+if (empty($_POST['gender']) || !array_key_exists($_POST['gender'], $genders)) { 
+    $errors['gender'] = "性別を正しく選択してください。"; 
 }
 // 1000文字以内か
 if (empty($_POST['inquiry']) || mb_strlen($_POST['inquiry']) > 1000) { 
@@ -42,48 +46,6 @@ if (!empty($errors)) {
     <meta charset="UTF-8">
     <title>確認画面</title>
     <link rel="stylesheet" href="work.css">
-    <style>
-        
-        .confirm-table {
-            width: 90%;
-            margin: 40px auto 20px;
-            border-collapse: collapse;
-            border: 1px solid #ccc;
-        }
-        .confirm-table th, .confirm-table td {
-            border: 1px solid #ccc;
-            padding: 15px;
-            text-align: left;
-            font-size: 1rem;
-        }
-        .confirm-table th {
-            background-color: #d8ead8;
-            width: 30%;
-            font-weight: bold;
-        }
-        .confirm-table td {
-            background-color: #ffffff;
-            width: 70%;
-        }
-        .message-box {
-            text-align: center;
-            margin: 40px 0 20px;
-            font-size: 1.2rem;
-        }
-        .button-group {
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 50px;
-        }
-        .btn {
-            padding: 5px 15px;
-            cursor: pointer;
-            border: 1px solid #999;
-            background: #eee;
-        }
-    </style>
 </head>
 <body>
     <table class="confirm-table">
@@ -109,7 +71,7 @@ if (!empty($errors)) {
         上記の内容でお間違いなければ、送信ボタンを押してください。
     </div>
 
-    <form action="confirmend.php" method="post">
+    <form action="complete.php" method="post">
         <div class="button-group">
             <button type="submit" class="btn">送信</button>
             <button type="button" onclick="history.back()" class="btn">戻る</button>

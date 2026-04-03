@@ -300,6 +300,63 @@ body {
     border-top: 1px solid #ccc; 
     width: 95%;
 }
+.confirm-table {
+    width: 90%;
+    margin: 40px auto 20px;
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+        }
+        .confirm-table th, .confirm-table td {
+            border: 1px solid #ccc;
+            padding: 15px;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .confirm-table th {
+            background-color: #d8ead8;
+            width: 30%;
+            font-weight: bold;
+        }
+        .confirm-table td {
+            background-color: #ffffff;
+            width: 70%;
+        }
+        .message-box {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-size: 1.2rem;
+        }
+        .button-group {
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+        .btn {
+            padding: 5px 15px;
+            cursor: pointer;
+            border: 1px solid #999;
+            background: #eee;
+        }
+                body {
+            margin: 40px;
+            padding-top: 20px;
+            font-family: serif;
+        }
+        .message {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .top-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: blue;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
 
 @media screen and (max-width: 768px) {
     .explanation-card {

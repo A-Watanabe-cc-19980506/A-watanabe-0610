@@ -1,0 +1,78 @@
+.toplayout {
+    width: 100%;
+    background-color: lightgray;
+}
+.ullayout {
+    width: 100%;
+    background-color: lightgray;
+}
+.bottomlayout {
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+.circle {
+    width: 100px;
+    height: 100px;
+    background-color: #d3d3d3; /* 明るめの灰色（お好みで） */
+    position: absolute;
+    z-index: 1; 
+    border-radius: 50%; /* 円形にする */
+}
+.diamond {
+    width: 70px;
+    height: 70px;
+    background-color: #d3d3d3; /* 明るめの灰色（お好みで） */
+    position: absolute;
+    z-index: 1; 
+    transform: rotate(45deg); /* ひし形にする */
+}
+.circle.top-left { top: 0; left: 0; }
+.diamond.top-left { top: 14px; left: 114px; }
+.circle.top-right { top: 0; right: 0; }
+.diamond.top-right { top: 114px; right: 14px; }
+.circle.bottom-left { bottom: 0; left: 0; }
+.diamond.bottom-left { bottom: 114px; left: 14px; }
+.circle.bottom-right { bottom: 0; right: 0; }
+.diamond.bottom-right { bottom: 14px; right: 114px; }
+.text1 {
+    width: 430px;
+    height: 50px;
+    position: absolute;
+    top: 40%;
+    left: 30%;
+    font-size: 20px;
+    color: white;
+    text-shadow: 2px 2px black;
+    background-color: transparent;
+}
+.table,
+.table th,
+.table td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+.picsclass{
+    text-align: center;
+    margin: auto;
+}
+
+.highlight {
+    color: red;
+    font-weight: bold;
+}
+.pics{
+    width: 700px;
+    height: 420px;
+    border-radius: 10%;
+    display: block;
+    margin: 20px auto;
+}
+.hover li{ 
+    color: black;
+}
+.hover li:hover{
+    color: red;
+}
