@@ -7,7 +7,9 @@ try {
     $stmt = $dbh->query($sql);
     $results = $stmt->fetchAll();
 } catch (PDOException $e) {
-    exit('データベース接続失敗。' . $e->getMessage());
+    error_log($e->getMessage());
+    echo "データベース接続に失敗しました";
+    exit();
 }
 ?>
 <!DOCTYPE html>
