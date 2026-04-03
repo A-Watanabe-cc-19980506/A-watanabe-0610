@@ -1,32 +1,41 @@
-<!-- 確認画面 -->
 <?php
     session_start();
-    $_SESSION = [];
-    // postが空なら、リダイレクト
     if(empty($_POST)){
-        // header("Location:work.php#ask_link");
-        // exit();
+        session_destroy();
+        header("Location:work.php#ask_link");
+        exit();
     }else{
         $_SESSION = $_POST;
     }
-
-    $errors = [];
-    validation_name($_SESSION['name']);
-    // この関数で、格納はできています。
-    function validation_name($name){
-        // 30文字を超えているなら、エラー
-        if(strlen($name)>30){
+    validation($_SESSION);
+    function validation($check){
+        $errors = [];
+        if(strlen($check['name'])>30){
             $errors['name_error']= '30文字以内で入力してください';
         }
-        // nameが空なら、エラー
-        if(empty($name)){
-            $errors['name_error'] = 'この項目は必須です。';
+        if(empty($check['name'])){
+            $errors['name_error']= 'この項目は必須です。';
         }
-        // エラーが存在するなら、リダイレクト
+
+        if(empty($check['age'])){
+            $errors['age_error']= 'この項目は必須です。';
+        }
+
+        if(empty($check['gender'])){
+            $errors['gender_error']= 'この項目は必須です。';
+        }
+
+        if(strlen($check['question'])>1000){
+            $errors['question_error']= '1000文字以内で入力してください';
+        }
+        if(empty($check['question'])){
+            $errors['question_error']= 'この項目は必須です。';
+        }
+        $_SESSION['errors'] = $errors;
+        
         if(!empty($errors)){
-            $_SESSION['errors'] = $errors;
-            header("Location:work.php#ask_link");
-            exit();
+        header("Location:work.php#ask_link");
+        exit();
         }
     }
 ?>
@@ -34,8 +43,7 @@
 <!DOCTYPE html>
 <html lang="ja">
     <head>
-        <title>php課題</title>
-        <!-- 株式会社LWF -->
+        <title>お問い合わせ-確認</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="css/work.css">
@@ -50,7 +58,6 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <!-- post内のnameを参照 -->
                         <p><?php echo $_SESSION['name'] ; ?></p>
                     </div>
                 </div>
@@ -61,7 +68,6 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <!-- post内のageを参照 -->
                         <p><?php echo $_SESSION['age'] ; ?></p>
                     </div>
                 </div>
@@ -72,11 +78,10 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <!-- post内のgenderの値によって変更 -->
                         <?php 
-                            if($_SESSION['gender'] == 0){
+                            if($_SESSION['gender'] == 1){
                                 echo "<p>男性</p>";
-                            }elseif($_SESSION['gender'] == 1){
+                            }elseif($_SESSION['gender'] == 2){
                                 echo "<p>女性</p>";            
                             }
                         ?>
@@ -89,7 +94,6 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <!-- postのquestion内容を参照 -->
                         <p><?php echo $_SESSION['question'] ; ?></p>    
                     </div>
                 </div>
@@ -100,11 +104,7 @@
                     <input type="hidden" name="button" value="">
                     <button class="submit_button" type="submit">送信</button>
                 </form>
-                <form class="verification_button_form" method="post" action="work.php#ask_link"> 
-                    <input type="hidden" name="name" value="<?php echo $_SESSION['name'] ;?>">
-                    <input type="hidden" name="age" value="<?php echo $_SESSION['age'] ;?>">
-                    <input type="hidden" name="gender" value="<?php echo $_SESSION['gender'] ;?>">
-                    <input type="hidden" name="question" value="<?php echo $_SESSION['question'] ;?>">
+                <form class="verification_button_form" method="get" action="work.php#ask_link"> 
                     <button class="submit_button" type="submit">戻る</button>
                 </form>
             </div>

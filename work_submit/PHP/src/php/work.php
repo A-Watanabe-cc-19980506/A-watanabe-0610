@@ -1,92 +1,16 @@
-<!-- required -->
 <?php 
     session_start();
-    $errors = $_SESSION['errors'];
-    var_dump($errors);
-    // POSTされたものをセッションに保存する
-    if(!empty($_POST)){
-        $_SESSION = $_POST;
+    if(!empty($_SESSION)){
+        $contact = $_SESSION;
+        $errors = $_SESSION['errors'] ?? [];
+        session_destroy();
     }
-    // セッションがなかった場合の処理のため に ??をつける
-    $errors = $_SESSION['errors'] ?? [];
-    // unset でセッション破棄
-    unset($_SESSION);
-    
-    //以下、保存したセッションを返し、表示するための関数
-    // セッションがないなら、初期値を返します。
-    // 名前の取得
-    function get_name(){
-        if(!empty($_SESSION)){
-            echo $_SESSION['name'];
-        }else{
-            echo "サンプル";
-        }
-    }
-
-    // 年齢の取得
-    //　帰ってきた年齢を引数としている
-    function get_age($selected){
-        if(!empty($_SESSION)){
-            // セッションがあるとき
-            // セッションの値と、今の値が一致するならselectedをつける
-            if($_SESSION['age']==$selected){
-                return "selected";
-            }else{
-                // 違うなら何もつけない
-                return "";
-            }
-        }else{
-            // セッションが無いなら、20歳未満と同じ扱いにする
-            return  '20歳未満';
-        }   
-    }
-
-    // 男性のchekedをオンにするかどうか
-    function get_gender_male(){
-        if(!empty($_SESSION)){
-            // 男性が選択済みならオン、選択されていないならオフ
-            if($_SESSION['gender']== 0){
-                echo "checked";
-            }else{
-                echo "";
-            }
-        }else{
-            // セッションを持っていないならオフ
-            echo "";
-        }
-    }
-
-    // 女性のchekedをオンにするかどうか
-    function get_gender_famale(){
-        if(!empty($_SESSION)){
-            // 女性が選択済みならオン、選択されていないならオフ
-            if($_SESSION['gender']== 1){
-                echo "checked";
-            }else{
-                echo "";
-            }
-        }else{
-            // セッションを持っていないならオフ
-            echo "";
-        }
-    }
-
-    // セッションがあるなら、問い合わせを持ってくる
-    function get_question(){
-        if(!empty($_SESSION)){
-            echo $_SESSION['question'] ;
-        }else{
-            echo "問い合わせ";
-        }
-    }
-
 ?>
 
 <!DOCTYPE html>
 <html lang="ja">
     <head>
-        <title>php課題</title>
-        <!-- 株式会社LWF -->
+        <title>株式会社LWF</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="css/work.css">
@@ -278,16 +202,12 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <!-- type=textでテキスト型、nameで格納する変数、valueで初期値を設定している。 -->
-                        <input class="name_form" type="text" name="name" value = "<?php get_name(); ?>" maxlength="35" >
+                        <input class="name_form" type="text" name="name" value = "<?php if(!empty($contact['name'])||!empty($errors)){echo $contact['name'];}else{echo "";} ?>" maxlength="30" required>
                         <?php
-                        // echo $errors['name_error'];
-                        // 後で、バリデーション違反は消す実装をする。
-                        if(!empty($errors)){
-                                echo $errors['name_error'];
-                                echo "エラー";
+                            if(!empty($errors)){
+                                echo "<p class=\"error\">{$errors['name_error']}</p>";
                             }else{
-                                echo "<p class=\"small_text\">例)山田 太郎</p>";
+                                echo "";
                             }
                         ?>
                     </div>
@@ -299,9 +219,8 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <select class="age_form" type="select" name= "age"  >
+                        <select class="age_form" type="select" name= "age" required>
                             <?php 
-                                // 年齢部分だけ配列に入れている
                                 $age_list = array(
                                     '20歳未満',
                                     '20～29歳',
@@ -311,13 +230,22 @@
                                     '60～69歳',
                                     '70歳以上'
                                 );
-                                // <option>をつけた文字列として出力
                                 foreach($age_list as $key => $age){
-                                    $select = get_age($age);
+                                    $select = "";
+                                    if($contact['age']==$age){
+                                        $select = "selected";
+                                    }
                                     echo "<option value=\"$age\" {$select}> {$age}</option>";
                                 }
                             ?>
                         </select>
+                        <?php 
+                        if(!empty($contact['age_error'])){
+                                echo $errors['age_error'];
+                            }else{
+                                echo "";
+                            } 
+                        ?>
                     </div>
                 </div>
                 <div class="form_block">
@@ -327,12 +255,18 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <!-- 他多数と同じ、input要素に関数を埋め込んでいる -->
-                        <input id="male" type="radio" name="gender" value="0"  <?php get_gender_male(); ?> >
+                        <input id="male" type="radio" name="gender" value="1" <?php if(!empty($contact['gender'])&&$contact['gender']==1){echo "checked";}; ?> required>
                         <label class="label_text" for="male">男性</label>
                         <br>
-                        <input id="female" type="radio" name="gender" value="1" <?php get_gender_famale(); ?> >
+                        <input id="female" type="radio" name="gender" value="2" <?php if(!empty($contact['gender'])&&$contact['gender']==2){echo "checked";}; ?> >
                         <label class="label_text" for="female">女性</label>
+                        <?php 
+                            if(!empty($errors)){
+                                echo "<p class=\"error\">{$errors['gender_error']}</p>";
+                            }else{
+                                echo "";
+                            }
+                        ?>
                     </div>
                 </div>
                 <div class="form_block">
@@ -342,7 +276,14 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <textarea class="textarea_form" type="text" name="question" value=""  maxlength="1000" ><?php get_question(); ?></textarea>
+                        <textarea class="textarea_form" type="text" name="question" value="" maxlength="1000" required><?php if(!empty($contact['question'])){echo $contact['question'];}else{echo "";}?></textarea>
+                        <?php
+                            if(!empty($errors)){
+                                echo "<p class=\"error\">{$errors['question_error']}</p>";
+                            }else{
+                                echo "";
+                            }
+                        ?>
                     </div>
                 </div>
             </div>
@@ -356,7 +297,6 @@
             <div class="line"></div>
             <p class="footer_text">2022 ©Carecon</p>
         </footer>
-
         <script src="js/work.js"></script>
     </body>
 </html>

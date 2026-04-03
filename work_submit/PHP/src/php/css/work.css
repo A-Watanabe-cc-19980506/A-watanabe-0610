@@ -212,7 +212,7 @@ footer{
 
 .textarea_form{
     width: 99%;
-    height: 90%;
+    height: 65%;
     resize: none;
     border: 1px solid;
     border-color: silver;
@@ -625,7 +625,8 @@ ul{
 }
 
 .error{
-    color :#dc143c;
+    margin: 0;
+    color :red;
 }
 
 .verification_text {
@@ -645,4 +646,15 @@ ul{
 
 .verification_button_form{
     margin: 1px;   
+}
+
+.hidden_input{
+    display: none;
+    visibility: hidden;
+}
+
+.completed{
+    margin-top: 30px;
+    padding-top: 40px;
+    padding-bottom: 35px;
 }
