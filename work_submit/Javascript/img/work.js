@@ -20,13 +20,14 @@ document.querySelectorAll('.js-scroll-fade').forEach(el => {
 });
 const buttons = document.querySelectorAll('.select_button');
 const contents = document.querySelectorAll('.content-item');
-buttons.forEach(button=>{
+buttons.forEach((button, index)=>{
+    console.log('選択されたindex:',index);
     button.addEventListener('click',()=>{
         contents.forEach(content=>{
             content.style.display='none';
         });
-        const num = button.textContent.trim();
-        const target = document.getElementById(`list_1,list_2,list_3`);
+        const target = document.getElementById(`list_${index +1}`);
+        console.log('取得したターゲット要素:', target);
         if(target){
             target.style.display = 'flex';
         }
