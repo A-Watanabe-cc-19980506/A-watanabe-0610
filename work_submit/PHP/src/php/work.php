@@ -1,7 +1,7 @@
 <?php
 session_start();
 $form = $_SESSION['form'] ?? [];
-$error = $_SESSION['error'];
+$error = $_SESSION['error'] ?? [];
 $age = [
   1 => '20歳未満',
   2 => '20~29歳',
@@ -15,7 +15,7 @@ $gender = [
   1 => '男性',
   2 => '女性'
 ];
-
+unset($_SESSION['error']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -212,7 +212,8 @@ $gender = [
                   </div>
                   <div class="form_content">
                     <input class="form_input" type="text" name="name" required
-                      maxlength="30">
+                      maxlength="30"
+                      value="<?= htmlspecialchars($form['name'] ?? '') ?>">
                     <?php if (!empty($error['name'])): ?>
                       <p class="error"><?php echo $error['name']; ?></p>
                     <?php endif; ?>
@@ -230,7 +231,8 @@ $gender = [
                   <div class="form_content">
                     <select class="form_select" name="age">
                       <?php foreach ($age as $key => $label): ?>
-                        <option value="<?= $key ?>">
+                        <option value="<?= $key ?>"
+                          <?php if (($form['age'] ?? '') == $key) echo 'selected'; ?>>
                           <?= $label ?>
                         </option>
                       <?php endforeach; ?>
@@ -249,10 +251,10 @@ $gender = [
                   <div class="form_content">
                     <div>
                       <input type="radio" name="gender" value="1"
-                        <?php if ($gender == '1') echo 'checked'; ?>>男性
+                        <?php if (($form['gender'] ?? '') == '1') echo 'checked'; ?>>男性
 
                       <input type="radio" name="gender" value="2"
-                        <?php if ($gender == '2') echo 'checked'; ?>>女性
+                        <?php if (($form['gender'] ?? '') == '2') echo 'checked'; ?>>女性
                     </div>
                     <div>
                       <?php if (!empty($error['gender']))
@@ -266,7 +268,7 @@ $gender = [
                     <strong class="form_item_text">お問い合わせ内容</strong>
                   </div>
                   <div class="form_content">
-                    <textarea class="form_textarea" name="content" required maxlength="1000"></textarea>
+                    <textarea class="form_textarea" name="content" required maxlength="1000"><?= htmlspecialchars($form['content'] ?? '') ?></textarea>
                     <?php if (!empty($error['content'])): ?>
                       <p class="error"><?php echo $error['content']; ?></p>
                     <?php endif; ?>
@@ -287,19 +289,4 @@ $gender = [
   </div>
   <script src="work.js"></script>
 </body>
-<?php
-
-// セッションを開始（未開始の場合）
-if (session_status() === PHP_SESSION_NONE) {
-  session_start();
-}
-
-// セッション変数を空にする
-$_SESSION = array();
-
-
-// セッションを破壊する
-session_destroy();
-?>
-
 </html>

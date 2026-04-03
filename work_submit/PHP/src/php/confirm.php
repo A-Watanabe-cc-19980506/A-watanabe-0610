@@ -1,67 +1,69 @@
 <?php
 session_start();
 
-$error = $_SESSION['error'];
-
-
-$error = [];
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  $name = $_POST['name'] ?? '';
-  $age = $_POST['age'] ?? '';
-  $gender = $_POST['gender'] ?? '';
-  $content = $_POST['content'] ?? '';
-  unset($_SESSION['error']);
-
-
-  // 年齢配列
-  $ages = [
-    1 => '20歳未満',
-    2 => '20~29歳',
-    3 => '30~39歳',
-    4 => '40~49歳',
-    5 => '50~59歳',
-    6 => '60~69歳',
-    7 => '70歳以上'
-  ];
-
-  // 性別
-  $genders = [
-    1 => '男性',
-    2 => '女性'
-  ];
-
-  // バリデーション
-  if (empty($name)) {
-    $errors['name'] = "この項目は必須です。";
-  } elseif (mb_strlen($name) > 30) {
-    $errors['name'] = '名前は30文字以内で入力してください。';
-  }
-
-  if (empty($_POST['age'])) {
-    $errors['age'] = 'この項目は必須です。';
-  }
-
-
-  if (empty($_POST['gender'])) {
-    $errors['gender'] = 'この項目は必須です。';
-  }
-
-  if (empty($content)) {
-    $errors['content'] = "この項目は必須です。";
-  } elseif (mb_strlen($content) > 1000) {
-    $errors['content'] = '1000文字以内で入力してください。';
-  }
-
-  if (!empty($errors)) {
-    $_SESSION['form'] = $_POST;
-    $_SESSION['error'] = $errors;
-
-    header('Location: work.php');
-    exit;
-  }
-  $_SESSION = [];
-  session_destroy();
+// ① 最初に弾く（超重要）
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+  header('Location: work.php');
+  exit;
 }
+
+// ② 値取得
+$name = $_POST['name'] ?? '';
+$age = $_POST['age'] ?? '';
+$gender = $_POST['gender'] ?? '';
+$content = $_POST['content'] ?? '';
+
+// ③ セッション保存（戻る用）
+$_SESSION['form'] = $_POST;
+
+// ④ 配列
+$ages = [
+  1 => '20歳未満',
+  2 => '20~29歳',
+  3 => '30~39歳',
+  4 => '40~49歳',
+  5 => '50~59歳',
+  6 => '60~69歳',
+  7 => '70歳以上'
+];
+
+$genders = [
+  1 => '男性',
+  2 => '女性'
+];
+
+// ⑤ バリデーション
+$errors = [];
+
+if (empty($name)) {
+  $errors['name'] = "この項目は必須です。";
+} elseif (mb_strlen($name) > 30) {
+  $errors['name'] = '名前は30文字以内で入力してください。';
+}
+
+if (empty($age)) {
+  $errors['age'] = 'この項目は必須です。';
+}
+
+if (empty($gender)) {
+  $errors['gender'] = 'この項目は必須です。';
+}
+
+if (empty($content)) {
+  $errors['content'] = "この項目は必須です。";
+} elseif (mb_strlen($content) > 1000) {
+  $errors['content'] = '1000文字以内で入力してください。';
+}
+
+// ⑥ エラーあれば戻す
+if (!empty($errors)) {
+  $_SESSION['error'] = $errors;
+  header('Location: work.php');
+  exit;
+}
+
+
+
 ?>
 <!DOCTYPE html>
 <html lang="ja">
