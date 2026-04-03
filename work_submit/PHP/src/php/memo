@@ -1,0 +1,45 @@
+http://localhost:8080/php/work.php
+
+docker compose up -d
+cd PHP
+
+バリデーションエラーはデータ消える.
+トップへ戻るの時は、データ消える。
+
+
+
+
+    // // バリデーションチェック
+    // function validation($check){
+    //     $errors = [];
+    //     if(strlen($check['name']>30)){
+    //         // 30文字以内で入力してください
+    //         $errors[]= '30文字以内で入力してください';
+    //     }
+    //     if(empty($check['name'])){
+    //         $errors[]= 'この項目は必須です。';
+    //     }
+
+    //     if(empty($check['age'])){
+    //         $errors[]= 'この項目は必須です。';
+    //     }
+
+    //     if(empty($check['gender'])){
+    //         $errors[]= 'この項目は必須です。';
+    //     }
+
+    //     if(strlen($check['question']>30)){
+    //         // 30文字以内で入力してください
+    //         $errors[]= '30文字以内で入力してください';
+    //     }
+    //     if(empty($check['question'])){
+    //         $errors[]= 'この項目は必須です。';
+    //     }
+
+    //     // エラーがあった場合の処理は完了
+    //     // if(!empty($errors)){
+    //     // header("Location:work.php#ask_link");
+    //     // exit();
+    //     // }
+    //     return $errors;
+    // }
