@@ -83,7 +83,6 @@ $total_count = count($results);
                     </div>
                 </div>
             </div>
-            <?php $display_no--; ?>
         <?php endforeach; ?>
     <?php endif; ?>
     <div class="center-box">
