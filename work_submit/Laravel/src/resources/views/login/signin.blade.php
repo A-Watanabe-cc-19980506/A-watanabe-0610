@@ -6,7 +6,7 @@
   <body>
     <div id="container">
       <div class="title">ログイン</div>
-      <form>
+      <form id="login-form" method="post" action="{{ route('login.verify') }}">
         <div class="inputs">
           <div class="input-container">
             <div class="label">メールアドレス</div>  

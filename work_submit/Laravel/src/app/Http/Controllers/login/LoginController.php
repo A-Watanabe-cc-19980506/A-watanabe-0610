@@ -11,4 +11,9 @@ class LoginController extends Controller
 	public function signin(){
 		return view('login.signin');
 	}
+
+	public function verify(){
+
+	// TODO: usertop/admin
+	}
 }
