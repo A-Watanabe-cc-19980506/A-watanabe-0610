@@ -12,7 +12,7 @@
     <table class="notification_table">
 
         <tr>
-            <th>お知らせid</th>
+            <th class="th_id">お知らせid</th>
             <th>タイトル</th>
             <th>開始日</th>
             <th>終了日</th>
@@ -22,8 +22,8 @@
 
         @foreach($notifications as $n)
         <tr>
-            <td>{{ $n->id }}</td>
-            <td>{{ $n->title }}</td>
+            <td class="td_id">{{ $n->id }}</td>
+            <td class="td_ellipsis">{{ $n->title }}</td>
             <td>{{ \Carbon\Carbon::parse($n->start_date)->format('Y/m/d') }}</td>
             <td>{{ \Carbon\Carbon::parse($n->end_date)->format('Y/m/d') }}</td>
 

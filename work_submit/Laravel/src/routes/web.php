@@ -8,6 +8,7 @@ use App\Http\Controllers\RegisterController;
 // 管理画面用
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController as AdminProductController;
+use App\Http\Controllers\admin\NotificationController;
 
 
 // =====================
@@ -37,7 +38,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
   Route::post('/product/update/{id}', [AdminProductController::class, 'update'])->name('product.update');
 
   // お知らせ
-  Route::resource('notifications', 'admin\NotificationController');
+  Route::resource('notifications', NotificationController::class);
 });
 
 

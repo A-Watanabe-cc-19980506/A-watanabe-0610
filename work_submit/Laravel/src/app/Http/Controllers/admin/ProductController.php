@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
-use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
@@ -24,22 +25,8 @@ class ProductController extends Controller
   }
 
   // 商品登録処理
-  public function store(Request $request)
+  public function store(StoreProductRequest $request)
   {
-    $request->validate(
-      [
-        'name' => 'required|max:255',
-        'price' => 'required|digits_between:1,9',
-        'category_id' => 'required|exists:categories,id',
-        'image' => 'required|image',
-        'description' => 'nullable'
-      ],
-      [
-        'name.max' => '商品名と価格が同じ商品があります。',
-        'image.required' => '商品画像は必ず入力してください。'
-      ]
-    );
-
     $path = $request->file('image')->store('products', 'public');
 
     Product::create([
@@ -63,15 +50,8 @@ class ProductController extends Controller
   }
 
   // 更新処理
-  public function update(Request $request, $id)
+  public function update(UpdateProductRequest $request, $id)
   {
-    $request->validate([
-      'name' => 'required|max:255',
-      'price' => 'required|digits_between:1,9',
-      'category_id' => 'required|exists:categories,id',
-      'description' => 'nullable'
-    ]);
-
     $product = Product::findOrFail($id);
 
     $product->update([

@@ -11,7 +11,7 @@
 
     <table class="product_table">
         <tr>
-            <th>商品id</th>
+            <th class="th_id">商品id</th>
             <th>商品名</th>
             <th>カテゴリ</th>
             <th>価格</th>
@@ -21,8 +21,8 @@
 
         @foreach ($products as $product)
         <tr>
-            <td>{{ $product->id }}</td>
-            <td>{{ $product->name }}</td>
+            <td class="td_id">{{ $product->id }}</td>
+            <td class="td_ellipsis">{{ $product->name }}</td>
             <td>{{ $product->category->name ?? '' }}</td>
             <td>{{ $product->price }}</td>
             <td>

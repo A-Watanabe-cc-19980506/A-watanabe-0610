@@ -110,3 +110,20 @@
     list-style: none;
     font-size: 12px;
 }
+
+.th_id {
+    width: 60px;
+    white-space: nowrap;
+}
+
+.td_id {
+    width: 60px;
+    text-align: center;
+}
+
+.td_ellipsis {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
