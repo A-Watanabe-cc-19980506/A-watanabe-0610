@@ -18,17 +18,17 @@ const scrollObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.js-scroll-fade').forEach(el => {
     scrollObserver.observe(el);
 });
-const buttons = document.querySelectorAll('select_button');
-const contents = document.querySelectorAll('content-item');
+const buttons = document.querySelectorAll('.select_button');
+const contents = document.querySelectorAll('.content-item');
 buttons.forEach(button=>{
     button.addEventListener('click',()=>{
         contents.forEach(content=>{
-            content.style.display='none';  
+            content.style.display='none';
         });
-        const num = document.textContent.trim();
-        const target = document.getElementById('list_${num}');
+        const num = button.textContent.trim();
+        const target = document.getElementById(`list_1,list_2,list_3`);
         if(target){
-            target.style.display = 'block';
+            target.style.display = 'flex';
         }
-    })
-})
+    });
+});
