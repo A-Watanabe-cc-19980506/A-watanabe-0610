@@ -1,5 +1,6 @@
 <?php
 session_start();
+$form = $_SESSION['form'] ?? [];
 $error = $_SESSION['error'];
 $age = [
   1 => '20歳未満',
