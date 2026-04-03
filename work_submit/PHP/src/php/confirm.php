@@ -32,22 +32,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   // バリデーション
   if (empty($name)) {
-    $errors['name'] = "名前は必須です。";
+    $errors['name'] = "この項目は必須です。";
   } elseif (mb_strlen($name) > 30) {
     $errors['name'] = '名前は30文字以内で入力してください。';
   }
 
   if (empty($_POST['age'])) {
-    $errors['age'] = 'お問い合わせ種別を選択してください。';
+    $errors['age'] = 'この項目は必須です。';
   }
 
 
   if (empty($_POST['gender'])) {
-    $errors['gender'] = '同意の有無を選択してください。';
+    $errors['gender'] = 'この項目は必須です。';
   }
 
   if (empty($content)) {
-    $errors['content'] = "コメントは必須です。";
+    $errors['content'] = "この項目は必須です。";
   } elseif (mb_strlen($content) > 1000) {
     $errors['content'] = '1000文字以内で入力してください。';
   }
@@ -63,8 +63,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   session_destroy();
 }
 ?>
-<!DOCTYPE html lang="ja">
-<html>
+<!DOCTYPE html>
+<html lang="ja">
 
 <head>
   <meta charset="utf-8">

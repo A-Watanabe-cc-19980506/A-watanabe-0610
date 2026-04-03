@@ -2,12 +2,24 @@
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: work.php');
     exit;
+    $_SESSION = array();
+    if (ini_get("session.use_cookies")) {
+    $params = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 42000,
+        $params["path"], $params["domain"],
+        $params["secure"], $params["httponly"]
+    );
 }
+session_destroy();
+}
+  
 ?>
 
-<!DOCTYPE html lang="ja">
+<!DOCTYPE html>
+<html lang="ja">
 
 <head>
+    <meta charset="utf-8">
     <title>お問い合わせ-完了</title>
     <link rel="stylesheet" href="work.css">
 </head>

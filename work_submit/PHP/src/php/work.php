@@ -14,8 +14,10 @@ $gender = [
   1 => '男性',
   2 => '女性'
 ];
+
 ?>
-<!DOCTYPE html lang="ja">
+<!DOCTYPE html>
+<html lang="ja">
 
 <head>
   <meta charset="utf-8">
@@ -200,7 +202,7 @@ $gender = [
         <h2 id="inquiry_link" class="sub_title">お問い合わせ</h3>
 
           <div class="inquiry">
-            <form id="main_form" method="post" action="confirm.php" novalidate>
+            <form id="main_form" method="post" action="confirm.php">
               <div class="form_contents">
                 <!-- 名前 -->
                 <div class="form_row">
@@ -225,7 +227,7 @@ $gender = [
                     <strong class="form_item_text">ご年齢</strong>
                   </div>
                   <div class="form_content">
-                    <select name="age">
+                    <select class="form_select" name="age">
                       <?php foreach ($age as $key => $label): ?>
                         <option value="<?= $key ?>">
                           <?= $label ?>

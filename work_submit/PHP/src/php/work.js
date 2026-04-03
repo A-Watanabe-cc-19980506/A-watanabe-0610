@@ -44,7 +44,6 @@ if (error) {
     block: "center",
   });
 }
-//ブラウザ開いたらブラウザ全体のイベント発火
 window.addEventListener("load", () => {
   circleAppear();
   textAppear();
