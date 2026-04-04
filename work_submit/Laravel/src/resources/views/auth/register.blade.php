@@ -13,7 +13,7 @@
   <div id ="container">
   <p class="title">会員登録</p>
 
-  <form method="post" action="{{route('register.confirm')}}" autocomplete="off">
+  <form method="post" action="{{route('register.confirm')}}" autocomplete="new-password">
   @csrf
     <div class="input_row">
       <div class ="input_part">

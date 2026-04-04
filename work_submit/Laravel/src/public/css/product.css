@@ -60,9 +60,10 @@ body{
     color: red;
 }
 
-.product_name{
+.product-name{
     font-size: 1.5rem;
     font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 .buy_btn{

@@ -60,12 +60,12 @@
       </div>
       {{-- 右：商品情報 --}}
       <div class="right_div">
-        <p class="product_name">{{ $product->name }}</p>
+        <p class="product-name">{{ $product->name }}</p>
         @auth
         <span class="material-symbols-outlined {{ $isFavorited ? 'fav_on' : '' }}" id="fav_icon" data-product-id="{{ $product->id }}" data-favorited="{{ $isFavorited ? 'true' : 'false' }}">favorite</span>
         @endauth
         <p>
-          <span class="price">¥{{ number_format($product->taxed_priceprice) }}</span>
+          <span class="price">¥{{ number_format($product->taxed_price) }}</span>
           (税込)
         </p>
 

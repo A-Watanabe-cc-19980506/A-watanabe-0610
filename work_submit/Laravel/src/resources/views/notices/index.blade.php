@@ -11,8 +11,8 @@
   <div>
     @foreach ($notices as $notice)
     <div>
-      <p>{{ \Carbon\Carbon::parse($notice->start_at)->format('Y/m/d') }}
-        <a class="white_space overflow_wrap" href="{{ route('notices.show', $notice->id) }}">{{ $notice->title }}</a>
+      <p class="notice_top">{{ \Carbon\Carbon::parse($notice->start_at)->format('Y/m/d') }}
+        <a href="{{ route('notices.show', $notice->id) }}">{{ $notice->title }}</a>
       </p>
     </div>
     @endforeach

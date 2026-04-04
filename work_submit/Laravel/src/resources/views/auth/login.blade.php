@@ -11,7 +11,7 @@
 <body>
   <div id="container">
     <p class="title">ログイン</p>
-    <form method="post" action="{{route('login')}}" autocomplete="off">
+    <form method="post" action="{{route('login')}}" autocomplete="new-password">
 
       @if ($errors->any())
         <p class="error">入力された情報に誤りがあります。</p>
@@ -25,7 +25,7 @@
 
       <div class="input_row">
         <label class="input_label" for="password">パスワード</label>
-        <input class="text_input" id="password" type="password" name="password" required>
+        <input class="text_input" id="password" type="password" name="password" required autocomplete="new-password">
       </div>
 
       <input class="submit_btn" type="submit" value="ログイン">
