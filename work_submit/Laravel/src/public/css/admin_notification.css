@@ -127,3 +127,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.notification_table {
+    table-layout: fixed;
+    width: 100%;
+}
