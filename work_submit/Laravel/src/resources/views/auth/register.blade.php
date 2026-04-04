@@ -13,7 +13,7 @@
   <div id ="container">
   <p class="title">会員登録</p>
 
-  <form method="post" action="{{route('register.confirm')}}" autocomplete="new-password">
+  <form method="post" action="{{route('register.confirm')}}">
   @csrf
     <div class="input_row">
       <div class ="input_part">
@@ -66,7 +66,7 @@
 
       <label class="input_label" for="email">メールアドレス</label>
       <input class="text_input_w100" id="email" type="email" name="email"
-      value="{{old ('email')}}" required autocomplete="off">
+      value="{{old ('email')}}" required>
       @error('email')
         <div class ="error_message">{{$message}}</div>
       @enderror
