@@ -1,5 +1,10 @@
 <?php
 session_start();
+// リクエストがPOSTメソッド以外の時は最初の画面にリダイレクト
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    header('Location: work.php');
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">

@@ -1,5 +1,44 @@
 <?php
 session_start();
+// データの受け取り
+$name    = $_POST['name'] ?? '';
+$age     = $_POST['age'] ?? '';
+$gender  = $_POST['gender']  ?? '';
+$content = $_POST['content'] ?? '';
+
+// バリテーション
+$errors = [];
+//　名前
+if ($name === '') {
+    $errors['name'] = "この項目は必須です。";
+}elseif (mb_strlen($name) > 30) {
+    $errors['name'] = "30文字以内で入力してください。";
+}
+
+// 年齢
+if ($age === "選択してください") {
+    $errors['age'] = "この項目は必須です。";
+}
+
+// 性別
+if ($gender === '') {
+    $errors['gender'] = "この項目は必須です。";
+}
+
+// お問い合わせ内容
+if (trim($content) === '') {
+    $errors['content'] = "この項目は必須です。";
+}elseif (mb_strlen($content) > 1000 ) {
+    $errors["content"] = "1000文字以内で入力してください。";
+}
+// エラーの数
+if (count($errors) > 0) {
+    $_SESSION['errors'] = $errors;
+    $_SESSION['input'] = $_POST;
+    // リダイレクト
+    header("Location: work.php#3_link");
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="ja">

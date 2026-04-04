@@ -1,5 +1,9 @@
 <?php
 session_start();
+// セッションから入力値とエラーの取得
+$errors = $_SESSION['errors'] ?? [];
+$input = $_SESSION['input'] ?? [];
+
 // 年齢リスト
 $ages = [
     0 => "選択してください",
@@ -11,15 +15,20 @@ $ages = [
     6 => "60～69歳",
     7 => "70歳以上",
 ];
+// セッションから一度削除
+unset($_SESSION['errors']);
+unset($_SESSION['input']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="utf-8">
     <title>株式会社LWF</title>
     <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 </head>
+
 <body>
     <!--グローバルナビ-->
     <nav id="global_nav">
@@ -207,70 +216,83 @@ $ages = [
     </div>
     <!-- お問い合わせフォーム -->
     <h2 id="3_link" class="sub_title">お問い合わせ</h2>
-        <div class="inquiry">
-            <form class="main_form" action="confirm.php" method="POST">
-                <div>
-                    <!-- 名前 -->
-                    <div class="form_row">
-                        <div class="form_item">
-                            <strong>お名前</strong>
-                        </div>
-                        <div class="form_content">
-                            <input class="form_input" type="text" name="name" value="" maxlength="30" required><br>
-                        </div>
+    <div class="inquiry">
+        <form class="main_form" action="confirm.php" method="POST">
+            <div>
+                <!-- 名前 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong>お名前</strong>
                     </div>
-                    <!-- 年齢 -->
-                    <div class="form_row">
-                        <div class="form_item">
-                            <strong>ご年齢</strong>
-                        </div>
-                        <div class="form_content">
-                            <select class="form_select" type="select" name="age" required>
-                                <?php
-                                foreach ($ages as $key => $value) {
-                                    $age .= "<option>".$value."</option>";
-                                }
-                                echo $age;
-                                ?>
-                            </select>
-                        </div>
+                    <div class="form_content">
+                        <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($input['name'] ?? '') ?>" required><br>
+                        <?php if (isset($errors['name'])): ?>
+                            <p class="error"><?= htmlspecialchars($errors['name']) ?></p>
+                        <?php endif; ?>
                     </div>
-                    <!-- 性別 -->
-                    <div class="form_row">
-                        <div class="form_item">
-                            <strong>性別</strong>
-                        </div>
-                        <div class="form_content">
-                            <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="0" required>
-                                <label for="radio1">男性</label>
-                            </div>
-                            <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="1" required>
-                                <label for="radio2">女性</label>
-                            </div>
-                        </div>
+                </div>
+                <!-- 年齢 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong>ご年齢</strong>
                     </div>
-                    <!-- お問い合わせ内容 -->
-                    <div class="form_row">
-                        <div class="form_item">
-                            <strong>お問い合わせ内容</strong>
+                    <div class="form_content">
+                        <select class="form_select" type="select" name="age">
+                            <?php
+                            foreach ($ages as $key => $value) {
+                            $age .= "<option>".$value."</option>";
+                            }
+                            echo $age;
+                            ?>
+                        </select>
+                        <?php
+                        if (isset($errors['age'])): ?>
+                            <p class="error"><?= htmlspecialchars($errors['age']) ?></p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <!-- 性別 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong>性別</strong>
+                    </div>
+                    <div class="form_content">
+                        <div>
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="0" required>
+                            <label for="radio1">男性</label>
                         </div>
-                        <div class="form_content">
-                            <textarea class="form_textarea" name="content" value="" maxlength="1000" required></textarea>
+                        <div>
+                            <input class="form_radio" id="radio2" type="radio" name="gender" value="1" required>
+                            <label for="radio2">女性</label>
+                            <?php if (isset($errors['gender'])): ?>
+                            <p class="error"><?= htmlspecialchars($errors['gender']) ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
-                <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-                <div class="button_div">
-                    <input class="form_button" name="confirm" type="submit" value="送信">
+                <!-- お問い合わせ内容 -->
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong>お問い合わせ内容</strong>
+                    </div>
+                    <div class="form_content">
+                        <textarea class="form_textarea" name="content" maxlength="1000" required><?= htmlspecialchars($input['content'] ?? '') ?></textarea>
+                        <?php if (isset($errors['content'])): ?>
+                            <p class="error"><?= htmlspecialchars($errors['content']) ?></p>
+                        <?php endif; ?>
+                    </div>
                 </div>
-            </form>
-        </div>
+            </div>
+            <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+            <div class="button_div">
+                <input class="form_button" name="confirm" type="submit" value="送信">
+            </div>
+        </form>
     </div>
     <footer>
         <p class="footer_text">2022 ©Carecon</p>
     </footer>
     <script src="work.js"></script>
 </body>
+
 </html>
