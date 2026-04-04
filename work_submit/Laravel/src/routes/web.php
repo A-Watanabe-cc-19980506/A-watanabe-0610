@@ -5,8 +5,13 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\UserController;
 use App\Http\Controllers\admin\AdminController;
-use App\Http\Controllers\admin\ProductController;
-use App\Http\Controllers\admin\NoticeController;
+use App\Http\Controllers\admin\ProductController as AdminProductController;
+use App\Http\Controllers\admin\NoticeController as AdminNoticeController;
+use App\Http\Controllers\User\ProductController;
+use App\Http\Controllers\User\FavoriteController;
+use App\Http\Controllers\User\CategoryController;
+use App\Http\Controllers\User\NoticeController;
+use App\Http\Middleware\AdminMiddleware;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,13 +24,13 @@ use App\Http\Controllers\admin\NoticeController;
 */
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.',], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.','middleware' => ['auth', AdminMiddleware::class]], function(){
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
 
-  Route::resource('products', ProductController::class)->except(['show']);
+  Route::resource('products', AdminProductController::class)->except(['show']);
 
-  Route::resource('notices', NoticeController::class)->except(['show']);
+  Route::resource('notices', AdminNoticeController::class)->except(['show']);
 });
 
 
@@ -37,7 +42,7 @@ Route::get('/login',[LoginController::class,'showLogin']) -> name('showlogin');
 
 Route::post('/login',[LoginController::class,'login']) -> name('login');
 
-Route::post('/logout',[LoginController::class,'logout']) -> name('logout');
+Route::get('/logout',[LoginController::class,'logout']) -> name('logout');
 
 Route::get('/register',[RegisterController::class,'showRegister']) -> name('register.form');
 
@@ -47,5 +52,17 @@ Route::post('/confirm',[RegisterController::class,'confirm']) -> name('register.
 
 Route::post('/complete',[RegisterController::class,'complete']) -> name('register.complete');
 
-Route::get('/user',[UserController::class,'index']) -> name('index');
+Route::get('/user',[ProductController::class,'index']) -> name('index');
+
+Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+
+Route::get('/products/{product}/favorite', [FavoriteController::class, 'create'])
+  ->name('favorites.create')
+  ->middleware('auth');
+Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy'])->middleware('auth'); 
+
+Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
+
+Route::get('/notices', [NoticeController::class, 'index'])->name('notices.index');
+Route::get('/notices/{notice}', [NoticeController::class, 'show'])->name('notices.show');
 
