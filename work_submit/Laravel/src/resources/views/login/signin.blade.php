@@ -10,15 +10,14 @@
         <div class="inputs">
           <div class="input-container">
             <div class="label">メールアドレス</div>  
-            <input class="box"></input>  
+            <input class="box" id="mail">
           </div>  
           <div class="input-container">
             <div class="label">パスワード</div>  
-            <input class="box"></input>  
+            <input class="box" id="password">
           </div>  
         </div>  
         <button class="btns btn-submit" type="submit">ログイン</button>  
-          <!-- <a class="btn-login" href="{{ route('top') }}">ログイン</a> -->
         <div class="link-signup">
           <a  href="{{ route('login.signup') }}">会員登録がまだの方はコチラ</a>
         </div>

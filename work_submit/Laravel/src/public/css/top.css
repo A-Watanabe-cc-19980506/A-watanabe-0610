@@ -1,0 +1,80 @@
+.header {
+    display: flex;
+    width: 100%;
+}
+
+.header-bar {
+    display: flex;
+    width: 100%;
+}
+
+.left {
+    display: flex;
+    width: 50%;
+    justify-content: flex-start;
+}
+
+.title {
+    padding: 10px
+}
+
+.right {
+    display: flex;
+    width: 50%;
+    justify-content: flex-end;
+}
+
+.end-list {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.end-link {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.end-link-item {
+    padding: 10px;
+    font-size: small;
+}
+
+.tab-bar {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    border-bottom: solid 1px;
+    border-bottom-color: lightgray;
+}
+
+.tab-bar input[type="radio"] {
+    display: none;
+}
+
+.tab-item {
+    margin: 0px 1vw 0px 0px;
+    position: relative;
+    font-weight: bold;
+    color: gray;
+    padding-bottom: 8px;
+    padding-top: 8px;
+    border-bottom: 0px;
+    width: 8vw;
+    min-width: 80px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+#tab-1:checked ~ label[for="tab-1"],
+#tab-2:checked ~ label[for="tab-2"],
+#tab-3:checked ~ label[for="tab-3"] {
+    border-bottom: 2px solid red;
+}
+
+#tab-1:not(:checked) ~ label[for="tab-1"]:hover,
+#tab-2:not(:checked) ~ label[for="tab-2"]:hover,
+#tab-3:not(:checked) ~ label[for="tab-3"]:hover {
+    background-color: lightgray;
+}
+

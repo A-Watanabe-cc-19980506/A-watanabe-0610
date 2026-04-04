@@ -9,6 +9,7 @@
 
 #container-wider{
     width: 90%;
+    max-width: 300px;
     margin: auto;
     display: flex;
     flex-direction: column;
