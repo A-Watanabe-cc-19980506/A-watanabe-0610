@@ -65,7 +65,7 @@
         <span class="material-symbols-outlined {{ $isFavorited ? 'fav_on' : '' }}" id="fav_icon" data-product-id="{{ $product->id }}" data-favorited="{{ $isFavorited ? 'true' : 'false' }}">favorite</span>
         @endauth
         <p>
-          <span class="price">¥{{ number_format($product->price) }}</span>
+          <span class="price">¥{{ number_format($product->taxed_priceprice) }}</span>
           (税込)
         </p>
 

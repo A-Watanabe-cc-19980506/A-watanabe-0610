@@ -218,6 +218,7 @@ input[name="tab_item"] {
 
 .overflow_wrap {
     overflow-wrap: anywhere;
+    word-break: break-all;
 }
 
 .white_space {

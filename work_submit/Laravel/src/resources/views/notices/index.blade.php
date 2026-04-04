@@ -3,6 +3,7 @@
 
 <head>
   <title>お知らせ一覧</title>
+  <link rel="stylesheet" href="{{ asset('css/user_top.css') }}">
 </head>
 
 <body>
@@ -11,7 +12,7 @@
     @foreach ($notices as $notice)
     <div>
       <p>{{ \Carbon\Carbon::parse($notice->start_at)->format('Y/m/d') }}
-        <a href="{{ route('notices.show', $notice->id) }}">{{ $notice->title }}</a>
+        <a class="white_space overflow_wrap" href="{{ route('notices.show', $notice->id) }}">{{ $notice->title }}</a>
       </p>
     </div>
     @endforeach
