@@ -220,9 +220,6 @@ unset($_SESSION['error']);
                     <p class="form_text">例)山田 太郎</p>
                   </div>
                 </div>
-
-
-
                 <!-- 年齢 -->
                 <div class="form_row">
                   <div class="form_item">
@@ -250,10 +247,10 @@ unset($_SESSION['error']);
                   </div>
                   <div class="form_content">
                     <div>
-                      <input type="radio" name="gender" value="1"
+                      <input type="radio" name="gender" value="1" required
                         <?php if (($form['gender'] ?? '') == '1') echo 'checked'; ?>>男性
 
-                      <input type="radio" name="gender" value="2"
+                      <input type="radio" name="gender" value="2" required
                         <?php if (($form['gender'] ?? '') == '2') echo 'checked'; ?>>女性
                     </div>
                     <div>
@@ -289,4 +286,5 @@ unset($_SESSION['error']);
   </div>
   <script src="work.js"></script>
 </body>
+
 </html>

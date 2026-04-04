@@ -1,22 +1,11 @@
 <?php
 session_start();
 
-// ① 最初に弾く（超重要）
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  header('Location: work.php');
-  exit;
-}
-
-// ② 値取得
 $name = $_POST['name'] ?? '';
 $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
 $content = $_POST['content'] ?? '';
 
-// ③ セッション保存（戻る用）
-$_SESSION['form'] = $_POST;
-
-// ④ 配列
 $ages = [
   1 => '20歳未満',
   2 => '20~29歳',
@@ -32,7 +21,6 @@ $genders = [
   2 => '女性'
 ];
 
-// ⑤ バリデーション
 $errors = [];
 
 if (empty($name)) {
@@ -55,15 +43,13 @@ if (empty($content)) {
   $errors['content'] = '1000文字以内で入力してください。';
 }
 
-// ⑥ エラーあれば戻す
 if (!empty($errors)) {
   $_SESSION['error'] = $errors;
   header('Location: work.php');
   exit;
 }
 
-
-
+$_SESSION['form'] = $_POST;
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -75,8 +61,6 @@ if (!empty($errors)) {
 </head>
 
 <body>
-
-
   <div class="inquiry">
     <form id="main_form" method="post" action="complete.php">
       <div class="form_contents">
@@ -121,7 +105,6 @@ if (!empty($errors)) {
         <input class="form_button" type="submit" value="送信">
         <input class="form_button" type="button" onclick="history.back()" value="戻る">
       </div>
-
 </body>
 
 
