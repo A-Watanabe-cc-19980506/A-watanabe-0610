@@ -25,18 +25,9 @@
     border-left: 1px solid silver;
     background-color: #D5EAD8;
 }
-.form_input {
-    width: 100%;
-    height: 50%;
-    border: solid 1px silver;
-    box-sizing: border-box;
-}
-/* 性別のところに変なスペースがあったのを直す */
-input[type="radio"] {
-    margin-right: 0;
-}
-.form_radio {
-    box-sizing: border-box;
+.form_item_text {
+    font-family: Serif;
+    text-align: center;
 }
 /* 右側の要素 */
 .form_content {
@@ -46,16 +37,6 @@ input[type="radio"] {
     border-left: 1px solid silver;
     border-right: 1px solid silver;
     font-family: sans-serif;
-}
-/* 名前の入力欄の下にある例の文字サイズ */
-.form_text {
-    font-size: 8px;
-}
-/* 年齢のセレクター */
-.form_select {
-    width: 100%;
-    height: 50%;
-    border: 1px solid silver;
 }
 /* お問い合わせ内容の入力欄 */
 .form_textarea {
@@ -68,6 +49,8 @@ input[type="radio"] {
 .confirm_text {
     margin-top: 50px;
     text-align: center;
+    font-family: Serif;
+    font-size: 25px;
 }
 .button_div {
     width: 50%;
