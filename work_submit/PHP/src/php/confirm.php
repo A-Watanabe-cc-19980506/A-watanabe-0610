@@ -3,13 +3,11 @@ session_start();
 ?>
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
     <meta charset="utf-8">
-    <title>株式会社LWF</title>
+    <title>お問い合わせ-確認</title>
     <link rel="stylesheet" href="/php/confirm.css">
 </head>
-
 <body>
     <div class="inquiry">
         <form class="main_form" action="complete.php" method="POST">
@@ -62,7 +60,7 @@ session_start();
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
                 <input class="form_button" name="confirm" type="submit" value="送信">
-                <input class="form_button" name="confirm" type="submit" value="戻る">
+                <input class="form_button" onclick=history.back() type="button" value="戻る">
             </div>
         </form>
     </div>

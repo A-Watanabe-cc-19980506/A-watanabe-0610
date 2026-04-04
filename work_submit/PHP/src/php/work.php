@@ -2,6 +2,7 @@
 session_start();
 // 年齢リスト
 $ages = [
+    0 => "選択してください",
     1 => "20歳未満",
     2 => "20～29歳",
     3 => "30～39歳",
@@ -216,7 +217,6 @@ $ages = [
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" value="" maxlength="30" required><br>
-                            <p class="form_text">例)山田 太郎</p>
                         </div>
                     </div>
                     <!-- 年齢 -->
