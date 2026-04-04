@@ -30,6 +30,7 @@ Route::group(['prefix' => '', 'as' => 'login.'], function(){
   Route::get('/signup', 'login\SignupController@signup')->name('signup');
  // 会員登録確認画面
   Route::post('/signup/confirm', 'login\SignupController@confirm')->name('signup.confirm');
+  Route::get('/signup/confirm', 'login\SignupController@confirmView')->name('signup.confirm.view');
  // 会員登録完了画面
   Route::post('/signup/finish', 'login\SignupController@finish')->name('signup.finish');
 });

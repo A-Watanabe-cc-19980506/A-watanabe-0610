@@ -38,6 +38,8 @@
 .end-link-item {
     padding: 10px;
     font-size: small;
+    color: #000;
+    text-decoration: none;
 }
 
 .tab-bar {
