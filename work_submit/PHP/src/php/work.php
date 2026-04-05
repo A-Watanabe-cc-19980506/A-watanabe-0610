@@ -1,5 +1,10 @@
 <?php
 session_start();
+// work.php の session_start() 直後
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$token = $_SESSION['csrf_token'];
 $form = $_SESSION['form'] ?? [];
 $error = $_SESSION['error'] ?? [];
 $age = [
@@ -234,7 +239,7 @@ unset($_SESSION['error']);
                         </option>
                       <?php endforeach; ?>
                       <?php if (!empty($error['age']))
-                        echo '<span style="color:red;">' . $error['age'] . '</span>';
+                        echo '<span class="erorr">' . $error['age'] . '</span>';
                       ?>
                     </select>
                   </div>
@@ -255,7 +260,7 @@ unset($_SESSION['error']);
                     </div>
                     <div>
                       <?php if (!empty($error['gender']))
-                        echo '<span style="color:red;">' . $error['gender'] . '</span>'; ?>
+                        echo '<span class="error">' . $error['gender'] . '</span>'; ?>
                     </div>
                   </div>
                 </div>
@@ -272,9 +277,8 @@ unset($_SESSION['error']);
                   </div>
                 </div>
               </div>
-
               <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-
+              <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
               <div class="button_div">
                 <input class="form_button" type="submit" value="送信">
               </div>

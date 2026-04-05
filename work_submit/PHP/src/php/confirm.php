@@ -1,5 +1,17 @@
 <?php
+// confirm.php のバリデーション前に追加
+if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
+    header('Location: work.php');
+    exit;
+}
+
 session_start();
+
+// POST 以外のアクセスはすぐ入力画面へ
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: work.php');
+    exit;
+}
 
 $name = $_POST['name'] ?? '';
 $age = $_POST['age'] ?? '';
@@ -78,7 +90,7 @@ $_SESSION['form'] = $_POST;
             <strong class="form_item_text">ご年齢</strong>
           </div>
           <div class="form_content">
-            <p><?php echo $ages[$age]; ?></p>
+            <p><?php echo htmlspecialchars($ages[$age] ?? ''); ?></p>
           </div>
         </div>
         <div class="form_row">
@@ -86,7 +98,7 @@ $_SESSION['form'] = $_POST;
             <strong class="form_item_text">性別</strong>
           </div>
           <div class="form_content">
-            <p><?php echo $genders[$gender]; ?></p>
+            <p><?php echo htmlspecialchars($genders[$gender] ?? ''); ?></p>
           </div>
         </div>
         <div class="form_row">
@@ -105,6 +117,7 @@ $_SESSION['form'] = $_POST;
         <input class="form_button" type="submit" value="送信">
         <input class="form_button" type="button" onclick="history.back()" value="戻る">
       </div>
+    </form>
 </body>
 
 

@@ -1,4 +1,10 @@
 <?php
+session_start();
+// confirm.php のバリデーション前に追加
+if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
+    header('Location: work.php');
+    exit;
+}
     if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();
     setcookie(session_name(), '', time() - 42000,
@@ -7,6 +13,7 @@
     );
     $_SESSION = [];
 }
+session_destroy();
 ?>
 
 <!DOCTYPE html>
@@ -19,7 +26,7 @@
 </head>
 
 <body>
-    <h2 class="sub_title" style="margin-top: 50px;">
+    <h2 class="sub_title">
         お問い合わせいただき、誠にありがとうございました。
     </h2>
     <a href="work.php">トップへ戻る</a>
