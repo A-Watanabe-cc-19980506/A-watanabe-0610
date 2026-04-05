@@ -16,10 +16,10 @@ session_destroy();
 <head>
     <meta charset="UTF-8">
     <title>お問い合わせ-完了</title>
+    <link rel="stylesheet" href="work.css">
 </head>
-<body>
+<body class="confirm-page-body">
     <h2 class="message">お問い合わせいただき、誠にありがとうございました。</h2>
-    <a href="work.php" class="top-link">トップへ戻る</a>
-
 </body>
+<a href="work.php" class="top-link">トップへ戻る</a>
 </html>
