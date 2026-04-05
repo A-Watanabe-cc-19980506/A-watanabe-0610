@@ -110,28 +110,29 @@ $info = [
   ]
 ];
 
-function judge($point){
-        $result = "";
-        if($point>=80){
-            $result = "優";
-        }elseif($point>=60){
-            $result = "良";
-        }elseif($point>=30){
-            $result = "可";
-        }else{
-            $result = "不可";   
-        }
-        return $result;
+function judge($point) 
+{
+  $result = "";
+  if ( $point >= 80 ) {
+      $result = "優";
+  } elseif ( $point >= 60 ) {
+      $result = "良";
+  } elseif ( $point >= 30 ) {
+      $result = "可";
+  } else {
+      $result = "不可";   
+  }
+  return $result;
 }
 
-    foreach($info as $people){
+    foreach($info as $people) {
       $impossible = 0;
       $sum = 0;
       echo "{$people['name']}さんの試験結果は以下になります。";
       echo "<br>";
-      foreach($people['point'] as  $key => $point){
+      foreach($people['point'] as  $key => $point) {
           $result = judge($point);
-          if($result=="不可"){
+          if ($result=="不可") {
             $impossible++;
             }
 
@@ -140,16 +141,12 @@ function judge($point){
           echo "{$key}は{$point}点で、成績は{$result}です。";     
           echo "<br>"; 
       }
-          if($impossible>=2){
+          if ( $impossible >= 2 ) {
             echo "不可が{$impossible}つあるので、落第です。";
-          }
-          if($sum<200){
+          } elseif ( $sum < 200 ) {
             echo "合計点数が{$sum}点なので、落第です。";
           }
           echo "<br>";
           echo "<br>"; 
     }
-
-
-
 ?>

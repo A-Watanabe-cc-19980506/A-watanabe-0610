@@ -1,41 +1,49 @@
 <?php
     session_start();
-    if(empty($_POST)){
+    if ( $_SERVER["REQUEST_METHOD"] != 'POST' ) {
         session_destroy();
         header("Location:work.php#ask_link");
         exit();
-    }else{
-        $_SESSION = $_POST;
     }
-    validation($_SESSION);
-    function validation($check){
+    $_POST['name'] = preg_replace('/^[ 　]+/u', '', $_POST['name']);
+    $_POST['name'] = preg_replace('/[ 　]+$/u', '', $_POST['name']);
+    
+    $_POST['question'] = preg_replace('/^[ 　]+/u', '', $_POST['question']);
+    $_POST['question'] = preg_replace('/[ 　]+$/u', '', $_POST['question']);
+
+    $_POST['name'] = trim($_POST['name']);
+    $_POST['question'] = trim($_POST['question']);
+    validation($_POST);
+
+    function validation($check) 
+    {
         $errors = [];
-        if(strlen($check['name'])>30){
+        if ( mb_strlen($check['name']) > 30) {
             $errors['name_error']= '30文字以内で入力してください';
-        }
-        if(empty($check['name'])){
+        } elseif ( empty($check['name']) ) {
             $errors['name_error']= 'この項目は必須です。';
         }
 
-        if(empty($check['age'])){
+        if ( empty($check['age']) ) {
             $errors['age_error']= 'この項目は必須です。';
         }
 
-        if(empty($check['gender'])){
+        if ( empty($check['gender']) ) {
             $errors['gender_error']= 'この項目は必須です。';
         }
 
-        if(strlen($check['question'])>1000){
+        if ( mb_strlen($check['question']) > 1000 ) {
             $errors['question_error']= '1000文字以内で入力してください';
-        }
-        if(empty($check['question'])){
+        } elseif ( empty($check['question']) ) {
             $errors['question_error']= 'この項目は必須です。';
         }
-        $_SESSION['errors'] = $errors;
         
-        if(!empty($errors)){
-        header("Location:work.php#ask_link");
-        exit();
+        if ( !empty($errors) ) {
+            $_SESSION['errors'] = $errors;
+            header("Location:work.php#ask_link");
+            exit();
+        }else{
+            $_SESSION = $_POST;
         }
     }
 ?>
@@ -58,7 +66,7 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <p><?php echo $_SESSION['name'] ; ?></p>
+                        <p><?php echo htmlspecialchars($_SESSION['name']) ; ?></p>
                     </div>
                 </div>
                 <div class="form_block">
@@ -68,7 +76,7 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <p><?php echo $_SESSION['age'] ; ?></p>
+                        <p><?php echo htmlspecialchars($_SESSION['age']) ; ?></p>
                     </div>
                 </div>
                 <div class="form_block">
@@ -79,9 +87,9 @@
                     </div>
                     <div class="form_content">
                         <?php 
-                            if($_SESSION['gender'] == 1){
+                            if ($_SESSION['gender'] == 1) {
                                 echo "<p>男性</p>";
-                            }elseif($_SESSION['gender'] == 2){
+                            } elseif ($_SESSION['gender'] == 2) {
                                 echo "<p>女性</p>";            
                             }
                         ?>
@@ -94,7 +102,8 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <p><?php echo $_SESSION['question'] ; ?></p>    
+                        <!-- htmlspecialchars nl2br -->
+                        <p><?php echo nl2br(htmlspecialchars($_SESSION['question'])) ; ?></p>    
                     </div>
                 </div>
             </div>

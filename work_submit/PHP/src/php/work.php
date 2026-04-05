@@ -1,12 +1,12 @@
 <?php 
     session_start();
-    if(!empty($_SESSION)){
+    if ( !empty($_SESSION) ){
         $contact = $_SESSION;
         $errors = $_SESSION['errors'] ?? [];
         session_destroy();
     }
 ?>
-
+<!-- if elese全部確認 -->
 <!DOCTYPE html>
 <html lang="ja">
     <head>
@@ -202,7 +202,7 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <input class="name_form" type="text" name="name" value = "<?php if(!empty($contact['name'])||!empty($errors)){echo $contact['name'];}else{echo "";} ?>" maxlength="30" required>
+                        <input class="name_form" type="text" name="name" value = "<?php if(!empty($contact['name'])||!empty($errors)){echo htmlspecialchars($contact['name']);}else{echo "";} ?>" maxlength="30" required>
                         <?php
                             if(!empty($errors)){
                                 echo "<p class=\"error\">{$errors['name_error']}</p>";
@@ -276,7 +276,7 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <textarea class="textarea_form" type="text" name="question" value="" maxlength="1000" required><?php if(!empty($contact['question'])){echo $contact['question'];}else{echo "";}?></textarea>
+                        <textarea class="textarea_form" type="text" name="question" value="" maxlength="1000" required><?php if(!empty($contact['question'])){echo htmlspecialchars($contact['question']);}else{echo "";}?></textarea>
                         <?php
                             if(!empty($errors)){
                                 echo "<p class=\"error\">{$errors['question_error']}</p>";

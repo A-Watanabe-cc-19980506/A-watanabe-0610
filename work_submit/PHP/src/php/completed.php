@@ -1,8 +1,7 @@
 <?php
     session_start();
     session_destroy();
-    if(empty($_POST)){
-        
+    if ( $_SERVER["REQUEST_METHOD"] != 'POST' ) {
         header("Location:work.php#ask_link");
         exit();
     }

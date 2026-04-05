@@ -11,14 +11,16 @@ $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); 
 // 配列の長さを取得するには？
 $sum =0;
-for($i=0;$i<count($list1);$i++){
+$roop = count($list1);
+for($i=0;$i<$roop;$i++){
     $sum=$sum+$list1[$i];
 }
 echo $sum;
 echo "<br>";
 $sum = 0;
 $i=0;
-while($i<count($list2)){
+$roop = count($list2);
+while($i< $roop){
     $sum = $sum+$list2[$i];
     $i++;
 }
