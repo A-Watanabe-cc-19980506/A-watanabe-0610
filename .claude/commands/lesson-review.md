@@ -138,7 +138,7 @@ test-specs ファイルが存在する単元でのみ実施してください。
 - 80文字で改行しない
 - 番号ラベル (【2-1】・【セキュリティ】 等) を書かない
 - テスト仕様番号 (「テスト仕様 6」等) への参照を書かない
-- 行範囲 (start_line + line + start_side + side) を必ず指定する。単一行の場合も start_line = line で揃える
+- 行範囲 (start_line + line + start_side + side) を必ず指定する。start_line は必ず line より小さい値にする。1行しか変更がない場合でも前後の文脈行を含む範囲に広げること
 - `@csrf`・`@error` 等、メンションに解釈されうる `@` ディレクティブはバッククォートで囲む
 - Markdown テーブルは先頭・末尾のパイプ文字を書かない
 - Markdown テーブルのセパレータ行は `--|--|--` 形式にする
@@ -164,6 +164,28 @@ comments:
 </subagent-prompt>
 
 サブエージェントが返した YAML テキストを `pr$1_review.yaml` に書き出してください。
+
+## YAML 検証
+
+`pr$1_review.yaml` を書き出したら、投稿前に以下を確認してください。
+
+**範囲チェック:** 全コメントの `start_line < line` であることを検証する。
+
+- `yq` 利用時:
+  ```bash
+  yq '.comments[] | select(.start_line >= .line) | {path, start_line, line}' pr$1_review.yaml
+  ```
+- `python3` 利用時:
+  ```bash
+  python3 -c "
+  import yaml
+  data = yaml.safe_load(open('pr$1_review.yaml'))
+  bad = [c for c in data.get('comments', []) if c.get('start_line', 0) >= c.get('line', 0)]
+  [print(c['path'], c.get('start_line'), c.get('line')) for c in bad]
+  "
+  ```
+
+出力が空でなければ、該当コメントの `start_line` と `line` をユーザーに提示して修正を求め、YAML を更新してから投稿手順へ進む。
 
 ## 投稿手順
 

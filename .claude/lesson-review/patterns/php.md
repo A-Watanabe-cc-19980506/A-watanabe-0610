@@ -293,19 +293,20 @@ $ageOptions = [
 **修正案**
 
 ```php
-// input.php: トークンを生成してセッションとフォームに設定
-session_start();
-$token = bin2hex(random_bytes(32));
-$_SESSION['csrf_token'] = $token;
+// input.php の session_start() 直後
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$token = $_SESSION['csrf_token'];
 ```
 
 ```html
-<input type="hidden" name="token" value="<?= $token ?>">
+<input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
 ```
 
 ```php
-// confirm.php: トークンを検証
-if ($_POST['token'] !== $_SESSION['csrf_token']) {
+// confirm.php のバリデーション前に追加
+if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
     header('Location: input.php');
     exit;
 }
