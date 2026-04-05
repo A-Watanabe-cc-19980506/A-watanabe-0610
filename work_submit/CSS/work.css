@@ -1,130 +1,166 @@
-.separate_section{
+.separate_section {
     background-color: lightgray;
     width: 100%;
 }
-#main_table{
+
+#main_table {
     border-collapse: collapse;
 }
-.table{
+
+.table_top {
+    text-align: center;
     border: 1px solid;
     border-color:grey;
+    text-align: center;
 }
-th, td {
-  text-align: center;
-  border: 1px solid;
+
+.table {
+    text-align: center;
+    border: 1px solid;
+    border-color:grey;
+    text-align: center;
 }
- .text_decorate_red{
+
+.table_bottom {
+    text-align: center;
+    border: 1px solid;
+    border-color:grey;
+    text-align: center;
+}
+
+.box1 {
+    margin: 7% auto ;
+}
+.text_img {
+    text-align: center;
+}
+
+.text_decorate_red {
     color: red;
     font-weight: bold;
-  }
-  
-  .justify_img{
+} 
+
+.justify_img {
     margin: auto;
     text-align: center;
-  }
+}
 
-  .main_img{
+.main_img {
     border-radius: 10%;
     margin: auto;  
-  }
-  .language_ul{
+}
+
+.box2 {
+    background-color: lightgray;
+    width: 100%;
+    margin: 3% auto;
+    padding-bottom: 4%;
+}
+
+.language_ul {
     list-style: none;
-    padding-left: 0cm;
-  }
-  .language_li:hover{
+    padding-left: 0;
+}
+
+.language_li:hover {
     color: red;
-  }
-  .top_div{
+}
+
+.top_div {
     background-color: gray;
-    height: 1000px;
-    width: 1500px;
+    height: 500px;
+    width: 1000px;
     margin: auto;
     position: relative;
-  }
-  .div_circle_left_top{
+}
+
+.div_circle_left_top {
     position: absolute;
     border-radius: 50%;
     background-color: lightgray;
-    height: 150px;
-    width: 150px;
-    margin: auto;
-  }
-  .div_diamond_left_top{
+    height: 100px;
+    width: 100px;
+}
+
+.div_diamond_left_top {
+    position: absolute;
+    background-color: lightgray;
+    height: 71.4px;
+    width: 71.4px;
+    transform: rotate(45deg);
+    left: 114.3px;
+    top: 14.3px;
+}
+
+.div_circle_right_top {
+    position: absolute;
+    transform: rotate(45deg);
+    background-color: lightgray;
+    height: 71.4px;
+    width: 71.4px;
+    right: 14.3px;
+    top: 114.3px;
+}
+
+.div_diamond_right_top {
     position: absolute;
     background-color: lightgray;
     height: 100px;
     width: 100px;
-    margin: auto;
-    transform: rotate(45deg);
-    left: 170px;
-    top: 21px;
-  }
-  .div_circle_right_top{
+    border-radius: 50%;
+    right: 0px;
+}
+
+.div_circle_left_bottom {
     position: absolute;
     border-radius: 50%;
-    background-color: lightgray;
-    height: 150px;
-    width: 150px;
-    margin: auto;
-    right: 10px;
-    top: 1px;
-  }
-  .div_diamond_right_top{
-    position: absolute;
     background-color: lightgray;
     height: 100px;
     width: 100px;
-    margin: auto;
-    transform: rotate(45deg);
-    right: 20px;
-    top: 170px;
-  }
-  .div_circle_left_bottom{
-    position: absolute;
-    border-radius: 50%;
-    background-color: lightgray;
-    height: 150px;
-    width: 150px;
-    margin: auto;
-    left: 0px;
     bottom: 0px;
-  }
-  .div_diamond_left_bottom{
+}
+
+.div_diamond_left_bottom {
     position: absolute;
     background-color: lightgray;
-    height: 100px;
-    width: 100px;
-    margin: auto;
+    height: 71.4px;
+    width: 71.4px;
     transform: rotate(45deg);
-    left: 20px;
-    bottom: 170px;
-  }
-  .div_circle_right_bottom{
+    left: 14.3px;
+    bottom: 114.3px;
+}
+
+.div_circle_right_bottom {
     position: absolute;
     border-radius: 50%;
     background-color: lightgray;
-    height: 150px;
-    width: 150px;
-    margin: auto;
+    height: 100px;
+    width: 100px;
     right: 0px;
     bottom: 0px;
-  }
-  .div_diamond_right_bottom{
+}
+
+.div_diamond_right_bottom {
     position: absolute;
     background-color: lightgray;
-    height: 100px;
-    width: 100px;
-    margin: auto;
+    height: 71.4px;
+    width: 71.4px;
     transform: rotate(45deg);
-    right: 170px;
-    bottom: 20px;
-  }
-  .position_text_div{
+    right: 114.3px;
+    bottom: 14.3px;
+}
+
+.position_text_div {
     position: absolute;
-    left: 500px;
-    top: 500px
-  }
-  .position_text{
+    left: 350px;
+    top: 200px;
+}
+
+.position_text {
     color: white;
     text-shadow: 2px 2px black;
-  }
+}
+
+.box3 {
+    margin: 7% auto 0;
+}
