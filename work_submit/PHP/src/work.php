@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+//トークン生成
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$token = $_SESSION['csrf_token'];
+
 // 要件：年齢項目も配列で実装すること
 $age_groups = ["20歳未満", "20~29歳", "30~39歳", "40~49歳", "50~59歳", "60~69歳", "70歳以上"];
 $genders = ["male" => "男性", "female" => "女性"];
@@ -19,10 +25,6 @@ unset($_SESSION['errors']);
     <title>株式会社LWF</title>
     <link rel="stylesheet" href="work.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        /* 要件：違反項目の下に表示するメッセージ用 */
-        .error-msg { color: red; font-size: 0.85rem; margin-top: 5px; font-weight: bold; }
-    </style>
 </head>
 <body id="top">
     <div class="mask" id="js-mask"></div>
@@ -60,7 +62,7 @@ unset($_SESSION['errors']);
         <div class="explanation">
             <div class="fade-in-left delay-1"><div class="title-center circle">美容</div></div>
             <h3 class="subtitle-center">内側からキレイに</h3>
-            <<div class="fade-in-up">
+            <div class="fade-in-up">
                 <p>果物には美容効果もあります。</p>
                 <p>酸化はシミ・シワ・たるみの原因になりますが、<b>ぶどう</b>に含まれるアントシアンは体の酸化を防ぎます。</p>
                 <p>ビタミンCたっぷりの<b>柿</b>は、肌ツヤをよくするコラーゲンを作りやすくします。</p>
@@ -85,9 +87,9 @@ unset($_SESSION['errors']);
 
     <div class="introduction">
         <div class="introduction-card active" id="card1">
-            <img src="/php/img/orange.jpg" alt="果物1" class="introduction-image">
-            <div class="introduction-text" style="background-color:orange; color:white">
-                <h1 class="introduction-title">オレンジ</h1>
+    <img src="/php/img/orange.jpg" alt="果物1" class="introduction-image">
+    <div class="introduction-text bg-orange"> 
+        <h1 class="introduction-title">オレンジ</h1>
                  <h2 class="sub">効能</h2>
                 <p>豊富なビタミンCには美容効果がある</p>
                 <p>ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</p>
@@ -98,10 +100,10 @@ unset($_SESSION['errors']);
                 <p>皮が薄めでなめらか</p>
             </div>
         </div>
-        <div class="introduction-card" id="card2" style="color:purple">
-            <img src="/php/img/grape.jpg" alt="果物2" class="introduction-image">
-            <div class="introduction-text" style="background-color:purple; color:white">
-                <h1 class="introduction-title">ブドウ</h1>
+        <div class="introduction-card" id="card2">
+    <img src="/php/img/grape.jpg" alt="果物2" class="introduction-image">
+    <div class="introduction-text bg-purple">
+        <h1 class="introduction-title">ブドウ</h1>
                 <h2 class="sub">効能</h2>
                 <p>眼精疲労に効果があるアントシアンを多く含む</p>
                 <p>赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
@@ -112,10 +114,10 @@ unset($_SESSION['errors']);
                 <p>ハリがある</p>
             </div>
         </div>
-        <div class="introduction-card" id="card3" style="color:red">
-            <img src="/php/img/strawberry.jpg" alt="果物3" class="introduction-image">
-            <div class="introduction-text" style="background-color:red; color:white">
-                <h1 class="introduction-title">イチゴ</h1>
+        <<div class="introduction-card" id="card3">
+    <img src="/php/img/strawberry.jpg" alt="果物3" class="introduction-image">
+    <div class="introduction-text bg-red">
+        <h1 class="introduction-title">イチゴ</h1>
                 <h2 class="sub">効能</h2>
                 <p>豊富なビタミンCには美容効果がある</p>
                 <p>貧血予防になる葉酸を含む</p>
@@ -137,6 +139,7 @@ unset($_SESSION['errors']);
         <h1 class="id" id="link3">お問い合わせ</h1>
         <br>
         <form id="contact-form" action="confirm.php" method="post">
+            <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
             <div class="form-row">
                 <div class="form-left"><p class="form-text">お名前</p></div>
                 <div class="form-right">
