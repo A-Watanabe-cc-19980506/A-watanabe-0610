@@ -4,16 +4,37 @@ namespace App\Http\Controllers\login;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
-    //
-	public function signin(){
+	//
+	public function signin()
+	{
 		return view('login.signin');
 	}
 
-	public function verify(){
+	public function verify(Request $request)
+	{
 
-	// TODO: usertop/admin
+		$userInfo = [
+			'email' => $request->input('mail'),
+			'password' => $request->input('password'),
+		];
+
+		// TODO: usertop/admin
+		if (Auth::attempt($userInfo)) {
+			$request->session()->regenerate();
+
+			$user = Auth::user();
+
+			if($user->role === 1){
+				return redirect()->route('admin.index');
+			} else{
+				return redirect()->route('top');
+			}
+		}
+
+		return back()->withErrors(['mail' => 'メールアドレスまたはパスワードが正しくありません。'])->withInput();
 	}
 }

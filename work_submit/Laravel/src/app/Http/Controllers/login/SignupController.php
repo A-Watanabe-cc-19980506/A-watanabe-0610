@@ -30,6 +30,7 @@ class SignupController extends Controller
 	}
 	public function finish()
 	{
+		//todo access db hash::make($password)が必要
 		return view('login.finish');
 	}
 
@@ -43,14 +44,17 @@ class SignupController extends Controller
 			$errors["seikana"] = "セイは必須です。";
 		} elseif (mb_strlen($seiKana) > 30) {
 			$errors["seikana"] = "セイは30文字以内で入力してください。";
+		} elseif (!preg_match("/^[ァ-ヶー]+$/u", $seiKana)) {
+			$errors["seikana"] = "セイは全角カタカナで入力してください。";
 		}
-		//todo 全角カタカナチェック
 
 		$meiKana = $input["meikana"] ?? "";
 		if ($meiKana === "" || $meiKana === null) {
 			$errors["meikana"] = "メイは必須です。";
 		} elseif (mb_strlen($meiKana) > 30) {
 			$errors["meikana"] = "メイは30文字以内で入力してください。";
+		} elseif (!preg_match("/^[ァ-ヶー]+$/u", $meiKana)) {
+			$errors["meikana"] = "メイは全角カタカナで入力してください。";
 		}
 
 		$sei = $input["sei"] ?? "";
@@ -70,8 +74,9 @@ class SignupController extends Controller
 		$mail = $input["mail"] ?? "";
 		if ($mail === "" || $mail === null) {
 			$errors["mail"] = "メールは必須です。";
+		} elseif (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
+			$errors["mail"] = "メールアドレスの形式が正しくありません。";
 		}
-		//todo mail形式、重複
 
 		$password = $input["password"] ?? "";
 		if ($password === "" || $password === null) {

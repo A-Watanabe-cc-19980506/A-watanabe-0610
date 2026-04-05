@@ -7,14 +7,16 @@
     <div id="container">
       <div class="title">ログイン</div>
       <form id="login-form" method="post" action="{{ route('login.verify') }}">
+        @csrf
         <div class="inputs">
           <div class="input-container">
             <div class="label">メールアドレス</div>  
-            <input class="box" id="mail">
+            <input class="box" id="mail" name="mail" value="{{ old('mail') }}">
           </div>  
           <div class="input-container">
             <div class="label">パスワード</div>  
-            <input class="box" id="password">
+            <input class="box" id="password" name="password" type="password" autocomplete="current-password">
+            <div class="error"> @error('mail'){{ $message }}@enderror</div>
           </div>  
         </div>  
         <button class="btns btn-submit" type="submit">ログイン</button>  

@@ -6,11 +6,10 @@
   <body>
     <div id="container-wider">
       <div class="title">ユーザー登録が完了しました。</div>
-      <form>
-        <button class="btns btn-submit txt-underline" type="submit">トップへ戻る</button>  
-        <button class="btns btn-back txt-underline" type="button">ログイン</button>  
-      </form>  
+      <div class="btns-container">
+        <a href="{{ route('top') }}" class="btns btn-submit txt-underline">トップへ戻る</a>
+        <a href="{{ route('login.signin') }}" class="btns btn-back txt-underline">ログイン</a>
+      </div>
     </div>
-    <script src="../../js/login.js"></script>
   </body>
 </html>

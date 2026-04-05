@@ -14,26 +14,26 @@
         <div class="input-container-yoko">
           <div class="input-container">
             <div class="label">セイ</div>
-            <input class="box" value="{{ $seikana }}">
+            <input class="box readonly" value="{{ $seikana }}" readonly>
           </div>
           <div class="input-container">
             <div class="label">メイ</div>
-            <input class="box" value="{{ $meikana }}">
+            <input class="box readonly" value="{{ $meikana }}" readonly>
           </div>
         </div>
         <div class="input-container-yoko">
           <div class="input-container">
             <div class="label">姓</div>
-            <input class="box" value="{{ $sei }}">
+            <input class="box readonly" value="{{ $sei }}" readonly>
           </div>
           <div class="input-container">
             <div class="label">名</div>
-            <input class="box" value="{{ $mei }}">
+            <input class="box readonly" value="{{ $mei }}" readonly>
           </div>
         </div>
         <div class="input-container">
           <div class="label">メールアドレス</div>
-          <input class="box" value="{{ $mail }}">
+          <input class="box readonly" value="{{ $mail }}" readonly>
         </div>
       </div>
       <button class="btns btn-submit" type="submit">送信</button>
