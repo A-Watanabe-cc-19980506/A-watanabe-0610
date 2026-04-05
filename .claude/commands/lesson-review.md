@@ -7,6 +7,15 @@ allowed-tools: Bash(gh pr view:*), Bash(gh pr diff:*), Bash(gh api:*), Bash(whic
 このリポジトリはプログラミング初学者向けの学習コンテンツです。学習者が成果物をプルリクエストとして提出します。
 以下の条件で PR #$1 をレビューしてください。
 
+## Bash コマンドの記述方針
+
+**サブシェル `(...)` を使わない。** サブシェルを含むコマンドは Claude Code の自動承認が効かず、毎回手動承認が必要になる。
+
+条件分岐が必要な場合は、コマンドを 1 つずつ独立して実行し、その結果を見て次のコマンドを決める。
+
+- ❌ `which yq && echo "ok" || (which python3 && python3 -c "import yaml")`
+- ✅ `which yq` を実行 → 失敗したら `which python3` を実行 → 成功したら `python3 -c "import yaml"` を実行
+
 ## 前提条件の確認
 
 YAML→JSON 変換ツールの利用可否を `which` コマンドで確認してください。
