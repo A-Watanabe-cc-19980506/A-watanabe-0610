@@ -132,6 +132,7 @@
             <input class="text_input_w100"
                 type="password"
                 name="password"
+                autocomplete="new-password"
                 required>
 
             @error('password')

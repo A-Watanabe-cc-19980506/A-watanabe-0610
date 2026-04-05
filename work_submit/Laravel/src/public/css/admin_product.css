@@ -63,3 +63,33 @@ p {
     text-align: left;
     padding-right: 40px;
 }
+
+.error_msg {
+    color: red;
+}
+
+.delete-link {
+    background: none;
+    border: none;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}
+
+.th_id {
+    width: 60px;
+    white-space: nowrap;
+}
+
+.td_id {
+    width: 60px;
+}
+
+.td_ellipsis {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
