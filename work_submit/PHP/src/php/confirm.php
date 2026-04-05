@@ -1,16 +1,14 @@
 <?php
-// confirm.php のバリデーション前に追加
-if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
-    header('Location: work.php');
-    exit;
-}
-
 session_start();
+if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
+  header('Location: work.php');
+  exit;
+}
 
 // POST 以外のアクセスはすぐ入力画面へ
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: work.php');
-    exit;
+  header('Location: work.php');
+  exit;
 }
 
 $name = $_POST['name'] ?? '';
@@ -114,6 +112,7 @@ $_SESSION['form'] = $_POST;
         <h2 class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</h2>
       </div>
       <div class="button_div">
+        <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
         <input class="form_button" type="submit" value="送信">
         <input class="form_button" type="button" onclick="history.back()" value="戻る">
       </div>
