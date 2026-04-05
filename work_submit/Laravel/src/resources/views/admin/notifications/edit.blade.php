@@ -20,9 +20,17 @@
                 name="title"
                 value="{{ old('title', $notification->title) }}">
 
+            @error('title')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
+
             <label class="input_label">お知らせ内容</label>
             <textarea class="notification_textarea text_input_w100"
                 name="body">{{ old('body', $notification->body) }}</textarea>
+
+            @error('body')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
 
             <label class="input_label">開始日</label>
             <input class="text_input_w100"
@@ -30,11 +38,19 @@
                 name="start_date"
                 value="{{ old('start_date', $notification->start_date) }}">
 
+            @error('start_date')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
+
             <label class="input_label">終了日</label>
             <input class="text_input_w100"
                 type="date"
                 name="end_date"
                 value="{{ old('end_date', $notification->end_date) }}">
+
+            @error('end_date')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
 
             <input class="submit_btn" type="submit" value="更新">
 

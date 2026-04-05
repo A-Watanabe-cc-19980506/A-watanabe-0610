@@ -32,7 +32,7 @@
             </td>
 
             <td>
-                <form method="POST" action="{{ route('admin.notifications.destroy', $n->id) }}">
+                <form method="POST" action="{{ route('admin.notifications.destroy', $n->id) }}" onsubmit="return confirm('削除しますか?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="delete-link">削除</button>

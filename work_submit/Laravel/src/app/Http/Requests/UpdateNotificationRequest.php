@@ -29,9 +29,9 @@ class UpdateNotificationRequest extends FormRequest
             'body.required' => 'お知らせ内容は必ず入力してください。',
             'body.max' => 'お知らせ内容は255文字以内で入力してください。',
             'start_date.required' => 'お知らせ開始日は必ず入力してください。',
-            'start_date.date' => 'お知らせ開始日は日付を入力してください。',
+            'start_date.date' => 'お知らせ開始日は日付形式で入力してください。',
             'end_date.required' => 'お知らせ終了日は必ず入力してください。',
-            'end_date.date' => 'お知らせ終了日は日付を入力してください。',
+            'end_date.date' => 'お知らせ終了日は日付形式で入力してください。',
             'end_date.after_or_equal' => 'お知らせ終了日はお知らせ開始日以降の日付を指定してください。',
         ];
     }

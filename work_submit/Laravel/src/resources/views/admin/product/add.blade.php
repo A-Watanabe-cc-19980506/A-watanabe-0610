@@ -44,7 +44,12 @@
       <input class="text_input_w100"
         type="text"
         name="name"
+        value="{{ old('name') }}"
         required>
+
+      @error('name')
+      <p style="color:red">・{{ $message }}</p>
+      @enderror
 
       <br>
 
@@ -55,14 +60,10 @@
       <input class="text_input_w100"
         type="number"
         name="price"
+        value="{{ old('price') }}"
         required
         min="1"
         max="999999999">
-
-      <!-- 商品名のエラ--->
-      @error('name')
-      <p style="color:red">・{{ $message }}</p>
-      @enderror
 
       @error('price')
       <p style="color:red">・{{ $message }}</p>

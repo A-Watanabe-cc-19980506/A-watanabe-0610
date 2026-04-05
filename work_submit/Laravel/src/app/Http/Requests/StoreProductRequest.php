@@ -28,9 +28,9 @@ class StoreProductRequest extends FormRequest
             'name.required' => '商品名は必ず入力してください。',
             'name.max' => '商品名は255文字以内で入力してください。',
             'price.required' => '価格は必ず入力してください。',
-            'price.digits_between' => '価格は1〜9桁の数値で入力してください。',
+            'price.digits_between' => '価格は1桁から9桁の間で指定してください。',
             'category_id.required' => 'カテゴリは必ず選択してください。',
-            'category_id.exists' => '存在するカテゴリを選択してください。',
+            'category_id.exists' => '存在しないカテゴリです。',
             'image.required' => '商品画像は必ず入力してください。',
             'image.image' => '画像ファイルをアップロードしてください。',
         ];

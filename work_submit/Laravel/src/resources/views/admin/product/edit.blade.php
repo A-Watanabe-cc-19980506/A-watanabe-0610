@@ -28,6 +28,10 @@
                 @endforeach
             </select>
 
+            @error('category_id')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
+
             <br>
 
             <!-- 商品名 -->
@@ -37,8 +41,12 @@
             <input class="text_input_w100"
                 type="text"
                 name="name"
-                value="{{ $product->name }}"
+                value="{{ old('name', $product->name) }}"
                 required>
+
+            @error('name')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
 
             <br>
 
@@ -49,10 +57,14 @@
             <input class="text_input_w100"
                 type="number"
                 name="price"
-                value="{{ $product->price }}"
+                value="{{ old('price', $product->price) }}"
                 required
                 min="1"
                 max="999999999">
+
+            @error('price')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
 
             <br>
 
@@ -67,6 +79,11 @@
             <br><br>
 
             <input type="file" name="image">
+
+            @error('image')
+            <p style="color:red">・{{ $message }}</p>
+            @enderror
+
             <!-- 更新ボタン -->
             <input class="submit_btn"
                 type="submit"
