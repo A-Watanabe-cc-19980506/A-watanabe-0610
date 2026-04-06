@@ -175,6 +175,7 @@ footer{
     display: flex;
     min-height: 80px;
     height: auto;
+    width: 100%;
 }
 
 .form_title{
@@ -193,7 +194,9 @@ footer{
     border-right: 1px solid;
     border-bottom: 1px solid;
     border-color: silver;
+    word-break: break-all;
 }
+
 
 .form_text{
     font-weight: bold;
