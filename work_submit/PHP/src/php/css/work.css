@@ -173,7 +173,8 @@ footer{
 
 .form_block{
     display: flex;
-    height: 80px;
+    min-height: 80px;
+    height: auto;
 }
 
 .form_title{

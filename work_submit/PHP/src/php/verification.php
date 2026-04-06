@@ -30,18 +30,6 @@
 
         if ( empty($check['age']) ) {
             $errors['age_error']= 'この項目は必須です。';
-        }else{
-            $age_list = array(
-                '20歳未満',
-                '20～29歳',
-                '30～39歳',
-                '40～49歳',
-                '50～59歳',
-                '60～69歳',
-                '70歳以上'
-            );
-            $check['age'] = $check['age'] - 1; 
-            $check['age'] = $age_list[$check['age']];
         }
 
         if ( empty($check['gender']) ) {
@@ -95,7 +83,22 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <p><?php echo htmlspecialchars($_SESSION['age']) ; ?></p>
+                        <p>
+                        <?php 
+                            $age_list = array(
+                                    '20歳未満',
+                                    '20～29歳',
+                                    '30～39歳',
+                                    '40～49歳',
+                                    '50～59歳',
+                                    '60～69歳',
+                                    '70歳以上'
+                                );
+                            $val = $_SESSION['age'];
+                            $val = $val -1 ;
+                            echo htmlspecialchars($age_list[$val]) ; 
+                        ?>
+                        </p>
                     </div>
                 </div>
                 <div class="form_block">

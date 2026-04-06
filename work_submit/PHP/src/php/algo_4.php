@@ -8,11 +8,11 @@
 $before = 0;
 $after = 1;
 $sum = $before + $after;
-    for( $i = 0; $i < 98; $i++ ){
-        $next = $before + $after;
-        $before = $after;
-        $after = $next;
-        $sum = $sum + $next ;
-    }
+for( $i = 0; $i < 98; $i++ ){
+    $next = $before + $after;
+    $before = $after;
+    $after = $next;
+    $sum = $sum + $next ;
+}
 echo "{$sum}";
 ?>

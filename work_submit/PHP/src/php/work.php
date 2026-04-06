@@ -7,6 +7,11 @@
     if ( !empty($_SESSION) ){
         $contact = $_SESSION;
         $errors = $_SESSION['errors'] ?? [];
+        unset($_SESSION['name']);
+        unset($_SESSION['age']);
+        unset($_SESSION['gender']);
+        unset($_SESSION['question']);
+        unset($_SESSION['errors']);
     } else {
         $contact = [];
         $errors  = [];
@@ -237,9 +242,9 @@
                                 );
                                 $division = count($age_list);
                                 for( $i = 0; $i < $division; $i++ ){
+                                    $val = $i + 1;
                                     $select = "";
-                                    $val = $i+1;
-                                    if ( $contact['age'] == $age_list[$i] ){
+                                    if ( $contact['age'] == $val ){
                                         $select = "selected";
                                     }
                                     echo "<option value=\"{$val}\" {$select}> {$age_list[$i]}</option>";
@@ -248,7 +253,7 @@
                         </select>
                         <?php 
                         if ( !empty($errors['age_error']) ){
-                                echo $errors['age_error'];
+                                echo "<p class=\"error\">{$errors['age_error']}</p>";
                             }else{
                                 echo "";
                             } 
