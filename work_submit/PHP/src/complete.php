@@ -25,6 +25,7 @@ session_destroy();
 </head>
 <body class="confirm-page-body">
     <h2 class="message">お問い合わせいただき、誠にありがとうございました。</h2>
-    <a href="work.php" class="top-link">トップへ戻る</a>
+    <!-- 指示外だがページ遷移の為に実装 -->
+    <a href="work.php" class="top-link">トップへ戻る</a>    
 </body>
 </html>

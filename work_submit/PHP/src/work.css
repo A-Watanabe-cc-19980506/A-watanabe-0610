@@ -13,6 +13,14 @@ body {
     font-family: serif;
 }
 
+.img-text.fade-in-up {
+    transform: translate(-50%, calc(-50% + 30px)) !important;
+}
+
+.img-text.fade-in-up.show {
+    transform: translate(-50%, -50%) !important;
+}
+
 /* --- アニメーション関連 --- */
 .fade-in-left,
 .fade-in-up {
@@ -109,13 +117,13 @@ body {
 /* --- メインビジュアル --- */
 .image {
     position: relative;
-    width: 100%;
+    width: 65%;
     margin: 0 auto;
 }
 
 .main-image {
-    width: 90%;
-    height: 300px;
+    width: 100%;
+    height: 350px;
     object-fit: cover;
     display: block;
     opacity: 0.8;
@@ -233,7 +241,7 @@ body {
 
 .introduction-image {
     flex: 1;
-    width: 50%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
 }
@@ -512,7 +520,7 @@ body {
     }
 
     .main-image {
-        width: 100%;
+        width: 80%;
         height: 180px;
         object-fit: cover;
     }

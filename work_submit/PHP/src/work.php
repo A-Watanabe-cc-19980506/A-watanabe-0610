@@ -17,6 +17,7 @@ $errors = $_SESSION['errors'] ?? [];
 
 // 表示したらエラーセッションだけ消す（リロード対策）
 unset($_SESSION['errors']);
+unset($_SESSION['input_data']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -40,10 +41,10 @@ unset($_SESSION['errors']);
             <li class="header-item"><a href="#link3" class="header-anchor">お問い合わせ</a></li>
         </ul>
     </header>
-
+    <br>
     <div class="image">
         <img src="/php/img/main.jpg" alt="メイン画像" class="main-image">
-        <p class="img-text">果物のある生活を</p>
+        <p class="img-text fade-in-up">果物のある生活を</p>
     </div>
 
     <br><h1 class="id" id="link1">果物のある生活</h1><br>
@@ -114,7 +115,7 @@ unset($_SESSION['errors']);
                 <p>ハリがある</p>
             </div>
         </div>
-        <<div class="introduction-card" id="card3">
+        <div class="introduction-card" id="card3">
     <img src="/php/img/strawberry.jpg" alt="果物3" class="introduction-image">
     <div class="introduction-text bg-red">
         <h1 class="introduction-title">イチゴ</h1>
@@ -194,7 +195,7 @@ unset($_SESSION['errors']);
         <p class="footer-text">2022 ©Carecon</p>
     </footer>
 
-    <a href="#top" style="display:block; text-align:center; margin: 20px;">トップへ戻る</a>
+    <a href="#top">トップへ戻る</a>
 
     <script src="work.js"></script>
 </body>
