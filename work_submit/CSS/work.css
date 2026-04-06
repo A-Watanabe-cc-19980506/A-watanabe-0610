@@ -1,6 +1,8 @@
 .separate_section {
     width: 100%;
     background-color: lightgray;
+    margin-top: -10px;
+    margin-bottom: 45px;
 }
 
 #main_table {
@@ -35,6 +37,7 @@
 .justify_img {
     margin: auto;
     text-align: center;
+    margin-bottom: 50px;
 }
 
 .main_img {
@@ -42,9 +45,17 @@
     margin: auto;
 }
 
+.separate_section_2 {
+    width: 100%;
+    background-color: lightgray;
+    margin-top: -10px;
+    height: 205px;
+}
+
 .language_ul {
     list-style: none;
     padding-left: 0;
+    margin-bottom: -30px;
 }
 
 .language_li:hover {
@@ -57,6 +68,7 @@
     background-color: gray;
     margin: auto;
     position: relative;
+    margin-bottom: 40px;
 }
 
 .div_circle_left_top {
