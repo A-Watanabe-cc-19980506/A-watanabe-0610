@@ -1,10 +1,14 @@
 <?php
     session_start();
-    session_destroy();
     if ( $_SERVER["REQUEST_METHOD"] != 'POST' ) {
         header("Location:work.php#ask_link");
         exit();
     }
+    if ( !hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '') ) {
+        header('Location: work.php#ask_link');
+        exit;
+    }
+    session_destroy();
 ?>
 
 <!DOCTYPE html>

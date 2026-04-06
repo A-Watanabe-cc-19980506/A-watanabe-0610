@@ -5,13 +5,14 @@
 例えばはじめの10個は0,1,1,2,3,5,8,13,21,34です。
 */
 
-$before=0;
-$after=1;
-$sum = 0;
-    for($i=0;$i<100;$i++){
-        $sum= $before+$after;
-        $before=$after;
-        $after=$sum;
+$before = 0;
+$after = 1;
+$sum = $before + $after;
+    for( $i = 0; $i < 98; $i++ ){
+        $next = $before + $after;
+        $before = $after;
+        $after = $next;
+        $sum = $sum + $next ;
     }
 echo "{$sum}";
 ?>

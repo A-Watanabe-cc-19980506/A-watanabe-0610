@@ -125,14 +125,14 @@ function judge($point)
   return $result;
 }
 
-    foreach($info as $people) {
+    foreach( $info as $people ) {
       $impossible = 0;
       $sum = 0;
       echo "{$people['name']}さんの試験結果は以下になります。";
       echo "<br>";
-      foreach($people['point'] as  $key => $point) {
+      foreach( $people['point'] as  $key => $point ) {
           $result = judge($point);
-          if ($result=="不可") {
+          if ( $result == "不可" ) {
             $impossible++;
             }
 

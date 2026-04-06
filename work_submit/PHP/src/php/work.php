@@ -1,12 +1,17 @@
 <?php 
     session_start();
+    if ( empty($_SESSION['csrf_token']) ) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    $token = $_SESSION['csrf_token'];
     if ( !empty($_SESSION) ){
         $contact = $_SESSION;
         $errors = $_SESSION['errors'] ?? [];
-        session_destroy();
+    } else {
+        $contact = [];
+        $errors  = [];
     }
 ?>
-<!-- if elese全部確認 -->
 <!DOCTYPE html>
 <html lang="ja">
     <head>
@@ -202,11 +207,11 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <input class="name_form" type="text" name="name" value = "<?php if(!empty($contact['name'])||!empty($errors)){echo htmlspecialchars($contact['name']);}else{echo "";} ?>" maxlength="30" required>
+                        <input class="name_form" type="text" name="name" value = "<?php if ( !empty($contact['name'] ) || !empty($errors)) { echo htmlspecialchars($contact['name']); } else { echo ""; } ?>" maxlength="30" required>
                         <?php
-                            if(!empty($errors)){
+                            if ( !empty($errors['name_error']) ){
                                 echo "<p class=\"error\">{$errors['name_error']}</p>";
-                            }else{
+                            } else {
                                 echo "";
                             }
                         ?>
@@ -230,17 +235,19 @@
                                     '60～69歳',
                                     '70歳以上'
                                 );
-                                foreach($age_list as $key => $age){
+                                $division = count($age_list);
+                                for( $i = 0; $i < $division; $i++ ){
                                     $select = "";
-                                    if($contact['age']==$age){
+                                    $val = $i+1;
+                                    if ( $contact['age'] == $age_list[$i] ){
                                         $select = "selected";
                                     }
-                                    echo "<option value=\"$age\" {$select}> {$age}</option>";
+                                    echo "<option value=\"{$val}\" {$select}> {$age_list[$i]}</option>";
                                 }
                             ?>
                         </select>
                         <?php 
-                        if(!empty($contact['age_error'])){
+                        if ( !empty($errors['age_error']) ){
                                 echo $errors['age_error'];
                             }else{
                                 echo "";
@@ -255,15 +262,15 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <input id="male" type="radio" name="gender" value="1" <?php if(!empty($contact['gender'])&&$contact['gender']==1){echo "checked";}; ?> required>
+                        <input id="male" type="radio" name="gender" value="1" <?php if ( !empty($contact['gender']) && $contact['gender'] == 1 ){echo "checked"; }; ?> required>
                         <label class="label_text" for="male">男性</label>
                         <br>
-                        <input id="female" type="radio" name="gender" value="2" <?php if(!empty($contact['gender'])&&$contact['gender']==2){echo "checked";}; ?> >
+                        <input id="female" type="radio" name="gender" value="2" <?php if ( !empty($contact['gender']) && $contact['gender'] == 2 ){ echo "checked"; }; ?> >
                         <label class="label_text" for="female">女性</label>
                         <?php 
-                            if(!empty($errors)){
+                            if ( !empty($errors['gender_error']) ){
                                 echo "<p class=\"error\">{$errors['gender_error']}</p>";
-                            }else{
+                            } else {
                                 echo "";
                             }
                         ?>
@@ -276,9 +283,9 @@
                         </div>
                     </div>
                     <div class="form_content">
-                        <textarea class="textarea_form" type="text" name="question" value="" maxlength="1000" required><?php if(!empty($contact['question'])){echo htmlspecialchars($contact['question']);}else{echo "";}?></textarea>
+                        <textarea class="textarea_form" type="text" name="question" value="" maxlength="1000" required><?php if ( !empty($contact['question'] )){echo htmlspecialchars($contact['question']); } else { echo ""; }?></textarea>
                         <?php
-                            if(!empty($errors)){
+                            if ( !empty($errors['question_error']) ){
                                 echo "<p class=\"error\">{$errors['question_error']}</p>";
                             }else{
                                 echo "";
@@ -289,6 +296,7 @@
             </div>
             <p class="description_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="center_text">
+                <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
                 <button class="submit_button" type="submit">送信</button>
             </div>
             </form>
