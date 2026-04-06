@@ -4,18 +4,18 @@ if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
   header('Location: work.php');
   exit;
 }
-
 // POST 以外のアクセスはすぐ入力画面へ
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   header('Location: work.php');
   exit;
 }
-
 $name = $_POST['name'] ?? '';
 $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
 $content = $_POST['content'] ?? '';
-
+// 1行あたりの文字数を設定
+$content = wordwrap($content, 100, "
+", true);
 $ages = [
   1 => '20歳未満',
   2 => '20~29歳',
@@ -25,51 +25,41 @@ $ages = [
   6 => '60~69歳',
   7 => '70歳以上'
 ];
-
 $genders = [
   1 => '男性',
   2 => '女性'
 ];
-
 $errors = [];
-
 if (empty($name)) {
   $errors['name'] = "この項目は必須です。";
 } elseif (mb_strlen($name) > 30) {
   $errors['name'] = '名前は30文字以内で入力してください。';
 }
-
 if (empty($age)) {
   $errors['age'] = 'この項目は必須です。';
 }
-
 if (empty($gender)) {
   $errors['gender'] = 'この項目は必須です。';
 }
-
 if (empty($content)) {
   $errors['content'] = "この項目は必須です。";
 } elseif (mb_strlen($content) > 1000) {
   $errors['content'] = '1000文字以内で入力してください。';
 }
-
 if (!empty($errors)) {
   $_SESSION['error'] = $errors;
   header('Location: work.php');
   exit;
 }
-
 $_SESSION['form'] = $_POST;
 ?>
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
   <meta charset="utf-8">
   <title>お問い合わせ‐確認</title>
   <link rel="stylesheet" href="work.css">
 </head>
-
 <body>
   <div class="inquiry">
     <form id="main_form" method="post" action="complete.php">
@@ -118,6 +108,4 @@ $_SESSION['form'] = $_POST;
       </div>
     </form>
 </body>
-
-
 </html>

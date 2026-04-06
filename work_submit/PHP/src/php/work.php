@@ -269,7 +269,7 @@ unset($_SESSION['error']);
                     <strong class="form_item_text">お問い合わせ内容</strong>
                   </div>
                   <div class="form_content">
-                    <textarea class="form_textarea" name="content" required maxlength="1000"><?= htmlspecialchars($form['content'] ?? '') ?></textarea>
+                    <textarea class="form_textarea" name="content" required maxlength="1000"><?php echo nl2br(htmlspecialchars($input, ENT_QUOTES, 'UTF-8')); ?><?= htmlspecialchars($form['content'] ?? '') ?></textarea>
                     <?php if (!empty($error['content'])): ?>
                       <p class="error"><?php echo $error['content']; ?></p>
                     <?php endif; ?>
@@ -279,7 +279,6 @@ unset($_SESSION['error']);
               <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
               
               <div class="button_div">
-                <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                 <input class="form_button" type="submit" value="送信">
               </div>
               <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
