@@ -253,7 +253,8 @@ unset($_SESSION['error']);
                     <div>
                       <input type="radio" name="gender" value="1" required
                         <?php if (($form['gender'] ?? '') == '1') echo 'checked'; ?>>男性
-
+                    </div>
+                    <div>
                       <input type="radio" name="gender" value="2" required
                         <?php if (($form['gender'] ?? '') == '2') echo 'checked'; ?>>女性
                     </div>

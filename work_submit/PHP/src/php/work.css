@@ -423,7 +423,6 @@ html {
     border-top: 1px solid silver;
     border-left: 1px solid silver;
     border-right: 1px solid silver;
-    white-space: pre-wrap;
   }
   
   .form_input{
@@ -439,16 +438,27 @@ html {
   }
   
   .form_text{
-    font-size: 8px;
+    font-size: 16px;
   }
   
   .form_textarea{
-    width: 100%;
+    padding: 10px;
+    width: 98%;
     height: 60%;
     border: solid 1px silver;
     white-space: pre-wrap;
   }
-  
+  .form_textareas{
+    padding: 10px;
+    width: 70%;
+    height: auto;
+    border: solid 1px silver;
+    white-space: pre-wrap;
+  }
+  .narrow-line {
+  line-height: 0.7;
+}
+
   .form_button{
     margin: auto;
   }

@@ -14,8 +14,7 @@ $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
 $content = $_POST['content'] ?? '';
 // 1行あたりの文字数を設定
-$content = wordwrap($content, 100, "
-", true);
+$content = wordwrap($content, 115, "\n", true);
 $ages = [
   1 => '20歳未満',
   2 => '20~29歳',
@@ -93,8 +92,8 @@ $_SESSION['form'] = $_POST;
           <div class="form_item">
             <strong class="form_item_text">お問い合わせ内容</strong>
           </div>
-          <div class="form_content">
-            <p><?php echo nl2br(htmlspecialchars($content)); ?></p>
+          <div class="form_textareas">
+            <p class="narrow-line"><?php echo nl2br(htmlspecialchars($content)); ?></p>
           </div>
         </div>
       </div>
