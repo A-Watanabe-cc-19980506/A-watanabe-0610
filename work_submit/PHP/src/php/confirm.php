@@ -17,12 +17,12 @@ if ($name === '') {
 
 // 年齢
 if ($age === "選択してください") {
-    $errors['age'] = "この項目は必須です。";
+    $errors['age'] = "年齢を選択してください。";
 }
 
 // 性別
 if ($gender === '') {
-    $errors['gender'] = "この項目は必須です。";
+    $errors['gender'] = "どちらか一つを選択してください。";
 }
 
 // お問い合わせ内容
@@ -80,7 +80,7 @@ if (count($errors) > 0) {
                     </div>
                     <div class="form_content">
                         <p>
-                        <?php echo $_POST['gender'] === '0' ? '男性' : '女性'?>
+                        <?php echo $_POST['gender'] === '0' ? '男性' : '女性' ?>
                         </p>
                     </div>
                 </div>

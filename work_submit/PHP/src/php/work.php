@@ -1,8 +1,8 @@
 <?php
 session_start();
 // セッションから入力値とエラーの取得
-$errors = $_SESSION['errors'] ?? [];
 $input = $_SESSION['input'] ?? [];
+$errors = $_SESSION['errors'] ?? [];
 
 // 年齢リスト
 $ages = [
@@ -225,7 +225,7 @@ unset($_SESSION['input']);
                         <strong>お名前</strong>
                     </div>
                     <div class="form_content">
-                        <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($input['name'] ?? '') ?>" required><br>
+                        <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($input['name'] ?? '') ?>" maxlength="30" required><br>
                         <?php if (isset($errors['name'])): ?>
                             <p class="error"><?= htmlspecialchars($errors['name']) ?></p>
                         <?php endif; ?>
@@ -237,7 +237,7 @@ unset($_SESSION['input']);
                         <strong>ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <select class="form_select" type="select" name="age">
+                        <select class="form_select" type="select" name="age" required>
                             <?php
                             foreach ($ages as $key => $value) {
                             $age .= "<option>".$value."</option>";
