@@ -1,12 +1,22 @@
 <?php
   session_start();
 
+  if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    session_unset();
+  }
+
   $errors = $_SESSION['errors'] ?? [];
   unset($_SESSION['errors']);
 
   function h($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
   }
+  $name = $_POST['name'] ?? $_SESSION['name'] ?? '';
+  $age = $_POST['age'] ?? $_SESSION['age'] ?? '1';
+  $gender = $_POST['gender'] ?? $_SESSION['gender'] ?? '';
+  $question = $_POST['question'] ?? $_SESSION['question'] ?? '';
+  $request = $_POST['request'] ?? $_SESSION['request'] ?? '';
+  $display_flg = $_POST['display_flg'] ?? $_SESSION['display_flg'] ?? '0';
 ?>
 
 <!DOCTYPE html>
@@ -209,7 +219,7 @@
           <div class="form_row">
             <div class="form_item"><strong>お名前</strong></div>
             <div class="form_content">
-              <input class="form_input name_input" type="text" name="name" value="<?php echo h($_POST['name'] ?? ''); ?>" required maxlength="30">
+              <input class="form_input name_input" type="text" name="name" value="<?php echo h($_SESSION['name'] ?? ''); ?>" required maxlength="30">
               
               <?php if(!empty($errors['name'])): ?>
                 <p class="error_text"><?php echo h($errors['name']); ?></p>
@@ -234,10 +244,9 @@
                   '6' => '60〜69歳',
                   '7' => '70歳以上'
                 ];
-                $selectedAge =$_POST['age'] ?? '1';
                 
                 foreach ($ages as $key => $label) {
-                  $selected = ($selectedAge == $key) ? 'selected' : '';
+                  $selected = ($age == $key) ? 'selected' : '';
                   echo "<option value=\"$key\" $selected>$label</option>";
                 }
                 ?>
@@ -251,7 +260,7 @@
             <div class="form_item"><strong>性別</strong></div>
             <div class="form_content">
               <?php
-                $selectedGender = $_POST['gender'] ?? '';
+                $selectedGender = $_SESSION['gender'] ?? '';
               ?>
               <div>
                 <input class="form_radio" id="radio1" type="radio" name="gender" value="1" 
@@ -275,7 +284,7 @@
           <div class="form_row">
             <div class="form_item"><strong>お問い合わせ内容</strong></div>
             <div class="form_content">
-              <textarea class="form_textarea" name="question" rows="3" required maxlength="1000"><?php echo h($_POST['question'] ?? ''); ?></textarea>
+              <textarea class="form_textarea" name="question" rows="3" required maxlength="1000"><?php echo h($_SESSION['question'] ?? ''); ?></textarea>
               <?php if(!empty($errors['question'])): ?>
                 <p class="error_text"><?php echo h($errors['question']); ?></p>
               <?php endif; ?>
@@ -286,14 +295,14 @@
           <div class="form_row">
             <div class="form_item"><strong>ご要望</strong></div>
             <div class="form_content">
-              <textarea class="form_textarea" name="request" rows="3" maxlength="1000"><?php echo h($_POST['request'] ?? ''); ?></textarea>
+              <textarea class="form_textarea" name="request" rows="3" maxlength="1000"><?php echo h($_SESSION['request'] ?? ''); ?></textarea>
             </div>
           </div>
         </div>
 
         <!-- 公開の有無 -->
         <?php
-          $selectedPublic = $_POST['display_flg'] ?? '0';
+          $selectedPublic = $_SESSION['display_flg'] ?? '0';
         ?>
 
         <div class="display_item">

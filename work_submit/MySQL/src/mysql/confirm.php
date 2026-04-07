@@ -19,6 +19,13 @@
   $request = trim($_POST['request'] ?? '');
   $display_flg = $_POST['display_flg'] ?? '0';
 
+  $_SESSION['name'] = $name;
+  $_SESSION['age'] = $age;
+  $_SESSION['gender'] = $gender;
+  $_SESSION['question'] = $question;
+  $_SESSION['request'] = $request;
+  $_SESSION['display_flg'] = $display_flg;
+
   $errors = [];
 
   if($name === '') $errors['name'] = 'この項目は必須です。';
@@ -61,13 +68,6 @@
   <body>
 
     <form id="conf_item" action="complete.php" method="post">
-
-      <input type="hidden" name="name" value="<?php echo h($name); ?>">
-      <input type="hidden" name="age" value="<?php echo h($age); ?>">
-      <input type="hidden" name="gender" value="<?php echo h($gender); ?>">
-      <input type="hidden" name="question" value="<?php echo h($question); ?>">
-      <input type="hidden" name="request" value="<?php echo h($request); ?>">
-      <input type="hidden" name="display_flg" value="<?php echo h($display_flg); ?>">
 
       <div class="conf_contents">
         <div class="form_row">

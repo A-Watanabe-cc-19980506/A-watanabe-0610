@@ -10,5 +10,3 @@ CREATE TABLE contacts (
 	request TEXT,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-SELECT * FROM contacts;

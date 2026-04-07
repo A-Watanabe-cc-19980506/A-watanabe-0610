@@ -16,11 +16,11 @@
     $sql = "INSERT INTO contacts (name, age, gender, question, display_flg) VALUES (?, ?, ?, ?, ?)";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
-        $_POST['name'],
-        $_POST['age'],
-        $_POST['gender'],
-        $_POST['question'],
-        $_POST['display_flg']
+        $_SESSION['name'],
+        $_SESSION['age'],
+        $_SESSION['gender'],
+        $_SESSION['question'],
+        $_SESSION['display_flg']
     ]);
 ?>
 
@@ -33,7 +33,7 @@
     </head>
 
     <body>
-        <h2 class="sub_title" style="margin-top: 50px;">お問い合わせいただき、誠にありがとうございました。</h2>
+        <h2 class="sub_title thx_text">お問い合わせいただき、誠にありがとうございました。</h2>
         <a href="work.php">トップへ戻る</a>
     </body>
 </html>
