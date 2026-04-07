@@ -19,8 +19,8 @@ document.querySelectorAll('.js-scroll-fade').forEach(el => {
     scrollObserver.observe(el);
 });
 const buttons = document.querySelectorAll('.select_button');
-const contents = document.querySelectorAll('.content-item');
-buttons.forEach((button, index)=>{
+const contents = document.querySelectorAll('.slider_div');
+buttons.forEach((button , index)=>{
     console.log('選択されたindex:',index);
     button.addEventListener('click',()=>{
         contents.forEach(content=>{
