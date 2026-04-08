@@ -137,4 +137,3 @@ foreach ($info as $answer){
   }
   echo"<br>";
 }
-?>
