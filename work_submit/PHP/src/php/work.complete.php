@@ -1,3 +1,11 @@
+<?php
+session_start();
+if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    header('Location:work.php');
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
