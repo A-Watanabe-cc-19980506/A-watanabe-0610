@@ -26,12 +26,7 @@ class ProductController extends Controller
 
     Product::create($data);
 
-    return redirect('/admin/products');
-  }
-
-  public function __construct()
-  {
-    $this->product = new Product();
+    return redirect()->route('admin.products.index');
   }
 
   public function index()
@@ -52,9 +47,6 @@ class ProductController extends Controller
 
     $product->name = $data['name'];
     $product->price = $data['price'];
-
-    $product->name = $request->name;
-    $product->price = $request->price;
 
     $product->save();
 

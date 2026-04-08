@@ -20,13 +20,8 @@ class NotificationController extends Controller
         $data = $request->validated();
 
         Notification::create($data);
-
-        return redirect('/admin/notifications');
-    }
-
-    public function __construct()
-    {
-        $this->notification = new Notification();
+        
+        return redirect()->route('admin.notifications.index');
     }
 
     public function index()
@@ -49,11 +44,6 @@ class NotificationController extends Controller
         $notification->text = $data['text'];
         $notification->start_at = $data['start_at'];
         $notification->end_at = $data['end_at'];
-
-        $notification->title = $request->title;
-        $notification->text = $request->text;
-        $notification->start_at = $request->start_at;
-        $notification->end_at = $request->end_at;
 
         $notification->save();
 

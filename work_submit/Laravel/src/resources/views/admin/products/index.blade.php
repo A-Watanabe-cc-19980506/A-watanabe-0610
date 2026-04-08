@@ -18,7 +18,7 @@
                 @foreach ($products as $product)
                 <tr>
                     <td>{{ $product->id }}</td>
-                    <td>{{ $product->name }}</td>
+                    <td class="product_name_td">{{ $product->name }}</td>
                     <td>
                         {{ $product->category ?? '未選択' }}
                     </td>

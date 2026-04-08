@@ -12,13 +12,13 @@
                 <label class="input_label" for="name">商品名</label>
                 <input type="text" class="text_input_w100" name="name" id="name" value="{{ $product->name }}" required maxlength="255">
                 @error('name')
-                    <li class="error_msg">{{ $message }}</li>
+                    <p class="error_msg">{{ $message }}</p>
                 @enderror
                 <br>
                 <label class="input_label" for="price">値段</label>
                 <input type="number" class="text_input_w100" name="price" id="price" value="{{ $product->price }}" required min="0" max="999999999">
                 @error('price')
-                    <li class="error_msg">{{ $message }}</li>
+                    <p class="error_msg">{{ $message }}</p>
                 @enderror
                 <br>
                 <p class="label">カテゴリ</p>

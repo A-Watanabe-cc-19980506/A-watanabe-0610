@@ -18,28 +18,28 @@
           @endforeach
         </select>
         @error('category_id')
-          <li class="error_msg">{{ $message }}</li>
+          <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
         <input class="text_input_w100" type="text" name="name" value="{{ old('name') }}" maxlength="255" required>
         @error('name')
-          <li class="error_msg">{{ $message }}</li>
+          <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
         <input class="text_input_w100" type="number" name="price" value="{{ old('price') }}" required>
         @error('price')
-          <li class="error_msg">{{ $message }}</li>
+          <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
         <label class="input_label" for="image_path">商品画像</label>
         <br>
         <input type="file" id="file" name="image_path" class="form-control" required>
         @error('image_path')
-          <li class="error_msg">{{ $message }}</li>
+          <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
         <input class="submit_btn" type="submit" value="登録">

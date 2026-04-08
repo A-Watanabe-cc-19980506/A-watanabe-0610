@@ -1,7 +1,7 @@
 <html>
     <head>
         <title>お知らせ一覧</title>
-        <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/admin_notification.css') }}">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
@@ -18,7 +18,7 @@
                 @foreach ($notifications as $notification)
                 <tr>
                     <td>{{ $notification->id }}</td>
-                    <td>{{ $notification->title }}</td>
+                    <td class="notification_name_td">{{ $notification->title }}</td>
                     <td>{{ $notification->start_at }}</td>
                     <td>{{ $notification->end_at }}</td>
                     <td>

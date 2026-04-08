@@ -107,6 +107,16 @@
     padding-right: 60px;
 }
 
+.notification_name_td{
+    display: block;
+    width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+}
+
 .notification_textarea{
     width: 100%;
     border: solid 1px lightgray;
