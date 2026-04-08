@@ -29,4 +29,3 @@ foreach($data as $answer){
   echo "名前は{$answer['name']}です。年齢は{$answer['age']}歳です。";
   echo '<br>';
 }
-?>
