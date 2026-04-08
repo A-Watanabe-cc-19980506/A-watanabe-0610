@@ -75,3 +75,66 @@ $info = [
 
 
 -->
+
+<?php
+$info = [
+  [
+    'name' => '米田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 30,
+      '英語' => 30,
+      '理科' => 20,
+      '社会' => 30,
+    ]
+  ],
+  [
+    'name' => '麦田',
+    'point' => [
+      '国語' => 40,
+      '数学' => 20,
+      '英語' => 10,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ],
+  [
+    'name' => '肉倉',
+    'point' => [
+      '国語' => 80,
+      '数学' => 90,
+      '英語' => 70,
+      '理科' => 100,
+      '社会' => 70,
+    ]
+  ]
+];
+
+foreach ($info as $answer){
+  echo "{$answer['name']}さんの試験結果は以下になります。<br>" ;
+
+  $fail = 0;
+  $total = 0;
+  foreach ($answer['point'] as $subject => $grades){
+    if ($grades >= 80){
+      $score = '優';
+    }elseif ($grades >= 60){
+      $score = '良';
+    }elseif ($grades >= 30){
+      $score = '可';
+    }else {
+      $score = '不可';
+      $fail++;
+    }
+    $total += $grades;
+    echo "{$subject}は{$grades}点で、成績は{$score}です。<br>";
+  }
+
+  if($fail >= 2){
+    echo"不可が{$fail}つあるので、落第です。<br>";
+  }elseif($total < 200){
+    echo"合計点数が{$total}点なので、落第です。<br>";
+  }
+  echo"<br>";
+}
+?>
