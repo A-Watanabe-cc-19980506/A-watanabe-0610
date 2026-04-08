@@ -35,13 +35,6 @@ function explainAppear() {
   });
 }
 
-//単元5//
-//クリックするとスライドの非表示を切り替える1をクリックすると1を表示、2,3を非表示////select1を宣言右
-
-document.getElementsByClassName("select_1");
-document.getElementsByClassName("select_2");
-document.getElementsByClassName("select_3");
-
 const buttons = document.querySelectorAll(".select_button");
 const sliders = document.querySelectorAll(".slider_div");
 
