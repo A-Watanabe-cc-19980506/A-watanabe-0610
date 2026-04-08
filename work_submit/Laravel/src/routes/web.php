@@ -25,7 +25,6 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
 
-Route::group(['prefix' => '/auth', 'as' => 'auth.'], function(){
   // ログイン画面
   Route::get('/login', [AuthController::class, 'login'])->name('login');
   // ログイン処理
@@ -39,9 +38,9 @@ Route::group(['prefix' => '/auth', 'as' => 'auth.'], function(){
 
   // ログアウト処理
   Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-});
+
 
 // 一般
-Route::get('/user', function () {
+Route::get('/', function () {
     return view('user.index');
 })->name('user.index');

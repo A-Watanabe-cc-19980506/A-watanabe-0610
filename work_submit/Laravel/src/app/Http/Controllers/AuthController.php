@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\LoginRequest;
+
 
 class AuthController extends Controller
 {
@@ -19,7 +21,7 @@ class AuthController extends Controller
     public function showRegister(Request $request)
     {
         $data = $request->all();
-        return view('auth.register', compact('data'));
+        return view('register', compact('data'));
     }
 
     //確認画面
@@ -27,25 +29,25 @@ class AuthController extends Controller
     {
         $data = $request->all();
 
-        return view('auth.confirm',compact('data'));
+        return view('confirm',compact('data'));
     }
 
     //管理者画面ログイン
-    public function loginPost(Request $request)
+    public function loginPost(LoginRequest $request)
     {
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
 
-            if (Auth::user()->role == 1) {
+            if (Auth::user()->isAdmin()) {
                 return redirect()->route('admin.index');
             }
 
             return redirect()->route('user.index');
         }
         
-        return redirect()->route('auth.login');
-
+        return back()->withErrors(['email' => '入力された情報に誤りがあります。'
+        ])->withInput($request->only('email'));
     }
 
     public function complete(Request $request)
@@ -57,10 +59,10 @@ class AuthController extends Controller
         'first_name_kanji' => $request->first_name_kanji,
         'email' => $request->email,
         'password' => Hash::make($request->password),
-        'role' => 0
+        'role' => User::USER
     ]);
 
-    return view('auth.complete');
+    return view('complete');
 }
     public function logout(Request $request)
     {

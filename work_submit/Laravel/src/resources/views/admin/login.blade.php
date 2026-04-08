@@ -7,8 +7,9 @@
   <body>
     <div id="container">
       <p class="title">ログイン</p>
-      <form method="POST" action="{{ route('auth.login.post') }}">
+      <form method="POST" action="{{ route('login.post') }}">
         @csrf
+
         <div>  
           <label class="input_label" for="email">メールアドレス</label><br>
           <input 
@@ -18,9 +19,10 @@
             name="email"
             value="{{ old('email') }}"
             required
+            maxlength="255"
           >
           @error('email')
-              <div class="error_message">{{ $message }}</div>
+              <div class="error_msg">{{ $message }}</div>
           @enderror
         </div>
 
@@ -32,15 +34,17 @@
             type="password"
             name="password"
             required
+            minlength="7"
+            maxlength="50"
           >
           @error('password')
-              <div class="error_message">{{ $message }}</div>
+              <div class="error_msg">{{ $message }}</div>
           @enderror
         </div>
 
         <input class="submit_btn" type="submit" value="ログイン">
       </form>
-        <a class="regist_link" href="{{ route('auth.register') }}">会員登録がまだの方はコチラ</a>
+        <a class="regist_link" href="{{ route('register') }}">会員登録がまだの方はコチラ</a>
     </div>
   </body>
 </html> 

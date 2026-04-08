@@ -9,10 +9,10 @@
         <input type="hidden" name="_token" value="4pXyxZZlQgJFyUXpzDVKUPAw71YBe2vhvRfGB8NL">
         <p class="title">ユーザー登録が完了しました。</p>
           <div class="top_btn">
-            <a href="#">トップページへ</a>
+            <a href="{{ route('user.index') }}">トップページへ</a>
           </div>
           <div class="login_btn">
-            <a href="{{ route('auth.login') }}">ログイン</a>
+            <a href="{{ route('login') }}">ログイン</a>
           </div>
     </div>
   </body>

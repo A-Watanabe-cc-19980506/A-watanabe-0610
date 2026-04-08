@@ -42,7 +42,7 @@
         <label class="input_label">メールアドレス</label>
         <br>
         <input class="text_input_w100" value="{{ $data['email'] }}" readonly>
-        <form method="POST" action="{{ route('auth.register.complete') }}">
+        <form method="POST" action="{{ route('register.complete') }}">
         @csrf
         <input type="hidden" name="last_name_kana" value="{{ $data['last_name_kana'] }}">
         <input type="hidden" name="first_name_kana" value="{{ $data['first_name_kana'] }}">
@@ -55,7 +55,7 @@
 
         </form>
         <!-- 戻るボタン -->
-        <form method="POST" action="{{ route('auth.register') }}">
+        <form method="POST" action="{{ route('register') }}">
         @csrf
 
         <input type="hidden" name="last_name_kana" value="{{ $data['last_name_kana'] }}">

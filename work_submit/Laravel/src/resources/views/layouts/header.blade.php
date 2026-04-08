@@ -10,15 +10,32 @@
         <div class="end-section">
             <ul class="header_ul">
                 @auth
+                @if (Auth::user()->isAdmin())
+                <!-- 管理者用 -->
                 <li class="header_li">
                     <a class="li_a" href="#">お知らせ</a>
                 </li>
                 <li class="header_li">
-                <form method="POST" action="{{ route('auth.logout') }}">
+                    <a class="li_a" href="{{ route('admin.index') }}">管理画面</a>
+                </li>
+                <li class="header_li">
+                <form method="POST" action="{{ route('logout') }}">
                 @csrf
                     <button type="submit" class="li_a">ログアウト</button>
                 </form>
                 </li>
+                @else
+                <!-- 一般　-->
+                <li class="header_li">
+                    <a class="li_a" href="#">お知らせ</a>
+                </li>
+                <li class="header_li">
+                <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                    <button type="submit" class="li_a">ログアウト</button>
+                </form>
+                </li>
+                @endif
                 @endauth
 
                 @guest
@@ -26,10 +43,10 @@
                     <a class="li_a" href="#">お知らせ</a>
                 </li>
                 <li class="header_li">
-                    <a class="li_a" href="{{ route('auth.login') }}">ログイン</a>
+                    <a class="li_a" href="{{ route('login') }}">ログイン</a>
                 </li>
                 <li class="header_li">
-                    <a class="li_a" href="#">会員登録</a>
+                    <a class="li_a" href="{{ route('register') }}">会員登録</a>
                 </li>
                 @endguest
             </ul>

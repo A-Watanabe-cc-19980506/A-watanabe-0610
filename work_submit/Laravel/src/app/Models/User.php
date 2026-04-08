@@ -17,6 +17,9 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+    const ADMIN = 1;
+    const USER = 0;
+
     protected $fillable = [
         'last_name_kana',
         'first_name_kana',
@@ -45,4 +48,9 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function isAdmin()
+    {
+        return $this->role === self::ADMIN;
+    }
 }
