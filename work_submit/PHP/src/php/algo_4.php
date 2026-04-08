@@ -10,4 +10,3 @@ for ($number = 2; $number < 102; $number++){
     $fibo[$number] = $fibo[$number-1] + $fibo[$number-2];
 }
 echo $fibo[101];
-?>
