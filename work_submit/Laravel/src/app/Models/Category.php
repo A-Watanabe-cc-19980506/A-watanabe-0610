@@ -13,7 +13,9 @@ class Category extends Model
         'category',
     ];
 
+    protected $table = 'categories';
+
     public function product(){
-        return $this->hasMany('App\Models\Product');
+        return $this->hasMany(Product::class, 'category_id');
     }
 }
