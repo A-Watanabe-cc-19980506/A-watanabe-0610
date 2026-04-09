@@ -2,7 +2,13 @@
 session_start();
 $error = $_SESSION['error']??[];
 unset($_SESSION['error']);
+
+$name = $_POST['name'] ?? '';
+        $age = $_POST['age'] ?? '';
+        $gender = $_POST['gender'] ?? '';
+        $inquiry = $_POST['inquiry'] ?? '';
 ?>
+
 <html lang="Ja">
     <head>
         <link rel="stylesheet" href="work.css">
@@ -198,12 +204,14 @@ unset($_SESSION['error']);
             </ul>
         </div>
         <h2 id="form">お問い合わせ</h2>
-        <form action="work.confirmation.php" method="post">
+
+        <form action="confirmation.php" method="post">
         <div>
             <div class="threeseven">
                 <h3>お名前</h3>
                 <div class="sevenright">
-                    <input type="text" name="name" required maxlength="30">
+                    <input type="text" name="name" required maxlength="30"
+                    value = "<?php echo htmlspecialchars($name);?>">
                 <?php if(isset($error['name'])): ?>
                     <P class="errormsg"><?php echo $error['name'];?></p>
                 <?php endif; ?>
@@ -213,13 +221,13 @@ unset($_SESSION['error']);
                 <h3>ご年齢</h3>
                 <div class="sevenright">
                     <select name="age" required>
-                        <option value="1">20歳未満</option>
-                        <option value="2">20~29歳</option>
-                        <option value="3">30~39歳</option>
-                        <option value="4">40~49歳</option>
-                        <option value="5">50~59歳</option>
-                        <option value="6">60~69歳</option>
-                        <option value="7">70歳以上</option>
+                        <option value="1" <?php if($age === '1') echo 'selected';?>>20歳未満</option>
+                        <option value="2" <?php if($age === '2') echo 'selected';?>>20~29歳</option>
+                        <option value="3" <?php if($age === '3') echo 'selected';?>>30~39歳</option>
+                        <option value="4" <?php if($age === '4') echo 'selected';?>>40~49歳</option>
+                        <option value="5" <?php if($age === '5') echo 'selected';?>>50~59歳</option>
+                        <option value="6" <?php if($age === '6') echo 'selected';?>>60~69歳</option>
+                        <option value="7" <?php if($age === '7') echo 'selected';?>>70歳以上</option>
                     </select>
                     <?php if(isset($error['age'])): ?>
                     <P class="errormsg"><?php echo $error['age'];?></p>
@@ -229,8 +237,14 @@ unset($_SESSION['error']);
             <div class="threeseven">
                 <h3>性別</h3>
                     <div class="sevenright">
-                        <label><input type="radio" name="gender" value="男性" required>男性</label>
-                        <label><input type="radio" name="gender" value="女性">女性</label>
+                        <label><input type="radio" name="gender" value="男性" required
+                            <?php if($gender === '男性') echo 'checked'; ?>>
+                            男性
+                        </label>
+                        <label><input type="radio" name="gender" value="女性"
+                            <?php if($gender === '女性') echo 'checked'; ?>>
+                            女性
+                        </label>
                         <?php if(isset($error['gender'])): ?>
                     <P class="errormsg"><?php echo $error['gender'];?></p>
                 <?php endif; ?>
@@ -239,7 +253,7 @@ unset($_SESSION['error']);
                 <div class="threeseven last">
                     <h3>お問い合わせ内容</h3>
                     <div class="sevenright">
-                        <textarea name="inquiry" required maxlength="1000"></textarea>
+                        <textarea name="inquiry" required maxlength="1000"><?php echo htmlspecialchars($inquiry);?></textarea>
                         <?php if(isset($error['inquiry'])): ?>
                             <P class="errormsg"><?php echo $error['inquiry'];?></p>
                         <?php endif; ?>
