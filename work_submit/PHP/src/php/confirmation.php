@@ -21,6 +21,12 @@ if ($_SERVER['REQUEST_METHOD']=== 'POST'):
             $error[$empty] = "この項目は必須です。";
         }
     }
+    if(!empty($_POST['name']) && mb_strlen($_POST['name']) > 30) {
+        $error['name'] = "30文字以内で入力してください。";
+    }
+    if(!empty($_POST['inquiry']) && mb_strlen($_POST['inquiry'])> 1000 ){
+        $error['inquiry'] = "1000文字以内で入力してください。";
+    }
     if(!empty($error)){
         $_SESSION['error'] = $error;
         header("Location: work.php#form");
@@ -71,12 +77,22 @@ $inquiry = $_POST["inquiry"];
         </div>
     </div>
     <p class="nofail">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-    <form action="work.complete.php" method="post">
     <div class="button">
+    <form action="complete.php" method="post">
+        <input type="hidden" name="name" value="<?php echo htmlspecialchars($name);?>">
+        <input type="hidden" name="age" value="<?php echo htmlspecialchars($age);?>">
+        <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender);?>">
+        <input type="hidden" name="inquiry" value="<?php echo htmlspecialchars($inquiry);?>">
         <button type="submit" name="send">送信</button>
-        <button type="button" onclick=history.back() name="back">戻る</button>
-    </div>
+</form>
+    <form action="work.php#form" method="post">
+        <input type="hidden" name="name" value="<?php echo htmlspecialchars($name);?>">
+        <input type="hidden" name="age" value="<?php echo htmlspecialchars($age);?>">
+        <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender);?>">
+        <input type="hidden" name="inquiry" value="<?php echo htmlspecialchars($inquiry);?>">
+        <button type="submit" name="back">戻る</button>
     </form>
+    </div>
 </body>
 </html>
 <?php endif; ?>
