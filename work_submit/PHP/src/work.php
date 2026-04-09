@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-//トークン生成
+// トークン生成
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -41,13 +41,16 @@ unset($_SESSION['input_data']);
             <li class="header-item"><a href="#link3" class="header-anchor">お問い合わせ</a></li>
         </ul>
     </header>
+
     <br>
     <div class="image">
         <img src="/php/img/main.jpg" alt="メイン画像" class="main-image">
         <p class="img-text fade-in-up">果物のある生活を</p>
     </div>
 
-    <br><h1 class="id" id="link1">果物のある生活</h1><br>
+    <br>
+    <h1 class="id" id="link1">果物のある生活</h1>
+    <br>
 
     <div class="explanation-card">
         <div class="explanation">
@@ -84,14 +87,16 @@ unset($_SESSION['input_data']);
         </div>
     </div>
 
-    <br><h1 class="id" id="link2">果物紹介</h1><br>
+    <br>
+    <h1 class="id" id="link2">果物紹介</h1>
+    <br>
 
     <div class="introduction">
         <div class="introduction-card active" id="card1">
-    <img src="/php/img/orange.jpg" alt="果物1" class="introduction-image">
-    <div class="introduction-text bg-orange"> 
-        <h1 class="introduction-title">オレンジ</h1>
-                 <h2 class="sub">効能</h2>
+            <img src="/php/img/orange.jpg" alt="果物1" class="introduction-image">
+            <div class="introduction-text bg-orange"> 
+                <h1 class="introduction-title">オレンジ</h1>
+                <h2 class="sub">効能</h2>
                 <p>豊富なビタミンCには美容効果がある</p>
                 <p>ビタミンの1種であるヘスペリジンは血液の流れを良くし、むくみを抑え代謝を良くする</p>
                 <p>抗酸化作用のあるβカロテンを多く含み、がん予防効果がある</p>
@@ -102,9 +107,9 @@ unset($_SESSION['input_data']);
             </div>
         </div>
         <div class="introduction-card" id="card2">
-    <img src="/php/img/grape.jpg" alt="果物2" class="introduction-image">
-    <div class="introduction-text bg-purple">
-        <h1 class="introduction-title">ブドウ</h1>
+            <img src="/php/img/grape.jpg" alt="果物2" class="introduction-image">
+            <div class="introduction-text bg-purple">
+                <h1 class="introduction-title">ブドウ</h1>
                 <h2 class="sub">効能</h2>
                 <p>眼精疲労に効果があるアントシアンを多く含む</p>
                 <p>赤ブドウに含まれるレスベラトロールは発がん抑制作用があるとされる</p>
@@ -116,9 +121,9 @@ unset($_SESSION['input_data']);
             </div>
         </div>
         <div class="introduction-card" id="card3">
-    <img src="/php/img/strawberry.jpg" alt="果物3" class="introduction-image">
-    <div class="introduction-text bg-red">
-        <h1 class="introduction-title">イチゴ</h1>
+            <img src="/php/img/strawberry.jpg" alt="果物3" class="introduction-image">
+            <div class="introduction-text bg-red">
+                <h1 class="introduction-title">イチゴ</h1>
                 <h2 class="sub">効能</h2>
                 <p>豊富なビタミンCには美容効果がある</p>
                 <p>貧血予防になる葉酸を含む</p>
@@ -140,12 +145,15 @@ unset($_SESSION['input_data']);
         <h1 class="id" id="link3">お問い合わせ</h1>
         <br>
         <form id="contact-form" action="confirm.php" method="post">
-            <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
+            <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES) ?>">
+            
             <div class="form-row">
                 <div class="form-left"><p class="form-text">お名前</p></div>
                 <div class="form-right">
                     <input type="text" id="name" name="name" maxlength="30" required value="<?php echo htmlspecialchars($data['name'] ?? '', ENT_QUOTES); ?>">
-                    <?php if (isset($errors['name'])): ?><p class="error-msg"><?php echo $errors['name']; ?></p><?php endif; ?>
+                    <?php if (isset($errors['name'])): ?>
+                        <p class="error-msg"><?php echo htmlspecialchars($errors['name'], ENT_QUOTES); ?></p>
+                    <?php endif; ?>
                     <p class="form-help">例）山田 太郎</p>
                 </div>
             </div>
@@ -156,10 +164,14 @@ unset($_SESSION['input_data']);
                     <select id="age" name="age" required>
                         <option value="">選択してください</option>
                         <?php foreach ($age_groups as $val): ?>
-                            <option value="<?php echo $val; ?>" <?php if(($data['age'] ?? '') === $val) echo 'selected'; ?>><?php echo $val; ?></option>
+                            <option value="<?php echo htmlspecialchars($val, ENT_QUOTES); ?>" <?php if(($data['age'] ?? '') === $val) echo 'selected'; ?>>
+                                <?php echo htmlspecialchars($val, ENT_QUOTES); ?>
+                            </option>
                         <?php endforeach; ?>
                     </select>
-                    <?php if (isset($errors['age'])): ?><p class="error-msg"><?php echo $errors['age']; ?></p><?php endif; ?>
+                    <?php if (isset($errors['age'])): ?>
+                        <p class="error-msg"><?php echo htmlspecialchars($errors['age'], ENT_QUOTES); ?></p>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -168,10 +180,13 @@ unset($_SESSION['input_data']);
                 <div class="form-right">
                     <?php foreach ($genders as $key => $label): ?>
                         <label>
-                            <input type="radio" name="gender" value="<?php echo $key; ?>" required <?php if(($data['gender'] ?? '') === $key) echo 'checked'; ?>> <?php echo $label; ?>
+                            <input type="radio" name="gender" value="<?php echo htmlspecialchars($key, ENT_QUOTES); ?>" required <?php if(($data['gender'] ?? '') === $key) echo 'checked'; ?>> 
+                            <?php echo htmlspecialchars($label, ENT_QUOTES); ?>
                         </label>
                     <?php endforeach; ?>
-                    <?php if (isset($errors['gender'])): ?><p class="error-msg"><?php echo $errors['gender']; ?></p><?php endif; ?>
+                    <?php if (isset($errors['gender'])): ?>
+                        <p class="error-msg"><?php echo htmlspecialchars($errors['gender'], ENT_QUOTES); ?></p>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -179,7 +194,9 @@ unset($_SESSION['input_data']);
                 <div class="form-left"><p class="form-text">お問い合わせ内容</p></div>
                 <div class="form-right">
                     <textarea id="inquiry" name="inquiry" rows="4" maxlength="1000" required><?php echo htmlspecialchars($data['inquiry'] ?? '', ENT_QUOTES); ?></textarea>
-                    <?php if (isset($errors['inquiry'])): ?><p class="error-msg"><?php echo $errors['inquiry']; ?></p><?php endif; ?>
+                    <?php if (isset($errors['inquiry'])): ?>
+                        <p class="error-msg"><?php echo htmlspecialchars($errors['inquiry'], ENT_QUOTES); ?></p>
+                    <?php endif; ?>
                 </div>
             </div>
         </form>
