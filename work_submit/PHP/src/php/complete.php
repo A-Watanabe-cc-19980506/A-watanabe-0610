@@ -4,8 +4,9 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     header('Location:work.php');
     exit;
 }
+$_SESSION = [];
+session_destroy();
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
