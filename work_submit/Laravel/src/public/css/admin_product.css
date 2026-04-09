@@ -63,3 +63,17 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.product_name_td {
+    display: block;
+    width: 400px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+}
+
+.error_msg{
+    color: red;
+}
