@@ -9,6 +9,11 @@
       <p class="title">ログイン</p>
       <form method="POST" action="{{ route('login.post') }}">
         @csrf
+        @if ($errors->any())
+          <div class="error_msg">
+            {{ $errors->first() }}
+          </div>    
+        @endif
 
         <div>  
           <label class="input_label" for="email">メールアドレス</label><br>
@@ -20,10 +25,8 @@
             value="{{ old('email') }}"
             required
             maxlength="255"
+            autocomplete="off"
           >
-          @error('email')
-              <div class="error_msg">{{ $message }}</div>
-          @enderror
         </div>
 
         <div>
@@ -36,10 +39,8 @@
             required
             minlength="7"
             maxlength="50"
+            autocomplete="new-password"
           >
-          @error('password')
-              <div class="error_msg">{{ $message }}</div>
-          @enderror
         </div>
 
         <input class="submit_btn" type="submit" value="ログイン">

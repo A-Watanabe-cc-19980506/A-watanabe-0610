@@ -81,6 +81,7 @@
             <input class="text_input_w100" 
                 type="email" 
                 name="email" 
+                autocomplete="off"
                 value="{{ old('email' , $data['email'] ?? '') }}"
                 required maxlength="255">
             @error('email')
@@ -92,7 +93,8 @@
             <input class="text_input_w100"
                 type="password"
                 name="password"
-                required minlength="7" maxlength="50" id="password">
+                required minlength="7" maxlength="50" id="password"
+                aoutocomplete="new-password">
             @error('password')
                 <div class="error_msg">{{ $message }}</div>
             @enderror

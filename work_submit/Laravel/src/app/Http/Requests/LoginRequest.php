@@ -36,11 +36,11 @@ class LoginRequest extends FormRequest
     public function messages()
     {
         return [
-            'email.required' => 'メールアドレスは必須です。',
-            'email.email' => '有効なメールアドレスを入力してください。',
-            'password.required' => 'パスワードは必須です。',
-            'password.min' => 'パスワードは7~50文字で入力してください。',
-            'password.max' => 'パスワードは7~50文字で入力してください。'
-    ];
+            'email.required' => '入力された情報に誤りがあります。',
+            'email.email' => '入力された情報に誤りがあります。',
+            'password.required' => '入力された情報に誤りがあります。',
+            'password.min' => '入力された情報に誤りがあります。',
+            'password.max' => '入力された情報に誤りがあります。'
+        ];
     }
 }
