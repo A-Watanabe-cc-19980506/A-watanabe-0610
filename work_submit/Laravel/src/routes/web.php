@@ -8,7 +8,7 @@ use App\Http\Controllers\Auth\SignUpController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController;
-use App\Http\Controllers\admin\NotificationControllerController;
+use App\Http\Controllers\admin\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
