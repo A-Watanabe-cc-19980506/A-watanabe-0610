@@ -1,3 +1,4 @@
+/* --- 共通設定 --- */
 * {
     margin: 0;
     padding: 0;
@@ -5,7 +6,24 @@
     font-family: serif;
 }
 
-.fade-in-left, .fade-in-up {
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: serif;
+}
+
+.img-text.fade-in-up {
+    transform: translate(-50%, calc(-50% + 30px)) !important;
+}
+
+.img-text.fade-in-up.show {
+    transform: translate(-50%, -50%) !important;
+}
+
+/* --- アニメーション関連 --- */
+.fade-in-left,
+.fade-in-up {
     opacity: 0 !important;
     visibility: hidden !important;
     transition: opacity 1.2s ease-out, transform 1.2s ease-out !important;
@@ -15,23 +33,26 @@
     transform: translateY(30px) !important;
 }
 
-.fade-in-left.show, .fade-in-up.show {
+.fade-in-left.show,
+.fade-in-up.show {
     opacity: 1 !important;
     visibility: visible !important;
     transform: translateY(0) !important;
 }
 
-.delay-1 { transition-delay: 0.3s !important; }
-.delay-2 { transition-delay: 0.6s !important; }
-
-body {
-    overflow-x: hidden;
+.delay-1 {
+    transition-delay: 0.3s !important;
 }
 
+.delay-2 {
+    transition-delay: 0.6s !important;
+}
+
+/* --- ヘッダー・ナビゲーション --- */
 .header {
     display: flex;
-    justify-content: space-between; 
-    align-items: center; 
+    justify-content: space-between;
+    align-items: center;
     padding: 30px 40px;
     background-color: aliceblue;
     z-index: 101;
@@ -39,6 +60,26 @@ body {
     position: relative;
 }
 
+.header-left {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.header-menu {
+    display: flex;
+    list-style: none;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.header-anchor {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- ハンバーガーメニュー・マスク --- */
 .hamburger {
     display: none;
 }
@@ -56,16 +97,16 @@ body {
 .hamburger span:nth-child(3) { bottom: 0; }
 
 .mask {
-    position: fixed; 
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;   
+    height: 100vh;
     background-color: rgba(0, 0, 0, 0.5);
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s;
-    z-index: 900;    
+    z-index: 900;
 }
 
 .mask.is-active {
@@ -73,58 +114,41 @@ body {
     visibility: visible;
 }
 
-.header-left {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin-left: 20px;
-}
-
-.header-menu {
-    display: flex;
-    list-style: none;
-    gap: 10px;
-    align-items:center; 
-    margin-left: auto;
-}
-
-.id {
-    text-align: center;   
-}
-
-.header-anchor {
-    text-decoration: none;
-    color: inherit;
-}
-
+/* --- メインビジュアル --- */
 .image {
     position: relative;
-    width: 100%;
+    width: 65%;
     margin: 0 auto;
 }
 
 .main-image {
-    width:90%;
-    height: 300px;
+    width: 100%;
+    height: 350px;
     object-fit: cover;
-    display: block;  
-    opacity: 0.8;  
+    display: block;
+    opacity: 0.8;
     margin: 0 auto;
 }
 
 .img-text {
-    position: absolute; 
-    top:50%;
+    position: absolute;
+    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%); 
+    transform: translate(-50%, -50%);
     color: white;
     font-size: 4rem;
     white-space: nowrap;
     font-weight: bold;
 }
 
+/* --- コンテンツエリア --- */
+.id {
+    text-align: center;
+}
+
 .explanation-card {
     display: flex;
-    justify-content: center; 
+    justify-content: center;
     align-items: stretch;
     gap: 30px;
     max-width: 1200px;
@@ -133,8 +157,8 @@ body {
 }
 
 .explanation {
-    flex: 1; 
-    height:auto;
+    flex: 1;
+    height: auto;
     background: #fff;
     border: 1px solid #ccc;
     border-radius: 20px;
@@ -158,10 +182,39 @@ body {
     flex-shrink: 0;
 }
 
+.sub {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+.bg-orange {
+    background-color: orange !important;
+    color: white !important;
+}
+
+.bg-purple {
+    background-color: purple !important;
+    color: white !important;
+}
+
+.bg-red {
+    background-color: red !important;
+    color: white !important;
+}
+.top{
+    display:block; 
+    text-align:center; 
+    margin: 20px;
+}
+
 .title-left   { background-color: rgb(255, 129, 50); }
 .title-center { background-color: #d8c3c3e1; }
 .title-right  { background-color: #d2e0d3; }
 
+/* --- 果物紹介（スライダー部分） --- */
 .introduction {
     position: relative;
     width: 80%;
@@ -175,7 +228,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    display: flex; 
+    display: flex;
     opacity: 0;
     z-index: 1;
     transition: opacity 0.5s ease;
@@ -187,22 +240,22 @@ body {
 }
 
 .introduction-image {
-    flex: 1; 
-    width: 50%;
+    flex: 1;
+    width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
 .introduction-text {
-    flex: 1; 
+    flex: 1;
     width: 50%;
     padding: 40px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; 
+    justify-content: flex-start;
     height: 100%;
     overflow-y: auto;
-    color: white; 
+    color: white;
 }
 
 .introduction-title {
@@ -238,22 +291,23 @@ body {
 }
 
 .dot:hover {
-    transform: scale(1.5); 
+    transform: scale(1.5);
 }
 
-.dot-orange { background-color: orange; }
-.dot-grape { background-color: purple; }
+.dot-orange     { background-color: orange; }
+.dot-grape      { background-color: purple; }
 .dot-strawberry { background-color: red; }
 
+/* --- お問い合わせフォーム --- */
 .contact-form {
-    width:60%;
+    width: 60%;
     margin: 30px auto;
 }
 
 .form-row {
     display: flex;
-    width:90%;
-    margin:auto;
+    width: 90%;
+    margin: auto;
     border: 1px solid silver;
 }
 
@@ -289,23 +343,103 @@ body {
     border-radius: 4px;
 }
 
-.confirmation{
+.confirmation {
     text-align: center;
     margin: 30px auto;
 }
 
+/* --- フッター --- */
 .footer {
     text-align: center;
     margin: 30px auto;
-    border-top: 1px solid #ccc; 
+    border-top: 1px solid #ccc;
     width: 95%;
 }
 
+/* --- 確認画面・完了画面用レイアウト --- */
+.confirm-page-body {
+    margin: 40px !important;
+    padding-top: 20px !important;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.confirm-table {
+    width: 90%;
+    margin: 40px auto 20px;
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+}
+
+.confirm-table th, 
+.confirm-table td {
+    border: 1px solid #ccc;
+    padding: 15px;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.confirm-table th {
+    background-color: #d8ead8;
+    width: 30%;
+    font-weight: bold;
+}
+
+.confirm-table td {
+    background-color: #ffffff;
+    width: 70%;
+}
+
+.message-box {
+    text-align: center;
+    margin: 40px 0 20px;
+    font-size: 1.2rem;
+}
+
+.message {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+.button-group {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+
+.btn {
+    padding: 5px 15px;
+    cursor: pointer;
+    border: 1px solid #999;
+    background: #eee;
+}
+
+.top-link {
+    display: inline-block;
+    color: blue;
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+/* 違反項目の下に表示するメッセージ用 */
+.error-msg { 
+    color: red; 
+    font-size: 0.85rem; 
+    margin-top: 5px; 
+    font-weight: bold; 
+}
+
+/* --- レスポンシブ（スマホ用） --- */
 @media screen and (max-width: 768px) {
     .explanation-card {
         flex-direction: column;
         align-items: center;
-        gap: 50px; 
+        gap: 50px;
     }
 
     .explanation {
@@ -332,14 +466,14 @@ body {
     }
 
     .mask {
-        display: block; 
+        display: block;
     }
 
-    .header.is-active ~ .hamburger, 
-    .hamburger.is-active { 
+    .header.is-active ~ .hamburger,
+    .hamburger.is-active {
         opacity: 0;
         visibility: hidden;
-        pointer-events: none; 
+        pointer-events: none;
     }
 
     .header {
@@ -347,12 +481,12 @@ body {
         top: 0;
         left: 0;
         width: 100%;
-        height: 100px; 
+        height: 100px;
         background-color: white;
         z-index: 1000;
         transform: translateX(-100%);
         transition: transform 0.4s ease;
-        padding: 0 !important; 
+        padding: 0 !important;
         display: flex;
         align-items: center;
     }
@@ -371,11 +505,11 @@ body {
         justify-content: center;
         align-items: center;
         gap: 50px;
-        position: static; 
+        position: static;
         width: auto;
         height: 100%;
-        margin: auto; 
-        background-color: transparent; 
+        margin: auto;
+        background-color: transparent;
         padding: 0 20px 0 0;
     }
 
@@ -386,23 +520,23 @@ body {
     }
 
     .main-image {
-        width: 100%;     
-        height: 180px;   
-        object-fit: cover; 
+        width: 80%;
+        height: 180px;
+        object-fit: cover;
     }
 
     .img-text {
-        font-size: 1.8rem; 
-        top: 55%;          
+        font-size: 1.8rem;
+        top: 55%;
     }
 
     .introduction {
-        height: 600px; 
+        height: 600px;
         position: relative;
     }
 
     .introduction-card {
-        display: block; 
+        display: block;
         position: absolute;
         top: 0;
         left: 0;
@@ -413,24 +547,24 @@ body {
     .introduction-image {
         position: absolute;
         width: 100%;
-        height: 100%; 
-        z-index: 1; 
+        height: 100%;
+        z-index: 1;
         object-fit: cover;
     }
 
     .introduction-text {
-        position: absolute; 
+        position: absolute;
         top: 0;
         left: 0;
-        width: 100%; 
+        width: 100%;
         height: 100%;
-        z-index: 2; 
+        z-index: 2;
         background-color: transparent !important;
         padding: 40px 20px;
         display: flex;
         flex-direction: column;
-        justify-content: center; 
-        text-shadow: 1px 1px 4px rgba(0,0,0,0.9);
+        justify-content: center;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9);
         color: white;
         box-sizing: border-box;
     }
@@ -439,7 +573,7 @@ body {
     .sub {
         text-align: left !important;
         width: 100%;
-        margin: 0 0 10px 0; 
+        margin: 0 0 10px 0;
     }
 
     .introduction-title {
