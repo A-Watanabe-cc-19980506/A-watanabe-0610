@@ -2,11 +2,10 @@
 session_start();
 $error = $_SESSION['error']??[];
 unset($_SESSION['error']);
-
-$name = $_POST['name'] ?? '';
-        $age = $_POST['age'] ?? '';
-        $gender = $_POST['gender'] ?? '';
-        $inquiry = $_POST['inquiry'] ?? '';
+$name = $_SESSION['form']['name'] ?? '';
+$age = $_SESSION['form']['age'] ?? '';
+$gender = $_SESSION['form']['gender'] ?? '';
+$inquiry = $_SESSION['form']['inquiry'] ?? '';
 ?>
 
 <html lang="Ja">
