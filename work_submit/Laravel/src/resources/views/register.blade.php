@@ -94,7 +94,7 @@
                 type="password"
                 name="password"
                 required minlength="7" maxlength="50" id="password"
-                aoutocomplete="new-password">
+                autocomplete="new-password">
             @error('password')
                 <div class="error_msg">{{ $message }}</div>
             @enderror
