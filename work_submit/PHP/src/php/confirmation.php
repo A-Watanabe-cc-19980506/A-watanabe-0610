@@ -32,10 +32,12 @@ if ($_SERVER['REQUEST_METHOD']=== 'POST'):
         header("Location: work.php#form");
         exit;
     }
-$name = $_POST["name"];
-$age = $_POST["age"];
-$gender = $_POST["gender"];
-$inquiry = $_POST["inquiry"];
+$_SESSION['form'] = $_POST;
+$take = $_SESSION['form'];
+$name = $take["name"];
+$age = $take["age"];
+$gender = $take["gender"];
+$inquiry = $take["inquiry"];
 ?>
 
 <!DOCTYPE html>
@@ -79,17 +81,9 @@ $inquiry = $_POST["inquiry"];
     <p class="nofail">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
     <div class="button">
     <form action="complete.php" method="post">
-        <input type="hidden" name="name" value="<?php echo htmlspecialchars($name);?>">
-        <input type="hidden" name="age" value="<?php echo htmlspecialchars($age);?>">
-        <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender);?>">
-        <input type="hidden" name="inquiry" value="<?php echo htmlspecialchars($inquiry);?>">
         <button type="submit" name="send">送信</button>
 </form>
     <form action="work.php#form" method="post">
-        <input type="hidden" name="name" value="<?php echo htmlspecialchars($name);?>">
-        <input type="hidden" name="age" value="<?php echo htmlspecialchars($age);?>">
-        <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender);?>">
-        <input type="hidden" name="inquiry" value="<?php echo htmlspecialchars($inquiry);?>">
         <button type="submit" name="back">戻る</button>
     </form>
     </div>
