@@ -406,7 +406,7 @@ html {
 
 .form_item{
   padding: 10px;
-  width:30%;
+  flex: 0 0 30%;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   background-color: #D5EAD8;
@@ -418,7 +418,7 @@ html {
   
 .form_content{
   padding: 10px;
-  width:70%;
+  flex: 1;
   border-top: 1px solid silver;
   border-left: 1px solid silver;
   border-right: 1px solid silver;
@@ -506,6 +506,11 @@ footer{
 .conf_contents .form_content {
   display: flex;
   align-items: left;
+}
+
+.conf_question{
+  word-break: break-word;
+  justify-content: center;
 }
 
 .to_complete{
@@ -613,7 +618,6 @@ footer{
 }
 
 .question{
-  white-space: pre-wrap;
   word-break: break-word;
   flex: 20;
 }

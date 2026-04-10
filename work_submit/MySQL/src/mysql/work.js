@@ -1,7 +1,6 @@
 // ロード時処理設定　//
 window.addEventListener('load', () => {
     textAnime();
-    circleAnime();
 });
 
 // 文字フェードイン

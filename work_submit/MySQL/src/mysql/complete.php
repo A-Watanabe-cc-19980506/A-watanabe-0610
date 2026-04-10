@@ -8,9 +8,6 @@
     
     $name = $_SESSION['name'] ?? '';
 
-    session_unset();
-    session_destroy();
-
     require 'db.php';
 
     $sql = "INSERT INTO contacts (name, age, gender, question, display_flg) VALUES (?, ?, ?, ?, ?)";
@@ -22,6 +19,9 @@
         $_SESSION['question'],
         $_SESSION['display_flg']
     ]);
+
+    session_unset();
+    session_destroy();
 ?>
 
 <!DOCTYPE html>

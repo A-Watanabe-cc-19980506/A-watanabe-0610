@@ -93,14 +93,14 @@
 
         <div class="form_row">
           <div class="form_item"><strong>お問い合わせ内容</strong></div>
-          <div class="form_content">
+          <div class="form_content conf_question">
             <?php echo nl2br(h($question)); ?>
           </div>
         </div>
 
         <div class="form_row">
           <div class="form_item"><strong>ご要望</strong></div>
-          <div class="form_content">
+          <div class="form_content conf_question">
             <?php echo nl2br(h($request)); ?>
           </div>
         </div>
