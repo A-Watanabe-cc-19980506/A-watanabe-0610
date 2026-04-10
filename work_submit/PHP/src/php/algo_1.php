@@ -16,27 +16,27 @@ $list3 = array(2000,2010,2030,2040); -->
 function one($list1){
     $answerone = 0;
     $noloop = count($list1);
-    for($ichi =0; $ichi < count($list1); $ichi++){
-        $answerone += $list1[$ichi];
+    for($i =0; $i < $noloop ; $i++){
+        $answerone += $list1[$i];
     }
     return $answerone;
 }
 
 function two($list2){
     $answertwo = 0;
-    $ni = 0;
+    $i = 0;
     $noloop = count($list2);
-    while($ni < count($list2)){
-        $answertwo += $list2[$ni];
-        $ni++;
+    while($i < $noloop){
+        $answertwo += $list2[$i];
+        $i++;
     }
     return $answertwo;
 }
 
 function three($list3){
     $answerthree = 0;
-    foreach($list3 as $san){
-        $answerthree += $san;
+    foreach($list3 as $i){
+        $answerthree += $i;
     }
     return $answerthree;
 }
