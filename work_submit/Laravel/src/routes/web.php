@@ -49,3 +49,6 @@ Route::post('/complete', [RegisterController::class, 'complete'])->name('complet
 // 会員トップ
 Route::get('/', [TopController::class, 'index'])->name('user.top');
 
+// /logout にアクセス → トップページにリダイレクト
+Route::get('/logout', fn() => redirect()->route('user.top'));
+

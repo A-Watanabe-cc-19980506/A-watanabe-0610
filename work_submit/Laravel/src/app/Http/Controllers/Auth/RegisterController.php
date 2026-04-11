@@ -17,30 +17,31 @@ class RegisterController extends Controller
     {
         $validated = $request->validated();
 
-        return view('auth.confirm', compact('validated'));
+        $request->session()->put('register_data', $validated);
+
+        $viewData = $validated;
+        unset($viewData['password']);
+
+        return view('auth.confirm', compact('viewData'));
     }
     public function complete(RegisterRequest $request)
-{
-    $request->validate([
-        'email' => 'required|email',
-        'password' => 'required|min:8',
-    ]);
+    {
 
-    $user = new User();
+        $user = new User();
 
-    $user->last_name_kana  = $request->last_name_kana;
-    $user->first_name_kana = $request->first_name_kana;
-    $user->last_name_kanji = $request->last_name_kanji;
-    $user->first_name_kanji = $request->first_name_kanji;
-    $user->email = $request->email;
+        $user->last_name_kana = $request->last_name_kana;
+        $user->first_name_kana = $request->first_name_kana;
+        $user->last_name_kanji = $request->last_name_kanji;
+        $user->first_name_kanji = $request->first_name_kanji;
+        $user->email = $request->email;
 
-    $user->password = Hash::make($request->password);
+        $user->password = Hash::make($request->password);
 
-    $user->role = User::ROLE_USER;
-    
-    $user->save();
+        $user->role = User::ROLE_USER;
 
-    return view('auth.complete');
-}
+        $user->save();
+
+        return view('auth.complete');
+    }
 }
 

@@ -19,6 +19,7 @@ class LoginController extends Controller
         // ===== 認証処理 =====
         if (Auth::attempt($credentials)) {
 
+        
             $request->session()->regenerate();
 
             // role によってリダイレクト先を変える

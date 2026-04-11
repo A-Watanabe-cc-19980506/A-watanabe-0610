@@ -22,9 +22,9 @@ class LoginRequest extends FormRequest
     public function messages()
     {
         return [
-            'email.required' => 'メールアドレスは必ず入力してください。',
-            'email.email' => '正しいメールアドレス形式で入力してください。',
-            'password.required' => 'パスワードは必ず入力してください。',
+            'email.required' => 'メールアドレスは必須です。',
+            'email.email' => 'メールアドレスは必須です。',
+            'password.required' => 'パスワードは必須です。',
         ];
     }
 }

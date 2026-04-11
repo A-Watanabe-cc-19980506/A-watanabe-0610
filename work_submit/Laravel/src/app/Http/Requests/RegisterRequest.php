@@ -30,10 +30,10 @@ class RegisterRequest extends FormRequest
     public function messages()
 {
     return [
-        'last_name_kana.required' => '姓（カナ）は必須です。',
-        'first_name_kana.required' => '名（カナ）は必須です。',
-        'last_name_kanji.required' => '姓は必須です。',
-        'first_name_kanji.required' => '名は必須です。',
+        'last_name_kana.required' => '姓（カナ）は必ず入力してください。',
+        'first_name_kana.required' => '名（カナ）は必ず入力してください。',
+        'last_name_kanji.required' => '姓は必ず入力してください。',
+        'first_name_kanji.required' => '名は必ず入力してください。',
         'email.required' => 'メールアドレスは必須です。',
         'email.email' => '正しいメールアドレス形式で入力してください。',
         'email.unique' => 'このメールアドレスはすでに使用されています。',

@@ -19,7 +19,6 @@
           <div class="div_w_95">
             <label class="input_label">セイ</label>
             <input class="text_input" value="{{ $validated['last_name_kana'] }}" readonly>
-            <input type="hidden" name="last_name_kana" value="{{ $validated['last_name_kana'] }}">
           </div>
           <div class="div_w_5"></div>
         </div>
@@ -29,7 +28,6 @@
           <div class="div_w_95">
             <label class="input_label">メイ</label>
             <input class="text_input" value="{{ $validated['first_name_kana'] }}" readonly>
-            <input type="hidden" name="first_name_kana" value="{{ $validated['first_name_kana'] }}">
           </div>
         </div>
       </div>
@@ -40,8 +38,7 @@
           <div class="div_w_95">
             <label class="input_label">姓</label>
             <input class="text_input" value="{{ $validated['last_name_kanji'] }}" readonly>
-            <input type="hidden" name="last_name_kanji" value="{{ $validated['last_name_kanji'] }}">
-          </div>
+            
           <div class="div_w_5"></div>
         </div>
 
@@ -50,7 +47,7 @@
           <div class="div_w_95">
             <label class="input_label">名</label>
             <input class="text_input" value="{{ $validated['first_name_kanji'] }}" readonly>
-            <input type="hidden" name="first_name_kanji" value="{{ $validated['first_name_kanji'] }}">
+ 
           </div>
         </div>
       </div>
@@ -59,8 +56,7 @@
       <label class="input_label">メールアドレス</label>
       <br>
       <input class="text_input_w100" value="{{ $validated['email'] }}" readonly>
-      <input type="hidden" name="email" value="{{ $validated['email'] }}">
-
+      
       <!-- パスワード -->
       <input type="hidden" name="password" value="{{ $validated['password'] }}">
 
