@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SampleController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\admin\AdminController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -16,7 +20,27 @@ use Illuminate\Support\Facades\Route;
 // 管理画面
 Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
   // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
+  Route::get('/', [AdminController::class, 'index'])->name('index');
   // 商品登録画面
   Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
 });
+
+  // ログイン画面
+  Route::get('/login', [AuthController::class, 'login'])->name('login');
+  // ログイン処理
+  Route::post('/login', [AuthController::class, 'loginPost'])->name('login.post');
+
+
+  // 登録画面
+  Route::match(['get', 'post'], '/register', [AuthController::class, 'showRegister'])->name('register');
+  Route::post('/register/confirm', [AuthController::class, 'confirm'])->name('register.confirm');
+  Route::post('/register/complete', [AuthController::class, 'complete'])->name('register.complete');
+
+  // ログアウト処理
+  Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+// 一般
+Route::get('/', function () {
+    return view('user.index');
+})->name('user.index');
