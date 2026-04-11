@@ -5,27 +5,20 @@
 
 #main_table {
     border-collapse: collapse;
+    text-align: center;
+    border: 1px solid gray;
 }
 
 .table_top {
-    text-align: center;
-    border: 1px solid;
-    border-color:grey;
-    text-align: center;
+    border: 1px solid gray;   
 }
 
 .table {
-    text-align: center;
-    border: 1px solid;
-    border-color:grey;
-    text-align: center;
+    border: 1px solid gray;   
 }
 
 .table_bottom {
-    text-align: center;
-    border: 1px solid;
-    border-color:grey;
-    text-align: center;
+    border: 1px solid gray;   
 }
 
 .box1 {
@@ -45,9 +38,12 @@
     text-align: center;
 }
 
+.inbox1{
+    text-align: center;
+}
+
 .main_img {
     border-radius: 10%;
-    margin: auto;  
 }
 
 .box2 {
@@ -74,80 +70,65 @@
     position: relative;
 }
 
-.div_circle_left_top {
-    position: absolute;
-    border-radius: 50%;
+.shape-circle  { 
+    border-radius: 50%; 
+    width: 100px; 
+    height: 100px; 
     background-color: lightgray;
-    height: 100px;
-    width: 100px;
 }
 
-.div_diamond_left_top {
-    position: absolute;
+.shape-diamond { 
+    width: 71.4px; 
+    height: 71.4px; 
+    transform: rotate(45deg); 
     background-color: lightgray;
-    height: 71.4px;
-    width: 71.4px;
-    transform: rotate(45deg);
-    left: 114.3px;
-    top: 14.3px;
 }
 
-.div_circle_right_top {
+.position-left-top {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+}
+
+.position-left-top1 {
+    position: absolute; 
+    top: 14.3px; 
+    left: 114.3px; 
+}
+
+.position-right-top {
+    position: absolute; 
+    top: 0; 
+    right: 0;
+}
+
+.position-right-top1 {
     position: absolute;
-    transform: rotate(45deg);
-    background-color: lightgray;
-    height: 71.4px;
-    width: 71.4px;
-    right: 14.3px;
     top: 114.3px;
+    right: 14.3px;
 }
 
-.div_diamond_right_top {
-    position: absolute;
-    background-color: lightgray;
-    height: 100px;
-    width: 100px;
-    border-radius: 50%;
-    right: 0px;
+.position-left-bottom {
+    position: absolute; 
+    bottom: 0; 
+    left: 0;
 }
 
-.div_circle_left_bottom {
+.position-left-bottom1 {
     position: absolute;
-    border-radius: 50%;
-    background-color: lightgray;
-    height: 100px;
-    width: 100px;
-    bottom: 0px;
-}
-
-.div_diamond_left_bottom {
-    position: absolute;
-    background-color: lightgray;
-    height: 71.4px;
-    width: 71.4px;
-    transform: rotate(45deg);
     left: 14.3px;
     bottom: 114.3px;
 }
-
-.div_circle_right_bottom {
-    position: absolute;
-    border-radius: 50%;
-    background-color: lightgray;
-    height: 100px;
-    width: 100px;
-    right: 0px;
-    bottom: 0px;
+.position-right-bottom {
+    position: absolute; 
+    bottom: 0; 
+    right: 0;
 }
 
-.div_diamond_right_bottom {
+.position-right-bottom1 {
     position: absolute;
-    background-color: lightgray;
-    height: 71.4px;
-    width: 71.4px;
-    transform: rotate(45deg);
-    right: 114.3px;
     bottom: 14.3px;
+    right: 114.3px;
 }
 
 .position_text_div {
