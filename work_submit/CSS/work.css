@@ -1,0 +1,120 @@
+.brock_one{
+    background-color: lightgray;
+}
+#graph,
+.th_text,
+.td_text{
+    text-align: center;
+    border: 1px solid;
+    border-collapse: collapse;
+}
+.th_text{
+    font-weight: bold;
+}
+.center_text{
+    text-align: center;
+}
+.r_text{
+    color: red;
+    font-weight: bold;
+}
+.img_set{
+    margin: auto;
+    display: block;
+    border-radius: 10%;
+}
+ul{
+    padding-left: 0;
+}
+li{
+    list-style: none;
+}
+.type:hover{
+    color: red;
+}
+.box{
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+.circle_a{
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 50%;
+    top: 0px;
+    left: 0px;
+    position: absolute;
+}
+.circle_b{
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 50%;
+    bottom: 0px;
+    left: 0px;
+    position: absolute;
+}
+.circle_c{
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 50%;
+    top: 0px;
+    right: 0px;
+    position: absolute;
+}
+.circle_d{
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 50%;
+    bottom: 0px;
+    right: 0px;
+    position: absolute;
+}
+.diamond_a{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    top: 15px;
+    left: 115px;
+    position: absolute;
+}
+.diamond_b{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    top: 115px;
+    right: 15px;
+    position: absolute;
+}
+.diamond_c{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    bottom: 15px;
+    right: 115px;
+    position: absolute;
+}
+.diamond_d{
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    bottom: 115px;
+    left: 15px;
+    position: absolute;
+}
+.box_text_group{
+    color: white;
+    text-shadow: 2px 2px black;
+    margin-top: 200px;
+    margin-left: 350px;
+    position: absolute;
+}
