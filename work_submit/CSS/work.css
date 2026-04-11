@@ -1,0 +1,139 @@
+.separate_section {
+    background-color: lightgray;
+    width: 100%;
+}
+
+#main_table {
+    border-collapse: collapse;
+    text-align: center;
+    border: 1px solid gray;
+}
+
+.table_data {
+    border: 1px solid gray;   
+}
+
+.box1 {
+    margin: 7% auto ;
+}
+.text_img {
+    text-align: center;
+}
+
+.text_decorate_red {
+    color: red;
+    font-weight: bold;
+} 
+
+.justify_img {
+    margin: auto;
+    text-align: center;
+}
+
+.inbox1{
+    text-align: center;
+}
+
+.main_img {
+    border-radius: 10%;
+}
+
+.box2 {
+    background-color: lightgray;
+    width: 100%;
+    margin: 3% auto;
+    padding-bottom: 4%;
+}
+
+.language_ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.language_li:hover {
+    color: red;
+}
+
+.top_div {
+    background-color: gray;
+    height: 500px;
+    width: 1000px;
+    margin: auto;
+    position: relative;
+}
+
+.shape-circle  { 
+    border-radius: 50%; 
+    width: 100px; 
+    height: 100px; 
+    background-color: lightgray;
+}
+
+.shape-diamond { 
+    width: 71.4px; 
+    height: 71.4px; 
+    transform: rotate(45deg); 
+    background-color: lightgray;
+}
+
+.position-left-top {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+}
+
+.position-left-top1 {
+    position: absolute; 
+    top: 14.3px; 
+    left: 114.3px; 
+}
+
+.position-right-top {
+    position: absolute; 
+    top: 0; 
+    right: 0;
+}
+
+.position-right-top1 {
+    position: absolute;
+    top: 114.3px;
+    right: 14.3px;
+}
+
+.position-left-bottom {
+    position: absolute; 
+    bottom: 0; 
+    left: 0;
+}
+
+.position-left-bottom1 {
+    position: absolute;
+    left: 14.3px;
+    bottom: 114.3px;
+}
+.position-right-bottom {
+    position: absolute; 
+    bottom: 0; 
+    right: 0;
+}
+
+.position-right-bottom1 {
+    position: absolute;
+    bottom: 14.3px;
+    right: 114.3px;
+}
+
+.position_text_div {
+    position: absolute;
+    left: 350px;
+    top: 200px;
+}
+
+.position_text {
+    color: white;
+    text-shadow: 2px 2px black;
+}
+
+.box3 {
+    margin: 7% auto 0;
+}
