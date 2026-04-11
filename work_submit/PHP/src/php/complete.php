@@ -4,8 +4,6 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     header('Location:work.php');
     exit;
 }
-$_SESSION = [];
-session_destroy();
 ?>
 <!DOCTYPE html>
 <html>
@@ -22,3 +20,6 @@ session_destroy();
     <a href="work.php" class="topback">トップへ戻る</a>
 </body>
 </html>
+<?php
+unset($_SESSION['form']); 
+?>
