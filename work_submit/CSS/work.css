@@ -1,4 +1,4 @@
-.brock_one{
+.brock_one {
     background-color: lightgray;
 }
 #graph,
@@ -8,113 +8,106 @@
     border: 1px solid;
     border-collapse: collapse;
 }
-.th_text{
+.th_text {
     font-weight: bold;
 }
-.center_text{
+.center_text {
     text-align: center;
 }
-.r_text{
+.r_text {
     color: red;
     font-weight: bold;
 }
-.img_set{
+.img_set {
     margin: auto;
     display: block;
     border-radius: 10%;
 }
-ul{
+ul {
     padding-left: 0;
 }
-li{
+li {
     list-style: none;
 }
-.type:hover{
+.type:hover {
     color: red;
 }
-.box{
+.box {
     width: 1000px;
     height: 500px;
     background-color: gray;
     margin: auto;
     position: relative;
 }
-.circle_a{
+.circle {
     width: 100px;
     height: 100px;
     background-color: lightgray;
     border-radius: 50%;
+}
+.circle_a {
+    position: absolute;
     top: 0px;
     left: 0px;
-    position: absolute;
 }
-.circle_b{
-    width: 100px;
-    height: 100px;
-    background-color: lightgray;
-    border-radius: 50%;
+.circle_b {
+    position: absolute;
     bottom: 0px;
     left: 0px;
-    position: absolute;
 }
-.circle_c{
-    width: 100px;
-    height: 100px;
-    background-color: lightgray;
-    border-radius: 50%;
+.circle_c {
+    position: absolute;
     top: 0px;
     right: 0px;
-    position: absolute;
 }
-.circle_d{
-    width: 100px;
-    height: 100px;
-    background-color: lightgray;
-    border-radius: 50%;
+.circle_d {
+    position: absolute;
     bottom: 0px;
     right: 0px;
-    position: absolute;
 }
-.diamond_a{
+.diamond {
     width: 71px;
     height: 71px;
     background-color: lightgray;
     transform: rotate(45deg);
+}
+.diamond_a {
+    position: absolute;
     top: 15px;
     left: 115px;
-    position: absolute;
 }
-.diamond_b{
-    width: 71px;
-    height: 71px;
-    background-color: lightgray;
-    transform: rotate(45deg);
+.diamond_b {
+    position: absolute;
     top: 115px;
     right: 15px;
-    position: absolute;
 }
-.diamond_c{
-    width: 71px;
-    height: 71px;
-    background-color: lightgray;
-    transform: rotate(45deg);
+.diamond_c {
+    position: absolute;
     bottom: 15px;
     right: 115px;
-    position: absolute;
 }
-.diamond_d{
-    width: 71px;
-    height: 71px;
-    background-color: lightgray;
-    transform: rotate(45deg);
+.diamond_d {
+    position: absolute;
     bottom: 115px;
     left: 15px;
-    position: absolute;
 }
-.box_text_group{
+.box_text_group {
     color: white;
     text-shadow: 2px 2px black;
-    margin-top: 200px;
-    margin-left: 350px;
+}
+.box_text_a {
+    top: 217px;
+    left: 350px;
     position: absolute;
+}
+.box_text_b {
+    top: 254px;
+    left: 350px;
+    position: absolute;
+}
+.img_tag {
+    margin-top: 30px;
+}
+.other {
+    margin-top: 40px;
 }
