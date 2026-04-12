@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>HTMLをCSSで装飾してみよう！</title>
+        <link rel="stylesheet" href="work.css">
+    </head>
+    <body>
+        <div class="block_one">
+            <h2 class="table_tag">tableを装飾してみよう</h2>
+            <table id="graph">
+                <thead>
+                    <tr>
+                        <th class="th_text">名前</th>
+                        <th class="th_text">年齢</th>
+                        <th class="th_text">出身</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="td_text">田中</td>
+                        <td class="td_text">20</td>
+                        <td class="td_text">東京</td>
+                    </tr>
+                    <tr>
+                        <td class="td_text">山田</td>
+                        <td class="td_text">30</td>
+                        <td class="td_text">大阪</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <h2 class="img_tag">imgを装飾してみよう</h2>
+        <div class="center_text">
+            <p>画像が表示されない場合の
+                <span class="r_text">alt</span>
+                も設定してください。
+            </p>
+            <img class="img_set" src="img/code.jpg" alt="sample_photo">
+        </div>
+        <div class="block_one">
+            <h2>ulを装飾してみよう</h2>
+            <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+            <ul>
+                <li>
+                    <span class="type">HTML</span>
+                </li>
+                <li>
+                    <span class="type">CSS</span>
+                </li>
+                <li>
+                    <span class="type">Javascript</span>
+                </li>
+            </ul>
+        </div>
+        <h2>要素を配置してみよう</h2>
+        <div class="box">
+            <!--丸-->
+            <span class="circle circle_a"></span>
+            <span class="circle circle_b"></span>
+            <span class="circle circle_c"></span>
+            <span class="circle circle_d"></span>
+            <!--ひし形-->
+            <span class="diamond diamond_a"></span>
+            <span class="diamond diamond_b"></span>
+            <span class="diamond diamond_c"></span>
+            <span class="diamond diamond_d"></span>
+            <!--テキスト-->
+            <span class="box_text_group box_text_a">各要素のpxは自由に指定してください。</span>
+            <span class="box_text_group box_text_b">一番大きいdivの横幅と円の直径は10:1です。</span>
+        </div>
+        <p class="other">他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+    </body>
+</html>

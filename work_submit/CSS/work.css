@@ -1,0 +1,111 @@
+.block_one {
+    background-color: lightgray;
+    width: 100%;
+}
+#graph,
+.th_text,
+.td_text{
+    text-align: center;
+    border: 1px solid;
+    border-collapse: collapse;
+}
+.th_text {
+    font-weight: bold;
+}
+.center_text {
+    text-align: center;
+}
+.r_text {
+    color: red;
+    font-weight: bold;
+}
+.img_set {
+    margin: auto;
+    display: block;
+    border-radius: 10%;
+}
+ul {
+    padding-left: 0;
+}
+li {
+    list-style: none;
+}
+.type:hover {
+    color: red;
+}
+.box {
+    width: 1000px;
+    height: 500px;
+    background-color: gray;
+    margin: auto;
+    position: relative;
+}
+.circle {
+    width: 100px;
+    height: 100px;
+    background-color: lightgray;
+    border-radius: 50%;
+    position: absolute;
+}
+.circle_a {
+    top: 0px;
+    left: 0px;
+}
+.circle_b {
+    bottom: 0px;
+    left: 0px;
+}
+.circle_c {
+    top: 0px;
+    right: 0px;
+}
+.circle_d {
+    bottom: 0px;
+    right: 0px;
+}
+.diamond {
+    width: 71px;
+    height: 71px;
+    background-color: lightgray;
+    transform: rotate(45deg);
+    position: absolute
+}
+.diamond_a {
+    top: 15px;
+    left: 115px;
+}
+.diamond_b {
+    top: 115px;
+    right: 15px;
+}
+.diamond_c {
+    bottom: 15px;
+    right: 115px;
+}
+.diamond_d {
+    bottom: 115px;
+    left: 15px;
+}
+.box_text_group {
+    color: white;
+    text-shadow: 2px 2px black;
+}
+.box_text_a {
+    top: 217px;
+    left: 350px;
+    position: absolute;
+}
+.box_text_b {
+    top: 254px;
+    left: 350px;
+    position: absolute;
+}
+.img_tag {
+    margin-top: 30px;
+}
+.other {
+    margin-top: 40px;
+}
+.img_set {
+    margin-bottom: 48px;
+}
