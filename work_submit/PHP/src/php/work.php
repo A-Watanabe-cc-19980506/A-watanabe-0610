@@ -3,7 +3,7 @@ session_start();
 // セッションから入力値とエラーの取得
 $input = $_SESSION['input'] ?? [];
 $errors = $_SESSION['errors'] ?? [];
-
+$_SESSION['input'] = $_POST;
 // 年齢リスト
 $ages = [
     0 => "選択してください",
@@ -15,9 +15,8 @@ $ages = [
     6 => "60～69歳",
     7 => "70歳以上",
 ];
-// セッションから一度削除
+// セッションから削除
 unset($_SESSION['errors']);
-unset($_SESSION['input']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -226,7 +225,7 @@ unset($_SESSION['input']);
                     </div>
                     <div class="form_content">
                         <input class="form_input" type="text" name="name" value="<?= htmlspecialchars($input['name'] ?? '') ?>" maxlength="30" required><br>
-                        <?php if (isset($errors['name'])): ?>
+                        <?php if (!empty($errors['name'])): ?>
                             <p class="error"><?= htmlspecialchars($errors['name']) ?></p>
                         <?php endif; ?>
                     </div>
@@ -237,16 +236,19 @@ unset($_SESSION['input']);
                         <strong>ご年齢</strong>
                     </div>
                     <div class="form_content">
-                        <select class="form_select" type="select" name="age" required>
+                        <select class="form_select" name="age" required>
                             <?php
                             foreach ($ages as $key => $value) {
-                            $age .= "<option>".$value."</option>";
+                                if($value == ($input['age'] ?? '')) {
+                                    echo "<option value='$value' selected>".htmlspecialchars($value)."</option>";
+                                }else{
+                                    echo "<option value='$value'>".htmlspecialchars($value)."</option>";
+                                }
                             }
-                            echo $age;
                             ?>
                         </select>
                         <?php
-                        if (isset($errors['age'])): ?>
+                        if (!empty($errors['age'])): ?>
                             <p class="error"><?= htmlspecialchars($errors['age']) ?></p>
                         <?php endif; ?>
                     </div>
@@ -258,11 +260,13 @@ unset($_SESSION['input']);
                     </div>
                     <div class="form_content">
                         <div>
-                            <input class="form_radio" id="radio1" type="radio" name="gender" value="0" required>
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="0"
+                            <?= ($input['gender'] ?? '') === '0' ? 'checked' : '' ?> required>
                             <label for="radio1">男性</label>
                         </div>
                         <div>
-                            <input class="form_radio" id="radio2" type="radio" name="gender" value="1" required>
+                            <input class="form_radio" id="radio2" type="radio" name="gender" value="1"
+                            <?= ($input['gender'] ?? '') === '1' ? 'checked' : '' ?> required>
                             <label for="radio2">女性</label>
                             <?php if (isset($errors['gender'])): ?>
                             <p class="error"><?= htmlspecialchars($errors['gender']) ?></p>

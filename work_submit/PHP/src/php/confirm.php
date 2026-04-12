@@ -1,15 +1,26 @@
 <?php
 session_start();
+// POSTが空じゃないときにSESSIONの保存
+if (!empty($_POST)) {
+    $_SESSION['input'] = $_POST;
+}
+// セッションから入力値とエラーの取得
+$input = $_SESSION['input'] ?? [];
+$errors = $_SESSION['errors'] ?? [];
 // データの受け取り
 $name    = $_POST['name'] ?? '';
 $age     = $_POST['age'] ?? '';
 $gender  = $_POST['gender']  ?? '';
 $content = $_POST['content'] ?? '';
-
+// リクエストがPOSTメソッド以外の時は最初の画面にリダイレクト
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    header('Location: work.php');
+    exit;
+}
 // バリテーション
 $errors = [];
 //　名前
-if ($name === '') {
+if (trim($name) === '') {
     $errors['name'] = "この項目は必須です。";
 }elseif (mb_strlen($name) > 30) {
     $errors['name'] = "30文字以内で入力してください。";
@@ -38,7 +49,8 @@ if (count($errors) > 0) {
     // リダイレクト
     header("Location: work.php#3_link");
 }
-
+// 空白を改行にして出力
+$origin_text = nl2br(htmlspecialchars($_POST['content']));
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -58,7 +70,7 @@ if (count($errors) > 0) {
                     </div>
                     <div class="form_content">
                         <p name="content" style="white-space: normal">
-                            <?php echo $_POST['name'] ?>
+                            <?php echo htmlspecialchars($_POST['name']) ?>
                         </p>
                     </div>
                 </div>
@@ -69,7 +81,7 @@ if (count($errors) > 0) {
                     </div>
                     <div class="form_content">
                         <p>
-                        <?php echo $_POST['age'] ?>
+                        <?php echo htmlspecialchars($_POST['age']) ?>
                         </p>
                     </div>
                 </div>
@@ -80,7 +92,7 @@ if (count($errors) > 0) {
                     </div>
                     <div class="form_content">
                         <p>
-                        <?php echo $_POST['gender'] === '0' ? '男性' : '女性' ?>
+                        <?php echo htmlspecialchars($_POST['gender']) === '0' ? '男性' : '女性' ?>
                         </p>
                     </div>
                 </div>
@@ -91,7 +103,7 @@ if (count($errors) > 0) {
                     </div>
                     <div class="form_content">
                         <p>
-                            <?php echo $_POST['content'] ?>
+                            <?php echo $origin_text ?>
                         </p>
                     </div>
                 </div>
@@ -99,7 +111,7 @@ if (count($errors) > 0) {
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
                 <input class="form_button" name="confirm" type="submit" value="送信">
-                <input class="form_button" onclick=history.back() type="button" value="戻る">
+                <input class="form_button" name="back" type="submit" value="戻る">
             </div>
         </form>
     </div>

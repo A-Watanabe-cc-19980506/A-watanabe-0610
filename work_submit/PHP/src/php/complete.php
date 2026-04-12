@@ -5,6 +5,13 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: work.php');
     exit;
 }
+// 戻るボタンを押したときにフォームの内容を一時セッションに保存して入力画面に戻る
+if (isset($_POST['back'])) {
+    header('Location: work.php#3_link');
+    exit;
+}
+// 完了時データ削除
+unset($_SESSION['input']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
