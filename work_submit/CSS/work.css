@@ -1,5 +1,6 @@
 .block_one {
     background-color: lightgray;
+    width: 100%;
 }
 #graph,
 .th_text,
@@ -44,24 +45,21 @@ li {
     height: 100px;
     background-color: lightgray;
     border-radius: 50%;
+    position: absolute;
 }
 .circle_a {
-    position: absolute;
     top: 0px;
     left: 0px;
 }
 .circle_b {
-    position: absolute;
     bottom: 0px;
     left: 0px;
 }
 .circle_c {
-    position: absolute;
     top: 0px;
     right: 0px;
 }
 .circle_d {
-    position: absolute;
     bottom: 0px;
     right: 0px;
 }
@@ -70,24 +68,21 @@ li {
     height: 71px;
     background-color: lightgray;
     transform: rotate(45deg);
+    position: absolute
 }
 .diamond_a {
-    position: absolute;
     top: 15px;
     left: 115px;
 }
 .diamond_b {
-    position: absolute;
     top: 115px;
     right: 15px;
 }
 .diamond_c {
-    position: absolute;
     bottom: 15px;
     right: 115px;
 }
 .diamond_d {
-    position: absolute;
     bottom: 115px;
     left: 15px;
 }
