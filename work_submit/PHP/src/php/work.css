@@ -143,17 +143,9 @@ html {
     opacity: 1;
     animation: fadeIn 1s ease-out forwards;
 }
-@keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-}
 .circle_title_after_2 {
     opacity: 1;
     animation: fadeIn 3s ease-out forwards;
-}
-@keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
 }
 .circle_title_after_3 {
     opacity: 1;

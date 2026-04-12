@@ -1,5 +1,10 @@
 <?php
 session_start();
+// トークンの設定
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$token = $_SESSION['csrf_token'];
 // セッションから入力値とエラーの取得
 $input = $_SESSION['input'] ?? [];
 $errors = $_SESSION['errors'] ?? [];
@@ -41,7 +46,7 @@ unset($_SESSION['errors']);
                 </li>
                 <li class="global_link">
                     <a href="#2_link" class="global_anchor">果物紹介</a>
-                </li class="global_link">
+                </li>
                 <li class="global_link">
                     <a href="#3_link" class="global_anchor">お問い合わせ</a>
                 </li>
@@ -239,10 +244,10 @@ unset($_SESSION['errors']);
                         <select class="form_select" name="age" required>
                             <?php
                             foreach ($ages as $key => $value) {
-                                if($value == ($input['age'] ?? '')) {
-                                    echo "<option value='$value' selected>".htmlspecialchars($value)."</option>";
+                                if($key == ($input['age'] ?? '')) {
+                                    echo "<option value='" . $key . "' selected>" . htmlspecialchars($value) . "</option>";
                                 }else{
-                                    echo "<option value='$value'>".htmlspecialchars($value)."</option>";
+                                    echo "<option value='" . $key . "'>" . htmlspecialchars($value) . "</option>";
                                 }
                             }
                             ?>
@@ -291,6 +296,7 @@ unset($_SESSION['errors']);
             <div class="button_div">
                 <input class="form_button" name="confirm" type="submit" value="送信">
             </div>
+            <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
         </form>
     </div>
     <footer>

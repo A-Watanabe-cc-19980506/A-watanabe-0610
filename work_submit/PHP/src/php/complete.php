@@ -10,8 +10,6 @@ if (isset($_POST['back'])) {
     header('Location: work.php#3_link');
     exit;
 }
-// 完了時データ削除
-unset($_SESSION['input']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -24,3 +22,8 @@ unset($_SESSION['input']);
     <h2 class="ThanksText">お問い合わせいただき、誠にありがとうございました。</h2>
     <a href="work.php">トップへ戻る</a>
 </body>
+<!-- セッションのリセット -->
+<?php
+session_unset();
+session_destroy();
+?>

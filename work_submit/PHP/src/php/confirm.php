@@ -17,6 +17,13 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: work.php');
     exit;
 }
+// トークンが違うとリダイレクト
+if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
+    header('Location: work.php');
+    exit;
+}
+// 空白を改行にして出力
+$origin_text = nl2br(htmlspecialchars($_POST['content']));
 // バリテーション
 $errors = [];
 //　名前
@@ -25,10 +32,10 @@ if (trim($name) === '') {
 }elseif (mb_strlen($name) > 30) {
     $errors['name'] = "30文字以内で入力してください。";
 }
-
 // 年齢
-if ($age === "選択してください") {
-    $errors['age'] = "年齢を選択してください。";
+$allowedAges = [1,2,3,4,5,6,7];
+if (!in_array((int)$age, $allowedAges, true)) {
+    $errors["age"] = "年齢を選択してください。";
 }
 
 // 性別
@@ -48,9 +55,8 @@ if (count($errors) > 0) {
     $_SESSION['input'] = $_POST;
     // リダイレクト
     header("Location: work.php#3_link");
+    exit;
 }
-// 空白を改行にして出力
-$origin_text = nl2br(htmlspecialchars($_POST['content']));
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -92,7 +98,13 @@ $origin_text = nl2br(htmlspecialchars($_POST['content']));
                     </div>
                     <div class="form_content">
                         <p>
-                        <?php echo htmlspecialchars($_POST['gender']) === '0' ? '男性' : '女性' ?>
+                        <?php $genderValue = $_SESSION['input']['gender'] ?? '';
+                        if ($genderValue === '0') {
+                            echo '男性';
+                        }elseif ($genderValue === '1') {
+                            echo '女性';
+                        }
+                        ?>
                         </p>
                     </div>
                 </div>
