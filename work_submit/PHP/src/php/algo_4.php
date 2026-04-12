@@ -4,9 +4,8 @@
 フィボナッチ数列は、1つ目の数が0、2つ目の数が1、で3つ目からは前の2つの数を足した値になります。
 例えばはじめの10個は0,1,1,2,3,5,8,13,21,34です。
 */
-
 $fibo = [0, 1];
-for ($number = 2; $number < 102; $number++){
+for ($number = 2; $number < 100; $number++){
     $fibo[$number] = $fibo[$number-1] + $fibo[$number-2];
 }
-echo $fibo[101];
+echo array_sum($fibo);
