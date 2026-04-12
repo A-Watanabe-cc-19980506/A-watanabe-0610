@@ -198,6 +198,10 @@ comments:
   - `python3` 利用時: `python3 -c "import yaml,json,sys; print(json.dumps(yaml.safe_load(open('pr$1_review.yaml'))))" | gh api ... --input -`
 - `event` を省略することで pending 状態になる。`review_id` をユーザーに報告して確認を得てから送信する
 - 確認なしに `events` エンドポイントで送信してはならない
+- **送信前に YAML が更新された場合は必ず再作成する**: ユーザーが `pr$1_review.yaml` を編集した場合、既存の pending レビューは古い内容のままである。送信前に以下を実行する:
+  1. 旧 pending レビューを削除: `gh api --method DELETE repos/{owner}/{repo}/pulls/$1/reviews/{review_id}`
+  2. 更新後の YAML から新規 pending レビューを作成し直す
+  3. 新しい `review_id` をユーザーに報告して送信確認を取る
 
 ## pending コメントの編集
 
