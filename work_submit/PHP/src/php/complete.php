@@ -4,6 +4,11 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     header('Location:work.php');
     exit;
 }
+if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
+    header('Location: work.php');
+    exit;
+}
+session_destroy();
 ?>
 <!DOCTYPE html>
 <html>
@@ -20,6 +25,3 @@ if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     <a href="work.php" class="topback">トップへ戻る</a>
 </body>
 </html>
-<?php
-unset($_SESSION['form']); 
-?>
