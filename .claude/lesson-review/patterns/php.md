@@ -193,17 +193,19 @@ $contact = $_SESSION['contact'];
 // INSERT処理
 // ...
 
-// OK: 完了後はセッションをリセット
+// OK: 完了後はセッションを破棄する
+session_unset();
 session_destroy();
 ```
 
-`session_destroy()` で全セッションデータを破棄する（`$_SESSION = []` への空配列代入は非推奨）。
+`$_SESSION = []` はスーパーグローバル変数を直接上書きするだけで、セッション API を介さない。`session_unset()` はセッション API を通じて解放する正規の手段なのでこちらを使う。
+本番では Cookie の明示的な削除も必要だが、本カリキュラムでは上記2ステップで十分。
 
 #### チェックポイント
 
 - 完了画面表示後に入力画面へ戻っても入力値がフォームに残っていないか
-- `session_destroy()` が呼ばれているか
-- セッションのリセット方法が正しいか（`$_SESSION = []` への代入は避ける）
+- `session_unset()` → `session_destroy()` の順で呼ばれているか
+- `$_SESSION = []` への直接代入を使っていないか
 
 ---
 
@@ -258,6 +260,10 @@ $ageOptions = [
 
 配列で管理することでバリデーションのallowedリストとも共用できる。
 
+**value に数値を使う理由**
+
+`<option value="男性">` のように表示文字列をそのまま value にすると、表示テキストを変えるだけでバリデーションや DB のデータも壊れる。数値を value にしておけば「表示ラベル (PHP 配列) を直せばよい」「DB には数値で保存できる」と関心が分離できる。
+
 #### チェックポイント
 
 - 年齢・性別の選択肢がPHPの配列と `foreach` で生成されているか
@@ -278,22 +284,27 @@ $ageOptions = [
 
 #### CSRFトークンの未実装
 
-**間違い方**
+> ファイル名は実際の PR のファイル名に合わせて書き換えること。
 
-```html
-<!-- NG: トークンなしのフォーム -->
-<form action="confirm.php" method="post">
-  ...
-</form>
+**コメント例**
 
-<!-- NG: トークンのhiddenフィールドはあるが値が空 -->
-<input type="hidden" name="token" value="">
-```
+````
+フォームにCSRFトークンを実装してください。
 
-**修正案**
+CSRF = 外部のサイトから不正な通信を送りつける攻撃
+CSRF トークン = それを防ぐ、合言葉的な文字列
+
+対応は次の 3 ステップです。
+
+1. `work.php` でトークンを生成してセッションに保存する
+2. フォーム内にトークンを埋め込む (`<input type="hidden">` でユーザーには見えなくする)
+3. `confirmation.php` の先頭でトークンを照合し、不一致なら `work.php` へリダイレクトする
+
+<details>
+<summary>実装の流れ</summary>
 
 ```php
-// input.php の session_start() 直後
+// work.php の session_start() 直後
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -301,16 +312,20 @@ $token = $_SESSION['csrf_token'];
 ```
 
 ```html
+<!-- confirmation.php の送信フォームに追加 -->
 <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
 ```
 
 ```php
-// confirm.php のバリデーション前に追加
+// complete.php のPOSTチェック直後
 if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
-    header('Location: input.php');
+    header('Location: work.php');
     exit;
 }
 ```
+
+</details>
+````
 
 ---
 
