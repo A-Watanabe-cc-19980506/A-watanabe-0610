@@ -1,4 +1,4 @@
-.brock_one {
+.block_one {
     background-color: lightgray;
 }
 #graph,
@@ -110,4 +110,7 @@ li {
 }
 .other {
     margin-top: 40px;
+}
+.img_set {
+    margin-bottom: 48px;
 }
