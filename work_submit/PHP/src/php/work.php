@@ -1,11 +1,21 @@
 <?php
 session_start();
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$token = $_SESSION['csrf_token'];
+
 $error = $_SESSION['error']??[];
 unset($_SESSION['error']);
 $name = $_SESSION['form']['name'] ?? '';
 $age = $_SESSION['form']['age'] ?? '';
 $gender = $_SESSION['form']['gender'] ?? '';
 $inquiry = $_SESSION['form']['inquiry'] ?? '';
+
+$genders = [
+    '1' => '男性',
+    '2' => '女性',
+];
 ?>
 
 <html lang="Ja">
@@ -212,7 +222,7 @@ $inquiry = $_SESSION['form']['inquiry'] ?? '';
                     <input type="text" name="name" required maxlength="30"
                     value = "<?php echo htmlspecialchars($name);?>">
                 <?php if(isset($error['name'])): ?>
-                    <P class="errormsg"><?php echo $error['name'];?></p>
+                    <P class="errormsg"><?php echo htmlspecialchars($error['name'], ENT_QUOTES, 'UTF-8');?></p>
                 <?php endif; ?>
                 </div>
             </div>
@@ -229,23 +239,23 @@ $inquiry = $_SESSION['form']['inquiry'] ?? '';
                         <option value="7" <?php if($age === '7') echo 'selected';?>>70歳以上</option>
                     </select>
                     <?php if(isset($error['age'])): ?>
-                    <P class="errormsg"><?php echo $error['age'];?></p>
+                    <P class="errormsg"><?php echo htmlspecialchars($error['age'], ENT_QUOTES, 'UTF-8');?></p>
                 <?php endif; ?>
                 </div>
             </div>
             <div class="threeseven">
                 <h3>性別</h3>
                     <div class="sevenright">
-                        <label><input type="radio" name="gender" value="男性" required
-                            <?php if($gender === '男性') echo 'checked'; ?>>
+                        <label><input type="radio" name="gender" value="1" required
+                            <?php if($gender === '1') echo 'checked'; ?>>
                             男性
                         </label>
-                        <label><input type="radio" name="gender" value="女性"
-                            <?php if($gender === '女性') echo 'checked'; ?>>
+                        <label><input type="radio" name="gender" value="2"
+                            <?php if($gender === '2') echo 'checked'; ?>>
                             女性
                         </label>
                         <?php if(isset($error['gender'])): ?>
-                    <P class="errormsg"><?php echo $error['gender'];?></p>
+                    <P class="errormsg"><?php echo htmlspecialchars($error['gender'], ENT_QUOTES, 'UTF-8');?></p>
                 <?php endif; ?>
                     </div>
                 </div>
@@ -254,7 +264,7 @@ $inquiry = $_SESSION['form']['inquiry'] ?? '';
                     <div class="sevenright">
                         <textarea name="inquiry" required maxlength="1000"><?php echo htmlspecialchars($inquiry);?></textarea>
                         <?php if(isset($error['inquiry'])): ?>
-                            <P class="errormsg"><?php echo $error['inquiry'];?></p>
+                            <P class="errormsg"><?php echo htmlspecialchars($error['inquiry'], ENT_QUOTES, 'UTF-8');?></p>
                         <?php endif; ?>
                     </div>
                 </div>
