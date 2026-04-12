@@ -1,5 +1,6 @@
 <?php
 session_start();
+$token = $_SESSION['csrf_token']??'';
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     header('Location:work.php');
     exit;
@@ -13,25 +14,36 @@ $ages = [
     '6' =>"60~69歳",
     '7' =>"70歳以上",
 ];
+$genders = [
+    '1' => '男性',
+    '2' => '女性',
+];
 
-if ($_SERVER['REQUEST_METHOD']=== 'POST'):
-    $error = [];
-    foreach (['name','age','gender','inquiry']as $empty){
-        if (empty($_POST[$empty] ?? '')){
-            $error[$empty] = "この項目は必須です。";
-        }
+$error = [];
+foreach (['name','inquiry']as $empty){
+    if (empty($_POST[$empty] ?? '')){
+        $error[$empty] = "この項目は必須です。";
     }
-    if(!empty($_POST['name']) && mb_strlen($_POST['name']) > 30) {
-        $error['name'] = "30文字以内で入力してください。";
-    }
-    if(!empty($_POST['inquiry']) && mb_strlen($_POST['inquiry'])> 1000 ){
-        $error['inquiry'] = "1000文字以内で入力してください。";
-    }
-    if(!empty($error)){
-        $_SESSION['error'] = $error;
-        header("Location: work.php#form");
-        exit;
-    }
+}
+if(!empty($_POST['name']) && mb_strlen($_POST['name']) > 30) {
+    $error['name'] = "30文字以内で入力してください。";
+}
+$allowedAges    = [1, 2, 3, 4, 5, 6, 7];
+if (!in_array((int)($_POST['age'] ?? 0), $allowedAges, true)) {
+$error['age'] = 'この項目は必須です。';
+}
+$allowedGenders = [1, 2];
+if (!in_array((int)($_POST['gender'] ?? 0), $allowedGenders, true)) {
+$error['gender'] = 'この項目は必須です。';
+}
+if(!empty($_POST['inquiry']) && mb_strlen($_POST['inquiry'])> 1000 ){
+    $error['inquiry'] = "1000文字以内で入力してください。";
+}
+if(!empty($error)){
+    $_SESSION['error'] = $error;
+    header("Location: work.php#form");
+    exit;
+}
 $_SESSION['form'] = $_POST;
 $take = $_SESSION['form'];
 $name = $take["name"];
@@ -68,7 +80,7 @@ $inquiry = $take["inquiry"];
         <div class="threeseven">
             <h3>性別</h3>
             <div class="sevenright">
-                <?php echo htmlspecialchars($gender);?>
+                <?php echo htmlspecialchars($genders[(int)$gender]??'');?>
                 </div>
         </div>
         <div class="threeseven last">
@@ -82,6 +94,7 @@ $inquiry = $take["inquiry"];
     <div class="button">
     <form action="complete.php" method="post">
         <button type="submit" name="send">送信</button>
+        <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
 </form>
     <form action="work.php#form" method="post">
         <button type="submit" name="back">戻る</button>
@@ -89,4 +102,3 @@ $inquiry = $take["inquiry"];
     </div>
 </body>
 </html>
-<?php endif; ?>
