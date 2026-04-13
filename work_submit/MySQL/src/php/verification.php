@@ -1,9 +1,5 @@
 <?php
     session_start();
-    if ( $_SERVER["REQUEST_METHOD"] == 'GET' ) {
-        header("Location:work.php#ask_link");
-        exit();
-    }
     if ( $_SERVER["REQUEST_METHOD"] != 'POST' ) {
         header("Location:work.php#ask_link");
         exit();
