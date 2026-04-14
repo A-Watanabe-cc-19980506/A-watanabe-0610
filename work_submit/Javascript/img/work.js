@@ -21,15 +21,23 @@ document.querySelectorAll('.js-scroll-fade').forEach(el => {
 const buttons = document.querySelectorAll('.select_button');
 const contents = document.querySelectorAll('.slider_div');
 buttons.forEach((button , index)=>{
-    console.log('選択されたindex:',index);
     button.addEventListener('click',()=>{
         contents.forEach(content=>{
             content.style.display='none';
         });
         const target = document.getElementById(`list_${index +1}`);
-        console.log('取得したターゲット要素:', target);
         if(target){
             target.style.display = 'flex';
         }
+    });
+});
+const navLink = document.querySelectorAll('.global_anchor');
+const navInput = document.getElementById('nav-input');
+navLink.forEach(link =>{
+    link.addEventListener('click',()=>{
+        navInput.checked = false;
+        ham.classList.remove('active');
+        nav.classList.remove('active');
+        console.log('activeクラスを削除しました');
     });
 });
