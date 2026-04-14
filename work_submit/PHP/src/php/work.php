@@ -69,7 +69,7 @@ unset($_SESSION['errors']);
                 </li>
                 <li class="global_link">
                     <a href="#2_link" class="global_anchor">果物紹介</a>
-                </li class="global_link">
+                </li>
                 <li class="global_link">
                     <a href="#3_link" class="global_anchor">お問い合わせ</a>
                 </li>
