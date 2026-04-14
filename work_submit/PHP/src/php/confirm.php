@@ -136,6 +136,7 @@ if (count($errors) > 0) {
                 <input class="form_button" name="confirm" type="submit" value="送信">
                 <input class="form_button" name="back" type="submit" value="戻る">
             </div>
+            <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
         </form>
     </div>
 </body>
