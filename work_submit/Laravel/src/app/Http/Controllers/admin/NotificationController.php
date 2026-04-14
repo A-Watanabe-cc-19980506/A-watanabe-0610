@@ -22,12 +22,7 @@ class NotificationController extends Controller
 
     public function store(StoreNotificationRequest $request)
     {
-        News::create([
-            'title' => $request->title,
-            'body' => $request->body,
-            'start_date' => $request->start_date,
-            'end_date' => $request->end_date,
-        ]);
+        News::create($request->validated());
 
         return redirect()->route('admin.notifications.index')
             ->with('success', 'お知らせを登録しました');
@@ -48,13 +43,7 @@ class NotificationController extends Controller
     public function update(UpdateNotificationRequest $request, $id)
     {
         $notification = News::findOrFail($id);
-
-        $notification->update([
-            'title' => $request->title,
-            'body' => $request->body,
-            'start_date' => $request->start_date,
-            'end_date' => $request->end_date,
-        ]);
+        $notification->update($request->validated());
 
         return redirect()->route('admin.notifications.index')
             ->with('success', 'お知らせを更新しました');

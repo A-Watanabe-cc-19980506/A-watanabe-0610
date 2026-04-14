@@ -15,7 +15,7 @@
         <div class="notification_item">
             <span class="notification_date">{{ $notification->start_date }}</span>
             <a href="{{ route('notification.show', $notification->id) }}">
-                {{ $notification->title }}
+                {{ Str::limit($notification->title, 20, '…') }}
             </a>
         </div>
         @endforeach

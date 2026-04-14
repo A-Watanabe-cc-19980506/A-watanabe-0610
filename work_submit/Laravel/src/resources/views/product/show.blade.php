@@ -103,28 +103,32 @@
 
     @auth
     <script>
-        document.getElementById('favorite_btn').addEventListener('click', function() {
+        let isProcessing = false;
+
+        document.getElementById('favorite_btn').addEventListener('click', async function() {
+            if (isProcessing) return;
+            isProcessing = true;
+
             const productId = this.dataset.productId;
             const icon = document.getElementById('fav_icon');
             const isOn = icon.classList.contains('fav_on');
 
-            if (isOn) {
-                fetch(`/favorites/${productId}`, {
+            try {
+                if (isOn) {
+                    const res = await fetch(`/favorites/${productId}`, {
                         method: 'DELETE',
                         headers: {
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                             'Content-Type': 'application/json',
                         },
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.status === 'removed') {
-                            icon.classList.remove('fav_on');
-                            icon.style.color = '';
-                        }
                     });
-            } else {
-                fetch('/favorites', {
+                    const data = await res.json();
+                    if (data.status === 'removed') {
+                        icon.classList.remove('fav_on');
+                        icon.style.color = '';
+                    }
+                } else {
+                    const res = await fetch('/favorites', {
                         method: 'POST',
                         headers: {
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
@@ -133,13 +137,17 @@
                         body: JSON.stringify({
                             product_id: productId
                         }),
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.status === 'added') {
-                            icon.classList.add('fav_on');
-                        }
                     });
+                    const data = await res.json();
+                    if (data.status === 'added') {
+                        icon.classList.add('fav_on');
+                    }
+                }
+            } catch (error) {
+                console.error('エラーが発生しました', error);
+                alert('エラーが発生しました。もう一度お試しください。');
+            } finally {
+                isProcessing = false;
             }
         });
     </script>

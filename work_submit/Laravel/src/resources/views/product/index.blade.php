@@ -92,8 +92,8 @@
                                 <img src="{{ asset('storage/' . $product->image_path) }}" class="product_img">
                             </div>
                             <div class="product_bottom">
-                                <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
-                                <span class="product_price">¥{{ number_format($product->price) }}</span>
+                                <span class="product_name">{{ Str::limit($product->name, 10, '…') }}</span>&nbsp;&nbsp;
+                                <span class="product_price">¥{{ number_format($product->taxed_price) }}(税込)</span>
                             </div>
                         </div>
                     </a>
@@ -116,8 +116,8 @@
                                 <img src="{{ asset('storage/' . $favorite->product->image_path) }}" class="product_img">
                             </div>
                             <div class="product_bottom">
-                                <span>{{ $favorite->product->name }}</span>&nbsp;&nbsp;
-                                <span class="product_price">¥{{ number_format($favorite->product->price) }}</span>
+                                <span>{{ Str::limit($favorite->product->name, 10, '…') }}</span>&nbsp;&nbsp;
+                                <span class="product_price">¥{{ number_format($favorite->product->taxed_price) }}(税込)</span>
                             </div>
                         </div>
                     </a>
@@ -149,10 +149,7 @@
             </div>
             @endforeach
         </div>
-
-    </div>
-
-    <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
+        <script type="text/javascript" src="https://work.code-strategy.app/JS/laravel/top.js"></script>
 
 </body>
 
