@@ -29,13 +29,10 @@ class ProductController extends Controller
   {
     $path = $request->file('image')->store('products', 'public');
 
-    Product::create([
-      'name' => $request->name,
-      'price' => $request->price,
-      'category_id' => $request->category_id,
-      'image_path' => $path,
-      'description' => $request->description,
-    ]);
+    $validated = $request->validated();
+    $validated['image_path'] = $path;
+
+    Product::create($validated);
 
     return redirect()->route('admin.product.index')
       ->with('success', '商品を登録しました');
@@ -53,13 +50,7 @@ class ProductController extends Controller
   public function update(UpdateProductRequest $request, $id)
   {
     $product = Product::findOrFail($id);
-
-    $product->update([
-      'name' => $request->name,
-      'price' => $request->price,
-      'category_id' => $request->category_id,
-      'description' => $request->description,
-    ]);
+    $product->update($request->validated());
 
     return redirect()->route('admin.product.index')
       ->with('success', '更新しました');

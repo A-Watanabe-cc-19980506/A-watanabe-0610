@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\NotificationController as UserNotificationController;
 
 // 管理画面用
 use App\Http\Controllers\admin\AdminController;
@@ -14,7 +17,7 @@ use App\Http\Controllers\admin\NotificationController;
 // =====================
 // 管理画面
 // =====================
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
 
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
@@ -46,6 +49,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // ユーザー画面
 // =====================
 Route::get('/', [ProductController::class, 'index'])->name('top');
+
+// 商品詳細
+Route::get('/products/{id}', [ProductController::class, 'show'])->name('product.show');
+
+// カテゴリ別商品一覧
+Route::get('/categories/{id}', [CategoryController::class, 'show'])->name('category.show');
+
+// お知らせ
+Route::get('/notifications', [UserNotificationController::class, 'index'])->name('notification.index');
+Route::get('/notifications/{id}', [UserNotificationController::class, 'show'])->name('notification.show');
+
+// お気に入り（ログイン必須）
+Route::middleware('auth')->group(function () {
+  Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorite.index');
+  Route::post('/favorites', [FavoriteController::class, 'store'])->name('favorite.store');
+  Route::delete('/favorites/{id}', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
+});
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
