@@ -1,0 +1,62 @@
+/* お問い合わせフォーム */
+.inquiry {
+    width: 100%;
+    margin: auto;
+}
+/* フォーム全体 */
+.main_form {
+    margin: auto;
+    width: 90%;
+}
+/* フォームの区分け */
+.form_row {
+    display: flex;
+    height: 80px;
+}
+/* 最後の線 */
+.form_row:last-child {
+    border-bottom: 1px solid silver;
+}
+/* 左側の要素 */
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+.form_item_text {
+    font-family: Serif;
+    text-align: center;
+}
+/* 右側の要素 */
+.form_content {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    font-family: sans-serif;
+}
+/* お問い合わせ内容の入力欄 */
+.form_textarea {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: 1px solid silver;
+    box-sizing: border-box;
+}
+.confirm_text {
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
+}
+.button_div {
+    width: 50%;
+    margin: 30px auto;
+    text-align: center;
+}
+.form_button {
+    border:1px solid silver;
+}
