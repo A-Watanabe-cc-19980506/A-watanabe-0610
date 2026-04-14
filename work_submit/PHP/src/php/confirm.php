@@ -12,6 +12,17 @@ $name    = $_POST['name'] ?? '';
 $age     = $_POST['age'] ?? '';
 $gender  = $_POST['gender']  ?? '';
 $content = $_POST['content'] ?? '';
+// 年齢リスト
+$ages = [
+    0 => "選択してください",
+    1 => "20歳未満",
+    2 => "20～29歳",
+    3 => "30～39歳",
+    4 => "40～49歳",
+    5 => "50～59歳",
+    6 => "60～69歳",
+    7 => "70歳以上",
+];
 // リクエストがPOSTメソッド以外の時は最初の画面にリダイレクト
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: work.php');
@@ -87,7 +98,7 @@ if (count($errors) > 0) {
                     </div>
                     <div class="form_content">
                         <p>
-                        <?php echo htmlspecialchars($_POST['age']) ?>
+                        <?php echo htmlspecialchars($ages[$_POST['age']]) ?>
                         </p>
                     </div>
                 </div>
