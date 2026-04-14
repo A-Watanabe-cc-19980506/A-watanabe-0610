@@ -1,0 +1,105 @@
+<?php
+$name = $_POST["name"];
+$age = $_POST["age"];
+$gender = $_POST["gender"];
+$content = $_POST["content"];
+
+$rules = [
+    'name' => "この項目は必須です。",
+    'nameLenght' => "30文字以内で入力してください。",
+    'age' => "この項目は必須です。",
+    'gender' => "性別を選択してください。",
+    'content' => "この項目は必須です。",
+    'contentLenght' => "1000文字以内で入力してください。"
+];
+$maxLenght= 30;
+$maxLenghtContent = 1000;
+
+if(empty($name)){
+    $errors['name'] = $rules['name'];
+}elseif(strlen($name) > $maxLenght){
+    $errors['name'] = $rules['nameLenght'];
+};
+if(empty($age)){
+    $errors['age'] = $rules['age'];
+};
+if(empty($gender)){
+    $errors['gender'] = $rules['gender'];
+};
+if(empty($content)){
+    $errors['content'] = $rules['content'];
+}elseif(strlen($content) > $maxLenghtContent){
+    $errors['content'] = $rules['contentLenght'];
+};
+
+if(!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    header("Location: work.php#inquiry_link");
+    exit();
+};
+?>
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ-確認</title>
+    <link rel="stylesheet" href="work.css">
+</head>
+<body>
+    <table class="table">
+        <tr>
+            <th class=left>お名前</th>
+            <td class=formsize><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></td>
+        </tr>
+        <tr>
+            <th class=left>ご年齢</th>
+            <td class=formsize><?php
+            $ages = [
+                1 => "20歳未満",
+                2 => "20~29歳",
+                3 => "30~39歳",
+                4 => "40~49歳",
+                5 => "50~59歳",
+                6 => "60~60歳",
+                7 => "70歳以上"
+            ];
+            $ageValue = $_POST['age'];
+            $ageLabel = $ages[$ageValue];
+            echo "$ageLabel";
+            ?></td>
+        </tr>
+        <tr>
+            <th class=left>性別</th> 
+            <td class=formsize><?php 
+            $genderValue = $_POST['gender'];
+            
+            if ($genderValue === "1") {
+                $genderLabel = "男性";
+            }elseif ($genderValue === "2") {
+                $genderLabel = "女性";
+            }
+            echo "$genderLabel";
+            ?></td>
+        </tr>
+        <tr>
+            <th class=left>お問い合わせ内容</th>
+            <td class=formsize><?php echo(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')); ?></td>
+        </tr>
+    </table>
+    <p class="check">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+    <div class="input_area">
+            <input type="hidden" name="name" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="hidden" name="age" value="<?php echo htmlspecialchars($age, ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender, ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="hidden" name="content" value="<?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?>">
+    </div>
+    <div class="button_area">
+        <form action="complete.php" method="post">
+            <input type="submit" value="送信" class="form_button">
+            <input type="button" onclick="history.back()" value="戻る" class="form_button">
+    </form>
+    </div>
+</body>
+</html>

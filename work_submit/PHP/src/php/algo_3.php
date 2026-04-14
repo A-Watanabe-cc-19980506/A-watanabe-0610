@@ -75,3 +75,72 @@ $info = [
 
 
 -->
+
+<html>
+
+<body>
+  <?php
+  $info = [
+    ['name' => '米田', 'point' => ['国語' => 40, '数学' => 30, '英語' => 30, '理科' => 20, '社会' => 30,]],
+    ['name' => '麦田', 'point' => ['国語' => 40, '数学' => 20, '英語' => 10, '理科' => 100, '社会' => 70,]],
+    ['name' => '肉倉', 'point' => ['国語' => 80, '数学' => 90, '英語' => 70, '理科' => 100, '社会' => 70,]]
+  ];
+  printTestResult($info);
+  function printTestResult($array_info)
+  {
+    foreach ($array_info as $array_people) {
+      $str = "";
+      $array_point = [];
+      foreach ($array_people as $key => $value) {
+        switch ($key) {
+          case "name":
+            $str .= "{$value}さんの試験結果は以下になります。<br>";
+            break;
+          case "point":
+            foreach ($value as $subject => $point) {
+              $comment = getCommentByPoint($point);
+              $array_point[] = $point;
+              $str .= "{$subject}は{$point}点で、成績は{$comment}です。<br>";
+            }
+            break;
+        }
+      }
+      $str .= getConclution($array_point);
+      echo $str . "<br><br>";
+    }
+  }
+  function getCommentByPoint($i_point)
+  {
+    if ($i_point >= 80) {
+      return "優";
+    } else if ($i_point >= 60) {
+      return "良";
+    } else if ($i_point >= 30) {
+      return "可";
+    } else {
+      return "不可";
+    }
+  }
+  function getConclution($a_point)
+  {
+    $unpassed_count = 0;
+    $point_sum = 0;
+    foreach ($a_point as $point) {
+      if ($point < 30) {
+        $unpassed_count += 1;
+      }
+      $point_sum += $point;
+    }
+    if ($unpassed_count >= 2) {
+      return "不可が{$unpassed_count}つあるので、落第です。";
+    } else if ($point_sum < 200) {
+      return "合計点数が{$point_sum}点なので、落第です。";
+    }
+
+    return "";
+  }
+
+  ?>
+</body>
+
+</html>
