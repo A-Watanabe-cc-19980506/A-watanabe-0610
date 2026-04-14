@@ -17,7 +17,7 @@ use App\Http\Controllers\admin\NotificationController;
 // =====================
 // 管理画面
 // =====================
-Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
 
   // 管理画面トップ
   Route::get('/', [AdminController::class, 'index'])->name('index');
