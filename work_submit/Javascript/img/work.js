@@ -36,8 +36,5 @@ const navInput = document.getElementById('nav-input');
 navLink.forEach(link =>{
     link.addEventListener('click',()=>{
         navInput.checked = false;
-        ham.classList.remove('active');
-        nav.classList.remove('active');
-        console.log('activeクラスを削除しました');
     });
 });
