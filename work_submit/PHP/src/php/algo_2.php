@@ -30,24 +30,13 @@ $data= ['name' => '中村', 'age' => 27],
     ['name' => '鈴木', 'age' => 31]
   ];
 
-  function Profile($array_profile)
-  {
+function profile($array_profile) {
     foreach ($array_profile as $profile) {
-      $str = "";
-      foreach ($profile as $key => $value) {
-        switch ($key) {
-          case "name":
-            $str .= "名前は{$value}です。";
-            break;
-          case "age":
-            $str .= "年齢は{$value}歳です。";
-            break;
-        }
-      }
-      echo $str . "<br>";
+        echo "名前は{$profile['name']}です。年齢は{$profile['age']}歳です。<br>";
     }
-  }
-  Profile($data);
+}
+
+profile($data);
   ?>
 
 

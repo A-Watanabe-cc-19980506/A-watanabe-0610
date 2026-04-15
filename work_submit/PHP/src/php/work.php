@@ -1,5 +1,15 @@
 <?php
+function h($str) {
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
+session_start();
 $errors = $_SESSION['errors'];
+
+$old = $_SESSION['old'] ?? [];
+$errors = $_SESSION['errors'] ?? [];
+
+unset($_SESSION['errors']);
 ?>
 
 <html>
@@ -197,7 +207,8 @@ $errors = $_SESSION['errors'];
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" required maxlenght="30">
+                            <input class="form_input" type="text" name="name" maxlenght="30"
+                                value="<?= h($old['name'] ?? '') ?>">
                             <?php
                             if(!empty($errors['name'])){
                                 echo "<p class='error'>{$errors['name']}</p>";
@@ -209,7 +220,7 @@ $errors = $_SESSION['errors'];
                         <div class="form_item">
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
-                        <div class="form_content" required>
+                        <div class="form_content" >
                             <select class="form_select" type="select" name="age">
                                 <?php
                                 $ages = [
@@ -221,8 +232,9 @@ $errors = $_SESSION['errors'];
                                     6 => "60~60歳",
                                     7 => "70歳以上"
                                 ];
-                                foreach( $ages as $key => $value){
-                                    echo "<option value='{$key}'>{$value}</option>";
+                                foreach ($ages as $key => $value) {
+                                    $selected = ($old['age'] ?? '') == $key ? 'selected' : '';
+                                    echo "<option value='{$key}' {$selected}>{$value}</option>";
                                 }
                                 ?>
                                 <?php
@@ -239,12 +251,13 @@ $errors = $_SESSION['errors'];
                         </div>
                         <div class="form_content" >
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="1" >
-                                <label for="radio1">男性</label>
+                                <input type="radio" name="gender" value="1"
+                                <?= ($old['gender'] ?? '') == '1' ? 'checked' : '' ?>>男性
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2" required>
-                                <label for="radio2">女性</label>
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2"
+                                <?= ($old['gender'] ?? '') == '2' ? 'checked' : '' ?>>
+<label for="radio2">女性</label>
                                 <?php
                             if(!empty($errors['gender'])){
                                 echo "<p class='error'>{$errors['gender']}</p>";
@@ -258,7 +271,7 @@ $errors = $_SESSION['errors'];
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" required maxlenght="1000"></textarea>
+                            <textarea class="form_textarea" name="content" maxlength="1000"><?= h($old['content'] ?? '') ?></textarea>
                             <?php
                             if(!empty($errors['content'])){
                                 echo "<p class='error'>{$errors['content']}</p>";
@@ -267,7 +280,7 @@ $errors = $_SESSION['errors'];
                         </div>
                     </div>
                 </div>
-                <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                <div class=confirm_text>上記の内容でお間違いなければ、送信ボタンを押してください。</div>
                 <div class="button_div">
                     <button type="submit">送信</button>
                 </div>

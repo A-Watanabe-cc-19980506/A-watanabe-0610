@@ -589,6 +589,12 @@ html {
 
   /*内容確認部分*/
 
+  .confirm_text{
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+  }
+
   .check  {
     font-family: Serif;
     text-align: center;
@@ -619,17 +625,32 @@ html {
     text-align: left;
 }
 
-  .button_area {
-    text-align: center;
+.button_area {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
     margin-top: 35px;
 }
 
-  .form_button {
+.button_area form {
     display: inline-block;
+}
+
+.form_button {
+    /* display: inline-block; */
     padding: 0 5px;
     margin: 0 1px;
     text-align: center;
     border: solid 1px silver;
+}
+
+.tocontinue{
+    margin-top: 50px;
+    text-align: center;
+    font-family: Serif;
+    font-size: 25px;
+
+
 }
 
 /*お礼部分*/

@@ -86,29 +86,26 @@ $info = [
     ['name' => '肉倉', 'point' => ['国語' => 80, '数学' => 90, '英語' => 70, '理科' => 100, '社会' => 70,]]
   ];
   printTestResult($info);
-  function printTestResult($array_info)
-  {
+
+function printTestResult($array_info)
+{
     foreach ($array_info as $array_people) {
-      $str = "";
-      $array_point = [];
-      foreach ($array_people as $key => $value) {
-        switch ($key) {
-          case "name":
-            $str .= "{$value}さんの試験結果は以下になります。<br>";
-            break;
-          case "point":
-            foreach ($value as $subject => $point) {
-              $comment = getCommentByPoint($point);
-              $array_point[] = $point;
-              $str .= "{$subject}は{$point}点で、成績は{$comment}です。<br>";
-            }
-            break;
+        $str = "";
+        $array_point = [];
+
+        $str .= "{$array_people['name']}さんの試験結果は以下になります。<br>";
+
+        foreach ($array_people['point'] as $subject => $point) {
+            $comment = getCommentByPoint($point);
+            $array_point[] = $point;
+            $str .= "{$subject}は{$point}点で、成績は{$comment}です。<br>";
         }
-      }
-      $str .= getConclution($array_point);
-      echo $str . "<br><br>";
+
+        $str .= getConclution($array_point);
+
+        echo $str . "<br><br>";
     }
-  }
+}
   function getCommentByPoint($i_point)
   {
     if ($i_point >= 80) {

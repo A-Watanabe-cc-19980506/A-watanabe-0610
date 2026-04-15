@@ -1,8 +1,14 @@
 <?php
-$name = $_POST["name"];
+session_start();
+
+function h($str) {
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
+$name = trim($_POST["name"]);
+$content = trim($_POST["content"]);
 $age = $_POST["age"];
 $gender = $_POST["gender"];
-$content = $_POST["content"];
 
 $rules = [
     'name' => "この項目は必須です。",
@@ -34,9 +40,31 @@ if(empty($content)){
 
 if(!empty($errors)) {
     $_SESSION['errors'] = $errors;
+
+    $_SESSION['old'] = [
+        'name' => $name,
+        'age' => $age,
+        'gender' => $gender,
+        'content' => $content,
+];
+
+$_SESSION['old'] = [
+    'name' => $name,
+    'age' => $age,
+    'gender' => $gender,
+    'content' => $content
+];
+
     header("Location: work.php#inquiry_link");
     exit();
 };
+
+$_SESSION['form'] = [
+    'name' => $name,
+    'age' => $age,
+    'gender' => $gender,
+    'content' => $content
+];
 ?>
 
 <!DOCTYPE html>
@@ -51,7 +79,7 @@ if(!empty($errors)) {
     <table class="table">
         <tr>
             <th class=left>お名前</th>
-            <td class=formsize><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></td>
+            <td class=formsize><?php echo h($name); ?></td>
         </tr>
         <tr>
             <th class=left>ご年齢</th>
@@ -85,20 +113,18 @@ if(!empty($errors)) {
         </tr>
         <tr>
             <th class=left>お問い合わせ内容</th>
-            <td class=formsize><?php echo(htmlspecialchars($content, ENT_QUOTES, 'UTF-8')); ?></td>
+            <td class=formsize><?php echo h($content); ?></td>
         </tr>
     </table>
-    <p class="check">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
-    <div class="input_area">
-            <input type="hidden" name="name" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
-            <input type="hidden" name="age" value="<?php echo htmlspecialchars($age, ENT_QUOTES, 'UTF-8'); ?>">
-            <input type="hidden" name="gender" value="<?php echo htmlspecialchars($gender, ENT_QUOTES, 'UTF-8'); ?>">
-            <input type="hidden" name="content" value="<?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?>">
-    </div>
-    <div class="button_area">
-        <form action="complete.php" method="post">
-            <input type="submit" value="送信" class="form_button">
-            <input type="button" onclick="history.back()" value="戻る" class="form_button">
+    <p class=tocontinue>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+
+    <div class=button_area>
+    <form action="complete.php" method="post">
+        <input type="submit" value="送信" class="form_button">
+    </form>
+
+    <form action="work.php#inquiry_link" method="post">
+        <input type="submit" value="戻る" class="form_button">
     </form>
     </div>
 </body>
