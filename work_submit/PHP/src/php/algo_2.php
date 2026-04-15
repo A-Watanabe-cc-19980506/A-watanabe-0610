@@ -13,15 +13,7 @@ $data= ['name' => '中村', 'age' => 27],
   ['name' => '鈴木', 'age' => 31]    -->
 
 
-<html lang="ja">
 
-<head>
-    <meta charset="UTF-8">
-    <title>work1</title>
-</head>
-
-<body>
-  <?php
   $data = [
     ['name' => '中村', 'age' => 27],
     ['name' => '田中', 'age' => 25],
@@ -37,7 +29,3 @@ function profile($array_profile) {
 }
 
 profile($data);
-  ?>
-
-
-</body>
