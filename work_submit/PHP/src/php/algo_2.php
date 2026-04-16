@@ -24,7 +24,7 @@ $data= ['name' => '中村', 'age' => 27],
 
     function profile($array_profile) {
     foreach ($array_profile as $profile) {
-    echo "名前は{$profile['name']}です。年齢は{$profile['age']}歳です。<br>";
+        echo "名前は{$profile['name']}です。年齢は{$profile['age']}歳です。<br>";
     }
     }
 

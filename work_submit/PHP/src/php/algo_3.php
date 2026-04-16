@@ -87,9 +87,9 @@ $info = [
     {
     foreach ($array_info as $array_people) 
     {
-    $str = "";
-    $array_point = [];
-    $str .= "{$array_people['name']}さんの試験結果は以下になります。<br>";
+        $str = "";
+        $array_point = [];
+        $str .= "{$array_people['name']}さんの試験結果は以下になります。<br>";
         foreach ($array_people['point'] as $subject => $point) 
             {
             $comment = getCommentByPoint($point);
@@ -103,13 +103,13 @@ $info = [
     function getCommentByPoint($i_point)
     {
     if ($i_point >= 80) {
-      return "優";
+        return "優";
     } else if ($i_point >= 60) {
-      return "良";
+        return "良";
     } else if ($i_point >= 30) {
-      return "可";
+        return "可";
     } else {
-      return "不可";
+        return "不可";
     }
   }
     function getConclution($a_point)
@@ -118,14 +118,14 @@ $info = [
         $point_sum = 0;
         foreach ($a_point as $point) {
         if ($point < 30) {
-        $unpassed_count += 1;
+            $unpassed_count += 1;
       }
       $point_sum += $point;
     }
       if ($unpassed_count >= 2) {
-        return "不可が{$unpassed_count}つあるので、落第です。";
+          return "不可が{$unpassed_count}つあるので、落第です。";
     } else if ($point_sum < 200) {
-        return "合計点数が{$point_sum}点なので、落第です。";
+          return "合計点数が{$point_sum}点なので、落第です。";
     }
-        return "";
+          return "";
     }

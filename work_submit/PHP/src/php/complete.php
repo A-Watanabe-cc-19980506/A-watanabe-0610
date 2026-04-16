@@ -17,7 +17,6 @@ session_start();
         exit();
     }
 
-    $form = $_SESSION['form'];
     $name = $form['name'];
     $age = $form['age'];
     $gender = $form['gender'];

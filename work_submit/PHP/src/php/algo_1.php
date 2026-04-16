@@ -11,7 +11,7 @@ $list3 = array(2000,2010,2030,2040); -->
     $sum = 0;
     $count1 =count($list1);
     for ($i = 0; $i <= $count1; $i++) {
-    $sum += $list1[$i];
+        $sum += $list1[$i];
     }
 
     echo  $sum;
@@ -31,8 +31,8 @@ $list3 = array(2000,2010,2030,2040); -->
     $i = 0;
     $count3 = count($list3);
     while ($i < $count3) {
-    $total += $list3[$i];
-    $i++;
+        $total += $list3[$i];
+        $i++;
     }
 
     echo $total;
