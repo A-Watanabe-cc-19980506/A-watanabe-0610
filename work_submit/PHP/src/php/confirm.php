@@ -21,22 +21,28 @@ $rules = [
 $maxLenght= 30;
 $maxLenghtContent = 1000;
 
-if(empty($name)){
+$errors = [];
+
+
+if ($name === '') {
     $errors['name'] = $rules['name'];
-}elseif(strlen($name) > $maxLenght){
+} elseif (mb_strlen($name) > $maxLenght) {
     $errors['name'] = $rules['nameLenght'];
-};
-if(empty($age)){
+}
+
+if (empty($age)) {
     $errors['age'] = $rules['age'];
-};
-if(empty($gender)){
+}
+
+if (empty($gender)) {
     $errors['gender'] = $rules['gender'];
-};
-if(empty($content)){
+}
+
+if ($content === '') {
     $errors['content'] = $rules['content'];
-}elseif(strlen($content) > $maxLenghtContent){
+} elseif (mb_strlen($content) > $maxLenghtContent) {
     $errors['content'] = $rules['contentLenght'];
-};
+}
 
 if(!empty($errors)) {
     $_SESSION['errors'] = $errors;
@@ -48,14 +54,15 @@ if(!empty($errors)) {
         'content' => $content,
 ];
 
-$_SESSION['old'] = [
+$_SESSION['form'] = [
     'name' => $name,
     'age' => $age,
     'gender' => $gender,
     'content' => $content
 ];
 
-    header("Location: work.php#inquiry_link");
+
+    header("Location: work.php");
     exit();
 };
 
@@ -65,6 +72,14 @@ $_SESSION['form'] = [
     'gender' => $gender,
     'content' => $content
 ];
+
+$_SESSION['old'] = [
+    'name' => $name,
+    'age' => $age,
+    'gender' => $gender,
+    'content' => $content
+];
+
 ?>
 
 <!DOCTYPE html>
@@ -79,7 +94,9 @@ $_SESSION['form'] = [
     <table class="table">
         <tr>
             <th class=left>お名前</th>
-            <td class=formsize><?php echo h($name); ?></td>
+            <?php $form = $_SESSION['form']; ?>
+            <td class=formsize><?php echo h($form['name']); ?></td>
+
         </tr>
         <tr>
             <th class=left>ご年齢</th>
@@ -93,7 +110,7 @@ $_SESSION['form'] = [
                 6 => "60~60歳",
                 7 => "70歳以上"
             ];
-            $ageValue = $_POST['age'];
+            $ageValue = $form['age'];
             $ageLabel = $ages[$ageValue];
             echo "$ageLabel";
             ?></td>
@@ -101,7 +118,7 @@ $_SESSION['form'] = [
         <tr>
             <th class=left>性別</th> 
             <td class=formsize><?php 
-            $genderValue = $_POST['gender'];
+            $genderValue = $form['gender'];
             
             if ($genderValue === "1") {
                 $genderLabel = "男性";
@@ -113,7 +130,7 @@ $_SESSION['form'] = [
         </tr>
         <tr>
             <th class=left>お問い合わせ内容</th>
-            <td class=formsize><?php echo h($content); ?></td>
+            <td class=formsize><?php echo nl2br(h($content)); ?></td>
         </tr>
     </table>
     <p class=tocontinue>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
@@ -123,7 +140,7 @@ $_SESSION['form'] = [
         <input type="submit" value="送信" class="form_button">
     </form>
 
-    <form action="work.php#inquiry_link" method="post">
+    <form action="work.php" method="get">
         <input type="submit" value="戻る" class="form_button">
     </form>
     </div>

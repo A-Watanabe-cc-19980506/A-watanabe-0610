@@ -1,16 +1,17 @@
 <?php
+session_start();
+
 function h($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
-session_start();
-$errors = $_SESSION['errors'];
-
 $old = $_SESSION['old'] ?? [];
 $errors = $_SESSION['errors'] ?? [];
 
-unset($_SESSION['errors']);
+
+unset($_SESSION['old'], $_SESSION['errors']);
 ?>
+
 
 <html>
     <head>
@@ -207,7 +208,7 @@ unset($_SESSION['errors']);
                             <strong class="form_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input class="form_input" type="text" name="name" maxlenght="30"
+                            <input class="form_input" type="text" name="name" required maxlenght="30"
                                 value="<?= h($old['name'] ?? '') ?>">
                             <?php
                             if(!empty($errors['name'])){
@@ -221,7 +222,7 @@ unset($_SESSION['errors']);
                             <strong class="form_item_text">ご年齢</strong>
                         </div>
                         <div class="form_content" >
-                            <select class="form_select" type="select" name="age">
+                            <select class="form_select" type="select" required name="age">
                                 <?php
                                 $ages = [
                                     1 => "20歳未満",
@@ -251,13 +252,13 @@ unset($_SESSION['errors']);
                         </div>
                         <div class="form_content" >
                             <div>
-                                <input type="radio" name="gender" value="1"
+                                <input type="radio" name="gender" required value="1"
                                 <?= ($old['gender'] ?? '') == '1' ? 'checked' : '' ?>>男性
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="2"
-                                <?= ($old['gender'] ?? '') == '2' ? 'checked' : '' ?>>
-<label for="radio2">女性</label>
+                                <input class="form_radio" id="radio2" required type="radio" name="gender" value="2"
+                                <?= ($old['gender'] ?? '') == '2' ? 'checked' : '' ?>
+                                <label for="radio2">女性</label>
                                 <?php
                             if(!empty($errors['gender'])){
                                 echo "<p class='error'>{$errors['gender']}</p>";
@@ -271,7 +272,7 @@ unset($_SESSION['errors']);
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" maxlength="1000"><?= h($old['content'] ?? '') ?></textarea>
+                            <textarea class="form_textarea" name="content" required maxlength="1000"><?= h($old['content'] ?? '') ?></textarea>
                             <?php
                             if(!empty($errors['content'])){
                                 echo "<p class='error'>{$errors['content']}</p>";
