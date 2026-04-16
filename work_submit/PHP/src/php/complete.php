@@ -1,31 +1,31 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['form'])) {
-    header("Location: work.php");
-    exit();
-}
+    if ($_SERVER['REQUEST_METHOD'] !=='POST'){
+        header('Location:work.php');
+        exit();
+    }
 
-$form = $_SESSION['form'];
+    if (!isset($_SESSION['form'])) {
+        header("Location: work.php");
+        exit();
+    }
+    $form = $_SESSION['form'];
 
-if (empty($_SESSION['form'])) {
-    header("Location: work.php");
-    exit();
-}
+    if (empty($_SESSION['form'])) {
+        header("Location: work.php");
+        exit();
+    }
 
-$form = $_SESSION['form'];
-
-$name = $form['name'];
-$age = $form['age'];
-$gender = $form['gender'];
-$content = $form['content'];
-
+    $form = $_SESSION['form'];
+    $name = $form['name'];
+    $age = $form['age'];
+    $gender = $form['gender'];
+    $content = $form['content'];
 
 unset($_SESSION['form']);
-unset($_SESSION['old']);
 unset($_SESSION['errors']);
 ?>
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>

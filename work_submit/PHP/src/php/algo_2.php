@@ -12,20 +12,20 @@ $data= ['name' => '中村', 'age' => 27],
   ['name' => '佐藤', 'age' => 21],
   ['name' => '鈴木', 'age' => 31]    -->
 
-    <?php
+<?php
 
-  $data = [
+    $data = [
     ['name' => '中村', 'age' => 27],
     ['name' => '田中', 'age' => 25],
     ['name' => '高橋', 'age' => 29],
     ['name' => '佐藤', 'age' => 21],
     ['name' => '鈴木', 'age' => 31]
-  ];
+    ];
 
-function profile($array_profile) {
+    function profile($array_profile) {
     foreach ($array_profile as $profile) {
-        echo "名前は{$profile['name']}です。年齢は{$profile['age']}歳です。<br>";
+    echo "名前は{$profile['name']}です。年齢は{$profile['age']}歳です。<br>";
     }
-}
+    }
 
-profile($data);
+    profile($data);

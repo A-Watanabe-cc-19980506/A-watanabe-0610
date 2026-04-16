@@ -1,85 +1,60 @@
 <?php
-session_start();
-
-function h($str) {
+    session_start();
+    
+    function h($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
+    }
 
-$name = trim($_POST["name"]);
-$content = trim($_POST["content"]);
-$age = $_POST["age"];
-$gender = $_POST["gender"];
+    $name = trim($_POST["name"]);
+    $content = trim($_POST["content"]);
+    $age = $_POST["age"];
+    $gender = $_POST["gender"];
+    $rules = [
+        'name' => "この項目は必須です。",
+        'nameLenght' => "30文字以内で入力してください。",
+        'age' => "この項目は必須です。",
+        'gender' => "性別を選択してください。",
+        'content' => "この項目は必須です。",
+        'contentLenght' => "1000文字以内で入力してください。"
+    ];
+    $maxLenght= 30;
+    $maxLenghtContent = 1000;
 
-$rules = [
-    'name' => "この項目は必須です。",
-    'nameLenght' => "30文字以内で入力してください。",
-    'age' => "この項目は必須です。",
-    'gender' => "性別を選択してください。",
-    'content' => "この項目は必須です。",
-    'contentLenght' => "1000文字以内で入力してください。"
-];
-$maxLenght= 30;
-$maxLenghtContent = 1000;
+    $errors = [];
 
-$errors = [];
+    if ($name === '') {
+        $errors['name'] = $rules['name'];
+    } elseif (mb_strlen($name) > $maxLenght) {
+        $errors['name'] = $rules['nameLenght'];
+    }
 
+    if (empty($age)) {
+        $errors['age'] = $rules['age'];
+    }
 
-if ($name === '') {
-    $errors['name'] = $rules['name'];
-} elseif (mb_strlen($name) > $maxLenght) {
-    $errors['name'] = $rules['nameLenght'];
-}
+    if (empty($gender)) {
+        $errors['gender'] = $rules['gender'];
+    }
 
-if (empty($age)) {
-    $errors['age'] = $rules['age'];
-}
-
-if (empty($gender)) {
-    $errors['gender'] = $rules['gender'];
-}
-
-if ($content === '') {
-    $errors['content'] = $rules['content'];
-} elseif (mb_strlen($content) > $maxLenghtContent) {
+    if ($content === '') {
+        $errors['content'] = $rules['content'];
+    } elseif (mb_strlen($content) > $maxLenghtContent) {
+    
     $errors['content'] = $rules['contentLenght'];
-}
+    }
 
-if(!empty($errors)) {
-    $_SESSION['errors'] = $errors;
+    if(!empty($errors)) {
+        $_SESSION['errors'] = $errors;
+        header("Location: work.php");
+        exit();
+    };
 
-    $_SESSION['old'] = [
+    $_SESSION['form'] = [
         'name' => $name,
         'age' => $age,
         'gender' => $gender,
-        'content' => $content,
-];
-
-$_SESSION['form'] = [
-    'name' => $name,
-    'age' => $age,
-    'gender' => $gender,
-    'content' => $content
-];
-
-
-    header("Location: work.php");
-    exit();
-};
-
-$_SESSION['form'] = [
-    'name' => $name,
-    'age' => $age,
-    'gender' => $gender,
-    'content' => $content
-];
-
-$_SESSION['old'] = [
-    'name' => $name,
-    'age' => $age,
-    'gender' => $gender,
-    'content' => $content
-];
-
+        'content' => $content
+        ];
 ?>
 
 <!DOCTYPE html>
@@ -96,7 +71,6 @@ $_SESSION['old'] = [
             <th class=left>お名前</th>
             <?php $form = $_SESSION['form']; ?>
             <td class=formsize><?php echo h($form['name']); ?></td>
-
         </tr>
         <tr>
             <th class=left>ご年齢</th>
@@ -117,7 +91,8 @@ $_SESSION['old'] = [
         </tr>
         <tr>
             <th class=left>性別</th> 
-            <td class=formsize><?php 
+            <td class=formsize>
+            <?php 
             $genderValue = $form['gender'];
             
             if ($genderValue === "1") {
@@ -130,7 +105,7 @@ $_SESSION['old'] = [
         </tr>
         <tr>
             <th class=left>お問い合わせ内容</th>
-            <td class=formsize><?php echo nl2br(h($content)); ?></td>
+            <td class=formsize><?php echo nl2br(h($form['content'])); ?></td>
         </tr>
     </table>
     <p class=tocontinue>上記の内容でお間違いなければ、送信ボタンを押してください。</p>

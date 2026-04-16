@@ -1,17 +1,13 @@
 <?php
-session_start();
+    session_start();
 
-function h($str) {
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
-
-$old = $_SESSION['old'] ?? [];
-$errors = $_SESSION['errors'] ?? [];
-
-
-unset($_SESSION['old'], $_SESSION['errors']);
+    function h($str) {
+        return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+        }
+    $form = $_SESSION['form'] ?? [];
+    $errors = $_SESSION['errors'] ?? [];
+    unset($_SESSION['form'], $_SESSION['errors']);
 ?>
-
 
 <html>
     <head>
@@ -22,7 +18,6 @@ unset($_SESSION['old'], $_SESSION['errors']);
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
-
     <!-- ハンバーガー -->
     <div id="nav-drawer">
         <input id="nav-input" type="checkbox" class="nav-unshown">
@@ -36,7 +31,6 @@ unset($_SESSION['old'], $_SESSION['errors']);
         </ul>
         </div>
     </div>
-
     <!-- 単元1 -->
     <nav id="global_nav">
         <div class="logo_div">
@@ -50,7 +44,6 @@ unset($_SESSION['old'], $_SESSION['errors']);
         </ul>
         </div>  
     </nav>
-
     <!-- 単元2 -->
     <div id="main"> 
         <!-- トップの画像とテキスト入るとこ -->
@@ -59,7 +52,6 @@ unset($_SESSION['old'], $_SESSION['errors']);
             <p class="top_text">果物のある生活を</p>
         </div>
         </div>
-
         <!-- 健康・美容・贈品のセクション -->
         <h2 id="lwf_link" class="sub_title">果物のある生活</h2>
         <div class="content_1">
@@ -111,11 +103,8 @@ unset($_SESSION['old'], $_SESSION['errors']);
             </div>
         </div>
         </div> 
-
         <h2 id="introduction_link" class="sub_title">果物紹介</h2>
-
         <div class="gallery">
-
         <!-- オレンジ -->
         <div class="slider_div">
             <div class="photo_div">
@@ -137,7 +126,6 @@ unset($_SESSION['old'], $_SESSION['errors']);
             </ul>
             </div>
         </div>
-
         <!-- ブドウ -->
         <div class="slider_div slider_div_hide">
             <div class="photo_div">
@@ -159,7 +147,6 @@ unset($_SESSION['old'], $_SESSION['errors']);
             </ul>
             </div>
         </div>
-
         <!-- いちご -->
         <div class="slider_div slider_div_hide">
             <div class="photo_div">
@@ -181,10 +168,7 @@ unset($_SESSION['old'], $_SESSION['errors']);
             </ul>
             </div>
         </div>
-
         </div>
-        <!-- ギャラリーここまで -->
-
         <!-- ギャラリー選択エリア -->
         <div class="select_area">
         <div class="button_cover">
@@ -197,7 +181,6 @@ unset($_SESSION['old'], $_SESSION['errors']);
             <div class="select_button select_3"></div>
         </div>  
         </div>
-
         <!-- お問い合わせハリボテ -->
         <h2 id="inquiry_link" class="sub_title">お問い合わせ</h2>
         <div class="inquiry">
@@ -209,7 +192,7 @@ unset($_SESSION['old'], $_SESSION['errors']);
                         </div>
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" required maxlenght="30"
-                                value="<?= h($old['name'] ?? '') ?>">
+                                value="<?= h($form['name'] ?? '') ?>">
                             <?php
                             if(!empty($errors['name'])){
                                 echo "<p class='error'>{$errors['name']}</p>";
@@ -234,7 +217,7 @@ unset($_SESSION['old'], $_SESSION['errors']);
                                     7 => "70歳以上"
                                 ];
                                 foreach ($ages as $key => $value) {
-                                    $selected = ($old['age'] ?? '') == $key ? 'selected' : '';
+                                    $selected = ($form['age'] ?? '') == $key ? 'selected' : '';
                                     echo "<option value='{$key}' {$selected}>{$value}</option>";
                                 }
                                 ?>
@@ -253,11 +236,11 @@ unset($_SESSION['old'], $_SESSION['errors']);
                         <div class="form_content" >
                             <div>
                                 <input type="radio" name="gender" required value="1"
-                                <?= ($old['gender'] ?? '') == '1' ? 'checked' : '' ?>>男性
+                                <?= ($form['gender'] ?? '') == '1' ? 'checked' : '' ?>>男性
                             </div>
                             <div>
                                 <input class="form_radio" id="radio2" required type="radio" name="gender" value="2"
-                                <?= ($old['gender'] ?? '') == '2' ? 'checked' : '' ?>
+                                <?= ($form['gender'] ?? '') == '2' ? 'checked' : '' ?>
                                 <label for="radio2">女性</label>
                                 <?php
                             if(!empty($errors['gender'])){
@@ -272,7 +255,7 @@ unset($_SESSION['old'], $_SESSION['errors']);
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea class="form_textarea" name="content" required maxlength="1000"><?= h($old['content'] ?? '') ?></textarea>
+                            <textarea class="form_textarea" name="content" required maxlength="1000"><?= h($form['content'] ?? '') ?></textarea>
                             <?php
                             if(!empty($errors['content'])){
                                 echo "<p class='error'>{$errors['content']}</p>";

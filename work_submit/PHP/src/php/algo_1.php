@@ -5,49 +5,35 @@ $list1 = array(1,91,111,201);
 $list2 = array(1,100,101,301);
 $list3 = array(2000,2010,2030,2040); -->
 
-    <?php
-    //list1の問題
+<?php
 
     $list1 = [1, 91, 111, 201];
-    $sum = 0; // 足す用の変数
-
-    // 配列の要素数分だけループ
-
+    $sum = 0;
     $count1 =count($list1);
-
     for ($i = 0; $i <= $count1; $i++) {
-    $sum += $list1[$i]; // 各要素を足す
-}
-    echo  $sum;
+    $sum += $list1[$i];
+    }
 
+    echo  $sum;
     echo "<br>";
 
-//list2の問題
-
     $list2 = [1,100,101,301];
-    $sum2  =  0;//足す用の変数
-
+    $sum2  =  0;
     foreach ($list2 as $value){
-        $sum2 +=$value;//sumとvalueを足して計算を返す
+        $sum2 +=$value;
     }
+    
     echo $sum2;
+    echo "<br>";
 
-        echo "<br>";
-
-//list3の問題
-
-$list3 = [2000, 2010, 2030, 2040];
-$total = 0;
-$i = 0;
-
-
-$count3 = count($list3);
-
-while ($i < $count3) {
+    $list3 = [2000, 2010, 2030, 2040];
+    $total = 0;
+    $i = 0;
+    $count3 = count($list3);
+    while ($i < $count3) {
     $total += $list3[$i];
     $i++;
-}
+    }
 
-echo $total;
-
+    echo $total;
     echo "<br>";
