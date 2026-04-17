@@ -235,11 +235,11 @@
                         </div>
                         <div class="form_content" >
                             <div>
-                                <input type="radio" name="gender" required value="1"
-                                <?= ($form['gender'] ?? '') == '1' ? 'checked' : '' ?>>男性
+                                <input type="radio" name="gender" required value="1">
+                                <?= ($form['gender'] ?? '') == '1' ? 'checked' : '' ?>男性
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" required type="radio" name="gender" value="2"
+                                <input class="form_radio" id="radio2" required type="radio" name="gender" value="2">
                                 <?= ($form['gender'] ?? '') == '2' ? 'checked' : '' ?>
                                 <label for="radio2">女性</label>
                                 <?php

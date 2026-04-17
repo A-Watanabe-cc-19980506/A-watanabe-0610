@@ -1,6 +1,11 @@
 <?php
     session_start();
     
+    if ($_SERVER['REQUEST_METHOD'] !=='POST'){
+        header('Location:work.php');
+        exit();
+    }
+
     function h($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
     }
