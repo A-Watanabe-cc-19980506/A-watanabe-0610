@@ -14,7 +14,7 @@ session_destroy();
 
 <head>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="./finished.css">
+    <link rel="stylesheet" href="./complete.css">
     <title>お問い合わせ-完了</title>
 </head>
 

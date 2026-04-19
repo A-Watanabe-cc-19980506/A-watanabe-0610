@@ -7,6 +7,17 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+//バリデーションで使用する
+$ageDisp = [
+    0 => "20歳未満",
+    1 => "20~29歳",
+    2 => "30~39歳",
+    3 => "40~49歳",
+    4 => "50~59歳",
+    5 => "60~69歳",
+    6 => "70歳以上",
+];
+
 // 入力値を取得してSESSIONに保存
 $name   = $_POST["name"]   ?? "";
 $age    = $_POST["age"]    ?? "";
@@ -29,7 +40,7 @@ if (empty($name)) {
 }
 if ($age === "") {
     $errors["age"] = "年齢を選択してください";
-} elseif (!in_array($age, ["0", "1", "2", "3", "4", "5", "6"], true)) {
+} elseif (!array_key_exists((int)$age, $ageDisp)) {
     $errors["age"] = "年齢の値が不正です";
 }
 if (empty($gender)) {
@@ -58,17 +69,9 @@ if (!empty($errors)) {
 }
 
 // 表示用に整形
-$ageDisp = [
-    "0" => "20歳未満",
-    "1" => "20~29歳",
-    "2" => "30~39歳",
-    "3" => "40~49歳",
-    "4" => "50~59歳",
-    "5" => "60~69歳",
-    "6" => "70歳以上",
-];
+
 $displayName   = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-$displayAge    = $ageDisp[$age];
+$displayAge = $ageDisp[(int)$age];
 $displayGender = $gender === "1" ? "男性" : "女性";
 $displayDetail = nl2br(htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'));
 ?>
@@ -84,7 +87,7 @@ $displayDetail = nl2br(htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'));
 </head>
 
 <body>
-    <form class="submit-form" method="post" action="finished.php">
+    <form class="submit-form" method="post" action="complete.php">
         <div class="inquiry">
             <form id="main_form" action="confirm.php" method="post"> <!-- actionとmethod追加 -->
                 <div class="form">
@@ -146,8 +149,11 @@ $displayDetail = nl2br(htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'));
                             <button id="btn-back" type="button" class="button">戻る</button>
                         </div>
                     </div>
+                </div>
             </form>
-            <script src="confirm.js"></script>
+        </div>
+    </form>
+    <script src="confirm.js"></script>
 </body>
 
 </html>
