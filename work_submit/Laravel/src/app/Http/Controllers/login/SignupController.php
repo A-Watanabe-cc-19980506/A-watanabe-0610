@@ -95,6 +95,8 @@ class SignupController extends Controller
 			$errors["mail"] = "メールは必須です。";
 		} elseif (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
 			$errors["mail"] = "メールアドレスの形式が正しくありません。";
+		} elseif (User::where("email", $mail)->exists()) {
+			$errors["mail"] = "このメールアドレスはすでに登録されています。";
 		}
 
 		$password = $input["password"] ?? "";
