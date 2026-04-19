@@ -22,7 +22,6 @@ class LoginController extends Controller
 			'password' => $request->input('password'),
 		];
 
-		// TODO: usertop/admin
 		if (Auth::attempt($userInfo)) {
 			$request->session()->regenerate();
 
@@ -36,5 +35,13 @@ class LoginController extends Controller
 		}
 
 		return back()->withErrors(['mail' => 'メールアドレスまたはパスワードが正しくありません。'])->withInput();
+	}
+
+	public function signout(Request $request)
+	{
+		Auth::logout();
+		$request->session()->invalidate();
+		$request->session()->regenerateToken();
+		return redirect()->route('top');
 	}
 }

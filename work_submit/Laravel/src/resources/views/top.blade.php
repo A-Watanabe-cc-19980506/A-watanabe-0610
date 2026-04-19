@@ -16,8 +16,17 @@
       <div class="right">
         <div class="end-list">
           <div class="end-link"><a class="end-link-item">お知らせ</a></div>
+          @auth
+          <div class="end-link">
+            <form action="{{ route('login.signout') }}" method="POST">
+              @csrf
+              <button class="end-link-item" type="submit">ログアウト</button>
+            </form>
+          </div>
+          @else
           <div class="end-link"><a class="end-link-item" href="{{ route('login.signin') }}">ログイン</a></div>
           <div class="end-link"><a class="end-link-item" href="{{ route('login.signup') }}">会員登録</a></div>
+          @endauth
         </div>
       </div>
     </div>

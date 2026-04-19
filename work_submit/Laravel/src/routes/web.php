@@ -26,6 +26,7 @@ Route::group(['prefix' => '', 'as' => 'login.'], function(){
  // ログイン画面
   Route::get('/signin', 'login\LoginController@signin')->name('signin');
   Route::post('/signin', 'login\LoginController@verify')->name('verify');
+  Route::post('/signout', 'login\LoginController@signout')->name('signout');
  // 会員登録画面
   Route::get('/signup', 'login\SignupController@signup')->name('signup');
  // 会員登録確認画面
