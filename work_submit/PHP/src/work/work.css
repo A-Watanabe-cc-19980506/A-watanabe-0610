@@ -392,6 +392,12 @@ body {
     margin-bottom: 30px;
 }
 
+.error-msg {
+    color: red;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
 footer {
     border-top: solid 1px silver;
     height: 50px;
@@ -403,10 +409,20 @@ footer {
     line-height: 25px;
 }
 
+/*confirmのレイアウト*/
+
+.confirm_php {
+    display: flex;
+    flex-direction: column; /* 縦並びに変える */
+    align-items: center;    /* 横方向を中央に */
+}
+
+
 /* レスポンシブ */
 
 #hamburger_nav {
-    display: none;  /* PC では完全に隠す */
+    display: none;
+    /* PC では完全に隠す */
 }
 
 @media screen and (max-width: 400px) {
@@ -581,7 +597,7 @@ footer {
 
     .form_block {
         min-height: 18vh;
-}
+    }
 
 
 }

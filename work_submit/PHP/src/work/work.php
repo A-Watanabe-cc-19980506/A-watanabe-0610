@@ -1,3 +1,17 @@
+<?php
+session_start();
+$name   = $_SESSION["name"]   ?? "";
+$age    = $_SESSION["age"]    ?? "";
+$gender = $_SESSION["gender"] ?? "";
+$detail = $_SESSION["detail"] ?? "";
+$nameErr   = $_SESSION["input-name-err"]   ?? "";
+$ageErr    = $_SESSION["age-err"]          ?? "";
+$genderErr = $_SESSION["gender-err"]       ?? "";
+$detailErr = $_SESSION["input-detail-err"] ?? "";
+session_unset();
+session_destroy();
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -168,15 +182,18 @@
     </div>
     <h2 id="toiawase">お問い合わせ</h2>
     <div class="inquiry">
-        <form id="main_form">
+        <form id="main_form" action="confirm.php" method="post"> <!-- actionとmethod追加 -->
             <div class="form">
                 <div class="form_block">
                     <div class="form_item">
                         <label class="form_item_text" for="name">お名前</label>
                     </div>
                     <div class="form_content">
-                        <input class="form_input" type="text" name="name" id="name">
+                        <!-- requiredとmaxlength追加 -->
+                        <input class="form_input" type="text" name="name" id="name" required maxlength="30"
+                            value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
                         <p class="form_text">例)山田 太郎</p>
+                        <p class="error-msg"><?php echo $nameErr; ?></p>
                     </div>
                 </div>
                 <div class="form_block">
@@ -184,15 +201,25 @@
                         <label class="form_item_text" for="age">ご年齢</label>
                     </div>
                     <div class="form_content">
-                        <select class="form_select" name="age" id="age">
-                            <option value="1">20歳未満</option>
-                            <option value="2">20~29歳</option>
-                            <option value="3">30~39歳</option>
-                            <option value="4">40~49歳</option>
-                            <option value="5">50~59歳</option>
-                            <option value="6">60~69歳</option>
-                            <option value="7">70歳以上</option>
+                        <select class="form_select" name="age" id="age" required>
+                            <?php
+                            $ages = [
+                                0 => '20歳未満',
+                                1 => '20~29歳',
+                                2 => '30~39歳',
+                                3 => '40~49歳',
+                                4 => '50~59歳',
+                                5 => '60~69歳',
+                                6 => '70歳以上',
+                            ];
+                            foreach ($ages as $value => $label): ?>
+                                <option value="<?= $value ?>"
+                                    <?php if ($value == $age) echo 'selected'; ?>>
+                                    <?= $label ?>
+                                </option>
+                            <?php endforeach; ?>
                         </select>
+                        <p class="error-msg"><?php echo $ageErr; ?></p>
                     </div>
                 </div>
                 <div class="form_block">
@@ -201,13 +228,16 @@
                     </div>
                     <div class="form_content">
                         <div>
-                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1">
+                            <input class="form_radio" id="radio1" type="radio" name="gender" value="1" required
+                                <?php if ($gender == "1") echo 'checked'; ?>>
                             <label for="radio1">男性</label>
                         </div>
                         <div>
-                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2">
+                            <input class="form_radio" id="radio2" type="radio" name="gender" value="2"
+                                <?php if ($gender == "2") echo 'checked'; ?>>
                             <label for="radio2">女性</label>
                         </div>
+                        <p class="error-msg"><?php echo $genderErr; ?></p>
                     </div>
                 </div>
                 <div class="form_block">
@@ -215,13 +245,15 @@
                         <label class="form_item_text" for="toiawase_text">お問い合わせ内容</label>
                     </div>
                     <div class="inquiry_text">
-                        <textarea class="form_textarea" name="text" id="toiawase_text"></textarea>
+                        <textarea class="form_textarea" name="detail" id="toiawase_text" required maxlength="1000"><?php echo htmlspecialchars($detail, ENT_QUOTES, 'UTF-8'); ?></textarea>
+                        <p class="error-msg"><?php echo $detailErr; ?></p>
                     </div>
                 </div>
+
             </div>
             <p class="confirm">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
-                <input class="form_button" type="button" value="送信">
+                <input class="form_button" type="submit" value="送信">
             </div>
         </form>
     </div>
