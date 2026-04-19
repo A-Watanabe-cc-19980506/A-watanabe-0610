@@ -4,19 +4,23 @@ namespace App\Http\Controllers\login;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
 class SignupController extends Controller
 {
 	//
-	public function signup()
+	public function signup(Request $request)
 	{
-		return view('login.signup');
+		$input = $request->session()->get('signup_input', []);
+		return view('login.signup', ['old' => $input]);
 	}
+
 	public function confirm(Request $request)
 	{
 		$input = $request->all();
 		$errors = $this->validateInput($input);
-		if(count($errors) > 0){
+		if (count($errors) > 0) {
 			return redirect()->route('login.signup')->withErrors($errors)->withInput();
 		}
 		$request->session()->put('signup_input', $input);
@@ -28,9 +32,24 @@ class SignupController extends Controller
 		$input = $request->session()->get('signup_input');
 		return view('login.confirm', $input);
 	}
-	public function finish()
+
+	public function finish(Request $request)
 	{
-		//todo access db hash::make($password)が必要
+		$input = $request->session()->get('signup_input');
+
+		User::create([
+			'last_name_kana'	=> $input['seikana'],
+			'first_name_kana'	=> $input['meikana'],
+			'last_name_kanji'	=> $input['sei'],
+			'first_name_kanji'	=> $input['mei'],
+			'email'				=> $input['mail'],
+			'password'			=> Hash::make($input['password']),
+			'role'				=> 0,
+
+		]);
+
+		$request->session()->forget('signup_input');
+
 		return view('login.finish');
 	}
 

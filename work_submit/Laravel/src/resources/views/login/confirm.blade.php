@@ -37,7 +37,7 @@
         </div>
       </div>
       <button class="btns btn-submit" type="submit">送信</button>
-      <button class="btns btn-back" type="button">戻る</button>
+      <a class="btns btn-back" href="{{ route('login.signup') }}">戻る</a>
     </form>
   </div>
 </body>
