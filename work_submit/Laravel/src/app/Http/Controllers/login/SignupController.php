@@ -12,7 +12,7 @@ class SignupController extends Controller
 	//
 	public function signup(Request $request)
 	{
-		$input = $request->session()->get('signup_input', []);
+		$input = $request->query('back') ? $request->session()->get('signup_input', []) : [];
 		return view('login.signup', ['old' => $input]);
 	}
 
