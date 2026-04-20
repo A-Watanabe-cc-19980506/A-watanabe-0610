@@ -6,24 +6,39 @@
   </head>
   <body>
     <div id="container">
-      <form method="post" action="" enctype="multipart/form-data">
-        {{ csrf_field() }}
+      <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data"> 
+        @csrf
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
         <select class="text_input_w100" name="category_id" required>
-        </select>
+          @foreach($categories as $category)
+          <option value="{{ $category->id }}">{{ $category->name }}</option>
+          @endforeach
+        </select>        
+        @error('category_id')
+          <li class="error_msg">{{ $message }}</li>
+        @enderror
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
         <input class="text_input_w100" type="text" name="name" required>
+        @error('name')
+          <li class="error_msg">{{ $message }}</li>
+        @enderror
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
         <input class="text_input_w100" type="number" name="price" required>
+        @error('price')
+          <li class="error_msg">{{ $message }}</li>
+        @enderror
         <br>
-        <label class="input_label" for="image_path">商品画像</label>
+        <label class="input_label" for="image">商品画像</label>
         <br>
-        <input type="file" id="file" name="image_path" class="form-control">
+        <input type="file" id="image" name="image" class="form-control">
+         @error('image')
+            <li class="error_msg">{{ $message }}</li>
+         @enderror
         <br>
         <input class="submit_btn" type="submit" value="登録">
       </form>

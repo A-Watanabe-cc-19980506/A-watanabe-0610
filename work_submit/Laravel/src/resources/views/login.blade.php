@@ -29,5 +29,5 @@
         </form>
         <a class="regist_link" href="{{ route('registration')}}"> @csrf 会員登録がまだの方はコチラ</a>
         </div>
-  </body>
+    </body>
 </html>
