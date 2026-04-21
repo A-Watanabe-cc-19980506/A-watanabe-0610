@@ -275,7 +275,7 @@
                         </div>
                     </div>
         <?php
-        $selectedPublic = $_SESSION['display_flg'] ?? '0';
+        $selectedPublic = $form['display_flg'] ?? '0';
         ?>
 
         <div class="display_item">

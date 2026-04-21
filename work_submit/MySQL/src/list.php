@@ -1,7 +1,7 @@
 <?php
     require 'pdo.php';
 
-    $sql = "SELECT id, age, gender, question FROM contacts WHERE display_flg = 1 ORDER BY id DESC ";
+    $sql = "SELECT id, age, gender, question FROM contact_info WHERE display_flg = 1 ORDER BY id DESC ";
     $stmt = $pdo->query($sql);
     $contacts = $stmt->fetchAll();
 ?>
@@ -17,6 +17,8 @@
     <body>
 
 <?php
+$no = 1;
+
 foreach ($contacts as $contact) {
     $ages = [
         '1'=>'20歳未満',
@@ -27,14 +29,14 @@ foreach ($contacts as $contact) {
         '6'=>'60〜69歳',
         '7'=>'70歳以上'
     ];
-
     $ageText = $ages[$contact['age']] ?? '';
     $genderText = ($contact['gender'] === '1') ? '男性' : '女性';
 ?>
     <div class="list_contents">
         <div class="id_text">
-            <p span="6">NO.<?= $contact['id'] ?></p>
+            <p span="6">NO.<?= $no ?></p>
         </div>
+
         <div class="list_frame">
             <div class="list_item"><strong>年齢</strong></div>
             <div class="list_content list_item_center"><?= htmlspecialchars($ageText) ?></div>
@@ -45,8 +47,10 @@ foreach ($contacts as $contact) {
         </div>
     </div>
 <?php
+    $no++;
 }
 ?>
+
     <div class="return_text">
         <a href="work.php">メインページに戻る</a>
     </div>

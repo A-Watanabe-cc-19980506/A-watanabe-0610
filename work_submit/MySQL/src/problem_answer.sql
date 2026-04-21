@@ -1,4 +1,4 @@
-USE `database`;
+USE `DataBase`;
 
 --問1
 SELECT COUNT(*) AS amount

@@ -26,7 +26,7 @@ session_start();
 
 require 'pdo.php';
 
-$sql = "INSERT INTO contacts (name, age, gender, question, request, display_flg)
+$sql = "INSERT INTO contact_info (name, age, gender, question, request, display_flg)
         VALUES (:name, :age, :gender, :question, :request, :display_flg)";
 
 $stmt = $pdo->prepare($sql);
