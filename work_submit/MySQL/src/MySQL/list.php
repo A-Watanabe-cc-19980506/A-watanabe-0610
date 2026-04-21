@@ -31,16 +31,14 @@ $genders = [
     <body>
         <?php foreach($contacts as $number => $contact):?>
         <p>No.<?php echo count($contacts) -$number ?></p>
-        <table id="list" border='1'>
-        <tr>
-            <th>年齢</th>
-            <td class="AG"><?php echo htmlspecialchars($ages[$contact['age']]); ?></td>
-            <th>性別</th>
-            <td class="AG"><?php echo htmlspecialchars($genders[$contact['gender']]); ?></td>
-            <th>質問</th>
-            <td class="QQ"><?php echo htmlspecialchars($contact['question']); ?></td>
-        </tr>
-        </table>
+        <div class="wrap">
+            <span class="label">年齢</span>
+            <span class="age"><?php echo htmlspecialchars($ages[$contact['age']]); ?></span>
+            <span class="label">性別</span>
+            <span class="gender"><?php echo htmlspecialchars($genders[$contact['gender']]); ?></span>
+            <span class="label">質問</span>
+            <span class="question"><?php echo htmlspecialchars($contact['question']); ?></span>
+        </div>
         <br>
         <?php endforeach; ?>
         <p><a href="work.php">メインページに戻る</a></p>
