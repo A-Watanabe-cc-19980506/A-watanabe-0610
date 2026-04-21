@@ -239,6 +239,7 @@ a{
 .sevenright{
     width: 70%;
     padding: 10px;
+    overflow-wrap: break-word;
 }
 .sevenright select,
 .sevenright textarea{
@@ -439,19 +440,4 @@ a{
 .red{
     color: red;
     text-align: center;
-}
-.green{
-    padding: 10px;
-    border-top: 1px solid silver;
-    border-left: 1px solid silver;
-    background-color: #D5EAD8;
-}
-.white{
-    border-right: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.AG{
-    width: 30%;
 }
