@@ -1,0 +1,54 @@
+html,body{
+    font-family: serif;
+    display: block;
+    margin: 0;
+    padding: 0 5px;
+}
+.wrap{
+    display: flex;
+    min-height: 100px;
+}
+.label{
+    width: 45px;
+    background-color: #D5EAD8;
+    text-align: left;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    font-weight: bolder;
+}
+.age{
+    width: 80px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.gender{
+    width: 80px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.question{
+    width: 80%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    border-right: 1px solid silver;
+    overflow-wrap: break-word;
+    padding: 20px 10px;
+    box-sizing: border-box;
+}
