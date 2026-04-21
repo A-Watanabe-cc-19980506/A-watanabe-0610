@@ -18,24 +18,25 @@
       <tr>
         <td>{{ $notification->id }}</td>
         <td>{{ $notification->title }}</td>
-        <td>{{ $notification->start_day }}</td>
-        <td>{{ $notification->end_day }}</td>
+        <td>{{ \Carbon\Carbon::parse($notification->start_day)->format('Y/m/d') }}</td>
+        <td>{{ \Carbon\Carbon::parse($notification->end_day)->format('Y/m/d') }}</td>        
         <td>
-          <a href="{{ route('notifications.show', $notification->id) }}">
+          <a href="{{ route('admin.notifications.show', $notification->id) }}">
             詳細
           </a>
         </td>
         <td>
-          <a href="{{ route('notifications.destroy', $notification->id) }}"
-             onclick="return confirm('削除しますか？')">
-            削除
-          </a>
-        </td>
+          <form action="{{ route('admin.notifications.destroy', $notification->id) }}" method="POST" style="display:inline;">
+           @csrf
+           @method('DELETE')
+           <a href="#" onclick="event.preventDefault(); if(confirm('削除しますか？')) this.closest('form').submit();"> 削除</a>
+            </form>        
+         </td>
       </tr>
       @endforeach
     </table>
     <br>
-    <a href="{{ route('notifications.create') }}">お知らせ登録</a>
+    <a href="{{ route('admin.notifications.create') }}">お知らせ登録</a>
     <br><br>
     <a href="/admin">戻る</a>
   </body>

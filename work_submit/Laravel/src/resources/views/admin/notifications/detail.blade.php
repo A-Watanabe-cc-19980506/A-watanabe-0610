@@ -7,8 +7,9 @@
   <body>
     <div id="container">
 
-      <form method="POST" action="{{ route('notifications.update', $notification->id) }}">
+      <form method="POST" action="{{ route('admin.notifications.update', $notification->id) }}">
         @csrf
+        @method('PUT')
 
         <label class="input_label" for="title">タイトル</label>
         <input
@@ -20,7 +21,7 @@
           maxlength="255"
         >
         @error('title')
-        <li class="error_msg">{{ $message }}</li>
+        <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
 
@@ -33,11 +34,9 @@
           maxlength="255"
         >{{ old('content', $notification->content) }}</textarea>
         @error('content')
-        <li class="error_msg">{{ $message }}</li>
+        <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
-
-        <input type="hidden" name="id" value="{{ $notification->id }}">
 
         <label class="input_label" for="start_day">開始日</label>
         <input
@@ -47,7 +46,7 @@
           value="{{ old('start_day', $notification->start_day) }}"
         >
         @error('start_day')
-        <li class="error_msg">{{ $message }}</li>
+        <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
 
@@ -59,7 +58,7 @@
           value="{{ old('end_day', $notification->end_day) }}"
         >
         @error('end_day')
-        <li class="error_msg">{{ $message }}</li>
+        <p class="error_msg">{{ $message }}</p>
         @enderror
         <br>
 
@@ -67,7 +66,7 @@
       </form>
 
       <div class="back_btn">
-        <a href="{{ route('notifications.index') }}">戻る</a>
+        <a href="{{ route('admin.notifications.index') }}">戻る</a>
       </div>
 
     </div>

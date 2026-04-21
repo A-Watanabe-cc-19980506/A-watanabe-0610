@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\admin;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
@@ -29,7 +29,7 @@ class ProductController extends Controller
             'image_path' => $path,
         ]);
         //保存後一覧表示
-        return redirect()->route('products.index');
+        return redirect()->route('admin.products.index');
     }
 
     //一覧
@@ -50,7 +50,6 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'id' => 'required|exists:products,id',
             'name' => 'required|max:255',
             'price' => 'required|integer|digits_between:1,9',
         ]);
@@ -62,7 +61,7 @@ class ProductController extends Controller
             'price' => $request->price,
         ]);
 
-        return redirect()->route('products.index');
+        return redirect()->route('admin.products.index');
     }
 
     //削除
@@ -72,6 +71,6 @@ class ProductController extends Controller
         
         $product->delete();
         
-        return redirect()->route('products.index');
+        return redirect()->route('admin.products.index');
     }
 }

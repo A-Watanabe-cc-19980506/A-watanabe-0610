@@ -23,10 +23,14 @@
         <td>{{ $product->category->name }}</td>
         <td>{{ $product->price }}</td>
         <td>
-          <a href="{{ route('products.show', $product->id) }}">詳細</a>
+          <a href="{{ route('admin.products.show', $product->id) }}">詳細</a>
         </td>
         <td>
-           <a href="{{ route('products.destroy', $product->id) }}" onclick="return confirm('削除しますか?')">削除</a>
+          <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" style="display:inline;">
+           @csrf
+           @method('DELETE')
+           <a href="#" onclick="event.preventDefault(); if(confirm('削除しますか？')) this.closest('form').submit();"> 削除</a>
+            </form>        
           </td>
         </tr>
       @endforeach
