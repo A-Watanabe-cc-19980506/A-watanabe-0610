@@ -4,41 +4,51 @@ html,body{
     margin: 0;
     padding: 0 5px;
 }
-#list{
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
+.wrap{
+    display: flex;
+    min-height: 100px;
 }
-#list tr{
+.label{
+    width: 45px;
+    background-color: #D5EAD8;
+    text-align: left;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
     border-bottom: 1px solid silver;
+    font-weight: bolder;
 }
-#list th,
-#list td{
-    padding: 35px;
+.age{
+    width: 80px;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
     box-sizing: border-box;
 }
-#list th{
-    padding: 10px 8px;
-    border-top: 1px solid silver;
-    border-left: 1px solid silver;
-    background-color: #D5EAD8;
-    width: 45px;
-    text-align: left;
-    vertical-align: top;
-}
-#list td{
-    border-right: none;
-    border-top: 1px solid silver;
-    border-left: 1px solid silver;
-    text-align: center;
-}
-#list .AG{
+.gender{
     width: 80px;
-    padding: 10px 10px;
-    text-align: left;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
 }
-#list .QQ{
-    width: auto;
-    text-align: left;
-    padding-left: 10px;
+.question{
+    width: 80%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-bottom: 1px solid silver;
+    border-right: 1px solid silver;
+    overflow-wrap: break-word;
+    padding: 20px 10px;
+    box-sizing: border-box;
 }
