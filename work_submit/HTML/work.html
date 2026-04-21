@@ -5,6 +5,7 @@
     </head>
     <body>
         <header>
+            <div id="top"></div>
             <h1>よく使うタグをいくつか使ってみましょう</h1>
             <p>はじめはtableタグ</p>
             <p>次にimgタグ</p>
@@ -16,9 +17,21 @@
                 <li>tableタグ</li>
                 <p>CSSを使えばtableの枠線をつけることができます。</p>
                 <table>
-                名前 年齢 出身<br>
-                田中 20 　東京<br>
-                山田 30 　大阪<br>
+                    <tr>
+                        <th>名前</th>
+                        <th>年齢</th>
+                        <th>出身</th>
+                    </tr>
+                    <tr>
+                        <td>田中</td>
+                        <td>20</td>
+                        <td>東京</td>
+                    </tr>
+                    <tr>
+                        <td>山田</td>
+                        <td>30</td>
+                        <td>大阪</td>
+                    </tr>
                 </table>
                 <br>
 
@@ -42,24 +55,22 @@
                         <input type="text" id="name" placeholder="田中 太郎">
                     <br>
 
-                    性別：
-                    <label>
-                        男性
-                        <input type="radio" name="gender" value="male">
-                    </label>
-                    <label>
-                        女性
-                        <input type="radio" name="gender" value="female">
-                    </label><br>
+                    <label for="gender">性別：</label>
+                    <label for="gender1">男性</label>
+                        <input type="radio" id="gender1" name="gender" value="male">
+                    
+                    <label for="gender2">女性</label>
+                        <input type="radio" id="gender2" name="gender" value="female">
+                    <br>
 
                     <label for="old">年齢：</label>
                     <select id="old">
-                        <option id="old" value="~20" selected>20歳未満</option>
-                        <option id="old" value="20~29">20~29歳</option>
-                        <option id="old" value="30~39">30~39歳</option>
-                        <option id="old" value="40~49">40~49歳</option>
-                        <option id="old" value="50~59">50~59歳</option>
-                        <option id="old" value="60~">60歳以上</option>
+                        <option value="~20" selected>20歳未満</option>
+                        <option value="20~29">20~29歳</option>
+                        <option value="30~39">30~39歳</option>
+                        <option value="40~49">40~49歳</option>
+                        <option value="50~59">50~59歳</option>
+                        <option value="60~">60歳以上</option>
                     </select><br>
                     
                     <label for="text">抱負：</label>
@@ -70,7 +81,7 @@
                 </form> 
             </ol>   
         <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
-        <a href="#top">トップへ戻る</a>
+        <a href="#top" >トップへ戻る</a>
         <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
     </body>
 </html>
