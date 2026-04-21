@@ -6,4 +6,4 @@ gender INT,
 question TEXT,
 display_flg BOOLEAN,
 request TEXT
-);`database`
+);
