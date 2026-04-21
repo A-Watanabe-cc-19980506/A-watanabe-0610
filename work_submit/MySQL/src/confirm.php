@@ -143,7 +143,7 @@
     <form action="complete.php" method="post">
         <input type="submit" value="送信" class="form_button">
     </form>
-    <form action="work.php" method="get">
+    <form action="work.php#inquiry_link" method="get">
         <input type="submit" value="戻る" class="form_button">
     </form>
     </div>
