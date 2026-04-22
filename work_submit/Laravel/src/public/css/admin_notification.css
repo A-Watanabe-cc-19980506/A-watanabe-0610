@@ -104,3 +104,10 @@ p{
     list-style: none;
     font-size: 12px;
 }
+
+.ellipsis {
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

@@ -21,7 +21,8 @@
         <br>
         <label class="input_label" for="name">商品名</label>
         <br>
-        <input class="text_input_w100" type="text" name="name" required>
+        <input 
+        class="text_input_w100" type="text" name="name" maxlength="255" required>
         @error('name')
           <p class="error_msg">{{ $message }}</p>
         @enderror

@@ -17,7 +17,7 @@
       @foreach($notifications as $notification)
       <tr>
         <td>{{ $notification->id }}</td>
-        <td>{{ $notification->title }}</td>
+        <td class="ellipsis">{{ $notification->title }}</td>
         <td>{{ \Carbon\Carbon::parse($notification->start_day)->format('Y/m/d') }}</td>
         <td>{{ \Carbon\Carbon::parse($notification->end_day)->format('Y/m/d') }}</td>        
         <td>
@@ -36,8 +36,6 @@
       @endforeach
     </table>
     <br>
-    <a href="{{ route('admin.notifications.create') }}">お知らせ登録</a>
-    <br><br>
     <a href="/admin">戻る</a>
   </body>
 </html>
