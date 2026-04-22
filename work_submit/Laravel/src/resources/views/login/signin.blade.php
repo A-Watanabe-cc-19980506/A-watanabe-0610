@@ -11,12 +11,13 @@
         <div class="inputs">
           <div class="input-container">
             <div class="label">メールアドレス</div>  
-            <input class="box" id="mail" name="mail" value="{{ old('mail') }}">
+            <input class="box" id="mail" name="mail" value="{{ old('mail') }}" required>
+            <div class="error"> @error('mail'){{ $message }}@enderror</div>
           </div>  
           <div class="input-container">
             <div class="label">パスワード</div>  
-            <input class="box" id="password" name="password" type="password" autocomplete="current-password">
-            <div class="error"> @error('mail'){{ $message }}@enderror</div>
+            <input class="box" id="password" name="password" type="password" autocomplete="current-password" required>
+            <div class="error"> @error('password'){{ $message }}@enderror</div>
           </div>  
         </div>  
         <button class="btns btn-submit" type="submit">ログイン</button>  

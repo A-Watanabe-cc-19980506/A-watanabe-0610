@@ -14,39 +14,39 @@
         <div class="input-container-yoko">
           <div class="input-container">
             <div class="label">セイ</div>
-            <input class="box" name="seikana" value="{{ $old['seikana'] ?? old('seikana') }}"></input>
+            <input class="box" name="seikana" value="{{ $old['seikana'] ?? old('seikana') }}" required maxlength="30" pattern="^[ァ-ヶー]+$" title="全角カタカナで入力してください"></input>
             <div class="error"> @error('seikana'){{ $message }}@enderror</div>
           </div>
           <div class="input-container">
             <div class="label">メイ</div>
-            <input class="box" name="meikana" value="{{ $old['meikana'] ?? old('meikana') }}"></input>
+            <input class="box" name="meikana" value="{{ $old['meikana'] ?? old('meikana') }}" required maxlength="30" pattern="^[ァ-ヶー]+$" title="全角カタカナで入力してください"></input>
             <div class="error"> @error('meikana'){{ $message }}@enderror</div>
           </div>
         </div>
         <div class="input-container-yoko">
           <div class="input-container">
             <div class="label">姓</div>
-            <input class="box" name="sei" value="{{ $old['sei'] ?? old('sei') }}"></input>
+            <input class="box" name="sei" value="{{ $old['sei'] ?? old('sei') }}" required maxlength="30"></input>
             <div class="error"> @error('sei'){{ $message }}@enderror</div>
           </div>
           <div class="input-container">
             <div class="label">名</div>
-            <input class="box" name="mei" value="{{ $old['mei'] ?? old('mei') }}"></input>
+            <input class="box" name="mei" value="{{ $old['mei'] ?? old('mei') }}" required maxlength="30"></input>
             <div class="error"> @error('mei'){{ $message }}@enderror</div>
           </div>
         </div>
         <div class="input-container">
           <div class="label">メールアドレス</div>
-          <input class="box" name="mail" value="{{ $old['mail'] ?? old('mail') }}"></input>
+          <input class="box" name="mail" type="email" value="{{ $old['mail'] ?? old('mail') }}" required></input>
             <div class="error"> @error('mail'){{ $message }}@enderror</div>
         </div>
         <div class="input-container">
           <div class="label">パスワード</div>
-          <input class="box" name="password" type="password"></input>
+          <input class="box" name="password" type="password" required minlength="7" maxlength="50"></input>
             <div class="error"> @error('password'){{ $message }}@enderror</div>
         </div>
       </div>
-      <button class="btns btn-submit" type="submit">送信</button>
+      <button class="btns btn-submit" type="submit">登録</button>
     </form>
   </div>
 </body>

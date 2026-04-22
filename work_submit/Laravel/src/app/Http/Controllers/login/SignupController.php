@@ -60,7 +60,7 @@ class SignupController extends Controller
 
 		$seiKana = $input["seikana"] ?? "";
 		if ($seiKana === "" || $seiKana === null) {
-			$errors["seikana"] = "セイは必須です。";
+			$errors["seikana"] = "セイは必ず入力してください。";
 		} elseif (mb_strlen($seiKana) > 30) {
 			$errors["seikana"] = "セイは30文字以内で入力してください。";
 		} elseif (!preg_match("/^[ァ-ヶー]+$/u", $seiKana)) {
@@ -69,7 +69,7 @@ class SignupController extends Controller
 
 		$meiKana = $input["meikana"] ?? "";
 		if ($meiKana === "" || $meiKana === null) {
-			$errors["meikana"] = "メイは必須です。";
+			$errors["meikana"] = "メイは必ず入力してください。";
 		} elseif (mb_strlen($meiKana) > 30) {
 			$errors["meikana"] = "メイは30文字以内で入力してください。";
 		} elseif (!preg_match("/^[ァ-ヶー]+$/u", $meiKana)) {
@@ -78,34 +78,34 @@ class SignupController extends Controller
 
 		$sei = $input["sei"] ?? "";
 		if ($sei === "" || $sei === null) {
-			$errors["sei"] = "姓は必須です。";
+			$errors["sei"] = "姓は必ず入力してください。";
 		} elseif (mb_strlen($sei) > 30) {
 			$errors["sei"] = "姓は30文字以内で入力してください。";
 		}
 
 		$mei = $input["mei"] ?? "";
 		if ($mei === "" || $mei === null) {
-			$errors["mei"] = "名は必須です。";
+			$errors["mei"] = "名は必ず入力してください。";
 		} elseif (mb_strlen($mei) > 30) {
 			$errors["mei"] = "名は30文字以内で入力してください。";
 		}
 
 		$mail = $input["mail"] ?? "";
 		if ($mail === "" || $mail === null) {
-			$errors["mail"] = "メールは必須です。";
+			$errors["mail"] = "メールは必ず入力してください。";
 		} elseif (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
-			$errors["mail"] = "メールアドレスの形式が正しくありません。";
+			$errors["mail"] = "ご入力いただいたメールは正しいメールアドレス形式ではありません。";
 		} elseif (User::where("email", $mail)->exists()) {
-			$errors["mail"] = "このメールアドレスはすでに登録されています。";
+			$errors["mail"] = "このメールアドレスはすでに使用されています。";
 		}
 
 		$password = $input["password"] ?? "";
 		if ($password === "" || $password === null) {
-			$errors["password"] = "パスワードは必須です。";
+			$errors["password"] = "パスワードは必ず入力してください。";
 		} elseif (mb_strlen($password) < 7) {
-			$errors["password"] = "パスワードは7文字以上で入力してください。";
+			$errors["password"] = "パスワードは7~50文字で入力してください。";
 		} elseif (mb_strlen($password) > 50) {
-			$errors["password"] = "パスワードは50文字以内で入力してください。";
+			$errors["password"] = "パスワードは7~50文字で入力してください。";
 		}
 
 		return $errors;

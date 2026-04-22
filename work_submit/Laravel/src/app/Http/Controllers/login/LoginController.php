@@ -22,6 +22,21 @@ class LoginController extends Controller
 			'password' => $request->input('password'),
 		];
 
+		$errors = [];
+		$mail = $userInfo["email"] ?? "";
+		if ($mail === "" || $mail === null) {
+			$errors["mail"] = "メールは必須です";
+		}
+
+		$password = $userInfo["password"] ?? "";
+		if ($password === "" || $password === null) {
+			$errors["password"] = "パスワードは必須です";
+		}
+
+		if (count($errors) > 0) {
+			return back()->withErrors($errors)->withInput();
+		}
+
 		if (Auth::attempt($userInfo)) {
 			$request->session()->regenerate();
 
@@ -34,7 +49,7 @@ class LoginController extends Controller
 			}
 		}
 
-		return back()->withErrors(['mail' => 'メールアドレスまたはパスワードが正しくありません。'])->withInput();
+		return back()->withErrors(['password' => '入力された情報に誤りがあります。'])->withInput();
 	}
 
 	public function signout(Request $request)
