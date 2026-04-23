@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <title>HTMLを書いてみよう！</title>
+    </head>
+    <body id="top">
+        <h1>よく使うタグをいくつか使ってみましょう</h1>
+        <p>はじめはtableタグ</p>
+        <p>次にimgタグ</p>
+        <p>その次にulタグ</p>
+        <p>最後にformタグを使いましょう</p>
+        <br>
+        <ol>
+            <li>
+                tableタグ
+                <p>CSSを使えばtableの枠線をつけることができます。</p>
+                <table border="1">
+                    <tbody>
+                        <tr>
+                            <th>名前</th>
+                            <th>年齢</th>
+                            <th>出身</th>
+                        </tr>
+                        <tr>
+                            <td>田中</td>
+                            <td>20</td>
+                            <td>東京</td>
+                        </tr>
+                        <tr>
+                            <td>山田</td>
+                            <td>30</td>
+                            <td>大阪</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+            </li>
+            <li>
+                imgタグ
+                <p>画像が表示されない場合のaltも設定してください。</p>
+                <img src="https://work.code-strategy.app/img/code.jpg" alt="text">
+                <br>
+                <br>
+            </li>
+            <li>
+                uiタグ
+                <p>CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+                <ul>
+                    <li>
+                        HTML
+                    </li>
+                    <li>
+                        CSS
+                    </li>
+                    <li>
+                        Javascript
+                    </li>
+                </ul>
+                <br>
+            </li>
+            <li>
+                formタグ
+                <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
+                <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
+                <form method="get" action="#">
+                    <label for="name">お名前：</label>
+                    <input id="name" type="text" placeholder="田中 太郎">
+                    <br>
+                    性別：
+                    <label for="make">男性</label>
+                    <input id="male" type="radio" name="gender" value="0">
+                    <label for="female">女性</label>
+                    <input id="female" type="radio" name="gender" value="1">
+                    <br>
+                    <label for="age">年齢：</label>
+                    <select id="age">
+                        <option>20歳未満</option>
+                        <option>20~29歳</option>
+                        <option>30~39歳</option>
+                        <option>40~49歳</option>
+                        <option>50~59歳</option>
+                        <option>60歳以上</option>
+                    </select>
+                    <br>
+                    <label for="aspiration">抱負：</label>
+                    <textarea id="aspiration"></textarea>
+                    <br>
+                    <input type="submit" value="送信">
+                </form>
+                <br>
+            </li>
+        </ol>
+        <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
+        <a href="#top">トップへ戻る</a>
+        <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+    </body>
+</html>
