@@ -1,7 +1,10 @@
+.br {
+    display: inline-block;
+}
+
 #table{
     background-color: lightgray;
 }
-
 table {
     border-collapse: collapse;
 }
@@ -26,8 +29,11 @@ ul{
 li{
     list-style: none;
 }
-.ul-sample:hover{
-    color:red;
+li a {
+    text-decoration: none;
+}
+li a:hover {
+    color: red;
 }
 #ul {
     background-color: lightgrey;
@@ -42,13 +48,12 @@ li{
     z-index: -1;
     position: relative;
 }
-.box p {
+.text {
     position: absolute;
-    display: inline-block;
-    color: white;
-    font-family: sans-serif;
-    text-shadow: 2px 3px 0px black;
+    display: block;
     text-align: left;
+    color: white;
+    text-shadow: 2px 2px 0px black;
     top: 50%;
     left: 50%;
     transform: translateY(-50%) translateX(-50%);
