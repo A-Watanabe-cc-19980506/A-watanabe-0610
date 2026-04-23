@@ -103,7 +103,7 @@ class LoginController extends Controller
     public function logout() {
         Auth::logout();
         session()->invalidate();
-        return redirect('/login');
+        return redirect('/user');
     }
 }
 
