@@ -1,9 +1,6 @@
-.br {
-    display: inline-block;
-}
-
 #table{
     background-color: lightgray;
+    margin-bottom: 30px;
 }
 table {
     border-collapse: collapse;
@@ -15,6 +12,7 @@ table th, table td {
 
 #pict{
     text-align: center;
+    margin: 30px;
 }
 .pic2{
     color: red;
@@ -29,14 +27,13 @@ ul{
 li{
     list-style: none;
 }
-li a {
-    text-decoration: none;
-}
-li a:hover {
+.ul_sample:hover {
     color: red;
 }
 #ul {
     background-color: lightgrey;
+    padding-bottom: 20px;
+    margin-top: 30px;
 }
 
 .box {
@@ -137,4 +134,7 @@ li a:hover {
     z-index: 1;
     bottom: 15px;
     right: 115px;
+}
+.box2 {
+    margin-bottom: 30px;
 }
