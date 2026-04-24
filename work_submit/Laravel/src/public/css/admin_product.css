@@ -74,3 +74,10 @@ p{
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+.mt30 { 
+    margin-top: 30px; 
+}
+
+.inline-form {
+  display: inline;
+}

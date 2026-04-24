@@ -38,7 +38,7 @@ class ProductRequest extends FormRequest
              'category_id.exists' => '存在しないカテゴリです',
 
              'name.required' => '商品名は必ず入力してください。',
-             'name.max' => '255文字以内',
+             'name.max' => '商品名は255文字以内で入力してください。',
 
              'price.required' => '価格は必ず入力してください。',
              'price.integer' => '数値で入力',

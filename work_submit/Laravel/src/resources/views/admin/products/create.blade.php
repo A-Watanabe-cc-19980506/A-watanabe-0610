@@ -29,7 +29,7 @@
         <br>
         <label class="input_label" for="price">価格</label>
         <br>
-        <input class="text_input_w100" type="number" name="price" required>
+        <input class="text_input_w100" type="number" name="price" min="0" max="999999999" required>
         @error('price')
           <p class="error_msg">{{ $message }}</p>
         @enderror

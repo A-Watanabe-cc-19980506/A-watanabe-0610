@@ -26,13 +26,13 @@
           <a href="{{ route('admin.products.show', $product->id) }}">詳細</a>
         </td>
         <td>
-          <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" style="display:inline;">
+          <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" class="inline-form">
            @csrf
            @method('DELETE')
            <a href="#" onclick="event.preventDefault(); if(confirm('削除しますか？')) this.closest('form').submit();"> 削除</a>
             </form>        
           </td>
-        </tr>
+       </tr>
       @endforeach
     </table>
     <br>

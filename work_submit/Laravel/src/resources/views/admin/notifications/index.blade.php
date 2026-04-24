@@ -26,7 +26,7 @@
           </a>
         </td>
         <td>
-          <form action="{{ route('admin.notifications.destroy', $notification->id) }}" method="POST" style="display:inline;">
+          <form action="{{ route('admin.notifications.destroy', $notification->id) }}" method="POST" class="inline-form">
            @csrf
            @method('DELETE')
            <a href="#" onclick="event.preventDefault(); if(confirm('削除しますか？')) this.closest('form').submit();"> 削除</a>

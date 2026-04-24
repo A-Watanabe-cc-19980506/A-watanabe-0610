@@ -25,7 +25,7 @@
         <p class="label">カテゴリ</p>
         <span>{{ $product->category->name }}</span>
         <br>
-        <p class="label" style="margin-top:30px;">商品画像</p>
+        <p class="label mt30">商品画像</p>
         <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="product_div">
         <br>
         <input class="submit_btn" type="submit" value="更新">

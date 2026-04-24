@@ -111,3 +111,10 @@ p{
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+.textarea-content {
+  height: 11.2%;
+}
+
+.inline-form {
+  display: inline;
+}

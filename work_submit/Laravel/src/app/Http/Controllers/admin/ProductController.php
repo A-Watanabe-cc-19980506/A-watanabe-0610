@@ -46,9 +46,23 @@ class ProductController extends Controller
 
         return view('admin.products.detail', compact('product'));
     }
+     //更新
+     public function update(Request $request, $id)
+     {
+        $request->validate([
+        'name' => 'required|max:255',
+        'price' => 'required|integer|digits_between:1,9',
+        ]);
+        $product = Product::findOrFail($id);
+        
+        $product->update([
+        'name' => $request->name,
+        'price' => $request->price,
+        ]);
 
-
-    //削除
+    return redirect()->route('admin.products.index');
+    }    
+     //削除
     public function destroy($id)
     {
         $product = Product::findOrFail($id);
@@ -58,3 +72,4 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index');
     }
 }
+

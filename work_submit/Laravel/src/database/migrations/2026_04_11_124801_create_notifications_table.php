@@ -23,18 +23,11 @@ class CreateNotificationsTable extends Migration
             $table->date('start_day');
             // お知らせ終了日 
             $table->date('end_day');
+
+            $table->softDeletes(); 
+
             // 作成日時・更新日時
             $table->timestamps();
         });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('notifications');
     }
 }
