@@ -1,0 +1,32 @@
+.separate_section {
+    background-color: lightgray;
+}
+#main_table {
+    border-collapse: collapse;
+}
+td {
+    text-align: center;
+}
+.justify_img {
+    text-align: center;
+}
+.text_decorate_red {
+    color: red;
+    font-weight: bold;
+}
+.main_img {
+    border-radius: 10%;
+}
+.language_ul {}
+.language_li {}
+.top_div {}
+.div_circle_left_top {}
+.div_diamond_left_top {}
+.div_diamond_right_top {}
+.div_circle_right_top {}
+.div_diamond_left_bottom {}
+.div_circle_left_bottom {}
+.div_diamond_right_bottom {}
+.div_circle_right_bottom {}
+.position_text_div {}
+.position_text {}
