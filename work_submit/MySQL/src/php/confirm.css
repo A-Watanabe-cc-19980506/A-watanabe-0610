@@ -60,3 +60,12 @@
 .form_button {
     border:1px solid silver;
 }
+.public_off_text {
+    text-align: center;
+    font-family: serif;
+}
+.public_on_text {
+    color: red;
+    text-align: center;
+    font-family: serif;
+}

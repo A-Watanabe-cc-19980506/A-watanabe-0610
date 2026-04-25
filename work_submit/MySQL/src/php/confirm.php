@@ -12,6 +12,8 @@ $name    = $_POST['name'] ?? '';
 $age     = $_POST['age'] ?? '';
 $gender  = $_POST['gender']  ?? '';
 $content = $_POST['content'] ?? '';
+$request = $_POST['request'] ?? '';
+$flg = $_POST['display_flg'] ??'';
 // 年齢リスト
 $ages = [
     0 => "選択してください",
@@ -35,6 +37,7 @@ if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
 }
 // 空白を改行にして出力
 $origin_text = nl2br(htmlspecialchars($_POST['content']));
+$origin_text_request = nl2br(htmlspecialchars($_POST['request']));
 // バリテーション
 $errors = [];
 //　名前
@@ -59,6 +62,10 @@ if (trim($content) === '') {
     $errors['content'] = "この項目は必須です。";
 }elseif (mb_strlen($content) > 1000 ) {
     $errors["content"] = "1000文字以内で入力してください。";
+}
+//　ご要望
+if (mb_strlen($request) > 1000 ) {
+    $errors['content'] = "1000文字以内で入力してください。";
 }
 // エラーの数
 if (count($errors) > 0) {
@@ -130,11 +137,30 @@ if (count($errors) > 0) {
                         </p>
                     </div>
                 </div>
+                <div class="form_row">
+                    <div class="form_item">
+                        <strong class="form_item_text">ご要望</strong>
+                    </div>
+                    <div class="form_content">
+                        <p>
+                            <?php echo $origin_text_request ?>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <?php
+                if ($flg === '0') {
+                    echo '<p class="public_off_text">問い合わせを公開しない<p>';
+                }elseif ($flg === '1') {
+                    echo '<p class="public_on_text">問い合わせを公開する<p>';
+                }
+                ?>
             </div>
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
                 <input class="form_button" name="confirm" type="submit" value="送信">
-                <input class="form_button" name="back" type="submit" value="戻る">
+                <input class="form_button" name="back" onclick="history.back();" type="submit" value="戻る">
             </div>
             <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
         </form>
