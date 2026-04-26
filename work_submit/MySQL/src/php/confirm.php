@@ -7,6 +7,7 @@ if (!empty($_POST)) {
 // セッションから入力値とエラーの取得
 $input = $_SESSION['input'] ?? [];
 $errors = $_SESSION['errors'] ?? [];
+$token = $_SESSION['csrf_token'];
 // データの受け取り
 $name    = $_POST['name'] ?? '';
 $age     = $_POST['age'] ?? '';
@@ -25,6 +26,8 @@ $ages = [
     6 => "60～69歳",
     7 => "70歳以上",
 ];
+// 年齢のキー表示用
+$age_id = $_POST['age'] ?? '';
 // リクエストがPOSTメソッド以外の時は最初の画面にリダイレクト
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: work.php');
@@ -65,7 +68,7 @@ if (trim($content) === '') {
 }
 //　ご要望
 if (mb_strlen($request) > 1000 ) {
-    $errors['content'] = "1000文字以内で入力してください。";
+    $errors['request'] = "1000文字以内で入力してください。";
 }
 // エラーの数
 if (count($errors) > 0) {
@@ -160,8 +163,14 @@ if (count($errors) > 0) {
             <p class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
                 <input class="form_button" name="confirm" type="submit" value="送信">
-                <input class="form_button" name="back" onclick="history.back();" type="submit" value="戻る">
+                <input class="form_button" name="back" type="submit" value="戻る">
             </div>
+            <input type="hidden" name="name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>">
+            <input type="hidden" name="age" value="<?= htmlspecialchars($age_id) ?>">
+            <input type="hidden" name="gender" value="<?= htmlspecialchars($_POST['gender'] ?? '') ?>">
+            <input type="hidden" name="content" value="<?= htmlspecialchars($_POST['content'] ?? '') ?>">
+            <input type="hidden" name="display_flg" value="<?= htmlspecialchars($_POST['display_flg'] ?? '') ?>">
+            <input type="hidden" name="request" value="<?= htmlspecialchars($_POST['request'] ?? '') ?>">
             <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
         </form>
     </div>

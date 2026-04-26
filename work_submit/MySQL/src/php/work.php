@@ -51,7 +51,7 @@ unset($_SESSION['errors']);
                     <a href="#3_link" class="global_anchor">お問い合わせ</a>
                 </li>
                 <li class="global_link">
-                    <a href="" class="global_anchor">お問い合わせ一覧</a>
+                    <a href="qlist.php" class="global_anchor">お問い合わせ一覧</a>
                 </li>
             </ul>
         </div>
@@ -300,7 +300,7 @@ unset($_SESSION['errors']);
                         <strong>ご要望</strong>
                     </div>
                     <div class="form_content">
-                        <textarea class="form_textarea" name="request" maxlength="1000" required><?= htmlspecialchars($input['request'] ?? '') ?></textarea>
+                        <textarea class="form_textarea" name="request" maxlength="1000"><?= htmlspecialchars($input['request'] ?? '') ?></textarea>
                         <?php if (isset($errors['request'])): ?>
                             <p class="error"><?= htmlspecialchars($errors['request']) ?></p>
                         <?php endif; ?>
