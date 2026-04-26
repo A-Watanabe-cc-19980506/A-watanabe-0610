@@ -50,6 +50,9 @@ unset($_SESSION['errors']);
                 <li class="global_link">
                     <a href="#3_link" class="global_anchor">お問い合わせ</a>
                 </li>
+                <li class="global_link">
+                    <a href="qlist.php" class="global_anchor">お問い合わせ一覧</a>
+                </li>
             </ul>
         </div>
     </nav>
@@ -289,6 +292,26 @@ unset($_SESSION['errors']);
                         <?php if (isset($errors['content'])): ?>
                             <p class="error"><?= htmlspecialchars($errors['content']) ?></p>
                         <?php endif; ?>
+                    </div>
+                </div>
+                <!-- ご要望 -->
+                <div class="form_row" style="border-bottom: 1px solid silver;">
+                    <div class="form_item">
+                        <strong>ご要望</strong>
+                    </div>
+                    <div class="form_content">
+                        <textarea class="form_textarea" name="request" maxlength="1000"><?= htmlspecialchars($input['request'] ?? '') ?></textarea>
+                        <?php if (isset($errors['request'])): ?>
+                            <p class="error"><?= htmlspecialchars($errors['request']) ?></p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <div class="public_area">
+                    <input type="hidden" name="display_flg" value="0">
+                    <div class="public_div">
+                        <input class="request_checkbox" type="checkbox" name="display_flg" value="1"
+                        <?= ($input['display_flg'] ?? '') === '1' ? 'checked' : '' ?>>
+                        <p class="public_text">問い合わせ内容を公開する</p>
                     </div>
                 </div>
             </div>

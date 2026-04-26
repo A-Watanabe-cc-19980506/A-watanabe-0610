@@ -1,0 +1,42 @@
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+.list_area {
+    display: flex;
+    width: 100%;
+}
+.form_row {
+    border-bottom: solid silver 1px;
+    width: 10%;
+    display: flex;
+    min-height: 80px;
+    height: auto;
+}
+.form_item {
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+}
+.form_item_text {
+    font-family: Serif;
+    text-align: center;
+}
+.form_content {
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+.small_form_content {
+    border-right: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.long_text {
+    word-break: break-all;
+}
