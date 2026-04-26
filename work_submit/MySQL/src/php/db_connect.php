@@ -11,6 +11,7 @@ function db_connect() {
         return $dbh;
     } catch (PDOException $e) {
         // 接続失敗時はプログラムを止めてエラーを表示
-        exit("データベース接続失敗: " . $e->getMessage());
+        error_log($e->getMessage());
+        exit("システムエラーが発生しました。時間をおいて再度お試しください。");
     }
 }

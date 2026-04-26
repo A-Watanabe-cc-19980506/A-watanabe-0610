@@ -38,9 +38,12 @@ try {
     $stmt->bindParam(':display_flg', $flg, PDO::PARAM_INT);
     $stmt->bindParam(':request', $request, PDO::PARAM_STR);
     $stmt -> execute();
-}catch(PDOException $e) {
-    echo "レコード登録に失敗しました。" . $e->getMessage();
+    // 二重登録防止のリダイレクト
+    header('Location: complete.php');
     exit;
+}catch(PDOException $e) {
+    error_log($e->getMessage());
+    exit("システムエラーが発生しました。時間をおいて再度お試しください。");
 }
 // SESSIONのリセット
 session_unset();

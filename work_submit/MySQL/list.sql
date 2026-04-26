@@ -8,4 +8,4 @@ CREATE TABLE contact_info(
     display_flg BOOLEAN NOT NULL,
     request TEXT,
     PRIMARY KEY(id)
-);
+)ENGINE=InnoDB CHARSET=utf8mb4;
