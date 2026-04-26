@@ -33,7 +33,7 @@
       <!-- 一覧 -->
       <div id="list_content">
         <div class="triple_div_parent">
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/1">
             <div class="product_list_div">
               <div class="product_upper">
@@ -46,7 +46,7 @@
             </div>
           </a>
         </div>
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/2">
             <div class="product_list_div">
               <div class="product_upper">
@@ -59,7 +59,7 @@
             </div>
           </a>
         </div>
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/3">
             <div class="product_list_div">
               <div class="product_upper">
@@ -74,7 +74,7 @@
         </div>
           </div>
       <div class="triple_div_parent">
-              <div class="triple_div_child" style="">
+              <div class="triple_div_child">
           <a class="product_link" href="https://work.code-strategy.app/work/laravel/product/detail/4">
             <div class="product_list_div">
               <div class="product_upper">

@@ -63,3 +63,21 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.error_msg{
+    color:red;
+}
+
+.ellipsis {
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.mt30 { 
+    margin-top: 30px; 
+}
+
+.inline-form {
+  display: inline;
+}

@@ -1,22 +1,29 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\TopController;
-
-
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\NotificationController;
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', [AdminController::class, 'index'])
-  ->name('index');
-  //管理者用ユーザートップ
-  Route::get('/top', [AdminController::class,'userTop'])->name('top');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+Route::group([
+    'prefix' => 'admin',
+    'as' => 'admin.',
+    'middleware' => ['admin']
+], function () {
+
+    // 管理画面トップ
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+
+    // resourceまとめる
+    Route::resource(
+        'products', ProductController::class);
+
+    Route::resource(
+        'notifications', NotificationController::class,);
 });
 
 //ゲストトップ
@@ -41,5 +48,4 @@ Route::post('/registration',[RegistrationController::class, 'showRegister']);
 Route::post('/confirm', [RegistrationController::class, 'confirm'])->name ('confirm');
 //完了画面
 Route::post('/complete', [RegistrationController::class, 'complete'])->name ('complete');
-
 
