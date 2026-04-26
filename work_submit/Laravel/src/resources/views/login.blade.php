@@ -13,7 +13,7 @@
         @enderror
           <label class="input_label" for="email">メールアドレス</label>
           <br>
-          <input class="text_input" style="margin-bottom:20px;" id="email" type="email" name="email" required>
+          <input class="text_input" id="email" type="email" name="email" required>
            @error('email')
            <li class="error_msg">{{ $message }}</li>
            @enderror
