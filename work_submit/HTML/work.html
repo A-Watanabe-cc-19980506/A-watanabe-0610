@@ -1,0 +1,77 @@
+<html>
+    <head>
+        <title>HTMLを書いてみよう❕</title>
+        <meta charset="UTF-8">
+        <meta name="description" content="タグを使ってHTMLを書くことができます。">
+    </head>
+<body>
+    <header>
+        <h1>よく使うタグをいくつか使ってみましょう</h1>
+        <p>はじめは<a href="#table_description">tableタグ</a></p>
+        <p>次に<a href="#img_description">imgタグ</a></p>
+        <p>その次に<a href="#ul_description">ulタグ</a></p>
+        <p>最後に<a href="#form_description">formタグ</a>を使いましょう</p>
+    </header>
+    <div>
+        <section id="table_description"style="margin-left: 2em;"><br>
+        <p> 1. tableタグ</p>
+        <p style="margin-left: 1em;">CSSを使えばtableの枠線をつけることができます。</p>
+        <table border="1" style="margin-left: 1em;">
+            <tr>
+                <th>名前</th>
+                <th>年齢</th>
+                <th>出身</th>
+            </tr>
+            <tr>
+                <th>田中</th>
+                <th>20</th>
+                <th>東京</th>
+            </tr>
+            <tr>
+                <th>山田</th>
+                <th>30</th>
+                <th>大阪</th>
+            </tr>
+        </table>
+        </section>
+        <section id="img_description" style="margin-left: 2em;">
+            <p>2.imgタグ</p>
+            <p style="margin-left: 1em;">画像が表示されない場合のaltも設定してください。</p>
+            <img src="code.jpg" alt="C:\Users\fuyuk\carecon-curriculum\code-strategy-work\work_submit\HTML"style="margin: 1em;">
+        </section>
+        <section id="ul_description" style="margin-left: 2em;">
+            <p>3.ulタグ</p>
+            <p style="margin-left: 1em;">CSSを使えば丸い点を消したり、点以外の文字や記号に変更できます。</p>
+            <ul style="list-style-type: circle; margin-left: 1em;">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Javascript</li>
+            </ul>
+        </section>
+        <section id="form_description" style="margin-left: 2em;">
+            <p>4.formタグ</p>
+            <p style="margin-left: 1em;">会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
+            <p style="margin-left: 1em;">HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
+            <form style="margin-left: 1em;">
+                お名前：<input type="text" name="name"><br>
+                性別：
+                男性<input type="radio"name="gender" value="male">
+                女性<input type="radio"name="gender" value="woman"><br>
+                年齢：<select name="age" id="age">
+                    <option value="under20">20歳未満</option>
+                    <option value="20-29">20~29歳</option>
+                    <option value="30-39">30~39歳</option>
+                    <option value="40-49">40~49歳</option>
+                    <option value="50-59">50~59歳</option>
+                    <option value="60over">60歳以上</option>
+                </select><br>
+                抱負：<textarea name="resolution"></textarea><br>
+                <input type="submit">
+            </form>
+        </section>
+        <p>最後に↓の「トップへ戻る」を押すとページのトップへ移動する実装をしてください。</p>
+        <a href="#">トップへ戻る</a>
+        <p>他に使ってみたいタグがあったらこの下に書いてみてください！</p>
+    </div>
+</body>
+</html>
