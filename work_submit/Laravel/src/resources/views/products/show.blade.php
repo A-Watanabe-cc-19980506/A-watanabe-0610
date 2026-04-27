@@ -71,7 +71,11 @@
                         <p>離島への配送は、別途料金をいただく場合がございます。</p>
                     </div>
                     <div class="buy_btn">
-                        <a href="#">購入に進む</a>
+                        <script>
+                            window.isLoggedIn = @json(auth()->check());
+                        </script>
+                        
+                        <a href="#" id="buyLink">購入に進む</a>
                     </div>
                 </div>
             </div>
