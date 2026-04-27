@@ -48,5 +48,10 @@ class Product extends Model
     {
         return $this->with('category')->get();
     }
+
+    public function favorites()
+    {
+    return $this->hasMany(Favorite::class);
+    }
     
 }

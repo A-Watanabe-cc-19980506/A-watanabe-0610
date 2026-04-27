@@ -5,8 +5,10 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Favorite;
 use App\Http\Requests\RegistProductRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -60,6 +62,16 @@ class ProductController extends Controller
     return redirect()->route('admin.products.index');
   }
 
+  public function show(Product $product)
+  {
+    $userId = auth()->id();
+
+    $isFavorite = Favorite::where('user_id', $userId)
+      ->where('product_id', $product->id)
+      ->exists();
+
+    return view('products.show', compact('product', 'isFavorite'));
+  }
 
 
 }

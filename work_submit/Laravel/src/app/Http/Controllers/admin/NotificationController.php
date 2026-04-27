@@ -24,7 +24,7 @@ class NotificationController extends Controller
         return redirect()->route('admin.notifications.index');
     }
 
-    public function index()
+    public function adminIndex()
     {
         $notifications = Notification::all();
 
@@ -56,4 +56,22 @@ class NotificationController extends Controller
 
         return redirect()->route('admin.notifications.index');
     }
+
+    public function index()
+    {
+        $now = now();
+
+        $notifications = Notification::where('start_at', '<=', $now)
+            ->where('end_at', '>=', $now)
+            ->get();
+
+        return view('notification.index', compact('notifications'));
+    }
+
+    public function show(Notification $notification)
+    {
+        return view('notification.show', compact('notification'));
+    }
+
 }
+
