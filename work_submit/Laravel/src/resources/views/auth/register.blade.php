@@ -21,6 +21,7 @@
                 <input type="text" name="sei_kana"
                     value="{{ old('sei_kana', $data['sei_kana'] ?? '') }}"
                     required maxlength="30"
+                    autocomplete="off"
                     class="@error('sei_kana') error @enderror">
                 @error('sei_kana')
                     <div class="error_msg">{{ $message }}</div>
@@ -32,6 +33,7 @@
                 <input type="text" name="mei_kana"
                     value="{{ old('mei_kana', $data['mei_kana'] ?? '') }}"
                     required maxlength="30"
+                    autocomplete="off"
                     class="@error('mei_kana') error @enderror">
                 @error('mei_kana')
                     <div class="error_msg">{{ $message }}</div>
@@ -46,6 +48,7 @@
                 <input type="text" name="sei"
                     value="{{ old('sei', $data['sei'] ?? '') }}"
                     required maxlength="30"
+                    autocomplete="off"
                     class="@error('sei') error @enderror">
                 @error('sei')
                     <div class="error_msg">{{ $message }}</div>
@@ -57,6 +60,7 @@
                 <input type="text" name="mei"
                     value="{{ old('mei', $data['mei'] ?? '') }}"
                     required maxlength="30"
+                    autocomplete="off"
                     class="@error('mei') error @enderror">
                 @error('mei')
                     <div class="error_msg">{{ $message }}</div>
@@ -70,6 +74,7 @@
             <input type="email" name="email"
                 value="{{ old('email', $data['email'] ?? '') }}"
                 required
+                autocomplete="off"
                 class="@error('email') error @enderror">
             @error('email')
                 <div class="error_msg">{{ $message }}</div>

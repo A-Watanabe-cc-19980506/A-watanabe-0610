@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\LoginRequest; 
+use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -13,21 +14,13 @@ class LoginController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request) 
     {
-        $request->validate([
-            'email' => 'required',
-            'password' => 'required',
-        ], [
-            'email.required' => 'メールアドレスは必須です。',
-            'password.required' => 'パスワードは必須です。',
-        ]);
-
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
 
-            if (Auth::user()->role == 1) {
+            if (Auth::user()->role == User::ADMIN) {
                 return redirect('/admin');
             }
 

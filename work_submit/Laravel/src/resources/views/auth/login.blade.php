@@ -24,7 +24,8 @@
         <label>メールアドレス</label>
         <input type="email" name="email"
             value="{{ old('email') }}"
-            required>
+            required
+            autocomplete="off">
 
         @error('email')
             <div class="error_msg">{{ $message }}</div>
@@ -34,7 +35,7 @@
         <label>パスワード</label>
         <input type="password" name="password"
             required
-            autocomplete="current-password">
+            autocomplete="new-password">
 
         @error('password')
             <div class="error_msg">{{ $message }}</div>
