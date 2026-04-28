@@ -15,4 +15,18 @@ $data = [
   ['name' => '鈴木', 'age' => 31]
 ];
 
- -->
+  -->
+<?php
+$data=[
+  ['name' => '中村', 'age' => 27],
+  ['name' => '田中', 'age' => 25],
+  ['name' => '高橋', 'age' => 29],
+  ['name' => '佐藤', 'age' => 21],
+  ['name' => '鈴木', 'age' => 31]
+];
+
+foreach($data as $user){
+  echo "名前は".$user['name']."です。年齢は".$user['age']."歳です。<br>";
+}
+?>
+  
