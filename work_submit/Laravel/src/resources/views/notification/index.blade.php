@@ -1,6 +1,7 @@
 <html>
     <head>
         <title>お知らせ一覧</title>
+        <link rel="stylesheet" href="{{ asset('css/admin_notification.css') }}">
     </head>
     <body>
         <h1>お知らせ一覧</h1>
@@ -8,7 +9,7 @@
             <div>
                 @foreach($notifications as $notification)
                 <p>{{ $notification->start_at }}&nbsp;&nbsp;
-                    <a href="{{ route('notifications.show', $notification->id) }}">
+                    <a  class="notification_name_td" href="{{ route('notifications.show', $notification->id) }}">
                         {{ $notification->title }}</a>
                 </p>
                 @endforeach

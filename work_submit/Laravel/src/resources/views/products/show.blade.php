@@ -60,7 +60,7 @@
                             data-url="{{ route('favorite.store', $product->id) }}">favorite</span>
                     @endauth
                     <p>
-                        <span class="price">&yen;{{ $product->price }}</span>(税込)
+                        <span class="price">&yen;{{ $product->taxed_price }}</span>(税込)
                     </p>
                     <div class="note">
                         <p>

@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded',() => {
     
+    let isProcessing = false;
+    
     const btn = document.getElementById('fav_icon');
 
     if (btn) {
@@ -12,6 +14,11 @@ document.addEventListener('DOMContentLoaded',() => {
         formData.append('product_id', productId);
 
         btn.addEventListener('click', () => {
+
+            if (isProcessing) return;
+            isProcessing = true;
+
+            btn.disabled = true;
 
             const isActive = btn.classList.contains('active');
 
@@ -38,6 +45,10 @@ document.addEventListener('DOMContentLoaded',() => {
                 } else {
                     btn.classList.remove('active');
                 }
+            })
+
+            .then(() => {
+                isProcessing =false;
             });
         });
     }

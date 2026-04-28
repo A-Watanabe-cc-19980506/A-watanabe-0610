@@ -57,8 +57,8 @@
                         </div>
                         <div class="product_bottom">
                             <div class="img_space"></div>
-                            <span>{{ $product->name }}</span>&nbsp;&nbsp;
-                            <span class="product_price">&yen;{{ $product->price }}</span>
+                            <span class="product_name">{{ $product->name }}</span>&nbsp;&nbsp;
+                            <span class="product_price">&yen;{{ $product->taxed_price }}</span>
                             <div class="img_space"></div>
                         </div>
                     </a>

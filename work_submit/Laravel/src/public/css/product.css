@@ -45,15 +45,14 @@ body{
 }
 
 .material-symbols-outlined {
-  font-variation-settings:
-  'FILL' 0,
-  'wght' 400,
-  'GRAD' 0,
-  'opsz' 48
+    font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 48;
+    cursor:pointer;
 }
+
 
 .material-symbols-outlined.active {
     color: red;
+    cursor:pointer;
 }
 
 .product_name{
