@@ -27,20 +27,11 @@ document.querySelectorAll('.content_child').forEach(page => {
     observer.observe(page);
 });
 
-const fruit = document.getElementsByClassName('slider_div');
-const btn = document.getElementsByClassName('select_button');
-btn[0].addEventListener('click', () => {
-    fruit[0].classList.remove('slider_div_hide')
-    fruit[1].classList.add('slider_div_hide')
-    fruit[2].classList.add('slider_div_hide')
-});
-btn[1].addEventListener('click', () => {
-    fruit[0].classList.add('slider_div_hide')
-    fruit[1].classList.remove('slider_div_hide')
-    fruit[2].classList.add('slider_div_hide')
-});
-btn[2].addEventListener('click', () => {
-    fruit[0].classList.add('slider_div_hide')
-    fruit[1].classList.add('slider_div_hide')
-    fruit[2].classList.remove('slider_div_hide')
+const fruits = document.querySelectorAll('.slider_div');
+const buttons = document.querySelectorAll('.select_button');
+buttons.forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+        fruits.forEach(fruit => fruit.classList.add('slider_div_hide'));
+        fruits[index].classList.remove('slider_div_hide');
+    });
 });
