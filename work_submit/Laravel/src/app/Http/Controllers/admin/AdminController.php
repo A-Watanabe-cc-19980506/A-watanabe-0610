@@ -7,7 +7,16 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-  public function index(){
-    return view('admin.index');
-  }
+  public function handle(Request $request, Closure $next)
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+
+        if (Auth::user()->is_admin != 1) {
+            return redirect('/user'); 
+        }
+
+        return $next($request);
+    }
 }

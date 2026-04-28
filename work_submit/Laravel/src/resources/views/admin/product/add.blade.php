@@ -7,6 +7,8 @@
   <body>
     <div id="container">
       <form method="post" action="" enctype="multipart/form-data">
+        @csrf
+        
         {{ csrf_field() }}
         <label class="input_label" for="category_id">カテゴリ</label>
         <br>
