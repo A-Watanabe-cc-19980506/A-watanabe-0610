@@ -394,7 +394,7 @@ await fetch(`/favorites/${productId}`, { method: 'DELETE' });
 |--|--|--|
 | CSS ファイルの置き場所が混在 | `public/css/` と `resources/css/` の両方に CSS が存在 | どちらか一方に統一。`public/css/` なら `asset()`、`resources/css/` なら `vite()/mix()` |
 | 修正コミットで別機能がデグレする | 共通 CSS ファイルのパス変更 | 共通ファイル変更後は全画面の動作確認を行う |
-| お知らせ本文の改行が反映されない | `{{ $notification->content }}` | `{!! nl2br(e($notification->content)) !!}` または CSS で `white-space: pre-wrap` |
+| お知らせ本文の改行が反映されない | `{{ $notification->content }}` | `{!! nl2br(e($notification->content)) !!}` |
 | `<!DOCTYPE html>` 宣言・`lang` 属性がない | `<html>` のみ、`lang="ja"` なし | `<!DOCTYPE html><html lang="ja">` に修正 |
 | ヘッダーを `@include` で共通化していない | 同じヘッダー HTML が複数 Blade ファイルに存在 | `components/header.blade.php` を作成して `@include('components.header')` |
 | `@csrf` と手動 `_token` フィールドが重複している | `@csrf` ディレクティブと `<input type="hidden" name="_token">` が同一フォームに共存 | `@csrf` のみ残し、手動の `_token` フィールドを削除 |
