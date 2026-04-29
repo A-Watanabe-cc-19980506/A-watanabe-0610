@@ -56,15 +56,18 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => 'admin'], 
 //画面トップ
 Route::get('/', [UserController::class, 'index'])->name('home');
 //商品詳細
-Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
-//お気に入り登録
-Route::post('/products/{product}/favorite', [FavoriteController::class, 'store'])->name('favorite.store');
-//削除
-Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
+Route::get('/products/{product}', [UserController::class, 'show'])->name('products.show');
+Route::middleware('auth')->group(function(){
+  //お気に入り登録
+  Route::post('/products/{product}/favorite', [FavoriteController::class, 'store'])->name('favorite.store');
+  //削除
+  Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy'])->name('favorite.destroy');
+});
+
 //カテゴリーずつの商品一覧
 Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('category.show');
 //お知らせ一覧
-Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.list');
 //お知らせ詳細画面
 Route::get('/notifications/{notification}', [NotificationController::class, 'show'])->name('notifications.show');
 

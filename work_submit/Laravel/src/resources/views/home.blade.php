@@ -17,7 +17,7 @@
                 <div class="end-section">
                     <ul class="header_ul">
                         <li class="header_li">
-                            <a class="li_a" href="{{ route('notifications.index') }}">お知らせ</a>
+                            <a class="li_a" href="{{ route('notifications.list') }}">お知らせ</a>
                         </li>
                         @guest
                             <li class="header_li">
@@ -51,7 +51,7 @@
                 <input id="favorite" type="radio" name="tab_item">
                 <label class="tab_label" for="favorite">お気に入り</label>
                 <input id="category" type="radio" name="tab_item">
-                <label class="tab_label" for="category">カテゴリ別</labesl>
+                <label class="tab_label" for="category">カテゴリ別</label>
             </div>
         </header>
         <div id="container">
@@ -83,7 +83,7 @@
 
                 @auth  
                 <div class="triple_div_parent">
-                    @foreach ($favorites as $favorite)
+                    @forelse ($favorites as $favorite)
                     <div class="triple_div_child">
                         <a class="product_link" href="{{ route('products.show', $favorite->product->id) }}">
                             <div class="product_upper">
@@ -99,55 +99,31 @@
                             </div>
                         </a>
                     </div>
-                    @endforeach
+                    @empty
+                        <p>お気に入り登録されている商品はありません。</p>
+                    @endforelse
                 </div>
                 @endauth
             </div>
             <!-- カテゴリー -->
             <div class="tab_content" id="category_content">
                 <div class="triple_div_parent">
+                    @foreach ($categories as $category)
                     <div class="triple_div_child">
-                        <a class="product_link" href="/categories/1">
+                        <a class="product_link" href="{{ route('category.show', $category->id) }}">
                             <div class="product_upper">
                                 <div class="img_space"></div>
-                                <img src="{{ asset('img/category/fashion.jpg') }}" class="product_img">
+                                <img src="{{ asset('img/category/'. $category->category_img_path) }}" alt="{{ $category->category }}" class="product_img">
                                 <div class="img_space"></div>
                             </div>
                             <div class="product_bottom">
                                 <div class="img_space"></div>
-                                <span>ファッション</span>
+                                <span>{{ $category->category }}</span>
                                 <div class="img_space"></div>
                             </div>
                         </a>
                     </div>
-                    <div class="triple_div_child">
-                        <a class="product_link" href="/categories/2">
-                            <div class="product_upper">
-                                <div class="img_space"></div>
-                                <img src="{{ asset('img/category/toys.jpg') }}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_bottom">
-                                <div class="img_space"></div>
-                                <span>ホビー</span>
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="triple_div_child">
-                        <a class="product_link" href="/categories/3">
-                            <div class="product_upper">
-                                <div class="img_space"></div>
-                                <img src="{{ asset('img/category/books.jpg') }}" class="product_img">
-                                <div class="img_space"></div>
-                            </div>
-                            <div class="product_bottom">
-                                <div class="img_space"></div>
-                                <span>書籍</span>
-                                <div class="img_space"></div>
-                            </div>
-                        </a>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>

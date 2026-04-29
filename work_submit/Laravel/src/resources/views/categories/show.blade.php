@@ -16,7 +16,7 @@
                 <div class="end-section">
                     <ul class="header_ul">
                         <li class="header_li">
-                            <a class="li_a" href="">お知らせ</a>
+                            <a class="li_a" href="{{ route('notifications.list') }}">お知らせ</a>
                         </li>
                         @guest
                             <li class="header_li">
@@ -38,6 +38,7 @@
                                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
                                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                                     @csrf
+                                </form>
                             </li>
                         @endauth
                     </ul>  
@@ -47,7 +48,7 @@
         <div id="container">
             <h1 style="text-align:center;">{{ $category->category }}</h1>
             <div class="triple_div_parent">
-                @foreach ($category->product as $product)
+                @foreach ($category->products as $product)
                 <div class="triple_div_child">
                     <a class="product_link" href="{{ route('products.show', $product->id) }}">
                         <div class="product_upper">

@@ -3,10 +3,10 @@
         <title>お知らせ詳細</title>
     </head>
     <body>
-        <h1 style="overflow-wrap:anywhere;">{{ $notification->title }}</h1>
+        <h1 style="overflow-wrap:anywhere;">{!! nl2br(e($notification->title)) !!}</h1>
         <div>
-            <p>{{ $notification->text }}</p>
+            <p>{!! nl2br(e($notification->text)) !!}</p>
         </div>
-        <a href="{{ route('notifications.index') }}">お知らせ一覧へ戻る</a>
+        <a href="{{ route('notifications.list') }}">お知らせ一覧へ戻る</a>
     </body>
 </html>

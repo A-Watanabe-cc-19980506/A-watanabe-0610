@@ -6,7 +6,7 @@ body{
     padding-top: 0px !important;
     width: 90%;
     margin: auto;
-    height: 100vh - 3rem;
+    height: calc(100vh - 3rem);
 }
 
 .product_div{

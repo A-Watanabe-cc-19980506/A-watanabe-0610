@@ -17,7 +17,7 @@
                 <div class="end-section">
                     <ul class="header_ul">
                         <li class="header_li">
-                            <a class="li_a" href="{{ route('home') }}">お知らせ</a>
+                            <a class="li_a" href="{{ route('notifications.list') }}">お知らせ</a>
                         </li>
                         @guest
                             <li class="header_li">
@@ -39,6 +39,7 @@
                                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();">ログアウト</a>
                                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                                     @csrf
+                                </form>
                             </li>
                         @endauth
                     </ul>  
@@ -82,11 +83,7 @@
         </div>
         <span hidden id="hidden_product_id" data-product-id="1"></span>
         <span hidden id="hidden_user_id" data-user-id=""></span>
-        <script>
-            const elementHeight = document.querySelector('.top_area').offsetHeight;
-            const container = document.getElementById("container");
-            container.style.height = 'calc(100% - ' + elementHeight + 'px)';
-        </script>
+        
     </body>
     <script src="{{ asset('js/show.js') }}"></script>
 </html>

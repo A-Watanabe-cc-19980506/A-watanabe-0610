@@ -1,4 +1,4 @@
-document/addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
     const radios = document.querySelectorAll('input[name="tab_item"]');
 
     const map = {
