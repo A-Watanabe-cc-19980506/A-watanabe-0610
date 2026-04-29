@@ -44,7 +44,107 @@ PR タイトルに含まれるキーワード (大小文字不問) から対象�
 - 特定できた場合 → 次のステップへ進む
 - 特定できない場合 (キーワードなし・複数該当) → **ユーザーに単元を確認してから**次のステップへ進む
 
-### ステップ 3: マージ先ブランチを確認する
+### ステップ 3: 未解決のレビュー指摘を確認する
+
+サブエージェントを起動して、過去レビューの未解決スレッドを調査・判断させてください。
+`{PR番号}` を確定した値に置き換えたうえで、以下の `unresolved-check-prompt` をプロンプトとしてサブエージェントに渡してください。
+
+<unresolved-check-prompt>
+PR #{PR番号} の過去レビューを調べ、未解決スレッドの状況を判断して結果を YAML 形式で返してください (実際の投稿・resolve は行わないこと)。
+
+### データの取得
+
+1. GraphQL で PR のレビュースレッド一覧を取得する:
+
+```bash
+gh api graphql -f query='{
+  repository(owner: "carecon-inc", name: "code-strategy-work") {
+    pullRequest(number: {PR番号}) {
+      headRefOid
+      reviewThreads(first: 50) {
+        nodes {
+          id
+          isResolved
+          comments(first: 10) {
+            nodes {
+              databaseId
+              body
+              path
+              line
+              originalLine
+              author { login }
+            }
+          }
+        }
+      }
+    }
+  }
+}'
+```
+
+2. `isResolved: true` のスレッドは完全に無視する。未解決スレッドが 1 件もなければ空の結果を返して終了する。
+3. 未解決スレッドがある場合、各スレッドの `comments.nodes[0].path` と、コメント本文中で言及されている別ファイルのパスを列挙する。
+4. 列挙したファイルごとに、`headRefOid` を使ってファイル内容を取得する:
+
+```bash
+gh api repos/carecon-inc/code-strategy-work/contents/{path}?ref={headRefOid} --jq '.content' | base64 -d
+```
+
+### 判断基準
+
+各未解決スレッドについて、スレッドの最初のコメントが指摘した問題が現在のコードで解消されているかを判断する。
+
+- **解消済み**: 指摘された問題がコードから消えている、または適切に修正されている
+- **未解消**: 指摘された問題が依然としてコードに残っている
+
+### 出力形式
+
+以下の YAML をそのまま返答として出力してください。
+
+```yaml
+resolved_threads:
+  - thread_id: "PRRT_..."        # GraphQL node id
+    summary: "〇〇の問題が修正されている"
+unresolved_threads:
+  - thread_id: "PRRT_..."        # GraphQL node id
+    first_comment_id: 123456     # スレッド最初のコメントの databaseId (REST reply 用)
+    summary: "〇〇がまだ直っていない"
+    reply_body: |
+      前回の指摘について確認しました。(以下、未解消の内容を具体的に説明する返信文。ですます調。絵文字なし。)
+```
+
+`resolved_threads` / `unresolved_threads` はどちらも空の場合は `[]` とする。
+</unresolved-check-prompt>
+
+サブエージェントが返した YAML をユーザーに提示し、以下を確認してから処理を続行してください:
+
+- 判断内容に問題がないか
+- 返信コメント文案を修正したい箇所がないか
+
+ユーザーの承認を得たら、以下を実行してください:
+
+**resolved_threads の各スレッドを resolve する:**
+
+```bash
+gh api graphql -f query='
+mutation {
+  resolveReviewThread(input: { threadId: "PRRT_..." }) {
+    thread { id isResolved }
+  }
+}'
+```
+
+**unresolved_threads の各スレッドに返信する:**
+
+```bash
+gh api repos/carecon-inc/code-strategy-work/pulls/{PR番号}/comments/{first_comment_id}/replies \
+  --method POST \
+  --field body="返信本文"
+```
+
+すべての処理が完了したら次のステップへ進む。
+
+### ステップ 4: マージ先ブランチを確認する
 
 `gh pr view $1 --json baseRefName,headRefName` で確認する。
 
