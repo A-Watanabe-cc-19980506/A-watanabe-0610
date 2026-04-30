@@ -8,7 +8,7 @@
     <header class="top_area">
       <div class="header_list">
         <div class="start-section">
-          <a href="/"><img src="https://work.code-strategy.app/img/laravel_shopping/logo.png" alt="ロゴ画像" class="logo"></a>
+          <a href="/"><img src="img/logo.png" alt="ロゴ画像" class="logo"></a>
         </div>
         <div class="center-section">
         </div>
@@ -19,7 +19,7 @@
               <li class="header_li">
               <form style="display:inline; "method="POST" action="{{ route('logout') }}">
               @csrf
-              <button type="submit" class="li_a" style="background:none;border:none;cursor:pointer;">
+              <button type="submit" class="li_a">
               ログアウト
               </button>
               </form>

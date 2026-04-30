@@ -38,18 +38,24 @@ class RegisterFormRequest extends FormRequest
         return [
             'last_name_kana.required' => 'セイは必須です',
             'last_name_kana.regex' => 'セイは全角カタカナで入力してください',
+            'last_name_kana.max' => 'セイは30文字以内で入力してください',
 
             'first_name_kana.required' => 'メイは必須です',
             'first_name_kana.regex' => 'メイは全角カタカナで入力してください',
+            'first_name_kana.max' => 'メイは30文字以内で入力してください',
             
             'last_name_kanji.required' => '姓は必須です',
+            'last_name_kanji.max' => 'セイは30文字以内で入力してください',
             'first_name_kanji.required' => '名は必須です',   
+            'first_name_kanji.max' => 'セイは30文字以内で入力してください',
+            
             'email.required' => 'メールアドレスは必須です',
             'email.email' => 'メール形式で入力してください',
             'email.unique' => 'このメールアドレスは既に登録されています',
 
             'password.required' => 'パスワードは必須です',
-            'password.min' => 'パスワードは7文字以上です',
+            'password.min' => 'パスワードは7~50字で入力してください',
+            'password.max' => 'パスワードは7~50字で入力してください',
         ];
     }
 }

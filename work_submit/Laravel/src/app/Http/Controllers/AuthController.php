@@ -4,9 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\LoginFormRequest;
 
 class AuthController extends Controller
 {
+    const USER=0;
+    const ADMIN=1;    
+
     public function top()
     {
      return view('index'); 
@@ -22,15 +26,14 @@ class AuthController extends Controller
         return view('login'); 
     }
 
-public function loginPost(Request $request)
+public function loginPost(LoginFormRequest $request)
 {
     $credentials = $request->only('email', 'password');
 
     if (Auth::attempt($credentials)) {
 
-        $user = Auth::user();
-
-        if ($user->role === 1) {
+        $user = Auth::user();        
+        if ($user->role === self::ADMIN) {
             return redirect()->route('admin.index');
         } else {
             return redirect()->route('user.top');
@@ -38,8 +41,8 @@ public function loginPost(Request $request)
     }
 
     return back()->withErrors([
-        'email' => 'ログインに失敗しました'
-    ]);
+        'email' => '入力された情報に誤りがあります。'
+    ])->withInput();
 }
 
     //ログアウト

@@ -61,7 +61,7 @@
 
     <!-- メール -->
     <label class="input_label">メールアドレス</label>
-    <input class="text_input_w100" type="email" name="email" required value="{{ old('email', $data['email'] ?? '') }}">
+    <input class="text_input_w100" type="email" name="email" autocomplete="new-password" required value="{{ old('email', $data['email'] ?? '') }}">
     
     @error('email')
       <div class="error_msg">{{ $message }}</div>
@@ -69,7 +69,7 @@
 
     <!-- パスワード -->
     <label class="input_label">パスワード</label>
-    <input class="text_input_w100" type="password" required name="password">
+    <input class="text_input_w100" type="password" required name="password" autocomplete="new-password">
     @error('password')
       <div class="error_msg">{{ $message }}</div>
     @enderror

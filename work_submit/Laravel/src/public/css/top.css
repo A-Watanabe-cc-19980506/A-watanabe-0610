@@ -63,10 +63,19 @@
     margin-left: 20px;
 }
 
-.li_a{
+.li_a {
     text-decoration: none;
-    color: black;
-    font-size: 0.8rem;
+    color: #000;
+    font-size: 16px;
+}
+
+button.li_a {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    cursor: pointer;
 }
 
 .products_tub_list{
