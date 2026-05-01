@@ -36,27 +36,36 @@
         ]
       ];
 
-      foreach($info as $data){
-        echo "{$data['name']}さんの試験結果は以下になります。<br>";
-        $Fail = 0;
-        $Total = 0;
-        foreach(['国語', '数学', '英語', '理科', '社会'] as $subject){
-          $Total += $data['point'][$subject];
-          if($data['point'][$subject] >= 80){
-            echo "{$subject}は{$data['point'][$subject]}点で、成績は優です。<br>";
-          }elseif($data['point'][$subject] >= 60){
-            echo "{$subject}は{$data['point'][$subject]}点で、成績は良です。<br>";
-          }elseif($data['point'][$subject] >= 30){
-            echo "{$subject}は{$data['point'][$subject]}点で、成績は可です。<br>";
-          }else{
-            $Fail += 1;
-            echo "{$subject}は{$data['point'][$subject]}点で、成績は不可です。<br>";
+      function getRank(int $score): string {
+        $ret = '';
+        if($score >= 80){
+          $ret = '優';
+        }elseif($score >= 60){
+          $ret = '良';
+        }elseif($score >= 30){
+          $ret = '可';
+        }else{
+          $ret = '不可';
+        }
+        return $ret;
+      }
+
+      foreach($info as $student){
+        echo "{$student['name']}さんの試験結果は以下になります。<br>";
+        $failCount = 0;
+        $totalScore = array_sum($student['point']);
+        foreach($student['point'] as $subject => $score){
+          $rank = getRank($score);
+          echo "{$subject}は{$score}点で、成績は{$rank}です。<br>";
+          if($rank === '不可'){
+            $failCount++;
           }
         }
-        if($Fail >= 2){
-          echo "不可が{$Fail}つあるので、落第です。<br>";
-        }elseif($Total < 200){
-          echo "合計点数が{$Total}点なので、落第です。<br>";
+
+        if($failCount >= 2){
+          echo "不可が{$failCount}つあるので、落第です。<br>";
+        }elseif($totalScore < 200){
+          echo "合計点数が{$totalScore}点なので、落第です。<br>";
         }
         echo "<br>";
       }

@@ -18,7 +18,7 @@ if(empty($_POST['gender'])){
 }
 if(empty($_POST['content'])){
     $error['content'] = 'この項目は必須です。';
-}elseif(mb_strlen($_POST['content'] > 1000)){
+}elseif(mb_strlen($_POST['content']) > 1000){
     $error['content'] = '1000文字以内で入力してください。';
 }
 $_SESSION['data'] = $_POST;
