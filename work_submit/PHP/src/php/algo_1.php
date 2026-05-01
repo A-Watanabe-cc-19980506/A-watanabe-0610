@@ -7,7 +7,8 @@
             $list3 = array(2000,2010,2030,2040);
             function AdditionFor($list){
                 $result = 0;
-                for($i = 0; $i < count($list); $i++){
+                $count = count($list);
+                for($i = 0; $i < $count; $i++){
                     $result += $list[$i];
                 }
                 echo "{$result}<br>";
@@ -16,8 +17,9 @@
 
             function AdditionWhile($list){
                 $result = 0;
+                $count = count($list)
                 $i = 0;
-                while($i < count($list)){
+                while($i < $count){
                     $result += $list[$i];
                     $i++;
                 }

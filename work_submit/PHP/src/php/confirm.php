@@ -41,7 +41,6 @@ if(count($error) > 0){
                             <strong class="font_set">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <input type="hidden" name="name" value="<?php echo $_POST['name']; ?>">
                             <p class="long_text"><?php echo $_POST['name']; ?></p>
                         </div>
                     </div>
@@ -50,7 +49,6 @@ if(count($error) > 0){
                             <strong class="font_set">ご年齢</strong>
                         </div>
                         <div class="form_content">
-                            <input type="hidden" name="age" value="<?php echo $_POST['age']; ?>">
                             <?php
                             $AgeArray = [
                                 '1' => '20歳未満',
@@ -70,7 +68,6 @@ if(count($error) > 0){
                             <strong class="font_set">性別</strong>
                         </div>
                         <div class="form_content">
-                            <input type="hidden" name="gender" value="<?php echo $_POST['gender']; ?>">
                             <?php
                             $GenderArray = [
                                 '1' => '男性',
@@ -85,7 +82,6 @@ if(count($error) > 0){
                             <strong class="font_set text_center">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <input type="hidden" name="content" value="<?php echo $_POST['content']; ?>">
                             <p class="long_text"><?php echo $_POST['content']; ?></p>
                         </div>
                     </div>

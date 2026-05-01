@@ -1,5 +1,6 @@
 <?php
 session_start();
+$data = $_SESSION['data'];
 unset($_SESSION['data']);
 if($_SERVER['REQUEST_METHOD'] != 'POST'){
     header('Location: work.php');
