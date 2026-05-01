@@ -17,7 +17,7 @@
 
             function AdditionWhile($list){
                 $result = 0;
-                $count = count($list)
+                $count = count($list);
                 $i = 0;
                 while($i < $count){
                     $result += $list[$i];
