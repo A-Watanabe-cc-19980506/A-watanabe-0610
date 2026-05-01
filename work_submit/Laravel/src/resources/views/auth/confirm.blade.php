@@ -58,14 +58,6 @@
         <label class="input_label">メールアドレス</label>
         <div class="confirm_box_full">{{ $data['email'] }}</div>
 
-        <!-- hidden（登録用） -->
-        <input type="hidden" name="sei" value="{{ $data['sei'] }}">
-        <input type="hidden" name="mei" value="{{ $data['mei'] }}">
-        <input type="hidden" name="sei_kana" value="{{ $data['sei_kana'] }}">
-        <input type="hidden" name="mei_kana" value="{{ $data['mei_kana'] }}">
-        <input type="hidden" name="email" value="{{ $data['email'] }}">
-        <input type="hidden" name="password" value="{{ $data['password'] }}">
-
         <!-- 登録ボタン -->
         <button type="submit" class="submit_btn">登録</button>
     </form>
