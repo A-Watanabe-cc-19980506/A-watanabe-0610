@@ -12,6 +12,7 @@ class RegisterController extends Controller
     // 入力画面表示
     public function showRegistrationForm()
     {
+        $data = session('register_data', []);
         return view('auth.register', compact('data'));
     }
 
