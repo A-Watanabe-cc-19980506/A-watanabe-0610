@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="ja">
     <head>
         <title>HTMLを書いてみよう❕</title>
         <meta charset="UTF-8">
@@ -17,22 +18,24 @@
         <section id="table_description"></section><br>
             <li>tableタグ</li>
             <p>CSSを使えばtableの枠線をつけることができます。</p>
-            <table border="1">
+            <table>
+            <tbody>
                 <tr>
                     <th>名前</th>
                     <th>年齢</th>
                     <th>出身</th>
                 </tr>
                 <tr>
-                    <th>田中</th>
-                    <th>20</th>
-                    <th>東京</th>
+                    <td>田中</td>
+                    <td>20</td>
+                    <td>東京</td>
                 </tr>
                 <tr>
-                    <th>山田</th>
-                    <th>30</th>
-                    <th>大阪</th>
-                </tr>    
+                    <td>山田</td>
+                    <td>30</td>
+                    <td>大阪</td>
+                </tr>
+                </tbody>
             </table>
         <section id="img_description"></section><br>    
             <li>imgタグ</li>
@@ -51,11 +54,15 @@
             <p>会員登録やお問い合わせなどでよく見る入力欄は、formで実装します。</p>
             <p>HTMLだけで実装できるのは見た目部分になりますが、PHPを使えば処理を実装できます。</p>
             <form>
-            <a>お名前：</a><input type="text" name="name"><br>
-            <a>性別：</a>
-            <a>男性</a><input type="radio"name="gender" value="male">
-            <a>女性</a><input type="radio"name="gender" value="woman"><br>
-            <a>年齢：</a><select name="age" id="age">
+            <label for="name">お名前：</label>
+            <input id="name" type="text" placeholder="田中太郎"><br>
+            <label for="gender">性別：</label>
+            <label for="male">男性</label>
+            <input id="male" type="radio" name="gender">
+            <label for="women">女性</label>
+            <input id="women" type="radio" name="gender"><br>
+            <label for="age">年齢：</label>
+            <select id="age">
                     <option value="under20">20歳未満</option>
                     <option value="20-29">20~29歳</option>
                     <option value="30-39">30~39歳</option>
@@ -63,7 +70,7 @@
                     <option value="50-59">50~59歳</option>
                     <option value="60over">60歳以上</option>
                 </select><br>
-            <a>抱負：</a><textarea name="resolution"></textarea><br>
+            <label for="resolution">抱負：</label><textarea name="resolution"></textarea><br>
                 <input type="submit">
             </form>
         </ol>
