@@ -13,7 +13,7 @@ class AdminController extends Controller
             return redirect('/login');
         }
 
-        if (Auth::user()->is_admin != 1) {
+        if (Auth::user()->is_admin != User::ADMIN) {
             return redirect('/user'); 
         }
 

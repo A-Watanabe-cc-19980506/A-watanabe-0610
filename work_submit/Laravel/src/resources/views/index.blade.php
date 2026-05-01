@@ -15,22 +15,31 @@
         <div class="end-section">
           <ul class="header_ul">
             @auth
+            @if(Auth::user()->role === \App\Models\User::ADMIN)
               <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
+              <li class="header_li"><a class="li_a" href="/admin">管理画面</a></li>
               <li class="header_li">
-              <form style="display:inline; "method="POST" action="{{ route('logout') }}">
+              <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="li_a logout_btn">ログアウト</button>
+            </form>
+        </li>
+          @else
+            <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
+            <li class="header_li">
+            <form method="POST" action="{{ route('logout') }}">
               @csrf
-              <button type="submit" class="li_a">
-              ログアウト
-              </button>
-              </form>
-              </li>
+              <button type="submit" class="li_a logout_btn">ログアウト</button>
+            </form>
+        </li>
+    @endif
 
-            @else
-              <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
-              <li class="header_li"><a class="li_a" href="/login">ログイン</a></li>
-              <li class="header_li"><a class="li_a" href="/register">会員登録</a></li>
-
-            @endauth
+    @else
+    {{-- ③ 未ログイン --}}
+    <li class="header_li"><a class="li_a" href="">お知らせ</a></li>
+    <li class="header_li"><a class="li_a" href="/login">ログイン</a></li>
+    <li class="header_li"><a class="li_a" href="/register">会員登録</a></li>
+    @endauth
             </ul>  
         </div>
       </div>

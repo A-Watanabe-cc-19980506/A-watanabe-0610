@@ -22,7 +22,7 @@ class RegisterController extends Controller
         $data = $request->validated();
 
         $sessionData = $data;
-        unset($sessionData['password']);
+        $sessionData['password'] = Hash::make($data['password']);
 
         $request->session()->put('form', $sessionData);
 
@@ -30,22 +30,20 @@ class RegisterController extends Controller
     }
 
     // 完了画面
-    public function complete(Request $request)
+        public function complete(Request $request)
     {
-        $data = $request->all();
+    $data = $request->session()->get('form');
 
-        User::create([
-            'last_name_kana'  => $data['last_name_kana'],
-            'first_name_kana' => $data['first_name_kana'],
-            'last_name_kanji' => $data['last_name_kanji'],
-            'first_name_kanji'=> $data['first_name_kanji'],
-            'email'           => $data['email'],
-            'password'        => Hash::make($data['password']),
-            'role'            => 0, 
-        ]);
-
-        $request->session()->forget('form');
-
-        return view('complete');
+    if (!$data) {
+        return redirect()->route('register'); 
     }
+
+    $data['role'] = User::USER;
+
+    $user = User::create($data);
+    
+    $request->session()->forget('form');
+
+    return view('complete');
+    }   
 }
