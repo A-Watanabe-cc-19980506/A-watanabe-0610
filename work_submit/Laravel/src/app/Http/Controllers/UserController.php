@@ -25,17 +25,5 @@ class UserController extends Controller
         return view('home', compact('products', 'favorites', 'categories'));
     }
 
-    public function show(Product $product)
-    {
-        if (auth()->check()) {
-            $isFavorite = Favorite::where('user_id', auth()->id())
-                ->where('product_id', $product->id)
-                ->exists();
-        } else {
-            $isFavorite = false;
-        }
-
-        return view('products.show', compact('product', 'isFavorite'));
-    }
 
 }
