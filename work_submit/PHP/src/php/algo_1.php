@@ -1,6 +1,38 @@
-<!-- 問題1
-for文、while文、foreach文を使用して、リスト内の数字の合計を計算する3つの関数を完成させてください。
+<!DOCTYPE html>
+<html>
+    <body>
+        <?php
+            $list1 = array(1,91,111,201);
+            $list2 = array(1,100,101,301);
+            $list3 = array(2000,2010,2030,2040);
+            function AdditionFor($list){
+                $result = 0;
+                for($i = 0; $i < count($list); $i++){
+                    $result += $list[$i];
+                }
+                echo "{$result}<br>";
+            }
+            AdditionFor($list1);
 
-$list1 = array(1,91,111,201);
-$list2 = array(1,100,101,301);
-$list3 = array(2000,2010,2030,2040); -->
+            function AdditionWhile($list){
+                $result = 0;
+                $i = 0;
+                while($i < count($list)){
+                    $result += $list[$i];
+                    $i++;
+                }
+                echo "{$result}<br>";
+            }
+            AdditionWhile($list2);
+
+            function AdditionForeach($list){
+                $result = 0;
+                foreach($list as $number){
+                    $result += $number;
+                }
+                echo "{$result}<br>";
+            }
+            AdditionForeach($list3);
+        ?>
+    </body>
+</html>
