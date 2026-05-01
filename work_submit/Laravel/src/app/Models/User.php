@@ -51,4 +51,9 @@ class User extends Authenticatable
 
     public const ROLE_GENERAL = 0;
     public const ROLE_ADMIN= 1;
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
 }

@@ -98,17 +98,14 @@ input[name="tab_item"]{
 }
 
 #list_content{
-    display:block;
     width: 100%;
 }
 
 #favorite_content{
-    display:none;
     width: 100%;
 }
 
 #category_content{
-    display:none;
     width: 100%;
 }
 
@@ -121,16 +118,17 @@ input[name="tab_item"]{
     display: flex;
     margin: auto;
     justify-content: flex-start;
+    flex-wrap: wrap;
 }
 
 .triple_div_child{
-    width: 30%;
+    width: calc(33.33% - 20px);
     height: 300px;
     margin: 0 10px;
 }
 
 .product_upper{
-    height: 80%;
+    height: 260px;
     width: 100%;
     display:flex;
     justify-content:center;
@@ -146,6 +144,16 @@ input[name="tab_item"]{
     height: 100%;
     width: 100%;
     object-fit: contain;
+}
+
+.product_name{
+    display: block;
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
 }
 
 .product_bottom{
@@ -165,4 +173,12 @@ input[name="tab_item"]{
 
 #container{
     padding-top: 50px;
+}
+
+.tab_content{
+    display: none;
+}
+
+.tab_content.active{
+    display: block;
 }

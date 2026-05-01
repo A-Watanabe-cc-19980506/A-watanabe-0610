@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Http\Requests\RegistProductRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -59,7 +60,5 @@ class ProductController extends Controller
 
     return redirect()->route('admin.products.index');
   }
-
-
 
 }

@@ -56,4 +56,7 @@ class NotificationController extends Controller
 
         return redirect()->route('admin.notifications.index');
     }
+
+
 }
+
