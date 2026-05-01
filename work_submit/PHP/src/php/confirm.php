@@ -1,5 +1,9 @@
 <?php
 session_start();
+if($_SERVER['REQUEST_METHOD'] != 'POST'){
+    header('Location: work.php');
+    exit;
+}
 $error = [];
 if(empty($_POST['name'])){
     $error['name'] = 'この項目は必須です。';
