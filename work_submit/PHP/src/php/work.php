@@ -2,21 +2,17 @@
 
 session_start();
 
-$errors = isset($_SESSION['flash']) ? $_SESSION['flash'] : [];
-unset($_SESSION['flash']);
-$name = isset($_SESSION['name']) ? $_SESSION['name'] : [];
+$errors=isset($_SESSION['errors'])? $_SESSION['errors']:[];
+unset($_SESSION['errors']);
+
+$name = isset($_SESSION['name']) ? $_SESSION['name'] : '';
 unset($_SESSION['name']);
-$content = isset($_SESSION['content']) ? $_SESSION['content'] : [];
+$content = isset($_SESSION['content']) ? $_SESSION['content'] : '';
 unset($_SESSION['content']);
-$age = isset($_SESSION['age']) ? $_SESSION['age'] : [];
+$age = isset($_SESSION['age']) ? $_SESSION['age'] : '';
 unset($_SESSION['age']);
-$gender = isset($_SESSION['gender']) ? $_SESSION['gender'] : [];
+$gender = isset($_SESSION['gender']) ? $_SESSION['gender'] : '';
 unset($_SESSION['gender']);
-$name='';
-if($_SERVER['REQUEST_METHOD']==='POST'){
-if(empty($errors)){
-}
-}
 ?>
 
 <!DOCTYPE html>
@@ -227,9 +223,16 @@ if(empty($errors)){
                         <div class="form_content">
                             <select name="age" class="form_select" required>
                                 <?php foreach($age_list as $value=>$text):?>
-                                    <option value="<?php echo $value;?>"><?php echo $text;?></option>
+                                    <option value="<?php echo $value;?>"<?php if($value == $age) echo 'selected'; ?>>
+                                    <?php echo $text; ?>
+                                </option>
                                     <?php endforeach;?>
                             </select>
+                            <?php if(isset($errors['age'])):?>
+                                <p style="color: red; font-size: 0.8em; margin-top: 5px;">
+                                    <?php echo htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8'); ?>
+                                </p>
+                            <?php endif;?>
                         </div>
                     </div>
                     <div class="form_row">
@@ -238,13 +241,18 @@ if(empty($errors)){
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" required>
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" <?php if($gender === '男性') echo 'checked';?> ?required>
                                 <label for="radio1">男性</label>
                             </div>
                             <div>
-                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性">
+                                <input class="form_radio" id="radio2" type="radio" name="gender" value="女性"<?php if($gender === '女性') echo 'checked';?>>
                                 <label for="radio2">女性</label>
                             </div>
+                            <?php if(isset($errors['gender'])):?>
+                                <p style="color: red; font-size: 0.8em; margin-top: 5px;">
+                                    <?php echo htmlspecialchars($errors['gender'],ENT_QUOTES,'UTF-8');?>
+                                </p>
+                            <?php endif;?>
                         </div>
                     </div>
                     <div class="form_row">
@@ -252,7 +260,12 @@ if(empty($errors)){
                             <strong class="form_item_text">お問い合わせ内容</strong>
                         </div>
                         <div class="form_content">
-                            <textarea name="content" class="form_textarea" required maxlength="1000"></textarea>
+                            <textarea name="content" class="form_textarea" required maxlength="1000"><?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?></textarea>
+                            <?php if(isset($errors['content'])):?>
+                                <p style="color: red; font-size: 0.8em; margin-top: 5px;">
+                                    <?php echo htmlspecialchars($errors['content'], ENT_QUOTES, 'UTF-8'); ?>
+                                </p>
+                                <?php endif;?>
                         </div>
                     </div>
                 </div>
