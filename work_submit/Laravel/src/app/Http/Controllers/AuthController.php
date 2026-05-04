@@ -35,7 +35,7 @@ class AuthController extends Controller
             $user = Auth::user();
 
             // roleの値によって分ける
-                    if ((int)$user->role === 1) {
+        if ((int)$user->role === 1) {
                 return redirect('/admin/top');
             } else {
                 return redirect('/user/top');
