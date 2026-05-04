@@ -23,4 +23,3 @@ function fibonacci($n){
 }
 
 fibonacci(100);
-?>

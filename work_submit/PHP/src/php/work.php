@@ -1,7 +1,6 @@
 <?php
 
 session_start();
-
 $errors=isset($_SESSION['errors'])? $_SESSION['errors']:[];
 unset($_SESSION['errors']);
 
@@ -13,6 +12,7 @@ $age = isset($_SESSION['age']) ? $_SESSION['age'] : '';
 unset($_SESSION['age']);
 $gender = isset($_SESSION['gender']) ? $_SESSION['gender'] : '';
 unset($_SESSION['gender']);
+
 ?>
 
 <!DOCTYPE html>
@@ -241,7 +241,7 @@ unset($_SESSION['gender']);
                         </div>
                         <div class="form_content">
                             <div>
-                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" <?php if($gender === '男性') echo 'checked';?> ?required>
+                                <input class="form_radio" id="radio1" type="radio" name="gender" value="男性" <?php if($gender === '男性') echo 'checked';?> required>
                                 <label for="radio1">男性</label>
                             </div>
                             <div>

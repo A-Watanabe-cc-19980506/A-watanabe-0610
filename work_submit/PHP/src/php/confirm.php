@@ -1,47 +1,46 @@
 <?php
 session_start();
 
+$_SESSION['name'] = isset($_POST['name'])    ? $_POST['name']    : '';
+$_SESSION['age'] = isset($_POST['age'])   ? $_POST['age']     : '';
+$_SESSION['gender'] = isset($_POST['gender'])  ? $_POST['gender']  : '';
+$_SESSION['content'] = isset($_POST['content']) ? $_POST['content'] : '';
 
-$name =isset($_POST['name'])? $_POST['name'] : '';
-$age_val=isset($_POST['age'])? $_POST['age'] : '';
-$gender=isset($_POST['gender'])? $_POST['gender'] :'';
-$content =isset($_POST['content'])? $_POST['content'] :'';
-
-
-if (isset($_POST['back'])) {
-    header("Location: work.php#main_form");
-    exit;
-}
-
+$name    = $_SESSION['name'];
+$age     = $_SESSION['age'];
+$gender  = $_SESSION['gender'];
+$content = $_SESSION['content'];
 
 if($_SERVER["REQUEST_METHOD"]!=="POST"){
-    header("Location:work.php");
+    header("Location:work.php#main_form");
     exit;
 }
 
 $errors=[]; 
 
-if(empty($_POST["name"])) {
-    $errors['name'] = 'この項目は必須です';
+if (empty($_SESSION['name'])) {
+    $errors['name'] = '必須項目です'; 
 }
 
-if(empty($_POST["age"])){
-    $errors['age'] = 'この項目は必須です';
+if (empty($_SESSION['age'])) {
+    $errors['age'] = '必須項目です'; 
 }
 
-if(empty($_POST["gender"])){
-    $errors['gender'] = 'この項目は必須です';
+if (empty($_SESSION['gender'])) {
+    $errors['gender'] = '必須項目です'; 
 }
 
-if(empty($_POST["content"])){
-    $errors['content'] = 'この項目は必須です';
+if (empty($_SESSION['content'])) {
+    $errors['content'] = '必須項目です'; 
+}
+
+if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    header("Location: work.php"); 
+    exit;
 }
 
 if (empty($errors)) {
-    $_SESSION['name']    = $_POST['name'];
-    $_SESSION['age']     = $_POST['age'];
-    $_SESSION['gender']  = $_POST['gender'];
-    $_SESSION['content'] = $_POST['content'];
 
     if (isset($_POST['submit'])) {
         header("Location: complete.php");
@@ -53,6 +52,7 @@ if (empty($errors)) {
     exit;
 }
 
+
 $age_list=[
     "1"=>"20歳未満",
     "2"=>"20~29歳",
@@ -62,9 +62,9 @@ $age_list=[
     "6"=>"60~69歳",
     "7"=>"70歳以上"
 ];
-$age_text = isset($age_list[$age_val])? $age_list[$age_val] :'';
-
+$age_text = isset($age_list[$age]) ? $age_list[$age] : '';
 ?>
+
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -123,10 +123,10 @@ $age_text = isset($age_list[$age_val])? $age_list[$age_val] :'';
                 <p class =to_complete>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button_div">
                     <input class="form_button" type="submit" name="submit" value="送信">
-                    <input class="form_button" type="button" id="button" name="back" value="戻る">
+                    <input class="form_button" type="button" id="button" value="戻る">
                 </div>
             </form>
-            <form id="work_back"></form>
+            <form id="work_back" action="work.php#main_form" method="post"></form>
         </div>
         <script src="confirm.js"></script>
     </body>
