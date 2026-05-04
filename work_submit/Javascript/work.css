@@ -1,0 +1,492 @@
+html,
+body {
+    font-family: serif;
+    display: block;
+    margin: 8px;
+}
+
+#top {
+    background-color: aliceblue;
+    position: fixed;
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    top: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+#name {
+    font-size: 1.5vw;
+    font-weight: bold;
+    font-family: Serif;
+}
+
+#right {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    position: static;
+    font-size: 1.1vw;
+    margin-right: 20px;
+}
+
+#right li {
+    flex: unset;
+    text-align: center;
+}
+
+#big {
+    position: relative;
+    background-image: url(img/main.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 38vw;
+    filter: opacity(80%);
+}
+
+#title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: white;
+    font-size: 6vw;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation-name: up;
+    animation-duration: 1.5s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes up {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#life {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.merit {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    margin: 50px auto;
+    justify-content: center;
+    padding-top: 50px;
+    width: 85%;
+}
+
+.three {
+    border: 3px solid silver;
+    padding: 10px;
+    width: 85%;
+    text-align: left;
+    border-radius: 8%;
+}
+
+.three h3 {
+    text-align: center;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeInOnSpot 0.8s linear forwards;
+}
+
+.hell {
+    background-color: #ff7f50;
+    animation-delay: 0.2s;
+}
+
+.beauty {
+    background-color: #e0c0c0;
+    animation-delay: 0.4s;
+}
+
+.present {
+    background-color: #D5EAD8;
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInOnSpot {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.in {
+    opacity: 0;
+    transition: 2s;
+}
+
+.in.get {
+    opacity: 1;
+}
+
+#intro {
+    text-align: center;
+
+}
+
+#fluit {
+    position: relative;
+    height: 75vh;
+    width: 90%;
+    margin: auto;
+}
+
+.wall {
+    width: 100%;
+    height: 75vh;
+    display: flex;
+    margin: 0 auto;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+}
+
+.wall.high {
+    opacity: 1;
+}
+
+.image,
+.word {
+    width: 50%;
+    height: 100%;
+}
+
+.image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.word {
+    color: white;
+    padding: 0 20px;
+}
+
+.word ul {
+    list-style: none;
+    padding: 0;
+}
+
+.word li {
+    font-size: 1.3vw;
+    padding-bottom: 10px;
+}
+
+.word h2 {
+    text-align: center;
+    font-size: 2.6vw;
+}
+
+.word h3 {
+    font-size: 1.6vw;
+    margin: 20px 0 0 0;
+}
+
+.orange {
+    background-color: orange;
+}
+
+.grape {
+    background-color: blueviolet;
+}
+
+.strawberry {
+    background-color: red;
+}
+
+#button {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 50px 0;
+}
+
+#button ul {
+    display: flex;
+    gap: 50px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.maru {
+    display: block;
+    font-size: 50px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+.maru:hover {
+    transform: scale(2);
+}
+
+.maru1 {
+    background-color: orange;
+}
+
+.maru2 {
+    background-color: blueviolet;
+}
+
+.maru3 {
+    background-color: red;
+}
+
+#form {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.threeseven {
+    display: flex;
+    margin: auto;
+    width: 90%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+    min-height: 80px;
+}
+
+.threeseven h3 {
+    width: 30%;
+    background-color: #D5EAD8;
+    margin: 0;
+    display: flex;
+    padding: 10px;
+}
+
+.sevenright {
+    width: 70%;
+    padding: 10px;
+}
+
+.sevenright input[type="text"],
+.sevenright select,
+.sevenright textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid silver;
+}
+
+.sevenright label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sevenright p {
+    font-size: 8px;
+}
+
+.sevenright select {
+    height: 30px;
+}
+
+.sevenright textarea {
+    height: 50px;
+    resize: none;
+}
+
+.last {
+    border-bottom: 1px solid silver;
+}
+
+.submit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#carecon {
+    border-top: 1px solid gray;
+    text-align: center;
+    margin-top: 30px;
+}
+
+#hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    position: fixed;
+}
+
+#hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #555;
+    margin: 2px 0;
+    border-radius: 3px;
+}
+
+#hamburger.active {
+    display: none;
+}
+
+#mask {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 50;
+}
+
+#mask.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 400px) {
+    body {
+        margin: 0;
+    }
+
+    #top {
+        background-color: transparent;
+        position: fixed;
+        top: 0;
+        height: 56px;
+    }
+
+    #name {
+        display: none;
+    }
+
+    #big {
+        width: 100%;
+        height: 150px;
+        padding: 0;
+        background-image: url("img/main.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #title {
+        color: white;
+        font-size: 1.4rem;
+        margin: 0;
+        padding: 0;
+        text-shadow: 1px 1px 2px black;
+        z-index: 2;
+    }
+
+    #hamburger {
+        display: flex;
+        position: fixed;
+        top: 1px;
+        left: 10px;
+        z-index: 100;
+    }
+
+    #right {
+        position: fixed;
+        top: 0;
+        background: white;
+        flex-direction: row;
+        left: -100%;
+        transition: left 0.3s ease;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        font-size: 15px;
+        height: 56px;
+        margin: 0;
+        padding: 0;
+    }
+
+    #right.active {
+        top: 0;
+        left: 0;
+        display: flex;
+        height: 56px;
+    }
+
+    #intro {
+        text-align: center;
+    }
+
+    .wall {
+        display: block;
+        position: absolute;
+    }
+
+    .image {
+        position: absolute;
+        width: 100%;
+    }
+
+    .word {
+        position: relative;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px 20px;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    .word h2 {
+        font-size: 28px;
+        font-weight: 900;
+    }
+
+    .word h3 {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 4px;
+    }
+
+    .word li {
+        font-size: 14px;
+        line-height: 1.25;
+    }
+}
+
+@media (max-width: 1024px) {
+    .merit {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}
