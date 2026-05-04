@@ -3,6 +3,7 @@ namespace App\Http\Controllers\login;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RegistUserRequest;
+use App\Http\Requests\RegistLoginRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -11,7 +12,11 @@ use Illuminate\Support\Facades\Route;
 
 class LoginController extends Controller
 {
-    public function login( Request $request ) {
+    public function loginShow () {
+        return view('login.login');
+    }
+
+    public function login( RegistLoginRequest $request ) {
         $email = $request->email;
         $password = $request->password;
 
@@ -22,16 +27,15 @@ class LoginController extends Controller
         ])) {
             $user = Auth::user();
             $role = $user->role;
-            if($role == 1){
-                // $role == 1の場合、管理者
+            if ( $role == User::ADMIN ) {
                 return redirect('/admin');
-            }else{
+            } else {
                 // 一般ユーザとしてログイン
-                return redirect('/user');
+                return redirect('/');
             }
         } else {
-            // ログイン失敗時
-            return view('login.login');
+            $loginError = '入力された情報に誤りがあります。';
+            return view('login.login',compact('loginError'));
         }
     }
 
@@ -43,7 +47,6 @@ class LoginController extends Controller
 
     // 確認画面アクセス
     public function confirm(RegistUserRequest $request) {
-
         if ( $request ) {
             $last_name_kana = $request->last_name_kana;
             $first_name_kana = $request->first_name_kana;
@@ -67,8 +70,7 @@ class LoginController extends Controller
     }
 
     // 完了画面アクセス
-    public function complate(Request $request){
-        
+    public function complete(Request $request){
         if( session('regist') == 'no' ) {
             // セッションの値を変数に詰める
             $last_name_kana= session('last_name_kana');
@@ -92,18 +94,18 @@ class LoginController extends Controller
             // DBを保存し、セッションを削除する
             $create -> save();
             session()->flush();
-            return view('login.complate');
+            return view('login.complete');
         }else{
             // 登録済みの場合、ログイン画面に戻る
-            return view('login.login');
+            return redirect('/login');
         }
     }
-
+    
     // ログアウトし、セッションデータを削除
     public function logout() {
         Auth::logout();
         session()->invalidate();
-        return redirect('/user');
+        return redirect('/');
     }
 }
 

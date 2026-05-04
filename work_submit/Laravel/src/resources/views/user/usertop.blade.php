@@ -8,7 +8,7 @@
         <header class="top_area">
             <div class="menu">
                 <div class="left_item">
-                    <a href="/usertop"><img src="img/usertop/logo.png" alt="ロゴ画像" class="logo"></a>
+                    <a href="/"><img src="img/usertop/logo.png" alt="ロゴ画像" class="logo"></a>
                 </div>
                 <div class="right_item">
                     <ul class="header_ul">

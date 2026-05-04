@@ -51,7 +51,7 @@
             </div>
 
 
-            <form method="post" action="/complate" >
+            <form method="post" action="/complete" >
                 @csrf
                 <input class="submit_button" type="submit" value="登録">
             </form>

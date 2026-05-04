@@ -24,16 +24,19 @@ use Illuminate\Http\Request;
 |
 */
 
+// ユーザ画面トップ
+Route::get('/', [UserController::class, 'index']);
+
 //ログイン,会員登録画面
 // ログイン画面
-Route::get('/login', [LoginController::class, 'login'])->name('login');
+Route::get('/login', [LoginController::class, 'loginShow'])->name('loginShow');
 Route::post('/login', [LoginController::class, 'login']);
 // 会員登録画面
 Route::get('/registration', [LoginController::class, 'registration']);
 // 確認画面
 Route::post('/confirm', [LoginController::class, 'confirm']);
 // 完了画面
-Route::post('/complate', [LoginController::class, 'complate']);
+Route::post('/complete', [LoginController::class, 'complete']);
 // ログアウト
 Route::get('/logout', [LoginController::class, 'logout']);
 
@@ -45,8 +48,3 @@ Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
     Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
 });
 
-
-Route::group(['prefix' => '/user', 'as' => 'user.'], function(){
-    // ユーザ画面トップ
-    Route::get('/', [UserController::class, 'index']);
-});

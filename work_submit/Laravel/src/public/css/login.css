@@ -84,3 +84,9 @@ p{
     list-style: none;
     font-size: 12px;
 }
+
+.login_error{
+    color:red;
+    list-style: none;
+    font-size: 18px;
+}

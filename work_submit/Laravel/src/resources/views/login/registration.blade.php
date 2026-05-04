@@ -42,13 +42,13 @@
                 </div>
                 <div class="label_div">
                     <label class="label_text" fot="email">メールアドレス</label>
-                    <input type="email" class="input_text" name="email" value="{{ session('email') ?? '' }}" >
+                    <input type="email" class="input_text" name="email"  required autocomplete="off" value="{{ session('email') ?? '' }}">
                     @if( $errors -> has('email') ) <div class="error">{{$errors->first('email')}}</div> @endif
                 </div>
 
                 <div class="label_div">
                     <label class="label_text" fot="password">パスワード</label>
-                    <input type="password" class="input_text" name="password" value="" maxlength="50" minlength="7" required>
+                    <input type="password" class="input_text" name="password" required autocomplete="new-password" value="" maxlength="50" minlength="7" >
                     @if( $errors -> has('password') ) <div class="error">{{$errors->first('password')}}</div>  @endif
                 </div>
 

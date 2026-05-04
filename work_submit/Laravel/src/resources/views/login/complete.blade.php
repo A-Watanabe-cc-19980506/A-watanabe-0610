@@ -9,7 +9,7 @@
     <body>
         <div class="form_all">
             <h2>ユーザ登録が完了しました。</h2>
-            <a href="/user" class="submit_link">トップへ戻る</a>
+            <a href="/" class="submit_link">トップへ戻る</a>
             <a href="/login" class="submit_link blue">ログイン</a>
         </div>
         <footer>
