@@ -1,7 +1,20 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+namespace App\Http\Controllers;
 
+use GuzzleHttp\Middleware;
+use Illuminate\Support\Facades\Auth;
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\TestController;
+use App\Http\Controllers\WelcomeController;
+use App\Http\Controllers\login\LoginController;
+use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\user\UserController;
+use Illuminate\Http\Request;
+use App\Http\Middleware\CheckAdmin;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -13,10 +26,27 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+
+// ユーザ画面トップ
+Route::get('/', [UserController::class, 'index']);
+
+//ログイン,会員登録画面
+// ログイン画面
+Route::get('/login', [LoginController::class, 'loginShow'])->name('loginShow');
+Route::post('/login', [LoginController::class, 'login']);
+// 会員登録画面
+Route::get('/registration', [LoginController::class, 'registration']);
+// 確認画面
+Route::post('/confirm', [LoginController::class, 'confirm']);
+// 完了画面
+Route::post('/complete', [LoginController::class, 'complete']);
+// ログアウト
+Route::get('/logout', [LoginController::class, 'logout']);
+
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
-  // 管理画面トップ
-  Route::get('/', 'admin\AdminController@index')->name('index');
-  // 商品登録画面
-  Route::get('/product/add', 'admin\ProductController@add')->name('product.add');
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth','admin']], function () {
+    // 管理画面トップ
+    Route::get('/', [AdminController::class, 'index']);
+    // 商品登録画面
+    Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
 });
