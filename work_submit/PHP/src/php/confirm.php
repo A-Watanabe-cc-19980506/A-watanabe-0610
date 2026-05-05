@@ -20,6 +20,8 @@ $errors=[];
 
 if (empty($_SESSION['name'])) {
     $errors['name'] = '必須項目です'; 
+}elseif (mb_strlen($_POST["name"]) > 30) {
+    $errors['name'] = 'お名前は30文字以内で入力してください';
 }
 
 if (empty($_SESSION['age'])) {
@@ -32,6 +34,8 @@ if (empty($_SESSION['gender'])) {
 
 if (empty($_SESSION['content'])) {
     $errors['content'] = '必須項目です'; 
+} elseif (mb_strlen($_POST["content"]) > 1000) {
+    $errors['content'] = '内容は1000文字以内で入力してください';
 }
 
 if (!empty($errors)) {
