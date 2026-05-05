@@ -42,7 +42,7 @@ class RegisterController extends Controller
             'first_name_kana' => $data['mei_kana'],
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
-            'role' => 0
+            'role' => User::USER
         ]);
 
         return redirect('/register/complete');

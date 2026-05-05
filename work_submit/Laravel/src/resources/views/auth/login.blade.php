@@ -35,7 +35,7 @@
         <label>パスワード</label>
         <input type="password" name="password"
             required
-            autocomplete="new-password">
+            autocomplete="current-password">
 
         @error('password')
             <div class="error_msg">{{ $message }}</div>
