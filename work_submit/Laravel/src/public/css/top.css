@@ -166,3 +166,26 @@ input[name="tab_item"]{
 #container{
     padding-top: 50px;
 }
+
+.product_name {
+  display: inline-block;
+  max-width: 120px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+.logout_form {
+  display: inline;
+}
+
+.logout_button {
+    all: unset;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.empty_header_item {
+  width: 80px;
+}

@@ -18,7 +18,7 @@
         <a class="btn_notification" href="{{ route('admin.notifications.index') }}">お知らせ一覧</a>
       </div>  
       <div class="btns">
-        <a class="btn_user_index" href="{{ route('members.top') }}">ユーザー画面</a>
+        <a class="btn_user_index" href="{{ route('top') }}">ユーザー画面</a>
       </div>  
     </div>
   </body>

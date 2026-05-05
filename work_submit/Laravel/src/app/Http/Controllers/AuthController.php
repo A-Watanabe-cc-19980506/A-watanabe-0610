@@ -23,7 +23,7 @@ class AuthController extends Controller
               if (Auth::user()->role == 1){
               return redirect()->route('admin.index');
              }else {
-              return redirect()->route('members.top');
+              return redirect()->route('top');
              }
              }
         //エラー
@@ -37,7 +37,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login');
-
+        return redirect()->route('top');
     }
 }

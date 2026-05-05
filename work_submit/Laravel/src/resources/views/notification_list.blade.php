@@ -5,7 +5,8 @@
     <body>
         <h1>お知らせ一覧</h1>
         <div>
-                    </div>
-        <a href="/toppage">トップへ戻る</a>
+
+        </div>
+        <a href="{{ route('top') }}">トップへ戻る</a>
     </body>
 </html>

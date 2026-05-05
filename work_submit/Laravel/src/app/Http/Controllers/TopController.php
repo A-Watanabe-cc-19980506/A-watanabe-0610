@@ -1,24 +1,15 @@
 <?php
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
+use App\Models\Product;
 
 class TopController extends Controller
 {
-  //ゲストトップページ
-  public function toppage()
+  public function top()
   {
-    return view('toppage');
-  }
+    $products = Product::with('category')->get();
 
-  //管理者ページ
-  public function index()
-  {
-    return view('admin.index');
-  }
+    return view('top', compact('products'));
+    }
 
-  //ログイン後
-  public function members_top()
-  {
-    return view('members.top');
-  }
 }
