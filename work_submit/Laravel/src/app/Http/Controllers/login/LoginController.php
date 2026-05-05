@@ -72,24 +72,15 @@ class LoginController extends Controller
     // 完了画面アクセス
     public function complete(Request $request){
         if( session('regist') == 'no' ) {
-            // セッションの値を変数に詰める
-            $last_name_kana= session('last_name_kana');
-            $first_name_kana = session('first_name_kana');
-            $last_name_kanji = session('last_name_kanji');
-            $first_name_kanji = session('first_name_kanji');
-            $email = session('email');
-            $password = session('password');
-            $password = Hash::make($password);
-            
-            // DBに挿入
+            // セッションの値をDBに挿入
             $create = new User;
-            $create ->last_name_kana= $last_name_kana;
-            $create ->first_name_kana = $first_name_kana;
-            $create ->last_name_kanji = $last_name_kanji;
-            $create ->first_name_kanji = $first_name_kanji;
-            $create ->email = $email;
-            $create ->password = $password;
-            $create ->role = 0;
+            $create ->last_name_kana = session('last_name_kana');
+            $create ->first_name_kana = session('first_name_kana');
+            $create ->last_name_kanji = session('last_name_kanji');
+            $create ->first_name_kanji =  session('first_name_kanji');
+            $create ->email = session('email');
+            $create ->password = Hash::make(session('password'));
+            $create ->role = User::USER;
 
             // DBを保存し、セッションを削除する
             $create -> save();
@@ -100,7 +91,7 @@ class LoginController extends Controller
             return redirect('/login');
         }
     }
-    
+
     // ログアウトし、セッションデータを削除
     public function logout() {
         Auth::logout();

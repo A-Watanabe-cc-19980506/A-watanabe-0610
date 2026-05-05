@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Support\Facades\Route;
@@ -13,6 +14,7 @@ use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\user\UserController;
 use Illuminate\Http\Request;
+use App\Http\Middleware\CheckAdmin;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -23,6 +25,7 @@ use Illuminate\Http\Request;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 
 // ユーザ画面トップ
 Route::get('/', [UserController::class, 'index']);
@@ -41,10 +44,9 @@ Route::post('/complete', [LoginController::class, 'complete']);
 Route::get('/logout', [LoginController::class, 'logout']);
 
 // 管理画面
-Route::group(['prefix' => '/admin', 'as' => 'admin.'], function(){
+Route::group(['prefix' => '/admin', 'as' => 'admin.', 'middleware' => ['auth','admin']], function () {
     // 管理画面トップ
     Route::get('/', [AdminController::class, 'index']);
     // 商品登録画面
     Route::get('/product/add', [ProductController::class, 'add'])->name('product.add');
 });
-

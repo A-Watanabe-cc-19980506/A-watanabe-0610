@@ -19,7 +19,7 @@
                 <br>
                 <label class="label_text" for="password">パスワード</label>
                 <br>
-                <input class="input_text" type="password" name="password" required autocomplete="new-password">
+                <input class="input_text" type="password" name="password" required autocomplete="current-password">
                 @if( $errors -> has('password') ) <div class="login_error">{{$errors->first('password')}}</div>  @endif
                 <br>
                 <input class="submit_button" type="submit" value="ログイン">
