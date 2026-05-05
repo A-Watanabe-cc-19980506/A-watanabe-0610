@@ -75,58 +75,58 @@ $age_text = isset($age_list[$age]) ? $age_list[$age] : '';
         <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
     </head>
     <body>
-        <div class=inquiry>
-            <form id=main_form method=post action="complete.php">
+        <div class="inquiry">
+            <form id="main_form" method="post" action="complete.php">
                 <input type="hidden" name="_token" value="">
-                <div class=form_contents>
-                    <div class= form_row>
-                        <div class= form_item>
-                            <strong class= from_item_text>お名前</strong>
+                <div class="form_contents">
+                    <div class= "form_row">
+                        <div class= "form_item">
+                            <strong class= "from_item_text">お名前</strong>
                         </div>
-                        <div class=form_content>
-                            <p class =long_text>
+                        <div class="form_content">
+                            <p class ="long_text">
                                 <?php echo htmlspecialchars($name, ENT_QUOTES,'UTF-8');?>
                             </p>
                         </div>
                     </div>
-                    <div class =form_row>
-                        <div class =form_item>
-                            <strong class =form_item_text>ご年齢</strong>
+                    <div class ="form_row">
+                        <div class ="form_item">
+                            <strong class ="form_item_text">ご年齢</strong>
                         </div>
-                        <div class =form_content>
+                        <div class ="form_content">
                             <p class>
                                 <?php echo htmlspecialchars($age_text,ENT_QUOTES,'UTF-8');?>
                             </p>
                         </div>
                     </div>
-                    <div class =form_row>
-                        <div class =form_item>
-                            <strong class =form_item_text>性別</strong>
+                    <div class ="form_row">
+                        <div class ="form_item">
+                            <strong class ="form_item_text">性別</strong>
                         </div>
-                        <div class =form_content>
+                        <div class ="form_content">
                             <p class>
                                 <?php echo htmlspecialchars($gender,ENT_QUOTES,'utf-8');?>
                             </p>
                         </div>
                     </div>
-                    <div class =form_row>
-                        <div class =form_item>
-                            <strong class =form_item_text>お問い合わせ内容</strong>
+                    <div class ="form_row">
+                        <div class ="form_item">
+                            <strong class ="form_item_text">お問い合わせ内容</strong>
                         </div>
-                        <div class =form_content>
-                            <p class =long_text>
+                        <div class ="form_content">
+                            <p class ="long_text">
                                 <?php echo htmlspecialchars($content,ENT_QUOTES,'utf-8');?>
                             </p>
                         </div>
                     </div>
                 </div>
-                <p class =to_complete>上記の内容でお間違いなければ、送信ボタンを押してください。</p>
+                <p class ="to_complete">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
                 <div class="button_div">
-                    <input class="form_button" type="submit" name="submit" value="送信">
+                    <input class="form_button" type="submit" value="送信">
                     <input class="form_button" type="button" id="button" value="戻る">
                 </div>
             </form>
-            <form id="work_back" action="work.php#main_form" method="post"></form>
+            <form id="work_back" action="work.php#main_form" method="get"></form>
         </div>
         <script src="confirm.js"></script>
     </body>
