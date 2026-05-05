@@ -18,7 +18,7 @@
         <ul class="menu-list">
         <li><a href="#">お知らせ</a></li>
         @auth
-            @if (Auth::user()->role == \App\Models\User::ROLE_ADMIN)
+            @if (Auth::user()->role == \App\Models\User::ADMIN)
             <!-- ログイン中のみ表示 -->
             <li>
                 <a href="/admin">管理画面</a>
