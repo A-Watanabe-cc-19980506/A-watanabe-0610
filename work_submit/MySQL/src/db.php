@@ -28,10 +28,9 @@ try {
     $stmt->execute();
 
     $inquiries = $stmt->fetchAll();
-    echo "データベースに接続できました。";
+   
 } catch (PDOException $e) {
-    // 接続エラー時の処理
-    exit('データベース接続失敗: ' . $e->getMessage());
+
 }
 //$id = trim($_POST['id'] ??'');
 $name = trim($_POST['name'] ??'');

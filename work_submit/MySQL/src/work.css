@@ -524,6 +524,17 @@ html {
   width: 150px;
   margin: 50px auto;
 }
+.list_item{
+  
+  display: flex; width: 100%;
+}
+.list_row{
+  border-bottom: solid silver 1px;
+  width: 10%;
+  display: flex;
+  min-height: 80px;
+  height: auto;
+}
 @media screen and (max-width: 1024px) {
   .top_area {
     background-size: 100%;

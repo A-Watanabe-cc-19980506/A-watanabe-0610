@@ -4,11 +4,12 @@ if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
   header('Location: work.php');
   exit;
 }
-// POST 以外のアクセスはすぐ入力画面へ
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST)) {
   header('Location: work.php');
   exit;
 }
+$_SESSION['form'] = $_POST;
 $name = $_POST['name'] ?? '';
 $age = $_POST['age'] ?? '';
 $gender = $_POST['gender'] ?? '';
@@ -16,8 +17,8 @@ $content = $_POST['content'] ?? '';
 $request = $_POST['request'] ?? '';
 $display_flg = $_POST['display_flg'] ?? '';
 // 1行あたりの文字数を設定
-$content = wordwrap($content, 115, "\n", true);
-$request = wordwrap($request, 115, "\n", true);
+$contents = wordwrap($content, 115, "\n", true);
+$requests = wordwrap($request, 115, "\n", true);
 $ages = [
   1 => '20歳未満',
   2 => '20~29歳',
@@ -128,6 +129,12 @@ if (!empty($errors)) {
     <h2 class="confirm_text">上記の内容でお間違いなければ、送信ボタンを押してください。</h2>
   </div>
   <div class="button_div">
+    <input type="hidden" name="name" value="<?= htmlspecialchars($name) ?>">
+    <input type="hidden" name="age" value="<?= htmlspecialchars($age) ?>">
+    <input type="hidden" name="gender" value="<?= htmlspecialchars($gender) ?>">
+    <input type="hidden" name="content" value="<?= htmlspecialchars($content) ?>">
+    <input type="hidden" name="request" value="<?= htmlspecialchars($request) ?>">
+    <input type="hidden" name="display_flg" value="<?= htmlspecialchars($display_flg) ?>">
     <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
     <input class="form_button" type="submit" value="送信">
     <input class="form_button" type="button" onclick="history.back()" value="戻る">

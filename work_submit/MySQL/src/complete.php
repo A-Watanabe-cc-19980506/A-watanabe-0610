@@ -5,35 +5,31 @@ if (!hash_equals($_SESSION['csrf_token'] ?? '', $_POST['token'] ?? '')) {
     header('Location: work.php');
     exit;
 }
- if (ini_get("session.use_cookies")) {
-    $params = session_get_cookie_params();
-    setcookie(session_name(), '', time() - 42000,
-        $params["path"], $params["domain"],
-        $params["secure"], $params["httponly"]
-    );
-    $_SESSION = [];
+if (!empty($_SESSION['done'])) {
+    // リダイレクト
+    header('Location: list.php');
+    exit; // 処理を終了
 }
-// 接続ファイルを読み込む
 require_once __DIR__ . '/db.php';
 
-// 例: データ取得
-try {
-    $stmt = $pdo->query("SELECT * FROM contact_info");
-    $user = $stmt->fetchAll();
-
-    foreach ($user as $user) {
-        echo htmlspecialchars($user['name'], ENT_QUOTES, 'UTF-8') . "<br>";
-    }
-} catch (PDOException $e) {
-    echo "クエリ実行エラー: " . $e->getMessage();
-}
 // クエリ実行
 $stmt = $pdo->query("SELECT name, age, gender, question, display_flg, request FROM contact_info ORDER BY id DESC");
 
 // 結果を取得
 $users = $stmt->fetchAll();
-
-session_destroy();
+if (ini_get("session.use_cookies")) {
+    $params = session_get_cookie_params();
+    setcookie(
+        session_name(),
+        '',
+        time() - 42000,
+        $params["path"],
+        $params["domain"],
+        $params["secure"],
+        $params["httponly"]
+    );}
+    $_SESSION = [];
+ session_destroy();
 ?>
 
 <!DOCTYPE html>
@@ -53,4 +49,3 @@ session_destroy();
 </body>
 
 </html>
-

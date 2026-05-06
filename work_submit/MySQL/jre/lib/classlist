@@ -227,7 +227,6 @@ java/lang/invoke/MethodHandleImpl$Intrinsic
 java/lang/invoke/MethodHandleImpl$IntrinsicMethodHandle
 java/lang/invoke/MethodHandleInfo
 java/lang/invoke/MethodHandleNatives
-java/lang/invoke/MethodHandleNatives$CallSiteContext
 java/lang/invoke/MethodHandleStatics
 java/lang/invoke/MethodHandles
 java/lang/invoke/MethodHandles$1
@@ -362,7 +361,6 @@ java/net/URI$Parser
 java/net/URL
 java/net/URL$3
 java/net/URL$DefaultFactory
-java/net/URLClassLoader
 java/net/URLStreamHandler
 java/net/URLStreamHandlerFactory
 java/net/spi/InetAddressResolver

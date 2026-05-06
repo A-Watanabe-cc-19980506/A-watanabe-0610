@@ -1,6 +1,6 @@
 DBeaver
 
-26.0.3
+26.0.4
 
 README
 
