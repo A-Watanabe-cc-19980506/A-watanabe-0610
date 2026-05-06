@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <title>HTMLをCSSで装飾してみよう</title>
+        <meta charset="UTF-8">
+        <meta name="description" content="CSSでHTMLを装飾することができます。">
+        <link rel="stylesheet" href="work.css">
+    </head>
+    <body>
+        <section class="one">
+            <h2>tableを装飾してみよう</h2>
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th>名前</th>
+                        <th>年齢</th>
+                        <th>出身</th>
+                    </tr>
+                    <tr>
+                        <td>田中</td>
+                        <td>20</td>
+                        <td>東京</td>
+                    </tr>
+                    <tr>
+                    <td>山田</td>
+                    <td>30</td>
+                    <td>大阪</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <br>
+        <div>
+            <h2>imgを装飾してみよう</h2>
+            <p class="img">画像が表示されない場合の<span class="colored-text">alt</span>も設定してください。</p>
+            <img class="top-img" src="img/code.jpg" alt="コード入力画面のイメージ画像">
+        </div>
+        <br>
+        <div class="ul">
+            <h2>ulを装飾してみよう</h2>
+            <p>li要素にカーソルを合わせると色が変わるように実装しましょう。</p>
+            <ul>
+                <li class="text">HTML</li>
+                <li class="text">CSS</li>
+                <li class="text">Javascript</li>
+                <br><br>
+            </ul>
+        </div>
+        <h2>要素を配置してみよう</h2>
+        <div class="main_div">
+            <div class="left_top_circle"></div>
+            <div class="left_top_square"></div>
+            <div class="right_top_circle"></div>
+            <div class="right_top_square"></div>
+            <div class="left_bottom_circle"></div>
+            <div class="left_bottom_square"></div>
+            <div class="right_bottom_circle"></div>
+            <div class="right_bottom_square"></div>
+            <div class="main_text_div">
+                <p class="main_text">各要素のpxは自由に指定してください。</p>
+                <p class="main_text">一番大きいdivの横幅と円の直径は10：1です。</p>
+            </div>
+        </div>
+        <br>
+        <p>他に使ってみたいCSSがあったらこの下で書いてみてください！</p>
+    </body>
+</html>

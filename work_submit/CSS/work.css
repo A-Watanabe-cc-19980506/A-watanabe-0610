@@ -1,0 +1,117 @@
+.one{
+    background-color: lightgray;
+}
+.table,td,th{
+    border: 1px solid;
+    border-collapse: collapse;
+    text-align: center;
+}
+.img{
+    text-align: center;
+}
+.colored-text{
+    color: red;
+    font-weight: bold;
+}
+.top-img{
+    border-radius: 50px;
+}
+.ul{
+    background-color: lightgray;
+}
+.text{
+    list-style: none;
+    padding-left: 0;
+}
+.text:hover{
+    color: red;
+}
+.main_div{
+    width: 1000px;
+    height: 500px;
+    background-color: grey;
+    display: flex;
+    margin: auto;
+    position: relative;
+}
+div{
+    display: inline-block;
+}
+.left_top_circle{
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+.left_top_square{
+    width: 100px;
+    height: 100px;
+    left: 100px;
+    top: 70px;
+    position: absolute;
+    transform: rotate(45deg);
+    background-color: lightgrey;
+}
+.right_top_circle{
+    width: 100px;
+    height: 100px;
+    right: 0px;
+    top: 0px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+.right_top_square{
+    width: 80px;
+    height: 80px;
+    left: 900px;
+    top: 120px;
+    position: absolute;
+    transform: rotate(45deg);
+    background-color: lightgrey;
+}
+.left_bottom_circle{
+    width: 100px;
+    height: 100px;
+    bottom: 0px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+.left_bottom_square{
+    width: 70px;
+    height: 70px;
+    bottom: 115px;
+    left: 15px;
+    position: absolute;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.right_bottom_circle{
+    width: 100px;
+    height: 100px;
+    bottom: 0px;
+    right: 0px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: lightgray;
+}
+.right_bottom_square{
+    width: 70px;
+    height: 70px;
+    bottom: 15px;
+    right: 120px;
+    position: absolute;
+    transform: rotate(45deg);
+    background-color: lightgray;
+}
+.main_text{
+    color: white;
+    text-shadow: 2px 2px 2px black;
+}
+.main_text_div{
+    top: 250px;
+    left: 400px;
+    position: absolute;
+}
