@@ -19,28 +19,28 @@ if($_SERVER["REQUEST_METHOD"]!=="POST"){
 $errors=[]; 
 
 if (empty($_SESSION['name'])) {
-    $errors['name'] = '必須項目です'; 
+    $errors['name'] = 'この項目は必須です'; 
 }elseif (mb_strlen($_POST["name"]) > 30) {
     $errors['name'] = 'お名前は30文字以内で入力してください';
 }
 
 if (empty($_SESSION['age'])) {
-    $errors['age'] = '必須項目です'; 
+    $errors['age'] = 'この項目は必須です'; 
 }
 
 if (empty($_SESSION['gender'])) {
-    $errors['gender'] = '必須項目です'; 
+    $errors['gender'] = 'この項目は必須です'; 
 }
 
 if (empty($_SESSION['content'])) {
-    $errors['content'] = '必須項目です'; 
+    $errors['content'] = 'この項目は必須です'; 
 } elseif (mb_strlen($_POST["content"]) > 1000) {
     $errors['content'] = '内容は1000文字以内で入力してください';
 }
 
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
-    header("Location: work.php"); 
+    header("Location: work.php#main_form"); 
     exit;
 }
 
@@ -83,29 +83,29 @@ $age_text = isset($age_list[$age]) ? $age_list[$age] : '';
             <form id="main_form" method="post" action="complete.php">
                 <input type="hidden" name="_token" value="">
                 <div class="form_contents">
-                    <div class= "form_row">
-                        <div class= "form_item">
-                            <strong class= "from_item_text">お名前</strong>
+                    <div class="form_row">
+                        <div class="form_item">
+                            <strong class="from_item_text">お名前</strong>
                         </div>
                         <div class="form_content">
-                            <p class ="long_text">
+                            <p class="long_text">
                                 <?php echo htmlspecialchars($name, ENT_QUOTES,'UTF-8');?>
                             </p>
                         </div>
                     </div>
-                    <div class ="form_row">
-                        <div class ="form_item">
-                            <strong class ="form_item_text">ご年齢</strong>
+                    <div class="form_row">
+                        <div class="form_item">
+                            <strong class="form_item_text">ご年齢</strong>
                         </div>
-                        <div class ="form_content">
+                        <div class="form_content">
                             <p class>
                                 <?php echo htmlspecialchars($age_text,ENT_QUOTES,'UTF-8');?>
                             </p>
                         </div>
                     </div>
-                    <div class ="form_row">
-                        <div class ="form_item">
-                            <strong class ="form_item_text">性別</strong>
+                    <div class="form_row">
+                        <div class="form_item">
+                            <strong class="form_item_text">性別</strong>
                         </div>
                         <div class ="form_content">
                             <p class>
@@ -113,12 +113,12 @@ $age_text = isset($age_list[$age]) ? $age_list[$age] : '';
                             </p>
                         </div>
                     </div>
-                    <div class ="form_row">
-                        <div class ="form_item">
+                    <div class="form_row">
+                        <div class="form_item">
                             <strong class ="form_item_text">お問い合わせ内容</strong>
                         </div>
-                        <div class ="form_content">
-                            <p class ="long_text">
+                        <div class="form_content">
+                            <p class="long_text">
                                 <?php echo htmlspecialchars($content,ENT_QUOTES,'utf-8');?>
                             </p>
                         </div>

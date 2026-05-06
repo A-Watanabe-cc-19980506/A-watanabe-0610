@@ -210,7 +210,7 @@ unset($_SESSION['gender']);
                         <div class="form_content">
                             <input class="form_input" type="text" name="name" value="<?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>" required maxlength="30">
                         <?php if (isset($errors['name'])): ?>
-                        <p style="color: red; font-size: 0.8em; margin-top: 5px;">
+                        <p class="style1">
                         <?php echo htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8'); ?>
                         </p>
                         <?php endif; ?>
@@ -229,7 +229,7 @@ unset($_SESSION['gender']);
                                     <?php endforeach;?>
                             </select>
                             <?php if(isset($errors['age'])):?>
-                                <p style="color: red; font-size: 0.8em; margin-top: 5px;">
+                                <p class="style1">
                                     <?php echo htmlspecialchars($errors['age'], ENT_QUOTES, 'UTF-8'); ?>
                                 </p>
                             <?php endif;?>
@@ -249,7 +249,7 @@ unset($_SESSION['gender']);
                                 <label for="radio2">女性</label>
                             </div>
                             <?php if(isset($errors['gender'])):?>
-                                <p style="color: red; font-size: 0.8em; margin-top: 5px;">
+                                <p class="style1">
                                     <?php echo htmlspecialchars($errors['gender'],ENT_QUOTES,'UTF-8');?>
                                 </p>
                             <?php endif;?>
@@ -262,10 +262,10 @@ unset($_SESSION['gender']);
                         <div class="form_content">
                             <textarea name="content" class="form_textarea" required maxlength="1000"><?php echo htmlspecialchars($content, ENT_QUOTES, 'UTF-8'); ?></textarea>
                             <?php if(isset($errors['content'])):?>
-                                <p style="color: red; font-size: 0.8em; margin-top: 5px;">
+                                <p class="style1">
                                     <?php echo htmlspecialchars($errors['content'], ENT_QUOTES, 'UTF-8'); ?>
                                 </p>
-                                <?php endif;?>
+                            <?php endif;?>
                         </div>
                     </div>
                 </div>
