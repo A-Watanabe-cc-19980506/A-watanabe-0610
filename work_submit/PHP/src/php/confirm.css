@@ -1,0 +1,50 @@
+.inquiry{
+    margin: auto;
+}
+.form_item{
+    padding: 10px;
+    width: 30%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    background-color: #D5EAD8;
+    font-family: serif;
+}
+.form_item_text{
+    font-family: serif;
+    text-align: center;
+}
+.form_content{
+    padding: 10px;
+    width: 70%;
+    border-top: 1px solid silver;
+    border-left: 1px solid silver;
+    border-right: 1px solid silver;
+}
+.long_text{
+    word-break: break-all;
+}
+.form_row{
+    display: flex;
+    min-height: 80px;
+    height: auto;
+    border-bottom: 1px solid silver;
+}
+.to_complete{
+    margin-top: 50px;
+    text-align: center;
+    font-family: serif;
+    font-size: 25px;
+}
+.button_div{
+    display: flex;
+    width: 50px;
+    margin: 30px 47%;
+    text-align: center;
+}
+#main_form{
+    margin: auto;
+    width: 90%;
+}
+.form_button {
+    margin-right: 3px;
+}

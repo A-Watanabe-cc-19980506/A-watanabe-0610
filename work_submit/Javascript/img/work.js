@@ -26,7 +26,7 @@ buttons.forEach((button , index)=>{
             content.style.display='none';
         });
         const target = document.getElementById(`list_${index +1}`);
-        if(target){
+        if(target){ 
             target.style.display = 'flex';
         }
     });
