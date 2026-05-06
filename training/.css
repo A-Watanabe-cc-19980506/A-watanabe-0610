@@ -1,0 +1,88 @@
+p{font-size:    10px;}
+ul{width:   100px;}
+li{color:   blue;}
+#title{
+    color: red;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    z-index: -1;
+}
+.sample_text{
+    font-size: 20px;
+    text-align: center;
+    color: aqua;
+    display: flex;
+    z-index: 1;
+}
+#example {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 500px;
+}
+h2{
+    display: block;
+    width: 500;
+    height: 500;
+    background-color: blueviolet;
+}
+h3{
+    z-index: -1;
+    display: inline-block;
+    background-color: pink;
+    pointer-events: none;
+}
+h4{
+    z-index: 1;
+    display: block;
+    background-color: green;
+}
+#div{
+    background-color: orange;
+    height: 100px;
+    width: 100%;
+}
+@media screen and (min-width:600px){
+    div{background-color: aqua;}
+}
+@media screen and (min-width:1000px){
+    div{background-color:lightgreen;}
+}
+#title{
+    background-color: brown;
+}
+@media screen and (max-width:1000px){
+#title{
+    background-color:blue;
+}
+}
+@media screen and (max-width:600px){
+#title{    
+    display: none;
+}
+}
+.animation{
+    animation-name: animation-sample;
+    animation-duration: 5s;
+    animation-iteration-count: infinite;
+    white-space: nowrap;
+    overflow: hidden;
+}
+@keyframes animation-sample{
+    0%{
+        width: 0%;
+        color: red;
+        opacity: 1;
+    }
+    20%{
+        color: red;
+    }
+    50%{
+        width: 50%;
+        color: blue;
+        opacity: 1;
+    }
+    100%{
+        width: 100%;
+        color: green;
+        opacity: 1;
+    }
+}
+
