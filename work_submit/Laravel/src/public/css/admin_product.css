@@ -30,6 +30,11 @@ p{
     margin: 0;
 }
 
+th{
+    text-align: left;
+    padding-right: 40px;
+}
+
 .submit_btn{
     margin-top:30px;
     width: 100%;
@@ -63,3 +68,13 @@ p{
     text-align: left;
     padding-right: 40px;
 }
+
+.error{
+    color:red;
+}
+
+.edit_img{
+    width: 50%;
+    height:auto;
+}
+

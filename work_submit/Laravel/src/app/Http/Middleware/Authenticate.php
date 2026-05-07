@@ -15,7 +15,8 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (! $request->expectsJson()) {
-            return route('loginShow');
+            // 認証できなかった場合、ユーザートップ画面へ遷移
+            return route('/');
         }
     }
 }
