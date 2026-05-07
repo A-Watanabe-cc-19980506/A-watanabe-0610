@@ -385,6 +385,11 @@ body {
     text-align: center;
 }
 
+.public_checkbox {
+    margin-top: 4vh;
+    text-align: center;
+}
+
 .button_div {
     display: flex;
     justify-content: center;
@@ -413,8 +418,10 @@ footer {
 
 .confirm_php {
     display: flex;
-    flex-direction: column; /* 縦並びに変える */
-    align-items: center;    /* 横方向を中央に */
+    flex-direction: column;
+    /* 縦並びに変える */
+    align-items: center;
+    /* 横方向を中央に */
 }
 
 

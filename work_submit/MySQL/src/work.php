@@ -4,10 +4,13 @@ $name   = $_SESSION["name"]   ?? "";
 $age    = $_SESSION["age"]    ?? "";
 $gender = $_SESSION["gender"] ?? "";
 $detail = $_SESSION["detail"] ?? "";
+$request = $_SESSION["request"] ?? "";
 $nameErr   = $_SESSION["input-name-err"]   ?? "";
 $ageErr    = $_SESSION["age-err"]          ?? "";
 $genderErr = $_SESSION["gender-err"]       ?? "";
 $detailErr = $_SESSION["input-detail-err"] ?? "";
+$requestErr = $_SESSION["input-request-err"] ?? "";
+$is_public  = $_SESSION["is_public"] ?? "0";
 session_unset();
 session_destroy();
 ?>
@@ -33,6 +36,7 @@ session_destroy();
             <li class="grobal_link"><a href="#fruits_life" class="grobal_anchor">果物のある生活</a></li>
             <li class="grobal_link"><a href="#fruits_introduction" class="grobal_anchor">果物紹介</a></li>
             <li class="grobal_link"><a href="#toiawase" class="grobal_anchor">お問い合わせ</a></li>
+            <li class="grobal_link"><a href="http://localhost:8080/question_list.php" class="grobal_anchor">お問い合わせ一覧</a></li>
         </ul>
     </div>
     <nav id="nav">
@@ -47,6 +51,9 @@ session_destroy();
                 </li>
                 <li class="link">
                     <a href="#toiawase" class="link_name">お問い合わせ</a>
+                </li>
+                <li class="link">
+                    <a href="http://localhost:8080/question_list.php" class="link_name">お問い合わせ一覧</a>
                 </li>
             </ul>
         </div>
@@ -249,7 +256,20 @@ session_destroy();
                         <p class="error-msg"><?php echo $detailErr; ?></p>
                     </div>
                 </div>
-
+                <div class="form_block">
+                    <div class="form_item">
+                        <label class="form_item_text" for="request">ご要望</label>
+                    </div>
+                    <div class="inquiry_text">
+                        <textarea class="form_textarea" name="request" id="request" required maxlength="1000"><?php echo htmlspecialchars($request, ENT_QUOTES, 'UTF-8'); ?></textarea>
+                        <p class="error-msg"><?php echo $requestErr; ?></p>
+                    </div>
+                </div>
+            </div>
+            <div class="public_checkbox">
+                <input type="checkbox" name="is_public" id="is_public" value="1"
+                    <?php if (!empty($_SESSION['is_public'])) echo 'checked'; ?>>
+                <label for="is_public">問い合わせ内容を公開する</label>
             </div>
             <p class="confirm">上記の内容でお間違いなければ、送信ボタンを押してください。</p>
             <div class="button_div">
