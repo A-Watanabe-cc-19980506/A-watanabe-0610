@@ -1,6 +1,7 @@
 @charset "UTF-8";
-.separate_section{
+.separate_section_top{
   background-color:lightgray;
+  margin-bottom: 45px;
 }
 
 #main_table{
@@ -41,7 +42,14 @@
 .main_img{
     border-radius: 10%;
     margin:auto;
+    padding-bottom: 20px;
 }
+
+.separate_section_second{
+    background-color: lightgray;
+    padding-bottom: 20px;
+}
+
 
 .language_ul{
     list-style:none;
@@ -145,4 +153,8 @@
   .position_text{
     color: white;
     text-shadow: 2px 2px black;
+  }
+
+  .three{
+    margin-top: 40px;
   }
